@@ -1,0 +1,14 @@
+[
+ {
+  "slug": "lab-gemini-v2",
+  "file": "/Users/yimingliu/视频翻拍公司/content/output/lab-gemini-v2/final.mp4",
+  "dur": 10.56,
+  "size": "5MB",
+  "vol": -15.9,
+  "motion": 1.7,
+  "asr_hit": "7/8",
+  "asr": "翻我包了帮你收拾少了两百我拿咋了夹层也翻了一家人怕杀这钱我拿走了我找儿子去",
+  "expect": "翻我包了帮你收拾少了两百我拿咋了夹层也翻了一家人怕啥这钱我拿走了我找儿子去",
+  "av": "PASS"
+ }
+]

@@ -1,0 +1,45 @@
+{
+  "slug": "day18-w1-take",
+  "type": "drama",
+  "badge": "职场",
+  "hook": "我的方案，他写了自己名字",
+  "end_hook": "下集：我把客户约到了他家楼下",
+  "bgm_tags": "tense strings, low pulse",
+  "first_frame": "face",
+  "take": {
+    "scene": "assets/scenes/office-v1.png",
+    "chars": [
+      "assets/characters/work-woman.png",
+      "assets/characters/boss.png"
+    ],
+    "seed": 74000101,
+    "denoise": 0.85,
+    "prompt": "Wide medium two-shot in the open-plan office from image1: the young Chinese woman from image2 stands at the white desk in the foreground holding a printed deck; the Chinese male manager from image3 sits in his office chair behind the desk on the right, leaning back. Both visible down to the knees, both fully in frame. Keep both faces, hair and clothing exactly as image2 and image3: young woman with short black bob, white shirt, dark grey trousers; man with short hair, navy polo shirt, dark trousers, slightly heavy build. Monitors, green plants and glass partitions around them. Cinematic film still, vertical, cool daylight.",
+    "neg": "extra people, different person, duplicated face, empty room, legs cut off, text, watermark, distorted hands, two heads on one body",
+    "action": "She slams the printed deck onto the desk and snaps her head toward him; he leans back in the chair and waves one hand dismissively; she picks up her laptop, turns and walks out of frame, glancing back once.",
+    "camera": "Camera holds a steady medium two-shot with a slight push-in.",
+    "two_shot": true,
+    "drive_note": "Only the young woman in the white shirt speaks first and third; only the man in the navy polo speaks second, with his lips closed the rest of the time. The other person keeps lips completely closed and only breathes.",
+    "lines": [
+      {
+        "line": "这个方案，是你做的？",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2,
+        "speaker": "work-woman"
+      },
+      {
+        "line": "团队的东西，写谁都一样",
+        "voice": "assets/voices/boss.wav",
+        "pause": 0.2,
+        "speaker": "boss"
+      },
+      {
+        "line": "那我拿走，团队的东西",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2,
+        "speaker": "work-woman"
+      }
+    ],
+    "people": "Chinese colleagues"
+  }
+}

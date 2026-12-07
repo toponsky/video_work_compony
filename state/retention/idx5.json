@@ -1,0 +1,94 @@
+{
+ "index": 5,
+ "captured_at": "2026-11-26T23:19:20+0000",
+ "label_xy": [
+  506,
+  763
+ ],
+ "series": [
+  {
+   "t": 0,
+   "retention": 99.5
+  },
+  {
+   "t": 5,
+   "retention": 83.2
+  },
+  {
+   "t": 10,
+   "retention": 66.8
+  },
+  {
+   "t": 15,
+   "retention": 49.5
+  },
+  {
+   "t": 20,
+   "retention": 33.2
+  },
+  {
+   "t": 25,
+   "retention": 16.4
+  },
+  {
+   "t": 30,
+   "retention": 5.1
+  },
+  {
+   "t": 35,
+   "retention": 5.1
+  },
+  {
+   "t": 40,
+   "retention": 5.1
+  },
+  {
+   "t": 45,
+   "retention": 5.1
+  },
+  {
+   "t": 50,
+   "retention": 5.1
+  },
+  {
+   "t": 55,
+   "retention": 5.1
+  },
+  {
+   "t": 60,
+   "retention": 5.1
+  },
+  {
+   "t": 65,
+   "retention": 4.2
+  },
+  {
+   "t": 70,
+   "retention": 4.2
+  },
+  {
+   "t": 75,
+   "retention": 3.3
+  },
+  {
+   "t": 80,
+   "retention": 3.3
+  },
+  {
+   "t": 85,
+   "retention": 3.3
+  },
+  {
+   "t": 90,
+   "retention": 3.3
+  },
+  {
+   "t": 95,
+   "retention": 2.3
+  },
+  {
+   "t": 100,
+   "retention": 2.3
+  }
+ ]
+}

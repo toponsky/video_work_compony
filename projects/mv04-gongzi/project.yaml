@@ -1,0 +1,15 @@
+slug: mv04-gongzi
+line: MV
+goal: 70秒 MV，完播≥20%，关注≥1/千播
+created: 2026-12-06T22:36
+current: content/output/mv04-gongzi/final4.mp4
+candidates: []
+locked:
+  keyframes: anchors/a1-a6
+  song: song-v4
+history:
+- 12-06 22:36 pin keyframes=anchors/a1-a6
+- 12-06 22:36 pin song=song-v4
+- 12-06 22:37 compare final3.mp4 vs final4.mp4
+- 12-06 22:37 promote final4.mp4 (dur 73.00s, motion 4.5)
+updated: 2026-12-06T22:37

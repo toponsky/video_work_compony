@@ -1,0 +1,64 @@
+```json
+{
+  "slug": "lab-drama-wallet-doorway",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆偷拿钱，被当场抓包",
+  "end_hook": "下集：婆婆去儿子那告状",
+  "bgm_tags": "low strings, tense, slow pulse",
+  "first_frame": "face",
+  "analysis": {
+    "structure": "婆媳围绕‘偷拿钱’展开对峙，婆婆以‘一家人’进行道德绑架，媳妇以直接夺回钱的物理动作完成反击与强力收口。",
+    "beat_map": "L1媳妇发难揭穿 / L2婆婆道德绑架防守 / L3媳妇抛出具体损失施压 / L4婆婆破罐破摔承认 / L5媳妇直接上手拿回钱，动作收口结束对峙",
+    "what_i_changed": "将场景从客厅移至玄关，增加了临场感（准备出门或刚回家发现包被翻）；精简了台词以严格控字数，最后一句配合‘夺回钱’的具体动作，使反击更具爽感，符合一镜到底的连续动作要求。"
+  },
+  "take": {
+    "scene": "assets/scenes/doorway-v2.png",
+    "chars": [
+      "assets/characters/woman.png",
+      "assets/characters/mother.png"
+    ],
+    "seed": 73000101,
+    "denoise": 0.85,
+    "prompt": "A medium two-shot in an entryway with hallway lighting. On the left, a young Chinese woman with a black bob haircut, wearing a white round-neck T-shirt and black pants, holding an open handbag. On the right, an elderly Chinese woman with short grey hair, wearing an olive green short-sleeve polo and dark grey pants, holding some folded banknotes in her hand. They stand face-to-face in profile, staring at each other.",
+    "neg": "multiple people, face swapping, amputated limbs, text watermark, deformed hands, bad anatomy, extra fingers, missing fingers",
+    "action": "The young woman swiftly reaches out, snatches the banknotes from the elderly woman's hand, stuffs the money directly into her own handbag, and then turns her body slightly away from the elderly woman.",
+    "camera": "Static camera, slow and subtle push in on the two characters.",
+    "two_shot": true,
+    "drive_note": "Line 1, 3, 5: woman speaks, mother keeps mouth closed. Line 2, 4: mother speaks, woman keeps mouth closed.",
+    "est_seconds": 12.5,
+    "lines": [
+      {
+        "line": "翻我包了？",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "一家人怕啥。",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "少了两百块。",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "我拿怎么了。",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "钱我拿走了。",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      }
+    ]
+  }
+}
+```

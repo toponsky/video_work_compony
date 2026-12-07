@@ -1,0 +1,60 @@
+{
+ "slug": "day16-b12-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆怀疑我拿了她两千块",
+ "end_hook": "如果是你，会替他说吗？",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "first_frame": "face",
+ "hook_line": "我床头那两千，是你拿的吧",
+ "reveal_line": "钱是您儿子的，我认，怕您生气",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium close-up of the older Chinese woman from image2 standing at the kitchen counter in the kitchen from image1, holding a folded dishcloth in one hand, her body turned toward the camera mid-turn, expression sharp and suspicious. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the kitchen exactly as image1: cutting board with vegetables, kettle steam, tiled wall, hanging towel, warm afternoon window light. She is inside the room, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, different room, bookshelf, refrigerator, text, watermark, letters",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我床头那两千，是你拿的吧",
+   "action": "She drops the dishcloth on the counter, turns her body fully toward the camera and raises one finger as she speaks.",
+   "camera": "Camera trucks left and pushes in slightly.",
+   "seed": 76000011
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "assets/characters/mother.png",
+    "prompt": "Place the young woman from image2 and the older woman from image3 together in the living room from image1, standing face to face: the young woman on the left, the older woman on the right, both seen from the waist up. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image2, her hands slightly raised. The older woman keeps her olive-green collared polo shirt, dark grey trousers and short grey-streaked hair exactly as image3, do not change her clothes or give her a white t-shirt, holding a small open empty leather purse in one hand. Keep the room exactly as image1: same worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, money sticking out of purse, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，钱我认，您别喊",
+   "action": "The younger woman lifts both hands slightly and shakes her head as she speaks; the older woman stands holding the open purse with her lips closed, staring at her.",
+   "camera": "Camera slowly arcs right around the two women.",
+   "two_shot": true,
+   "drive_note": "Only the younger woman on the left speaks, her lips move naturally; the older woman on the right stays still and keeps her lips completely closed, staring.",
+   "seed": 76000012
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium close-up of the young woman from image2 standing in the living room from image1, seen from the waist up in the center of the frame, facing the camera, her hands loosely clasped in front of her, chin slightly lowered. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She stands inside the room, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, cropped face, extra people, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "钱是您儿子的，我认，怕您生气",
+   "action": "She lifts her chin, takes one step toward the camera and speaks, one hand opening slightly at her side.",
+   "camera": "Camera slowly pushes in on her face.",
+   "seed": 76000013
+  }
+ ],
+ "first_frame_ok": false,
+ "first_frame_note": "首帧 0.0-0.5s 半侧脸（侧身低头切菜）、底部纯黑 26.8%（厨房暗台面，>10%）；第1镜指人手偏长——不过 11-29 首帧门槛"
+}

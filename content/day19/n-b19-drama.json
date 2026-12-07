@@ -1,0 +1,59 @@
+{
+ "slug": "day19-b19-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我婚纱照摘了",
+ "hook_line": "妈，我墙上那张婚纱照，你怎么给摘了？",
+ "end_hook": "下集：这面墙，归谁？",
+ "reveal_line": "背面写着我们结婚的日子",
+ "cta_line": "关注看下集",
+ "last_shot_type": "揭底",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "source_structure": "pulse 2026-12-01 剧情·TikTok rank2「What's one thing you will NEVER tolerate from family」：只借「家人越界处置你的私人物品、当事人当场把证据摆回去」这一结构；情节换成婆媳摘婚纱照，不复用原设定",
+ "second_beat": "第 2 镜不承认「扔」，而是把墙让给小叔子：冲突从「东西去哪了」升级成「这个家谁是外人」，不是重复第 1 镜的一句质问",
+ "note": "2026-12-01 夜间批次 backup。首镜主角正面 + 当面质问 + 手上有具体物（相框背面朝外，避免 Qwen 生成照片里的人脸）；三镜各 19–23 字，按 IndexTTS 实测 0.19–0.25 秒/字估算全片 ≈14.5 秒；动作全部写位移 + 推镜，目标逐镜 motion ≥4.0 2026-12-02 01:50 首轮 c01 motion 3.9 / c02 3.1 未过 G2，s1/s2 动作改为大位移+甩镜重出。 2026-12-02 03:05 镜2 推镜切头（G4①），改稳定 truck 全景重出。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a plain wooden picture frame with its glass side turned away from the camera so only the bare wooden back is visible, pressed against her chest with both hands, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-question. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "妈，我墙上那张婚纱照，你怎么给摘了？",
+   "action": "She walks three hard steps toward the camera while holding the frame against her chest, stops dead, swings her shoulders and points at the empty wall behind her with one raised hand, then whips back to the lens.",
+   "camera": "Camera pulls back fast, then snaps into a hard push-in on her face as she turns around.",
+   "seed": 79190101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing on the wooden floor of the living room from image1 beside the sideboard with framed family photos, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a plain wooden picture frame with its glass side turned away from the camera so only the bare wooden back is visible, tucked under her right arm, and a small folded cloth in her left hand, her upper body turned three-quarters toward the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.82
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "那面墙要挂你小叔子的，你的我收柜子了。",
+   "action": "She turns away from the sideboard and strides four long steps along the sofa toward the camera, swings the frame up into both hands and stops dead and holds still, chin up, staring at the lens.",
+   "camera": "Camera trucks left and follows her in a steady medium-full shot that keeps her whole head and both feet inside the frame the entire time, then settles as she stops dead.",
+   "seed": 79190202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she turns a plain wooden picture frame so its bare wooden back faces the camera and holds it up at chest height with both hands, one index finger pressed against the back of the frame, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "相框背面写着我们结婚的日子。下集，这面墙归谁？关注看下集。",
+   "action": "She flips the frame over so its back faces the lens, jabs her index finger at the back of the frame, then straightens up and stares straight at the camera.",
+   "camera": "Fast push-in onto the back of the frame, then a snap back up to her face.",
+   "seed": 79190303
+  }
+ ]
+}

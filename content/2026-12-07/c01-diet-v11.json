@@ -1,0 +1,44 @@
+{
+ "slug": "20261207-c01-diet-v11",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "reveal_line": "这秤是不是坏了",
+ "end_hook": "这秤是不是坏了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "static eye-level full-body shot, cozy living room with green sofa, wooden floor, warm lamp, open kitchen with silver fridge on right, young woman with black high ponytail, light blue zip hoodie, grey joggers, white slippers, standing face front in front of a bathroom scale on the wooden floor, both feet flat on the floor, white slippers, face clearly visible, looking down at blown-out, unreadable scale display, neutral morning expression",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, back view, seen from behind, barefoot, sneakers, socks"
+   },
+   "end_prompt": "static eye-level full-body shot, same cozy living room, same camera framing, young woman with black high ponytail, light blue zip hoodie, grey joggers, white slippers, sitting on green sofa holding a clear box of lettuce, one lettuce leaf in hand, both feet flat on the floor, white slippers, face clearly visible, resigned chewing expression, bathroom scale on wooden floor near her with blown-out, unreadable display",
+   "native": true,
+   "line": "减肥第一天，先站上去称一称……怎么比昨天还重了？……行，早饭就吃这个吧。",
+   "dur": 15.0,
+   "action": "0-5s: 她站上客厅体重秤，脸朝镜头看了一眼秤，说「减肥第一天，先站上去称一称。」；5-10s: 她皱眉盯着白到看不清的秤屏，说「怎么比昨天还重了？」；10-15s: 她走向右侧银色小冰箱，拿出一盒生菜，坐到绿沙发上吃菜叶，说「行，早饭就吃这个吧。」",
+   "camera": "static eye-level full body",
+   "seed": 86520001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "static eye-level full-body shot, same cozy living room at evening, green sofa, wooden floor, warm lamp, open kitchen with silver fridge on right, small table with a steaming hot pot, young woman with black high ponytail, light blue zip hoodie, grey joggers, white slippers, standing beside the table, both feet flat on the floor, white slippers, face clearly visible, looking at the steaming hot pot, no eating",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, back view, seen from behind, barefoot, sneakers, socks"
+   },
+   "end_prompt": "static eye-level full-body shot, same cozy living room, same camera framing, young woman with black high ponytail, light blue zip hoodie, grey joggers, white slippers, standing in front of a bathroom scale on the wooden floor, both feet flat on the floor, white slippers, face clearly visible, frowning at blown-out, unreadable scale display, steaming hot pot on table behind her",
+   "native": true,
+   "line": "晚上的火锅就闻一口，真的就闻一口……怎么没变？这秤是不是坏了？明天再减。",
+   "dur": 15.0,
+   "action": "0-5s: 她站在火锅桌旁，低头闻了闻热气，说「晚上的火锅就闻一口，真的就闻一口。」；5-10s: 她转身站上客厅体重秤，盯着白到看不清的秤屏，说「怎么没变？」；10-15s: 她抬头看镜头，指着秤说「这秤坏了吧？明天再减。」",
+   "camera": "static eye-level full body",
+   "seed": 86520002
+  }
+ ]
+}

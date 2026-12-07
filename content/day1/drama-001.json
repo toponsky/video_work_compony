@@ -1,0 +1,23 @@
+{
+  "slug": "day1-drama-001",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, one with a small red hair bow, terracotta accent, no text, vertical composition",
+  "lines": [
+    {"text":"我们分手吧。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"为什么？","voice":"zh-CN-YunxiNeural"},
+    {"text":"你连我生日都记不住。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"我记得，三月七号。","voice":"zh-CN-YunxiNeural"},
+    {"text":"今天就是三月七号。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"所以我这不是来接你了吗。","voice":"zh-CN-YunxiNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon girl with a small red hair bow standing with arms crossed, cozy living room, flat 2D", "seed": 20261131},
+    {"prompt": "round-headed white cartoon boy looking surprised, hands up, cozy living room, flat 2D", "seed": 20261132},
+    {"prompt": "round-headed white cartoon girl holding a phone showing a calendar page, flat 2D", "seed": 20261133},
+    {"prompt": "round-headed white cartoon boy smiling and holding a small bouquet of flowers behind his back, flat 2D", "seed": 20261134},
+    {"prompt": "round-headed white cartoon girl covering her mouth in surprise, flat 2D", "seed": 20261135},
+    {"prompt": "two round-headed white cartoon characters hugging, warm light, flat 2D", "seed": 20261136}
+  ],
+  "keywords": ["分手","三月七号","接你"]
+}

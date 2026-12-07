@@ -1,0 +1,63 @@
+{
+  "slug": "day6-drama-006",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "lines": [
+    {
+      "text": "妈，我卡里怎么多了五千。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "我没转。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "那谁转的？",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "你爸。他怕你不肯要。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "……他哪来的钱。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "他把烟戒了。",
+      "voice": "zh-CN-YunxiNeural"
+    }
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon girl looking at her phone surprised, flat 2D",
+      "seed": 20261621
+    },
+    {
+      "prompt": "round-headed white cartoon mom shaking her head, flat 2D",
+      "seed": 20261622
+    },
+    {
+      "prompt": "round-headed white cartoon girl asking a question, flat 2D",
+      "seed": 20261623
+    },
+    {
+      "prompt": "round-headed white cartoon dad standing quietly by a window, flat 2D",
+      "seed": 20261624
+    },
+    {
+      "prompt": "a pack of cigarettes in a drawer, flat 2D",
+      "seed": 20261625
+    },
+    {
+      "prompt": "round-headed white cartoon girl covering her mouth, flat 2D",
+      "seed": 20261626
+    }
+  ],
+  "keywords": [
+    "五千",
+    "戒烟"
+  ],
+  "hook": "他把烟戒了，给我转了五千"
+}

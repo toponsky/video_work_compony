@@ -1,0 +1,175 @@
+{
+ "song": "projects/20261204-mv03-gongpai/song-v5.wav",
+ "model": "medium",
+ "hook": "疼也不吭声",
+ "lines": [
+  {
+   "section": "verse",
+   "line": "下班只有末班车",
+   "want": "下班只有末班车",
+   "heard": "下班只有摩班车",
+   "ratio": 0.857,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "人挤人我站门口",
+   "want": "人挤人我站门口",
+   "heard": "人机任我站门口",
+   "ratio": 0.714,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "累得不想说一句",
+   "want": "累得不想说一句",
+   "heard": "累得不想说一句",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "咬着牙说还行",
+   "want": "咬着牙说还行",
+   "heard": "咬著牙说爱心",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "疼也不吭声",
+   "want": "疼也不吭声",
+   "heard": "疼也不肯上",
+   "ratio": 0.6,
+   "thr": 0.8,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "心口发冷",
+   "want": "心口发冷",
+   "heard": "心口发冷",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "脸上还得撑着",
+   "want": "脸上还得撑着",
+   "heard": "脸上还得撑著",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "眼泪不准掉下",
+   "want": "眼泪不准掉下",
+   "heard": "眼泪不准掉下",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "回到家已经半夜",
+   "want": "回到家已经半夜",
+   "heard": "会等著已经半夜",
+   "ratio": 0.571,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "累得骨头都快散",
+   "want": "累得骨头都快散",
+   "heard": "累得骨头都亏散",
+   "ratio": 0.857,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "明天还得早起赶",
+   "want": "明天还得早起赶",
+   "heard": "明天还得早起赶",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "嘴上偏说不怕难",
+   "want": "嘴上偏说不怕难",
+   "heard": "嘴上偏说不怕难",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "疼也不吭声",
+   "want": "疼也不吭声",
+   "heard": "疼也不肯上",
+   "ratio": 0.6,
+   "thr": 0.8,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "心口发冷",
+   "want": "心口发冷",
+   "heard": "心口发冷",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "脸上还得撑着",
+   "want": "脸上还得撑着",
+   "heard": "脸上还得撑著",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "眼泪不准掉下",
+   "want": "眼泪不准掉下",
+   "heard": "眼泪不准掉下",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "疼也不吭声",
+   "want": "疼也不吭声",
+   "heard": "疼也不肯上",
+   "ratio": 0.6,
+   "thr": 0.8,
+   "pass": false
+  },
+  {
+   "section": "outro",
+   "line": "醒了照样去上班",
+   "want": "醒了照样去上班",
+   "heard": "醒了照样去上班",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  }
+ ],
+ "pass_rate": 0.778,
+ "line_min": 0.55,
+ "hook_min": 0.8,
+ "pass_rate_min": 0.7,
+ "hook_pass": false,
+ "verdict": "FAIL"
+}

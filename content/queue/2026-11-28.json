@@ -1,0 +1,40 @@
+{
+ "day": "2026-11-28",
+ "platform": "sph",
+ "profile": "Profile 2",
+ "note": "slot 1 留给 09:00；slot 2/3/4 = 12:30/18:00/21:00。本文件由 07:00 生产任务生成，未发布。",
+ "items": [
+  {
+   "slot": 2,
+   "slug": "day15-comedy-015",
+   "file": "content/output/day15-comedy-015/final.mp4",
+   "title": "医生说我睡眠不足",
+   "desc": "医生说我睡眠不足。我说我睡够八小时。凌晨三点到上午十一点。他说，那你缺的是白天。 本视频由 AI 生成。#搞笑 #打工人 #职场 #共鸣 #反转",
+   "status": "published",
+   "note": "A线卡通 14.9s / 5场",
+   "published_at": "2026-11-28T16:35:50+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day15-b8-drama",
+   "file": "content/output/day15-b8-drama/final.mp4",
+   "title": "婆婆把我的护肤品送小姑子",
+   "desc": "婆婆把我的护肤品送小姑子。小姑子喜欢，就给她了。那是公司样品，拆了要赔三万块。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "note": "B线真人 14.8s / 3镜 / 首帧人脸+冲突 / 结尾评论区提问",
+   "published_at": "2026-11-28T16:38:00+00:00"
+  },
+  {
+   "slot": 4,
+   "slug": "day15-b9-drama",
+   "file": "content/output/day15-b9-drama/final.mp4",
+   "title": "婆婆拆我快递，骂我乱花钱",
+   "desc": "婆婆拆我快递，骂我乱花钱。一家人，拆你个快递还打报告。那是给你买的护膝，你腿疼半年了。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "note": "B线真人 14.8s / 3镜 / 首帧人脸+冲突 / 已补BGM / 结尾第2集钩子；v1 已删除，v2 重发成功",
+   "published_at": "2026-11-28T16:40:26+00:00",
+   "replaced_by": "day15-b9-drama-v2",
+   "replaced_at": "2026-11-29T11:04:28+00:00"
+  }
+ ]
+}

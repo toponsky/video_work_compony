@@ -1,0 +1,60 @@
+{
+  "slug": "day10-drama-010a",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "婆婆把我的猫送人了",
+  "lines": [
+    {
+      "text": "妈，猫呢？",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "送人了，你对猫比对我好。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "那是我养的。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "你嫁过来，什么都是这个家的。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "那我呢，也是这个家的吗？",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    }
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon young woman looking around an empty living room, flat 2D",
+      "seed": 20262001
+    },
+    {
+      "prompt": "round-headed white cartoon older woman with arms crossed, flat 2D",
+      "seed": 20262002
+    },
+    {
+      "prompt": "an empty cat bed by a window, flat 2D",
+      "seed": 20262003
+    },
+    {
+      "prompt": "round-headed white cartoon young woman holding a photo frame, flat 2D",
+      "seed": 20262004
+    },
+    {
+      "prompt": "round-headed white cartoon young woman standing alone at a doorway, flat 2D",
+      "seed": 20262005
+    }
+  ],
+  "keywords": [
+    "送人",
+    "这个家"
+  ],
+  "series": {
+    "name": "婚姻里的那些事",
+    "ep": 1
+  },
+  "cta": "关注我，看下一集"
+}

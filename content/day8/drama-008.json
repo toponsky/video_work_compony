@@ -1,0 +1,22 @@
+{
+  "slug": "day8-drama-008",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "相亲对象是我高中的老师",
+  "lines": [
+    {"text":"你好，我是张老师介绍的。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"……老师好。","voice":"zh-CN-YunxiNeural"},
+    {"text":"别叫老师，今天不是在学校。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"那我可以问，当年为什么给我不及格吗。","voice":"zh-CN-YunxiNeural"},
+    {"text":"可以，但你得先告诉我，你现在做什么工作。","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon woman sitting at a cafe table, flat 2D", "seed": 20261821},
+    {"prompt": "round-headed white cartoon young man frozen in surprise, flat 2D", "seed": 20261822},
+    {"prompt": "round-headed white cartoon woman smiling slightly, flat 2D", "seed": 20261823},
+    {"prompt": "a cup of coffee with steam, flat 2D", "seed": 20261824},
+    {"prompt": "round-headed white cartoon man leaning forward, flat 2D", "seed": 20261825}
+  ],
+  "keywords": ["老师","不及格"]
+}

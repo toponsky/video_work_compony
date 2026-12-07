@@ -1,0 +1,56 @@
+version: 2026-12-07T22:00
+qc:
+  motion:
+    action: 4.0
+    dialogue: 1.0
+    emotion: 0.5
+    dead_frame: 0.2
+  av_sync_max_diff_s: 0.15
+  lyric_qc:
+    pass_rate: 0.7
+    hook: 0.8
+    max_filler_segments: 0
+  face_consistency: strict
+  subtitle:
+    font: Songti SC
+    style: outline-only
+    watermark: AI 生成
+rework:
+  max_retries: 20
+  must_vary:
+  - seed
+  - prompt_wording
+  - keyframe
+  on_exhausted: stop_line
+  log_to: projects/<slug>/qc-log.md
+queue:
+  writers:
+  - production
+  slot1_reserved_for: 当日主内容
+  empty_slots_allowed: true
+  precheck_time: '17:50'
+publish:
+  slots:
+  - 09:00
+  - '12:30'
+  - '18:00'
+  - '21:00'
+  min_gap_hours: 2
+  blocked_actions:
+  - 降低质检硬发
+  - 补发未过审内容
+  reject_reason_required: true
+  reject_must_write: content/queue/<day>.json 的 note 字段 + state/publish-rejects.log
+  reject_alert_email: true
+assets:
+  gate: scripts/asset_pick.py
+  no_cross_line_reuse: true
+render_owner:
+  owner: 生产会话 session-150766c7
+  rule: 所有成片（tela / ComfyUI）只由生产会话渲染；产品部与开发部只交付 spec + 首尾帧静帧 + 渲染清单，不占卡、不渲染。
+  owner_decided: Owner 2026-12-07（选项 A）
+  note: 理由：32GB 卡一次只能跑一个引擎，双生产者会互相饿死；2026-12-07 实测出现过 21 分钟抢不到卡 + 两条线重复做同一集。
+  stills:
+    renderer: 生产会话（qwen_compose 出图算占卡，统一由生产会话调度）
+    g0_signer: dev-dept（只看图、签 still_gate，不占卡）
+    rule: 首帧/尾帧由生产会话渲染；dev-dept 拿到 png 后审图（单人/无数字/无品牌/构图合理）并 --sign，发现问题改 spec 而不是自己重出。

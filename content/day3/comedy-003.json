@@ -1,0 +1,20 @@
+{
+  "slug": "day3-comedy-003",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "同事天天带饭。",
+    "我问他，省钱？",
+    "他说，不是。",
+    "是想让老板看见我过得不好。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon office worker holding a lunch box at a desk, flat 2D", "seed": 20261301},
+    {"prompt": "round-headed white cartoon colleague leaning in asking a question, flat 2D", "seed": 20261302},
+    {"prompt": "round-headed white cartoon worker shaking head mysteriously, flat 2D", "seed": 20261303},
+    {"prompt": "round-headed white cartoon boss peeking from a corner looking sympathetic, flat 2D", "seed": 20261304}
+  ],
+  "keywords": ["省钱","过得不好"]
+}

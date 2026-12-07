@@ -1,0 +1,38 @@
+{
+ "day": "2026-11-26",
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day7-comedy-007a",
+   "file": "content/output/day7-comedy-007a/final.mp4",
+   "title": "我妈把我的猫当孙子养",
+   "desc": "第四天，我搬去了阳台。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "pending"
+  },
+  {
+   "slot": 2,
+   "slug": "day7-comedy-007b",
+   "file": "content/output/day7-comedy-007b/final.mp4",
+   "title": "老板让我加班 我说好",
+   "desc": "他沉默了三秒，说，你明天不用来了。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "pending"
+  },
+  {
+   "slot": 3,
+   "slug": "day7-drama-007",
+   "file": "content/output/day7-drama-007/final.mp4",
+   "title": "分手后 他每天给我点外卖",
+   "desc": "退不了，他充了年卡。 本视频由 AI 生成。#剧情 #反转",
+   "status": "pending"
+  },
+  {
+   "slot": 4,
+   "slug": "day7-music-007",
+   "file": "content/output/day7-music-007/final.mp4",
+   "title": "晚安吧 明天还要上班",
+   "desc": "明天还要上班 本视频由 AI 生成。#原创歌曲 #AI音乐",
+   "status": "pending"
+  }
+ ]
+}

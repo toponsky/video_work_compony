@@ -1,0 +1,30 @@
+{
+ "slug": "20261208-c02-weekend-15s",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "周末计划",
+ "reveal_line": "明天再去吧，沙发不让走。",
+ "end_hook": "明天再去",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "light comedy, lazy jazz, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "static eye-level full-body shot, young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants, white slippers, both feet flat on the floor in white slippers, sitting upright on the green sofa, holding a smartphone up in front of her with the screen blown out unreadable, wooden floor, warm lamp light, small open kitchen on the right, excited planning expression",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, text, watermark, back view, walking away, different room"
+   },
+   "end_prompt": "static eye-level full-body shot, same framing, young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants, white slippers, both feet flat on the floor in white slippers, slumped deep into the green sofa, one hand holding the smartphone with the screen blown out unreadable, the other hand patting a sofa cushion, head tilted back, lazy smile, wooden floor, warm lamp light, small open kitchen on the right",
+   "native": true,
+   "line": "周末安排好了，爬山逛街看电影……先刷五分钟手机……明天再去吧，沙发不让走。",
+   "dur": 15.0,
+   "action": "0-5s: she sits upright on the sofa and excitedly raises her smartphone; 5-10s: she slouches deep into the sofa and scrolls on the phone; 10-15s: she pats the sofa cushion, points at it, and mouths tomorrow",
+   "camera": "static eye-level full body, locked-off",
+   "seed": 86610002,
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, static eye-level full-body shot of exactly one person in a living room; she stays in frame throughout and there are no cuts. The room is a warm living room with a sage green sofa, wooden floor, warm lamp light, and a small open kitchen on the right. At 00:00.000, she sits on the edge of the sage green sofa, holding a phone in one hand and gesturing with the other as if listing weekend plans. At 00:00.900, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 周末安排好了，爬山逛街看电影。</d> At 00:05.300, she slumps back into the sofa cushions and starts scrolling on her phone with her thumb. At 00:06.100, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 先刷五分钟手机，真的就五分钟。</d> At 00:11.300, she puts the phone down and pats the sofa cushion beside her. At 00:12.400, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 明天再去吧，沙发不让走。</d> At 00:15.000, she stays slumped with her hand resting on the cushion. No on-screen text, no subtitles, no second person.\n\noverall_soundscape: A soft living-room ambience with gentle warm room tone and faint open-kitchen background noise, plus the rustle of the sage green sofa fabric as she shifts, the faint taps and swipes of her thumb on the phone screen, the dull thump of her slumping into the cushions, and a light pat on the sofa cushion.\n\nnon_diegetic_music: none"
+  }
+ ]
+}

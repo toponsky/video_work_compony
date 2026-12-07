@@ -1,0 +1,42 @@
+{
+  "slug": "day10-comedy-010",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "我妈问我为什么不结婚",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "我妈问我，怎么还不结婚。",
+    "我说，没遇到合适的。",
+    "她说，你爸当年也没遇到，不也结了。",
+    "我说，那你们现在幸福吗？",
+    "她说，所以你更该找个合适的。"
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon mom sitting on a sofa with a cup, flat 2D",
+      "seed": 20262021
+    },
+    {
+      "prompt": "round-headed white cartoon young man shrugging, flat 2D",
+      "seed": 20262022
+    },
+    {
+      "prompt": "round-headed white cartoon mom pointing at a wedding photo on the wall, flat 2D",
+      "seed": 20262023
+    },
+    {
+      "prompt": "round-headed white cartoon young man raising an eyebrow, flat 2D",
+      "seed": 20262024
+    },
+    {
+      "prompt": "round-headed white cartoon mom sipping tea calmly, flat 2D",
+      "seed": 20262025
+    }
+  ],
+  "keywords": [
+    "结婚",
+    "合适"
+  ],
+  "cta": "关注我，每天一个扎心段子"
+}

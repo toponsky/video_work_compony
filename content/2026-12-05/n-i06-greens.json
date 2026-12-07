@@ -1,0 +1,66 @@
+{
+ "slug": "20261205-i06-greens",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "绿叶菜别直接塞袋",
+ "hook_line": "青菜买回来，你直接塞进袋子？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "袋里闷着水汽，菜才烂得快",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "volc_prompt": "竖屏 9:16，写实生活科普，同一间 insight-kitchen（白柜、石英台面、木地板、右窗、水槽、木菜板、电水壶）。30 岁中国女性，中长直发、米色开衫、白T、深蓝牛仔裤、白帆布鞋，双脚平踩地面。0-4秒：把一把新鲜油麦菜塞进透明自封袋，双手挤压袋口排气、封紧，快推说「青菜买回来，你直接塞进袋子？」。4-9秒：从身后拿出同一袋放了几天的菜，袋内壁全是水珠雾气、叶片发黄发黏，捏一下叶柄黏手，摇头说「其实不然，袋里闷着水汽，菜才烂得快。」。9-15秒：台面并排两袋——左边水汽烂叶，右边垫了厨房纸、袋口开着几个孔、叶子翠绿干爽，她抽出湿掉的厨房纸展示，快推+环绕说「垫张纸，扎几个孔。下次带你看别的。」 不换房间、不换衣服、不要字幕水印。",
+ "source_structure": "疑问句开场 + 同屏 A/B 结果对比（pulse 2026-12-04 标题规则：疑问/反转句式 16%、数字 21%；『总感觉哪里不太对』式『你以为对的做法其实是错的』结构为剧情类高赞骨架）。第 1 镜让观众认领自己的做法，第 2 镜给代价（水汽泡烂），第 3 镜同框物证。",
+ "second_beat": "第 2 镜先让观众看见代价：袋内壁的水珠、发黄的叶边、黏手的叶柄——第 3 镜的垫纸版对比才有用",
+ "note": "2026-12-04 23:30 夜间批次备用（开发部，不发布）。《生活里的小真相》3 镜，台词 14/18/16 字；第 3 镜证据＝水汽闷烂的一袋 vs 垫厨房纸干爽的一袋同框，外加抽出湿纸。H3 原生出声，不 TTS。构图按 09-qc 第七节/第十节：头到膝、白帆布鞋入画、直立不弯腰不下跪。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a bunch of fresh bright-green leaf lettuce in her left hand and slides it into the single clear zip-top plastic bag that stands open on the quartz countertop; her right palm presses the bag to push the air out. The leaves inside are crisp and dry, with no water droplets. The countertop around the bag is otherwise empty, with no other bag on it. Her expression is casual, eyes on the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, foreground table edge, floating cutting board, plate in foreground, occluding legs, second bag, extra bag, bag lying on the counter",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "青菜买回来，你直接塞进袋子？",
+   "action": "She stuffs the bunch of fresh leafy greens into the clear plastic bag on the counter, presses the bag flat with both palms to push the air out, seals it and lifts it up toward the camera.",
+   "camera": "fast push-in from medium-full to the plastic bag, slight arc to the right",
+   "seed": 84400101,
+   "dur": 4.4
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the kitchen, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds up a clear zip-top plastic bag at chest height, filled with limp leaf-lettuce leaves that have turned yellow and brown, with dark wet spots on them and translucent soft edges. The inside of the bag is fogged and covered with clear water droplets that catch the light; nothing drips out of the bag. Her left thumb and forefinger pinch one slimy yellow leaf stalk through the plastic. Her expression is disgusted, nose slightly wrinkled, eyes on the bag. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, foreground table edge, floating cutting board, plate in foreground, occluding legs, noodles, pasta, yellow liquid, dripping liquid, slime dripping",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "其实不然，袋里闷着水汽，菜才烂得快。",
+   "action": "She lifts the fogged bag up to the camera and turns it so the water droplets on the inside catch the light, pinches out a slimy yellow leaf and lets it drop onto the counter, then shakes her head.",
+   "camera": "truck left and push in on the fogged bag and the slimy leaf as she pinches it",
+   "seed": 84400202,
+   "dur": 5.4
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the kitchen, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds two clear zip-top plastic bags up at chest height, one in each hand, close to the camera and clearly separated. The bag in her right hand is fogged with condensation and holds limp yellowed wilted lettuce leaves. The bag in her left hand holds crisp bright-green lettuce leaves and a folded white kitchen paper towel inside the bag, the towel slightly damp. Her left thumb points at the bag with the yellowed leaves. Her expression is confident with a small smile, eyes on the camera. There is no plate and no table edge between her body and the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, foreground table edge, floating cutting board, plate in foreground, occluding legs, noodles, pasta, yellow liquid",
+    "denoise": 0.95,
+    "action": "She lifts the green bag in her left hand and holds it next to the yellowed bag in her right hand, then pulls the damp white kitchen paper towel out of the green bag and squeezes it, looking up at the camera."
+   },
+   "native": true,
+   "line": "垫张纸，扎几个孔。下次带你看别的。",
+   "action": "She pulls the damp kitchen paper out of the right bag and holds it up, squeezes it, then lifts the crisp green leaves out of that bag with her other hand and holds them beside the yellowed leaves for comparison, looking up at the camera.",
+   "camera": "quick push-in to the two bags, then a short arc around them",
+   "seed": 84400303,
+   "dur": 4.9
+  }
+ ],
+ "asset_status": "READY-2026-12-03：host-a + insight-kitchen"
+}

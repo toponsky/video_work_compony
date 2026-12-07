@@ -1,0 +1,60 @@
+{
+ "slug": "day16-b11-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆说我娘家一分钱没出",
+ "end_hook": "下集：那三十万谁还？",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "你家一分钱没出，还好意思",
+ "reveal_line": "首付三十万，我妈卖店凑的",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium close-up of the older Chinese woman from image2 sitting on the worn sofa in the living room from image1, leaning forward with one hand resting on the wooden coffee table, her face turned toward the camera, brow furrowed. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, different room, bookshelf, refrigerator, text, watermark, letters",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "你家一分钱没出，还好意思",
+   "action": "She sets a teacup down on the wooden table, sits up straighter and raises her hand to point at the person beside the camera as she speaks.",
+   "camera": "Camera slowly pushes in on her face.",
+   "seed": 76000001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "assets/characters/mother.png",
+    "prompt": "Place the young woman from image2 and the older woman from image3 together in the living room from image1: the young woman on the left standing beside the sofa, the older woman on the right seated on the sofa, both seen from the waist up. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image2. The older woman keeps her olive-green collared polo shirt, dark grey trousers and short grey-streaked hair exactly as image3, do not change her clothes or give her a white t-shirt. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，我娘家确实没给嫁妆",
+   "action": "The younger woman rests one hand on the back of the sofa, turns her body toward the older woman and speaks; the older woman stays seated with her lips closed, looking up at her.",
+   "camera": "Camera slowly arcs left around the pair.",
+   "two_shot": true,
+   "drive_note": "Only the younger woman on the left speaks, her lips move naturally; the older woman on the right stays still and keeps her lips completely closed, listening.",
+   "seed": 76000002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium close-up of the young woman from image2 standing at the wooden sideboard in the living room from image1, clearly visible from the waist up in the center of the frame, facing the camera, holding an old worn paper envelope in one hand at chest height. Her whole upper body, head and both hands are inside the frame. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She stands inside the room, not a studio backdrop. No text or writing on the envelope. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, disembodied hand, floating hand, only hand, cropped face, extra people, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, handwriting",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "首付三十万，我妈卖店凑的",
+   "action": "She walks one step toward the coffee table, sets the worn envelope down flat on it and speaks, holding her gaze on the lens.",
+   "camera": "Camera slowly trucks right and settles on her face.",
+   "seed": 76000003
+  }
+ ],
+ "first_frame_ok": true,
+ "first_frame_note": "首帧 0-0.5s 人脸无遮挡、3/3 帧睁眼、底部纯黑 9.1%（≤10%）、0.0s 已有首句字幕"
+}

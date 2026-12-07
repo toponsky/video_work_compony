@@ -1,0 +1,73 @@
+{
+ "slug": "20261203-insight-2",
+ "type": "insight",
+ "badge": "生活",
+ "hook": "冰箱最冷的地方不是你想的那样",
+ "end_hook": "下次带你看看另一个",
+ "first_frame": "object",
+ "bgm_tags": "light strings, curious, warm",
+ "volc_prompt": "场景：家庭厨房，白天自然光。人物：女性，穿围裙。动作：她走到冰箱前，打开冰箱门，伸手把一盒牛奶放在门架上，然后蹲下从下层后壁取出温度计，站起来将温度计举到镜头前展示读数。运镜：跟拍人物走到冰箱，缓推冰箱门打开，快推温度计读数，横移对比门边和下层后壁温度数字。强调同一场景不换房间，始终在厨房。时间轴：0-3秒跟拍走向冰箱，3-5秒缓推开门放牛奶，5-8秒蹲下取温度计，8-12秒快推温度计读数，12-15秒横移对比两个温度数值并加字幕。",
+ "evidence": "温度计显示门边8度，下层后壁2度，对比明显",
+ "shots": [
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "场景：家庭厨房，白天自然光。人物：女性，穿围裙。动作：她走到冰箱前，打开冰箱门，伸手把一盒牛奶放在门架上，然后蹲下从下层后壁取出温度计，站起来将温度计举到镜头前展示读数。运镜：跟拍人物走到冰箱，缓推冰箱门打开，快推温度计读数，横移对比门边和下层后壁温度数字。强调同一场景不换房间，始终在厨房。时间轴：0-3秒跟拍走向冰箱，3-5秒缓推开门放牛奶，5-8秒蹲下取温度计，8-12秒快推温度计读数，12-15秒横移对比两个温度数值并加字幕。",
+    "neg": "text, watermark, extra people",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "你是不是习惯把牛奶鸡蛋放在冰箱门架上，觉得那里最凉快？",
+   "action": "walks in and reaches out",
+   "camera": "Camera follows from behind",
+   "seed": 81000101
+  },
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "其实不然，冰箱门边温度最高，最冷的是下层后壁。",
+   "action": "leans in, checks the label",
+   "camera": "Camera pushes in",
+   "seed": 81000102
+  },
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "看温度计，门边8度，下层后壁2度，差了6度。",
+   "action": "lifts two items side by side to camera",
+   "camera": "Camera trucks left",
+   "seed": 81000103
+  },
+  {
+   "dur": 3,
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "下次带你看看另一个生活小真相。",
+   "action": "turns and walks out",
+   "camera": "Camera arcs right",
+   "seed": 81000104
+  }
+ ]
+}

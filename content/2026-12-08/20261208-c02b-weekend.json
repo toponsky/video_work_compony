@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c02b-weekend",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "周末计划",
+ "hook_line": "爬山，逛街，看电影？",
+ "reveal_line": "算了，明天再去",
+ "end_hook": "明天再去",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "v1 需求单：三节拍用动作推进，静音也能看懂；2 镜，单镜 7.8s。",
+ "note": "静音可懂：举计划纸+提鞋站门口（准备）→ 陷进沙发刷手机（反动作）→ 拉毯子拍沙发（动作甩锅）。手机屏过曝无内容。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "A medium shot in a small apartment living room. The woman sits on a sage green sofa, holding up a folded white paper with both hands, displaying it to the camera. The paper is completely blank, no writing or print. Her eyes are bright and excited. Around her are a round woven rug, wooden coffee table, TV cabinet, and small refrigerator on the right. Single person, static moment, no text, no readable brand.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same camera angle, medium-wide shot. The woman stands by the apartment door, one hand resting on the door handle, the other hand holding a pair of sneakers down at her side. She looks back over her shoulder at the camera, as if ready to head out. The living room is visible with sage green sofa, wooden coffee table, round rug, and small refrigerator. Single person, static moment, no text, no readable brand.",
+   "native": true,
+   "line": "爬山，逛街，看电影？",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86220101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "A wide shot in a small apartment living room. The woman is sunk deep into the sage green sofa, one hand holding a smartphone up in front of her as if scrolling. The phone screen is completely overexposed and blank, no visible content. Her other arm hangs limp at her side. The wooden coffee table, round woven rug, TV cabinet, and small refrigerator are visible. Static moment, no readable text, no logos.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same wide shot. The woman is nestled deep in the sage green sofa, a blanket pulled up to her chest. One hand rests on the sofa armrest in a satisfied gesture. Her body is curled slightly deeper into the cushions. Her expression is relaxed and content, conveying a tomorrow feeling. The living room includes wooden coffee table, round woven rug, TV cabinet, small refrigerator. Single person, no text, no readable text.",
+   "native": true,
+   "line": "算了，明天再去吧。",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86220102
+  }
+ ]
+}

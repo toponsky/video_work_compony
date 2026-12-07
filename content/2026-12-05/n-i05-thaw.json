@@ -1,0 +1,65 @@
+{
+ "slug": "20261205-i05-thaw",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "冻肉别用热水泡",
+ "hook_line": "冻肉泡热水，你也是这么解冻的？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "热水一泡，外层都烫老了",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "volc_prompt": "竖屏 9:16，写实生活科普，同一间 insight-kitchen（白柜、石英台面、木地板、右窗、水槽、木菜板、电水壶）。30 岁中国女性，中长直发、米色开衫、白T、深蓝牛仔裤、白帆布鞋，双脚平踩地面。0-4秒：把冻得硬邦邦的猪肉块从袋里拿出来，丢进冒热气的不锈钢盆，快推说「冻肉泡热水，你也是这么解冻的？」。4-9秒：把肉从热水里夹出来，外层发白卷边、按下去发硬，摇头说「其实不然，热水一泡，外层都烫老了。」。9-15秒：案板上并排放两块肉——热水泡的外层灰白僵硬，冷水解冻的红润有弹性，捏一下回弹，快推+环绕说「冷水解冻肉才嫩。下次带你看别的。」 不换房间、不换衣服、不要字幕水印。",
+ "source_structure": "疑问句开场 + 同屏 A/B 结果对比（pulse 2026-12-04：标题疑问/反转句式占 16%，数字 21%；『总感觉哪里不太对』类套路反转为抖音剧情榜高赞结构）。第 1 镜「你也是这么干的？」对号入座，第 2 镜先给代价（外层烫老），第 3 镜同框物证。",
+ "second_beat": "第 2 镜先让观众看到代价：肉外层发白卷边、拇指按下去不回弹——第 3 镜的冷水版对比才有用",
+ "note": "2026-12-04 23:30 夜间批次备用（开发部，不发布）。《生活里的小真相》3 镜，台词 15/17/16 字；第 3 镜证据＝热水泡的肉（外层灰白僵硬）vs 冷水解冻的肉（红润回弹）同框。H3 原生出声，不 TTS。构图按 09-qc 第七节/第十节：头到膝、白帆布鞋入画、直立不弯腰不下跪。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a rock-hard frozen block of raw pork, still sealed in a clear plastic bag, in her right hand at chest height, and is lowering it toward a stainless steel basin filled with hot water that gives off visible steam on the quartz countertop. Her left hand is open beside the basin, ready to drop the meat in. Her expression is matter-of-fact, eyes on the camera. Behind the basin on the counter there is a wooden cutting board leaning against the wall and an electric kettle. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "冻肉泡热水，你也是这么解冻的？",
+   "action": "She walks two steps along the counter with the bag of frozen pork in her right hand, sets the bag down beside the steaming stainless steel basin, then turns her head to the camera and points at the basin with her left hand.",
+   "camera": "camera trucks right and follows her as she walks in, then eases into a small push-in on the steaming basin; her whole head and both shoulders stay inside the frame",
+   "seed": 84300101,
+   "dur": 4.6
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She lifts a piece of pork out of the steaming stainless steel basin with her right hand; the outer layer of the meat is pale grey-white and cooked, its edges curled up, while the meat is still stiff. Her left thumb presses hard into the pale outer surface and the meat does not dent. Steam rises from the basin. Her expression is dissatisfied, mouth slightly pulled down, eyes on the meat. On the counter beside the basin stands the electric kettle. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet, wooden cutting board leaning against the wall. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "其实不然，热水一泡，外层都烫老了。",
+   "action": "She pulls the pork out of the hot water and holds it up toward the camera, pressing the pale cooked outer layer with her left thumb; it stays stiff, she shakes her head and turns the piece over to show the grey curled edge.",
+   "camera": "truck right and push in on the pale stiff meat as her thumb presses it",
+   "seed": 84300202,
+   "dur": 5.2
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the kitchen, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a plain white ceramic plate up at chest height with her left hand, tilting it toward the camera. On the plate lie two thin slices of raw pork with visible white fat marbling and slightly ragged torn edges. The left slice came out of hot water: its surface is pale grey-brown, opaque, cooked-looking and stiff, with curled dry edges and a little greyish foam at one side. The right slice was thawed in cold salted water: it is fresh pink-red with white fat streaks, glossy and supple, lying flat. Her right hand's index finger points at the grey slice. Her expression is confident with a small smile, eyes on the camera. The plate is clean and close to the camera, with no table edge and no cutting board in the foreground. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, foreground table edge, floating cutting board, plastic bag, raw meat in a bag, whole muscle, animal carcass",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "冷水解冻肉才嫩。下次带你看别的。",
+   "action": "She tilts the white plate toward the camera to show both pork slices, presses the pink slice with her right thumb so it dents, then lifts the grey stiff slice off the plate with the same hand to show how rigid it is, looking up at the camera.",
+   "camera": "quick push-in to the two pork pieces, then a short arc around them",
+   "seed": 84300303,
+   "dur": 4.9
+  }
+ ],
+ "asset_status": "READY-2026-12-03：host-a + insight-kitchen"
+}

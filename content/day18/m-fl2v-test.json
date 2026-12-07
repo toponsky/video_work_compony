@@ -1,0 +1,28 @@
+{
+ "slug": "day18-m-fl2v-test",
+ "type": "manju",
+ "badge": "漫剧",
+ "hook": "首尾帧测试",
+ "reveal_line": "这是我娘的东西",
+ "cta_line": "关注看下集",
+ "end_hook": "关注看下集",
+ "last_shot_type": "揭底",
+ "bgm_tags": "tense guzheng, slow",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/inner_1.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. medium close-up, she lifts a twisted gold bangle up to the candlelight and turns it slowly to read the inner rim, eyes narrowing. Keep her face exactly as image2 and her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque is blank. No text anywhere. Vertical composition.",
+    "end_prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. medium close-up, the twisted gold bangle is now on her own wrist and she holds it there, chin lifted, staring straight into the lens with a cold flat stare. Keep her face exactly as image2 and her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque is blank. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "这是我娘的东西。关注看下集。",
+   "action": "She slowly slides the bangle onto her own wrist and lifts her chin to the lens.",
+   "camera": "Camera pushes in slowly to a close-up.",
+   "seed": 9201
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "day5-drama-005",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "lines": [
+    {
+      "text": "恭喜你。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "谢谢你来。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "她对你很好吧。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "很好。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "那就好。我走了。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    }
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon woman in a simple dress holding a small gift, flat 2D",
+      "seed": 20261521
+    },
+    {
+      "prompt": "round-headed white cartoon groom smiling politely, flat 2D",
+      "seed": 20261522
+    },
+    {
+      "prompt": "two round-headed white cartoon characters standing apart in a quiet hallway, flat 2D",
+      "seed": 20261523
+    },
+    {
+      "prompt": "round-headed white cartoon man nodding slightly, flat 2D",
+      "seed": 20261524
+    },
+    {
+      "prompt": "round-headed white cartoon woman turning away, back view, warm light, flat 2D",
+      "seed": 20261525
+    }
+  ],
+  "keywords": [
+    "恭喜",
+    "那就好"
+  ],
+  "hook": "她只说了一句：恭喜你"
+}

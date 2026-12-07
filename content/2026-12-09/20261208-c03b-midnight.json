@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c03b-midnight",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "半夜偷吃",
+ "hook_line": "半夜了，就喝口水？",
+ "reveal_line": "我在喝水，真的",
+ "end_hook": "我在喝水",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "v1 需求单 P1：2 镜 × 7.8s，三节拍用动作推进，静音可懂。",
+ "note": "静音可懂：冰箱只拿水瓶（准备）→ 端出饭碗（反动作）→ 举碗挡脸+举水瓶（物件甩锅）。冰箱内无包装文字、碗不出现文字。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Late night, she stands before an open refrigerator, one hand gripping the door edge, the other holding up a single clear bottle of mineral water, index finger raised toward camera in a playful vow. Fridge interior light spills cool white across her face; living room dim, sage green sofa and woven round rug faintly visible. No readable packaging. Static moment.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same camera position. She stands before the open fridge, one hand still resting on the door, the other now holding a white bowl piled high with plain rice and vegetables, her eyes glancing toward the camera with a guilty, sheepish expression. Fridge light casts cool white across her face and the bowl, long shadows in the dim apartment living room around sage green sofa and woven round rug. No readable text.",
+   "native": true,
+   "line": "半夜了，就喝口水？",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86230101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "She sits cross-legged on the woven round rug, holding a white bowl in one hand and chopsticks in the other, lifting a large bite of rice and vegetables toward her mouth. Her cheeks bulge, eyes roll upward in a caught-in-the-act panic. Warm lamp light from the side, sage green sofa and wooden coffee table nearby, no other person in frame. Static single moment.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same camera position. She raises a white bowl to cover half of her face, eyes peeking above its rim; her other hand holds up a mineral water bottle toward the camera as if to say she is only drinking water. The bowl is empty, no food visible; dim living room with woven round rug, fridge light behind. Static single moment.",
+   "native": true,
+   "line": "我在喝水，真的。",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86230102
+  }
+ ]
+}

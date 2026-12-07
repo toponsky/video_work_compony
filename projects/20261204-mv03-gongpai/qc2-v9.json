@@ -1,0 +1,231 @@
+{
+ "song": "projects/20261204-mv03-gongpai/song-v9.wav",
+ "model": "medium",
+ "hook": "末班车好冷",
+ "lines": [
+  {
+   "section": "verse",
+   "line": "末班车摇晃",
+   "want": "末班车摇晃",
+   "heard": "摩班车摇晃",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "车窗映我脸",
+   "want": "车窗映我脸",
+   "heard": "车窗影我脸",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "街灯排成行",
+   "want": "街灯排成行",
+   "heard": "街灯拍成还",
+   "ratio": 0.6,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "没一盏等我",
+   "want": "没一盏等我",
+   "heard": "没一盏",
+   "ratio": 0.75,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "末班车好冷",
+   "want": "末班车好冷",
+   "heard": "摩班车好冷",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "风往领口钻",
+   "want": "风往领口钻",
+   "heard": "狂领口",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "手插口袋走",
+   "want": "手插口袋走",
+   "heard": "手插口带走",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "明天还要干",
+   "want": "明天还要干",
+   "heard": "明天还要赶",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "加班到十点",
+   "want": "加班到十点",
+   "heard": "加班到十点",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "地铁人挤满",
+   "want": "地铁人挤满",
+   "heard": "地铁人挤满",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "出租屋漏水",
+   "want": "出租屋漏水",
+   "heard": "出走无",
+   "ratio": 0.25,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "verse",
+   "line": "我笑着说行",
+   "want": "我笑着说行",
+   "heard": "窗影我",
+   "ratio": 0.25,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "末班车好冷",
+   "want": "末班车好冷",
+   "heard": "摩班车好冷",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "风往领口钻",
+   "want": "风往领口钻",
+   "heard": "狂领口",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "手插口袋走",
+   "want": "手插口袋走",
+   "heard": "手插口带走",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "明天还要干",
+   "want": "明天还要干",
+   "heard": "明天还要赶",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "冷风吹我脸",
+   "want": "冷风吹我脸",
+   "heard": "冷风吹我脸",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "我不掉眼泪",
+   "want": "我不掉眼泪",
+   "heard": "我脸握不掉眼泪",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "末班车好冷",
+   "want": "末班车好冷",
+   "heard": "摩班车好冷",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "风往领口钻",
+   "want": "风往领口钻",
+   "heard": "狂领口",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "手插口袋走",
+   "want": "手插口袋走",
+   "heard": "手插口带走",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "明天还要干",
+   "want": "明天还要干",
+   "heard": "明天还要赶",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "末班车到站",
+   "want": "末班车到站",
+   "heard": "班车到",
+   "ratio": 0.75,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "明天还照干",
+   "want": "明天还照干",
+   "heard": "明天还",
+   "ratio": 0.75,
+   "thr": 0.55,
+   "pass": true
+  }
+ ],
+ "pass_rate": 0.792,
+ "line_min": 0.55,
+ "hook_min": 0.8,
+ "pass_rate_min": 0.7,
+ "hook_pass": true,
+ "coverage_ok": true,
+ "coverage": "纯填充段 0 个；最后有词到 73.0s / 总长 75.0s",
+ "verdict": "PASS"
+}

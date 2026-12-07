@@ -1,0 +1,63 @@
+{
+ "slug": "20261206-i09-strawberry",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "草莓别洗了再放",
+ "hook_line": "草莓洗了再放？",
+ "reveal_line": "洗过的容易长毛",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "12-06 计划 #3：首镜＝坏结果特写+手部动作+≤7字质问；第2镜必须同框对照（洗过长毛 vs 没洗干爽）；第3镜给做法。证据是物件，不靠画面里的字（2026-12-06 实测：牛奶日期那版 AI 把日期画成乱码，证据读不出来，改题）。",
+ "note": "《生活里的小真相》3 镜，台词 10/13/17 字；第 2 镜证据＝发白长毛的软草莓 vs 干爽红亮草莓同框。H3 原生出声，不 TTS。构图：头到膝、白帆布鞋入画、直立不弯腰不下跪。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds one strawberry up toward the camera between her right thumb and forefinger; the strawberry is dull red, soft and shrivelled, with patches of white fuzzy mould on its surface. Her expression is disgusted, nose wrinkled, eyes on the strawberry. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, several strawberries, bowl of strawberries",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "草莓洗了再放？",
+   "dur": 4.4,
+   "action": "She lifts one mouldy shrivelled strawberry toward the lens between thumb and forefinger, turns it slowly so the white fuzzy patches catch the light, and frowns at the camera.",
+   "camera": "fast push-in from medium-full to the strawberry in her fingers",
+   "seed": 85300101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a white round plate at chest height with two normal-size strawberries lying on it side by side: the left strawberry is dull, soft and partly covered with white fuzzy mould; the right strawberry is glossy, firm and bright red with a fresh green leaf. Her right index finger points at the mouldy strawberry. Her expression is serious, eyebrows raised. The strawberries are the size of real strawberries, about four centimetres. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, giant strawberry, huge fruit, oversized fruit, three strawberries, bowl of strawberries",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "洗过的容易长毛，没洗的还硬。",
+   "dur": 5.4,
+   "action": "She holds the white plate with the two strawberries under the camera, points at the mouldy one with her index finger, presses the firm one with her thumb to show it is still hard, then shakes her head.",
+   "camera": "quick push-in to the plate with the two strawberries, then a short arc around them",
+   "seed": 85300202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She sets a clear plastic box of dry, bright-red strawberries down on a folded white kitchen paper towel on the quartz countertop, then presses the lid closed with both palms; the strawberries inside are dry with no water droplets. Her expression is pleased with a small smile, eyes on the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, water droplets, wet strawberries, two boxes",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "吃之前再洗，装盒里别沾水。下次带你看别的。",
+   "dur": 5.8,
+   "action": "She sets a clear box of dry strawberries on a folded white kitchen paper, presses the lid shut with both palms, wipes her hands on the paper, then nods and smiles at the camera.",
+   "camera": "truck left and push in on the box, then a quick tilt up to her face",
+   "seed": 85300303
+  }
+ ],
+ "asset_status": "READY-2026-12-05：host-a + insight-kitchen"
+}

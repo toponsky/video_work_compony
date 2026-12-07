@@ -1,0 +1,18 @@
+{
+  "slug": "day6-music-006",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day6-music-006/song.wav",
+  "lines": [
+    "火车站的风很大",
+    "我拎着一个旧包",
+    "妈妈在门口等我",
+    "她说你瘦了",
+    "回家的路",
+    "一年只有一次"
+  ],
+  "keywords": [
+    "回家"
+  ],
+  "hook": "回家的路，一年只有一次"
+}

@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""tela 出片装配：拼接 → 1080×1920 → 宋体描边字幕 → 钩子 → AI 角标 → BGM + 音效混音。
+
+用法：
+  python3 scripts/tela_assemble.py --spec content/2026-12-07/c03-midnight-v2.json \
+      --clips content/output/20261207-c03-midnight-v2/clips \
+      --out content/output/20261207-c03-midnight-v2/final.mp4 \
+      --bgm content/output/20261207-c03-midnight-v2/bgm.wav \
+      --sfx "1.2:assets/sfx/sfx-kit/sounds/interface/click-tap-firm.wav:0.7"
+
+口径（与 h3_drama4.py 一致，2026-12-03 字幕口径）：
+  - 字幕按每镜实际片段时长累计计时，一句一条
+  - 开场 1.6 秒钩子（spec.hook）
+  - 左下角常驻「AI 生成」
+  - **必须有 BGM（Owner 2026-12-07 判「没有 BGM 没有音效一点也不搞笑」）**：--bgm 缺省时直接报错，除非 --no-bgm
+  - 口播闪避：BGM 用 sidechaincompress 压在人声下面
+  - 音效按秒点插入（可多条）
+  - 静音成片直接报错退出
+"""
+import argparse, json, os, re, subprocess, sys
+
+AI_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
+
+
+def dur(p):
+    return float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode().strip())
+
+
+def wrap(line, n=16):
+    if len(line) <= n:
+        return line
+    cut = None
+    for i in range(min(len(line), n), max(0, n - 6), -1):
+        if line[i - 1] in "，。！？；：、,.!?;:":
+            cut = i
+            break
+    if cut is None:
+        cut = n
+    head, tail = line[:cut], line[cut:]
+    while len(tail) > n:
+        head2, tail2 = tail[:n], tail[n:]
+        head = head + "\\N" + head2
+        tail = tail2
+    return head + "\\N" + tail
+
+
+def ts(t):
+    h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", required=True)
+    ap.add_argument("--clips", required=True)
+    ap.add_argument("--out", default="")
+    ap.add_argument("--bgm", default="", help="BGM 文件；不给就报错（除非 --no-bgm）")
+    ap.add_argument("--no-bgm", action="store_true")
+    ap.add_argument("--bgm-gain", default="-20dB", help="BGM 基础音量（相对口播），默认 -20dB")
+    ap.add_argument("--sfx", action="append", default=[], help="音效：秒:文件[:增益]，可重复")
+    ap.add_argument("--no-badge", action="store_true")
+    ap.add_argument("--no-subs", action="store_true", help="不烧字幕（Owner 2026-12-07：这条片不要字幕）")
+    ap.add_argument("--no-hook", action="store_true", help="不烧开场钩子字幕")
+    a = ap.parse_args()
+
+    if not a.bgm and not a.no_bgm:
+        sys.exit("缺 --bgm：搞笑片必须有 BGM（2026-12-07 Owner 判「没有 BGM 没有音效」）；"
+                 "确实不要就显式 --no-bgm")
+
+    spec = json.load(open(a.spec, encoding="utf-8"))
+    out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.clips)), "final.mp4")
+    clips = []
+    for i, shot in enumerate(spec["shots"], 1):
+        p = os.path.join(a.clips, f"t{i:02d}.mp4")
+        if not os.path.exists(p):
+            sys.exit(f"缺片段 {p}")
+        clips.append((i, p, shot))
+
+    lst = os.path.join(a.clips, "concat-final.txt")
+    with open(lst, "w") as f:
+        for _, p, _ in clips:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    joined = os.path.join(a.clips, "_joined.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                    "-c:a", "aac", "-b:a", "192k", joined], check=True)
+
+    hdr = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S, Songti SC, 46, &H00FFFFFF, &H00000000, &H00000000, 1, 1, 4, 0, 2, 50, 50, 220, 1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    t = 0.0
+    for i, p, shot in clips:
+        d = dur(p)
+        h3 = (shot.get("h3_prompt") or "").strip()
+        cues = []
+        if h3:
+            # 按 H3 提示词里的时间锚逐句排字幕：At 00:06.000 ... <d>[Chinese] 台词</d>
+            for m in re.finditer(r"At (\d+):(\d+\.\d+).*?<d>\s*\[Chinese\]\s*(.*?)\s*</d>", h3, re.S):
+                cue = int(m.group(1)) * 60 + float(m.group(2))
+                cues.append((cue, m.group(3).strip()))
+        if cues:
+            for j, (c0, text) in enumerate(cues):
+                c1 = cues[j + 1][0] - 0.12 if j + 1 < len(cues) else min(d - 0.1, c0 + len(text) * 0.30 + 0.5)
+                ev.append(f"Dialogue: 0,{ts(t + c0)},{ts(t + c1)},S,,0,0,0,,{wrap(text)}")
+        else:
+            line = (shot.get("line") or "").strip()
+            if line:
+                # 没有 h3_prompt 时间锚时：按句子切分，再按字数比例分配镜内时间
+                parts = [x for x in re.split(r"(?<=[。？！?!])|(?<=…)", line) if x.strip() and x.strip("…")]
+                if len(parts) <= 1:
+                    ev.append(f"Dialogue: 0,{ts(t + 0.05)},{ts(t + d - 0.15)},S,,0,0,0,,{wrap(line)}")
+                else:
+                    total_chars = sum(len(x) for x in parts) or 1
+                    cur = t + 0.05
+                    for k, part in enumerate(parts):
+                        seg = (d - 0.2) * len(part) / total_chars
+                        end = cur + seg - 0.08
+                        ev.append(f"Dialogue: 0,{ts(cur)},{ts(end)},S,,0,0,0,,{wrap(part.strip())}")
+                        cur += seg
+        t += d
+    ass = os.path.join(a.clips, "_subs.ass")
+    open(ass, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
+
+    hook = (spec.get("hook") or "").replace(":", "\\:").replace("'", "")
+    if a.no_subs:
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+    else:
+        vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,ass={ass}"
+    if hook and not a.no_hook:
+        vf += (f",drawtext=fontfile='{AI_FONT}':text='{hook}':fontcolor=white:fontsize=56:"
+               f"bordercolor=black@0.9:borderw=4:x=(w-text_w)/2:y=150:enable='lt(t,1.6)'")
+    if not a.no_badge:
+        vf += (f",drawtext=fontfile='{AI_FONT}':text='AI 生成':fontcolor=white@0.85:fontsize=32:"
+               f"box=1:boxcolor=black@0.45:boxborderw=10:x=40:y=h-80")
+    video = os.path.join(a.clips, "_video.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-vf", vf, "-an",
+                    "-c:v", "libx264", "-crf", "19", "-preset", "medium", video], check=True)
+
+    # ---- 音频：口播 + BGM（闪避）+ 音效 ----
+    total = dur(joined)
+    inputs = ["-i", joined]
+    flt = ["[0:a]aresample=48000,asplit=2[voc][sc]"]
+    mix = ["[voc]"]
+    idx = 1
+    if a.bgm:
+        inputs += ["-stream_loop", "-1", "-i", a.bgm]  # BGM 比成片短就循环，别让后半段静音
+        flt.append(f"[{idx}:a]aresample=48000,apad,atrim=0:{total},volume={a.bgm_gain}[bg0]")
+        flt.append("[bg0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[bg]")
+        mix.append("[bg]")
+        idx += 1
+    for k, spec_sfx in enumerate(a.sfx):
+        parts = spec_sfx.split(":")
+        at = float(parts[0])
+        path = parts[1]
+        gain = parts[2] if len(parts) > 2 else "0.8"
+        if not os.path.exists(path):
+            sys.exit(f"音效不存在 {path}")
+        inputs += ["-i", path]
+        ms = int(at * 1000)
+        flt.append(f"[{idx}:a]aresample=48000,volume={gain},adelay={ms}|{ms}[fx{k}]")
+        mix.append(f"[fx{k}]")
+        idx += 1
+    flt.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0,"
+                              "alimiter=limit=0.95[aout]")
+    mixed = os.path.join(a.clips, "_mixed.m4a")
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
+                   ["-filter_complex", ";".join(flt), "-map", "[aout]",
+                    "-c:a", "aac", "-b:a", "192k", mixed], check=True)
+
+    normalized = os.path.join(a.clips, "_mixed_norm.m4a")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mixed,
+                    "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+                    "-c:a", "aac", "-b:a", "192k", normalized], check=True)
+    mixed = normalized
+
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", mixed,
+                    "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-shortest", "-movflags", "+faststart", out], check=True)
+
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"mean_volume: (-?[0-9.]+) dB", r.stderr or "")
+    mx = re.search(r"max_volume: (-?[0-9.]+) dB", r.stderr or "")
+    if m and float(m.group(1)) < -45:
+        print(f"SILENT_FINAL mean={m.group(1)}dB 检查音轨")
+        sys.exit(3)
+    print(f"done {out} {dur(out):.1f}s mean={m.group(1) if m else '?'}dB max={mx.group(1) if mx else '?'}dB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,43 @@
+{
+  "slug": "day14-comedy-014",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "老板说今年效益不好",
+  "end_hook": "下集：年终奖到账那天",
+  "cta": "",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "老板说，效益不好。",
+    "我说，年终奖还有吗？",
+    "他说，要看长远。",
+    "几年算长远？",
+    "他说，等我退休。"
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon boss sitting behind a desk with a stack of papers, flat 2D",
+      "seed": 20262731
+    },
+    {
+      "prompt": "round-headed white cartoon young employee leaning forward, flat 2D",
+      "seed": 20262732
+    },
+    {
+      "prompt": "round-headed white cartoon boss pointing at a rising chart on the wall, flat 2D",
+      "seed": 20262733
+    },
+    {
+      "prompt": "round-headed white cartoon young employee raising an eyebrow, flat 2D",
+      "seed": 20262734
+    },
+    {
+      "prompt": "round-headed white cartoon boss sipping tea calmly, flat 2D",
+      "seed": 20262735
+    }
+  ],
+  "keywords": [
+    "年终奖",
+    "长远"
+  ]
+}

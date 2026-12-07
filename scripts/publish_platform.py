@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""复用 xhs-flow 的 ego 发布器发到 视频号/抖音/YouTube。
+用法：
+  python3 scripts/publish_platform.py sph --file a.mp4 --title "标题" --desc "描述" [--short 短标题]
+  python3 scripts/publish_platform.py dy  --file a.mp4 --title "标题" --desc "描述"
+  python3 scripts/publish_platform.py yt  --file a.mp4 --title "标题" --desc "描述"
+"""
+import argparse, json, os, subprocess, sys
+
+FLOW = "/Users/yimingliu/Documents/deepseek-harness/default-workspace/xhs-flow"
+EGO = "/Users/yimingliu/.local/bin/ego-browser"
+CFG = {
+  "xhs": {"js": "/Users/yimingliu/视频翻拍公司/scripts/vendor/xhs_publish.js", "job": "job.json", "mark": "XHS_RESULT:"},
+  "sph": {"js": "/Users/yimingliu/视频翻拍公司/scripts/vendor/sph_publish.js", "job": "sph_job.json", "mark": "SPH_RESULT:"},
+  "dy":  {"js": "dy_publish.js",  "job": "dy_job.json",  "mark": "DY_RESULT:"},
+  "yt":  {"js": "yt_publish.js",  "job": "yt_job.json",  "mark": "YT_RESULT:"},
+}
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("platform", choices=CFG)
+    ap.add_argument("--file", required=True)
+    ap.add_argument("--title", required=True)
+    ap.add_argument("--desc", default="")
+    ap.add_argument("--short", default="")
+    ap.add_argument("--timeout", type=int, default=20)
+    ap.add_argument("--profile", default=None, help="ego profile id/name，用于多账号")
+    ap.add_argument("--dry", action="store_true", help="只走到「发表」按钮可用为止，不提交")
+    a = ap.parse_args()
+    c = CFG[a.platform]
+    job = {"file": os.path.abspath(a.file), "title": a.title, "desc": a.desc, "timeout_min": a.timeout}
+    if a.dry:
+        job["dry"] = True
+    if a.platform == "sph":
+        job["short"] = (a.short or a.title)[:16]
+        if a.profile: job["profile"] = a.profile
+    if a.platform == "xhs":
+        job = {"file": os.path.abspath(a.file), "title": a.title, "body": a.desc,
+               "timeout_min": a.timeout, "dry_run": bool(a.dry)}
+    os.makedirs(os.path.join(FLOW, "state"), exist_ok=True)
+    with open(os.path.join(FLOW, "state", c["job"]), "w", encoding="utf-8") as f:
+        json.dump(job, f, ensure_ascii=False)
+    js_path = c["js"] if os.path.isabs(c["js"]) else os.path.join(FLOW, c["js"])
+    script = open(js_path, encoding="utf-8").read()
+    r = subprocess.run([EGO, "nodejs"], input=script, capture_output=True, text=True, timeout=1800)
+    out = (r.stdout or "") + "\n" + (r.stderr or "")
+    res = {}
+    for line in out.splitlines():
+        if line.startswith(c["mark"]):
+            try: res = json.loads(line[len(c["mark"]):])
+            except Exception: pass
+    print(json.dumps(res, ensure_ascii=False)[:600])
+    if not res.get("ok"):
+        print("--- tail ---")
+        print(out[-800:])
+
+if __name__ == "__main__":
+    main()

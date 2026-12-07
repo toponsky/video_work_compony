@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Songti SC,66,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,2,60,60,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.32,Lyric,,0,0,0,,闹钟响了第三遍
+Dialogue: 0,0:00:02.36,0:00:04.68,Lyric,,0,0,0,,按掉再睡五分钟
+Dialogue: 0,0:00:04.68,0:00:07.00,Lyric,,0,0,0,,地铁挤成肉夹馍
+Dialogue: 0,0:00:07.32,0:00:09.72,Lyric,,0,0,0,,包子掉在衬衫上
+Dialogue: 0,0:00:09.72,0:00:11.66,Lyric,,0,0,0,,闹钟别太响
+Dialogue: 0,0:00:11.98,0:00:14.46,Lyric,,0,0,0,,地铁挤成鱼缸
+Dialogue: 0,0:00:14.46,0:00:16.88,Lyric,,0,0,0,,外卖还没上场
+Dialogue: 0,0:00:17.24,0:00:23.80,Lyric,,0,0,0,,会议讲到发慌
+Dialogue: 0,0:00:28.12,0:00:30.52,Lyric,,0,0,0,,中午点麻辣烫
+Dialogue: 0,0:00:30.86,0:00:32.88,Lyric,,0,0,0,,骑手还在路上
+Dialogue: 0,0:00:32.88,0:00:34.94,Lyric,,0,0,0,,工资条少一张
+Dialogue: 0,0:00:35.02,0:00:37.74,Lyric,,0,0,0,,咖啡续上不慌
+Dialogue: 0,0:00:37.74,0:00:39.64,Lyric,,0,0,0,,闹钟别太响
+Dialogue: 0,0:00:39.94,0:00:42.32,Lyric,,0,0,0,,地铁挤成鱼缸
+Dialogue: 0,0:00:42.32,0:00:44.80,Lyric,,0,0,0,,外卖还没上场
+Dialogue: 0,0:00:45.16,0:00:47.10,Lyric,,0,0,0,,会议讲到发慌
+Dialogue: 0,0:00:47.10,0:00:49.46,Lyric,,0,0,0,,被子缠住不放
+Dialogue: 0,0:00:49.84,0:00:51.80,Lyric,,0,0,0,,枕头说再躺躺
+Dialogue: 0,0:00:51.80,0:00:54.18,Lyric,,0,0,0,,房租短信一响
+Dialogue: 0,0:00:54.44,0:00:58.18,Lyric,,0,0,0,,只好掀被起床
+Dialogue: 0,0:00:58.18,0:01:05.08,Lyric,,0,0,0,,下班先去吃炸鸡
+Dialogue: 0,0:01:05.08,0:01:08.02,Lyric,,0,0,0,,周一再战打卡机

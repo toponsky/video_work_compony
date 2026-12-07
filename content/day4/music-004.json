@@ -1,0 +1,8 @@
+{
+  "slug": "day4-music-004",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day4-music-004/song.wav",
+  "lines": ["城市很大","我只有一张床","地铁很挤","我只有一个站","我把名字写在租房合同上","好像就有了家"],
+  "keywords": ["家"]
+}

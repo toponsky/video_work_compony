@@ -1,0 +1,63 @@
+{
+ "slug": "20261207-c01-diet-v2",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "hook_line": "减肥第一天，先称一称？",
+ "reveal_line": "拖鞋也算重量",
+ "end_hook": "那再来一口",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "12-07 生产清单 slot2（P0）：30–45 秒，8 镜 × 5 秒；早称 → 立 flag → 只吃生菜 → 火锅一口 → 回家再一口 → 晚称涨了 → 怪拖鞋 → 回冰箱再来一口。｜v2 改 3 镜 × 13.5s，合并台词，减少切点与空转",
+ "note": "《减肥第一天》v2：3 镜一镜到底 × 13.5 秒。**首帧 / 尾帧 / 视频动作三套提示词分开写**（Owner 2026-12-07 指出：把「然后转身去冰箱」写进首帧提示词，图模型会画成两个人）。首帧=一个静止瞬间，尾帧=结束瞬间，action=两者之间的动作；H3 用 --last 走首尾帧。秤屏要求过曝不可读（AI 画数字必错）。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot, camera static at chest height: the woman stands barefoot on the digital bathroom scale, body facing the lens, one index finger raised beside her face with a stern look. Behind her: sage green sofa, round jute rug, TV console; the small silver refrigerator stands closed in the open kitchenette on the right. Exactly one person. The scale display is blown out, no legible digits. Soft warm daylight from the sheer-curtained window.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, croaching, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium shot, same room and same camera position: the woman now holds a clear plastic box of lettuce in both hands at chest height, looking at it with a determined face. The small silver refrigerator on the right is now open. Exactly one person, no second body. The scale is out of frame. Blown-out light, no legible text.",
+   "native": true,
+   "line": "减肥第一天，先称一称。目标五十，从今天开始。早饭，就吃这个。",
+   "dur": 13.5,
+   "action": "She lowers her raised finger, turns her torso toward the refrigerator on the right, pulls the door open with one hand and takes out a clear plastic box of lettuce, then turns back to face the camera holding the box.",
+   "camera": "handheld micro-move, camera holds position",
+   "seed": 86200201
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Close-up, camera static: the woman sits cross-legged on the round jute rug, chopsticks lifting one piece of lettuce toward her open mouth, eyes on the camera with a guilty look. A clear plastic box of lettuce sits on the rug beside her. Exactly one person, no scale in frame.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, croaching, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Close-up, same camera position and same seated pose: her cheeks are puffed out with food, her lips are CLOSED and clearly visible, she looks at the lens with wide guilty eyes and raises one open palm toward the camera in a 'it doesn't count' gesture. No leaf covers her mouth or face; nothing in front of her lips. Soft window light, shallow depth of field. Exactly one person.",
+   "native": true,
+   "line": "就吃一口，真的。这一口，不算。",
+   "dur": 13.5,
+   "action": "She chews, swallows, then picks up a much larger piece of lettuce with the chopsticks and stuffs it into her mouth, then raises one palm toward the camera to wave it off.",
+   "camera": "handheld micro-drift",
+   "seed": 86200202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Waist-up medium shot, camera static: the woman stands barefoot, both white slippers held together in one hand at waist height, her other hand open in disbelief; she stares down and to the side with a stunned, betrayed expression, mouth open. Sage green sofa and round jute rug softly blurred behind her, warm lamp light, dim room. The bathroom scale is completely out of frame. Exactly one person, exactly two slippers in her hand, her feet bare.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, croaching, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Waist-up medium shot, same camera position: the woman shrugs with both shoulders, the two white slippers still held in one hand, now looking straight into the lens with a relieved smirk. Sage green sofa and jute rug blurred behind, warm lamp light. Scale out of frame. Exactly one person.",
+   "native": true,
+   "line": "这秤坏了吧？拖鞋也算重量？那我就放心了。那再来一口。",
+   "dur": 13.5,
+   "action": "She looks down at her hand, lifts the two slippers slightly, tilts her head, then shrugs with a relieved smirk and gives a small nod at the camera.",
+   "camera": "handheld micro-move",
+   "seed": 86200203
+  }
+ ],
+ "asset_status": "READY-2026-12-07：comedy-diet（s2 锚点）+ s1/s2/s3/s4 锚点"
+}

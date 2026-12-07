@@ -1,0 +1,62 @@
+{
+ "slug": "day17-b15-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆说我偷了她的金镯子",
+ "end_hook": "关注看下集：镯子去哪了",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "我抽屉里的镯子，没了",
+ "reveal_line": "在你自己的兜里",
+ "source_structure": "pulse 2026-11-29 剧情·抖音 rank4《告别，亦是新生》「亲密的人背后另有图谋 → 当场掏出证据推翻」：先被冤枉、后证据反转、最后把东西收走",
+ "second_beat": "第 2 镜的新东西是「婆婆自己的外套口袋」：镯子在她兜里，冤枉当场被推翻，不是第 1 镜质问的重复",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing bent over the wooden coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she yanks the coffee-table drawer open with one hand and bangs an empty plain red velvet jewellery box, no label or writing, down on the table top with the other, mouth open mid-accusation, jaw hard. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. No other person in frame. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我抽屉里的镯子，没了。",
+   "action": "She yanks the drawer open, scoops out the empty red jewellery box and bangs it down on the table top.",
+   "camera": "Camera pushes in on the jewellery box on the table, keeping her full body in frame, no extreme close-up.",
+   "seed": 77100201
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor beside the sofa in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she snatches an olive-green jacket off the back of the wooden chair and pulls a small red cloth pouch out of its pocket, holding it up at chest height and staring straight at the camera. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy the grey studio background. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, only hand, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "在你自己的兜里。",
+   "action": "She snatches the olive-green jacket off the chair back, yanks the red cloth pouch out of the pocket and slaps it on the table.",
+   "camera": "Camera holds a static full-body medium shot and arcs slightly right, no push in, no zoom, both legs and feet stay in frame.",
+   "seed": 77100202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prop": "assets/characters/woman.png",
+    "prompt": "Place the older woman from image2 and the young woman from image3 together in the living room from image1: the older woman on the left reaching out over the coffee table for a small plain red cloth pouch, the young woman on the right already holding the pouch close to her body, both women framed from head to knees with both women's legs and feet clearly visible. The older woman keeps her olive-green collared polo shirt, dark grey trousers and short grey-streaked hair exactly as image2, do not change her clothes. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image3. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这冤枉，你自己收着。",
+   "action": "The younger woman pulls the pouch out of the older woman's reach and drops it into her own jacket pocket, then walks toward the hallway; the older woman's outstretched hand closes on empty air.",
+   "camera": "Camera trucks left and follows her step toward the hallway, staying wide enough to keep both women and their feet in frame.",
+   "two_shot": true,
+   "drive_note": "Only the younger woman on the right speaks, her lips move naturally; the older woman on the left stays silent with her lips completely closed and her hand frozen in the air.",
+   "seed": 77100203
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

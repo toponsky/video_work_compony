@@ -1,0 +1,61 @@
+{
+ "slug": "day21-w01-email-proof",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "邮件反击 这锅我不背",
+ "hook_line": "项目延期，凭什么让你一个人背锅？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "您上周的邮件写着先做A项目",
+ "cta_line": "",
+ "last_shot_type": "反击",
+ "bgm_tags": "tense strings, restrained, building, no drums",
+ "volc_prompt": "竖屏 9:16，写实职场短剧，同一间开放式办公室：白色办公桌、黑色显示器、绿植、玻璃隔断、浅色百叶窗透进冷白光、灰色地毯。全程不换房间。\n小林 = 28 岁中国女性，齐耳短发，白衬衫，深灰西裤，黑色高跟鞋，年轻女声。\n主管 = 45 岁中国男性，短发，藏青Polo，深色西裤，黑皮鞋，中年男声。\n0-3秒：小林站在自己工位旁，正面朝镜头，一手拿打印纸，抬眼看镜头，压着火，用中文说：“项目延期，凭什么让你一个人背锅？”\n3-8秒：主管走到工位前，把一叠文件拍在桌上，手指点着她，下巴抬起，严厉，用中文说：“文件都签了，责任就在你，写个检讨。”\n8-15秒：快推到桌面靠镜头一侧，小林把一张打印邮件纸拍在桌上，纸右上角有红笔圈出的时间戳；她另一只手把笔记本屏幕转向镜头，食指指着红圈，冷静直视镜头，用中文说：“您上周的邮件写着先做A项目，时间戳在这。下次带你看别的。” 最后停在红圈时间戳特写。\n两人音色必须明显不同。不要字幕、不要水印、不要多余的人、不要换房间。",
+ "source_structure": "沿用 2026-12-03 work-1 的「主管甩锅 → 下属亮邮件时间戳」骨架；把证据从模糊手机屏改成桌面打印件红圈时间戳，解决上一版「邮件屏偏糊」",
+ "second_beat": "第 2 镜不是重复指责，而是把责任钉死（文件都签了）——第 3 镜的时间戳才构成反击",
+ "note": "2026-12-03 01:00 批次，职场对照线。work-woman（小林）+ boss（张总）+ office-v2；音色沿用已审定的 woman-tight / boss-tight（剧情对白，不是旁白）。第 3 镜证据＝桌面打印邮件右上角红圈时间戳 + 笔记本屏幕。台词 17/17/28 字，估 ≈14.5s。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "medium-full shot from head to knees, two feet flat on floor, black high heels. Keep the character's face, hair and outfit exactly as image2. She stands beside her own workstation, facing camera, holding a printed paper in one hand, raising her eyes to camera with restrained anger, about to question. Office locked to image1: white desk, black monitor, green plant, glass partition, light-colored venetian blinds, cold white light through blinds, desk in foreground. No grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "项目延期，凭什么让你一个人背锅？",
+   "action": "She holds a printed paper in one hand, raises her eyes to the camera, and speaks with restrained anger, keeping her stance upright and both feet flat on the floor.",
+   "camera": "fast push-in",
+   "seed": 82120101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "medium-full shot from head to knees, two feet flat on floor, black leather shoes. A 45-year-old male supervisor stands in front of her desk, alone in frame, slamming a stack of papers onto the desk, then pointing his index finger at the camera/off-camera, chin raised, stern expression. Office locked to image1: white desk, black monitor, green plant, glass partition, light-colored venetian blinds, cold white light through blinds, desk in foreground. No grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/boss-tight.wav",
+   "line": "文件都签了，责任就在你，写个检讨。",
+   "action": "He slams the stack of papers onto the desk, points his index finger at her, and raises his chin sharply, maintaining an upright posture with both feet planted.",
+   "camera": "truck right and push in",
+   "seed": 82120202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "medium-full shot from head to knees, two feet flat on floor, black high heels. Keep the character's face, hair and outfit exactly as image2. She slaps a printed email paper onto the desk near the camera side, occupying the lower third of the frame, with a red circle around a timestamp clearly visible and legible in the upper right corner of the paper. Her other hand rotates the laptop screen toward the camera, index finger pointing at the red circle. She looks calmly directly into the camera. Office locked to image1: white desk, black monitor, green plant, glass partition, light-colored venetian blinds, cold white light through blinds, desk in foreground. No grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "您上周的邮件写着先做A项目，时间戳在这。下次带你看别的。",
+   "action": "She slaps the printed email paper onto the desk near the camera, rotates the laptop screen toward the camera, and points her index finger at the red-circled timestamp, then holds the pose.",
+   "camera": "arc left and push in on the red-circled timestamp",
+   "seed": 82120303
+  }
+ ],
+ "asset_status": "READY-2026-12-03：work-woman/boss/office-v2 + 已审定音色"
+}

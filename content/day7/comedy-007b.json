@@ -1,0 +1,23 @@
+{
+  "slug": "day7-comedy-007b",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "老板让我加班，我说好",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "老板说，今晚加个班。",
+    "我说，好。",
+    "他说，你不问问为什么？",
+    "我说，问了也是加班。",
+    "他沉默了三秒，说，你明天不用来了。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon boss pointing at a clock, flat 2D", "seed": 20261711},
+    {"prompt": "round-headed white cartoon employee nodding calmly, flat 2D", "seed": 20261712},
+    {"prompt": "round-headed white cartoon boss raising an eyebrow, flat 2D", "seed": 20261713},
+    {"prompt": "round-headed white cartoon employee with a blank expression, flat 2D", "seed": 20261714},
+    {"prompt": "round-headed white cartoon boss facepalming at a desk, flat 2D", "seed": 20261715}
+  ],
+  "keywords": ["加班","不用来了"]
+}

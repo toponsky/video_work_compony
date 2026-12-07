@@ -1,0 +1,41 @@
+{
+  "slug": "day6-news-006",
+  "type": "news",
+  "badge": "热点解读",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold geometric shapes, accent red and slate, no text, vertical composition",
+  "lines": [
+    "为什么你总是存不下钱。",
+    "不是赚得少。",
+    "是每一笔都看起来不多。",
+    "奶茶、外卖、会员。",
+    "加起来，就是一个月房租。"
+  ],
+  "scenes": [
+    {
+      "prompt": "a wallet with a small hole and coins slipping out, flat 2D editorial",
+      "seed": 20261611
+    },
+    {
+      "prompt": "three small floating items: a cup, a takeout box, a play button, flat 2D",
+      "seed": 20261612
+    },
+    {
+      "prompt": "a receipt curling into a long strip, flat 2D",
+      "seed": 20261613
+    },
+    {
+      "prompt": "coins stacking into a small house shape, flat 2D",
+      "seed": 20261614
+    },
+    {
+      "prompt": "an empty fridge and a phone with a subscription icon, flat 2D",
+      "seed": 20261615
+    }
+  ],
+  "keywords": [
+    "存不下钱",
+    "房租"
+  ],
+  "hook": "每一笔都不多，加起来就是房租"
+}

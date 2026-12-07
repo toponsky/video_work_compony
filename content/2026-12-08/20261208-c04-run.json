@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c04-run",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "早起跑步",
+ "hook_line": "六点，跑五公里？",
+ "reveal_line": "睡眠也是运动",
+ "end_hook": "睡眠也是运动",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "《今天又没做到》第 un 集：2 镜，立 flag → 破功+甩锅；总 16.2s",
+ "note": "首帧/尾帧/动作三套提示词分开写；单人、无文字、无数字；tela 原生口播。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, small apartment living room in morning. A young woman sits upright on a sage green sofa, legs bent with feet on a round woven rug. One hand is raised in a determined fist, the other pushes off a blanket. A smartphone with a glowing screen lies on a wooden coffee table in front, its contents not readable. Bright soft morning light enters from the right. TV cabinet behind, small refrigerator far right. Composition centers the woman and coffee table.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same framing. The same young woman has one hand pressing the smartphone screen on the wooden coffee table, the other hand gripping a blanket. Her body leans back toward the sofa, eyes squinting. Bright morning light unchanged. Wooden coffee table, TV cabinet, small refrigerator remain in place. Composition centers the woman and sofa.",
+   "native": true,
+   "line": "六点，跑五公里？",
+   "dur": 7.8,
+   "action": "She reaches out, presses the smartphone screen, pulls a blanket over herself, and falls backward onto the sofa.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220317
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, same living room. A young woman lies back against a sage green sofa, a blanket pulled up to her chest, both hands resting on the blanket, eyes closed, head turned to one side. Bright morning light falls across the round woven rug. A wooden coffee table with a smartphone nearby, TV cabinet, and small refrigerator are visible in the background. Composition centers the woman.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same framing. The same young woman remains lying on the sage green sofa under the blanket, mouth slightly open, one hand raised a little as if making a point, eyes still closed. Bright morning light unchanged. Wooden coffee table, TV cabinet, small refrigerator remain. Composition centers the woman.",
+   "native": true,
+   "line": "睡眠也是运动。",
+   "dur": 8.4,
+   "action": "She shifts under the blanket, raises one hand in a lazy gesture, and mumbles with eyes closed.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220318
+  }
+ ]
+}

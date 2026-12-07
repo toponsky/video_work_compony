@@ -1,0 +1,47 @@
+{
+ "day": "2026-12-02",
+ "platform": "sph",
+ "note": "01:00 夜间批次（lead）：2 婆媳 + 1 职场；12 秒档单变量 = a12 12.7s；火山版因 Ark 欠费未出（403 AccountOverdueError）；07:00 补长篇 day19-l-bracelet-drama 进 slot4（21:00 备用位）",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day19-b19-drama",
+   "file": "content/output/day19-b19-drama/final.mp4",
+   "title": "婆婆把我婚纱照摘了",
+   "desc": "妈，我墙上那张婚纱照，你怎么给摘了？ 那面墙要挂你小叔子的，你的我收柜子了。 相框背面写着我们结婚的日子。下集，这面墙归谁？关注看下集。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-02T09:01:17+00:00"
+  },
+  {
+   "slot": 2,
+   "slug": "day19-w19-work",
+   "file": "content/output/day19-w19-work/final.mp4",
+   "title": "主管扣了我加班费",
+   "desc": "王主管，我周六加的那天班，考勤上怎么没有？ 流程没走完，报不上去。你先回去等着。 审批单上，你签的是同意。下集，这笔钱谁补？关注看下集。 本视频由 AI 生成。#职场 #打工人 #反转 #共鸣",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-02T12:31:07+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day19-a12-yasuiqian-drama",
+   "file": "content/output/day19-a12-yasuiqian-drama/final.mp4",
+   "title": "婆婆把孙子的压岁钱给了小叔子",
+   "desc": "妈，压岁钱呢？ 差两万彩礼，我拿了。 那是我攒了一年的钱。关注看下集。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "cancelled",
+   "platform": "sph",
+   "note": "｜婆媳线停线，取消"
+  },
+  {
+   "slot": 4,
+   "slug": "day19-l-bracelet-drama",
+   "file": "content/output/day19-l-bracelet-drama/final.mp4",
+   "title": "婆婆把我妈给的镯子换成了假的",
+   "desc": "妈，这镯子怎么变轻了？ 戴着磨的，金子都这样。 内壁上，没有我的名字。 名字不算，东西是我们家的。 上周金店，你换的两只。 钱给你小叔子交彩礼了。 两张当票，你那只也在。下集：假的还给谁？关注看下集。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "cancelled",
+   "platform": "sph",
+   "note": "｜婆媳线停线，取消"
+  }
+ ]
+}

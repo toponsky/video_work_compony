@@ -1,0 +1,62 @@
+{
+ "slug": "lab-claude",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆翻我包，我早拍了照",
+ "end_hook": "下集：她当晚把这事告诉了儿子",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "analysis": {
+  "structure": "儿媳先发难质问，婆婆用“一家人”的道德话术防守；儿媳亮出证据后，婆婆干脆承认、反守为攻；儿媳不吵不辩，直接把钱拿回来，用动作收住。",
+  "beat_map": "儿媳发难，抛出事件 / 婆婆用亲情话术把质问说成小气 / 儿媳亮证据，堵死抵赖 / 婆婆反转：不赖账，摆出“拿了又怎样”的强势 / 儿媳不接情绪，用拿回钱、合上钱包、转身完成收口",
+  "what_i_changed": "场景从客厅换到玄关，更像“刚进门就发现被翻包”的即时冲突，空间也更窄、更压迫。证据从“我数过”换成手机里“拍过照”，画面上能直接亮给对方看。收口从“收走钱包”改成从婆婆手里抽回钞票、塞进钱包、合上，动作更完整，也给下集留了钩子。台词压到 25 字，按 0.48 秒/字计 12.0 秒，加停顿 1.0 秒，共 13.0 秒，留出余量，避免触发强制加速。"
+ },
+ "take": {
+  "scene": "assets/scenes/doorway-v2.png",
+  "chars": [
+   "assets/characters/woman.png",
+   "assets/characters/mother.png"
+  ],
+  "seed": 73000101,
+  "denoise": 0.85,
+  "prompt": "Vertical 9:16 medium two-shot in a narrow old Chinese apartment entryway, with a wooden shoe rack, slippers on the floor and a closed steel security door in the background. A young Chinese woman stands on the left in three-quarter profile facing right; she is tense, with an open black handbag hanging on her left forearm and a black wallet in her left hand. An elderly Chinese woman stands on the right in three-quarter profile facing left, arms at her sides, chin slightly raised. They face each other about one arm's length apart beside the shoe rack, both framed from the knees up. Warm corridor light falls from the right, mixing with dim indoor ambient light; the shadows are soft and the mood is realistic and cinematic. Identity lock: the young woman keeps the same face, a short black bob haircut, a white crew-neck short-sleeve T-shirt and black trousers throughout. The elderly woman keeps the same face, short grey-white hair, an olive-green short-sleeve polo shirt and dark grey trousers throughout. No outfit or hairstyle changes.",
+  "neg": "extra people, third person, crowd, face swap, identity change, changing hairstyle, changing clothes, amputated limbs, missing arms, cropped hands, deformed hands, extra fingers, fused fingers, text, subtitles, watermark, logo, blurry face, distorted face, cartoon, anime, camera shake, handheld",
+  "action": "The young woman lifts the black wallet from her open handbag and flips it open toward the elderly woman. The elderly woman folds her arms across her chest. The young woman takes a smartphone from her trouser pocket with her right hand and holds the screen out toward the elderly woman's face. The elderly woman uncrosses her arms, pulls a folded stack of banknotes from her trouser pocket and holds it out in front of her chest. The young woman plucks the banknotes from her fingers, slides them into the wallet, snaps the wallet shut, drops it into the handbag and turns her body toward the security door.",
+  "camera": "Static locked-off tripod medium two-shot with a very slow, steady push-in over the whole take.",
+  "two_shot": true,
+  "drive_note": "Line 1: the young woman (left) speaks while the elderly woman keeps her mouth closed. Line 2: the elderly woman (right) speaks while the young woman keeps her mouth closed. Line 3: the young woman speaks while holding up the phone; the elderly woman keeps her mouth closed. Line 4: the elderly woman speaks while holding out the banknotes; the young woman keeps her mouth closed. Line 5: the young woman speaks while sliding the money into the wallet and turning toward the door; the elderly woman keeps her mouth closed. Only one mouth moves at a time; whoever is not speaking keeps her lips still.",
+  "est_seconds": 13.0,
+  "lines": [
+   {
+    "line": "翻我包了？",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.2
+   },
+   {
+    "line": "一家人还记账",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.2
+   },
+   {
+    "line": "少三百，拍过照",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.25
+   },
+   {
+    "line": "拿了又怎样",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.2
+   },
+   {
+    "line": "收回来了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.15
+   }
+  ]
+ }
+}

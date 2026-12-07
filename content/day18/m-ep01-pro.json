@@ -1,0 +1,234 @@
+{
+ "title": "赤金缠丝镯案",
+ "logline": "雪夜被冤偷镯，沈知微反揭继母夺母遗物，牵出亡母死因疑云。",
+ "reveal_line": "这镯子内圈，刻着我娘的名字。",
+ "cta_line": "关注看下集",
+ "characters": {
+  "zhiwei": {
+   "name": "沈知微",
+   "anchor": "oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi (straight-front open jacket, narrow sleeves) in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles"
+  },
+  "liushi": {
+   "name": "柳氏",
+   "anchor": "round face, thin arched eyebrows, tight smile, glossy black hair in an elaborate bun with many gold pins, deep magenta brocade jacket with gold-woven pattern, gold nail guards"
+  },
+  "zhirou": {
+   "name": "沈知柔",
+   "anchor": "oval face tapering to a pointed chin, bright almond eyes, pouty expression, hair in twin loops with silk flowers, lotus-pink ruqun dress, a twisted gold bangle on her right wrist"
+  },
+  "shenfu": {
+   "name": "沈父",
+   "anchor": "thin face, short grey-streaked beard, dark blue official robe, SEEN ONLY IN PROFILE OR FROM BEHIND"
+  }
+ },
+ "scenes": {
+  "gate": {
+   "anchor": "the stone steps and vermilion gate of a Song-dynasty official residence at night, falling snow, two paper lanterns glowing warm orange, dark wooden plaque with gold characters, wet stone paving"
+  },
+  "hall": {
+   "anchor": "a Song-dynasty reception hall, dark red lacquered pillars, long rosewood table with a celadon tea set, embroidered screens, warm candlelight and cold daylight from a latticed window"
+  }
+ },
+ "shots": [
+  {
+   "i": 1,
+   "scene": "hall",
+   "who": "null",
+   "sec": 10,
+   "cn": "特写：赤金缠丝镯放在桌上，烛光下",
+   "line": "",
+   "subject": "close-up of a twisted gold bangle on a rosewood table, celadon tea set blurred in background, warm candlelight casting golden highlights on the bangle",
+   "camera": "slow push-in"
+  },
+  {
+   "i": 2,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 11,
+   "cn": "中景：柳氏指着镯子，冷笑看知微",
+   "line": "这镯子，是你偷的吧？",
+   "subject": "medium shot of Liu Shi pointing at the twisted gold bangle on the table, deep magenta brocade jacket with gold-woven pattern, tight smile, many gold pins in hair, warm candlelight from side",
+   "camera": "static"
+  },
+  {
+   "i": 3,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "近景：沈知微目光平静，摇头",
+   "line": "不是我。",
+   "subject": "close-up of Shen Zhiwei shaking her head, oval face, cold calm gaze, tiny dark mole under left eye, black hair in low bun with single thin silver hairpin, dai-blue beizi over white cross-collar inner robe, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 4,
+   "scene": "hall",
+   "who": "zhirou",
+   "sec": 13,
+   "cn": "近景：沈知柔抬起右手腕，没有镯子，眼泪在眼眶",
+   "line": "姐姐，你为何拿我的镯子？",
+   "subject": "close-up of Shen Zhirou's right wrist without the bangle, she raises her hand, bright almond eyes, pouty expression, twin loops with silk flowers, lotus-pink ruqun dress, twisted gold bangle absent, warm candlelight",
+   "camera": "slight tilt down to wrist"
+  },
+  {
+   "i": 5,
+   "scene": "hall",
+   "who": "shenfu",
+   "sec": 10,
+   "cn": "中景：沈父背对镜头，右手拍桌",
+   "line": "知微，还不认错？",
+   "subject": "medium shot from behind of Shen father, thin frame, dark blue official robe, short grey-streaked beard visible in profile, hand slamming the rosewood table, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 6,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "近景：知微拿起镯子，仔细看内圈",
+   "line": "",
+   "subject": "close-up of Shen Zhiwei's hand picking up the twisted gold bangle, examining the inner surface, she wears a dai-blue beizi sleeve, warm candlelight catching the engraving",
+   "camera": "slow pan following the hand movement"
+  },
+  {
+   "i": 7,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 11,
+   "cn": "中景：柳氏伸手要抢，表情慌乱",
+   "line": "你干什么？放下！",
+   "subject": "medium shot of Liu Shi reaching out to grab the bangle, deep magenta sleeve, gold nail guards, alarmed expression, warm candlelight",
+   "camera": "quick dolly in"
+  },
+  {
+   "i": 8,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "近景：知微举起镯子，内圈反光",
+   "line": "这内圈有字。",
+   "subject": "close-up of Shen Zhiwei holding the twisted gold bangle up, inner ring catching light, engraving visible, she wears dai-blue beizi, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 9,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 9,
+   "cn": "特写：柳氏脸色苍白，嘴唇颤抖",
+   "line": "不可能……",
+   "subject": "extreme close-up of Liu Shi's face turning pale, thin arched eyebrows, gold hairpins trembling, lips quivering, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 10,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "近景：知微直视柳氏，声音冰冷",
+   "line": "这镯子内圈，刻着我娘的名字。",
+   "subject": "close-up of Shen Zhiwei, cold calm gaze, tiny mole under left eye, low bun with silver hairpin, dai-blue beizi, holding the bangle, speaking with quiet intensity, warm candlelight",
+   "camera": "slight push-in"
+  },
+  {
+   "i": 11,
+   "scene": "hall",
+   "who": "zhirou",
+   "sec": 10,
+   "cn": "近景：知柔看向柳氏，表情困惑",
+   "line": "娘，这是怎么回事？",
+   "subject": "close-up of Shen Zhirou looking at Liu Shi in shock, bright almond eyes wide, silk flowers in hair, lotus-pink dress, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 12,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 11,
+   "cn": "中景：柳氏强装镇定，挤出一丝笑",
+   "line": "这……这是你娘的遗物？",
+   "subject": "medium shot of Liu Shi forcing a tight smile, deep magenta jacket, gold nail guards, hands twisting a handkerchief, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 13,
+   "scene": "hall",
+   "who": "shenfu",
+   "sec": 10,
+   "cn": "中景：沈父侧脸，眼神锐利，看向柳氏",
+   "line": "柳氏，你解释清楚。",
+   "subject": "medium shot of Shen father in profile, grey-streaked beard, dark blue official robe, stern expression, looking toward Liu Shi, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 14,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "近景：知微将镯子放回桌上，冷笑",
+   "line": "我娘死得不明不白。",
+   "subject": "close-up of Shen Zhiwei placing the twisted gold bangle back on the table, cold smile on her face, warm candlelight highlighting her features",
+   "camera": "slow tilt down to the bangle"
+  },
+  {
+   "i": 15,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 10,
+   "cn": "特写：柳氏眼神躲闪，手捏帕子",
+   "line": "你胡说什么！",
+   "subject": "extreme close-up of Liu Shi's eyes darting away, hands clutching a handkerchief, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 16,
+   "scene": "hall",
+   "who": "zhirou",
+   "sec": 12,
+   "cn": "中景：知柔跪下，哭着拉柳氏衣角",
+   "line": "娘，我什么都不知道……",
+   "subject": "medium shot of Shen Zhirou crying, kneeling and pulling Liu Shi's skirt, lotus-pink dress, silk flowers in hair, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 17,
+   "scene": "hall",
+   "who": "shenfu",
+   "sec": 11,
+   "cn": "中景：沈父背对镜头，手指向厅门外",
+   "line": "都给我出去！",
+   "subject": "medium shot from behind of Shen father pointing to the door, dark blue official robe, warm candlelight",
+   "camera": "static"
+  },
+  {
+   "i": 18,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "全景：知微站在石阶上，回望府门，雪落下",
+   "line": "",
+   "subject": "full shot of Shen Zhiwei standing on stone steps outside the vermilion gate, looking back, falling snow, two paper lanterns glowing warm orange, she wears dai-blue beizi, wet stone paving",
+   "camera": "slow crane up"
+  },
+  {
+   "i": 19,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "近景：知微抬头看灯笼，眼中含泪但坚定",
+   "line": "我娘的死，没那么简单。",
+   "subject": "close-up of Shen Zhiwei looking up at paper lanterns, tears in her eyes but determined, snow falling, warm orange light from lanterns on her face",
+   "camera": "static"
+  },
+  {
+   "i": 20,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "全景：知微转身离去，雪地留下脚印，镜头缓缓拉远",
+   "line": "关注看下集",
+   "subject": "full shot of Shen Zhiwei walking away into the snow, footprints behind, vermilion gate and paper lanterns in background, falling snow, cold blue night",
+   "camera": "slow pull back"
+  }
+ ]
+}

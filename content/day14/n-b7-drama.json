@@ -1,0 +1,52 @@
+{
+ "slug": "day14-b7-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆当着我妈的面催生",
+ "end_hook": "第 2 集：她做了什么？",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/characters/woman.png",
+    "char": "assets/scenes/living-room.png",
+    "prompt": "Close-up of the woman from image1 standing in the living room from image2, facing the camera, chest-up framing, chin lifted, lips pressed. Keep her face, eyebrows, skin tone, dark ponytail and white t-shirt exactly as image1. Behind her the wooden cabinet and the warm window light of image2, softly out of focus. Do not copy image1's grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，当着我妈的面说这个，合适吗？",
+   "action": "She lifts her chin, glances off-frame toward the kitchen, then looks into the camera and speaks with a tight jaw.",
+   "camera": "Camera slowly pushes in.",
+   "seed": 73000031
+  },
+  {
+   "compose": {
+    "scene": "assets/characters/mother.png",
+    "char": "assets/scenes/kitchen.png",
+    "prompt": "Medium close-up of the older woman from image1 standing at the kitchen counter in image2, turned toward the camera, hands below the frame. Keep her face, deep nasolabial folds, grey-streaked short hair and olive-green polo shirt exactly as image1. The kitchen tiles, wooden cabinets and kettle stay exactly as image2, warm daylight. Do not copy image1's grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, younger face, smooth skin, different room, dark, blue cast, extra people, deformed hands, extra fingers, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "三年了，肚子没动静。",
+   "action": "She turns her head from the counter toward the camera, leans forward slightly, and speaks flatly with a dismissive look.",
+   "camera": "Camera slowly pushes in.",
+   "seed": 73000032
+  },
+  {
+   "compose": {
+    "scene": "assets/characters/woman.png",
+    "char": "assets/scenes/living-room.png",
+    "prompt": "Tight close-up of the woman from image1 in the living room from image2, facing the camera, jaw set, eyes steady. Keep her face, eyebrows, skin tone and ponytail exactly as image1. The warm room behind her is heavily blurred. Do not copy image1's grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, deformed hands, extra fingers, tears, dark, blue cast, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那您儿子呢，查过没有？",
+   "action": "She takes one small step toward the camera, stops, and speaks quietly with her eyes fixed on the lens.",
+   "camera": "Camera slowly pushes in.",
+   "seed": 73000033
+  }
+ ]
+}

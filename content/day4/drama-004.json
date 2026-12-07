@@ -1,0 +1,21 @@
+{
+  "slug": "day4-drama-004",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "lines": [
+    {"text":"下一个。","voice":"zh-CN-YunxiNeural"},
+    {"text":"你好，我来面试。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"……好久不见。","voice":"zh-CN-YunxiNeural"},
+    {"text":"简历上写着，你已婚。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"是，三年前离的。","voice":"zh-CN-YunxiNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon interviewer behind a desk with papers, flat 2D", "seed": 20261421},
+    {"prompt": "round-headed white cartoon woman entering an office door, flat 2D", "seed": 20261422},
+    {"prompt": "two round-headed white cartoon characters staring at each other in silence, flat 2D", "seed": 20261423},
+    {"prompt": "round-headed white cartoon woman holding a resume, flat 2D", "seed": 20261424},
+    {"prompt": "round-headed white cartoon man looking down at the desk, flat 2D", "seed": 20261425}
+  ],
+  "keywords": ["面试","好久不见"]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "test-candid-drama",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "candid smartphone photo, natural indoor daylight, unposed everyday moment, slight hand-held tilt, mild grain, ordinary Chinese apartment, real skin texture, no makeup look, vertical composition, no text",
+  "negative": "cartoon, illustration, anime, 3d render, cgi, studio lighting, plastic skin, deformed face, extra fingers, text, letters, watermark, logo, oversaturated, heavily edited, blurry",
+  "hook": "婆婆把我的猫送人了",
+  "lines": [
+    {"text":"妈，猫呢？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"送人了，你对猫比对我好。","voice":"zh-CN-YunxiNeural"},
+    {"text":"那是我养的。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"你嫁过来，什么都是这个家的。","voice":"zh-CN-YunxiNeural"},
+    {"text":"那我呢，也是这个家的吗？","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "young Chinese woman standing in an ordinary apartment living room looking around, casual clothes, daylight from window", "seed": 20262701},
+    {"prompt": "Chinese woman in her 60s arms crossed looking at her, plain home interior", "seed": 20262702},
+    {"prompt": "empty cat bed on the floor by a window in a lived-in room", "seed": 20262703},
+    {"prompt": "close view of a young woman's hand holding a phone with a photo, casual setting", "seed": 20262704},
+    {"prompt": "young woman standing at the apartment hallway, still, natural light behind her", "seed": 20262705}
+  ],
+  "keywords": ["送人","这个家"]
+}

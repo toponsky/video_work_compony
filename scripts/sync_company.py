@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""把 Pi 采集库的播放/互动/完播/留存指标同步到「公司发布」条目（按发布时间 ±15 分钟匹配）。"""
+import json, os, subprocess, urllib.request, datetime, sys
+
+PI = "http://192.168.178.132:8080"
+SSH = ["ssh", "-o", "BatchMode=yes", "pi5@192.168.178.132"]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QFILE = "/tmp/q_company_rows.py"
+
+QUERY = '''import sqlite3, json
+c = sqlite3.connect("/opt/videostats/data/videostats.db")
+rows = c.execute("""
+  select v.platform_id, v.title, v.views, v.likes, v.shares, v.comments, v.published_at, v.id,
+         m.completion_rate, m.avg_view_s, m.recommends, m.follows
+  from videos v left join video_metrics m
+    on m.platform_id = v.platform_id and m.video_id = v.id
+  where v.published_at is not null
+""").fetchall()
+print(json.dumps(rows, ensure_ascii=False))
+'''
+
+def rows():
+    open(QFILE, "w", encoding="utf-8").write(QUERY)
+    subprocess.run(["scp", "-q", QFILE, "pi5@192.168.178.132:/tmp/q_company_rows.py"], capture_output=True, timeout=60)
+    out = subprocess.run(SSH + ["python3", "/tmp/q_company_rows.py"], capture_output=True, text=True, timeout=120)
+    return json.loads(out.stdout or "[]")
+
+ALIAS = {"sph": "channels", "dy": "douyin", "yt": "youtube", "xhs": "xhs"}
+
+def main():
+    db = rows()
+    comp = json.load(urllib.request.urlopen(PI + "/api/company", timeout=20))
+    updated = 0
+    used = set()
+    for item in comp["items"]:
+        if not item.get("published_at"): continue
+        try:
+            t0 = datetime.datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        try:
+            plats = [ALIAS.get(x, x) for x in json.loads(item.get("platforms") or "[]")]
+        except Exception:
+            plats = []
+        best = None
+        # 1) 已有 video_id 的按 ID 直接匹配
+        if item.get("video_id"):
+            vid0 = item["video_id"].replace("export/", "")
+            hit = next((r for r in db if r[7] == vid0), None)
+            if hit and vid0 not in used:
+                best = (0.0, hit[2], hit[3], hit[4], hit[5], hit[1], hit[7], hit[8], hit[9], hit[10], hit[11])
+        # 2) 否则按时间就近，且该视频不能被别的条目占用
+        if best is None:
+            for pid, title, views, likes, shares, comments, pub, vid, comp_r, avg, recs, fols in db:
+                if pid not in plats: continue
+                if vid in used: continue
+                try:
+                    t1 = datetime.datetime.fromisoformat(str(pub).replace("Z", "+00:00"))
+                    if t1.tzinfo is None: t1 = t1.replace(tzinfo=datetime.timezone.utc)
+                except Exception:
+                    continue
+                d = abs((t1 - t0).total_seconds())
+                # 标题相似度门禁：至少 3 个字重合，防止时间相近就乱配
+                ct = (item.get("title") or "")[:8]; pt = (title or "")[:12]
+                same = len({ch for ch in ct if ch in pt})
+                if d <= 900 and same >= 3 and (best is None or d < best[0]):
+                    best = (d, views, likes, shares, comments, title, vid, comp_r, avg, recs, fols)
+        if not best: continue
+        if best[6]: used.add(best[6])
+        body = {"views": int(best[1] or 0), "likes": int(best[2] or 0),
+                "shares": int(best[3] or 0), "comments": int(best[4] or 0), "video_id": (best[6] or "").replace("export/","") or None}
+        if best[7] is not None: body["completion_rate"] = float(best[7])
+        if best[8] is not None: body["avg_view_s"] = float(best[8])
+        if best[9] is not None: body["recommends"] = int(best[9])
+        if best[10] is not None: body["follows"] = int(best[10])
+        req = urllib.request.Request(f"{PI}/api/company/{item['slug']}",
+            data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="PATCH")
+        try:
+            urllib.request.urlopen(req, timeout=15).read(); updated += 1
+            print(item["slug"], "->", body.get("views"), "完播", body.get("completion_rate"))
+        except Exception as e:
+            print("FAIL", item["slug"], e)
+    print("updated", updated)
+
+if __name__ == "__main__":
+    main()

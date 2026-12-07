@@ -1,0 +1,22 @@
+{
+  "slug": "day9-drama-009a",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "我妈把我的相亲照片发给了全家",
+  "lines": [
+    {"text":"妈，你干嘛发我照片。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"你姑给你介绍了一个。","voice":"zh-CN-YunxiNeural"},
+    {"text":"我不相亲。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"人家已经同意了。","voice":"zh-CN-YunxiNeural"},
+    {"text":"……那我呢。","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon girl holding a phone in shock, living room, flat 2D", "seed": 20261911},
+    {"prompt": "round-headed white cartoon mom smiling with a phone, flat 2D", "seed": 20261912},
+    {"prompt": "a phone screen showing a family group chat, flat 2D", "seed": 20261913},
+    {"prompt": "round-headed white cartoon girl folding her arms, flat 2D", "seed": 20261914},
+    {"prompt": "round-headed white cartoon mom shrugging, flat 2D", "seed": 20261915}
+  ],
+  "keywords": ["相亲","同意了"]
+}

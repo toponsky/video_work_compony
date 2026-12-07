@@ -1,0 +1,68 @@
+version: 2026-12-07T15:57
+updated_by: CFO
+lines:
+  搞笑:
+    status: active
+    note: 视频号主方向 30–90 秒
+  MV:
+    status: active
+    cadence: daily
+    note: 每天 1 条，ACE-Step 本地歌 + H3 画面
+  生活真相:
+    status: active
+    cadence: auxiliary
+    note: 15 秒，辅助线
+  60秒连载:
+    status: disabled
+    note: Owner 2026-12-06 删除
+  婆媳:
+    status: disabled
+    note: Owner 2026-12-06 删除
+production:
+  windows_start: '23:30'
+  gpu: fifo
+  retry_max: 20
+  motion_action: 4.0
+  motion_dialogue: 1.0
+  motion_emotion: 0.5
+  gpu_lock: 'on'
+publish:
+  slots:
+  - 09:00
+  - '12:30'
+  - '18:00'
+  - '21:00'
+  min_gap_hours: 2
+budget:
+  monthly_cap_cny: 1000
+  exclude:
+  - power
+  - network
+providers:
+  volc:
+    enabled: false
+    note: 1 元/秒，太贵
+  minimax_online:
+    enabled: true
+    cadence: 仅周二/周五
+    price_per_segment_cny: 5.28
+  local_h3:
+    enabled: true
+    price_per_segment_cny: 0
+forbidden:
+  subjects:
+  - 婆婆
+  - 儿媳
+  - 婆媳
+  - 娘家
+  - 彩礼
+  real_people:
+  - 周杰伦
+  - 王菲
+  - 邓紫棋
+  - Taylor Swift
+engines:
+  h3_video: tela
+  h3_mv: comfyui
+  h3_image: comfyui
+  note: Owner 2026-12-07：H3 视频一律走 tela；MV 数字人口型与 H3 生图仍走 ComfyUI

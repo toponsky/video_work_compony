@@ -1,0 +1,20 @@
+{
+  "slug": "day1-comedy-001",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character with minimal facial features, terracotta accent, no text, no letters, vertical composition",
+  "lines": [
+    "老板说，年轻人要多吃苦。",
+    "我说好。",
+    "于是我把公司的苦，全吃了。",
+    "现在他求我吐出来。"
+  ],
+  "scenes": [
+    {"prompt": "a simple round-headed white cartoon boss with a tie standing and pointing forward, office desk and lamp behind, flat 2D", "seed": 20261124},
+    {"prompt": "a tired round-headed white cartoon employee nodding at a desk with a laptop, flat 2D", "seed": 20261125},
+    {"prompt": "a round-headed white cartoon character eating a giant bitter melon at a desk, comedic wide eyes, flat 2D", "seed": 20261126},
+    {"prompt": "a round-headed white cartoon boss kneeling with hands together begging, flat 2D", "seed": 20261127}
+  ],
+  "keywords": ["全吃了", "吐出来"]
+}

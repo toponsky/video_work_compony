@@ -1,0 +1,23 @@
+{
+  "slug": "day8-comedy-008b",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "同事说他准备辞职",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "同事说，我下周辞职。",
+    "我说，找到下家了？",
+    "他说，没有，就是不想干了。",
+    "第二天，他升职了。",
+    "他说，原来跟领导说要走，比留下来管用。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon colleague whispering at a desk, flat 2D", "seed": 20261811},
+    {"prompt": "round-headed white cartoon colleague shrugging, flat 2D", "seed": 20261812},
+    {"prompt": "round-headed white cartoon boss shaking hands with the colleague, flat 2D", "seed": 20261813},
+    {"prompt": "round-headed white cartoon colleague holding a promotion card, flat 2D", "seed": 20261814},
+    {"prompt": "round-headed white cartoon young man open-mouthed, flat 2D", "seed": 20261815}
+  ],
+  "keywords": ["辞职","管用"]
+}

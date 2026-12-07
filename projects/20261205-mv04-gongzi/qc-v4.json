@@ -1,0 +1,222 @@
+{
+ "song": "projects/20261205-mv04-gongzi/song-v4.wav",
+ "model": "medium",
+ "hook": "卡里三百五",
+ "lines": [
+  {
+   "section": "verse",
+   "line": "工资到账那天上午",
+   "want": "工资到账那天上午",
+   "heard": "到正那天上午",
+   "ratio": 0.714,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "短信跳了三次",
+   "want": "短信跳了三次",
+   "heard": "跳了三次",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "房租扣掉一千八",
+   "want": "房租扣掉一千八",
+   "heard": "房租扣掉一千八",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "水电扣掉两百二",
+   "want": "水电扣掉两百二",
+   "heard": "水电扣掉两百二",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "卡里只剩三百五",
+   "want": "卡里只剩三百五",
+   "heard": "卡利只剩三百五",
+   "ratio": 0.857,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "卡里三百五",
+   "want": "卡里三百五",
+   "heard": "卡利三百五",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "月底还有十二天",
+   "want": "月底还有十二天",
+   "heard": "月底还有十二天",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "同事群里喊聚餐",
+   "want": "同事群里喊聚餐",
+   "heard": "同事群里喊聚餐",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "我回复说要加班",
+   "want": "我回复说要加班",
+   "heard": "我恢复说要加班",
+   "ratio": 0.857,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "晚上七点下班走",
+   "want": "晚上七点下班走",
+   "heard": "晚上七点下班走",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "绕过热闹火锅店",
+   "want": "绕过热闹火锅店",
+   "heard": "绕过热闹火",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "便利店买份便当",
+   "want": "便利店买份便当",
+   "heard": "便利店买份便当",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "微波炉叮了一分钟",
+   "want": "微波炉叮了一分钟",
+   "heard": "微波录了一分钟",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "卡里三百五",
+   "want": "卡里三百五",
+   "heard": "卡利三百五",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "一个人坐在窗边",
+   "want": "一个人坐在窗边",
+   "heard": "房租扣掉一",
+   "ratio": 0.167,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "吃十五块的便当",
+   "want": "吃十五块的便当",
+   "heard": "十十五块的便当",
+   "ratio": 0.857,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "看外面车灯闪闪",
+   "want": "看外面车灯闪闪",
+   "heard": "看外面车灯闪闪",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "手机又弹消息",
+   "want": "手机又弹消息",
+   "heard": "手机有感",
+   "ratio": 0.4,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "bridge",
+   "line": "下月房租上线",
+   "want": "下月房租上线",
+   "heard": "谁下月房租上",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "我拿纸巾擦了嘴",
+   "want": "我拿纸巾擦了嘴",
+   "heard": "我拿纸巾擦了嘴",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "空盒扔进垃圾桶",
+   "want": "空盒扔进垃圾桶",
+   "heard": "空盒扔进垃圾桶",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "到账又扣光",
+   "want": "到账又扣光",
+   "heard": "公司到",
+   "ratio": 0.25,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "outro",
+   "line": "下个月还是这样",
+   "want": "下个月还是这样",
+   "heard": "下个月还是这样",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  }
+ ],
+ "pass_rate": 0.87,
+ "line_min": 0.55,
+ "hook_min": 0.8,
+ "pass_rate_min": 0.7,
+ "hook_pass": true,
+ "coverage_ok": true,
+ "coverage": "纯填充段 0 个；最后有词到 70.8s / 总长 80.0s",
+ "verdict": "PASS"
+}

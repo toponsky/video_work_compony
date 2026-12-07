@@ -1,0 +1,65 @@
+{
+ "slug": "20261204-b24-popo",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "年货没了，五万也没了",
+ "hook_line": "你把我的年货礼盒送给小叔子了是不是？",
+ "end_hook": "下集：这五万婆婆会补吗？",
+ "reveal_line": "这夹层里本来有五万，是我妈做手术的钱！",
+ "cta_line": "关注看结果",
+ "last_shot_type": "反击",
+ "bgm_tags": "tense, oppressive, instrumental, suspense, minimal",
+ "source_structure": "复刻b23骨架：首镜主角正面持物质问，第二镜揭示夹层藏钱，末镜双人反击并抛悬念。",
+ "second_beat": "第2镜揭示礼盒夹层原本藏有五万元，是给娘家妈做手术的钱，礼盒已被掏空。",
+ "note": "底牌约在5.0-6.0秒念出；第二镜掀内衬、手指点夹层，配合弧线运镜突出空夹层；末镜放盒、逼近、双人同框。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds an open empty red gift box with both hands at chest height, the box interior turned toward the camera so the empty inside is clearly visible, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-question. Keep her face, thin eyebrows, dark brown eyes, dark brown ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "你把我的年货礼盒送给小叔子了是不是？",
+   "action": "She walks three hard steps toward the camera holding the open red gift box up at chest height, then thrusts the box toward the lens, chin up.",
+   "camera": "Camera pulls back fast as she walks in, then snaps into a hard push-in on her face.",
+   "seed": 84110001,
+   "dur": 4.2
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a plain red cardboard gift box open toward the camera at waist height, the lid removed and held in her left hand, the box tilted so the empty interior and the flat empty bottom are clearly visible; her right index finger points down into the empty box, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, dark brown ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, ribbon, bow, wrapped present, closed lid, gift wrap",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "这夹层里本来有五万，是我妈做手术的钱！",
+   "action": "She wrenches the inner tray out of the box with her right hand, jabs her finger into the empty compartment, then shoves the empty box toward the lens.",
+   "camera": "Arc shot from medium close-up to close-up, orbiting to her right, emphasizing the empty hidden compartment.",
+   "seed": 84110002,
+   "dur": 4.8
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she slams a plain red cardboard gift box down onto the wooden coffee table with her right hand, then takes a hard step toward the camera and points down at the box with her left hand, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, dark brown ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, label, logo, writing on box, printed text, characters on box",
+    "denoise": 0.82
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "今天必须补上。下集：这五万婆婆会补吗？关注看结果",
+   "action": "She slams the red box down onto the coffee table, then strides three hard steps toward the camera and jabs her finger at the lens, chin up.",
+   "camera": "Fast push-in as she slams the box, then a hard track backward as she advances.",
+   "seed": 84110003,
+   "dur": 6.8
+  }
+ ],
+ "volc_prompt": "竖屏9:16，写实电影质感，快节奏剪辑，无字幕无水印无慢动作，除儿媳和婆婆外无其他人，全程同一老式客厅，人物服装固定：儿媳白T恤黑长裤深色皮鞋，婆婆橄榄绿翻领Polo深灰长裤。全程无弯腰、下跪、蹲下、抬腿，双脚落地鞋完整可见。第一段（0-4.2秒）：儿媳正面站立于客厅中央，位置略偏左，双手捧着打开的空红礼盒，盒内朝镜头，展示空荡荡内部；她上前一步（朝镜头方向），镜头从全景快速推至中景；她质问：“你把我的年货礼盒送给小叔子了是不是？” 儿媳双脚落地、深色皮鞋完整可见，无弯腰下跪等动作。第二段（4.2-9.0秒）：儿媳近景，位于画面右侧，她把礼盒的空内衬/空夹层掀开，手指点进空盒内，镜头弧线运动围绕她半圈，从右侧移至正面，同时特写空夹层内部，强调空无一物；她说话：“这夹层里本来有五万，是我妈做手术的钱！” 儿媳双脚落地、鞋完整可见，婆婆站在背景左侧，双脚落地鞋可见，无弯腰下跪等动作。第三段（9.0-15.8秒）：儿媳把红礼盒拍在茶几上，发出声响，身体向镜头逼近一步，占据画面中央，镜头由中景快速推至特写，然后快速横移跟随她的逼近动作，她指着茶几上的盒子反击：“今天必须补上。下集：这五万婆婆会补吗？关注看结果。” 儿媳双脚落地、深色皮鞋完整可见，婆婆仍站立背景左侧，双脚落地，无弯腰下跪等动作。"
+}

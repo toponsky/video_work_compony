@@ -1,0 +1,60 @@
+{
+ "slug": "day20-i01-egg-fresh",
+ "type": "insight",
+ "badge": "生活真相",
+ "hook": "鸡蛋新不新鲜 一碗水就知道",
+ "hook_line": "这盒鸡蛋放了多久，你还一个个拿起来闻？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "沉底的才新鲜",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light plucked acoustic guitar, curious, gentle, sparse, no drums",
+ "source_structure": "pulse 2026-12-01 剧情·TikTok rank1「Unreliable teachers at the daycare I can't find my child」（2,403,944 播放 / 106,180 赞）：只借「日常里你以为很正常 → 一个细节不对劲 → 当场追到源头 → 亮出证据」这一结构；题材换成厨房，不复用原设定",
+ "second_beat": "第 2 镜不是重复「闻不出来」，而是把退路堵死：连盒子上的日期都被洗掉了——观众没有第二个办法，第 3 镜的水碗才成立",
+ "note": "2026-12-03 夜间批次 backup，新线《生活里的小真相》。首镜主角正面 + 当面质问 + 手上具体物（鸡蛋/蛋盒）；三镜台词 21/19/29 字，按实测 0.20 秒/字估全片 ≈14 秒；末镜为画面证据（水碗里一沉一浮），不喊关注；构图写鞋袜、禁弯腰下跪（09-qc §七 / 10-h3 §硬约束）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the tiled kitchen floor behind the counter of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a cardboard egg carton in her left hand at waist height and one brown egg raised in her right hand beside her cheek, her body squared to the camera, chin up, eyebrows raised, mouth open mid-question, staring straight at the lens. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, a worn wooden chopping board with chopped green scallions and garlic cloves, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "这盒鸡蛋放了多久，你还一个个拿起来闻？",
+   "action": "She lifts the brown egg up beside her cheek, turns the carton over in her left hand so its base faces the lens, then plants both feet and stares straight at the camera.",
+   "camera": "Camera pushes in fast from a medium-full shot to the egg beside her face.",
+   "seed": 81200101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the tiled kitchen floor behind the counter of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds an open cardboard egg carton up in her left hand with its base turned toward the camera and scrapes her right thumb across the washed-out ink stamp on the cardboard, her head tilted slightly toward the carton, mouth open mid-sentence, eyes toward the lens. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, a worn wooden chopping board with chopped green scallions and garlic cloves, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "闻不出来，盒子上的日期也早磨没了。",
+   "action": "She raises the egg to her nose and sniffs it once, frowns, then flips the carton over and scrapes her thumb hard across the faded date stamp twice.",
+   "camera": "Camera trucks right in a steady medium-full shot that keeps her whole head and both feet inside the frame the entire time, then settles as she stops.",
+   "seed": 81200202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the tiled kitchen floor behind the counter of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, on the counter directly in front of her stands a clear glass bowl filled with water with one brown egg lying flat on its bottom and a second brown egg floating upright at the water surface, she stands with her back straight and points down at the bowl with her right index finger, staring straight at the lens, mouth open mid-sentence. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, a worn wooden chopping board with chopped green scallions and garlic cloves, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "沉底的才新鲜，浮起来那颗放一个月了。下次带你看别的。",
+   "action": "She lifts the floating egg out of the water with two fingers, drops it back and pushes it down with one finger; it bobs straight back up to the surface, then she points at the egg lying flat on the bottom and stares at the camera.",
+   "camera": "Camera arcs left and pushes in tight on the glass bowl, then snaps back up to her face.",
+   "seed": 81200303
+  }
+ ],
+ "asset_status": "STALE-2026-12-03：旧资产（woman.png/kitchen-v2.png），新线已换 host-a + insight-kitchen，须重建 spec，禁止直接生产"
+}

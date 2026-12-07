@@ -1,0 +1,8 @@
+{
+ "title": "痛也不响",
+ "hook": "不吭声",
+ "tags": "Mandarin, female vocal, 112 bpm, pop rock, vocal forward, clear diction, dry vocal, drums, bass",
+ "lyrics": "[verse]\n下班只有末班车\n人挤人我站门口\n累得不想说一句\n咬着牙说还行\n\n[chorus]\n不吭声\n心口疼得发冷\n脸上还得撑着\n眼泪不准掉下\n\n[verse]\n回到家已经半夜\n累得骨头都快散\n明天还得早起赶\n嘴上偏说不怕难\n\n[chorus]\n不吭声\n心口疼得发冷\n脸上还得撑着\n眼泪不准掉下\n\n[outro]\n不吭声\n醒了照样去上班",
+ "hook_old": "痛也不响",
+ "note": "v4：hook 改「不吭声」（去 t/d 混淆），「脸上还得装硬」改「脸上还得撑着」（前两版 ASR 都错的句）"
+}

@@ -1,0 +1,99 @@
+{
+ "index": 3,
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "加起来，就是一个月房租。 本视频由 AI 生成。#热点解读 #观察 2026/11/25 13.02% 9.75秒 338 0 1 0 0 0 0 0 0 0 0 0 0 0",
+  "date": "2026/11/25"
+ },
+ "captured_at": "2026-11-26T23:23:03+0000",
+ "label_xy": [
+  506,
+  763
+ ],
+ "series": [
+  {
+   "t": 0,
+   "retention": 99.5
+  },
+  {
+   "t": 5,
+   "retention": 88.3
+  },
+  {
+   "t": 10,
+   "retention": 77.1
+  },
+  {
+   "t": 15,
+   "retention": 65.0
+  },
+  {
+   "t": 20,
+   "retention": 53.7
+  },
+  {
+   "t": 25,
+   "retention": 42.5
+  },
+  {
+   "t": 30,
+   "retention": 33.2
+  },
+  {
+   "t": 35,
+   "retention": 31.3
+  },
+  {
+   "t": 40,
+   "retention": 29.4
+  },
+  {
+   "t": 45,
+   "retention": 26.6
+  },
+  {
+   "t": 50,
+   "retention": 24.8
+  },
+  {
+   "t": 55,
+   "retention": 22.0
+  },
+  {
+   "t": 60,
+   "retention": 21.0
+  },
+  {
+   "t": 65,
+   "retention": 19.2
+  },
+  {
+   "t": 70,
+   "retention": 18.2
+  },
+  {
+   "t": 75,
+   "retention": 17.3
+  },
+  {
+   "t": 80,
+   "retention": 15.4
+  },
+  {
+   "t": 85,
+   "retention": 14.5
+  },
+  {
+   "t": 90,
+   "retention": 13.6
+  },
+  {
+   "t": 95,
+   "retention": 13.6
+  },
+  {
+   "t": 100,
+   "retention": 12.6
+  }
+ ]
+}

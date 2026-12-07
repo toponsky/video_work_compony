@@ -1,0 +1,59 @@
+{
+ "slug": "day19-w19-work",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "主管扣了我加班费",
+ "hook_line": "王主管，我周六加的那天班，考勤上怎么没有？",
+ "end_hook": "下集：这笔钱，谁补？",
+ "reveal_line": "审批单上你签的是同意",
+ "cta_line": "关注看下集",
+ "last_shot_type": "揭底",
+ "bgm_tags": "tense minimal strings, low pulse, slow, no drums",
+ "source_structure": "pulse 2026-12-01 剧情·TikTok rank1「How would you handle it if someone went to your house」：只借「当面质疑 → 对方用流程/规矩推回去 → 拿记录当场打脸」这一结构；情节换成加班费，不复用原设定（也与 12-02 计划 C 的方案署名不同题）",
+ "second_beat": "第 2 镜不是重复否认，而是把责任推给「流程没走完」：从「有没有这回事」变成「谁在卡流程」，第 3 镜才用审批单签名把流程这条退路堵死",
+ "note": "2026-12-01 夜间批次 backup。首镜主角正面 + 当面质问 + 手上具体物（打印考勤表）；三镜各 18–22 字，按 IndexTTS 实测 0.19–0.25 秒/字估算全片 ≈14 秒；动作全部写位移 + 推镜，目标逐镜 motion ≥4.0",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the grey carpeted floor of the office from image1 beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a printed paper attendance sheet in both hands at chest height, the sheet turned so its printed side faces the camera, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-question. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. She is inside the office, not a grey studio backdrop. She is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "王主管，我周六加的那天班，考勤上怎么没有？",
+   "action": "She steps forward one pace and lifts the printed sheet up toward the lens with both hands, then plants both feet and stares straight at the camera.",
+   "camera": "Camera pushes in fast from a medium shot to her hands and face.",
+   "seed": 79290101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "Medium-full shot from head to knees of the Chinese man in his forties from image2 standing on the grey carpeted floor of the office from image1 on the open floor beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, he holds a bunch of metal keys in his right hand at waist height, his body turned three-quarters toward the camera, chin up, staring straight at the lens with his mouth open mid-sentence. Keep his short hair, navy polo shirt and dark trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. He is inside the office, not a grey studio backdrop. He is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/boss-tight.wav",
+   "line": "流程没走完，报不上去。你先回去等着。",
+   "action": "He pushes off the desk edge and walks two steps toward the camera, then points at the lens with the bunch of keys in his right hand.",
+   "camera": "Camera trucks left and follows him in, then stops on his raised hand.",
+   "seed": 79290202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the grey carpeted floor of the office from image1 beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a printed approval form up in her left hand with the printed side facing the camera, and jabs the index finger of her right hand at the signature line on the form, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. She is inside the office, not a grey studio backdrop. She is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "审批单上，你签的是同意。下集，这笔钱谁补？关注看下集。",
+   "action": "She thrusts the printed form toward the lens, stabs her index finger at the signature line, then steps back and stares straight at the camera.",
+   "camera": "Fast push-in onto the form, then a snap back to her face.",
+   "seed": 79290303
+  }
+ ]
+}

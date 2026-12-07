@@ -1,0 +1,99 @@
+{
+ "index": 0,
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "我手机里，还有他昨天发的消息。 本视频由 AI 生成。#剧情 #反转 2026/11/26 18.62% 9.13秒 188 0 0 0 0 0 0 0 0 0 0 0 0 0",
+  "date": "2026/11/26"
+ },
+ "captured_at": "2026-11-26T23:21:35+0000",
+ "label_xy": [
+  506,
+  763
+ ],
+ "series": [
+  {
+   "t": 0,
+   "retention": 99.5
+  },
+  {
+   "t": 5,
+   "retention": 87.9
+  },
+  {
+   "t": 10,
+   "retention": 76.2
+  },
+  {
+   "t": 15,
+   "retention": 64.0
+  },
+  {
+   "t": 20,
+   "retention": 51.9
+  },
+  {
+   "t": 25,
+   "retention": 40.2
+  },
+  {
+   "t": 30,
+   "retention": 32.2
+  },
+  {
+   "t": 35,
+   "retention": 30.4
+  },
+  {
+   "t": 40,
+   "retention": 29.4
+  },
+  {
+   "t": 45,
+   "retention": 27.6
+  },
+  {
+   "t": 50,
+   "retention": 26.6
+  },
+  {
+   "t": 55,
+   "retention": 24.8
+  },
+  {
+   "t": 60,
+   "retention": 23.8
+  },
+  {
+   "t": 65,
+   "retention": 22.0
+  },
+  {
+   "t": 70,
+   "retention": 21.0
+  },
+  {
+   "t": 75,
+   "retention": 19.2
+  },
+  {
+   "t": 80,
+   "retention": 18.2
+  },
+  {
+   "t": 85,
+   "retention": 16.4
+  },
+  {
+   "t": 90,
+   "retention": 15.4
+  },
+  {
+   "t": 95,
+   "retention": 15.4
+  },
+  {
+   "t": 100,
+   "retention": 14.5
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "day8-comedy-008a",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "我妈把我的旧衣服捐了",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "我妈把我的旧衣服全捐了。",
+    "我说，那件很贵。",
+    "她说，捐的就是贵的，便宜的没人要。",
+    "我说那是我攒了三个月买的。",
+    "她说，那更该捐，说明你喜欢。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon mom holding a big donation bag, flat 2D", "seed": 20261801},
+    {"prompt": "round-headed white cartoon young man holding an empty clothes box, flat 2D", "seed": 20261802},
+    {"prompt": "round-headed white cartoon mom smiling proudly, flat 2D", "seed": 20261803},
+    {"prompt": "round-headed white cartoon young man with a shocked expression, flat 2D", "seed": 20261804},
+    {"prompt": "a donation box with a heart symbol, flat 2D", "seed": 20261805}
+  ],
+  "keywords": ["捐了","喜欢"]
+}

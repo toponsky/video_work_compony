@@ -1,0 +1,62 @@
+{
+ "slug": "day17-b14-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆逼我跪下认错",
+ "end_hook": "关注看下集：谁先低头",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "跪下，给我认个错",
+ "reveal_line": "这房，写的是我的名",
+ "source_structure": "pulse 2026-11-29 剧情·抖音 rank1「同学会被当众当成乡下养猪户 → 亮出身份/底牌反转」：先被贬低、后掏证据、最后对方噎住",
+ "second_beat": "第 2 镜的新东西是「房本」：冲突从「认不认错」翻成「这房子是谁的」，不是重复第 1 镜的逼问",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing on the wooden floor beside the coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she slams a teacup down onto the coffee table and jabs her finger at the floor, chin thrust forward and mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. No other person in frame. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "跪下，给我认个错。",
+   "action": "She slams the teacup onto the coffee table, jabs her finger at the floor, then plants her other hand on her hip and glares.",
+   "camera": "Camera pushes in fast and stops on her pointing hand.",
+   "seed": 77100101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor at the near end of the coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she yanks a closed dark-red property certificate booklet out of her shoulder bag and slaps it flat on the coffee table, plain red cover with a small gold emblem and no visible writing, her palm pressed on it, staring straight at the camera. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy the grey studio background. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, only hand, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这房，写的是我的名。",
+   "action": "She rips the closed red booklet out of her bag and slaps it flat on the table, palm pressed down on it.",
+   "camera": "Camera trucks right and tilts down to the deed as it lands.",
+   "seed": 77100102
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prop": "assets/characters/woman.png",
+    "prompt": "Place the older woman from image2 and the young woman from image3 together in the living room from image1: the older woman on the left lunging toward the coffee table with one hand out, the young woman on the right standing beside her shoulder bag and reaching for the closed red booklet on the table, both women framed from head to knees with both women's legs and feet clearly visible. The older woman keeps her olive-green collared polo shirt, dark grey trousers and short grey-streaked hair exactly as image2, do not change her clothes. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image3. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. She is wearing dark leather shoes. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark, visible writing, garbled letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.8
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这错，我不认。",
+   "action": "The younger woman snatches the red booklet off the table before the older woman's hand lands on it, shoves it into her bag and strides toward the doorway; the older woman's hand slaps down on the bare table.",
+   "camera": "Camera arcs left and follows the younger woman's stride toward the door.",
+   "two_shot": true,
+   "drive_note": "Only the younger woman on the right speaks, her lips move naturally; the older woman on the left stays silent with her lips completely closed and her palm flat on the table.",
+   "seed": 77100103
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

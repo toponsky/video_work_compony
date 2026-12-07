@@ -1,0 +1,62 @@
+{
+ "slug": "day19-b15-cat-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我的猫送人了",
+ "end_hook": "关注看下集",
+ "cta_line": "关注看下集",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "first_frame": "face",
+ "hook_line": "妈，我那只猫一整天没回家了？",
+ "reveal_line": "我妈留给我的猫",
+ "last_shot_type": "揭底",
+ "source_structure": "pulse 2026-12-01 剧情·抖音 rank4「结婚五周年当晚，对方不在场，其实是另有其事」：只借「本该在场的东西不见了 → 对方轻描淡写承认 → 主角亮出这件东西真正的分量」这一结构，情节换成猫被送走，不复用同学会/项链设定",
+ "second_beat": "第 2 镜把「猫丢了」翻成「我送人了」：婆婆主动承认，冲突从「找猫」变成「谁有权处置家里的一只活物」，不是重复第 1 镜的追问",
+ "note": "15 秒档（next-plan 第 4 条单变量：同骨架 12/15/15，本条与 A 共用同一场戏骨架、只改时长）。首镜：主角正面中近景 + 当面质问（带问号）+ 具体物（空猫碗）；猫窝在画内当证物，猫本身不出镜（H3 画活物必崩）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. She faces the camera squarely with her chin up and her mouth open mid-question, holding one empty grey ceramic pet bowl up at chest height in both hands, the bowl is plain and empty with a few dry kibble crumbs inside and no legible writing. An empty grey pet bed with a folded blanket sits on the floor beside the beige sofa. She fills about two thirds of the frame height, a closer medium-full shot with the camera at her chest level, and she is the only person in the picture. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame, no cat, no animal in the frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, cat, dog, animal, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, barefoot, bare feet, deformed joints, kneeling, bending over, text, watermark, letters, visible writing, dark, blue cast, different room, bookshelf, refrigerator",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，我那只猫一整天没回家了？",
+   "action": "She lifts the pet bowl to chest height with both hands and walks two steps straight toward the camera, stops with both feet planted, shakes the bowl once so the kibble rattles, and speaks straight into the lens.",
+   "camera": "Camera pushes in fast and follows her walk forward, ending tight on her face and the bowl at chest height.",
+   "seed": 79100201
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing on the wooden floor beside the sideboard in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. Her body is squared to the camera, her chin is lifted, her mouth is open mid-sentence, her arms are folded across her chest, and she jabs one forefinger toward the doorway without unfolding her arms. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame, no cat, no animal in the frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, cat, dog, animal, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, barefoot, bare feet, deformed joints, kneeling, bending over, back to camera, text, watermark, letters, dark, blue cast, different room, bookshelf, refrigerator",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我把它送人了，这家不许养那玩意儿。",
+   "action": "She drops her arms, walks three steps straight at the camera and stops hard with both feet planted, her forefinger stabbing toward the doorway twice, her shoulders squared and her chin lifted.",
+   "camera": "Camera backs off and pushes in fast to follow her walk, ending tight on her jabbing hand and her face.",
+   "seed": 79100202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing upright on the wooden floor in the living room from image1, her torso completely vertical, framed three-quarter body with both legs and both feet clearly visible, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. She holds one empty grey ceramic pet bowl up at chest height in her right hand and points her left arm out and down toward an empty grey pet bed with a folded blanket that sits on the floor beside the beige sofa behind her, her body squared to the camera, chin up, mouth open, staring straight into the lens. She fills about two thirds of the frame height, a closer medium-full shot with the camera at her chest level, and she is the only person in the picture. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame, no cat, no animal in the frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, cat, dog, animal, missing legs, cropped legs, cut at waist, floating torso, disembodied body, bending over, leaning forward, hunched back, torso bent, bent knees, deformed hands, extra fingers, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, barefoot, bare feet, deformed joints, kneeling, text, watermark, letters, visible writing, dark, blue cast, different room, bookshelf, refrigerator",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那是我妈留给我的猫。关注看下集。",
+   "action": "She thrusts the pet bowl out toward the camera with both hands, pushes it forward hard, then pulls it back to her chest and glares.",
+   "camera": "Camera pushes in fast on the bowl, then holds as it comes at the lens.",
+   "seed": 79100203
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

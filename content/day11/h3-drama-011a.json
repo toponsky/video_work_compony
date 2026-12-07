@@ -1,0 +1,30 @@
+{
+  "slug": "day11-h3-drama-011a",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆把我的猫送人了",
+  "keywords": ["送人","这个家"],
+  "shots": [
+    {
+      "still": "young Chinese woman, early 30s, bare face, dark hair tied back, plain white t-shirt, standing in a modest apartment living room looking toward the hallway, morning window light, medium shot",
+      "line": "妈，猫呢？",
+      "voice": "a quiet, tired young female voice",
+      "seconds": 6,
+      "seed": 30000001
+    },
+    {
+      "still": "Chinese woman in her 60s, short grey-streaked hair, olive-green polo shirt, standing in the same modest apartment living room with arms crossed, stern calm expression, morning window light, medium shot",
+      "line": "送人了，你对猫比对我好。",
+      "voice": "an older, flat, unhurried female voice",
+      "seconds": 7,
+      "seed": 30000002
+    },
+    {
+      "still": "young Chinese woman, early 30s, bare face, dark hair tied back, plain white t-shirt, close-up at eye level in the same living room, restrained expression, slightly wet eyes, morning window light",
+      "line": "那我呢，也是这个家的吗？",
+      "voice": "a quiet young female voice, close to breaking",
+      "seconds": 7,
+      "seed": 30000003
+    }
+  ]
+}

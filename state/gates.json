@@ -1,0 +1,55 @@
+{
+ "version": "2026-12-07T15:57",
+ "disabled_lines": [
+  "60秒连载",
+  "婆媳"
+ ],
+ "active_lines": [
+  "搞笑",
+  "MV",
+  "生活真相"
+ ],
+ "forbidden_subjects": [
+  "婆婆",
+  "儿媳",
+  "婆媳",
+  "娘家",
+  "彩礼"
+ ],
+ "forbidden_people": [
+  "周杰伦",
+  "王菲",
+  "邓紫棋",
+  "Taylor Swift"
+ ],
+ "providers": {
+  "volc": false,
+  "minimax_online": true,
+  "local_h3": true
+ },
+ "budget": {
+  "monthly_cap_cny": 1000,
+  "exclude": [
+   "power",
+   "network"
+  ]
+ },
+ "production": {
+  "windows_start": "23:30",
+  "gpu": "fifo",
+  "retry_max": 20,
+  "motion_action": 4.0,
+  "motion_dialogue": 1.0,
+  "motion_emotion": 0.5,
+  "gpu_lock": "on"
+ },
+ "publish": {
+  "slots": [
+   "09:00",
+   "12:30",
+   "18:00",
+   "21:00"
+  ],
+  "min_gap_hours": 2
+ }
+}

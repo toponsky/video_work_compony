@@ -1,0 +1,46 @@
+{
+ "slug": "20261207-c03-midnight-15s",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "半夜偷吃",
+ "end_hook": "明天再减肥",
+ "bgm_tags": "playful pizzicato, sneaky, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Static eye-level full-body shot of a cozy living room at night. A young woman with black hair in a high ponytail, light blue zip-up hoodie, grey joggers, and white slippers stands in front of the sofa, body angled forward, knees slightly bent, both feet flat on the floor, one index finger pressed to her lips, the other hand gripping the hem of her hoodie, eyes aimed at the small silver fridge in the open kitchen on the right. Warm lamp light fills the room, deep blue night outside the window.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, giant refrigerator, close-up, dark kitchen, black background, different room, text, watermark"
+   },
+   "end_prompt": "Static present tense, single frozen moment. Same fixed camera position, same full-body framing, same night living room scene. The character stands with both feet flat on the floor, wearing a black high ponytail, light blue zip-up hoodie, gray jogger pants, and white slippers. The room includes a sage green sofa, wooden floor, warm lamp light, and deep blue outside the window; on the right, an open kitchenette has an ordinary-size silver small refrigerator in the background, door closed, not the main subject. She holds a small cake with both hands in front of her chest, looks down at it, and shows a slightly smug, mischievous smirk.",
+   "native": true,
+   "line": "半夜饿得睡不着，我就吃一小口蛋糕……真的就尝一下，就一小块……没人会发现。",
+   "dur": 15,
+   "action": "She lowers her finger, creeps sideways to the fridge, opens the door, takes out the small cake, turns and looks down at it.",
+   "camera": "static eye-level full body",
+   "seed": 86510001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Static present tense, single frozen moment. Same fixed camera position, same full-body framing, same night living room scene. The character stands with both feet flat on the floor, wearing a black high ponytail, light blue zip-up hoodie, gray jogger pants, and white slippers. The room includes a sage green sofa, wooden floor, warm lamp light, and deep blue outside the window; on the right, an open kitchenette has an ordinary-size silver small refrigerator in the background, door closed, not the main subject. She holds a small cake with both hands in front of her chest, looks down at it, and shows a slightly smug, mischievous smirk.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, giant refrigerator, close-up, dark kitchen, black background, different room, text, watermark"
+   },
+   "end_prompt": "Static present tense, single frozen moment. Same fixed camera position, same full-body framing, same night living room scene. The character stands with both feet flat on the floor, wearing a black high ponytail, light blue zip-up hoodie, gray jogger pants, and white slippers. The room includes a sage green sofa, wooden floor, warm lamp light, and deep blue outside the window; on the right, an open kitchenette has an ordinary-size silver small refrigerator in the background, door closed, not the main subject. She holds a glass of water with both hands in front of her chest; the cake is no longer present and has been put away. Her expression is guilty and resigned, lips pressed together in a small, tight line.",
+   "native": true,
+   "line": "不是不是，我没有偷吃……我在喝水，真的只是喝水……蛋糕先放回冰箱，明天再减肥。",
+   "dur": 15,
+   "action": "She freezes, lowers the cake from her mouth, hides it behind her back, then sets it back into the fridge and lifts a glass of water to her chest.",
+   "camera": "static eye-level full body",
+   "seed": 86510002
+  }
+ ],
+ "reveal_line": "我在喝水，真的只是喝水",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "source_structure": "30 秒 2 镜（每镜 15 秒一镜到底）：蹑手蹑脚→开冰箱拿蛋糕→咬一口→灯亮僵住，「我在喝水」→放回去，「明天再减肥」",
+ "note": "H3 单镜 15 秒（10-h3-prompt §9.6），2 镜 × 15s = 30s；人物锁 comedy-lead，场景同一客厅；tela 首尾帧出片"
+}

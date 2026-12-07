@@ -1,0 +1,79 @@
+{
+ "slug": "lab-gemini-v2",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆偷拿钱，被当场抓包",
+ "end_hook": "下集：婆婆去儿子那告状",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "analysis": {
+  "est_seconds": 12.06,
+  "what_i_changed": "将原5句扩写为8句，未注水而是增加了三个推进冲突的新信息点：1. 婆婆的由头（第2句‘帮你收拾’，试图掩盖偷窃）；2. 媳妇的具体证据（第5句‘夹层也翻了’，戳破婆婆不是整理而是蓄意搜刮）；3. 婆婆的尾钩反击（第8句‘我找儿子去’，直接引出下集告状的悬念）。总字数37字，满足≤40字的硬上限，时长落在11.5-13.4秒的安全区间内。"
+ },
+ "take": {
+  "scene": "assets/scenes/doorway-v2.png",
+  "chars": [
+   "assets/characters/woman.png",
+   "assets/characters/mother.png"
+  ],
+  "seed": 73000101,
+  "denoise": 0.85,
+  "prompt": "Medium two-shot in the entryway from image1: the young Chinese woman from image2 and the elderly Chinese woman from image3 stand close together in the middle of the frame, facing each other, both framed from knees up, both faces fully inside the frame, nobody cropped by the frame edge. Keep both faces, hair and clothing exactly as image2 and image3: young woman with short black bob, white crew-neck T-shirt and black trousers, holding an open black handbag; elderly woman with short grey-streaked hair, olive-green short-sleeve polo shirt and dark grey trousers, holding folded banknotes. Keep the wooden door, shoe rack and slippers behind them as image1. Cinematic film still, vertical, warm corridor light. No other people.",
+  "neg": "three people, third person, extra person, duplicate, face swap, cropped face, out of frame, deformed hands, extra fingers, text, watermark, cartoon",
+  "action": "The young woman holds an open handbag and gestures angrily. The elderly woman waves her hand dismissively, holding some banknotes. As the argument escalates, the young woman swiftly reaches out, forcefully snatches the banknotes from the elderly woman's hand, and stuffs them into her own bag. The elderly woman reacts with shock, stomps her foot, and points fiercely towards the inside of the house, turning her body slightly as if ready to storm off.",
+  "camera": "Static camera, slow and subtle push in on the two characters.",
+  "two_shot": true,
+  "drive_note": "woman 说第 1/3/5/7 句，mother 说第 2/4/6/8 句。两人情绪从对峙到爆发，语速紧凑，不要留多余空白。",
+  "est_seconds": 12.06,
+  "lines": [
+   {
+    "line": "翻我包了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "帮你收拾",
+    "speaker": "mother",
+    "voice": "assets/voices/mother-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "少了两百",
+    "speaker": "woman",
+    "voice": "assets/voices/woman-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "我拿咋了",
+    "speaker": "mother",
+    "voice": "assets/voices/mother-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "夹层也翻了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "一家人怕啥",
+    "speaker": "mother",
+    "voice": "assets/voices/mother-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "这钱我拿走了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman-tight.wav",
+    "pause": 0.12
+   },
+   {
+    "line": "我找儿子去",
+    "speaker": "mother",
+    "voice": "assets/voices/mother-tight.wav",
+    "pause": 0.12
+   }
+  ]
+ }
+}

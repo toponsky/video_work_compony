@@ -1,0 +1,22 @@
+{
+  "slug": "day9-drama-009b",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "前任结婚，我随了两百",
+  "lines": [
+    {"text":"他结婚了，你去吗。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"不去，随个份子。","voice":"zh-CN-YunxiNeural"},
+    {"text":"随多少？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"两百。","voice":"zh-CN-YunxiNeural"},
+    {"text":"当年他欠你的不止两百吧。","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon girl holding an invitation card, flat 2D", "seed": 20261921},
+    {"prompt": "round-headed white cartoon man waving his hand, flat 2D", "seed": 20261922},
+    {"prompt": "a red envelope on a table, flat 2D", "seed": 20261923},
+    {"prompt": "round-headed white cartoon girl looking at the envelope, flat 2D", "seed": 20261924},
+    {"prompt": "two round-headed white cartoon characters sitting quietly, flat 2D", "seed": 20261925}
+  ],
+  "keywords": ["两百","欠"]
+}

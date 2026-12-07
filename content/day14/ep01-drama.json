@@ -1,0 +1,75 @@
+{
+ "slug": "day14-ep01-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我的猫送人了",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/doorway.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "The woman from image2 steps in through the front door of the apartment in image1, facing the camera, medium shot, one hand still on the door. Keep the doorway exactly as image1: same door, shoe rack, warm afternoon light. Keep her face, ponytail and white t-shirt exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different room, dark, blue cast, extra people, text, watermark",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，猫呢？我找了一圈都没看见。",
+   "action": "She pushes the door open, steps in, glances around the entrance, then walks forward into the room.",
+   "seed": 72000001,
+   "static": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "The older woman from image2 stands at the kitchen counter in image1, wiping it with a cloth, not looking up. Keep the kitchen exactly as image1: same tiles, cabinets, kettle, daylight. Keep her face, grey-streaked hair and olive-green polo shirt exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, younger face, different room, dark, blue cast, extra people, text, watermark",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "送人了，你对猫比对我好。",
+   "action": "She keeps wiping the counter with slow strokes, then pauses, lifts her eyes toward the camera without turning her head.",
+   "seed": 72000002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "The woman from image2 stands in the living room from image1 holding an empty grey cat bed in both hands, looking down at it. Keep the room exactly as image1: walls, wooden cabinet, sofa, window, warm daylight. Keep her face and white t-shirt exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different room, bookshelf, dark, blue cast, deformed hands, extra fingers, text, watermark",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那是我养的，你凭什么送人？",
+   "action": "She lifts the empty cat bed, turns it slowly in her hands, then sets it down on the sofa.",
+   "seed": 72000003
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/doorway.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "The older woman from image2 stands at the doorway in image1 pulling a small suitcase, half turned toward the camera. Keep the doorway exactly as image1. Keep her face, grey-streaked hair and olive-green polo exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, younger face, different room, dark, blue cast, extra people, text, watermark",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我养大你老公，还轮不到你问我凭什么。",
+   "action": "She pulls the suitcase up, stops, looks back over her shoulder at the camera, then keeps walking out.",
+   "seed": 72000004
+  },
+  {
+   "compose": {
+    "scene": "assets/characters/woman.png",
+    "char": "assets/scenes/living-room.png",
+    "prompt": "Close-up of the woman from image1 standing in the living room from image2, facing the camera, restrained expression, no tears. Keep her face, eyebrows and ponytail exactly as image1. Blurred warm room behind her. Cinematic film still, vertical.",
+    "neg": "tears, crying, wet eyes, empty room, no person, different person, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那我呢，在这个家里算什么？",
+   "action": "She looks down at the cat bed, swallows, then lifts her eyes to the camera and holds the gaze.",
+   "seed": 72000005
+  }
+ ]
+}

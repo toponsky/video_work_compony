@@ -1,0 +1,71 @@
+{
+ "day": "2026-12-05",
+ "platform": "sph",
+ "note": "23:30 夜间批次（开发部）合并写盘：slot1 是另一会话（serial 线）01:47 写下的 60 秒连载第 1 集，原样保留未动；slot2–4 是本次夜间批次出的 3 条《生活里的小真相》（蜂蜜结备用 + 冻肉别用热水泡 + 绿叶菜别直接塞袋）。按 state/next-plan.md #2「MV 停线」，本轮不排 mv 开头 slug，mv03-banche 未进队列（成片仍在 content/output/mv03-banche/）。四条均未发布，09:00/12:30/18:00/21:00 各一条。 | 09:00 插入 MV《末班车冷》｜08:45 校验：MV03 占 slot1；serial-ep1 保持 holding 退出发布槽；mv03-mobanche 与 MV03 同片已退槽；honey 补 slot4",
+ "items": [
+  {
+   "slug": "mv03-banche",
+   "file": "content/output/mv03-banche/final.mp4",
+   "title": "末班车冷",
+   "desc": "末班车好冷，冷得直哆嗦。原创 AI 歌曲《末班车冷》，唱的是打工人熬日子的那点事。本视频由 AI 生成。#音乐 #原创音乐 #打工人 #AI生成 #城市",
+   "status": "published",
+   "platform": "sph",
+   "slot": 1,
+   "published_at": "2026-12-05T09:54:37+00:00",
+   "note": "｜09:54 由另一会话发布成功（视频号 objectId export/UzFfBgAAxN2TbGY3ZG70kszT4DCay3FVw），08:45 本会话 09:00 那次 AUTH_FAIL 300342 已作废；本地记录由 08:40 校验会话回填"
+  },
+  {
+   "slot": 2,
+   "slug": "20261205-i05-thaw",
+   "file": "content/output/20261205-i05-thaw/final.mp4",
+   "title": "冻肉别用热水泡",
+   "desc": "冻肉泡热水，你也是这么解冻的？ 其实不然，热水一泡，外层都烫老了。 冷水解冻肉才嫩，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #解冻 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "note": "12-05 夜间批次备用；第 3 镜证据＝白盘上灰白僵硬的肉 vs 粉红回弹的肉同框；qc PASS / motion 5.0-7.0-8.5（3/3）/ 06-qc.md 已签",
+   "published_at": "2026-12-05T12:31:07+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "20261205-i06-greens",
+   "file": "content/output/20261205-i06-greens/final.mp4",
+   "title": "绿叶菜别直接塞袋",
+   "desc": "青菜买回来，你直接塞进袋子？ 其实不然，袋里闷着水汽，菜才烂得快。 垫张纸扎几个孔，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #蔬菜保鲜 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "note": "12-05 夜间批次备用；第 3 镜证据＝水汽烂叶 vs 垫厨房纸翠绿，同框对比；qc PASS / motion 7.3-4.8-8.7（3/3）/ 06-qc.md 已签",
+   "published_at": "2026-12-05T18:01:04+00:00"
+  },
+  {
+   "slot": 4,
+   "slug": "20261204-i03-honey",
+   "file": "content/output/20261204-i03-honey/final.mp4",
+   "title": "蜂蜜结晶不是坏了",
+   "desc": "蜂蜜结成这样，你是不是直接扔了？ 其实不然，别扔，只是葡萄糖析出。 结晶不是坏，温水一泡就化开，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #蜂蜜 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "note": "12-04 夜间批次成品，当日未发，顺延到 12-05 12:30；qc PASS / motion 6.0（镜3 3.8，2/3 达标，06-qc.md 已签）｜08:45 从备份位恢复到 slot4（21:00 同批发 4,5）",
+   "published_at": "2026-12-05T21:01:03+00:00"
+  },
+  {
+   "slot": null,
+   "slug": "20261205-serial-ep1",
+   "file": "content/output/20261205-serial-ep1-volc/final.mp4",
+   "title": "年货五万·第1集：只转回两万",
+   "desc": "婆婆说小叔子没收到钱，儿媳掏出转账记录：五万，昨天下午两点零八，从婆婆账户转给了小儿子。婆婆当场转回两万，剩下三万去哪了？本视频由 AI 生成。#剧情 #婆媳 #家庭 #反转 #连载",
+   "status": "holding",
+   "platform": "sph",
+   "note": "60s 连载第1集；四段动作 5.8/5.5/5.7/5.8（均≥4.0）；结尾悬念“另外三万去哪了”；09:00 slot1。条目由 serial 会话写于 2026-12-05 01:47，本次夜间批次未改动。｜07:25 撤下返工：代词错误+情绪不到位｜08:45 MV03 顶掉 slot1 后留在队列但撤出发布槽（07:25 已判返工）"
+  },
+  {
+   "slot": null,
+   "slug": "mv03-mobanche",
+   "file": "projects/20261204-mv03-gongpai/final-v3.mp4",
+   "title": "末班车冷",
+   "desc": "末班车人挤人，冷的是风，也是心。原创 AI 歌曲 MV。本视频由 AI 生成。#原创音乐 #MV #AI音乐",
+   "status": "backup",
+   "platform": "sph",
+   "note": "另一会话 mv03 final-v3（74.4s/1080p）；已知缺陷：各镜不是同一张脸｜08:45 与 mv03-banche/final.mp4 字节相同（final-v3），撤出 slot5 避免 21:00 重复发"
+  }
+ ]
+}

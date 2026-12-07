@@ -1,0 +1,60 @@
+```json
+{
+  "slug": "lab-gemini-v2",
+  "analysis": {
+    "est_seconds": 12.06,
+    "what_i_changed": "将原5句扩写为8句，未注水而是增加了三个推进冲突的新信息点：1. 婆婆的由头（第2句‘帮你收拾’，试图掩盖偷窃）；2. 媳妇的具体证据（第5句‘夹层也翻了’，戳破婆婆不是整理而是蓄意搜刮）；3. 婆婆的尾钩反击（第8句‘我找儿子去’，直接引出下集告状的悬念）。总字数37字，满足≤40字的硬上限，时长落在11.5-13.4秒的安全区间内。"
+  },
+  "two_shot": true,
+  "drive_note": "woman 说第 1/3/5/7 句，mother 说第 2/4/6/8 句。两人情绪从对峙到爆发，语速紧凑，不要留多余空白。",
+  "dialogue": [
+    {
+      "speaker": "woman",
+      "text": "翻我包了？",
+      "voice": "assets/voices/woman-tight.wav"
+    },
+    {
+      "speaker": "mother",
+      "text": "帮你收拾。",
+      "voice": "assets/voices/mother-tight.wav"
+    },
+    {
+      "speaker": "woman",
+      "text": "少了两百。",
+      "voice": "assets/voices/woman-tight.wav"
+    },
+    {
+      "speaker": "mother",
+      "text": "我拿咋了。",
+      "voice": "assets/voices/mother-tight.wav"
+    },
+    {
+      "speaker": "woman",
+      "text": "夹层也翻了。",
+      "voice": "assets/voices/woman-tight.wav"
+    },
+    {
+      "speaker": "mother",
+      "text": "一家人怕啥。",
+      "voice": "assets/voices/mother-tight.wav"
+    },
+    {
+      "speaker": "woman",
+      "text": "这钱我拿走了。",
+      "voice": "assets/voices/woman-tight.wav"
+    },
+    {
+      "speaker": "mother",
+      "text": "我找儿子去！",
+      "voice": "assets/voices/mother-tight.wav"
+    }
+  ],
+  "video_generation": {
+    "scene": "assets/scenes/doorway-v2.png",
+    "prompt": "A young woman and an elderly woman standing side-by-side in a doorway, arguing. both women framed from knees up, both faces fully inside the frame, no person cropped by the frame edge. The young woman has an open handbag, the elderly woman holds cash. Cinematic lighting, realistic drama scene, highly detailed.",
+    "action": "The young woman holds an open handbag and gestures angrily. The elderly woman waves her hand dismissively, holding some banknotes. As the argument escalates, the young woman swiftly reaches out, forcefully snatches the banknotes from the elderly woman's hand, and stuffs them into her own bag. The elderly woman reacts with shock, stomps her foot, and points fiercely towards the inside of the house, turning her body slightly as if ready to storm off.",
+    "seed": 73000101,
+    "denoise": 0.85
+  }
+}
+```

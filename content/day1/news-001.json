@@ -1,0 +1,20 @@
+{
+  "slug": "day1-news-001",
+  "type": "news",
+  "badge": "时事热点",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold shapes, accent red, no text, no letters, vertical composition, modern tech news style",
+  "lines": [
+    "今天科技圈三件事。",
+    "英伟达把黄仁勋请回来了。",
+    "华为新品牌要出平板。",
+    "微信鸿蒙版又升了一级。"
+  ],
+  "scenes": [
+    {"prompt": "a stylized news studio desk with a glowing screen and floating headlines cards, flat 2D", "seed": 20261141},
+    {"prompt": "a stylized silicon chip with a crown floating above it, green and black palette, flat 2D", "seed": 20261142},
+    {"prompt": "a stylized tablet floating with abstract signal waves, blue and white palette, flat 2D", "seed": 20261143},
+    {"prompt": "two stylized smartphone screens connected by an upgrade arrow, green and white palette, flat 2D", "seed": 20261144}
+  ],
+  "keywords": ["黄仁勋","平板","鸿蒙"]
+}

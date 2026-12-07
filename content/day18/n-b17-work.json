@@ -1,0 +1,62 @@
+{
+ "slug": "day18-b17-work",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "主管让我替他背锅",
+ "end_hook": "关注看下集",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "这个错，你认也得认，不认也得认。",
+ "reveal_line": "是你的签字",
+ "source_structure": "pulse 2026-11-30 剧情·抖音 rank1《压抑的生活》「长期压抑 → 一次当面对质 → 反转」：只借「先被压制、后被当场翻盘」的结构，情节换成职场背锅，不复用家庭悬疑设定",
+ "second_beat": "第 2 镜把「让你认错」翻成「这一页是你签的字」：责任被弹回给对方，不是重复第 1 镜的施压",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "Medium-full shot from head to knees of the 45-year-old Chinese man from image2, the main subject standing on the open grey carpet in front of the white office desk in the open-plan office from image1, framed three-quarter body with both legs and both feet clearly visible, his right hand holding a stack of printed documents at waist height, his left arm raised and pointing at the camera, jaw tight, mouth open mid-sentence. He is clearly visible in the office, not an empty room. Keep his short black hair, navy polo shirt, dark trousers and slightly heavy build exactly as image2. Keep the office exactly as image1: white desks with black monitors, green potted plants, glass partitions, pale window blinds, cool daylight. He is inside the office, not a grey studio backdrop. He is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, empty office, no person, missing person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.82,
+    "seed": 78100231
+   },
+   "voice": "assets/voices/boss.wav",
+   "line": "这个错，你认也得认，不认也得认。",
+   "action": "He stands upright, slams the stack of documents down on the white desk, then points straight at the camera.",
+   "camera": "Camera holds a steady head-to-knees medium shot and trucks right slightly.",
+   "seed": 78100231
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the 28-year-old Chinese woman from image2, the main subject standing in the centre of the open-plan office from image1, framed three-quarter body with both legs and both feet clearly visible, she holds a stack of printed documents up at chest height with both hands, the last page turned toward the camera, her body squared to the lens, staring straight at the camera. She is clearly visible in the office, not an empty room. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: white desks with black monitors, green potted plants, glass partitions, pale window blinds, cool daylight. She is inside the office, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, empty office, no person, missing person, extra people, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, only hand, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85,
+    "seed": 78100222
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这一页，明明是你的签字，你赖得掉吗？",
+   "action": "She lowers the stack of printed documents to her side and stares straight at the lens.",
+   "camera": "Camera pushes in fast and stops on her face.",
+   "seed": 78100222
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the 28-year-old Chinese woman from image2, the main subject standing in the centre of the open-plan office from image1, framed three-quarter body with both legs and both feet clearly visible, she holds a stack of printed documents against her chest and turns her body toward the camera with her chin up, staring straight at the lens. She is clearly visible in the office, not an empty room. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: white desks with black monitors, green potted plants, glass partitions, pale window blinds, cool daylight. She is inside the office, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, empty office, no person, missing person, extra people, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, only hand, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85,
+    "seed": 78100223
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这锅，我不背，谁签的谁认账。",
+   "action": "She pulls the documents back, presses them to her chest and steps toward the camera; behind her an office chair rolls back.",
+   "camera": "Camera pulls back fast as she steps toward the lens.",
+   "seed": 78100223
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

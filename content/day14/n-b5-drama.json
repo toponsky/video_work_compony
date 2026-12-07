@@ -1,0 +1,55 @@
+{
+ "slug": "day14-b5-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆带人来看我的房",
+ "end_hook": "第 2 集：她做了什么？",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up, chest-up portrait of the woman from image2 standing in the living room from image1, facing the camera. Keep her face, dark ponytail and white t-shirt exactly as image2. Keep the room exactly as image1: the worn sofa with knitted throw, the wooden coffee table with a plate of oranges, the sideboard with framed family photos and pothos plant, warm afternoon window light. She stands inside the room, the room fills the background, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，你带人来看房，怎么不跟我说？",
+   "action": "She walks two steps toward the camera, stops, and speaks; her shoulders turn slightly as she settles.",
+   "camera": "Camera slowly pushes in and follows her.",
+   "seed": 74000001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "assets/characters/mother.png",
+    "prompt": "Place the young woman from image2 and the older woman from image3 together in the living room from image1, standing face to face in a tense conversation: the young woman on the left, the older woman on the right, both seen from the knees up. Keep the room exactly as image1: same sofa, wooden coffee table with oranges, sideboard with framed family photos, trailing pothos plant, warm afternoon window light. Keep their faces, hair and clothing exactly as image2 and image3, do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, deformed hands, extra fingers, different room, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "房是我儿子的，我想卖。",
+   "action": "The older woman raises her arm and points toward the door as she speaks, then drops her hand; the younger woman follows the gesture with her eyes.",
+   "camera": "Camera slowly arcs to the right around the two women.",
+   "two_shot": true,
+   "drive_note": "Only the older woman on the right speaks, her lips move naturally; the younger woman on the left stays still with her lips closed, listening.",
+   "seed": 74000002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up, chest-up portrait of the woman from image2 standing beside the sofa in the living room from image1, facing the camera. Keep her face, ponytail and white t-shirt exactly as image2. Keep the room exactly as image1: knitted throw on the sofa, plate of oranges, framed family photos, pothos plant, warm afternoon light. She stands inside the room, the room fills the background, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, deformed hands, extra fingers, tears, dark, blue cast, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "房本只有我的名字，首付我出的。",
+   "action": "She steps closer to the camera, stops, and speaks.",
+   "camera": "Camera pushes in slowly as she steps forward.",
+   "seed": 74000003
+  }
+ ]
+}

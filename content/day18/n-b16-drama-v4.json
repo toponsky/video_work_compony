@@ -1,0 +1,60 @@
+{
+ "slug": "day18-b16-drama-v4",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我妈寄的腊肉扔了",
+ "end_hook": "关注看下集",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "first_frame": "face",
+ "hook_line": "这破箱子，一股味儿，我早扔了。",
+ "reveal_line": "我妈寄的",
+ "source_structure": "pulse 2026-11-30 剧情·抖音 rank3「同学会被当成乡下养猪户 → 亮出底牌反转」：只借「先被人私自处置/看轻、后当面翻盘」这一结构，情节换成婆媳家务，不复用同学会设定",
+ "second_beat": "第 2 镜把「扔东西」翻成「你凭什么动我妈的东西」：冲突从「扔不扔」变成「谁有权处置」，不是重复第 1 镜的一句抱怨",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she carries a plain brown cardboard box in both arms at chest height and stands facing the camera near the open doorway at the back of the room with both feet flat on the wooden floor, her upper body turned three-quarters toward the camera, mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.82
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "这破箱子，一股味儿，我早扔了。",
+   "action": "She speaks her line straight into the camera and walks toward the lens while holding the box against her chest, her feet stepping on the floor one after another.",
+   "camera": "Camera pushes in steadily as she walks toward the lens, ending in a medium close-up of her face.",
+   "seed": 78100101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor beside the wooden coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she has just set a plain brown cardboard box down hard on the coffee table and holds it with one palm flat on top, her body squared to the camera, chin up, staring straight at the lens. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, extra people, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, only hand, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling",
+    "denoise": 0.85,
+    "seed": 78100112
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "我妈寄的腊肉，你扔之前问过我吗？",
+   "action": "She stands upright, pushes the cardboard box across the coffee table toward the camera with one flat palm, then straightens up and stares straight at the lens.",
+   "camera": "Camera pushes in fast and stops on the box.",
+   "seed": 78100112
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she holds a plain brown cardboard box against her chest and stares straight at the lens with her chin up. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, extra people, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, only hand, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "你的东西，我一样也不会动，你放心。",
+   "action": "She sets the cardboard box down on the coffee table, then straightens up, crosses her arms and stares straight at the camera.",
+   "camera": "Camera pushes in slightly and keeps her full body in frame.",
+   "seed": 78100131
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

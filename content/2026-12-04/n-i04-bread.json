@@ -1,0 +1,65 @@
+{
+ "slug": "20261204-i04-bread",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "面包别放冷藏",
+ "hook_line": "面包吃不完，你是不是塞进冷藏？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "冷藏反而硬得更快",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "volc_prompt": "竖屏 9:16，写实生活科普，同一间 insight-kitchen（白柜、石英台面、木地板、右窗、水槽、木菜板、电水壶）。30 岁中国女性，中长直发、米色开衫、白T、深蓝牛仔裤、白帆布鞋，双脚平踩地面。0-4秒：手托一片白吐司举到胸前，快推说「面包吃不完，你是不是塞进冷藏？」。4-8秒：从透明自封袋里抽出一片冷藏过的硬面包片，拇指用力按，按不动、掉渣，摇头说「其实不然，冷藏反而硬得更快。」。8-15秒：两手各拿一片对比——左手冷藏片硬挺、中间裂开，右手冷冻回温片能对折，快推+环绕说「要冷冻，吃前回温。下次带你看别的。」 不换房间、不换衣服、不要字幕水印。",
+ "source_structure": "一句话结论先行 + 同屏 A/B 对比实证，来源：抖音时事热点榜 Top1 的 6 秒结论式结构与 pulse brief 的疑问句 15%、数字 16% 元素。第一镜疑问句开场，第二镜揭底（其实不然），第三镜同屏 A/B 物证。",
+ "second_beat": "第2镜先给「冷藏后的结果」：硬得按不动、掉渣，观众一眼看到代价，第3镜的冷冻回温对比才有用",
+ "note": "2026-12-04 01:00 夜间批次备用，新线《生活里的小真相》。3 镜，台词 15/14/18 字；第3镜证据＝冷藏硬面包片 vs 冷冻回温面包片，同框掰弯对比。H3 原生出声，不 TTS。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a single slice of white sandwich bread flat on her right palm, arm extended slightly toward the camera. Her left hand points at the bread with one finger. The slice is soft, pale, and pliable, with a light brown crust. Her expression is curious, eyebrows raised, eyes looking at the bread slice. On the quartz countertop in front of her lies a white ceramic plate with a few more slices of bread stacked on it. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "面包吃不完，你是不是塞进冷藏？",
+   "action": "Pick up a slice of bread from the wooden cutting board and hold it flat in front of chest, turning it slightly.",
+   "camera": "fast push-in from medium-full to the bread slice",
+   "seed": 84200101,
+   "dur": 4.3
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a stiff, dry slice of white sandwich bread in her right hand at chest height and presses it with the thumb of her left hand; the slice stays rigid and straight, with a few dry crumbs on its surface and on the counter. An open clear zip-top plastic bag lies flat on the quartz countertop in front of her. Her expression is skeptical, head tilted slightly to the right, eyes looking at the bread. The bread slice is the same white sandwich bread from the previous shot but visibly dry and rigid. Daylight from the right window illuminates the scene. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "其实不然，冷藏反而硬得更快。",
+   "action": "She takes a stiff dry slice of bread out of an open clear zip-top bag and presses it with her left thumb; the slice does not bend, a few dry crumbs fall, and she shakes her head.",
+   "camera": "truck right and push in on the stiff slice as her thumb presses it",
+   "seed": 84200202,
+   "dur": 4.2
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds two slices of white sandwich bread side by side at chest height. The left slice is the stiff, dry refrigerated slice from the previous shot, held horizontally and rigid with a visible crack along its middle and dry crumbs on the surface. The right slice is thawed frozen bread, soft and pliable, folded in half without breaking. Her expression is confident, with a small smile, eyes looking at the camera. Both slices are white sandwich bread with light brown crust. The contrast between the rigid cracked slice and the soft folded slice is the sharpest part of the frame. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "要冷冻，吃前回温。下次带你看别的。",
+   "action": "Hold two bread slices side by side: one stiff refrigerated slice from the bag, one thawed frozen slice; bend the stiff one until it cracks and crumbles, while the other folds flexibly.",
+   "camera": "quick push-in to the two slices, then a short arc around them",
+   "seed": 84200303,
+   "dur": 5.4
+  }
+ ],
+ "asset_status": "READY-2026-12-03：host-a + insight-kitchen"
+}

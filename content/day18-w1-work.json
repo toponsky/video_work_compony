@@ -1,0 +1,58 @@
+{
+ "slug": "day18-w1-work",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "我的方案，他写了自己名字",
+ "end_hook": "下集：我把客户约到了他家楼下",
+ "bgm_tags": "tense strings, low pulse",
+ "first_frame": "face",
+ "hook_line": "这个方案，是你做的？",
+ "reveal_line": "PPT 最后一页，还是我的水印",
+ "shots": [
+  {
+   "dur": 3,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium shot of the young Chinese woman from image2 standing beside an open-plan office desk in the office from image1, full body visible, legs in frame, she slaps a printed deck onto the desk and stares at the camera, jaw set. Keep her short black bob, white shirt and dark trousers exactly as image2. Office: white desks, monitors, plants, glass wall. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, sitting, back to camera, crying, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这个方案，是你做的？",
+   "action": "She slams the printed deck onto the desk and snaps her head toward the camera.",
+   "camera": "Camera pushes in sharply.",
+   "seed": 74000101
+  },
+  {
+   "dur": 3,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "Medium close-up of the Chinese male manager from image2 in the office from image1, he leans back in his chair and waves one hand dismissively, chin lifted. Keep his short hair, navy polo shirt and keys on the desk exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "团队的东西，写谁都一样",
+   "action": "He leans back, flicks his hand, and turns his chair away.",
+   "camera": "Camera holds a static medium close-up.",
+   "seed": 74000102
+  },
+  {
+   "dur": 3,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium shot of the young woman from image2 in the office from image1, full body visible, legs in frame, she lifts her laptop toward the camera with the slides open and walks out of frame, glancing back once. Keep her white shirt and bob exactly as image2. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那我拿走，团队的东西",
+   "action": "She snaps the laptop shut, picks it up, and walks out, looking back once.",
+   "camera": "Camera arcs right following her.",
+   "seed": 74000103
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "20261208-c01-diet-15s",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "reveal_line": "这体重计是不是坏了",
+ "end_hook": "这体重计是不是坏了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "static eye-level full-body shot, young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants, white slippers, both feet flat on the floor in white slippers, standing upright on a white digital scale in the living room, arms relaxed at sides, a clear box of lettuce at her feet on the wooden floor, green sofa behind her, warm lamp light, small open kitchen on the right, scale screen blown out unreadable, neutral focused expression",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, numbers on display, LCD text, text, watermark, back view, walking away, different room"
+   },
+   "end_prompt": "Same static eye-level full-body shot, same framing, same room. The same young woman stands on the white scale on the wooden floor, now holding an open clear plastic box of lettuce in both hands, the box half empty with fewer leaves, cheeks puffed out while chewing, looking down at the scale with a resigned expression. Both feet in white slippers flat on the scale. The scale display is a completely blank white glow, no digits, no numbers. No text, no second person.",
+   "native": true,
+   "line": "减肥第一天，先站上去称一称。怎么还是这个数？我就吃一口生菜，真的就一口。这双鞋子也算重量吧？这体重计是不是坏了？",
+   "dur": 15.0,
+   "action": "0-5s: she stands upright on the scale, arms relaxed, takes a small proud breath; 5-10s: she lifts the lettuce box and takes big crunchy bites; 10-15s: she lowers the box, looks down at her feet, and points at the slippers as if blaming them",
+   "camera": "static eye-level full body, locked-off",
+   "seed": 86610001,
+   "h3_prompt": "integrated_multimodal_description: A 15-second single continuous take. In a warm living room with a green sofa, wood floor, warm lamp light, and an open kitchenette on the right, a young woman in casual home clothes and white slippers stands on a white digital bathroom scale on the wooden floor. She wears the same white slippers throughout. Static eye-level full-body shot, single continuous take, exactly one person, she stays in frame, no cuts. First frame state: she stands on the scale, hands on hips, looking down at the scale display with an expectant and slightly smug expression; the scale display is a completely blank white glow, no digits, no numbers, no text. Final frame state: same framing and same eye-level full-body shot, she is still standing on the scale, now holding an already half-eaten box of lettuce in both hands; the box is open and half the leaves are gone; her cheeks are puffed from chewing, and she looks down at the scale with a resigned, defeated face. In between: she remains on the scale, shifts from hands-on-hips anticipation into visible action; she reaches for the lettuce box, brings it to her chest, opens it, and starts eating the leaves in large visible bites, chewing with her cheeks bulging, then glances down at the scale display as if hoping the number changed; there is no visible number change because the display stays blank. The scale never shows any number. At 00:00.900, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 减肥第一天，先站上去称一称。</d> She keeps her hands on her hips as she says this. At 00:06.000, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 怎么还是这个数？我就吃一口生菜，真的就一口。</d> She is holding the lettuce box and chewing, then looks down at the blank display. At 00:12.500, she says in a bright young female voice with a neutral accent and a measured speaking rate (S1): <d>[Chinese] 这双鞋子也算重量吧？这体重计是不是坏了？</d> She glances down at her white slippers and then back at the scale with a defeated expression. No on-screen text, no subtitles, no second person.\n\noverall_soundscape: Her clear young female voice is the main sound, recorded dry and present, with a neutral accent and a measured speaking rate. The only other sounds are very light realistic foley: the soft creak of the scale platform under her white slippers, the crinkle of the lettuce box being opened, and faint chewing sounds with a slight mouth-full quality. No background music, no room tone beyond a barely perceptible indoor hush, no other voices, no offscreen dialogue.\nnon_diegetic_music: none."
+  }
+ ]
+}

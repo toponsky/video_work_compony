@@ -1,0 +1,20 @@
+{
+  "slug": "day3-news-003",
+  "type": "news",
+  "badge": "热点解读",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold geometric shapes, accent red and slate, no text, vertical composition",
+  "lines": [
+    "最近很多人开始用 AI 修图。",
+    "为什么突然火了？",
+    "因为门槛没了。",
+    "一句话，就能改一张照片。"
+  ],
+  "scenes": [
+    {"prompt": "a phone screen showing a photo being edited with floating AI sparkles, flat 2D editorial", "seed": 20261311},
+    {"prompt": "a crowd of simple figures holding phones, one glowing, flat 2D", "seed": 20261312},
+    {"prompt": "a locked gate opening with a key made of light, flat 2D", "seed": 20261313},
+    {"prompt": "a photo transforming with one tap, before and after split, flat 2D", "seed": 20261314}
+  ],
+  "keywords": ["AI 修图","门槛"]
+}

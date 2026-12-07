@@ -1,0 +1,29 @@
+{
+ "slug": "20261208-c04-yoga-15s",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "瑜伽第一天",
+ "reveal_line": "这垫子是不是太软了",
+ "end_hook": "这垫子是不是太软了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "calm flute, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "young woman with black high ponytail, light blue zip-up hoodie, gray joggers and white slippers stands on an unrolled purple yoga mat in a living room with green sofa, wooden floor, warm lamp and small open kitchen on the right. Static eye-level full-body shot, camera locked off. Both feet flat on the floor, white slippers, exactly one person. She holds both arms overhead with palms together in a confident yoga pose.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, text, watermark, back view, walking away, different room"
+   },
+   "end_prompt": "Same static eye-level full-body shot, same framing, same living room and the SAME purple yoga mat in the same place on the wooden floor, warm lamp light. The same young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants and white slippers now sits slumped cross-legged on the purple mat, shoulders dropped, one hand holding a smartphone up in front of her face, the other hand resting on the mat, an exhausted 'giving up' expression. Exactly one person, both feet visible in slippers. The phone screen is a blank glow, no readable text. No second person, no watermark.",
+   "native": true,
+   "line": "瑜伽第一天，先把垫子铺好……这个动作要坚持三十秒……手臂好酸……这垫子是不是太软了，根本站不住。",
+   "dur": 15.0,
+   "action": "0-5s: she unrolls the yoga mat and stands on it striking a pose; 5-10s: she wobbles, drops onto the mat, grabs the phone and scrolls; 10-15s: she pats the mat and says the line with a complaining face",
+   "camera": "static eye-level full-body, locked-off",
+   "seed": 86640001
+  }
+ ]
+}

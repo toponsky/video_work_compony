@@ -1,0 +1,62 @@
+{
+ "slug": "lab-deepseek",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆翻我买菜钱被抓包",
+ "end_hook": "下集：我装了监控",
+ "bgm_tags": "tense, low strings, slow pulse",
+ "first_frame": "face",
+ "analysis": {
+  "structure": "年轻女人发现钱包被动，质问婆婆，婆婆先防守后承认挑衅，最后年轻女人收走钱完成反击并转身离开，形成冲突-反转-收口的完整闭环。",
+  "beat_map": "发难质问 / 找借口防守 / 摆证据进攻 / 承认挑衅 / 动作收口",
+  "what_i_changed": "场景从客厅改为厨房，动作改为放钱包到案板再收走，保留质问-防守-列证据-承认-反击的骨架，最后一句‘钱我拿走了’配合拿钱包转身动作收口，强化冲突结果。"
+ },
+ "take": {
+  "scene": "assets/scenes/kitchen-v2.png",
+  "chars": [
+   "assets/characters/woman.png",
+   "assets/characters/mother.png"
+  ],
+  "seed": 73000101,
+  "denoise": 0.85,
+  "prompt": "In a small old-fashioned kitchen with tiled walls, a gas stove, and a wooden cutting board, a young Chinese woman with short black bob hair, wearing a white crew-neck T-shirt and black trousers, stands near the entrance holding a brown wallet. Opposite her, an elderly Chinese woman with short gray hair, wearing an olive-green short-sleeve polo shirt and dark gray trousers, stands by the stove facing her. Medium two-shot, natural warm daylight from a small window, both faces clearly visible, locked face, locked hairstyle, locked clothing.",
+  "neg": "multiple people, face swap, extra limbs, missing limbs, deformed hands, mutated fingers, text, watermark, logo, disfigured face, bad anatomy, blurry, low quality",
+  "action": "The young woman steps closer to the counter, places the wallet on the cutting board, opens it and flips through the bills, then looks up at the older woman. The older woman turns from the stove toward her, speaking. The young woman closes the wallet, grabs it, and turns away toward the door, while the older woman watches silently.",
+  "camera": "static medium shot with a very slight slow push-in",
+  "two_shot": true,
+  "drive_note": "Line 1 woman speaks while mother remains silent with lips closed; line 2 mother speaks while woman listens with lips closed; line 3 woman speaks while mother listens; line 4 mother speaks while woman listens; line 5 woman speaks while picking up wallet and turning away, mother silent.",
+  "est_seconds": 10.05,
+  "lines": [
+   {
+    "line": "我的钱包你翻过？",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.15
+   },
+   {
+    "line": "我看下多少钱",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.15
+   },
+   {
+    "line": "少了两百，我数过",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.15
+   },
+   {
+    "line": "我拿了又怎样",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.15
+   },
+   {
+    "line": "钱我拿走了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.15
+   }
+  ]
+ }
+}

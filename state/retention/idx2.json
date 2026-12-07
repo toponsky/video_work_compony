@@ -1,0 +1,99 @@
+{
+ "index": 2,
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "我妈问我为什么不结婚 #搞笑 #打工人 2026/11/26 35.86% 10.50秒 711 0 0 0 0 0 0 0 0 0 0 0 0 0",
+  "date": "2026/11/26"
+ },
+ "captured_at": "2026-11-26T23:22:34+0000",
+ "label_xy": [
+  506,
+  763
+ ],
+ "series": [
+  {
+   "t": 0,
+   "retention": 99.4
+  },
+  {
+   "t": 5,
+   "retention": 85.7
+  },
+  {
+   "t": 10,
+   "retention": 70.8
+  },
+  {
+   "t": 15,
+   "retention": 55.9
+  },
+  {
+   "t": 20,
+   "retention": 42.2
+  },
+  {
+   "t": 25,
+   "retention": 29.8
+  },
+  {
+   "t": 30,
+   "retention": 29.8
+  },
+  {
+   "t": 35,
+   "retention": 28.6
+  },
+  {
+   "t": 40,
+   "retention": 27.3
+  },
+  {
+   "t": 45,
+   "retention": 26.1
+  },
+  {
+   "t": 50,
+   "retention": 24.8
+  },
+  {
+   "t": 55,
+   "retention": 23.6
+  },
+  {
+   "t": 60,
+   "retention": 22.4
+  },
+  {
+   "t": 65,
+   "retention": 19.9
+  },
+  {
+   "t": 70,
+   "retention": 17.4
+  },
+  {
+   "t": 75,
+   "retention": 14.9
+  },
+  {
+   "t": 80,
+   "retention": 13.7
+  },
+  {
+   "t": 85,
+   "retention": 12.4
+  },
+  {
+   "t": 90,
+   "retention": 11.2
+  },
+  {
+   "t": 95,
+   "retention": 9.9
+  },
+  {
+   "t": 100,
+   "retention": 9.9
+  }
+ ]
+}

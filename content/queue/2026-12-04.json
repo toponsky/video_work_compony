@@ -1,0 +1,58 @@
+{
+ "day": "2026-12-04",
+ "platform": "sph",
+ "note": "01:00 日更批次（开发部生产，不发布）。今日 4 条：09:00 MV（mv 线已选 singer/stage/mic/vocal，10 秒清唱表演）、12:30 婆媳《年货·夹层五万》（复刻 b23 骨架 + 新 CTA，12.88s 单变量测试）、18:00 生活真相《面包别放冷藏》（夜间批次成品，第 3 镜两片同框证据）、21:00 职场对照《主管抢署名》（本地 3 版 + 火山 1 版择优）。夜间蜂蜜条 20261204-i03-honey 留 queue.backup。火山两条均生成但未采用：popo 有烧入字幕与本地字幕规格冲突，office 文档特写文字乱码（QC 红线）。",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "mv02-yuanfang-xiaogue",
+   "file": "content/output/mv02-yuanfang-xiaogue/final.mp4",
+   "title": "远方的小雀",
+   "desc": "10 秒清唱片段。远方的小雀，飞过我的窗。 本视频由 AI 生成。#原创音乐 #MV #清唱",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-04T09:00:50+00:00"
+  },
+  {
+   "slot": 2,
+   "slug": "20261204-b24-popo",
+   "file": "content/output/20261204-b24-popo/final.mp4",
+   "title": "婆婆把年货送小叔子，夹层五万也没了",
+   "desc": "妈，我给我妈买的年货，你送小叔子了？ 夹层里那五万，是我妈做手术的钱。 今天必须补上。下集：这五万婆婆会补吗？关注看结果 本视频由 AI 生成。#剧情 #婆媳 #家庭 #反转 #扎心",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-04T12:31:05+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "20261204-i04-bread",
+   "file": "content/output/20261204-i04-bread/final.mp4",
+   "title": "面包别放冷藏",
+   "desc": "面包吃不完，你是不是塞进冷藏？ 其实不然，冷藏反而硬得更快。 要冷冻，吃前回温，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #面包 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-04T18:01:01+00:00"
+  },
+  {
+   "slot": 4,
+   "slug": "20261204-w25-office",
+   "file": "content/output/20261204-w25-office/final.mp4",
+   "title": "主管把我的方案署名换成他自己",
+   "desc": "这方案明明是我写的，你怎么能把名字换成你的？ 团队的东西，我作为主管汇报怎么了？ 文档创建记录在我这，你署名无效。下集：他会撤回汇报吗？关注看结果 本视频由 AI 生成。#职场 #办公室 #反转 #打工人",
+   "status": "published",
+   "platform": "sph",
+   "published_at": "2026-12-04T21:01:00+00:00"
+  }
+ ],
+ "backup": [
+  {
+   "slug": "20261204-i03-honey",
+   "file": "content/output/20261204-i03-honey/final.mp4",
+   "title": "蜂蜜结晶不是坏了",
+   "desc": "蜂蜜结成这样，你是不是直接扔了？ 其实不然，别扔，只是葡萄糖析出。 结晶不是坏，温水一泡就化开，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #蜂蜜 #生活技巧",
+   "status": "backup",
+   "platform": "sph",
+   "note": "夜间批次成品；motion 6.0（镜3 3.8，2/3 达标）"
+  }
+ ]
+}

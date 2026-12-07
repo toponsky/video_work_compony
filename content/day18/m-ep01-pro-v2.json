@@ -1,0 +1,211 @@
+{
+ "title": "赤金缠丝镯",
+ "logline": "雪夜归府，庶妹腕上的赤金缠丝镯竟是亡母遗物；继母反诬偷窃，女主在内室发现镯内刻字，当众反转，牵出亡母死因。",
+ "reveal_line": "这镯子内圈，刻着我娘的名字。",
+ "cta_line": "关注看下集，查清亡母死因",
+ "characters": [
+  {
+   "name": "zhiwei",
+   "desc": "嫡女，戴蓝对襟褙子，左眼下一颗小痣"
+  },
+  {
+   "name": "liushi",
+   "desc": "继母，深紫红织金褙子"
+  },
+  {
+   "name": "zhirou",
+   "desc": "庶妹，莲花粉襦裙，腕戴赤金缠丝镯"
+  },
+  {
+   "name": "shenfu",
+   "desc": "父亲，只给侧脸或背影"
+  }
+ ],
+ "scenes": {
+  "gate": "the stone steps and vermilion gate of a Song-dynasty official residence at night, falling snow, two paper lanterns glowing warm orange, wet stone paving",
+  "hall": "a Song-dynasty reception hall, dark red lacquered pillars, long rosewood table with a celadon tea set, embroidered screens, warm candlelight",
+  "inner": "a spare quiet inner room, one oil lamp on a small table, an old wooden chest, a memorial tablet for the deceased mother, a half-open lacquered cosmetics box, cold blue window light"
+ },
+ "shots": [
+  {
+   "i": 1,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "雪夜，女主站在府门前石阶上，抬头看灯笼，雪花落在肩头。",
+   "line": "今晚雪再大，也拦不住我回府拿回我娘的东西。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "low angle slow push from gate to her face"
+  },
+  {
+   "i": 2,
+   "scene": "gate",
+   "who": "zhirou",
+   "sec": 9,
+   "cn": "门开，庶妹迎出，右手腕赤金缠丝镯晃眼，脸上得意。",
+   "line": "姐姐这么晚回来，是怕爹忘了你，还是想偷点什么？",
+   "subject": "zhirou: oval face tapering to a pointed chin, bright almond eyes, pouty expression, hair in twin loops with silk flowers, lotus-pink ruqun dress, a twisted gold bangle on her right wrist",
+   "camera": "close on bangle then tilt up to her face"
+  },
+  {
+   "i": 3,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 8,
+   "cn": "女主目光落在镯子上，眼神一凛，复归平静。",
+   "line": "你手上这赤金缠丝镯，是我娘的吧？到底哪来的？",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "extreme close on her eyes, then rack focus to bracelet"
+  },
+  {
+   "i": 4,
+   "scene": "gate",
+   "who": "liushi",
+   "sec": 10,
+   "cn": "继母从门内走出，护在庶妹身前，笑里藏刀。",
+   "line": "自然是我给她的，她该得的，难道还轮得到你？",
+   "subject": "liushi: round face, thin arched eyebrows, tight smile, glossy black hair in an elaborate bun with many gold pins, deep magenta brocade jacket with gold-woven pattern, gold nail guards",
+   "camera": "medium shot from inside gate looking out, snow in foreground"
+  },
+  {
+   "i": 5,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 9,
+   "cn": "女主上前一步，不卑不亢，直视继母。",
+   "line": "我娘的遗物，什么时候成了她该得的？你给我说清楚。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "tracking lateral, keeping zhiwei center frame"
+  },
+  {
+   "i": 6,
+   "scene": "gate",
+   "who": "liushi",
+   "sec": 10,
+   "cn": "继母冷笑，拉起庶妹转身进府。",
+   "line": "你偷了府里的镯子还嘴硬，进去让老爷评理，看谁丢人。",
+   "subject": "liushi: round face, thin arched eyebrows, tight smile, glossy black hair in an elaborate bun with many gold pins, deep magenta brocade jacket with gold-woven pattern, gold nail guards",
+   "camera": "high angle looking down at liushi and zhirou, then they walk in"
+  },
+  {
+   "i": 7,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "正厅内，父亲侧身而立，女主进门，继母庶妹跟在后面。",
+   "line": "爹，女儿刚从外面回来，她们就诬我偷窃，我有话要说。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "wide establishing shot of hall, zhiwei enters frame"
+  },
+  {
+   "i": 8,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 11,
+   "cn": "继母抢话，指着女主，转头向父亲告状。",
+   "line": "她偷了府里的赤金缠丝镯，还撒谎说什么是她娘的遗物。",
+   "subject": "liushi: round face, thin arched eyebrows, tight smile, glossy black hair in an elaborate bun with many gold pins, deep magenta brocade jacket with gold-woven pattern, gold nail guards",
+   "camera": "over-shoulder from behind shenfu, liushi in focus"
+  },
+  {
+   "i": 9,
+   "scene": "hall",
+   "who": "zhirou",
+   "sec": 10,
+   "cn": "庶妹晃动镯子，假哭抹泪。",
+   "line": "姐姐若真缺首饰，说一声便是，何必做这种偷鸡摸狗的事？",
+   "subject": "zhirou: oval face tapering to a pointed chin, bright almond eyes, pouty expression, hair in twin loops with silk flowers, lotus-pink ruqun dress, a twisted gold bangle on her right wrist",
+   "camera": "close on bangle, then slight pull back to show her face"
+  },
+  {
+   "i": 10,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "女主扫过父亲，眼神冷定，语气带讽。",
+   "line": "偷？我娘留给我的东西，用得着偷？你们才是贼吧？",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "low angle medium shot, zhiwei standing straight"
+  },
+  {
+   "i": 11,
+   "scene": "hall",
+   "who": "shenfu",
+   "sec": 12,
+   "cn": "父亲沉声，只给侧脸，未看女主。",
+   "line": "你既说这镯子是你娘的遗物，那可有凭证证明？",
+   "subject": "shenfu: thin face, short grey-streaked beard, dark blue official robe, SEEN ONLY IN PROFILE OR FROM BEHIND",
+   "camera": "profile shot from side, shenfu's face not fully visible"
+  },
+  {
+   "i": 12,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 11,
+   "cn": "女主抬头，转身看向内室方向。",
+   "line": "凭证就在内室，我娘生前的旧木箱里，你们敢不敢来？",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "tracking shot as she turns toward inner room"
+  },
+  {
+   "i": 13,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 9,
+   "cn": "内室，女主推门而入，油灯摇曳，她走向旧木箱。",
+   "line": "我娘留下的东西，一件都不能少，谁拿的谁还回来。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "follow behind zhiwei as she enters inner room"
+  },
+  {
+   "i": 14,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "女主站在亡母牌位前，手指轻抚牌位。",
+   "line": "娘，您留给我的，我今天一定拿回来，您在天上看着。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "close on hands touching memorial tablet, then tilt up to her face"
+  },
+  {
+   "i": 15,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 11,
+   "cn": "女主转身面对跟进来的庶妹，伸手要镯子。",
+   "line": "把你手上的镯子给我，我现在就证明给你们看，谁的偷的。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "medium two shot, zhiwei and zhirou, focus on zhiwei"
+  },
+  {
+   "i": 16,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "庶妹褪下镯子递过来，女主接过，转动内圈，露出刻字。",
+   "line": "这镯子内圈，刻着我娘的名字。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "extreme close on bracelet inner inscription, then hold on zhiwei's face as she speaks"
+  },
+  {
+   "i": 17,
+   "scene": "inner",
+   "who": "liushi",
+   "sec": 9,
+   "cn": "继母脸色骤变，上前想抢回镯子。",
+   "line": "不可能，这镯子是我买的，你休想在这里血口喷人！",
+   "subject": "liushi: round face, thin arched eyebrows, tight smile, glossy black hair in an elaborate bun with many gold pins, deep magenta brocade jacket with gold-woven pattern, gold nail guards",
+   "camera": "quick push in on liushi's face, trembling mouth"
+  },
+  {
+   "i": 18,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "女主举起镯子，目光如刀。",
+   "line": "你害死我娘，连遗物都抢？关注看下集，看我如何查清她怎么死的。",
+   "subject": "zhiwei: oval face, cold calm gaze, a tiny dark mole under her left eye, black hair in a LOW bun at the nape with a single thin silver hairpin, Song dynasty beizi in dai-blue over an undyed white cross-collar inner robe, black cloth shoes with white soles",
+   "camera": "slow zoom on her face, then cut to bracelet in her raised hand"
+  }
+ ]
+}

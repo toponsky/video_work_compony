@@ -1,0 +1,73 @@
+{
+ "slug": "20261203-insight-1",
+ "type": "insight",
+ "badge": "生活",
+ "hook": "手机充电整夜充，电池在偷偷受伤",
+ "end_hook": "下次带你看看另一个",
+ "first_frame": "object",
+ "bgm_tags": "light strings, curious, warm",
+ "volc_prompt": "场景：现代客厅，夜晚灯光暖黄。人物：30岁男性，穿家居服。动作：他从沙发起身，走到电视柜旁插座前，伸手将手机充电线插入手机，放下手机转身离开。运镜：跟拍人物走到插座，缓推至手机与充电线特写，快推至手机屏幕充电记录曲线，横移展示时间轴从0点到早上8点，标注“充满后反复充电”。强调同一场景不换房间，始终在客厅。时间轴：0-3秒跟拍走向插座，3-5秒缓推插入充电，5-8秒快推屏幕曲线，8-12秒横移时间轴，12-15秒定格加字幕。",
+ "evidence": "手机屏幕上的充电记录曲线，显示凌晨3点充满后仍有多次小电流充电波动",
+ "shots": [
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "场景：现代客厅，夜晚灯光暖黄。人物：30岁男性，穿家居服。动作：他从沙发起身，走到电视柜旁插座前，伸手将手机充电线插入手机，放下手机转身离开。运镜：跟拍人物走到插座，缓推至手机与充电线特写，快推至手机屏幕充电记录曲线，横移展示时间轴从0点到早上8点，标注“充满后反复充电”。强调同一场景不换房间，始终在客厅。时间轴：0-3秒跟拍走向插座，3-5秒缓推插入充电，5-8秒快推屏幕曲线，8-12秒横移时间轴，12-15秒定格加字幕。",
+    "neg": "text, watermark, extra people",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "你晚上睡觉前插上手机，一充就是整夜，觉得没啥大不了。",
+   "action": "walks in and reaches out",
+   "camera": "Camera follows from behind",
+   "seed": 81000101
+  },
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "其实不然，电池充满后还在反复涓流充电。",
+   "action": "leans in, checks the label",
+   "camera": "Camera pushes in",
+   "seed": 81000102
+  },
+  {
+   "dur": 4,
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "看，这是昨晚的充电记录，凌晨3点充满后，又充了5次小电流。",
+   "action": "lifts two items side by side to camera",
+   "camera": "Camera trucks left",
+   "seed": 81000103
+  },
+  {
+   "dur": 3,
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "下次带你看看另一个生活小真相。",
+   "action": "turns and walks out",
+   "camera": "Camera arcs right",
+   "seed": 81000104
+  }
+ ]
+}

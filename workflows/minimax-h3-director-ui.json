@@ -1,0 +1,379 @@
+{
+ "nodes": [
+  {
+   "id": 92,
+   "type": "SaveVideo",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "dsh/director_demo",
+    "auto",
+    "auto"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 114,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "STILL_WOMAN.png"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 119,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "minimax_h3\\minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 118,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "minimax_h3\\minimax_h3_video_vae_fp16.safetensors"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 126,
+   "type": "UNETLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "minimax_h3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "default"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 127,
+   "type": "CLIPLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "minimax_h3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "minimax",
+    "default"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 128,
+   "type": "RandomNoise",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    20261205
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 122,
+   "type": "KSamplerSelect",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "res_multistep"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 123,
+   "type": "BasicScheduler",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "simple",
+    25,
+    1
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 132,
+   "type": "MiniMaxH3ImageToVideo",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "示例提示词：她站在客厅质问，镜头推近",
+    704,
+    1280
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 130,
+   "type": "ComfyMathExpression",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 131,
+   "type": "PrimitiveFloat",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    6
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 115,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "STILL_MIDDLE.png"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 140,
+   "type": "LoadAudio",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "VO1.wav"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 141,
+   "type": "VRGDG_MiniMaxH3AudioDrive",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 160,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    "STILL_ERROR.png"
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 150,
+   "type": "MiniMaxH3AddGuide",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    96
+   ],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 125,
+   "type": "BasicGuider",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 124,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 121,
+   "type": "VAEDecode",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 120,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [],
+   "inputs": [],
+   "outputs": []
+  },
+  {
+   "id": 129,
+   "type": "CreateVideo",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "widgets_values": [
+    24,
+    8
+   ],
+   "inputs": [],
+   "outputs": []
+  }
+ ],
+ "links": []
+}

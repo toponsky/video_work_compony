@@ -1,0 +1,193 @@
+{
+ "song": "projects/20261204-mv03-gongpai/song-v8.wav",
+ "model": "medium",
+ "hook": "末班车好冷",
+ "lines": [
+  {
+   "section": "verse",
+   "line": "六点闹钟就响",
+   "want": "六点闹钟就响",
+   "heard": "有点闹钟",
+   "ratio": 0.6,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "我还没睡够眼酸",
+   "want": "我还没睡够眼酸",
+   "heard": "我还没睡够眼酸",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "挤上公交去上班",
+   "want": "挤上公交去上班",
+   "heard": "骑上公交区上班",
+   "ratio": 0.714,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "一路站到腿发软",
+   "want": "一路站到腿发软",
+   "heard": "一路站到腿",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "末班车好冷",
+   "want": "末班车好冷",
+   "heard": "摩班车好冷",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "风吹有点疼",
+   "want": "风吹有点疼",
+   "heard": "风吹有点疼",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "房租还得交",
+   "want": "房租还得交",
+   "heard": "子还得",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "日子还得扛",
+   "want": "日子还得扛",
+   "heard": "日子还得扛",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "下班又是末班车",
+   "want": "下班又是末班车",
+   "heard": "又冷摩班车",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "verse",
+   "line": "车厢里面有点冷",
+   "want": "车厢里面有点冷",
+   "heard": "班车出厢里面有点冷",
+   "ratio": 0.875,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "想家只能自己扛",
+   "want": "想家只能自己扛",
+   "heard": "在只能自己",
+   "ratio": 0.667,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "回到屋里黑又冷",
+   "want": "回到屋里黑又冷",
+   "heard": "回到屋里黑又冷",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "末班车好冷",
+   "want": "末班车好冷",
+   "heard": "摩班车好冷",
+   "ratio": 0.8,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "风吹有点疼",
+   "want": "风吹有点疼",
+   "heard": "风吹有点疼",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "房租还得交",
+   "want": "房租还得交",
+   "heard": "子还得",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "日子还得扛",
+   "want": "日子还得扛",
+   "heard": "日子还得扛",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "城市灯火有点冷",
+   "want": "城市灯火有点冷",
+   "heard": "里面有点冷",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "outro",
+   "line": "车声一直在响",
+   "want": "车声一直在响",
+   "heard": "一直在响",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "想家有点疼",
+   "want": "想家有点疼",
+   "heard": "有点疼",
+   "ratio": 0.75,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "日子还得接着扛",
+   "want": "日子还得接着扛",
+   "heard": "日子还得扛",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  }
+ ],
+ "pass_rate": 0.8,
+ "line_min": 0.55,
+ "hook_min": 0.8,
+ "pass_rate_min": 0.7,
+ "hook_pass": true,
+ "verdict": "PASS"
+}

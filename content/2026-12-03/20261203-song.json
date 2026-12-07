@@ -1,0 +1,15 @@
+{
+ "slug": "20261203-song",
+ "type": "music",
+ "badge": "原创歌曲",
+ "audio": "content/output/20261203-song/song.wav",
+ "lines": [
+  "地铁末班车摇摇晃晃",
+  "加完班的人靠着窗",
+  "手机亮了又暗下",
+  "下一站是不是家"
+ ],
+ "keywords": [
+  "加班到深夜的地铁"
+ ]
+}

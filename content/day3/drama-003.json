@@ -1,0 +1,21 @@
+{
+  "slug": "day3-drama-003",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "lines": [
+    {"text":"妈，猫呢？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"送人了，你对猫比对我好。","voice":"zh-CN-YunxiNeural"},
+    {"text":"……那你把它接回来。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"接回来了，它在你房间。","voice":"zh-CN-YunxiNeural"},
+    {"text":"妈，它怎么胖了。","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon girl looking around an empty living room, flat 2D", "seed": 20261321},
+    {"prompt": "round-headed white cartoon mom with arms crossed, flat 2D", "seed": 20261322},
+    {"prompt": "round-headed white cartoon girl surprised, flat 2D", "seed": 20261323},
+    {"prompt": "round-headed white cartoon mom pointing to a door, flat 2D", "seed": 20261324},
+    {"prompt": "a very round chubby white cartoon cat sitting on a bed, flat 2D", "seed": 20261325}
+  ],
+  "keywords": ["猫","接回来"]
+}

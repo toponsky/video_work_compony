@@ -1,0 +1,6 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic vertical short-drama style, the young Chinese woman in <Picture 1> remains in the same modest apartment by the window, preserving her face, hair, white t-shirt, and the window light. The camera holds a static medium close-up at eye level. She lifts her gaze slightly and asks in a quiet, tired young female voice (S1), <d>[Chinese] 妈，猫呢？</d> Her lips move naturally with the line, a small breath before speaking, minimal head movement, no other people.
+
+overall_soundscape: Quiet room tone, faint traffic outside, a soft breath.
+non_diegetic_music: Sparse low piano, barely audible.

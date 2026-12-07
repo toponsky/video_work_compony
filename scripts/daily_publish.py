@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""按队列发布当天的「第 N 条」。由定时任务在 09:00/12:30/18:00/21:00 调用。
+用法：python3 scripts/daily_publish.py --slot 1 [--queue content/queue/2026-11-25.json] [--dry]
+      python3 scripts/daily_publish.py --precheck      # 17:50 只读预检，不发布
+出口码：0 正常 / 5 距上一条 <2h / 6 渠道或版本字段没落库 / 7 成片缺失且无备用（QUEUE_BROKEN）
+"""
+import argparse, json, os, subprocess, sys, datetime, time, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PI = "http://192.168.178.132:8080/api/company"
+
+def _req(method, url, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"}, method=method)
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return r.read()
+
+
+def verify_publish_fields(slug):
+    """发布后自检：渠道与版本链接必须落库（2026-12-01 两次漏写，见 decisions D-20261201-06）。"""
+    import time as _t
+    for attempt in range(2):
+        try:
+            data = json.load(urllib.request.urlopen("http://192.168.178.132:8080/api/company", timeout=15))
+            row = next((i for i in data["items"] if i["slug"] == slug and i["status"] == "published"), None)
+            if row and row.get("publish_method") and row.get("versions_json"):
+                return "ok"
+            if attempt == 0:
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_versions.py"), "--slug", slug],
+                               capture_output=True, text=True, timeout=300)
+                _t.sleep(1)
+        except Exception as e:
+            print("VERIFY_ERR", str(e)[:120], flush=True)
+    return "missing"
+
+def patch_pi(slug, body):
+    """PATCH 只更新已登记的记录；slug 不存在时返回 404。"""
+    try:
+        _req("PATCH", f"{PI}/{slug}", body)
+        return "ok"
+    except urllib.error.HTTPError as e:
+        return "missing" if e.code == 404 else f"err {e.code}"
+    except Exception as e:
+        return f"err {e}"
+
+def register_pi(day, platform, item, published_at):
+    """POST /api/company 是 upsert：新 slug 插入，已存在则更新。"""
+    slug = item["slug"]
+    parts = slug.split("-")
+    vtype = parts[1] if len(parts) > 1 else "unknown"
+    body = {"slug": slug, "day": day, "type": vtype, "title": item["title"],
+            "platforms": [platform], "status": "published", "published_at": published_at,
+            "video_path": item["file"],
+            "made_by": "volc" if "volc" in (item.get("file") or "") else "local",
+            "note": f"daily_publish 自动登记 slot={item['slot']}"}
+    try:
+        _req("POST", PI, body)
+        return True
+    except Exception:
+        return False
+
+
+MIN_GAP_H = float(os.environ.get("MIN_PUBLISH_GAP_H", "2"))
+
+
+def mv_stopped(root):
+    """MV 线停线硬闸（2026-12-05 Owner 定，next-plan 第 2 条）。
+
+    12-03/04/05 三条 MV 完播 0.0% / 4.3% / 1.2%，12-05 计划写了停线，mv03 仍被插队发出。
+    文字令拦不住写盘，只能做成发布脚本的闸：`state/mv-stop.flag` 在 = 拒发 mv 开头 slug。
+    解线时删掉 flag 并写 reviews/ 记录，不要改这段代码。
+    """
+    return os.path.exists(os.path.join(root, "state", "mv-stop.flag"))
+MIN_FILE_MB = float(os.environ.get("MIN_PUBLISH_MB", "1"))
+WARN_FILE_MB = float(os.environ.get("WARN_PUBLISH_MB", "5"))
+
+
+def item_file_state(root, item):
+    """成片落盘检查。返回 (ok, mb, why)。
+
+    缺失或 <1MB 判坏（空片/截断）；1–5MB 只告警不动手——
+    12 秒、低码率的成片可能只有 3–4MB，硬卡 5MB 会把本来能发的片子拦掉
+    （2026-12-02 事故：slot3/slot4 目录里只有 final-v1.2.mp4，队列指向 final.mp4，
+     脚本只打印失败不改状态，队列永远 pending，复盘才发现没发）。
+    """
+    f = item.get("file") or ""
+    if not f:
+        return False, 0.0, "没有 file 字段"
+    p = f if os.path.isabs(f) else os.path.join(root, f)
+    if not os.path.exists(p):
+        return False, 0.0, f"文件不存在 {f}"
+    mb = os.path.getsize(p) / 1024 / 1024
+    if mb < MIN_FILE_MB:
+        return False, mb, f"只有 {mb:.1f}MB，疑似空片/截断"
+    return True, mb, ""
+
+
+def _save_queue(qpath, q):
+    json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def pick_fallback(q, item, root):
+    """按 backup 找不到能顶上的条目。item.backup 可以是 {slug,file,title,desc} 或队列里另一条的 slug；
+    q.backup 是队列级备用列表。返回 (条目, 文件MB) 或 (None, 0)。"""
+    cands = []
+    b = item.get("backup")
+    if isinstance(b, dict):
+        cands.append(b)
+    elif isinstance(b, str):
+        alt = next((x for x in q.get("items", []) if x.get("slug") == b), None)
+        if alt:
+            cands.append(alt)
+    for c in (q.get("backup") or []):
+        if isinstance(c, dict):
+            cands.append(c)
+    seen = {item.get("slug")}
+    for c in cands:
+        slug = c.get("slug") or ""
+        if not slug or slug in seen:
+            continue
+        seen.add(slug)
+        if c.get("status") in ("published", "failed", "blocked", "cancelled"):
+            continue
+        ok, mb, _ = item_file_state(root, c)
+        if ok:
+            return c, mb
+    return None, 0.0
+
+
+def ensure_playable(q, qpath, item):
+    """发布前验成片。坏了就 QUEUE_BROKEN：本条记 blocked、按 backup 降级，没有备用就 exit 7。
+    不许静默失败（2026-12-02：4 个 slot 只发 2 条，日志里只有一行 publish 失败）。"""
+    ok, mb, why = item_file_state(ROOT, item)
+    if ok:
+        if mb < WARN_FILE_MB:
+            print(f"WARN_SMALL {item['slug']} {mb:.1f}MB < {WARN_FILE_MB:g}MB（仍发，请确认不是截断）", flush=True)
+        return item
+    print(f"QUEUE_BROKEN slot={item['slot']} {item['slug']}：{why}", flush=True)
+    item["status"] = "blocked"
+    item["last_error"] = f"QUEUE_BROKEN {why}"
+    repl, rmb = pick_fallback(q, item, ROOT)
+    if not repl:
+        item["note"] = ((item.get("note") or "") + "｜QUEUE_BROKEN 无可用备用").strip("｜")
+        _save_queue(qpath, q)
+        print(f"QUEUE_DEGRADED slot={item['slot']} 没有可用备用条目（file / backup 都不可用）", flush=True)
+        # 告警（2026-12-03）：坏片无备用时没人知道，今天必须发邮件
+        try:
+            import subprocess as _sp
+            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+                     "--subject", "【视频翻拍公司】发布失败：无可用备用",
+                     "--body", f"slot={item['slot']} {item['slug']} 坏片且无备用，今天这条没发出去。\n{why}"],
+                    timeout=120)
+            print("QUEUE_DEGRADED_MAILED", flush=True)
+        except Exception as e:
+            print("邮件失败:", str(e)[:80])
+        sys.exit(7)
+    if not any(x.get("slug") == repl["slug"] for x in q["items"]):
+        q["items"].append(repl)
+    for x in q["items"]:
+        if x.get("slug") == repl["slug"]:
+            x["slot"] = item["slot"]
+            x["status"] = "pending"
+    # 坏条目让出 slot（只留审计），否则下一次调度又会先捞到它、再降级一遍
+    item["slot"] = None
+    item["note"] = ((item.get("note") or "") + f"｜QUEUE_BROKEN，slot 由 {repl['slug']} 顶替").strip("｜")
+    _save_queue(qpath, q)
+    print(f"QUEUE_FALLBACK slot -> {repl['slug']}（{rmb:.1f}MB），原条目记 blocked", flush=True)
+    return repl
+
+
+def precheck(qpath):
+    """17:50 只读预检：不发布、不改队列，只回答「今晚的队列能不能发出去」。"""
+    q = json.load(open(qpath, encoding="utf-8"))
+    good, bad = [], []
+    for it in q["items"]:
+        # rejected = Owner/质检判死，不占槽也不许算「可发」（2026-12-07：12-08 三条判死后
+        # precheck 仍报 3 条可发，09:00/12:30/21:00 实际无条目，属于静默空档）
+        if it.get("status") in ("published", "failed", "blocked", "cancelled", "rejected"):
+            continue
+        ok, mb, why = item_file_state(ROOT, it)
+        print(f"{'OK' if ok else 'BROKEN'} slot={it['slot']} {it['slug']} {mb:.1f}MB {why}".rstrip())
+        if ok:
+            good.append(it)
+        else:
+            bad.append(it["slug"])
+            repl, _ = pick_fallback(q, it, ROOT)
+            print(f"  → 备用：{repl['slug'] if repl else '无'}")
+    slotted = {it.get("slot") for it in good}
+    empty = [s for s in (1, 2, 3, 4) if s not in slotted]
+    if empty:
+        print("PRECHECK_EMPTY 空槽 " + ",".join(f"slot{s}" for s in empty))
+    print(f"PRECHECK {len(good)} 条可发 / {len(bad)} 条坏")
+    if bad:
+        print("PRECHECK_FAIL " + ",".join(bad))
+        sys.exit(7)
+    print("PRECHECK_OK")
+
+def last_publish_utc(root):
+    """读 state/publish-channels.log 里最近一条发布时刻（UTC）。"""
+    p = os.path.join(root, "state", "publish-channels.log")
+    if not os.path.exists(p):
+        return None
+    last = None
+    for raw in open(p, encoding="utf-8"):
+        parts = raw.split()
+        if not parts:
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(parts[0])
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=datetime.timezone.utc)
+        if last is None or t > last:
+            last = t
+    return last
+
+def _log_channel(root, slug, channel):
+    import datetime
+    line = f"{datetime.datetime.now(datetime.timezone.utc).isoformat()} {slug} {channel}\n"
+    try:
+        with open(os.path.join(root, "state", "publish-channels.log"), "a", encoding="utf-8") as f:
+            f.write(line)
+    except Exception:
+        pass
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slot", type=int, help="发第几条（--precheck 时不需要）")
+    ap.add_argument("--slots", default="", help="逗号分隔 slot，一次性同批发多条")
+    ap.add_argument("--queue", default=None)
+    ap.add_argument("--precheck", action="store_true", help="只读预检：查队列成片是否存在，不发布")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--force", action="store_true", help="绕过 2 小时发布间隔硬闸")
+    a = ap.parse_args()
+    today = datetime.date.today().isoformat()
+    qpath = a.queue or os.path.join(ROOT, "content", "queue", f"{today}.json")
+    if not os.path.exists(qpath):
+        print(f"NO_QUEUE {qpath}")
+        if a.precheck:
+            sys.exit(7)   # 17:50 预检：没有队列本身就是事故，别当「无排期」静默放过
+        return
+    if a.precheck:
+        precheck(qpath); return
+    if a.slot is None and not a.slots:
+        sys.exit("--slot 必填（或用 --precheck）")
+    if a.slots:
+        sl=[int(x) for x in a.slots.split(",") if x.strip()]
+        rc=0
+        for k,slc in enumerate(sl):
+            cmd=[sys.executable, os.path.abspath(__file__),"--slot",str(slc),"--force"] + (["--dry"] if a.dry else [])
+            if a.queue: cmd += ["--queue", a.queue]
+            print(f"=== BATCH {k+1}/{len(sl)} slot={slc}", flush=True)
+            r=subprocess.run(cmd)
+            rc = r.returncode or rc
+            if k < len(sl)-1: time.sleep(20)
+        sys.exit(rc)
+    q = json.load(open(qpath, encoding="utf-8"))
+    item = next((x for x in q["items"] if x["slot"] == a.slot), None)
+    if not item:
+        print(f"NO_ITEM slot={a.slot}"); return
+    if item.get("status") == "published":
+        print(f"ALREADY {item['slug']}"); return
+    if item.get("status") == "failed":
+        print(f"PREV_FAILED {item['slug']}（等人工处理）"); return
+    # MV 停线硬闸：停线期间不许任何 slug 以 mv 开头的条目占用发布槽
+    if mv_stopped(ROOT) and str(item.get("slug") or "").startswith("mv"):
+        print(f"MV_BLOCKED slot={a.slot} {item['slug']}：MV 线停线中（state/mv-stop.flag），拒绝发布")
+        sys.exit(3)
+    # 成片先验：缺失/损坏 → QUEUE_BROKEN + 记 blocked + 按 backup 降级，没有备用就 exit 7（next-plan 第 3 条）
+    item = ensure_playable(q, qpath, item)
+    # 发布硬闸（2026-12-01，next-plan 第 1 条）：上一条发出后 2 小时内拒绝发下一条。
+    # 11-30 三条在 134 秒内发完（12:22:17 / 12:23:19 / 12:24:29），等于同一波流量切成三份：
+    # 播放 1,054 / 679 / 562，合计 2,295 ≈ 前一天两条之和 2,251。这条验收连挂 4 天，不再靠人排班。
+    if not a.force:
+        lp = last_publish_utc(ROOT)
+        if lp:
+            gap = (datetime.datetime.now(datetime.timezone.utc) - lp).total_seconds() / 3600.0
+            if gap < MIN_GAP_H:
+                print(f"REFUSE_TOO_SOON 上一条 {lp.isoformat()} 距今 {gap:.2f}h < {MIN_GAP_H:g}h，"
+                      f"拒绝发布 {item['slug']}（--force 可绕过，但当日复盘判红）")
+                sys.exit(5)
+    # 发布前硬校验（2026-12-03 事故修复）：文件不存在 = 明确失败，不静默 pending。
+    # 12-02 事故：slot3/slot4 指向 final.mp4 但目录里只有 final-v1.2.mp4，
+    # 脚本只打印、不改状态、不告警，队列永远 pending，复盘才发现少发两条。
+    fpath0 = os.path.join(ROOT, item["file"])
+    if not a.dry and not os.path.exists(fpath0):
+        msg = (f"GUARD_NO_FILE {item['slug']} 缺失 {item['file']}；"
+               f"该目录现有：{sorted(os.listdir(os.path.dirname(fpath0)))[:8] if os.path.isdir(os.path.dirname(fpath0)) else '目录不存在'}")
+        print(msg)
+        try:
+            import subprocess as _sp
+            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+                     "--subject", "【视频翻拍公司】发布失败：文件缺失",
+                     "--body", msg + f"\n\nslot={a.slot} 队列未改状态，请人工处理。"],
+                    timeout=120)
+        except Exception as e:
+            print("邮件失败:", str(e)[:80])
+        item["status"] = "failed"
+        item["note"] = (item.get("note") or "") + "｜GUARD_NO_FILE 文件缺失"
+        idx = [x for x in q["items"] if x.get("slug") == item.get("slug")]
+        for x in idx: x["status"] = "failed"
+        json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        sys.exit(6)
+    # 空文件也算缺失
+    if not a.dry and os.path.getsize(fpath0) < 1024:
+        print(f"GUARD_EMPTY_FILE {item['slug']} 文件小于 1KB")
+        sys.exit(6)
+
+    # 视频号优先走 API 直发（5 步 HTTP，不依赖页面渲染）；失败再回退浏览器
+    # 视频号单分片上传对 >5MB 的文件会 PART_FAIL 404 -5202037；超过就压一版再发
+    fpath = os.path.join(ROOT, item["file"])
+    if os.path.exists(fpath) and os.path.getsize(fpath) > 5 * 1024 * 1024 and not a.dry:
+        # 按 slug 命名，禁用 basename（final.mp4 会让所有条目撞同一个文件，2026-12-02 事故）
+        small = os.path.join(ROOT, "content", "output", "pub", f"{item['slug']}.mp4")
+        os.makedirs(os.path.dirname(small), exist_ok=True)
+        print(f"AUTO_SHRINK {os.path.getsize(fpath)//1024//1024}MB -> {small}", flush=True)
+        subprocess.run(["ffmpeg","-y","-i",fpath,"-vf","scale=720:1280","-c:v","libx264","-crf","26",
+                        "-preset","veryfast","-c:a","aac","-b:a","128k",small,"-loglevel","error"])
+        if os.path.exists(small): item = {**item, "file": os.path.relpath(small, ROOT)}
+
+    if q["platform"] == "sph" and not a.dry:
+        prof0 = q.get("profile") or item.get("profile") or "Profile 2"
+        space = "sph-publish-" + str(prof0).replace(" ", "")
+        api_script = os.path.join(ROOT, "scripts", "publish_sph_api.py")
+        if os.path.exists(api_script):
+            print(f"PUBLISH_API slot={a.slot} sph {item['slug']}", flush=True)
+            rc = subprocess.run([sys.executable, api_script,
+                                 "--file", os.path.join(ROOT, item["file"]),
+                                 "--title", item["title"], "--desc", item["desc"],
+                                 "--space", space,
+                                 "--profile", str(prof0),
+                                 "--queue", qpath, "--slug", item["slug"],
+                                 "--day", q.get("day", "")],
+                                capture_output=True, text=True, timeout=1200)
+            aout = (rc.stdout or "") + (rc.stderr or "")
+            if rc.returncode == 0 and '"ok": true' in aout:
+                print("OK_API", item["slug"]); print(aout[-400:])
+                _log_channel(ROOT, item["slug"], "api")
+                try:
+                    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "upload_assets.py"),
+                                    "--day", q.get("day", "")], timeout=300)
+                except Exception as e:
+                    print("ASSETS_FAIL", e)
+                st = verify_publish_fields(item["slug"])
+                if st != "ok":
+                    print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库，已试 sync_versions 仍缺）", flush=True)
+                    sys.exit(6)
+                print("FIELDS_OK", item["slug"])
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
+                               capture_output=True, text=True, timeout=180)
+                return
+            print("API_FAIL 回退浏览器", aout[-400:], flush=True)
+
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_platform.py"),
+           q["platform"], "--file", os.path.join(ROOT, item["file"]),
+           "--title", item["title"], "--desc", item["desc"]]
+    prof = q.get("profile") or item.get("profile")
+    # 主账号失败时按 fallback_profiles 依次尝试（运营者账号）
+    chain = [prof] if prof else []
+    for fb in q.get("fallback_profiles", []):
+        if fb and fb not in chain: chain.append(fb)
+    chosen = None
+    for pr in chain:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py"),
+                            "--profile", pr], capture_output=True, text=True, timeout=240)
+        if r.returncode == 0:
+            chosen = pr; break
+        print(f"PREFLIGHT_FAIL {pr}: {r.stdout.strip()[:80]}", flush=True)
+    if not chosen:
+        print("NO_LOGIN 所有 profile 均未登录"); return
+    cmd += ["--profile", chosen]
+    print(f"USING_PROFILE {chosen}", flush=True)
+    _log_channel(ROOT, item["slug"], "ui")
+    if a.dry:
+        print("DRY", " ".join(cmd)); return
+    print(f"PUBLISH slot={a.slot} {q['platform']} {item['slug']}", flush=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+    out = (r.stdout or "") + (r.stderr or "")
+    ok = '"ok": true' in out or '"ok":true' in out
+    if ok:
+        item["status"] = "published"
+        item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        r1 = patch_pi(item["slug"], {"status": "published", "platforms": [q["platform"]],
+                                     "published_at": item["published_at"]})
+        if r1 != "ok":
+            ok2 = register_pi(q["day"], q["platform"], item, item["published_at"])
+            print("PI_REGISTER", item["slug"], "ok" if ok2 else "fail", f"(patch={r1})")
+        print("OK", item["slug"]); print(out[-300:])
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "log_cost.py"),
+                            "--slug", item["slug"], "--day", q.get("day", "")], timeout=60)
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "upload_assets.py"),
+                            "--day", q.get("day", "")], timeout=300)
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_publish_events.py"),
+                            "--day", q.get("day", "")], timeout=120)
+        except Exception as e:
+            print("COST_LOG_FAIL", e)
+        st = verify_publish_fields(item["slug"])
+        if st != "ok":
+            print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库）", flush=True)
+            sys.exit(6)
+        print("FIELDS_OK", item["slug"])
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
+                       capture_output=True, text=True, timeout=180)
+    else:
+        item["status"] = "failed"; item["last_error"] = out[-400:]
+        json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("FAIL", item["slug"]); print(out[-600:])
+
+if __name__ == "__main__":
+    main()

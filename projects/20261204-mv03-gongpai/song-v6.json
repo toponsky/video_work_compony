@@ -1,0 +1,8 @@
+{
+ "title": "痛也不响",
+ "hook": "疼也不说话",
+ "tags": "Mandarin, female vocal, 112 bpm, pop rock, vocal forward, clear diction, dry vocal, drums, bass",
+ "lyrics": "[verse]\n下班只有末班车\n人挤人我站门口\n累得不想说一句\n咬着牙说没事\n\n[chorus]\n疼也不说话\n心口发冷\n脸上还得撑着\n眼泪不准掉下\n\n[verse]\n回到家已经半夜\n累得骨头都快散\n明天还得早起赶\n嘴上偏说不怕难\n\n[chorus]\n疼也不说话\n心口发冷\n脸上还得撑着\n眼泪不准掉下\n\n[outro]\n疼也不说话\n醒了照样去上班",
+ "hook_old": "痛也不响",
+ "note": "v6：hook「疼也不吭声」→「疼也不说话」（吭/声 两个罕用音节被 ASR 听成肯/上）；「咬着牙说还行」→「咬着牙说没事」"
+}

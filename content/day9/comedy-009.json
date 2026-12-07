@@ -1,0 +1,23 @@
+{
+  "slug": "day9-comedy-009",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "同事说要减肥，从明天开始",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "同事说，我从明天开始减肥。",
+    "我说，好。",
+    "第二天，他说，今天太累了，从下周开始。",
+    "下周，他说，先过完这个月。",
+    "这个月，他胖了三斤。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon colleague patting his belly, office pantry, flat 2D", "seed": 20261901},
+    {"prompt": "round-headed white cartoon young man nodding, flat 2D", "seed": 20261902},
+    {"prompt": "a calendar on a wall with a circle, flat 2D", "seed": 20261903},
+    {"prompt": "round-headed white cartoon colleague eating a big bowl of noodles, flat 2D", "seed": 20261904},
+    {"prompt": "a bathroom scale with a shocked face, flat 2D", "seed": 20261905}
+  ],
+  "keywords": ["减肥","三斤"]
+}

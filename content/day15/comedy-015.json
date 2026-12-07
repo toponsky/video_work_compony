@@ -1,0 +1,44 @@
+{
+  "slug": "day15-comedy-015",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "医生说我睡眠不足",
+  "first_frame": "face",
+  "end_hook": "你几点睡？",
+  "cta": "",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "医生说我睡眠不足。",
+    "我说我睡够八小时。",
+    "他问，几点到几点？",
+    "凌晨三点到上午十一点。",
+    "他说，那你缺的是白天。"
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon doctor sitting behind a desk with a clipboard, flat 2D, facing the viewer",
+      "seed": 20262831
+    },
+    {
+      "prompt": "round-headed white cartoon young man with two simple black dot eyes and a small black mouth, sitting in a chair and leaning forward, flat 2D, facing the viewer",
+      "seed": 20262842
+    },
+    {
+      "prompt": "round-headed white cartoon doctor with a normal round head, two simple black dot eyes and a small mouth, standing beside a large round wall clock and pointing at it with one arm, flat 2D",
+      "seed": 20262843
+    },
+    {
+      "prompt": "close-up of a round wall clock showing three o'clock, flat 2D cartoon, cream background",
+      "seed": 20262834
+    },
+    {
+      "prompt": "round-headed white cartoon doctor with a deadpan expression behind his desk, flat 2D",
+      "seed": 20262835
+    }
+  ],
+  "keywords": [
+    "八小时",
+    "白天"
+  ]
+}

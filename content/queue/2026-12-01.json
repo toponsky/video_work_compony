@@ -1,0 +1,40 @@
+{
+ "day": "2026-12-01",
+ "platform": "sph",
+ "note": "夜间批次 2026-12-01 04:00 更新（lead 复核）。可用 2 条：day18-b16-drama（06-qc 已签，motion 8.7/6.3/2.4=2/3，ASR 91%）、day18-w2-work（06-qc 已签，motion 3.8/8.5/8.1=2/3，整片 7.1，ASR 96%）。slot 3/4 留空：旧 backup（day14-b7、day15-b10、day16-b12、day16-b13、day16-comedy-016）逐镜 motion 0.8–2.8 全部 <4.0，已按 09-qc §11.4 改 discarded，不补位；day18-b17-work 首镜 3.1 连续重出未达 4.0，已弃用。 2026-12-01 05:50 lead 更新：slot1 换成 day18-b16-drama-v4（v3 悬空脚缺陷回炉，只重出镜1，G0 静帧预审已过）。 12:45 lead 更新：slot2→day18-b-w2-work（3/3、含 CTA）；slot3→day18-l-drama（长篇 6 镜，6/6）。slot1 维持 b16-v4（A 的新 3 版+火山版全部未过 G2，已 discarded）。",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day18-b16-drama-v4",
+   "file": "content/output/pub/day18-b16-drama-v4.mp4",
+   "title": "婆婆把我妈寄的腊肉扔了",
+   "desc": "这破箱子，一股味儿，我早扔了。 我妈寄的腊肉，你扔之前问过我吗？ 你的东西，我一样也不会动，你放心。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "platform": "sph",
+   "note": "v3 因「悬空脚」回炉，v4 镜1 重出，motion 6.6/6.3/2.4=2/3",
+   "published_at": "2026-12-01T12:02:49+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day18-l-drama",
+   "file": "content/output/day18-l-drama/final.mp4",
+   "title": "婆婆说我偷了她镯子",
+   "desc": "我镯子没了，就你在家，还能是谁。 你先别喊。这镯子，是你自己当的。 我当的，怎么啦？那是给我孙子攒的。 当票背面写着，今天到期。你赎不回来。 你少管。这个家，还轮不到你说话。 我早赎了。钱，你儿子卡上扣的。 关注看下集。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "platform": "sph",
+   "note": "婆媳长篇 6 镜 3 转折（25.04s），逐镜 motion 6.8/15.1/8.7/9.4/7.3/8.8=6/6，末镜关注口播，ASR 93%",
+   "published_at": "2026-12-01T18:01:07+00:00"
+  },
+  {
+   "slot": 4,
+   "slug": "day18-b-w2-work",
+   "file": "content/output/day18-b-w2-work/final.mp4",
+   "title": "主管让我替他背锅",
+   "desc": "这个错，你认也得认，不认也得认。 这一页，明明是你的签字，你赖得掉吗？ 这锅，我不背，谁签的谁认账。 关注看下集。 本视频由 AI 生成。#职场 #打工人 #反转 #共鸣",
+   "status": "published",
+   "platform": "sph",
+   "note": "07:00 批次重出：3/3 镜 motion 达标、末镜关注口播（ASR 100%）",
+   "published_at": "2026-12-01T21:01:04+00:00"
+  }
+ ]
+}

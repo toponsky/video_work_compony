@@ -1,0 +1,46 @@
+{
+ "slug": "day16-comedy-016",
+ "type": "comedy",
+ "badge": "搞笑",
+ "voice": "zh-CN-YunxiNeural",
+ "hook": "儿子问我为什么老加班",
+ "first_frame": "face",
+ "end_hook": "你几点下班？",
+ "cta": "",
+ "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+ "lines": [
+  "儿子问我为什么老加班。",
+  "我说，给你买玩具。",
+  "他说，那我不要了。",
+  "我说，不是为了玩具。",
+  "他说，那还是要吧。"
+ ],
+ "scenes": [
+  {
+   "prompt": "round-headed white cartoon father sitting on a sofa with an open laptop on his knees, a small round-headed white cartoon child standing beside him looking up, flat 2D, facing the viewer",
+   "seed": 20262901
+  },
+  {
+   "prompt": "round-headed white cartoon father closing the laptop and kneeling down to the child's eye level, flat 2D, facing the viewer",
+   "seed": 20262902
+  },
+  {
+   "prompt": "small round-headed white cartoon child shaking his head and pushing a toy car away with one hand, flat 2D, facing the viewer",
+   "seed": 20262903
+  },
+  {
+   "prompt": "round-headed white cartoon father pointing at the laptop screen with a tired smile, flat 2D, facing the viewer",
+   "seed": 20262904
+  },
+  {
+   "prompt": "small round-headed white cartoon child hugging a toy car and grinning, flat 2D, facing the viewer",
+   "seed": 20262905
+  }
+ ],
+ "keywords": [
+  "加班",
+  "玩具"
+ ],
+ "first_frame_ok": true,
+ "first_frame_note": "首帧钩子条已移到顶部 0.03-0.15，不压五官；3/3 帧睁眼；底框改半透明后底部纯黑 6.6%（≤10%）；0.0s 钩子即首句"
+}

@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c05-milktea",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "戒奶茶",
+ "hook_line": "从今天起，一杯都不喝？",
+ "reveal_line": "第二杯才半价",
+ "end_hook": "第二杯才半价",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "《今天又没做到》第 ea 集：2 镜，立 flag → 破功+甩锅；总 16.2s",
+ "note": "首帧/尾帧/动作三套提示词分开写；单人、无文字、无数字；tela 原生口播。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, small apartment living room. A young woman sits on the edge of a sage green sofa, one hand holding a smartphone with its screen facing away from camera and showing no readable content, the other hand pointing at the back of the phone. Eyes wide, mouth set in a determined line. Round woven rug under her feet, wooden coffee table in front, TV cabinet behind, small refrigerator on right. Bright daylight. Composition centers the woman.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same framing. The same young woman holds the smartphone with screen facing away in one hand, the other hand clenched in a small fist near her chest, eyes narrowed, lips pressed together. Posture still on the edge of the sage green sofa, round woven rug underfoot. Bright daylight unchanged. Wooden coffee table, TV cabinet, small refrigerator remain. Composition centers the woman.",
+   "native": true,
+   "line": "从今天起，一杯都不喝？",
+   "dur": 7.8,
+   "action": "She points at the back of the smartphone, clenches her other hand into a fist near her chest, and frowns.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220488
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, same living room. A young woman sits on the edge of a sage green sofa, holding a plain bubble tea cup with both hands at chest level, straw poking out. Eyes glance at the cup with a sheepish smile. Round woven rug underfoot, wooden coffee table and TV cabinet in background, small refrigerator on right. Bright daylight. Composition centers the woman.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same framing. The same young woman remains sitting on the edge of the sage green sofa, holding the plain bubble tea cup with both hands, straw in mouth, eyes half-closed, shoulders slightly hunched. Bright daylight unchanged. Wooden coffee table, TV cabinet, small refrigerator remain. Composition centers the woman.",
+   "native": true,
+   "line": "第二杯才半价。",
+   "dur": 8.4,
+   "action": "She lifts the bubble tea cup to her mouth and takes a sip through the straw, eyes half-closing.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220489
+  }
+ ]
+}

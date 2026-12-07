@@ -1,0 +1,18 @@
+{
+  "slug": "day5-music-005",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day5-music-005/song.wav",
+  "lines": [
+    "晚风把窗帘吹起来",
+    "楼下有人在遛狗",
+    "我把今天关在门外",
+    "给自己倒一杯水",
+    "没有什么大事发生",
+    "这一天也算过完了"
+  ],
+  "keywords": [
+    "过完了"
+  ],
+  "hook": "这一天，也算过完了"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "day4-news-004",
+  "type": "news",
+  "badge": "热点解读",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold geometric shapes, accent red and slate, no text, vertical composition",
+  "lines": [
+    "你有多久没发朋友圈了。",
+    "不是没生活，是不想被看见。",
+    "同事在看，领导在看。",
+    "于是很多人，转去了别的平台。",
+    "朋友圈慢慢变成了工作圈。"
+  ],
+  "scenes": [
+    {"prompt": "a phone with an empty social feed and a floating question mark, flat 2D editorial", "seed": 20261411},
+    {"prompt": "a simple figure sitting alone with a phone, muted colors, flat 2D", "seed": 20261412},
+    {"prompt": "abstract eyes watching from office windows, flat 2D", "seed": 20261413},
+    {"prompt": "two app icons with one arrow moving to another platform, flat 2D", "seed": 20261414},
+    {"prompt": "a desk with a laptop and a phone labeled by shapes only, flat 2D", "seed": 20261415}
+  ],
+  "keywords": ["朋友圈","工作圈"]
+}

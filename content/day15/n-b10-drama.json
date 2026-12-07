@@ -1,0 +1,58 @@
+{
+ "slug": "day15-b10-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆让我拿年终奖给小叔子还债",
+ "end_hook": "你家也有这种亲戚吗？",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "妈，年终奖凭什么给他还债",
+ "reveal_line": "他欠的二十万，我去年就还了。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up, chest-up portrait of the young woman from image2 standing at the wooden sideboard in the living room from image1, pulling a folded white sheet of paper out of an open drawer with one hand, her face turned toward the camera. Her head and shoulders fill the upper half of the frame, the warm room behind her. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She stands inside the room, not a studio backdrop. No text on the paper. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, different room, bookshelf, refrigerator, text, watermark, letters, handwriting",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，年终奖凭什么给他还债",
+   "action": "She pulls the drawer open, takes out a folded white paper, straightens up and turns her head toward the camera as she speaks.",
+   "camera": "Camera slowly trucks right and settles on her face.",
+   "seed": 75000021
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prop": "assets/characters/mother.png",
+    "prompt": "Place the young woman from image2 and the older woman from image3 together in the living room from image1, standing face to face in a tense conversation: the young woman on the left, the older woman on the right, both seen from the waist up. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image2, holding a folded white paper at her side. The older woman keeps her olive-green short-sleeve polo shirt, dark grey trousers and short grey-streaked hair exactly as image3, do not change her clothes or give her a white t-shirt. Keep the room exactly as image1: same worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not add any box, carton or package. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "cardboard box, milk carton, product package, empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "一家人，你帮衬点怎么了",
+   "action": "The older woman waves her hand dismissively toward the young woman as she speaks; the younger woman stands still with her arms at her sides.",
+   "camera": "Camera slowly arcs to the right around the two women.",
+   "two_shot": true,
+   "drive_note": "Only the older woman on the right speaks, her lips move naturally; the younger woman on the left stays still with her lips closed, listening.",
+   "seed": 75000022
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium close-up of the young woman from image2 standing in the living room from image1, clearly visible from the waist up in the center of the frame, facing the camera, holding up a folded white sheet of paper in one hand at chest height. Her whole upper body, head and both hands are inside the frame. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She stands inside the room, not a studio backdrop. No text on the paper. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, disembodied hand, floating hand, only hand, cropped face, extra people, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, handwriting",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "他欠的二十万，我去年就还了。",
+   "action": "She takes one step toward the camera, lifts the folded paper to chest height and speaks, holding her gaze on the lens.",
+   "camera": "Camera slowly pushes in on her face.",
+   "seed": 75000023
+  }
+ ]
+}

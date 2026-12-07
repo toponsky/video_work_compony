@@ -1,0 +1,14 @@
+{
+ "result": "PASS",
+ "dur": 462.1,
+ "size_mb": 81.1,
+ "video": "h264,1344,768,24/1",
+ "audio": "aac,48000,2",
+ "lufs": -16.0,
+ "true_peak": -1.4,
+ "black_starts": 0,
+ "decode_errors": "",
+ "clips_found": 52,
+ "clips_total_s": 462.0,
+ "fails": []
+}

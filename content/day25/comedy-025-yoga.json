@@ -1,0 +1,95 @@
+{
+ "slug": "20261208-c04-yoga",
+ "date": "2026-12-08",
+ "day_dir": "content/day25",
+ "type": "comedy",
+ "line": "搞笑（无台词，纯画面反差）",
+ "title": "假装在练瑜伽",
+ "duration_target_s": 43,
+ "roles": 1,
+ "location": "同一间客厅（沿用 12-07 c02-weekend 的 s04 房间 + comedy-diet 人物卡）",
+ "structure": "偷懒躺吃 → 手机骤亮（以为被抓） → 一秒切成瑜伽端坐 → 只是外卖广告 → 泄气躺回 → 把手机扣桌上继续吃",
+ "humor_device": "姿势/表情反差：躺吃 vs 打坐，紧张 vs 无语；全程无台词，不靠吵架",
+ "source": {
+  "primary": "Pi 中台 /api/pulse（date=2026-12-07）· 搞笑 · 抖音 rank1「像不像你偷看美女被女朋友看到的时候」赞 120695 / 粉 7204 <https://www.douyin.com/video/7635599004336235257>",
+  "structure_extracted": "违规小动作 → 以为被抓 → 立刻假装成正当行为 → 发现是虚惊 → 回到违规状态（不照搬画面、不照搬人物关系）",
+  "secondary": "Pi 中台 /api/channel-stats?days=7（自己账号 12-01~12-07）：12-06 i08 土豆 494 播放 / 33.2% 完播、草莓 379 / 24.1%，mv04 115 / 3.5%；播放够但点赞 1、转发 0 —— 结论：钩子要在 3 秒内给动作，不能靠解说",
+  "duration_note": "pulse 不给 duration 字段（全 null），按结构需要自定 43s，落在 30–90s 区间内"
+ },
+ "shots": [
+  {
+   "i": 1,
+   "seconds": 7,
+   "anchor": "stills/s01-v2.png",
+   "motion_class": "对白段",
+   "motion_min": 1.0,
+   "beats": "躺沙发吃薯片，镜头不动，只有手和咀嚼"
+  },
+  {
+   "i": 2,
+   "seconds": 6,
+   "anchor": "stills/s01-v2.png",
+   "motion_class": "情绪/光线",
+   "motion_min": 0.5,
+   "beats": "茶几上的手机骤亮冷光扫过毯子和脸，她毫无反应"
+  },
+  {
+   "i": 3,
+   "seconds": 6,
+   "anchor": "stills/s01-v2.png",
+   "motion_class": "动作段",
+   "motion_min": 4.0,
+   "beats": "弹起坐直、毯子滑落、盘腿、脊背挺直"
+  },
+  {
+   "i": 4,
+   "seconds": 6,
+   "anchor": "stills/s02.png",
+   "motion_class": "对白段",
+   "motion_min": 1.0,
+   "beats": "合十闭眼，缓慢深呼吸，下巴抬起，一脸端庄"
+  },
+  {
+   "i": 5,
+   "seconds": 5,
+   "anchor": "stills/s03.png",
+   "motion_class": "对白段",
+   "motion_min": 1.0,
+   "beats": "睁一只眼瞥手机屏幕，脸垮下来"
+  },
+  {
+   "i": 6,
+   "seconds": 7,
+   "anchor": "stills/s03.png",
+   "motion_class": "动作段",
+   "motion_min": 4.0,
+   "beats": "泄气、往侧一倒、躺回沙发、把毯子拉回胸前"
+  },
+  {
+   "i": 7,
+   "seconds": 6,
+   "anchor": "stills/s01-v2.png",
+   "motion_class": "对白段",
+   "motion_min": 1.0,
+   "beats": "伸手把手机翻面扣在茶几上，再吃一片，一脸得逞"
+  }
+ ],
+ "gates": {
+  "av": "av_check ≤0.15s（--audio none，预期无音轨差）",
+  "motion": "按 §13 分档：动作段 ≥4.0（第3、6 镜），对白段 ≥1.0（1/4/5/7 镜），光线情绪镜 ≥0.5（第2 镜）",
+  "frames": "抽帧：同一人（发型/灰色卫衣一致）、无陌生人、道具不乱（薯片袋/手机/毯子/茶几）"
+ },
+ "forbidden_check": "无连载、无婆媳、无房产证；不发布",
+ "status": "producing",
+ "anchor_note": "s01-v2 = 重出：原 s01 薯片袋上有真实品牌标识（商标风险），改无字牛皮纸袋；s04（躺回扣手机）因 ComfyUI 被外部 interrupt 未出，第 7 镜改用 s01-v2 起幅（画面里手机在茶几上，动作一致）",
+ "blockers": [
+  {
+   "at": "2026-12-07T08:15Z",
+   "what": "ComfyUI 上我们的 s04 job（c807c12c）在 SamplerCustomAdvanced 被 execution_interrupted，非本会话发起"
+  },
+  {
+   "at": "2026-12-07T08:50Z",
+   "what": "8188 队列 running=1 (pid 94dd521f，非本会话) pending=1（我们的 s01-v2），HTTP 响应 8–45s，卡被其他会话占用"
+  }
+ ]
+}

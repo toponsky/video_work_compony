@@ -1,0 +1,45 @@
+{
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "mv04-gongzi",
+   "file": "content/output/mv04-gongzi/final4.mp4",
+   "title": "工资到账那天",
+   "desc": "工资到账那天上午，短信跳了三次；房租扣完，卡里只剩三百五。原创 AI 歌曲。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
+   "status": "pending",
+   "platform": "sph",
+   "note": "等 s6c 出齐后合成 final4"
+  },
+  {
+   "slot": 2,
+   "slug": "20261207-insight-a",
+   "file": "content/output/20261207-insight-a/final.mp4",
+   "title": "（待生产）生活常识 A",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "note": "23:30 生产填"
+  },
+  {
+   "slot": 3,
+   "slug": "20261207-insight-b",
+   "file": "content/output/20261207-insight-b/final.mp4",
+   "title": "（待生产）生活常识 B",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "note": "23:30 生产填"
+  },
+  {
+   "slot": 4,
+   "slug": "20261206-comedy-diet",
+   "file": "projects/20261206-comedy-diet/final.mp4",
+   "title": "减肥第一天",
+   "desc": "早上 58.2 拼了，中午只吃生菜，晚上火锅没忍住，再上秤 59.4。本视频由 AI 生成。#搞笑 #减肥 #日常 #翻车",
+   "status": "pending",
+   "platform": "sph",
+   "note": "4 镜 × 4 秒，等渲染完合成"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "20261208-c06-cake-threat",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "最后问你一遍",
+ "reveal_line": "好，成交，我吃了",
+ "end_hook": "好，成交，我吃了",
+ "last_shot_type": "反击",
+ "cta_line": "",
+ "bgm_tags": "suspense then playful pizzicato, comic timing, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Static eye-level full-body shot of a young woman with black high ponytail, light blue zip hoodie, grey joggers and white slippers standing behind a wooden coffee table in a cozy living room. A small white plate with a single chocolate cake sits on the coffee table. Her right hand holds a fork raised at the off-screen husband, left hand pointing at the cake. Stern face, eyes locked on the lens, mouth open mid-sentence. Green sofa, wooden floor, warm lamps, small open kitchen on the right.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, text, watermark, back view, walking away, different room, balcony, window edge, horse, low quality, blurry"
+   },
+   "end_prompt": "Same locked-off full-body frame, same room, same woman in same outfit and position. Satisfaction on her face, cheeks puffed, eyes on the lens. Her right hand holds the fork near her mouth, left hand rests on the small empty white plate on the wooden coffee table, only chocolate crumbs remaining. Green sofa, wooden floor, warm lamps, small open kitchen right.",
+   "native": true,
+   "line": "最后问你一遍，今晚的碗你到底洗不洗。不洗……这最后一块巧克力蛋糕，我就自己吃掉了。……好，成交，我吃了。",
+   "dur": 15,
+   "action": "0-5s: she raises the fork at the off-screen husband, points at the single chocolate cake and delivers the threat with a stern face; 5-10s: she holds the fork mid-air, silent and unblinking, staring into the lens for a two-second standoff. 10-15s: she smirks, says the reveal line, scoops the whole cake into her mouth in one bite, chews with exaggerated satisfaction, and lowers the empty plate.",
+   "camera": "static eye-level full body, locked-off",
+   "seed": 86660001,
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, static eye-level full-body shot, exactly one person visible. A living room with a green sofa and a wooden coffee table; on the table is a small white plate holding one slice of chocolate cake. She stands behind the coffee table, facing the camera, wearing a light blue hoodie, gray joggers, and white slippers. The husband is only an off-screen voice and is never visible. She stays in frame throughout, no cuts. At 00:00.000, she raises a fork and points it toward the camera/off-screen, expression serious, no dialogue. At 00:00.900, S1 (female voice, stern and slightly confrontational) says <d>[Chinese] 最后问你一遍，今晚的碗你到底洗不洗。</d> At 00:04.500, she points the fork down at the slice of cake on the plate and narrows her eyes, no dialogue. At 00:05.500, S1 says <d>[Chinese] 不洗……这最后一块巧克力蛋糕，我就自己吃掉了。</d> At 00:10.000, she glares silently toward the camera, fork suspended in mid-air, no dialogue. At 00:12.000, S1 says <d>[Chinese] 好，成交，我吃了。</d> At 00:12.800, she brings the forkful of cake to her mouth, chews, her cheeks puff out, and she smiles smugly. At 00:15.000, she holds a satisfied expression, no dialogue. No on-screen text, no subtitles, no second person visible, no balcony, no window edge, no horse, the cake never duplicates.\noverall_soundscape: Room tone, soft clink of fork against plate, chewing sounds.\nnon_diegetic_music: none."
+  }
+ ]
+}

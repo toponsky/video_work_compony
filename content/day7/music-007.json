@@ -1,0 +1,9 @@
+{
+  "slug": "day7-music-007",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day7-music-007/song.wav",
+  "hook": "晚安吧，明天还要上班",
+  "lines": ["月亮挂在晾衣绳上","像谁忘了收的衣服","我站在阳台上抽烟","想起今天没人和我说话","晚安吧","明天还要上班"],
+  "keywords": ["晚安"]
+}

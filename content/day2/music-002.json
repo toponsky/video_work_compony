@@ -1,0 +1,8 @@
+{
+  "slug": "day2-music-002",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day2-music-002/song.wav",
+  "lines": ["周一到周五","闹钟叫我起床","周末的早上","我还是醒得早","我只想躺着","什么都不想做"],
+  "keywords": ["躺着"]
+}

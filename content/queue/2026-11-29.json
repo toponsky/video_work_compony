@@ -1,0 +1,27 @@
+{
+ "day": "2026-11-29",
+ "platform": "sph",
+ "profile": "Profile 2",
+ "note": "slot 3/4 = 18:30/21:00（北京时间）。07:00 生产任务生成，未发布。slot 1/2（08:30/11:30）在本次生产前已过窗口且昨晚未生成队列，故不占用。",
+ "items": [
+  {
+   "slot": 3,
+   "slug": "day16-b13-drama",
+   "file": "content/output/day16-b13-drama/final.mp4",
+   "title": "婆婆要我的工资卡",
+   "desc": "婆婆突然要我的工资卡，我说卡是空的。她的回答，让我站在那儿半天没说话。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "pending",
+   "note": "B线真人 14.94s / 3镜 / 首帧人脸+冲突 / 结尾评论区提问"
+  },
+  {
+   "slot": 4,
+   "slug": "day16-b11-drama",
+   "file": "content/output/day16-b11-drama/final.mp4",
+   "title": "婆婆说我娘家一分钱没出",
+   "desc": "婆婆说我娘家一分钱没出。这句话我听了三年，今天我把账摊开了。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "note": "B线真人 14.74s / 3镜 / 首帧人脸+冲突 / 结尾第2集钩子",
+   "published_at": "2026-11-29T13:00:39+00:00"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "20261206-i07-milk",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "牛奶拿最外面的",
+ "hook_line": "牛奶拿最外面的？",
+ "reveal_line": "外面这盒早七天",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "12-06 计划 #3：首镜＝坏结果特写+手部动作+≤7字质问；第2镜必须两物同框对照（旧日期 vs 新日期）；第3镜给画面证据。",
+ "note": "《生活里的小真相》3 镜，台词 6/9/16 字；第 2 镜证据＝两盒牛奶同框，日期 12-02 vs 12-09，手指点日期；第 3 镜手伸到最里层拿最新的一盒。H3 原生出声，不 TTS。构图：头到膝/全身、白帆布鞋入画、直立不弯腰不下跪。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-supermarket.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in front of the open glass dairy-door of a supermarket aisle, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She has just pulled one milk carton off the front row with her right hand and turns its printed date face toward the camera, frowning. Behind her the long white dairy aisle stretches away with rows of milk cartons. Her expression is suspicious, one eyebrow raised. The supermarket aisle is kept exactly as image1: glass-door fridges, bright ceiling lights, tiled floor. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, other shoppers, shopping cart",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "牛奶拿最外面的？你是不是也这样。",
+   "dur": 4.6,
+   "action": "She pulls a milk carton from the front row with her right hand, flips it to show the printed date, and frowns at the camera.",
+   "camera": "fast push-in from medium-full to the date printed on the carton",
+   "seed": 85100101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-supermarket.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the supermarket dairy aisle, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds two milk cartons up side by side at chest height, close to the camera and clearly separated, both date faces turned to the lens; the carton in her right hand is slightly nearer. Her left index finger points first at the right carton then at the left one. Her expression is confident. The supermarket aisle is kept exactly as image1: glass-door fridges, bright ceiling lights, tiled floor. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, other shoppers, three cartons, one carton",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "外面这盒早七天，里面那排最新。",
+   "dur": 5.2,
+   "action": "She holds two milk cartons side by side toward the camera, taps the date on the near carton with her left index finger, then taps the date on the other carton.",
+   "camera": "quick push-in to the two date faces, then a short arc around them",
+   "seed": 85100202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-supermarket.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the supermarket dairy aisle, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. Her right arm reaches deep into the open glass-door fridge toward the back row and pulls out one milk carton, while her left hand holds her shopping basket. Her expression is pleased, small smile, eyes on the camera. The supermarket aisle is kept exactly as image1: glass-door fridges, bright ceiling lights, tiled floor. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, other shoppers",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "最里面才最新鲜。下次带你看别的。",
+   "dur": 5.2,
+   "action": "She reaches deep into the open fridge toward the back row, pulls out a carton, checks its date, then nods and smiles at the camera with a small thumbs-up.",
+   "camera": "truck right and push in as her hand goes into the fridge, then a quick tilt up to her face",
+   "seed": 85100303
+  }
+ ],
+ "asset_status": "READY-2026-12-05：host-a + insight-supermarket"
+}

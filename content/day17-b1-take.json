@@ -1,0 +1,56 @@
+{
+  "slug": "day17-b1-take",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆翻我钱包，数了三遍",
+  "end_hook": "下集：她把钱塞回了自己口袋",
+  "bgm_tags": "low strings, tense, slow pulse",
+  "first_frame": "face",
+  "take": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "chars": [
+      "assets/characters/woman.png",
+      "assets/characters/mother.png"
+    ],
+    "seed": 73000101,
+    "denoise": 0.85,
+    "prompt": "Medium two-shot in the living room from image1: the young Chinese woman from image2 and the older Chinese woman from image3 stand on opposite sides of the wooden coffee table, both framed from knees up, both facing each other and slightly toward the camera, close enough to argue. Keep both faces, hair and clothing exactly as image2 and image3: young woman with short black bob, plain white t-shirt, black loose trousers; older woman with grey-streaked short hair, olive-green short-sleeve polo, dark grey trousers. Cinematic film still, vertical, warm afternoon daylight, shallow depth of field.",
+    "neg": "extra people, different person, duplicated face, empty room, legs cut off, text, watermark, distorted hands, two heads on one body",
+    "action": "She slaps the wallet onto the coffee table and stares at the older woman; the older woman flicks a hand dismissively; the young woman snaps the wallet open and holds up a receipt; the older woman steps back and crosses her arms; the young woman snatches the wallet up, turns and walks out of frame, glancing back once.",
+    "camera": "Camera holds a steady medium two-shot, slight push-in over the whole take.",
+    "two_shot": true,
+    "drive_note": "Only the young woman in the white t-shirt speaks first and third and fifth; only the older woman in the green polo speaks second and fourth. When one speaks, the other keeps her lips completely closed and only breathes.",
+    "lines": [
+      {
+        "line": "我钱包，你翻了？",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "一家人，分什么你我",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "少了两百，我数过",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "我拿的，怎么了",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "钱我拿回去了",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      }
+    ]
+  }
+}

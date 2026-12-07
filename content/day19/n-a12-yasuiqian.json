@@ -1,0 +1,62 @@
+{
+ "slug": "day19-a12-yasuiqian-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把孙子的压岁钱给了小叔子",
+ "end_hook": "关注看下集",
+ "cta_line": "关注看下集",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "妈，压岁钱呢？",
+ "reveal_line": "攒了一年的钱",
+ "last_shot_type": "反击",
+ "source_structure": "pulse 2026-12-01 剧情·抖音 rank1「天道轮回，坏人终有恶报 / 不是不报时候未到」：只借「先被侵占、后当场报账」这一结构（侵占→抵赖→当面对账），情节换成压岁钱被拿去给小叔子当彩礼，不复用原片的报应设定",
+ "second_beat": "第 2 镜把「钱放哪儿了」翻成「钱去哪儿了、给谁用了」：婆婆自己把话说破（彩礼差两万、她拿了），冲突从「找不到」变成「谁有权动孩子的钱」，不是重复第 1 镜的追问",
+ "note": "12 秒档（next-plan 第 4 条单变量：同骨架 12/15/15）。首镜按 next-plan 第 1 条：主角正面中近景 + 当面质问（带问号）+ 手上有具体物（压岁钱红包袋） 01:20 lead 改：两条台词压短到 12 秒档（原版 VO 合计 13.9s→14.8s，不是 12 秒）。 | 04:40 lead 再改：两条台词压到 12 秒档（原版 15.0s）。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. She faces the camera squarely with her chin up and her mouth open mid-question, holding one small empty red paper envelope up at chest height between the thumb and forefinger of her right hand, the envelope is plain red with no legible writing on it. She fills about two thirds of the frame height, a closer medium-full shot with the camera at her chest level, and she is the only person in the picture. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, barefoot, bare feet, deformed joints, kneeling, bending over, text, watermark, letters, visible writing, dark, blue cast, different room, bookshelf, refrigerator",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，压岁钱呢？",
+   "action": "She snaps the red envelope up toward the camera with one hand, holds it there, then lowers it and stares hard at the lens as she speaks.",
+   "camera": "Camera pushes in fast and stops on the red envelope in her hand.",
+   "seed": 79100101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to shoes of the older Chinese woman from image2 standing upright on the wooden floor beside the sideboard in the living room from image1, framed three-quarter body with both legs and both feet clearly visible and a strip of floor under her shoes, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking, her torso is upright. Her body is squared to the camera, her chin is lifted, her mouth is open mid-sentence, her arms are folded across her chest, one forefinger lifted as she speaks. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame, no cat, no animal in the frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, tiny figure, distant figure, back to camera, side profile only, bending over, leaning forward, hunched back, torso bent, deformed hands, extra fingers, kneeling, barefoot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "差两万彩礼，我拿了。",
+   "action": "She slams the folded cloth down onto the counter, turns her whole body square to the camera and takes two quick steps toward the lens, jabbing one forefinger at it as she speaks.",
+   "camera": "Camera pulls back fast as she walks in, keeping her whole body in frame.",
+   "seed": 79100102
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor at the near end of the coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, both feet flat on the floor, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. She has just slammed a small red paper envelope flat on the coffee table and holds it down with her whole palm, her body squared to the camera, chin up, staring straight into the lens. She fills about two thirds of the frame height, a closer medium-full shot with the camera at her chest level, and she is the only person in the picture. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, barefoot, bare feet, deformed joints, kneeling, bending over, text, watermark, letters, visible writing, dark, blue cast, different room, bookshelf, refrigerator",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那是我攒了一年的钱。关注看下集。",
+   "action": "She raises the red envelope high in one hand and slaps it flat down onto the coffee table, then jabs her forefinger straight at the lens, chin up, staring into the camera as she speaks. Her torso stays fully upright.",
+   "camera": "Camera pushes in fast and stops on her face.",
+   "seed": 79100103
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

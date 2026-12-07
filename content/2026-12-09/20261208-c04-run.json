@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c04-run",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "早起跑步",
+ "hook_line": "六点，跑五公里？",
+ "reveal_line": "睡眠也是运动",
+ "end_hook": "睡眠也是运动",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "v1 需求单 P1：2 镜 × 7.8s，三节拍用动作推进，静音可懂。",
+ "note": "静音可懂：举跑鞋（准备）→ 躺回被窝按手机闹钟（反动作）→ 把手机扣在枕边+拉被子到下巴（动作甩锅）。手机屏过曝、无数字。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Early morning, she sits on the edge of her bed in the apartment living room corner, holding a pair of white running shoes up toward the camera with both hands, her expression determined and eager. Soft cool daylight from the window, rumpled bedding, sage green sofa and TV cabinet softly blurred behind. No one else in frame, static single moment.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same camera position. She pauses halfway through putting one running shoe on, one hand pressing the heel, torso upright with one knee raised, head lifted toward the camera with a steady determined gaze. Soft morning light from the side, bed edge, woven round rug, sage green sofa and TV cabinet in simple living room background. Static single frozen moment, no one else visible.",
+   "native": true,
+   "line": "六点，跑五公里？",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86230201
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "She lies back under the blanket, one hand pressing an alarm phone against the pillow, screen overexposed blank white, head sinking deep into the pillow, only one eye visible above the cover. Dim early morning light in the small apartment living room, bed corner, sage green sofa and TV cabinet in shadow. Static single frozen moment, no one else visible.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "She lies with the blanket pulled up to her chin, the alarm phone face down on the pillow beside her, eyes closed, a deeply satisfied expression of giving up. Soft cool daylight grows brighter, bed in living room corner, woven round rug near bed, sage green sofa in background. Static single frozen moment, no one else visible, no readable text.",
+   "native": true,
+   "line": "睡眠也是运动。",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86230202
+  }
+ ]
+}

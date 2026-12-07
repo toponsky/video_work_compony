@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""严格审查（2026-12-07 Owner 定：不合格、不合理就重新做）。
+
+一次跑完可机检的项，出一张拼图给人眼看剩下不能机检的项（同一人/背景不变/道具数量/笑点）。
+
+用法：
+  python3 scripts/strict_qc.py --spec content/2026-12-08/xxx.json \
+      --video content/output/<slug>/final.mp4 --out content/output/<slug>/qc.json
+
+机检项与判据（全部写死，不看心情）：
+  1. 分辨率 = 1080×1920
+  2. 时长 = spec 各镜 dur 之和 ±0.6s（且 5–120s）
+  3. 响度：峰值 ≤ −1.0 dB、整体 ≥ −20 LUFS（太小声 = 没混好）
+  4. 音轨不是静音（mean > −45dB）
+  5. 动作：motion_check ≥ 1.0（下限；剧情/搞笑片另按分档看）
+  6. 口播：spec 有台词的，whisper 转写与台词相似度 ≥ 0.45/句（中文同音字容忍）
+  7. 拼图：抽 8 帧存 <out 同目录>-frames.png，供人眼判「同一人 / 背景不变 / 道具数量 / 笑点」
+
+退出码：0 全过；1 有 FAIL；2 无法判（缺文件/缺工具）
+"""
+import argparse, json, os, re, subprocess, sys
+
+
+def sh(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def probe(path):
+    r = sh(["ffprobe", "-v", "error", "-show_entries",
+            "format=duration:stream=codec_type,width,height", "-of", "json", path])
+    return json.loads(r.stdout or "{}")
+
+
+def loudness(path):
+    r1 = sh(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"])
+    t1 = r1.stderr or ""
+    peak = re.search(r"max_volume: (-?[0-9.]+) dB", t1)
+    mean = re.search(r"mean_volume: (-?[0-9.]+) dB", t1)
+    r2 = sh(["ffmpeg", "-hide_banner", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"])
+    lufs = re.search(r'"input_i"\s*:\s*"(-?[0-9.]+)"', r2.stderr or "")
+    return (float(peak.group(1)) if peak else None,
+            float(mean.group(1)) if mean else None,
+            float(lufs.group(1)) if lufs else None)
+
+
+def motion(path):
+    r = sh([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "motion_check.py"), path])
+    m = re.search(r"动作强度\s+([0-9.]+)", (r.stdout or "") + (r.stderr or ""))
+    return float(m.group(1)) if m else None
+
+
+def asr(path):
+    wav = "/tmp/_qc.wav"
+    sh(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
+    outdir = "/tmp/_qc_asr"
+    os.makedirs(outdir, exist_ok=True)
+    sh(["whisper", wav, "--model", "small", "--language", "zh",
+        "--output_format", "txt", "--output_dir", outdir])
+    p = os.path.join(outdir, "_qc.txt")
+    return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
+
+
+def norm(s):
+    return re.sub(r"[^\u4e00-\u9fff0-9a-zA-Z]", "", s or "")
+
+
+def sim(a, b):
+    import difflib
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", required=True)
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--min-motion", type=float, default=1.0)
+    ap.add_argument("--no-asr", action="store_true")
+    a = ap.parse_args()
+
+    fails, warns, info = [], [], {}
+    if not os.path.exists(a.video):
+        print("MISSING", a.video)
+        sys.exit(2)
+    spec = json.load(open(a.spec, encoding="utf-8"))
+
+    p = probe(a.video)
+    streams = p.get("streams") or []
+    v = next((s for s in streams if s.get("codec_type") == "video"), {})
+    has_audio = any(s.get("codec_type") == "audio" for s in streams)
+    dur = float(p.get("format", {}).get("duration") or 0)
+    want = sum(float(s.get("dur") or 0) for s in spec.get("shots", []))
+    info.update(resolution=f"{v.get('width')}x{v.get('height')}", duration=round(dur, 2),
+                spec_duration=round(want, 2), has_audio=has_audio)
+
+    if (v.get("width"), v.get("height")) != (1080, 1920):
+        fails.append(f"分辨率 {v.get('width')}x{v.get('height')} ≠ 1080x1920")
+    if not (4.5 <= dur <= 120):
+        fails.append(f"时长 {dur:.1f}s 越界（5–120s）")
+    if want and abs(dur - want) > 0.6:
+        fails.append(f"时长 {dur:.1f}s 与 spec {want:.1f}s 差 {abs(dur-want):.1f}s > 0.6s")
+
+    if has_audio:
+        peak, mean, lufs = loudness(a.video)
+        info.update(peak_db=peak, mean_db=mean, lufs=lufs)
+        if peak is not None and peak > -1.0:
+            fails.append(f"峰值 {peak}dB > −1dB（会削顶）")
+        if mean is not None and mean < -45:
+            fails.append(f"音轨近静音（mean {mean}dB）")
+        if lufs is not None and lufs < -20:
+            fails.append(f"整体太小声（{lufs} LUFS < −20）")
+    else:
+        fails.append("没有音轨")
+
+    mo = motion(a.video)
+    info["motion"] = mo
+    if mo is not None and mo < a.min_motion:
+        fails.append(f"动作强度 {mo} < {a.min_motion}（几乎不动）")
+
+    lines = [s.get("line") or "" for s in spec.get("shots", []) if (s.get("line") or "").strip()]
+    if lines and not a.no_asr and has_audio:
+        text = asr(a.video)
+        info["asr"] = text[:300]
+        for ln in lines:
+            r = sim(ln, text)
+            if r < 0.45:
+                fails.append(f"口播对不上（相似度 {r:.2f}）：想说的「{ln[:20]}…」")
+
+    frames = os.path.join(os.path.dirname(os.path.abspath(a.out)),
+                          os.path.splitext(os.path.basename(a.video))[0] + "-frames.png")
+    sh(["ffmpeg", "-v", "error", "-y", "-i", a.video,
+        "-vf", "fps=1,scale=240:-2,tile=4x3", "-frames:v", "1", frames])
+    info["frames_sheet"] = frames
+
+    info["fails"] = fails
+    json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    for k in ("resolution", "duration", "spec_duration", "peak_db", "mean_db", "lufs", "motion"):
+        if k in info:
+            print(f"{k:14s} {info[k]}")
+    if fails:
+        print("\nFAIL：")
+        for f in fails:
+            print("  -", f)
+        print("\n人眼还要看：", frames)
+        sys.exit(1)
+    print("\nPASS（机检）")
+    print("人眼必看（机检管不了）：同一人 / 背景不变 / 道具数量 / 有没有笑点 →", frames)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,37 @@
+{
+ "day": "2026-11-27",
+ "platform": "sph",
+ "profile": "Profile 2",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day14-ep01-drama",
+   "file": "content/output/day14-ep01-drama/final.mp4",
+   "title": "婚姻里的那些事·第1集",
+   "desc": "婆婆把我的猫送人了。妈，猫呢？送人了，你对猫比对我好。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "note": "长版本对照样本 26.8s / 5镜",
+   "published_at": "2026-11-27T07:47:02+00:00"
+  },
+  {
+   "slot": 2,
+   "slug": "day14-b5-drama",
+   "file": "content/output/day14-b5-drama/final.mp4",
+   "title": "婆婆带人来看我的房",
+   "desc": "妈，你带人来看房，怎么不跟我说？房本只有我的名字，首付我出的。 本视频由 AI 生成。#剧情 #婆媳 #家庭 #婚姻 #反转 #扎心",
+   "status": "published",
+   "note": "短版本 15.0s / 3镜 / 首帧人脸+冲突台词",
+   "published_at": "2026-11-27T18:01:53+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day14-comedy-014",
+   "file": "content/output/day14-comedy-014/final.mp4",
+   "title": "老板说今年效益不好",
+   "desc": "老板说，今年效益不好。我说，年终奖还有吗？他说，等我退休。 本视频由 AI 生成。#搞笑 #打工人 #职场 #年终奖 #共鸣 #反转",
+   "status": "published",
+   "note": "A线卡通 14.3s",
+   "published_at": "2026-11-27T18:00:57+00:00"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "day": "2026-11-27",
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day8-comedy-008a",
+   "file": "content/output/day8-comedy-008a/final.mp4",
+   "title": "我妈把我的旧衣服捐了",
+   "desc": "她说，那更该捐，说明你喜欢。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "pending"
+  },
+  {
+   "slot": 2,
+   "slug": "day8-comedy-008b",
+   "file": "content/output/day8-comedy-008b/final.mp4",
+   "title": "同事说他准备辞职",
+   "desc": "他说，原来跟领导说要走，比留下来管用。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "pending"
+  },
+  {
+   "slot": 3,
+   "slug": "day8-drama-008",
+   "file": "content/output/day8-drama-008/final.mp4",
+   "title": "相亲对象是我高中的老师",
+   "desc": "可以，但你得先告诉我，你现在做什么工作。 本视频由 AI 生成。#剧情 #反转",
+   "status": "pending"
+  },
+  {
+   "slot": 4,
+   "slug": "day8-music-008",
+   "file": "content/output/day8-music-008/final.mp4",
+   "title": "后来我们都走了 照片还留在原地",
+   "desc": "照片还留在原地 本视频由 AI 生成。#原创歌曲 #AI音乐",
+   "status": "pending"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "20261207-c02-weekend-v2",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "周末计划",
+ "hook_line": "周末计划，爬山逛街看电影？",
+ "reveal_line": "算了，明天再去",
+ "end_hook": "周末就该这样过",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, lazy, bouncy, no drums",
+ "source_structure": "12-07 slot4：30 秒，6 镜 × 5 秒；立满计划 → 回个消息 → 刷五分钟 → 明天再去 → 外卖到了 → 沙发真香。",
+ "note": "《周末不出门》v2：3 镜一镜到底 × 10.5 秒。首帧 / 尾帧 / 视频动作三套提示词分开写（2026-12-07 Owner 指正：动作链写进首帧会画出两个人）。新资产 comedy-lead + comedy-living。屏幕内容一律不可读。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot, camera static: the woman sits upright on the sage green sofa, one hand raised as if counting off plans, face bright and eager, looking at the camera. A phone lies face-up on the wooden TV console beside her. Round jute rug on the light oak floor. Exactly one person. Screen content is a blank white glow, no legible text.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers or text on screens, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium shot, same sofa and same camera position: she is half-risen from the sofa cushion, leaning forward, one hand already on the armrest, the phone held in her other hand, mouth open mid-sentence. Exactly one person.",
+   "native": true,
+   "line": "周末计划，爬山、逛街、看电影。回个消息，马上走。",
+   "dur": 10.5,
+   "action": "She counts off three plans with her raised hand, then a phone buzzes on the console; she picks it up, glances at it and starts pushing herself up off the sofa.",
+   "camera": "handheld micro-drift",
+   "seed": 86200301
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium close-up, camera static: the woman sits cross-legged on the round jute rug leaning over the low wooden coffee table, elbows on the table, phone held in both hands close to her face. Sage green sofa behind her. Exactly one person. Phone screen is a blank white glow, no legible text.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers or text on screens, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium close-up, same position: she has slumped back against the sofa, head tilted back, both arms dropped, the phone face-down on the jute rug beside her. Exactly one person.",
+   "native": true,
+   "line": "再刷五分钟。算了，明天再去。",
+   "dur": 10.5,
+   "action": "She scrolls with her thumb, glances up at the wall clock, sighs, then tosses the phone onto the rug and slumps back against the sofa.",
+   "camera": "handheld micro-move",
+   "seed": 86200302
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot, camera static: the woman stands beside the sofa holding a brown paper takeout bag with both hands, looking down at it with delight. Sage green sofa, round jute rug and small refrigerator visible. Exactly one person.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers or text on screens, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium shot, same seat: she is settled back into the corner of the sage green sofa, takeout containers open on the low coffee table in front of her, feet up on a cushion, smiling at the camera. Exactly one person.",
+   "native": true,
+   "line": "外卖都到了。周末就该这样过。",
+   "dur": 10.5,
+   "action": "She turns toward the table, sets the bag down, opens the containers, then sinks back into the sofa corner with her feet up on a cushion.",
+   "camera": "handheld micro-drift",
+   "seed": 86200303
+  }
+ ],
+ "asset_status": "READY-2026-12-07：comedy-diet + living-room-v2；s1 复用 c01/s02，s6 复用 c01/s05"
+}

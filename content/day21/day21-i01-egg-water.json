@@ -1,0 +1,65 @@
+{
+ "slug": "day21-i01-egg-water",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "鸡蛋新不新鲜 一碗水就知道",
+ "hook_line": "这盒鸡蛋放了多久，你还一个个拿起来闻？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "沉底的才新鲜",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light plucked acoustic guitar, curious, gentle, sparse, no drums",
+ "volc_prompt": "竖屏 9:16，写实生活科普短片，同一间现代厨房：白色柜体、石英台面、木地板、右侧大窗（窗外绿树）、不锈钢水槽与龙头、靠墙木菜板、台面电水壶。主持人是一位 30 岁中国女性，中长直发，米色针织开衫、白T、深蓝牛仔裤、白帆布鞋，全程站在台面后，双脚平踩地面，全身可见。镜头有跟拍、缓推、快推，不要固定机位，节奏快，不要慢动作。\n0-3秒：跟拍她站在台面后，左手拿纸壳蛋盒，右手举起一颗棕色鸡蛋到脸侧，抬眉质疑看向镜头，用中文说：“这盒鸡蛋放了多久，你还一个个拿起来闻？”\n3-8秒：缓推，她把鸡蛋凑到鼻子前闻一下，皱眉；然后翻转蛋盒，用拇指用力刮盒底洗掉的日期印，摇头，用中文说：“闻不出来，盒子上的日期也早磨没了。”\n8-15秒：快推到台面靠镜头一侧的透明玻璃碗，碗里装水，一颗蛋平躺碗底、另一颗蛋竖着浮在水面；她站在碗后，右手食指指碗，直视镜头，用中文说：“沉底的才新鲜，浮起来那颗放一个月了。下次带你看别的。” 最后两秒停在碗上：沉底蛋与浮起蛋同框特写。\n全程不换房间、不换机位朝向。不要字幕、不要水印、不要多余的人、不要慢动作。",
+ "source_structure": "复用 content/day20/n-i01-egg-fresh.json 的台词与结构（旧 spec 画面已按新卡重写）；只借「日常常识 → 现场演示失败 → 一个物理证据定论」的结构",
+ "second_beat": "第 2 镜把退路堵死：闻不出来，日期也磨没了——观众没有第二个办法，第 3 镜的水碗才成立",
+ "note": "2026-12-03 01:00 批次，新线《生活里的小真相》。主持人为 host-a，场景 insight-kitchen；本版为「画面+字幕」版（17-voice §八：主持人音色未审定，不合成旁白）。第 3 镜证据＝玻璃碗里一沉一浮两颗蛋，肉眼可辨。台词 19/18/27 字，估 ≈14.5s。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a paper egg carton in her left hand and raises a brown egg in her right hand to the side of her face, raising her eyebrows and looking at the camera with a questioning expression. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, a large window on the right with green trees outside, a stainless steel sink and faucet, a wooden cutting board leaning against the wall, and a stainless steel electric kettle. Natural light from the right window, the character is positioned slightly left of frame, the counter is at the bottom. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "这盒鸡蛋放了多久，你还一个个拿起来闻？",
+   "action": "She holds the egg carton in her left hand, raises the brown egg in her right hand to her cheek, raises her eyebrows, and locks eyes with the camera.",
+   "camera": "fast push-in from medium-full to close-up on her face and the raised egg",
+   "seed": 82100101,
+   "dur": 4.6
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She sniffs a brown egg held close to her nose, frowning. In her other hand she holds the flipped paper egg carton, the bottom showing a washed-off date print, and she scrapes it with her thumb. She shakes her head in disapproval. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, a large window on the right with green trees outside, a stainless steel sink and faucet, a wooden cutting board leaning against the wall, and a stainless steel electric kettle. Natural light from the right window, the character is positioned slightly left of frame, the counter is at the bottom. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "闻不出来，盒子上的日期也早磨没了。",
+   "action": "She brings the egg to her nose and sniffs, frowns, then flips the egg carton over and scrapes the washed-off date print with her thumb, shaking her head.",
+   "camera": "truck right slightly, then fast push-in to the flipped egg carton bottom as she scrapes",
+   "seed": 82100202,
+   "dur": 4.4
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. On the counter in front of her, closer to the camera, occupying the lower third of the frame, is a clear glass bowl filled with water. Inside the bowl, one egg lies flat on the bottom, and another egg floats vertically near the surface. She stands behind the bowl, pointing at it with her right index finger, looking directly at the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, a large window on the right with green trees outside, a stainless steel sink and faucet, a wooden cutting board leaning against the wall, and a stainless steel electric kettle. Natural light from the right window, the character is positioned slightly left of frame, the counter is at the bottom. The water, sunken egg, and floating egg must be clearly visible. Her lips are closed, she does not speak. The water surface, the sunken egg and the floating egg are the sharpest part of the frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "沉底的才新鲜，浮起来那颗放一个月了。下次带你看别的。",
+   "action": "She points her right index finger at the glass bowl and looks directly at the camera.",
+   "camera": "arc left around the glass bowl and push in to a close-up of the sunken and floating eggs",
+   "seed": 82100303,
+   "dur": 6.2
+  }
+ ],
+ "asset_status": "READY-2026-12-03：host-a + insight-kitchen"
+}

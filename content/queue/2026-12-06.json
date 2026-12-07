@@ -1,0 +1,51 @@
+{
+ "day": "2026-12-06",
+ "platform": "sph",
+ "note": "12-06 队列：slot1 = 60 秒连载《年货五万》第 1 集（Owner 12-05 23:30 指令「slot 1 留给连载」；与 company/20-series-serial.md「固定 12:30 档」冲突——若要按 12:30 发，08:45 把 slot1/slot2 对调即可）。slot2/3 = 《生活里的小真相》两条（土豆洋葱 / 草莓洗了再放），本地 H3 原生出声。全部未发布，由 09:00/12:30/18:00 定时任务发。",
+ "items": [
+  {
+   "slug": "20261206-i08-potato",
+   "file": "content/output/20261206-i08-potato/final.mp4",
+   "title": "土豆别和洋葱放一起",
+   "desc": "土豆洋葱装一个筐？ 其实不然，它俩互相催熟，放一起烂得更快。 分开两个筐，阴凉通风，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #储存 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "slot": 1,
+   "note": "15.50s / 1080×1920；qc PASS：av 0.01s、motion 4.8；第 2 镜证据＝发芽土豆 vs 光滑土豆同框；首镜台词 19 字（3 秒钩子）；H3 原生出声不 TTS；stills 的 s01 第一次被判『空镜』24.1%（<25% 阈值），换 seed 重出后 27.0% 过",
+   "published_at": "2026-12-06T09:01:00+00:00"
+  },
+  {
+   "slug": "20261206-i09-strawberry",
+   "file": "content/output/20261206-i09-strawberry/final.mp4",
+   "title": "草莓别洗了再放",
+   "desc": "草莓买回来先洗再放？ 其实不然，洗过的容易长毛，没洗的还硬。 吃之前再洗，装盒别沾水，下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #水果 #保鲜 #生活技巧",
+   "status": "published",
+   "platform": "sph",
+   "slot": 2,
+   "note": "16.21s（略超 16s 上限 0.2s，三段 dur 4.4/5.4/5.8 按台词长度给的）/ 1080×1920；qc PASS：av 0.02s、motion **7.4**；第 2 镜证据＝白盘上发白长毛的软草莓 vs 干爽红草莓同框，手指点霉的；H3 原生出声不 TTS。原 i07 超市牛奶弃题（日期被 AI 画成乱码）。第 2 镜返工 1 次：首版草莓被画成西瓜大小，改「白盘 + 真实 4cm 尺寸」重出",
+   "published_at": "2026-12-06T18:11:26+00:00"
+  },
+  {
+   "slot": null,
+   "slug": "20261205-ep1-v2",
+   "file": "content/output/serial-ep1-v3/final.mp4",
+   "title": "年货五万·第1集：只转回两万",
+   "desc": "五万块钱的年货，被婆婆送给了小叔子。儿媳举着转账记录问：这钱现在在哪儿？ 第 1 集。本视频由 AI 生成。#剧情 #婆媳 #家庭 #反转 #连载",
+   "status": "cancelled",
+   "platform": "sph",
+   "note": "D-20261206-06 60 秒连载线彻底删除；此条作废，不发不更新（60s 连载；四段本地 H3 首尾帧+原生声；音画差 0.03s｜QUEUE_BROKEN 无可用备用｜18:25 原目录被 _scrapped 清理，文件已恢复并改到 serial-ep1-v3/｜18:26 第1集转交 session-5479f1cd 全面返工，撤出队列）",
+   "last_error": "QUEUE_BROKEN 文件不存在 content/output/20261205-ep1-v2/final60-v3.mp4"
+  },
+  {
+   "slot": 4,
+   "slug": "mv04-gongzi",
+   "file": "content/output/mv04-gongzi/final4.mp4",
+   "title": "工资到账那天",
+   "desc": "工资到账那天上午，短信跳了三次；房租扣完，卡里只剩三百五。原创 AI 歌曲 MV。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐 #真实生活",
+   "status": "published",
+   "platform": "sph",
+   "note": "73s（末句完整+淡出）；六镜：电梯/出租屋/工位/便利店/夜路/回家",
+   "published_at": "2026-12-06T21:55:11+00:00"
+  }
+ ]
+}

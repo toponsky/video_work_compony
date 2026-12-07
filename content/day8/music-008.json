@@ -1,0 +1,9 @@
+{
+  "slug": "day8-music-008",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day8-music-008/song.wav",
+  "hook": "后来我们都走了，照片还留在原地",
+  "lines": ["抽屉里有一张旧照片","上面的人笑得很傻","那年夏天很热","我们以为会一直这样","后来我们都走了","照片还留在原地"],
+  "keywords": ["旧照片"]
+}

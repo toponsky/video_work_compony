@@ -1,0 +1,60 @@
+{
+ "slug": "day16-b13-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆要我的工资卡",
+ "end_hook": "你婆婆管你钱吗？",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "first_frame": "face",
+ "hook_line": "工资卡给我，我替你管",
+ "reveal_line": "房贷，我一直在交",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium close-up from the chest up of the older Chinese woman from image2 sitting on the worn sofa in the living room from image1, leaning forward toward the camera with a hard stare, both hands resting on her thighs, mouth open mid-sentence. She fills the frame from the chest up and her face is sharp and centred. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a studio backdrop. No other person in frame, no arms or hands near the lens. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, second person, arm at frame edge, cropped arm, hand near lens, different room, bookshelf, refrigerator, text, watermark, letters, deformed hands, extra fingers, missing fingers",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "工资卡给我，我替你管。",
+   "action": "She leans forward, grips her knee and speaks with a hard stare into the camera.",
+   "camera": "Camera slowly pushes in on her face.",
+   "seed": 76100001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium close-up from the waist up of the young Chinese woman from image2 standing in the living room from image1 beside the wooden coffee table, facing the camera, her arms hanging at her sides, one young woman alone in the room. She is the main subject and fills the middle of the frame, clearly visible from the waist up, face sharp and centred. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "missing person, empty room, no person, disembodied hand, floating hand, only hand, cropped face, extra people, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, numbers",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，我失业仨月了，卡是空的。",
+   "action": "She grips the back of the wooden chair, lowers her head, then lifts her eyes to the camera and speaks quietly.",
+   "camera": "Camera holds a steady medium close-up and slowly pushes in on her face, no cuts, no zoom-out.",
+   "seed": 76100012
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prop": "assets/characters/woman.png",
+    "prompt": "Place the older woman from image2 and the young woman from image3 together in the living room from image1: the older woman on the left seated on the sofa, the young woman on the right standing beside the coffee table, both seen from the waist up. The older woman keeps her olive-green collared polo shirt, dark grey trousers and short grey-streaked hair exactly as image2, do not change her clothes. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image3. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我知道。房贷，我一直在交。",
+   "action": "The older woman pats the empty seat beside her on the sofa and speaks, her gaze lifted to the younger woman; the younger woman stands still and keeps her lips completely closed.",
+   "camera": "Camera slowly arcs left around the pair.",
+   "two_shot": true,
+   "drive_note": "Only the older woman on the left speaks, her lips move naturally; the younger woman on the right stays still and keeps her lips completely closed, listening.",
+   "seed": 76100003
+  }
+ ],
+ "first_frame_ok": true,
+ "first_frame_note": "首帧 0-0.5s 人脸无遮挡、3/3 帧睁眼、0.0s 已有首句字幕；底部纯黑 45.6% 系深色裤装+桌下阴影（非黑边黑块），数值未过 ≤10% 门槛，按内容判定通过"
+}

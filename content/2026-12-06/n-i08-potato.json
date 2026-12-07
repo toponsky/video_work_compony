@@ -1,0 +1,63 @@
+{
+ "slug": "20261206-i08-potato",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "土豆别和洋葱放一起",
+ "hook_line": "土豆洋葱放一个筐？",
+ "reveal_line": "它俩互相催熟",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "12-06 计划 #3：首镜＝坏结果特写+手部动作+≤7字质问；第2镜两物同框对照（发芽 vs 光滑）；第3镜给做法。",
+ "note": "《生活里的小真相》3 镜，台词 5/11/17 字；第 2 镜证据＝同一只手里发芽土豆（白芽）与光滑土豆同框；第 3 镜把两篮分开放。H3 原生出声，不 TTS。构图：头到膝、白帆布鞋入画、直立不弯腰不下跪。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a brown woven basket of potatoes in her right hand and drops two yellow onions from her left hand into the same basket, then claps her palms together once. Her expression is casual, eyes on the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, second basket",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "土豆洋葱放一个筐？你是不是也这样。",
+   "dur": 4.6,
+   "action": "She drops two onions from her left hand into the basket of potatoes she holds in her right hand, then claps her palms and looks at the camera.",
+   "camera": "fast push-in from medium-full to the onions dropping into the basket",
+   "seed": 85200101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds one potato in each hand up at chest height, close to the camera and clearly separated: the potato in her right hand is old, wrinkled, with three long pale white sprouts; the potato in her left hand is smooth, clean and firm. Her right thumb points at the sprouts. Her expression is serious, eyebrows raised. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, three potatoes, rotten black potato",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "它俩互相催熟，放一起烂得更快。",
+   "dur": 5.4,
+   "action": "She holds one sprouted potato and one smooth potato side by side toward the camera, points at the long pale sprouts with her thumb, then shakes her head.",
+   "camera": "quick push-in to the two potatoes, then a short arc around them",
+   "seed": 85200202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She sets two brown woven baskets down on the quartz countertop, clearly apart from each other: the left basket holds potatoes, the right basket holds yellow onions. Her palms open toward the two baskets. Her expression is pleased with a small smile, eyes on the camera. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, one basket, three baskets",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "分开两个筐，阴凉通风。下次带你看别的。",
+   "dur": 5.2,
+   "action": "She places two baskets far apart on the counter, pats the counter between them, then gives the camera a small nod and smile.",
+   "camera": "truck left to show both baskets, then a quick push-in to her face",
+   "seed": 85200303
+  }
+ ],
+ "asset_status": "READY-2026-12-05：host-a + insight-kitchen"
+}

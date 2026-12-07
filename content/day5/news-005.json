@@ -1,0 +1,41 @@
+{
+  "slug": "day5-news-005",
+  "type": "news",
+  "badge": "热点解读",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold geometric shapes, accent red and slate, no text, vertical composition",
+  "lines": [
+    "身边开始存钱的人，变多了。",
+    "不是突然变抠。",
+    "是发现涨薪追不上涨价。",
+    "于是消费降级，储蓄升级。",
+    "存钱，成了新的安全感。"
+  ],
+  "scenes": [
+    {
+      "prompt": "a simple figure putting coins into a glass jar, flat 2D editorial",
+      "seed": 20261511
+    },
+    {
+      "prompt": "a piggy bank with a shield, flat 2D",
+      "seed": 20261512
+    },
+    {
+      "prompt": "two arrows: one going up labeled by shape, one flat, flat 2D",
+      "seed": 20261513
+    },
+    {
+      "prompt": "a shopping cart turning into a savings box, flat 2D",
+      "seed": 20261514
+    },
+    {
+      "prompt": "a warm room with a small lamp and a jar of savings, flat 2D",
+      "seed": 20261515
+    }
+  ],
+  "keywords": [
+    "存钱",
+    "安全感"
+  ],
+  "hook": "不是变抠了，是追不上涨价"
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "day17-b1-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆翻我钱包，数了三遍",
+ "end_hook": "下集：她把钱塞回了自己口袋",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "hook_line": "我的钱包，你翻了？",
+ "reveal_line": "少了两百，我刚数过",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium shot of the young Chinese woman from image2 standing beside the wooden coffee table in the living room from image1, full body visible, legs in frame, she slaps her open wallet onto the table with her right hand and stares straight at the camera, jaw tight. Keep her short black hair, white oversized t-shirt and dark trousers exactly as image2. Keep the room exactly as image1. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, sitting, back to camera, tears, extra people, different room, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "我的钱包，你翻了？",
+   "action": "She slams the wallet onto the table and snaps her head toward the camera, shoulders squared.",
+   "camera": "Camera holds a static medium shot, slight push in.",
+   "seed": 73000101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium close-up of the older Chinese woman from image2 standing in the living room from image1, she pulls her hand back from the table and lifts her chin, one eyebrow raised. Keep her short grey-streaked hair, deep nasolabial folds, olive-green polo shirt exactly as image2. Room exactly as image1. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "一家人，算什么你的我的",
+   "action": "She yanks her hand back and lifts her chin, dismissing it with a flick of her wrist.",
+   "camera": "Camera holds a static medium close-up.",
+   "seed": 73000102
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up of the young woman from image2 in the living room from image1, she flips the wallet open and holds a receipt up beside her face, eyes narrowed. Keep her white t-shirt and short black hair exactly as image2. Room exactly as image1. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "少了两百，我刚数过",
+   "action": "She snaps the wallet open and thrusts a receipt toward the camera.",
+   "camera": "Camera pushes in sharply.",
+   "seed": 73000103
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium shot of the older woman from image2 in the living room from image1, she takes a step back and presses her lips together, one hand clutching the hem of her polo shirt. Keep her appearance of image2. Room exactly as image1. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "我拿的，怎么了",
+   "action": "She takes one step back and crosses her arms, chin up, defiant.",
+   "camera": "Camera holds, slight handheld sway.",
+   "seed": 73000104
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium shot of the young woman from image2 in the living room from image1, full body visible, legs in frame, she picks the wallet up off the table and turns to leave, looking back over her shoulder at the camera. Keep her white t-shirt and dark trousers exactly as image2. Room exactly as image1. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, legs cut off, back to camera, tears, extra people, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "这钱，我拿回去了",
+   "action": "She snatches the wallet up, turns on her heel, and walks out, glancing back once.",
+   "camera": "Camera arcs right, following her turn.",
+   "seed": 73000105
+  }
+ ]
+}

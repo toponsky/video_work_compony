@@ -1,0 +1,9 @@
+{
+  "slug": "day9-music-009",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day9-music-009/song.wav",
+  "hook": "周末很短，短到只够发呆",
+  "lines": ["周六的早上","没有人叫我","我把手机翻过来","继续睡","周末很短","短到只够发呆"],
+  "keywords": ["周末"]
+}

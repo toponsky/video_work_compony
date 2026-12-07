@@ -1,0 +1,60 @@
+{
+  "slug": "day10-drama-010b",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "葬礼上，我收到了他的短信",
+  "lines": [
+    {
+      "text": "节哀。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "您父亲生前，常提起您。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "他……提起我什么？",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    {
+      "text": "他说，儿子三年没回来了。",
+      "voice": "zh-CN-YunxiNeural"
+    },
+    {
+      "text": "我手机里，还有他昨天发的消息。",
+      "voice": "zh-CN-XiaoxiaoNeural"
+    }
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon woman in black standing in a quiet hall, flat 2D",
+      "seed": 20262011
+    },
+    {
+      "prompt": "round-headed white cartoon older man offering condolences, flat 2D",
+      "seed": 20262012
+    },
+    {
+      "prompt": "a phone screen glowing in a dark room, flat 2D",
+      "seed": 20262013
+    },
+    {
+      "prompt": "round-headed white cartoon woman looking at her phone, flat 2D",
+      "seed": 20262014
+    },
+    {
+      "prompt": "a single white flower on a table, flat 2D",
+      "seed": 20262015
+    }
+  ],
+  "keywords": [
+    "三年",
+    "消息"
+  ],
+  "series": {
+    "name": "婚姻里的那些事",
+    "ep": 2
+  },
+  "cta": "关注我，看下一集"
+}

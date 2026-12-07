@@ -1,0 +1,81 @@
+{
+  "shots": [
+    {
+      "id": 1,
+      "seconds": 5,
+      "shot": "wide shot",
+      "angle": "远景剪影",
+      "camera": "crane up",
+      "action": "歌手站在路灯下，影子拉长投向地面，远处公交车灯扫过。",
+      "lyric": "路灯把影子拉得很长",
+      "mouth": "closed",
+      "light": "暖黄路灯光与冷蓝夜色形成反差"
+    },
+    {
+      "id": 2,
+      "seconds": 4,
+      "shot": "medium shot",
+      "angle": "侧面 3/4",
+      "camera": "handheld drift",
+      "action": "歌手在后台走廊中侧身行走，光影交替，人物半隐半现。",
+      "lyric": "末班车经过我身旁",
+      "mouth": "closed",
+      "light": "走廊顶灯形成硬朗明暗，冷白偏蓝"
+    },
+    {
+      "id": 3,
+      "seconds": 6,
+      "shot": "medium close-up",
+      "angle": "正面胸上",
+      "camera": "slow dolly in",
+      "action": "歌手在舞台侧逆光里面向镜头，嘴部随唱词开合。",
+      "lyric": "错过也是一种成全",
+      "mouth": "singing",
+      "light": "舞台侧逆光强烈，面光微弱，轮廓光勾勒人物"
+    },
+    {
+      "id": 4,
+      "seconds": 4,
+      "shot": "medium shot",
+      "angle": "过肩/背身",
+      "camera": "slow orbit left",
+      "action": "歌手背对镜头立于天台边缘，城市灯光如星点铺开，身体轻微侧转。",
+      "lyric": "让回忆停在温暖的瞬间",
+      "mouth": "closed",
+      "light": "城市霓虹与月光混合，逆光剪影偏蓝紫"
+    },
+    {
+      "id": 5,
+      "seconds": 6,
+      "shot": "close-up",
+      "angle": "侧脸剪影",
+      "camera": "push in on face",
+      "action": "歌手侧脸剪影置于霓虹光晕中，嘴部随唱词开合。",
+      "lyric": "让回忆停在温暖的瞬间",
+      "mouth": "singing",
+      "light": "侧逆霓虹光，脸部半明半暗，背景光斑散落"
+    },
+    {
+      "id": 6,
+      "seconds": 7,
+      "shot": "medium shot",
+      "angle": "低角度仰拍",
+      "camera": "rack focus",
+      "action": "低角度仰拍歌手立于天台，背后强光形成光晕，唱最后一句。",
+      "lyric": "不打扰是最后的体面",
+      "mouth": "singing",
+      "light": "低角度逆光产生光晕，冷色主调带暖色边缘"
+    },
+    {
+      "id": 7,
+      "seconds": 3,
+      "shot": "high angle wide shot",
+      "angle": "俯拍",
+      "camera": "static with subtle breathing",
+      "action": "俯拍无人天台角落，一束侧光扫过地面，人影渐隐入夜色。",
+      "lyric": "不打扰是最后的体面",
+      "mouth": "closed",
+      "light": "冷蓝夜色基调，地面光点稀疏"
+    }
+  ]
+}

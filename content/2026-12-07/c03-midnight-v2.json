@@ -1,0 +1,44 @@
+{
+ "slug": "20261207-c03-midnight-v2",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "半夜偷吃",
+ "reveal_line": "我在喝水，真的只是喝水",
+ "end_hook": "明天再减肥",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "playful pizzicato, sneaky, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Static eye-level full body locked-off shot of a cozy living room. A green sofa is on the left, a wooden coffee table in the right foreground holds a small white plate with a chocolate cake slice and a glass of water. A floor lamp is on the right background, and a small silver fridge is visible in the open kitchenette behind it as background only. A young woman with black high ponytail, light blue zip-up hoodie, gray joggers, and white slippers sits on the green sofa, feet flat on floor, hands resting on her thighs, eyes glancing sideways with a sneaky smile.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, bare feet, standing, standing up, walking, back view, different room, extra plate, two cakes, text, watermark"
+   },
+   "end_prompt": "Same face and identity as image2, same slim build, same hair and outfit: black high ponytail, light blue zip-up hoodie, grey jogger pants with cuffed ankles, white slippers. Eye-level full-body shot, same camera angle and framing as image2: she sits in the same position on the green sofa on the left side of the frame, wooden coffee table in the right foreground, floor lamp in the right background. Static moment, present state. She sits on the sofa holding a piece of chocolate cake with both hands in front of her chest; the cake is lifted from the coffee table, and only an empty white plate and a glass of water remain on the coffee table. Her head is tilted down toward the cake, with a mischievous smirk. White slippers visible on her feet.",
+   "native": true,
+   "line": "半夜饿得睡不着，我就吃一小口……真的就尝一下，就一小块，不会有人发现。",
+   "dur": 15,
+   "action": "0-5s: 她坐在沙发上左右偷看，强忍笑意；5-10s: 她飞快伸手从茶几上抓起那块巧克力蛋糕，捧回胸前；10-15s: 她低头看一眼蛋糕，再抬头得意地笑，肩膀微微晃动。",
+   "camera": "static eye-level full body, locked-off",
+   "seed": 86530001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Same face and identity as image2, same slim build, same hair and outfit: black high ponytail, light blue zip-up hoodie, grey jogger pants with cuffed ankles, white slippers. Eye-level full-body shot, same camera angle and framing as image2: she sits in the same position on the green sofa on the left side of the frame, wooden coffee table in the right foreground, floor lamp in the right background. Static moment, present state. She sits on the sofa holding a piece of chocolate cake with both hands in front of her chest; the cake is lifted from the coffee table, and only an empty white plate and a glass of water remain on the coffee table. Her head is tilted down toward the cake, with a mischievous smirk. White slippers visible on her feet.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, bare feet, standing, standing up, walking, back view, different room, extra plate, two cakes, text, watermark"
+   },
+   "end_prompt": "Same face and identity as image2, same slim build, same hair and outfit: black high ponytail, light blue zip-up hoodie, grey jogger pants with cuffed ankles, white slippers. Eye-level full-body shot, same camera angle and framing as image2: she sits in the same position on the green sofa on the left side of the frame, wooden coffee table in the right foreground, floor lamp in the right background. Static moment, present state. One hand holds the glass of clear water at chest height, the other hand sets the piece of chocolate cake on the white plate on the coffee table. Her expression is guilty, lips pressed together in resignation. Only one piece of chocolate cake is visible in the frame, no extra plates.",
+   "native": true,
+   "line": "谁大半夜偷吃啊？我在喝水，真的只是喝水……你看这杯水。明天再减肥。",
+   "dur": 15,
+   "action": "0-5s: 她一大口咬下蛋糕，腮帮子鼓起，眼睛睁大；5-10s: 画外门一响，她僵住，迅速把蛋糕塞到沙发靠垫后，端起水杯喝一口；10-15s: 她举杯对镜头挤出无辜表情，又偷偷从靠垫后摸出蛋糕看一眼，认命叹气。",
+   "camera": "static eye-level full body, locked-off",
+   "seed": 86530002
+  }
+ ]
+}

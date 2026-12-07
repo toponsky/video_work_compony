@@ -1,0 +1,56 @@
+# ===== 二进制/媒体一律不进 Git（放 NAS）=====
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.tif
+
+# 成片与生产产物
+content/output/
+content/pub/
+assets/
+projects/*/clips/
+projects/*/*-frames/
+projects/*/final*.mp4
+projects/*/song*.wav
+content/output/_scrapped/
+
+# ===== 运行时数据与缓存 =====
+*.log
+*.sqlite
+*.db
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+tmp/
+*.tmp
+
+# ===== 密钥与凭据（绝不入库）=====
+.env
+.env.*
+*cookie*
+*token*
+*.key
+*.pem
+secrets*
+
+# ===== 大体积中间物 =====
+*.zip
+*.tar
+*.gz
+*.7z
+*.iso

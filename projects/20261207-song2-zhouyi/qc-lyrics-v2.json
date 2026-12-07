@@ -1,0 +1,213 @@
+{
+ "song": "projects/20261207-song2-zhouyi/song-v2-76.wav",
+ "model": "medium",
+ "hook": "闹钟别太响",
+ "lines": [
+  {
+   "section": "verse",
+   "line": "闹钟响了第三遍",
+   "want": "闹钟响了第三遍",
+   "heard": "闹钟响了第三遍",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "按掉再睡五分钟",
+   "want": "按掉再睡五分钟",
+   "heard": "再睡五分钟",
+   "ratio": 0.833,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "地铁挤成肉夹馍",
+   "want": "地铁挤成肉夹馍",
+   "heard": "地铁几层肉夹馍",
+   "ratio": 0.714,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "包子掉在衬衫上",
+   "want": "包子掉在衬衫上",
+   "heard": "包子掉在尘山上",
+   "ratio": 0.714,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "闹钟别太响",
+   "want": "闹钟别太响",
+   "heard": "闹钟别太响",
+   "ratio": 1.0,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "地铁挤成鱼缸",
+   "want": "地铁挤成鱼缸",
+   "heard": "地铁几层",
+   "ratio": 0.4,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "外卖还没上场",
+   "want": "外卖还没上场",
+   "heard": "外卖还没上场",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "会议讲到发慌",
+   "want": "会议讲到发慌",
+   "heard": "忆将当发",
+   "ratio": 0.2,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "verse",
+   "line": "中午点麻辣烫",
+   "want": "中午点麻辣烫",
+   "heard": "中午点吧",
+   "ratio": 0.6,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "骑手还在路上",
+   "want": "骑手还在路上",
+   "heard": "起手还在楼上",
+   "ratio": 0.667,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "工资条少一张",
+   "want": "工资条少一张",
+   "heard": "调少一张",
+   "ratio": 0.6,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "verse",
+   "line": "咖啡续上不慌",
+   "want": "咖啡续上不慌",
+   "heard": "咖啡续上",
+   "ratio": 0.8,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "闹钟别太响",
+   "want": "闹钟别太响",
+   "heard": "闹钟别太响",
+   "ratio": 1.0,
+   "thr": 0.8,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "地铁挤成鱼缸",
+   "want": "地铁挤成鱼缸",
+   "heard": "地铁几层",
+   "ratio": 0.4,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "chorus",
+   "line": "外卖还没上场",
+   "want": "外卖还没上场",
+   "heard": "外卖还没上场",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "chorus",
+   "line": "会议讲到发慌",
+   "want": "会议讲到发慌",
+   "heard": "忆将当发",
+   "ratio": 0.2,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "bridge",
+   "line": "被子缠住不放",
+   "want": "被子缠住不放",
+   "heard": "杯子馋住不放",
+   "ratio": 0.667,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "bridge",
+   "line": "枕头说再躺躺",
+   "want": "枕头说再躺躺",
+   "heard": "不放枕头",
+   "ratio": 0.4,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "bridge",
+   "line": "房租短信一响",
+   "want": "房租短信一响",
+   "heard": "房租断新一项",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  },
+  {
+   "section": "bridge",
+   "line": "只好掀被起床",
+   "want": "只好掀被起床",
+   "heard": "只好先被",
+   "ratio": 0.6,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "下班先去吃炸鸡",
+   "want": "下班先去吃炸鸡",
+   "heard": "下班先去吃炸鸡",
+   "ratio": 1.0,
+   "thr": 0.55,
+   "pass": true
+  },
+  {
+   "section": "outro",
+   "line": "周一再战打卡机",
+   "want": "周一再战打卡机",
+   "heard": "周一再去吃",
+   "ratio": 0.5,
+   "thr": 0.55,
+   "pass": false
+  }
+ ],
+ "pass_rate": 0.682,
+ "line_min": 0.55,
+ "hook_min": 0.8,
+ "pass_rate_min": 0.7,
+ "hook_pass": true,
+ "coverage_ok": true,
+ "coverage": "纯填充段 0 个；最后有词到 66.4s / 总长 76.5s",
+ "verdict": "FAIL"
+}

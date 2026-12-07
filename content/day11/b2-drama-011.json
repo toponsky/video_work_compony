@@ -1,0 +1,30 @@
+{
+  "slug": "day11-b2-drama-011",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆把我的猫送人了",
+  "keyword": "这个家",
+  "shots": [
+    {
+      "still": "medium shot, a Chinese woman, early 30s, oval face, fair skin with visible pores, no makeup, dark brown eyes, straight thin eyebrows, dark hair pulled back into a low ponytail, slim build, plain white crew-neck t-shirt, black loose trousers, standing in a modest Chinese apartment living room looking toward the hallway, morning window light from the left",
+      "line": "妈，猫呢？",
+      "action": "She stands still, glances toward the hallway, breathes quietly, a small swallow.",
+      "seconds": 6,
+      "seed": 31000001
+    },
+    {
+      "still": "medium shot, a Chinese woman in her 60s, long face, deep nasolabial lines, short grey-streaked black hair, olive-green short-sleeve polo shirt, dark grey trousers, standing in the same modest Chinese apartment living room with arms crossed, calm stern expression, morning window light from the left",
+      "line": "送人了，你对猫比对我好。",
+      "action": "She keeps her arms crossed and looks steadily, jaw tightens slightly, minimal movement.",
+      "seconds": 7,
+      "seed": 31000002
+    },
+    {
+      "still": "close-up at eye level, a Chinese woman, early 30s, oval face, fair skin with visible pores, no makeup, dark brown eyes, straight thin eyebrows, dark hair pulled back into a low ponytail, plain white crew-neck t-shirt, restrained expression, eyes slightly wet, morning window light from the left",
+      "line": "那我呢，也是这个家的吗？",
+      "action": "Her eyes glisten, she blinks slowly and holds the gaze, chin trembles once.",
+      "seconds": 7,
+      "seed": 31000003
+    }
+  ]
+}

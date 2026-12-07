@@ -1,0 +1,15 @@
+{
+  "slug": "day1-music-001",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day1-music-001/song.wav",
+  "lines": [
+    "加班到十一点",
+    "地铁还有末班",
+    "手机里的消息",
+    "没人回我",
+    "我把青春租给这座城市",
+    "换一间十平米的小房间"
+  ],
+  "keywords": ["加班","青春"]
+}

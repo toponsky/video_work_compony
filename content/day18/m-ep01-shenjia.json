@@ -1,0 +1,80 @@
+{
+ "slug": "m-ep01-shenjia",
+ "type": "manju",
+ "badge": "漫剧",
+ "series": "沈家嫡女 · 第 1 集",
+ "hook": "我被赶出沈家三年，今天回来了",
+ "end_hook": "第 2 集：那碗药是谁端来的",
+ "reveal_line": "我嫁的那个人，是盐运使的胞弟",
+ "cta_line": "关注看下集",
+ "episode_seconds": 240,
+ "source_structure": "自建。题材依据见 company/17-manju.md §2：小红书（动物成精·原配让我跟了她 180 万阅读）、红果（万妖图录传/大唐憨婿，标签「玄幻」「古装」）、B站（我家仙妻不太正经 25.7 万播放）三平台同题材盘；不复用任何原片台词与镜头。",
+ "logline": "嫡女沈知微三年前被继母诬以「私通」逐出家门，今日以盐商遗孀身份回府：先取回母亲的遗物，再掀开三年前那碗药的底。",
+ "style_anchors": {
+  "A": "Chinese guofeng thick-paint illustration, semi-realistic face, warm brown and ink palette, cinematic key light, fine fabric texture, film grain",
+  "B": "Japanese anime cel-shading, clean line art, high saturation, soft gradient lighting, expressive eyes, flat color with crisp shadows",
+  "C": "photorealistic semi-live-action render, natural skin with visible pores, cinematic shallow depth of field, restrained makeup, period-accurate fabric weave"
+ },
+ "neg_common": "text, watermark, letters, logo, extra fingers, deformed hands, extra limbs, modern clothing, modern objects, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet",
+ "characters": {
+  "zhiwei": {
+   "name": "沈知微",
+   "voice": "assets/voices/woman-tight.wav",
+   "anchor": "22-year-old Chinese woman, oval face, cold calm gaze, one small mole under the left eye, black hair in a low bun held by a single silver hairpin, wearing a dai-blue (dark slate blue) parallel-collar jacket over undyed white inner robe, slim build, no jewelry",
+   "ref": "assets/characters/manju-zhiwei.png"
+  },
+  "liushi": {
+   "name": "柳氏",
+   "voice": "assets/voices/mother-tight.wav",
+   "anchor": "woman in her early 40s, round face, thin arched eyebrows, tight smile, glossy black hair piled in an elaborate bun with many gold pins, wearing a deep magenta (garnet purple) brocade jacket with gold-woven pattern, gold nail guards on both little fingers, heavier build",
+   "ref": "assets/characters/manju-liushi.png"
+  },
+  "zhirou": {
+   "name": "沈知柔",
+   "voice": "assets/voices/woman-tight.wav",
+   "anchor": "18-year-old Chinese girl, oval face tapering to a pointed chin, bright almond eyes, pouty expression, hair in twin loops with silk flowers, wearing a lotus-pink (藕荷) ruqun dress, on her right wrist a twisted gold bangle",
+   "ref": "assets/characters/manju-zhirou.png"
+  },
+  "shenfu": {
+   "name": "沈父",
+   "voice": "assets/voices/boss-tight.wav",
+   "anchor": "man in his early 50s, thin face, short grey-streaked beard, dark blue official's robe with a plain belt, seen in profile or from behind only",
+   "ref": null
+  }
+ },
+ "scenes": {
+  "gate": {
+   "name": "沈府门前·雪夜",
+   "file": "assets/scenes/manju-gate-night.png",
+   "anchor": "the stone steps and vermilion gate of a Song-dynasty official residence at night, falling snow, two paper lanterns glowing warm orange, dark wooden plaque with gold characters, wet stone paving, muted blue night sky"
+  },
+  "hall": {
+   "name": "沈府正厅",
+   "file": "assets/scenes/manju-hall.png",
+   "anchor": "a Song-dynasty reception hall, dark red lacquered pillars, a long rosewood table with a celadon tea set, embroidered screens, hanging silk curtains, warm candlelight and cold daylight from a latticed window, muted ochre and deep red palette"
+  }
+ },
+ "shots": [
+  {"i": 1, "scene": "gate", "who": null, "cn": "雪夜，一顶青布小轿停在沈府门前。沈知微从轿中走出，仰头看那块匾。", "line": "", "action": "she steps down from the sedan chair, lifts her chin and looks up at the plaque, snow falling on her shoulders", "camera": "slow tilt up from her shoes to the plaque", "dur": 10},
+  {"i": 2, "scene": "gate", "who": "shenfu", "cn": "门房举灯拦住去路。", "line": "沈府今夜不见客，姑娘请回吧。", "action": "he raises a lantern and blocks the steps, shaking his head", "camera": "medium shot, lantern light on his face", "dur": 9},
+  {"i": 3, "scene": "gate", "who": "zhiwei", "cn": "沈知微没有退，只往前一步。", "line": "去禀报夫人，就说故人来了。", "action": "she takes one step forward onto the stone step and speaks without blinking", "camera": "push in to her face", "dur": 10},
+  {"i": 4, "scene": "hall", "who": "liushi", "cn": "正厅。柳氏正端着茶盏，抬眼看见门口的人，手停在半空。", "line": "", "action": "she freezes with the teacup halfway to her lips, her eyes widening", "camera": "static medium shot, candlelight", "dur": 8},
+  {"i": 5, "scene": "hall", "who": "liushi", "cn": "柳氏放下茶盏，笑着起身。", "line": "这……不是知微吗？", "action": "she sets the cup down, rises and smooths her sleeve with a practiced smile", "camera": "slow push in", "dur": 10},
+  {"i": 6, "scene": "hall", "who": "zhiwei", "cn": "沈知微站在门槛外，没有进去。", "line": "母亲记性真好。", "action": "she stands still just outside the threshold, hands folded, and looks straight at her", "camera": "medium close-up, she is in shadow against the bright hall", "dur": 9},
+  {"i": 7, "scene": "hall", "who": "liushi", "cn": "柳氏往前迎了两步。", "line": "三年了，你怎么这时候回来？", "action": "she walks two steps toward the door with both hands open in a welcoming gesture", "camera": "follow her steps", "dur": 10},
+  {"i": 8, "scene": "hall", "who": "zhirou", "cn": "帘子一掀，沈知柔从侧门进来。", "line": "姐姐？姐姐怎么回来了？", "action": "she pushes the silk curtain aside and stops short, hand still on the fabric", "camera": "whip pan to the curtain", "dur": 10},
+  {"i": 9, "scene": "hall", "who": null, "cn": "特写：沈知柔右腕上的赤金缠丝镯。", "line": "", "action": "close insert of the twisted gold bangle on her wrist, the sleeve slipping back", "camera": "macro insert, shallow focus", "dur": 7},
+  {"i": 10, "scene": "hall", "who": "zhiwei", "cn": "沈知微看着那只镯子。", "line": "这镯子，是我娘的陪嫁。", "action": "her eyes drop to the bangle, then lift back to her sister's face", "camera": "over the shoulder, both in frame", "dur": 11},
+  {"i": 11, "scene": "hall", "who": "zhirou", "cn": "沈知柔把手往袖子里藏。", "line": "这是母亲给我的。", "action": "she pulls her wrist back and hides it behind her sleeve, chin lifting", "camera": "medium shot", "dur": 9},
+  {"i": 12, "scene": "hall", "who": "zhiwei", "cn": "沈知微往厅里走了三步。", "line": "我娘的东西，一件一件，我都要拿回来。", "action": "she steps over the threshold and walks three paces into the hall, stopping in the candlelight", "camera": "truck back as she advances", "dur": 13},
+  {"i": 13, "scene": "hall", "who": "shenfu", "cn": "屏风后转出沈父的侧影。", "line": "你还敢回来。", "action": "his silhouette comes around the screen, one hand behind his back", "camera": "profile shot, screen foreground", "dur": 10},
+  {"i": 14, "scene": "hall", "who": "zhiwei", "cn": "沈知微从袖中抽出一张折起的纸。", "line": "父亲的仕途，靠的是盐引。", "action": "she draws a folded paper from her sleeve and holds it up between two fingers", "camera": "insert on the paper then up to her face", "dur": 11},
+  {"i": 15, "scene": "hall", "who": "shenfu", "cn": "沈父的手在袖子里攥紧了。", "line": "你哪来的这东西？", "action": "his hand tightens behind his back, his profile turning sharply toward her", "camera": "tight profile, hands in frame", "dur": 10},
+  {"i": 16, "scene": "hall", "who": "zhiwei", "cn": "沈知微把纸收回袖中，抬眼。", "line": "我嫁的那个人，是盐运使的胞弟。", "action": "she folds the paper back into her sleeve and raises her eyes to the room", "camera": "slow push in to her eyes", "dur": 13},
+  {"i": 17, "scene": "hall", "who": "liushi", "cn": "柳氏脸色变了。", "line": "你胡说！", "action": "she takes half a step back, the teacup rattling on the table", "camera": "handheld jitter", "dur": 8},
+  {"i": 18, "scene": "hall", "who": "zhiwei", "cn": "沈知微转向柳氏。", "line": "三年前你们说我私通，把我赶出去。", "action": "she turns her body squarely toward liushi and speaks quietly", "camera": "over the shoulder toward liushi", "dur": 12},
+  {"i": 19, "scene": "hall", "who": "zhiwei", "cn": "她环视一圈，厅里没人敢接话。", "line": "今天起，我要你们一个一个，说清楚。", "action": "she turns slowly through the room, then locks eyes with the camera", "camera": "slow arc around her", "dur": 14},
+  {"i": 20, "scene": "gate", "who": "zhiwei", "cn": "雪还在下。她站在阶上回望匾额。字幕：第 2 集：那碗药是谁端来的。", "line": "关注看下集。", "action": "she stands on the steps looking up at the plaque, snow gathering on her shoulders, then walks out of frame", "camera": "pull back to the full gate", "dur": 15}
+ ],
+ "qc_note": "漫剧不用 motion_check ≥4.0（那是真人线口径）。漫剧验收看：20 镜里不得连续 3 镜同一景别；角色锚点（颜色+发型+标志物）每张 prompt 必写；第一版先验画风 C 会不会崩脸。"
+}

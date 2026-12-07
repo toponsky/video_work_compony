@@ -1,0 +1,63 @@
+{
+ "slug": "20261207-i10-egg",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "鸡蛋别放冰箱门上",
+ "hook_line": "鸡蛋放冰箱门上？",
+ "reveal_line": "门一开一关，它就晃",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "12-06 计划 #3：首镜＝坏结果特写+手部动作+≤7字质问；第2镜两物同框对照（裂 vs 完好）；第3镜给做法。",
+ "note": "《生活里的小真相》3 镜，主题：鸡蛋别放冰箱门。第 2 镜证据：同一双手里，门架上被晃裂的鸡蛋（细裂纹+一点蛋清）vs 完好鸡蛋同框，拇指点裂纹；两蛋占画面 ≥8%，缩略图可辨。H3 原生出声，不 TTS。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands beside an open white refrigerator at the right side of the frame, the refrigerator door wide open toward the camera showing three clear door shelves on the inside of the door, the top door shelf holds a grey cardboard egg tray with six brown eggs. She lifts the egg tray out of the door shelf with both hands, eyebrows raised, eyes on the camera. Keep the character's face, hair and outfit exactly as image2. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, second tray",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "鸡蛋放冰箱门上？你是不是也这样。",
+   "dur": 4.6,
+   "action": "She pulls the egg tray out of the refrigerator door shelf with both hands, looks at the camera and raises her eyebrows.",
+   "camera": "fast push-in from medium-full to the egg tray in the door shelf",
+   "seed": 86110101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Close-up of a woman's hands at chest height in a bright kitchen, holding two brown eggs up toward the camera and clearly separated from each other: the egg in her right hand has a thin dark hairline crack across the shell with a tiny bead of clear egg white at the crack; the egg in her left hand is smooth, clean and intact. Her right thumb points at the crack. Her face is partly visible at the top edge of the frame, serious, eyebrows raised. Keep the character's face, hands and outfit exactly as image2. The kitchen background is the same as image1: white cabinets, quartz countertop, large window. Cinematic film still, vertical, shallow depth of field.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, three eggs, broken shell pieces, raw egg in a bowl, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "门一开一关，它就晃。晃多了就裂。",
+   "dur": 5.4,
+   "action": "She holds the two eggs side by side toward the camera, taps the cracked egg with her thumb, then shakes her head.",
+   "camera": "quick push-in to the two eggs, then a short arc around them",
+   "seed": 86110202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in front of an open white refrigerator and pushes the refrigerator door closed with her right hand, the clear door shelves completely empty, the white interior of the fridge behind her. She looks at the camera with a small nod and smile. Keep the character's face, hair and outfit exactly as image2. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "eggs on the door shelf, egg tray in the door, egg tray in hand, empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "挪到内层蛋格，别放门上。下次带你看别的。",
+   "dur": 5.4,
+   "action": "She slides the egg tray onto the inner glass shelf of the refrigerator, closes the door halfway, then nods at the camera with a small smile.",
+   "camera": "truck right following the tray into the fridge, then a quick push-in to her face",
+   "seed": 86110303
+  }
+ ],
+ "asset_status": "READY-2026-12-05：host-a + insight-kitchen"
+}

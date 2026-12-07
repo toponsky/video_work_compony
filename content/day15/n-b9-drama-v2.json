@@ -1,0 +1,60 @@
+{
+ "slug": "day15-b9-drama-v2",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆拆我快递，骂我乱花钱",
+ "end_hook": "第 2 集：她做了什么？",
+ "bgm_tags": "sad solo piano, slow, sparse, melancholic, no drums",
+ "first_frame": "face",
+ "hook_line": "妈，你又拆我快递，跟你说过多少次？",
+ "reveal_line": "那是给你买的护膝，你腿疼半年了。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/doorway-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young woman from image2 standing in the apartment doorway from image1, holding a torn cardboard parcel with both hands in front of her chest, her face clearly visible and well lit in the upper third of the frame, her black trousers, both legs and feet clearly visible, standing on the patterned doormat. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the doorway exactly as image1: wooden door with a canvas tote bag and scarf hanging on it, round mirror, wooden shoe rack with sneakers, patterned doormat, keys on the wall, warm hallway light. She stands inside the apartment, not a studio backdrop. No text on the parcel label. Cinematic film still, vertical.",
+    "neg": "missing legs, cropped legs, cut at waist, floating torso, disembodied body, no lower body, empty room, no person, different person, tiny figure, back to camera, dark, blue cast, tears, extra people, different room, bookshelf, refrigerator, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "妈，你又拆我快递，跟你说过多少次？",
+   "action": "She adjusts her grip on the parcel, takes one step toward the camera and speaks; her legs and feet move naturally.",
+   "camera": "Camera slowly pushes in from a medium-full shot toward her face.",
+   "seed": 75000031
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Place the young woman from image2 and the older woman from image3 together in the living room from image1, face to face: the young woman on the left, the older woman on the right, both seen from the waist up. The younger woman keeps her white crew-neck t-shirt, black trousers and low dark ponytail exactly as image2, holding a torn cardboard parcel. The older woman keeps her olive-green short-sleeve polo shirt, dark grey trousers and short grey-streaked hair exactly as image3, do not change her clothes or give her a white t-shirt. Keep the room exactly as image1: same worn sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. Do not copy their grey studio background. Cinematic film still, vertical.",
+    "neg": "empty room, no person, extra people, third person, duplicate faces, white t-shirt on older woman, deformed hands, extra fingers, different room, bookshelf, refrigerator, dark, blue cast, text, watermark",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother.wav",
+   "line": "一家人，拆你个快递还打报告",
+   "action": "The older woman taps the parcel on the coffee table and waves her hand dismissively as she speaks; the younger woman stays still with her lips closed.",
+   "camera": "Camera slowly trucks right to keep them centered.",
+   "two_shot": true,
+   "drive_note": "Only the older woman on the right speaks, her lips move naturally; the younger woman on the left stays still with her lips closed, listening.",
+   "seed": 75000012
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up, chest-up portrait of the young woman from image2 standing in the living room from image1, facing the camera, holding a folded grey knitted knee brace in one hand. Keep her face, thin eyebrows, dark eyes, low dark ponytail and white crew-neck t-shirt exactly as image2. Keep the room exactly as image1: worn sofa with knitted throw, wooden coffee table with a plate of oranges, framed family photos, pothos plant, warm afternoon window light. She stands inside the room, not a studio backdrop. Cinematic film still, vertical.",
+    "neg": "different person, empty room, no person, extra people, deformed hands, extra fingers, dark, blue cast, different room, text, watermark",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "那是给你买的护膝，你腿疼半年了。",
+   "action": "The younger woman turns her head toward the older woman and speaks; the older woman keeps holding the box and listens.",
+   "camera": "Camera slowly pushes in on the two women.",
+   "seed": 75000011,
+   "two_shot": true,
+   "drive_note": "Only the young woman on the left speaks, her lips move naturally; the older woman on the right stays still with her lips closed, listening."
+  }
+ ],
+ "note": "v2：修正第1镜下半身缺失（原胸像构图腰以下被裁，鞋架填在下方）；其余两镜沿用 v1"
+}

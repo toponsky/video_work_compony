@@ -1,0 +1,131 @@
+{
+ "slug": "day18-s1-ep01-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "房本上多了个名字",
+ "end_hook": "第 2 集：那个名字是谁",
+ "reveal_line": "可这字不是我写的",
+ "cta_line": "关注看下集",
+ "series": "房本上的第三个名字 · 第 1 集",
+ "bgm_tags": "low strings, tense, slow pulse, sparse piano",
+ "first_frame": "face",
+ "source_structure": "自建连载：pulse 2026-11-30 剧情类爆款全部为 2–27 分钟连载剧集（35k 粉 / 7,685 赞 / 2,410 收藏），我们此前只做 15 秒单场景段子。本剧借「具体物件 + 当面对质 + 每集结尾留一个新问题」的连载结构，题材仍是婆媳/房产，不复用任何原片台词",
+ "second_beat": "第 3 镜把「加名」翻成「谁有权处置我的房子」：从「你改了什么」升级为「这五年是谁在还贷」，冲突换层而不是重复",
+ "ending_question": "第 8 镜抛出「第三个名字」，第 1 集不解答——这是把单条播放换成追更的钩子，不是 15 秒片的结构",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing in the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible, she has her back half-turned from the sink, a dishcloth in one hand, and twists her upper body toward the camera to speak, mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt with two buttons and dark grey trousers exactly as image2. Keep the kitchen exactly as image1: white tiled wall, wooden cabinets, cutting board with chopped greens, stainless rice cooker, kettle with steam, gas stove, warm daylight. She is inside the kitchen, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "房本我拿去改了，加了个名字。这事你别问，问也是我儿子的意思。",
+   "action": "She turns away from the sink, wipes her hands on the dishcloth, walks three steps to the stove, lifts the kettle and turns her head back over her shoulder toward the camera.",
+   "camera": "Camera trucks right and follows her to the stove.",
+   "seed": 90200101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she holds a folded white document in one raised hand at chest height and stares straight at the lens, mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "加了谁的名字？这房子首付，是我妈卖了老房子凑的，你忘了？",
+   "action": "She stands up from the arm of the sofa, walks four steps to the coffee table, raises the folded document in one hand and holds it up toward the camera.",
+   "camera": "Camera pushes in and stops on the folded document.",
+   "seed": 90200112
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she is mid-stride walking toward the lens with one arm raised and pointing forward, chin up, mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt with two buttons and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "首付是你妈出的，这个我认。可这五年房贷，是我儿子一个人还的。",
+   "action": "She walks four steps into the room toward the camera, stops hard, raises one arm and points at the lens, then drops her hand to her side.",
+   "camera": "Camera pulls back slowly as she advances.",
+   "seed": 90200123
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing at the wooden coffee table in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she has just set a single bank card flat on the table and keeps one palm pressed on it, her body squared toward the camera, mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "还贷卡是我的工资卡。每月八号，从我账上扣。",
+   "action": "She pulls a bank card out of her trouser pocket, walks two steps and slaps the card flat onto the coffee table, then straightens up and looks at the lens.",
+   "camera": "Camera tracks left and settles low near the table.",
+   "seed": 90200134
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, her body already turned away from the camera toward the doorway, she is mid-stride and twisting her head back over her shoulder to speak, mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt with two buttons and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "你要问就去问你老公。字是他签的，他比我清楚得多。",
+   "action": "She turns her back, walks five steps toward the doorway, stops mid-stride and swings her head back over her shoulder at the camera.",
+   "camera": "Camera arcs right and follows her back.",
+   "seed": 90200145
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 very close to the camera in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, she holds a folded white document up in both hands right in front of her chest, her jaw tight, mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "过户要我本人签字。这单子上有我的名字，可这字不是我写的。",
+   "action": "She walks four steps straight at the camera, thrusts the folded document up with both hands right in front of the lens, then lowers it to her chest.",
+   "camera": "Camera pushes in hard and follows her all the way.",
+   "seed": 90200156
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/doorway-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing in the narrow entryway from image1, framed three-quarter body with both legs and both feet clearly visible, she has backed up against the wooden front door with one hand gripping the shoe rack beside her, head turned toward the camera, mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt with two buttons and dark grey trousers exactly as image2. Keep the entryway exactly as image1: wooden front door with a cream canvas tote and a patterned scarf hanging on it, white wall, round mirror, keys on a hook, bamboo shoe rack stacked with shoes, faded red patterned runner rug on the floor tiles. She is inside the entryway, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "你别闹。一家人闹到外面去，丢的是你的脸，不是我的。",
+   "action": "She steps back twice toward the door, grabs the bamboo shoe rack with one hand, reaches for the door handle, then stops and turns her head back at the camera.",
+   "camera": "Camera holds wide at the doorway and drifts left.",
+   "seed": 90200167
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 sitting down on the worn beige sofa in the living room from image1, framed three-quarter body with both legs and both feet clearly visible, the folded white document lying flat across her knees, her head lifted and her eyes fixed straight on the lens, mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, dark, blue cast, different room, text, watermark, letters, barefoot, bare feet, deformed joints",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "我不闹。这张单子上，除了我，还有第三个人的名字。关注看下集。",
+   "action": "She walks six steps back to the sofa, sits down heavily, lays the document across her knees, then lifts her head and stares into the camera without blinking.",
+   "camera": "Camera slowly pushes in and settles on her face.",
+   "seed": 90200178
+  }
+ ],
+ "first_frame_ok": null,
+ "first_frame_note": "待 QC 复核"
+}

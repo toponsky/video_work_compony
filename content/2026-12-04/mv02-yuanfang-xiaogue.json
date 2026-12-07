@@ -1,0 +1,10 @@
+{
+ "slug": "mv02-yuanfang-xiaogue",
+ "type": "music",
+ "badge": "原创单曲",
+ "title": "远方的小雀",
+ "audio": "assets/lines/mv/vocal.wav",
+ "lines": ["远方的小雀", "飞过我的窗"],
+ "keywords": ["远方的小雀"],
+ "note": "2026-12-04 01:00 批次。MV 线已选资产：singer v1 / stage v4 / mic v2 / vocal v3（10 秒清唱，ASR 识别为「远方的小雀」）。10 秒单镜胸上表演，vocal 直接驱动口型；不叠 TTS、不叠第二层人声。"
+}

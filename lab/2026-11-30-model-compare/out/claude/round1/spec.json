@@ -1,0 +1,62 @@
+{
+ "slug": "lab-claude",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆动我钱包，还说是买菜",
+ "end_hook": "下集：婆婆把菜钱记进了账本",
+ "bgm_tags": "low strings, tense, slow pulse",
+ "first_frame": "face",
+ "analysis": {
+  "structure": "儿媳拿钱包当面质问，婆婆用“一家人”的名义压下去；儿媳拿出“数过”的硬证据，婆婆被迫承认，却理直气壮反问；儿媳不吵，直接用动作把钱拿回来收口。",
+  "beat_map": "发难：儿媳直接质问 / 防守：婆婆用亲情话术挡回去 / 反转：儿媳拿出数过的证据，局势翻转 / 承认加反击：婆婆认了还反问 / 收口：儿媳一句话加取钱动作结束对峙",
+  "what_i_changed": "场景从客厅换成厨房。婆婆正在切菜，“买菜”的借口和环境对得上。钱包拍在切菜板旁边，比拍在茶几上更有压迫感。台词全部压到 6–7 字，总时长约 11.3 秒，留出生成余量，修复上一版超时的问题。收口动作改成儿媳从钱包旁的零钱里抽回钞票，塞进自己裤兜后转身，用动作完成结局。"
+ },
+ "take": {
+  "scene": "assets/scenes/kitchen-v2.png",
+  "chars": [
+   "assets/characters/woman.png",
+   "assets/characters/mother.png"
+  ],
+  "seed": 73000101,
+  "denoise": 0.85,
+  "prompt": "Vertical medium two-shot inside an old Chinese kitchen with white tiled walls, gas stove, wooden cutting board and hanging cabinets, faint steam rising from a pot. The young Chinese woman stands on the left in three-quarter profile facing right, holding a black leather wallet; the elderly Chinese woman stands on the right at the counter beside the cutting board, body turned toward the young woman, a kitchen knife resting on the board. Both visible from mid-thigh up, about one meter apart, facing each other. Soft warm late-afternoon window light from the left, gentle shadows on the tiles. Lock identity: the young woman keeps the same face, short black bob haircut, white crew-neck T-shirt and black trousers throughout; the elderly woman keeps the same face, short grey-white hair, olive-green short-sleeve polo shirt and dark grey trousers throughout. Realistic skin texture, natural proportions, cinematic realism.",
+  "neg": "extra people, third person, crowd, face swap, identity change, changing hairstyle, changing clothes, amputated limbs, missing arms, extra limbs, deformed hands, extra fingers, fused fingers, text, subtitles, watermark, logo, blurry face, distorted face, cartoon, anime",
+  "action": "The young woman steps forward and slaps the black wallet open onto the counter beside the cutting board, then flips it open with her fingers to show the cash slot. The elderly woman puts down the knife, folds her arms and lifts her chin. On the last line the young woman pulls three banknotes out of the elderly woman's apron-side counter pile, folds them once, tucks them into her own trouser pocket, closes the wallet, picks it up and turns her shoulder away toward the doorway.",
+  "camera": "Static locked-off camera at chest height with a very slow subtle push-in toward the two women.",
+  "two_shot": true,
+  "drive_note": "Line 1: young woman speaks, elderly woman keeps mouth closed. Line 2: elderly woman speaks, young woman keeps mouth closed. Line 3: young woman speaks while flipping the wallet open, elderly woman keeps mouth closed. Line 4: elderly woman speaks with arms folded, young woman keeps mouth closed. Line 5: young woman speaks while tucking the cash into her pocket, elderly woman keeps mouth closed.",
+  "est_seconds": 11.3,
+  "lines": [
+   {
+    "line": "我钱包，你动了？",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.3
+   },
+   {
+    "line": "一家人，算这么清",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.3
+   },
+   {
+    "line": "少了三百，我数过",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.3
+   },
+   {
+    "line": "买菜用了，怎么了",
+    "speaker": "mother",
+    "voice": "assets/voices/mother.wav",
+    "pause": 0.3
+   },
+   {
+    "line": "钱我拿回来了",
+    "speaker": "woman",
+    "voice": "assets/voices/woman.wav",
+    "pause": 0.15
+   }
+  ]
+ }
+}

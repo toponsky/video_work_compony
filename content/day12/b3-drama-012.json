@@ -1,0 +1,44 @@
+{
+ "slug": "day12-b3-drama-012",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我的猫送人了",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium close-up of the woman from image2 standing in the room from image1, facing the camera at eye level, her face and upper body filling the frame, slight worried expression, looking just past the lens. Keep the room exactly as image1: same walls, wooden cabinet, sofa, window, curtains and warm daylight in the blurred background. Keep her face, eyebrows, skin tone, ponytail and white t-shirt exactly as image2. Do not copy the grey studio background from image2. Shallow depth of field, cinematic film still, vertical.",
+    "neg": "dark, blue color cast, underexposed, floating, extra people, text, watermark",
+    "denoise": 0.85
+   },
+   "line": "妈，猫呢？",
+   "action": "She holds the camera's gaze, eyes shift slightly toward the hallway, quiet breath, minimal movement.",
+   "seed": 51000011
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Put the woman from image2 into the room from image1, standing with arms crossed in front of the wooden cabinet, facing the camera with a calm stern expression. Keep the room exactly as image1: same walls, cabinet, sofa, window, curtains and warm daylight. Keep her face, grey-streaked hair, olive-green polo shirt and age exactly as image2. Do not copy the grey studio background from image2. Medium shot, natural warm daylight, cinematic film still, vertical.",
+    "neg": "dark, blue color cast, younger face, smooth skin, floating, extra people, text, watermark",
+    "denoise": 0.85
+   },
+   "line": "送人了，你对猫比对我好。",
+   "action": "She keeps her arms crossed, looks steadily at the camera, jaw tightens slightly.",
+   "seed": 51000002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Close-up of the woman from image2 inside the room from image1, near the window, looking straight at the camera with a restrained expression and slightly wet eyes. Keep her face, eyebrows, skin tone and ponytail exactly as image2. Keep the room's warm daylight and blurred background from image1. Do not copy the grey studio background from image2. Shallow depth of field, cinematic film still, vertical.",
+    "neg": "dark, blue color cast, different person, extra people, text, watermark, plastic skin",
+    "denoise": 0.85
+   },
+   "line": "那我呢，也是这个家的吗？",
+   "action": "Her eyes glisten, she blinks slowly and holds the gaze, chin trembles once.",
+   "seed": 51000003
+  }
+ ]
+}

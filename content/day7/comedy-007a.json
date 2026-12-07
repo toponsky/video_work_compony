@@ -1,0 +1,23 @@
+{
+  "slug": "day7-comedy-007a",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "hook": "我妈把我的猫当孙子养",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "我妈说，这猫以后就是你弟弟。",
+    "我说，行。",
+    "第二天，猫有了自己的碗。",
+    "第三天，猫有了自己的床。",
+    "第四天，我搬去了阳台。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon mom holding a chubby white cat proudly, flat 2D", "seed": 20261701},
+    {"prompt": "round-headed white cartoon young man shrugging, flat 2D", "seed": 20261702},
+    {"prompt": "a small ceramic bowl with a cat silhouette on it, flat 2D", "seed": 20261703},
+    {"prompt": "a tiny cat bed with a blanket, flat 2D", "seed": 20261704},
+    {"prompt": "round-headed white cartoon young man sitting on a balcony with a suitcase, flat 2D", "seed": 20261705}
+  ],
+  "keywords": ["弟弟","阳台"]
+}

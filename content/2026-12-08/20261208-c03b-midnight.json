@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c03b-midnight",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "半夜偷吃",
+ "hook_line": "半夜了，就喝口水？",
+ "reveal_line": "我在喝水，真的",
+ "end_hook": "我在喝水",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "《今天又没做到》第 ht 集：2 镜，立 flag → 破功+甩锅；总 16.2s",
+ "note": "首帧/尾帧/动作三套提示词分开写；单人、无文字、无数字；tela 原生口播。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, small apartment living room at night. A young woman stands in front of an open small refrigerator on the right side of the frame. One hand holds the refrigerator door, the other hand reaches toward the shelves. Cool white fridge light spills onto her face and front, while the rest of the room is dark. In the background, a sage green sofa, round woven rug, wooden coffee table, and TV cabinet are dimly visible. Composition centers the woman and open refrigerator.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same eye level framing. The same young woman stands before the open refrigerator, one hand still gripping the door, the other hand now holding a bowl of leftover rice. Cool white fridge light illuminates her face and the bowl. Background remains dark with faint outlines of sofa, rug, coffee table, and TV cabinet. Composition centers the woman and refrigerator.",
+   "native": true,
+   "line": "半夜了，就喝口水？",
+   "dur": 7.8,
+   "action": "She reaches inside the refrigerator and pulls out a bowl of leftover rice, holding it in front of her.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220356
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium static shot, eye level, same night living room. A young woman stands before the open refrigerator, holding a bowl of leftover rice in one hand, the other hand resting on the refrigerator door. Cool white fridge light brightens her face and the bowl, while the surrounding room stays dark. The sage green sofa, round woven rug, wooden coffee table, and TV cabinet appear as dim shapes. Composition centers the woman.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers on display, text, watermark, letters, cartoon, illustration, different room"
+   },
+   "end_prompt": "Medium static shot, same framing. The same young woman stands in the same spot, holding the bowl of leftover rice closer to her chest with both hands, head tilted down toward the bowl, mouth slightly open mid-sentence. Cool white fridge light still on her face. Dark background unchanged with sofa, rug, coffee table, and TV cabinet. Composition centers the woman.",
+   "native": true,
+   "line": "我在喝水，真的。",
+   "dur": 8.4,
+   "action": "She shifts the bowl closer to her chest, tilts her head down toward it, and speaks.",
+   "camera": "Static medium shot, eye level, no camera movement.",
+   "seed": 86220357
+  }
+ ]
+}

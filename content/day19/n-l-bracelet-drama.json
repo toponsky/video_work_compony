@@ -1,0 +1,129 @@
+{
+ "slug": "day19-l-bracelet-drama",
+ "type": "drama",
+ "badge": "剧情",
+ "hook": "婆婆把我妈给的镯子换成了假的",
+ "hook_line": "妈，这镯子怎么变轻了？",
+ "end_hook": "下集：假的还给谁？",
+ "reveal_line": "两张当票，你那只也在",
+ "cta_line": "关注看下集",
+ "last_shot_type": "悬念",
+ "bgm_tags": "low strings, tense, slow pulse, no drums",
+ "source_structure": "company/14-longform.md 8 镜 3 转折：表面冲突（镯子变轻）→ 隐藏事实（被换成假的、真镯子被当掉）→ 终极反转（当票两张，婆婆把自己那只也当了）。题材取 company/11-series.md 婆媳线固定人物与场景。",
+ "second_beat": "第 3 镜给「内壁没有我的名字」的新证据，不提前说破；第 5 镜才亮金店照片，第 7 镜才甩当票——三件事分三次给，8 秒之后每段都有新东西。",
+ "note": "2026-12-02 07:00 生产任务的长篇交付（8 镜 3 转折 / 22–28s）。首镜主角正面 + 当面质问 + 手上有物（金镯）；全程 single-char 单镜，无弯腰下跪；每镜写死双脚落地 + 深色皮鞋。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a thin gold bangle up at chest height between her thumb and forefinger, the bangle turned so the inner wall faces the camera, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-question. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "妈，这镯子怎么变轻了？",
+   "action": "She thrusts the gold bangle toward the lens, twists her wrist so the bangle catches the light, then snaps her eyes up to the camera.",
+   "camera": "Fast push-in onto the bangle, then a hard pull back to her face.",
+   "seed": 79200101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing upright on the open wooden floor on the right side of the living room from image1 beside the sofa, clear of the coffee table, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a folded grey cloth in one hand and presses it against the sideboard beside her, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "戴着磨的，金子都这样。",
+   "action": "She slaps the cloth onto the counter, spins around from the stove, and jabs a finger toward the living room.",
+   "camera": "Handheld follow that swings from behind her shoulder around to her front.",
+   "seed": 79200202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a thin gold bangle close to the camera in one hand and a phone with its flashlight on in the other, both arms raised to chest height, the bangle lit from behind so the inner wall faces the lens, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "内壁上，没有我的名字。",
+   "action": "She tilts the bangle under the phone light, taps the inner wall with her fingertip, then snaps her head up.",
+   "camera": "Push-in to the inner wall, then a fast cut back to her face.",
+   "seed": 79200303
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing upright on the open wooden floor on the right side of the living room from image1 beside the sofa, clear of the coffee table, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a thin gold bangle in her right fist against her chest, her left arm held out to the side, her body three-quarters toward the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "名字不算，东西是我们家的。",
+   "action": "She lunges two hard steps into frame, rips the bangle out of the air, clamps it in her fist, and backs off a half step.",
+   "camera": "Camera whips sideways to catch her lunge, then holds a tight medium shot.",
+   "seed": 79200404
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a phone screen up at chest height facing the camera, the screen showing a photo of two gold bangles side by side, her other arm folded across her chest, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "上周金店，你换的两只。",
+   "action": "She shoves the phone screen toward the lens, holds it there, then pulls it back and folds her arms.",
+   "camera": "Push-in onto the phone screen, then a fast pull back.",
+   "seed": 79200505
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/mother.png",
+    "prompt": "Medium-full shot from head to knees of the older Chinese woman from image2 standing upright on the open wooden floor on the right side of the living room from image1 beside the sofa, clear of the coffee table, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she slams a white ceramic cup down on the sideboard beside her with her right hand, her left hand on her hip, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short grey-streaked hair, deep nasolabial folds, olive-green collared polo shirt and dark grey trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "钱给你小叔子交彩礼了。",
+   "action": "She slams the spatula onto the stove, then throws both hands up and lets them drop to her sides.",
+   "camera": "Fast push-in on her face, then settle.",
+   "seed": 79200606
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing upright on the open wooden floor on the right side of the living room from image1 beside the sofa, clear of the coffee table, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds two small paper pawn tickets up in one hand at chest height, her other hand on her hip, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.88
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "两张当票，你那只也在。",
+   "action": "She slams the two tickets onto the table, pins them with one finger, and snaps her eyes up to the lens.",
+   "camera": "Tilt down onto the tickets, then a hard snap up to her face.",
+   "seed": 79200707
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the wooden floor of the living room from image1 near the doorway, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she tosses a thin gold bangle onto the coffee table with one hand and swings a black shoulder bag onto her shoulder with the other, her body half turned toward the door but her face turned back to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her face, thin eyebrows, dark brown eyes, low dark ponytail and white crew-neck t-shirt with black trousers exactly as image2. Keep the room exactly as image1: worn beige sofa with knitted throw, wooden coffee table with a plate of oranges and a tissue box, wooden sideboard with framed family photos, pothos plant, warm afternoon window light. She is inside the room, not a grey studio backdrop. She is wearing dark leather shoes, both shoes resting on the floorboard, neither foot is off the floor, she is not walking. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, one leg raised, leg lifted, foot in the air, floating foot, mid-stride, knee lifted high, standing on one leg, extra leg, missing foot, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, barefoot, bare feet, deformed joints, kneeling, bending over",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "下集：假的还给谁？关注看下集。",
+   "action": "She lifts the bag strap onto her shoulder, turns her upper body and head back toward the camera, and holds the look with her mouth open mid-sentence.",
+   "camera": "Follow the small turn, then hold a tight medium shot on her face as she looks back.",
+   "seed": 79200808
+  }
+ ]
+}

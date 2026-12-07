@@ -1,0 +1,41 @@
+{
+  "slug": "day6-comedy-006",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "老板画饼有三种。",
+    "第一种，明年上市。",
+    "第二种，你是核心。",
+    "第三种，最难拒绝。",
+    "他说，公司不会亏待你。"
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon boss pointing at a whiteboard with a pie chart, flat 2D",
+      "seed": 20261601
+    },
+    {
+      "prompt": "round-headed white cartoon boss gesturing at a rocket on a chart, flat 2D",
+      "seed": 20261602
+    },
+    {
+      "prompt": "round-headed white cartoon boss patting an employee on the shoulder, flat 2D",
+      "seed": 20261603
+    },
+    {
+      "prompt": "round-headed white cartoon boss with a halo, comedic, flat 2D",
+      "seed": 20261604
+    },
+    {
+      "prompt": "round-headed white cartoon employee smiling stiffly, flat 2D",
+      "seed": 20261605
+    }
+  ],
+  "keywords": [
+    "画饼",
+    "不会亏待"
+  ],
+  "hook": "老板说，公司不会亏待你"
+}

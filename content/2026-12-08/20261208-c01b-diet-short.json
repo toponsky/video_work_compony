@@ -1,0 +1,47 @@
+{
+ "slug": "20261208-c01b-diet-short",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "hook_line": "第一天，先称称？",
+ "reveal_line": "拖鞋也算重量",
+ "end_hook": "那再来一口",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "v1 需求单：三节拍用动作推进，静音也能看懂；2 镜，单镜 7.8s。",
+ "note": "静音可懂：站上秤（准备）→ 盘腿吃生菜（反动作）→ 举起拖鞋晃（物件甩锅）。秤在 s2 完全出画。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "A medium shot in a small apartment living room. A woman stands on a white digital bathroom scale, facing the camera. She raises one index finger, her other hand holds an open box of lettuce. She looks directly at the camera with determined eyes. The scale's digital display is overexposed and completely unreadable. Background includes a sage green sofa, woven round rug, wooden coffee table, TV cabinet, and a small refrigerator on the right. Static moment, no text, no logos.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same camera angle, medium shot. The same woman still stands on the white digital bathroom scale in the center of the small apartment living room. She places both hands on her hips, looks down at the scale surface with a stubborn, displeased expression. The scale display is overexposed and unreadable. Background shows sage green sofa, round woven rug, wooden coffee table, TV cabinet, small refrigerator on right. Single person, no text, no readable brand.",
+   "native": true,
+   "line": "第一天，先称称？",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86210101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "A knee-up shot in a small apartment living room. The woman sits cross-legged on a round woven rug. She holds chopsticks up to her mouth, lifting a large piece of lettuce. Her cheeks are puffed out, mouth full of lettuce. On the floor beside her an open box of lettuce rests on the rug. The sage green sofa is visible behind her, no digital scale in the frame. Static moment, no text, no logos.",
+    "neg": "empty room, two people, second person, clone, duplicate body, extra limbs, missing legs, cropped legs, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, readable digits, visible numbers, text, watermark, letters, labels, cartoon, illustration, different room"
+   },
+   "end_prompt": "Same knee-up shot. The woman sits cross-legged on the round woven rug, holding a white slipper in her left hand raised beside her face toward the camera. Her right hand still grips chopsticks. Her mouth is stuffed full of lettuce, cheeks bulging, eyes wide as if questioning whether it counts. An open lettuce container is on the floor, no scale in frame. Background sage green sofa, static moment, no text.",
+   "native": true,
+   "line": "就一口…拖鞋也算重量，那再来一口。",
+   "dur": 7.8,
+   "action": null,
+   "camera": "static camera, no zoom",
+   "seed": 86210102
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "test-photoreal-drama",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "cinematic film still, 35mm photograph, natural window light, shallow depth of field, realistic skin texture, subtle film grain, muted warm color grade, Chinese people, modern Chinese apartment, vertical composition, no text",
+  "negative": "cartoon, illustration, anime, flat design, 3d render, cgi, plastic skin, deformed face, extra fingers, text, letters, watermark, logo, oversaturated, blurry, low quality",
+  "hook": "婆婆把我的猫送人了",
+  "lines": [
+    {"text":"妈，猫呢？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"送人了，你对猫比对我好。","voice":"zh-CN-YunxiNeural"},
+    {"text":"那是我养的。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"你嫁过来，什么都是这个家的。","voice":"zh-CN-YunxiNeural"},
+    {"text":"那我呢，也是这个家的吗？","voice":"zh-CN-XiaoxiaoNeural"}
+  ],
+  "scenes": [
+    {"prompt": "young Chinese woman in her early 30s standing in a bright living room, looking around anxiously, morning light", "seed": 20262601},
+    {"prompt": "Chinese woman in her 60s with arms crossed, stern expression, standing in the same living room", "seed": 20262602},
+    {"prompt": "empty cat bed by a window, soft daylight, quiet room", "seed": 20262603},
+    {"prompt": "close-up of the young woman's hands holding a framed photo, shallow focus", "seed": 20262604},
+    {"prompt": "young woman standing alone at a doorway, backlit, quiet and still", "seed": 20262605}
+  ],
+  "keywords": ["送人","这个家"]
+}

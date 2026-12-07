@@ -1,0 +1,62 @@
+{
+ "slug": "20261208-c01-diet-41s",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "reveal_line": "这秤是不是坏了",
+ "end_hook": "这秤是不是坏了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, no drums",
+ "shots": [
+  {
+   "seed": 86620001,
+   "camera": "eye-level full body locked, same living room",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Eye-level full body wide shot of a cozy living room. A young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants, and white slippers stands motionless on a digital scale placed on wooden floor near a green sofa. Warm lamp light. Her hands rest at her sides, head tilted down, eyebrows slightly knitted, gaze fixed on the scale screen. The scale screen glows blown-out white, unreadable. To the right, a small open kitchen and a wooden coffee table with a single closed takeout box. No other people.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, text, watermark, back view, walking away, different room"
+   },
+   "end_prompt": "Same framing and same room. The woman still stands on the scale in the same position, but now one hand is raised near chest height, fingers slightly curled as if just tapped the scale; her other hand still hangs at her side. Her expression is more annoyed, lips pressed together. The scale screen still glows blown-out white, unreadable. The green sofa, wooden coffee table with single closed takeout box, and small kitchen remain unchanged. She wears the same light blue zip-up hoodie, grey jogger pants, and white slippers.",
+   "native": "减肥第一天，早上先站上去称一称……怎么还是这个数？是不是这秤坏了？拍一下再看看。",
+   "line": "减肥第一天。先上去称一称。怎么还是这个数？这秤是不是坏了。",
+   "dur": 13.7,
+   "action": "0-4.5s: She steps onto the scale and stares down at the blown-out display, frowning; 4.5-9s: she taps the scale face twice, sways slightly, and regains balance; 9-13.7s: she glares down, presses her lips, and exhales.",
+   "h3_prompt": "integrated_multimodal_description: A single continuous take, 13.7 seconds, static eye-level full-body shot in a bright living room. Exactly one person, a young Chinese woman, S1, with a soft, slightly annoyed voice, stays in frame the whole time; no cuts. She is standing on a white body scale with a black platform and white body. The scale display is a completely blank white glow, no digits, no numbers, no text. She looks down at the scale display, then frowns. At 00:00.700, S1 says in Chinese: <d>[Chinese] 减肥第一天。</d> She keeps looking down. At 00:03.400, S1 says in Chinese: <d>[Chinese] 先上去称一称。</d> She shifts her weight slightly. At 00:07.000, S1 says in Chinese: <d>[Chinese] 怎么还是这个数？</d> She frowns more deeply. At 00:10.600, S1 says in Chinese: <d>[Chinese] 这秤是不是坏了。</d> After 00:12.500, she taps the scale surface once with her palm, then looks down at the display again, no dialogue. The scale never shows any number. No on-screen text, no subtitles, no second person.\noverall_soundscape: Quiet indoor daytime room tone with soft fabric movement and a light palm tap on the scale near the end; no music, no off-screen voices.\nnon_diegetic_music: none."
+  },
+  {
+   "seed": 86620002,
+   "camera": "eye-level full body locked, same living room",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Eye-level full body wide shot of the same cozy living room. The young woman with black high ponytail, light blue zip-up hoodie, grey jogger pants, and white slippers sits upright on the green sofa, holding a large clear plastic box of lettuce with both hands on her lap. On the wooden coffee table in front of her rests a single closed takeout box. The digital scale sits on the wooden floor to the left, its display dark and unreadable. Warm lamp light. She looks sideways at the takeout box with lips slightly parted, body still. No other people.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, text, watermark, back view, walking away, different room"
+   },
+   "end_prompt": "Same framing and same room. She still sits on the same green sofa in the same posture, but now her right hand extends toward the closed takeout box on the wooden coffee table, fingers almost touching the lid; her left arm still cradles the open plastic box of lettuce against her lap. Her cheeks are puffed with food, eyes guilty and wide. The digital scale, wooden coffee table, takeout box, and small kitchen remain unchanged. She still wears the same light blue zip-up hoodie, grey jogger pants, and white slippers.",
+   "native": "早饭我就吃生菜，就吃一口……再来一口，最后一口……哎，茶几上那盒外卖好像真的要凉了。",
+   "line": "早饭就吃生菜。就吃一口。再来一口，最后一口。外卖好像要凉了。",
+   "dur": 13.7,
+   "action": "0-4.5s: She hugs the lettuce box and mutters to camera, eating one leaf with her hand; 4.5-9s: she eats a second and third leaf faster, unable to stop; 9-13.7s: she swallows, keeps the box in her left arm, and slowly extends her right hand toward the takeout box.",
+   "h3_prompt": "integrated_multimodal_description: A single continuous take, 13.7 seconds, static eye-level full-body shot in the same bright living room. Exactly one person, a young Chinese woman, S1, with a soft, slightly playful voice, stays in frame the whole time; no cuts. She is sitting on a green sofa. On the coffee table in front of her are a box of lettuce and a takeout box. At 00:00.700, S1 says in Chinese: <d>[Chinese] 早饭就吃生菜。</d> She holds the lettuce box and takes a small bite. At 00:03.600, S1 says in Chinese: <d>[Chinese] 就吃一口。</d> She takes another small bite. At 00:07.200, S1 says in Chinese: <d>[Chinese] 再来一口，最后一口。</d> She takes another bite, then glances at the takeout box. At 00:10.800, S1 says in Chinese: <d>[Chinese] 外卖好像要凉了。</d> After 00:12.500, she reaches her hand toward the takeout box on the coffee table, no dialogue. No on-screen text, no subtitles, no second person.\noverall_soundscape: Quiet living room ambience with faint plastic-container rustles and subdued eating sounds; no music, no off-screen voices.\nnon_diegetic_music: none."
+  },
+  {
+   "seed": 86620003,
+   "camera": "eye-level full body locked, same living room",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Same daytime living room as reference with green sofa, wooden floor, warm lamp, bright window, open kitchen on the right; same fixed camera angle and full-body framing, static eye-level full-body shot; exactly one person, no other people; same woman with black high ponytail, light blue zip-up hoodie, gray joggers, white slippers; both feet on the same white scale with black platform and white body; standing on the scale, both hands on her hips, looking down at the scale display, slight frown; scale display completely blank white glow, no digits, no numbers.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, barefoot, readable digits, numbers on display, different scale, different room, text, watermark, back view"
+   },
+   "end_prompt": "Same daytime living room as reference with green sofa, wooden floor, warm lamp, bright window, open kitchen on the right; same fixed camera angle and full-body framing, static eye-level full-body shot; exactly one person, no other people; same woman with black high ponytail, light blue zip-up hoodie, gray joggers, white slippers; both feet on the same white scale with black platform and white body; standing on the same scale, right hand lifted, index finger pointing down at her white slippers, chin slightly raised, innocent not-my-fault expression; scale display completely blank white glow, no digits, no numbers.",
+   "native": "晚上我再称一次，怎么还是这个数？……这双拖鞋也得算重量吧，真不能不算。这秤坏了吧？",
+   "line": "晚上我再称一次，怎么还是这个数？……这双拖鞋也得算重量吧，真不能不算。这秤是不是坏了？",
+   "dur": 13.7,
+   "action": "0-4.5s: She stands on the scale and stares at the still blown-out display; 4.5-9s: she slowly raises one finger and points down at her feet, mouth moving as if explaining the weight; 9-13.7s: she looks up toward the lens, keeps pointing at her feet, and says the final line.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, static eye-level full-body shot, no cuts. Exactly one person: S1, a young woman standing on the same white body weight scale with black platform and white body as the opening reference image; she stays in frame the entire 13.7 seconds. Use the opening reference image as the first-frame and last-frame reference. The daytime living room is consistent: green sofa, wooden floor, warm lamp light, and bright window behind/around her. At 00:00.600, S1 says in a calm, slightly wry tone: <d>[Chinese] 再称一次。</d> Then she looks down at the scale. At 00:03.800, S1 says in a puzzled, slightly annoyed tone: <d>[Chinese] 怎么还是这个数？</d> Then she looks up and frowns. At 00:07.400, S1 says in a playful, defensive tone: <d>[Chinese] 这双拖鞋也算重量吧？</d> Then she looks down and points at her white slippers with a this-isn't-my-fault expression. At 00:11.000, S1 says in a low, resigned, half-suspicious tone: <d>[Chinese] 这秤是不是坏了。</d> Then she gives a small head shake. At 00:12.600 and after, she holds the pointing-at-slippers pose, head slightly tilted, no dialogue, until the 13.7-second end. The scale display is a completely blank white glow, no digits, no numbers, no text. The scale never shows any number. No on-screen text, no subtitles, no second person.\noverall_soundscape: Nighttime living room room tone, faint warm lamp hum, subtle movement of slippers on the scale platform, very distant deep blue evening room air; no music, no additional voices or narration.\nnon_diegetic_music: none."
+  }
+ ]
+}

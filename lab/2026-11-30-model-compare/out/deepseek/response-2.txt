@@ -1,0 +1,62 @@
+{
+  "slug": "lab-h3",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆翻我钱包还嘴硬",
+  "end_hook": "下集：钱从她围裙里掉出来",
+  "bgm_tags": "low strings, tense, slow pulse",
+  "first_frame": "face",
+  "analysis": {
+    "structure": "年轻女人质问婆婆翻钱包，婆婆先防守后承认，最后年轻女人反手收走钱，完成攻防转换。",
+    "beat_map": "发难 / 防守 / 证据 / 承认 / 反收",
+    "what_i_changed": "场景从客厅换到厨房，用切菜板代替茶几，动作从拍钱包改为从婆婆围裙口袋抽钱并转身离开，使最后一句的物理收口更明确。"
+  },
+  "take": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "chars": [
+      "assets/characters/woman.png",
+      "assets/characters/mother.png"
+    ],
+    "seed": 73000101,
+    "denoise": 0.85,
+    "prompt": "In an old-style Chinese kitchen with tiled walls, a stove, a cutting board, hanging cabinets, and a window with warm afternoon light, a young Chinese woman with short black bob hair, white round-neck T-shirt, and black pants stands on the left side in a medium two-shot; she faces an older Chinese woman with short gray-white hair, olive green short-sleeve polo shirt, and dark gray pants who stands on the right side near the stove, wiping her hands on an apron. The young woman holds an open wallet in her right hand, gesturing toward the wallet with her left hand. The older woman faces her, turning slightly from her work at the stove. Warm natural light comes from the left window, illuminating both faces.",
+    "neg": "multiple people, face swap, dismemberment, watermark, deformed hands, extra fingers, mutation, bad anatomy, blurred face, distorted body, extra limbs, cartoon, unrealistic",
+    "action": "The young woman steps closer and points at the open wallet, then slaps the wallet down on the cutting board beside the stove; the older woman raises both hands with palms open and shrugs slightly; the young woman reaches forward, pulls a folded bill from the older woman's apron pocket, takes a step back, and tucks the bill into her own pocket; she turns away and walks toward the left side of frame while the older woman stands still, watching her.",
+    "camera": "Static medium two-shot, slow subtle push-in toward the two women.",
+    "two_shot": true,
+    "drive_note": "Line 1 (woman) speaks while mother listens with hands near her apron; Line 2 (mother) speaks while woman holds the wallet open; Line 3 (woman) speaks; Line 4 (mother) speaks; Line 5 (woman) speaks while taking the bill from mother's pocket and turning away.",
+    "est_seconds": 12.8,
+    "lines": [
+      {
+        "line": "你翻我钱包？",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "帮你收着呢",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "少了两百块",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "我拿的怎么",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.15
+      },
+      {
+        "line": "钱我收走了",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.15
+      }
+    ]
+  }
+}

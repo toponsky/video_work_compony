@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+"""spec 出片前校验（2026-11-30 新增，规则见 company/10-h3-prompt.md §10–§12）。
+
+检查项：
+  1. 每镜 voice 已登记在 assets/manifest.json 的 voices 里（不允许裸路径绕过素材库）
+  2. 角色与音色性别/年龄段匹配（男角色不许挂女声样本）
+  3. 双人镜（two_shot 或 prop）必须有 compose.prop —— 三参考图
+  4. 台词长度估算后，单独成镜会空转（<4.7 秒却占 5 秒）时给出警告
+  5. G0 静帧预审没过（still_gate.py 没签）时阻塞：静帧就是 H3 首帧，静帧错=视频必错
+
+用法：python3 scripts/check_spec.py content/day18-w1-work.json
+返回码 0 = 通过（可能有警告）；1 = 阻塞（不许开始出片）。
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
+SPEECH_CHARS_PER_SEC = 0.30   # 中文语速约 0.3 秒/字
+MIN_CLIP = 5.0                # H3 单镜下限
+
+
+def load_manifest():
+    m = json.load(open(MANIFEST, encoding="utf-8"))
+    voices = {}
+    for v in m.get("voices", []):
+        voices[v["id"]] = v
+        voices[os.path.basename(v.get("file", ""))] = v
+        if v.get("file"):
+            voices[v["file"]] = v
+    chars = {}
+    for c in m.get("characters", []):
+        chars[c["id"]] = c
+        if c.get("file"):
+            chars[c["file"]] = c
+        chars[os.path.basename(c.get("file", ""))] = c
+    return m, voices, chars
+
+
+def check_take(spec, voices, chars, errors, warns):
+    """一镜到底 spec（h3_take.py）：校验 lines 的音色、说话人性别、驱动音轨时长。"""
+    take = spec.get("take") or {}
+    cls = take.get("chars", [])
+    for i, c in enumerate(cls):
+        ch = chars.get(c) or chars.get(os.path.basename(c))
+        if not ch:
+            errors.append(f"chars[{i}] {c} 没在 manifest 登记")
+    lines = take.get("lines", [])
+    est = 0.15
+    for i, ln in enumerate(lines, 1):
+        vref = ln.get("voice", "")
+        v = voices.get(vref) or voices.get(os.path.basename(vref or ""))
+        if not vref:
+            errors.append(f"line{i}: 缺 voice")
+        elif not v:
+            errors.append(f"line{i}: voice「{vref}」没在 manifest 登记")
+        sp = ln.get("speaker")
+        if sp:
+            ch = chars.get(sp) or chars.get(os.path.basename(sp))
+            if not ch:
+                errors.append(f"line{i}: speaker「{sp}」没在 manifest 登记")
+            elif v:
+                vsex, csex = (v.get("sex") or "").lower(), (ch.get("sex") or "").lower()
+                if vsex and csex and vsex != csex:
+                    errors.append(f"line{i}: speaker {ch.get('id')}({csex}) 挂了 {v.get('id')}({vsex}) 的音色")
+        est += len(ln.get("line", "")) * SPEECH_CHARS_PER_SEC
+        if i < len(lines):
+            est += float(ln.get("pause", 0.35))
+    if len(lines) > 1 and not take.get("two_shot"):
+        warns.append("多句对白但没有 two_shot=true，两张嘴会一起动")
+    if est > 14.2:
+        errors.append(f"驱动音轨估算 {est:.1f}s，超过 14.2s（H3 上限 15 秒且会补齐帧），剪台词或减停顿")
+    elif est < 2.0:
+        warns.append(f"驱动音轨估算只有 {est:.1f}s，太短")
+
+
+def check_feet_gate(spec, errors):
+    """G0 静帧预审（2026-12-01）：静帧改了但没重新看脚 → 不许开 H3。
+
+    still_gate.py --dir <outdir>/stills --sign <审查人> 会在 stills/.feet-checked 写戳。
+    戳比最新静帧旧 = 静帧换过没复审，阻塞。
+    """
+    slug = spec.get("slug") or ""
+    if not slug:
+        return
+    outroot = os.path.join(ROOT, "content", "output")
+    if not os.path.isdir(outroot):
+        return
+    for d in sorted(os.listdir(outroot)):
+        if not (d == slug or d.startswith(slug + "-v")):
+            continue
+        stills = os.path.join(outroot, d, "stills")
+        if not os.path.isdir(stills):
+            continue
+        pngs = [os.path.join(stills, f) for f in os.listdir(stills)
+                if f.lower().endswith((".png", ".jpg")) and "sheet" not in f]
+        if not pngs:
+            continue
+        newest = max(os.path.getmtime(p) for p in pngs)
+        stamp = os.path.join(stills, ".feet-checked")
+        if not os.path.exists(stamp):
+            errors.append(f"{d}: G0 静帧预审没做 —— 先跑 scripts/still_gate.py --dir content/output/{d}/stills，"
+                          "看 still_feet_sheet.png 再过一遍脚，然后 --sign <审查人>")
+        elif os.path.getmtime(stamp) < newest:
+            errors.append(f"{d}: 静帧比 G0 签核戳新（改过没重新看脚）；重跑 still_gate.py --dir ... --sign <审查人>")
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("用法：python3 scripts/check_spec.py <spec.json>")
+    spec_path = sys.argv[1]
+    spec = json.load(open(spec_path, encoding="utf-8"))
+    _, voices, chars = load_manifest()
+    errors, warns = [], []
+    _is_music = (spec.get("type") or "") == "music"
+    # CTA_SPECIFIC（2026-12-03）：泛泛「关注看下集」勾不起关注，必须写清下集要回答什么
+    if not _is_music:
+        _cta = spec.get("cta_line") or ""
+        _eh = spec.get("end_hook") or ""
+        _blobc = _cta or _eh
+        if "关注" in _blobc and "下集" in _blobc and "？" not in _blobc and "?" not in _blobc:
+            warns.append(f"CTA「{_blobc}」是泛泛承诺，建议改成「下集：<具体悬念>？关注看结果」（11-series 第五节）")
+
+
+    # 0. 动物舞线（type=dance）：另一套口径，不套喜剧/剧情闸
+    #    2026-12-07 新增线《它跳得够妖娆》：拟人动物跳舞，无台词、无口播，音轨复用参考片。
+    _typ0 = spec.get("type") or "drama"
+    if _typ0 == "dance":
+        _errs = []
+        _shots = spec.get("shots") or []
+        if len(_shots) < 2:
+            _errs.append("dance 线至少 2 镜（每镜 5–15 秒）")
+        for _i, _s in enumerate(_shots, 1):
+            _c = _s.get("compose") or {}
+            _scene = _c.get("scene", "")
+            _char = _c.get("char", "")
+            if "assets/scenes/dance-" not in _scene:
+                _errs.append(f"s{_i}: 场景必须是 assets/scenes/dance-*.png（本线独立场景），当前「{_scene}」")
+            if "assets/characters/dance-" not in _char:
+                _errs.append(f"s{_i}: 人物必须是 assets/characters/dance-*.png（本线独立角色卡），当前「{_char}」")
+            if not (_c.get("prompt") or "").strip():
+                _errs.append(f"s{_i}: 缺 compose.prompt（首帧）")
+            if not (_s.get("end_prompt") or "").strip():
+                _errs.append(f"s{_i}: 缺 end_prompt（尾帧）")
+            if not (_s.get("action") or "").strip():
+                _errs.append(f"s{_i}: 缺 action（动作）")
+            _d = float(_s.get("dur") or 0)
+            if not (5.0 <= _d <= 15.0):
+                _errs.append(f"s{_i}: dur={_d} 越界（dance 线 5–15 秒）")
+        if _errs:
+            print("阻塞：")
+            for _e in _errs:
+                print("  -", _e)
+            print(f"\nFAIL {os.path.basename(spec_path)}：{len(_errs)} 项阻塞")
+            sys.exit(1)
+        print(f"PASS {os.path.basename(spec_path)}（{len(_shots)} 镜，dance 线）")
+        return
+
+    # 0. 婆媳线闸门（历史：D-20261202-09 停线；2026-12-03 Owner 恢复 D-20261203-05）：
+    #    现在**允许**婆媳题材，但只许走婆媳线自己的 spec/资产；
+    #    《生活里的小真相》(insight) 仍然不许混入婆媳词（那条线要保持独立）。
+    _typ = spec.get("type") or "drama"
+    if _typ == "insight":
+        _blob = json.dumps(spec, ensure_ascii=False)
+        _hits = [w for w in ("婆婆", "儿媳", "婆媳", "娘家", "彩礼") if w in _blob]
+        if _hits:
+            errors.append(
+                f"生活真相线不许混入婆媳词「{'/'.join(_hits)}」——婆媳题材请用 type=drama")
+
+    # 0b. 资产隔离（Owner 2026-12-03 与 2026-12-07 两次强调：**不许跨线复用 assets**）
+    #     规则：婆媳线的 6 个旧资产任何线都不许再用；
+    #     comedy 线必须用 comedy-* 资产；insight 线必须用 insight-*/host-* 资产。
+    OLD_ASSETS = ("assets/characters/woman.png", "assets/characters/mother.png",
+                  "assets/scenes/kitchen-v2.png", "assets/scenes/living-room-v2.png",
+                  "assets/scenes/doorway-v2.png", "assets/scenes/hallway.png",
+                  "assets/characters/comedy-diet.png")
+    _t = (spec.get("type") or "drama")
+    _blob2 = json.dumps(spec, ensure_ascii=False)
+    if _t != "manju":
+        _reuse = [a for a in OLD_ASSETS if a in _blob2]
+        if _reuse:
+            errors.append("资产跨线复用：" + "、".join(_reuse) +
+                          "——这条线已删/资产已作废，必须为当前线新建 assets（见 company/03-sop-video.md §8）")
+        if _t == "comedy":
+            if "assets/characters/comedy-" not in _blob2:
+                errors.append("comedy 线必须用 assets/characters/comedy-*.png（新人物卡），不许拿别的线的人卡")
+            if "assets/scenes/comedy-" not in _blob2:
+                errors.append("comedy 线必须用 assets/scenes/comedy-*.png（新场景卡），不许用 living-room/kitchen 等旧场景")
+        if _t == "insight":
+            if "assets/scenes/insight-" not in _blob2:
+                errors.append("insight 线必须用 assets/scenes/insight-*.png")
+            if "assets/characters/host-" not in _blob2:
+                errors.append("insight 线必须用 assets/characters/host-*.png")
+
+    if "take" in spec:
+        check_take(spec, voices, chars, errors, warns)
+        shots = []
+    else:
+        shots = spec.get("shots", [])
+    if "take" not in spec and not shots:
+        if not _is_music:
+            errors.append("spec 既没有 shots 也没有 take")
+
+    # 5. 底牌必须说出口（2026-12-01 新增，next-plan 第 2 条）：
+    #    reveal_line 是 spec 里写好的「底牌」，它原样出现在某镜台词里，完播才上得去；
+    #    没念出来时观众会在接缝处走掉（11-30 w1：底牌没念 → 完播 27.4%，放弃者只看 5.58s）。
+    #    6. 关注口播同理（next-plan 第 3 条）：cta_line 必须在某镜被念出来。
+    def _norm(t):
+        return "".join(ch for ch in (t or "") if ch not in "，。！？；：、,.!?;:\"'“”‘’（）() 　\n\t")
+
+    all_lines = [s.get("line", "") or "" for s in shots] + \
+                [ln.get("line", "") or "" for ln in (spec.get("take") or {}).get("lines", [])]
+    for key, label in (("reveal_line", "底牌 reveal_line"),):
+        want = _norm(spec.get(key))
+        if not want:
+            warns.append("没有 reveal_line：无法断言「底牌说出口」")
+            continue
+        if not any(want in _norm(l) for l in all_lines):
+            errors.append(f"{label}「{spec.get(key)}」没有出现在任何一镜的 line 里——观众听不到，等于没写")
+
+    # 7. 相邻两镜台词不许相同或互为前缀（拦 11-30 w1 那种「第 3 镜重复第 2 镜还断句」）
+    for j in range(len(all_lines) - 1):
+        a, b = _norm(all_lines[j]), _norm(all_lines[j + 1])
+        if a and b and (a == b or a.startswith(b) or b.startswith(a)):
+            errors.append(f"s{j+1}/s{j+2} 相邻两镜台词相同或互为前缀：「{all_lines[j]}」/「{all_lines[j+1]}」")
+
+    # 8. 首镜必须「主角正面 + 当面质问」（2026-12-01 复盘 / next-plan 第 1 条）
+    #    证据：两条爆款首镜都是「儿媳正面 + 一句当面质问 + 手上一个具体物」，
+    #    3 秒 69.7 / 71.0；我们三条首镜是「对方独白施压」，3 秒 53.1–53.9。
+    LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead"}  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
+    if shots:
+        c0 = (shots[0].get("compose", {}) or {}).get("char", "")
+        c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])
+        if c0id and c0id not in LEAD_CHARS:
+            errors.append(f"s1: 首镜角色是「{c0id}」，必须是主角（{'/'.join(sorted(LEAD_CHARS))}）——"
+                          "首镜要给主角正面质问，不许让对方先独白施压")
+        hook = spec.get("hook_line") or ""
+        if hook and not any(m in hook for m in "?？"):
+            errors.append(f"hook_line「{hook}」没有问号——首镜必须是当面质问，不是陈述句")
+
+    # 9. 反转必须落地（2026-12-01 复盘：b16 第 3 镜是让步句、reveal 只有 4 个字，全片没有反转）
+    #    (a) reveal_line ≥6 字，且不得是 hook_line 的子串（否则等于把首镜再念一遍）
+    #    (b) end_hook 必须被念出来（b16 就是这样整条没钩子）；
+    #        cta_line 2026-12-03 起允许为空：末镜那 1–1.5 秒留给反击/后果（next-plan 第 5 条），
+    #        写了就必须被念出来，不许只写在字段里。
+    #    (c) last_shot_type 只接受「反击 / 揭底 / 悬念」，写「让步」直接拒
+    reveal = spec.get("reveal_line") or ""
+    hook = spec.get("hook_line") or ""
+    if not reveal and not _is_music:
+        errors.append("缺 reveal_line：没有底牌，等于没有反转")
+    elif _is_music:
+        nchar = 999
+    else:
+        nchar = len(_norm(reveal))
+        # 谐音梗例外（2026-12-07）：底牌就是那一个字（"嫁" 被马听成 "驾"），
+        # 强制 6 字会毁掉笑点。spec 里显式写 reveal_kind="homophone" 才放行，并留警告。
+        if spec.get("reveal_kind") == "homophone" and nchar >= 1:
+            warns.append(f"reveal_line「{reveal}」只有 {nchar} 字：按谐音梗放行（reveal_kind=homophone）")
+            nchar = 6
+        if nchar < 6:
+            errors.append(f"reveal_line「{reveal}」只有 {nchar} 字，少于 6 字——底牌太短，观众记不住（b16 的 4 字教训）")
+        if hook and _norm(reveal) and _norm(reveal) in _norm(hook):
+            errors.append(f"reveal_line「{reveal}」是 hook_line 的子串——等于首镜再念一遍，不是反转")
+    END = spec.get("end_hook") or ""
+    if not _is_music and not END:
+        errors.append("缺 系列钩子 end_hook：必须写，且必须原样出现在某镜台词里")
+    elif not _is_music and not any(_norm(END) in _norm(l) for l in all_lines if l):
+        errors.append(f"系列钩子 end_hook「{END}」没有出现在任何一镜的台词里——只写在字段里观众一个字也听不到")
+    CTA = spec.get("cta_line") or ""
+    if CTA and not any(_norm(CTA) in _norm(l) for l in all_lines if l):
+        errors.append(f"cta_line「{CTA}」写进了字段但没被念出来——要么删掉，要么放进末镜台词")
+    LAST_TYPES = ("反击", "揭底", "悬念")
+    lst = spec.get("last_shot_type") or ""
+    if not lst and not _is_music:
+        errors.append(f"缺 last_shot_type：末镜类型必须从 {'/'.join(LAST_TYPES)} 里选一个（禁「让步」）")
+    elif not _is_music and not any(t in lst for t in LAST_TYPES):
+        errors.append(f"last_shot_type「{lst}」不合格：只接受 {'/'.join(LAST_TYPES)}——末镜不许让步")
+
+    # 10. 2026-12-03 新增（next-plan 第 2、5 条），只告警不阻塞：
+    #    (a) 首镜台词禁「流程 / 规定 / 制度 / 审批」——w19 考勤表那条首镜 3 秒 49.3，物件看不见、台词全是抽象词
+    #    (b) 末镜台词禁「关注」——关注口播真念 0/4，2,093 播放 0 关注；这 1–1.5 秒留给反击/后果
+    if all_lines:
+        first_line, last_line = all_lines[0], all_lines[-1]
+        banned = [w for w in ("流程", "规定", "制度", "审批") if w in first_line]
+        if banned:
+            warns.append(f"首镜台词含抽象词「{'/'.join(banned)}」——首镜要给看得见的物证（打卡记录/聊天截图），不念流程制度")
+        if "关注" in last_line:
+            warns.append(f"末镜台词含「关注」：「{last_line[:30]}」——本版末镜留给反击/后果，不喊关注")
+
+    check_feet_gate(spec, errors)
+
+    for i, s in enumerate(shots, 1):
+        line = s.get("line", "") or ""
+        compose = s.get("compose", {}) or {}
+        voice_ref = s.get("voice", "")
+        silent = bool(s.get("silent") or s.get("native"))
+
+        # 1. 音色必须登记
+        v = voices.get(voice_ref) or voices.get(os.path.basename(voice_ref or ""))
+        if silent:
+            # 2026-12-03：新线主持人音色未审定（17-voice §八），本版只做「画面 + 字幕」，
+            # 不挂音色、不合成旁白（D-20261202-11）。静默镜允许没有 voice。
+            pass
+        elif not voice_ref:
+            errors.append(f"s{i}: 缺 voice 字段")
+        elif not v:
+            errors.append(f"s{i}: voice「{voice_ref}」没在 assets/manifest.json 登记")
+
+        # 2. 角色与音色性别匹配
+        char = chars.get(compose.get("char", "")) or chars.get(os.path.basename(compose.get("char", "") or ""))
+        if v and char:
+            vsex, csex = (v.get("sex") or "").lower(), (char.get("sex") or "").lower()
+            if vsex and csex and vsex != csex:
+                errors.append(f"s{i}: 角色 {char.get('id')}({csex}) 挂了 {v.get('id')}({vsex}) 的音色")
+            vag, cag = v.get("age") or "", char.get("age") or ""
+            if vag and cag:
+                try:
+                    if abs(int(str(vag).strip("s岁")) - int(str(cag).strip("s岁"))) > 20:
+                        warns.append(f"s{i}: 角色年龄 {cag} 与音色年龄 {vag} 差 20 岁以上")
+                except ValueError:
+                    pass
+
+        # 3. 双人镜必须有第三张参考图
+        if (s.get("two_shot") or s.get("prop")) and not compose.get("prop"):
+            errors.append(f"s{i}: 双人镜缺 compose.prop（三参考图：场景 + 人物A + 人物B）")
+
+        # 4. 空转预警：台词估算 + 0.5 秒 < 5 秒下限
+        est = len(line) * SPEECH_CHARS_PER_SEC + 0.5
+        if line and est + 0.3 < MIN_CLIP:
+            warns.append(
+                f"s{i}: 台词约 {est:.1f}s，低于 5 秒下限 → 单独一镜会空转 {MIN_CLIP - est:.1f}s；"
+                "建议并到相邻镜或改一镜到底"
+            )
+
+    # 5b. 首帧/尾帧/动作三种提示词不许混（2026-12-07 Owner 第 2 次指正）：
+    #     首帧必须是一个静止瞬间；写了 then/walks/turns toward 这类时间序列，
+    #     图模型会把两个时刻各画一个人（c01 s01 就出过两个人）。
+    import re as _re
+    _MOTION = _re.compile(
+        r"\b(then|afterwards|after that|starts? to|begins? to|walks?|walking|steps?|"
+        r"tiptoes?|creeps?|crosses?|approaches?|moves? toward|turns? toward|"
+        r"goes? toward|heads? toward|reaches? for|picks? up)\b", _re.I)
+    for i, s_ in enumerate(spec.get("shots") or [], 1):
+        _cp = (s_.get("compose") or {}).get("prompt") or ""
+        _hit = _MOTION.search(_cp)
+        if _hit:
+            errors.append(
+                f"s{i}: 首帧提示词里有运动词「{_hit.group(1)}」——首帧只能写一个静止瞬间；"
+                "把动作挪到 action（视频动作），首帧只留姿势/表情/光线/机位"
+                "（company/10-h3-prompt.md §三种提示词必须分开写）")
+        if not (s_.get("end_prompt") or "").strip():
+            warns.append(f"s{i}: 没有 end_prompt（尾帧）——首尾帧驱动会退化成只锁首帧")
+
+    # 6. 碎片镜闸（2026-12-07 Owner 第 N 次强调，写进闸门）：
+    #    本地 H3 单镜能出 15 秒（10-h3-prompt §9.6），30 秒的片子切成 6×5 秒是旧写法：
+    #    每镜独立生成 → 脸/光/衣漂移，接缝明显。总时长 ≥25 秒却平均镜长 <8 秒 → 直接阻塞。
+    _shots = spec.get("shots") or []
+    _durs = []
+    for _s in _shots:
+        try:
+            _durs.append(float(_s.get("dur") or _s.get("seconds") or 0))
+        except (TypeError, ValueError):
+            _durs.append(0.0)
+    _total = sum(_durs)
+    if len(_durs) >= 2 and _total >= 25 and _total / len(_durs) < 8:
+        errors.append(
+            f"碎片镜：{_total:.0f}s 被切成 {len(_durs)} 镜（平均 {_total/len(_durs):.1f}s）。"
+            "H3 单镜可出 15 秒（10-h3-prompt §9.6），改成 ≤3 镜、每镜 12–15 秒一镜到底；"
+            "把多句台词用「……」串成一条口播写进 action 的 0-5/5-10/10-15 时间轴"
+        )
+
+    if warns:
+        print("警告：")
+        for w in warns:
+            print("  -", w)
+    if errors:
+        print("阻塞：")
+        for e in errors:
+            print("  -", e)
+        print(f"\nFAIL {os.path.basename(spec_path)}：{len(errors)} 项阻塞")
+        sys.exit(1)
+    print(f"PASS {os.path.basename(spec_path)}（{len(shots)} 镜，{len(warns)} 条警告）")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,21 @@
+{
+  "slug": "day2-drama-002",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "lines": [
+    {"text":"明天不用来了。","voice":"zh-CN-YunxiNeural"},
+    {"text":"我哪里做得不好？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"你太好了，我配不上。","voice":"zh-CN-YunxiNeural"},
+    {"text":"那……加薪呢？","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"加，明天继续来。","voice":"zh-CN-YunxiNeural"}
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon boss sitting behind a desk with a folder, flat 2D", "seed": 20261221},
+    {"prompt": "round-headed white cartoon employee standing nervously, flat 2D", "seed": 20261222},
+    {"prompt": "round-headed white cartoon boss looking away awkwardly, flat 2D", "seed": 20261223},
+    {"prompt": "round-headed white cartoon employee leaning forward with hopeful eyes, flat 2D", "seed": 20261224},
+    {"prompt": "round-headed white cartoon boss facepalming, flat 2D", "seed": 20261225}
+  ],
+  "keywords": ["加薪","明天"]
+}

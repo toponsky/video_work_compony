@@ -1,0 +1,233 @@
+{
+ "title": "赤金缠丝镯",
+ "logline": "雪夜归府，庶妹腕上的赤金缠丝镯竟是亡母遗物；继母反诬偷窃，女主在内室发现镯内刻字，当众反转，牵出亡母死因。",
+ "reveal_line": "这镯子内圈，刻着我娘的名字。",
+ "cta_line": "关注看下集，查清亡母死因",
+ "characters": [
+  {
+   "name": "zhiwei",
+   "desc": "嫡女，戴蓝对襟褙子，左眼下一颗小痣"
+  },
+  {
+   "name": "liushi",
+   "desc": "继母，深紫红织金褙子"
+  },
+  {
+   "name": "zhirou",
+   "desc": "庶妹，莲花粉襦裙，腕戴赤金缠丝镯"
+  },
+  {
+   "name": "shenfu",
+   "desc": "父亲，只给侧脸或背影"
+  }
+ ],
+ "scenes": {
+  "gate": "the stone steps and vermilion gate of a Song-dynasty official residence at night, falling snow, two paper lanterns glowing warm orange, wet stone paving",
+  "hall": "a Song-dynasty reception hall, dark red lacquered pillars, long rosewood table with a celadon tea set, embroidered screens, warm candlelight",
+  "inner": "a spare quiet inner room, one oil lamp on a small table, an old wooden chest, a memorial tablet for the deceased mother, a half-open lacquered cosmetics box, cold blue window light"
+ },
+ "shots": [
+  {
+   "i": 1,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "雪夜，女主站在府门前石阶上，抬头看灯笼，雪花落在肩头。",
+   "line": "今晚雪再大，也拦不住我回府拿回我娘的东西。",
+   "subject": "full shot, she stands on the stone steps before the gate, head tilted back to look up at the lantern, eyes reflecting the warm glow, snowflakes settling on her shoulders, lantern light from above casting a soft halo, cold blue night surrounding, subject slightly off-center, deep shadows in the background",
+   "camera": "low angle slow push from gate to her face",
+   "action": "She steps forward three paces up the stone steps, lifts her chin to look at the lantern, reaches up and brushes snow from her shoulder, and her eyes widen then her jaw tightens."
+  },
+  {
+   "i": 2,
+   "scene": "gate",
+   "who": "zhirou",
+   "sec": 9,
+   "cn": "门开，庶妹迎出，右手腕赤金缠丝镯晃眼，脸上得意。",
+   "line": "姐姐这么晚回来，是怕爹忘了你，还是想偷点什么？",
+   "subject": "medium shot, she turns toward the gate as it swings open, eyes narrowing against a glint of gold light from off-screen, her lips pressed thin, gate lantern backlighting her from behind, snowflakes drifting, subject off-center, shallow depth of field",
+   "camera": "close on bangle then tilt up to her face",
+   "action": "She steps out through the gate, takes two quick steps forward, extends her right hand to display the bangle and twists her wrist so it flashes, and a smug smile curls her lips."
+  },
+  {
+   "i": 3,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 8,
+   "cn": "女主目光落在镯子上，眼神一凛，复归平静。",
+   "line": "你手上这赤金缠丝镯，是我娘的吧？到底哪来的？",
+   "subject": "close-up, she lowers her gaze, eyes hardening for a moment before softening, a flicker of recognition passing across her face, cold rim light from the snow on one cheek, the lantern's warm glow on the other, shallow depth of field",
+   "camera": "extreme close on her eyes, then rack focus to bracelet",
+   "action": "She steps forward two paces, lowers her gaze to the gold bangle, clenches her right hand into a fist then unclenches it, and her eyes narrow before her expression smooths."
+  },
+  {
+   "i": 4,
+   "scene": "gate",
+   "who": "liushi",
+   "sec": 10,
+   "cn": "继母从门内走出，护在庶妹身前，笑里藏刀。",
+   "line": "自然是我给她的，她该得的，难道还轮得到你？",
+   "subject": "medium close-up, she stands her ground as a figure approaches from within, her eyes fixed slightly off-camera, a guarded, tight smile forming, warm lantern light from the doorway behind her, cold snow light on her face, subject centered, shallow depth of field",
+   "camera": "medium shot from inside gate looking out, snow in foreground",
+   "action": "She steps out from the doorway, crosses the threshold, plants herself in the center, then lifts one hand in a dismissive wave; her lips curl into a cold smile."
+  },
+  {
+   "i": 5,
+   "scene": "gate",
+   "who": "zhiwei",
+   "sec": 9,
+   "cn": "女主上前一步，不卑不亢，直视继母。",
+   "line": "我娘的遗物，什么时候成了她该得的？你给我说清楚。",
+   "subject": "medium-full shot, she steps forward, chin lifted, eyes leveled at someone off-screen, expression calm and unwavering, snow falling around her, gate lantern light raking across her face, body slightly turned, subject off-center left, shallow depth of field",
+   "camera": "tracking lateral, keeping zhiwei center frame",
+   "action": "She steps forward one pace, squares her shoulders, lifts her chin, points a finger toward the doorway, and then steps back half a pace; her gaze hardens."
+  },
+  {
+   "i": 6,
+   "scene": "gate",
+   "who": "liushi",
+   "sec": 10,
+   "cn": "继母冷笑，拉起庶妹转身进府。",
+   "line": "你偷了府里的镯子还嘴硬，进去让老爷评理，看谁丢人。",
+   "subject": "full shot, she watches them retreat through the gate, her face hardening, a slight sneer curling her lip, lantern light fading behind her, cold blue night enveloping her, snow dusting her shoulders, subject off-center, long shadows",
+   "camera": "high angle looking down at liushi and zhirou, then they walk in",
+   "action": "She sneers, grabs the gate frame, turns on her heel, and strides back through the doorway, pulling the door shut behind her; her smirk widens."
+  },
+  {
+   "i": 7,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "正厅内，父亲侧身而立，女主进门，继母庶妹跟在后面。",
+   "line": "爹，女儿刚从外面回来，她们就诬我偷窃，我有话要说。",
+   "subject": "medium-full shot, she steps over the threshold into the hall, head high, eyes scanning the room, warm interior light from oil lamps casting long shadows, subject framed by the doorway, father's presence suggested by a shadow on the wall, shallow depth of field",
+   "camera": "wide establishing shot of hall, zhiwei enters frame",
+   "action": "She steps through the threshold into the hall, walks three paces to the center, turns to face the high seat, and presses a palm flat against her chest; her jaw tightens."
+  },
+  {
+   "i": 8,
+   "scene": "hall",
+   "who": "liushi",
+   "sec": 11,
+   "cn": "继母抢话，指着女主，转头向父亲告状。",
+   "line": "她偷了府里的赤金缠丝镯，还撒谎说什么是她娘的遗物。",
+   "subject": "medium close-up, she stands rigid, hands clenched at her sides, eyes fixed on the pointing finger from off-screen, lips pressed into a thin line, cold lamp light from the side cutting across her face, deep shadow on the opposite side, subject off-center",
+   "camera": "over-shoulder from behind shenfu, liushi in focus",
+   "action": "She steps forward two paces, lifts her arm and points sharply toward the center of the hall, then turns her head toward the high seat; her eyes flash."
+  },
+  {
+   "i": 9,
+   "scene": "hall",
+   "who": "zhirou",
+   "sec": 10,
+   "cn": "庶妹晃动镯子，假哭抹泪。",
+   "line": "姐姐若真缺首饰，说一声便是，何必做这种偷鸡摸狗的事？",
+   "subject": "close-up, she looks toward the sound of a jangling bangle off-screen, the glint of gold briefly lighting her eyes, her expression unimpressed, a faint scoff escaping, dim hall light, shallow depth of field, subject slightly off-center",
+   "camera": "close on bangle, then slight pull back to show her face",
+   "action": "She steps sideways, lifts her wrist to shake the bangle so it rattles, then presses her fingers to her eyes and wipes; her lips tremble."
+  },
+  {
+   "i": 10,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "女主扫过父亲，眼神冷定，语气带讽。",
+   "line": "偷？我娘留给我的东西，用得着偷？你们才是贼吧？",
+   "subject": "medium shot, she turns her head to glance at her father off-screen, eyes cold and steady, a sarcastic tilt to her lips, warm candlelight from the side rimming her profile, the rest of her face in shadow, subject off-center",
+   "camera": "low angle medium shot, zhiwei standing straight",
+   "action": "She turns her head slowly to scan the hall, steps a pace toward the high seat, clenches her fist at her side, and her lips curl into a cold sneer."
+  },
+  {
+   "i": 11,
+   "scene": "hall",
+   "who": "shenfu",
+   "sec": 12,
+   "cn": "父亲沉声，只给侧脸，未看女主。",
+   "line": "你既说这镯子是你娘的遗物，那可有凭证证明？",
+   "subject": "over-the-shoulder shot, she faces her father who remains turned away from her, her profile partially visible, she lowers her eyes, a hint of hurt crossing her features, warm lamp light outlining her jaw, deep shadow beyond",
+   "camera": "profile shot from side, shenfu's face not fully visible",
+   "action": "He shifts his weight from one foot to the other, turns his head to show only his profile, lifts one hand to rub his chin, and his brow furrows."
+  },
+  {
+   "i": 12,
+   "scene": "hall",
+   "who": "zhiwei",
+   "sec": 11,
+   "cn": "女主抬头，转身看向内室方向。",
+   "line": "凭证就在内室，我娘生前的旧木箱里，你们敢不敢来？",
+   "subject": "medium-full shot, she raises her head, turns her body toward the inner chamber, eyes determined, warm lamplight following her movement, shadow crossing her face as she turns, subject framed against the doorway, shallow depth of field",
+   "camera": "tracking shot as she turns toward inner room",
+   "action": "She lifts her chin, turns her body toward the inner room, points a finger in that direction, and takes a decisive step forward; her eyes narrow."
+  },
+  {
+   "i": 13,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 9,
+   "cn": "内室，女主推门而入，油灯摇曳，她走向旧木箱。",
+   "line": "我娘留下的东西，一件都不能少，谁拿的谁还回来。",
+   "subject": "full shot, she pushes open the door and steps inside, an oil lamp flickering on a table, she walks toward an old wooden chest, her shadow moving across the wall, warm lamplight pooling around her, cold darkness beyond, subject centered, shallow depth of field",
+   "camera": "follow behind zhiwei as she enters inner room",
+   "action": "She pushes the door open, crosses the room in three strides, kneels by the old wooden chest, and presses both hands flat on its lid; her brow knits."
+  },
+  {
+   "i": 14,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 10,
+   "cn": "女主站在亡母牌位前，手指轻抚牌位。",
+   "line": "娘，您留给我的，我今天一定拿回来，您在天上看着。",
+   "subject": "close-up, she stands before the memorial tablet, fingers lightly tracing the carved name, eyes lowered with reverence, a single oil lamp casting warm light on her hand and the tablet, the rest of the room in deep shadow, subject off-center, shallow depth of field",
+   "camera": "close on hands touching memorial tablet, then tilt up to her face",
+   "action": "She steps forward two paces, reaches out and traces the memorial tablet with her fingertips, then lowers her hand to her side; her lips part then press together."
+  },
+  {
+   "i": 15,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 11,
+   "cn": "女主转身面对跟进来的庶妹，伸手要镯子。",
+   "line": "把你手上的镯子给我，我现在就证明给你们看，谁的偷的。",
+   "subject": "medium shot, she turns to face someone entering the room off-screen, extending one hand palm up, expression firm and expectant, warm lamplight from the side illuminating her face, her body half-turned, subject off-center",
+   "camera": "medium two shot, zhiwei and zhirou, focus on zhiwei",
+   "action": "She turns around sharply, extends her open palm toward the doorway, steps forward one pace, and then curls her fingers into a demanding gesture; her jaw tightens."
+  },
+  {
+   "i": 16,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "庶妹褪下镯子递过来，女主接过，转动内圈，露出刻字。",
+   "line": "这镯子内圈，刻着我娘的名字。",
+   "subject": "insert shot, she takes the bangle from an off-screen hand, brings it closer, rotating it slowly as her eyes catch the engraved inner surface, a flicker of emotion crossing her face, warm lamplight glinting off the gold, deep shadow around, shallow depth of field",
+   "camera": "extreme close on bracelet inner inscription, then hold on zhiwei's face as she speaks",
+   "action": "She takes the bangle, holds it up to eye level, turns it slowly to inspect the inner ring, and presses her thumb against the engraved name; her eyes widen then narrow."
+  },
+  {
+   "i": 17,
+   "scene": "inner",
+   "who": "liushi",
+   "sec": 9,
+   "cn": "继母脸色骤变，上前想抢回镯子。",
+   "line": "不可能，这镯子是我买的，你休想在这里血口喷人！",
+   "subject": "medium close-up, she holds the bangle close, her body tensing as she leans back from an approaching figure off-screen, eyes sharp with warning, the lamplight casting harsh shadows across her face, subject off-center, shallow depth of field",
+   "camera": "quick push in on liushi's face, trembling mouth",
+   "action": "She lurches forward two steps, reaches out with both hands to grab at the bangle, then draws back empty-handed; her face twists from shock to fury."
+  },
+  {
+   "i": 18,
+   "scene": "inner",
+   "who": "zhiwei",
+   "sec": 12,
+   "cn": "女主举起镯子，目光如刀。",
+   "line": "你害死我娘，连遗物都抢？关注看下集，看我如何查清她怎么死的。",
+   "subject": "extreme close-up, she raises the bangle high, her eyes blazing with cold fury, gaze locked forward, warm lamplight from below illuminating the metal and her jaw, the rest of her face in darkness, subject centered, shallow depth of field",
+   "camera": "slow zoom on her face, then cut to bracelet in her raised hand",
+   "action": "She lifts the bangle high above her head, steps backward one pace, holds it steady with one hand, and points her other hand toward the doorway; her eyes narrow to slits."
+  }
+ ],
+ "hook": "赤金缠丝镯，我娘的遗物",
+ "end_hook": "第 2 集：我娘怎么死的",
+ "slug": "m-ep01-shenjia",
+ "type": "manju"
+}

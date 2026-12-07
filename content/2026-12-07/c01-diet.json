@@ -1,0 +1,138 @@
+{
+ "slug": "20261207-c01-diet",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "减肥第一天",
+ "hook_line": "减肥第一天，先称一称？",
+ "reveal_line": "拖鞋也算重量",
+ "end_hook": "那再来一口",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, bouncy, sparse, no drums",
+ "source_structure": "12-07 生产清单 slot2（P0）：30–45 秒，8 镜 × 5 秒；早称 → 立 flag → 只吃生菜 → 火锅一口 → 回家再一口 → 晚称涨了 → 怪拖鞋 → 回冰箱再来一口。",
+ "note": "《减肥第一天》8 镜；人物锁 comedy-diet 卡（取自 12-06 锚点 s2），同一人同一套灰色卫衣；H3 原生出声。锚点复用：s01=anchors/s1（58.2 秤特写）、s03/s08=anchors/s2（冰箱生菜）、s06=anchors/s4（59.4 震惊）。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium-full shot from head to knees, the woman stands on a light blue digital bathroom scale in the middle of a small apartment living room, barefoot, looking down at the scale with a worried frown, early morning daylight. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie and matching grey sweatpants. The room is kept exactly as image1: beige sofa, wooden coffee table with a bowl of oranges, wooden floor, warm daylight from the window on the left. Cinematic film still, vertical, her whole body and both feet visible.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, two scales, close-up only",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "减肥第一天，先称一称。",
+   "dur": 5.0,
+   "action": "She steps onto the scale, looks down at the display, takes a deep breath and her toes press into the scale.",
+   "camera": "slow push-in from a low angle on the feet and the scale display",
+   "seed": 86200101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands in the middle of a small apartment living room, both feet flat on the wooden floor, fists clenched in front of her chest in a determined pose, chin up, eyes on the camera. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie and matching grey sweatpants. The room is kept exactly as image1: beige sofa, wooden coffee table with a bowl of oranges, wooden floor, warm daylight from the window on the left. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "目标五十，从今天开始。",
+   "dur": 5.0,
+   "action": "She clenches her fists in front of her chest, nods firmly at the camera, then points at her own waist.",
+   "camera": "static medium-full shot, then a quick push-in on her determined face",
+   "seed": 86200202
+  },
+  {
+   "compose": {
+    "scene": "projects/20261206-comedy-diet/anchors/s2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "早饭，就吃这个。",
+   "dur": 5.0,
+   "action": "She holds up the box of lettuce with both hands, looks at it, then looks at the camera with a forced serious expression and nods.",
+   "camera": "medium shot, slow push-in on the lettuce box",
+   "seed": 86200303
+  },
+  {
+   "compose": {
+    "scene": "projects/20261206-comedy-diet/anchors/s3.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium close-up, a woman sits at a hotpot restaurant table and lifts a thin slice of raw beef out of the bubbling red broth with wooden chopsticks, steam rising in front of her. On her face is a guilty, tempted smile, eyes on the camera. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie. Keep the hotpot, the red broth and the warm yellow light bar of image1. Cinematic film still, vertical, shallow depth of field.",
+    "neg": "empty room, no person, different person, extra people, deformed hands, extra fingers, three chopsticks, raw egg, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, spilled broth",
+    "denoise": 0.9
+   },
+   "native": true,
+   "line": "就吃一口，真的。",
+   "dur": 5.0,
+   "action": "She lifts the slice of beef with chopsticks, blows on it, then brings it toward her mouth while glancing guiltily at the camera.",
+   "camera": "slow push-in on the chopsticks and her guilty face",
+   "seed": 86200404
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Close-up of the woman's face at home in the living room, cheeks puffed full of food, holding a half-eaten fried chicken drumstick near her mouth, eyes wide and guilty, looking straight at the camera. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie. The background is the same living room as image1: beige sofa and warm wall, softly out of focus. Cinematic film still, vertical, shallow depth of field.",
+    "neg": "empty room, no person, different person, extra people, deformed hands, extra fingers, two drumsticks, bones on the table, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "这一口，不算。",
+   "dur": 5.0,
+   "action": "She takes a big bite of the drumstick, chews with puffed cheeks, then freezes and looks at the camera guiltily.",
+   "camera": "static close-up, then a tiny snap zoom on her guilty eyes",
+   "seed": 86200505
+  },
+  {
+   "compose": {
+    "scene": "projects/20261206-comedy-diet/anchors/s4.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "这秤坏了吧？",
+   "dur": 5.0,
+   "action": "She bends down to stare at the scale display, then straightens up with wide eyes and her mouth open in shock.",
+   "camera": "quick push-in from her standing on the scale to the display",
+   "seed": 86200606
+  },
+  {
+   "compose": {
+    "scene": "projects/20261206-comedy-diet/anchors/s4.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "拖鞋也算重量？那我就放心了。",
+   "dur": 5.0,
+   "action": "The camera looks down at her feet in the soft beige slippers on the scale; she lifts one slipper toe, then taps the scale with her heel.",
+   "camera": "static low-angle close-up on the slippers and the scale display",
+   "seed": 86200707
+  },
+  {
+   "compose": {
+    "scene": "projects/20261206-comedy-diet/anchors/s2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "那再来一口。",
+   "dur": 5.0,
+   "action": "She opens the refrigerator, takes out a small box of leftover cake, looks at the camera with a sly smile and closes the door.",
+   "camera": "medium shot, slow push-in as she reaches into the fridge",
+   "seed": 86200808
+  }
+ ],
+ "asset_status": "READY-2026-12-07：comedy-diet（s2 锚点）+ s1/s2/s3/s4 锚点"
+}

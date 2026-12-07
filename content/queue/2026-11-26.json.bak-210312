@@ -1,0 +1,44 @@
+{
+ "day": "2026-11-26",
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day10-comedy-010",
+   "file": "content/output/day10-comedy-010/final.mp4",
+   "title": "我妈问我为什么不结婚",
+   "desc": "她说，所以你更该找个合适的。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "published",
+   "published_at": "2026-11-26T09:23:19+00:00"
+  },
+  {
+   "slot": 2,
+   "slug": "day10-drama-010a",
+   "file": "content/output/day10-drama-010a/final.mp4",
+   "title": "婆婆把我的猫送人了",
+   "desc": "那我呢，也是这个家的吗？ 本视频由 AI 生成。#剧情 #反转",
+   "status": "published",
+   "published_at": "2026-11-26T09:45:15+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day10-drama-010b",
+   "file": "content/output/day10-drama-010b/final.mp4",
+   "title": "葬礼上 我收到了他的短信",
+   "desc": "我手机里，还有他昨天发的消息。 本视频由 AI 生成。#剧情 #反转",
+   "status": "published",
+   "published_at": "2026-11-26T09:46:18+00:00"
+  },
+  {
+   "slot": 4,
+   "slug": "day13-b4-drama-013",
+   "file": "content/output/day13-b4-drama-013/final.mp4",
+   "title": "婆婆把我的猫送人了",
+   "desc": "她说：你对猫比对我好。本视频由 AI 生成。#剧情 #婆媳 #家庭 #扎心 #反转",
+   "status": "failed",
+   "cost": 0.37,
+   "last_error": "{\"ok\": false, \"stage\": \"open\", \"error\": \"PAGE_NOT_READY\", \"elapsed_sec\": 94}\n--- tail ---\n\nSPH_RESULT:{\"ok\":false,\"stage\":\"open\",\"error\":\"PAGE_NOT_READY\",\"elapsed_sec\":94}\n\n\n"
+  }
+ ],
+ "profile": "Profile 2"
+}

@@ -1,0 +1,108 @@
+{
+ "slug": "20261207-c02-weekend",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "周末计划",
+ "hook_line": "周末计划，爬山逛街看电影？",
+ "reveal_line": "算了，明天再去",
+ "end_hook": "周末就该这样过",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, light comedy, lazy, bouncy, no drums",
+ "source_structure": "12-07 slot4：30 秒，6 镜 × 5 秒；立满计划 → 回个消息 → 刷五分钟 → 明天再去 → 外卖到了 → 沙发真香。",
+ "note": "《周末不出门》6 镜（30 秒）；人物锁 comedy-diet 卡，场景锁 living-room-v2；s1 复用 c01 的 s02（站立立 flag），s6 复用 c01 的 s05（啃炸鸡特写）——同一人同一屋；H3 原生出声。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "周末计划，爬山、逛街、看电影。",
+   "dur": 5.0,
+   "action": "She clenches her fists in front of her chest, nods firmly at the camera, then points at the door.",
+   "camera": "static medium-full shot, then a quick push-in on her determined face",
+   "seed": 86400101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium-full shot, the woman sits back on the beige sofa with her legs stretched out, holding her phone in both hands close to her face, her white sneakers still on, a small black backpack beside her on the sofa. She looks at the phone with a slight frown of concentration. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie and matching grey sweatpants. The room is kept exactly as image1: beige sofa, wooden coffee table with a bowl of oranges, wooden floor, warm daylight from the window on the left. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, laptop",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "回个消息，马上走。",
+   "dur": 5.0,
+   "action": "She taps the phone with both thumbs, glances at the door, then looks back down at the screen.",
+   "camera": "medium shot, slow push-in over her shoulder toward the phone",
+   "seed": 86400202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Close-up of the woman's face on the beige sofa, lit by the cool glow of the phone screen from below, her eyes glazed and half-open, mouth slightly open, the edge of the phone visible at the bottom of the frame, the living room softly blurred behind her. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie. Cinematic film still, vertical, shallow depth of field, warm room light mixed with cool phone glow.",
+    "neg": "empty room, no person, different person, extra people, deformed hands, extra fingers, two phones, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "再刷五分钟。",
+   "dur": 5.0,
+   "action": "Her thumb flicks up the screen again and again, her eyes glazing over, then she blinks slowly.",
+   "camera": "static extreme close-up, very slight handheld drift",
+   "seed": 86400303
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium-full shot, the woman lies flat on the beige sofa under a light grey blanket pulled up to her chin, her phone face down on her chest, eyes closed, completely relaxed, the small black backpack still on the floor beside the sofa. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie. The room is kept exactly as image1: beige sofa, wooden coffee table with a bowl of oranges, wooden floor, warm afternoon light. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, bed",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "算了，明天再去。",
+   "dur": 5.0,
+   "action": "She pulls the blanket up to her chin, wriggles into the sofa, and closes her eyes with a content sigh.",
+   "camera": "static medium shot, then a slow push-in on her face",
+   "seed": 86400404
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "Medium close-up, the woman leans forward over the coffee table holding a white plastic takeout bag with two stacked paper takeout boxes, her face lit with greedy delight, eyes wide, lips slightly parted, looking at the food. Keep the character's face, hair and outfit exactly as image2: long straight black hair, light grey zip-up hoodie. The room is kept exactly as image1: beige sofa, wooden coffee table, wooden floor, warm afternoon light. No text, no logos. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, deformed hands, extra fingers, text, watermark, letters, logos, cartoon, illustration, dirty dishes, night, blue cast",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "外卖都到了。",
+   "dur": 5.0,
+   "action": "She opens the takeout bag, pulls out a paper box and lifts the lid, steam rising, her eyes lighting up.",
+   "camera": "slow push-in on the takeout bag, then to her delighted face",
+   "seed": 86400505
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/living-room-v2.png",
+    "char": "assets/characters/comedy-diet.png",
+    "prompt": "ignore",
+    "neg": "",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "周末就该这样过。",
+   "dur": 5.0,
+   "action": "She takes a big bite of the drumstick, chews with puffed cheeks, leans back into the sofa and nods at the camera with a blissful smile.",
+   "camera": "slow push-in from close-up to her blissful face",
+   "seed": 86400606
+  }
+ ],
+ "asset_status": "READY-2026-12-07：comedy-diet + living-room-v2；s1 复用 c01/s02，s6 复用 c01/s05"
+}

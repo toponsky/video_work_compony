@@ -1,0 +1,24 @@
+{
+  "slug": "day4-comedy-004",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "女朋友问我，她和游戏谁重要。",
+    "我说，当然是你。",
+    "她说，那你把游戏删了。",
+    "我说，删了。",
+    "她说，那你现在在干嘛。",
+    "我说，在下载。"
+  ],
+  "scenes": [
+    {"prompt": "round-headed white cartoon girl standing with arms crossed, living room, flat 2D", "seed": 20261401},
+    {"prompt": "round-headed white cartoon boy smiling nervously holding a phone, flat 2D", "seed": 20261402},
+    {"prompt": "round-headed white cartoon girl pointing at the phone, flat 2D", "seed": 20261403},
+    {"prompt": "round-headed white cartoon boy deleting an app icon on a phone screen, flat 2D", "seed": 20261404},
+    {"prompt": "round-headed white cartoon girl peeking at the phone, flat 2D", "seed": 20261405},
+    {"prompt": "round-headed white cartoon boy hiding the phone behind his back, flat 2D", "seed": 20261406}
+  ],
+  "keywords": ["游戏","下载"]
+}

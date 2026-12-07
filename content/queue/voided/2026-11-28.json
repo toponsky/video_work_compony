@@ -1,0 +1,38 @@
+{
+ "day": "2026-11-28",
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day9-comedy-009",
+   "file": "content/output/day9-comedy-009/final.mp4",
+   "title": "同事说要减肥 从明天开始",
+   "desc": "这个月，他胖了三斤。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "pending"
+  },
+  {
+   "slot": 2,
+   "slug": "day9-drama-009a",
+   "file": "content/output/day9-drama-009a/final.mp4",
+   "title": "我妈把我的相亲照片发给了全家",
+   "desc": "……那我呢。 本视频由 AI 生成。#剧情 #反转",
+   "status": "pending"
+  },
+  {
+   "slot": 3,
+   "slug": "day9-drama-009b",
+   "file": "content/output/day9-drama-009b/final.mp4",
+   "title": "前任结婚 我随了两百",
+   "desc": "当年他欠你的不止两百吧。 本视频由 AI 生成。#剧情 #反转",
+   "status": "pending"
+  },
+  {
+   "slot": 4,
+   "slug": "day9-music-009",
+   "file": "content/output/day9-music-009/final.mp4",
+   "title": "周末很短 短到只够发呆",
+   "desc": "短到只够发呆 本视频由 AI 生成。#原创歌曲 #AI音乐",
+   "status": "pending"
+  }
+ ]
+}

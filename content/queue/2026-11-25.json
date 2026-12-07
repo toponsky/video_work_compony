@@ -1,0 +1,43 @@
+{
+ "day": "2026-11-25",
+ "platform": "sph",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "day6-comedy-006",
+   "file": "content/output/day6-comedy-006/final.mp4",
+   "title": "老板说 公司不会亏待你",
+   "desc": "他说，公司不会亏待你。 本视频由 AI 生成。#搞笑 #打工人",
+   "status": "published",
+   "published_at": "2026-11-25T00:30:42.944129+00:00"
+  },
+  {
+   "slot": 2,
+   "slug": "day6-drama-006",
+   "file": "content/output/day6-drama-006/final.mp4",
+   "title": "他把烟戒了 给我转了五千",
+   "desc": "他把烟戒了。 本视频由 AI 生成。#剧情 #反转",
+   "status": "published",
+   "published_at": "2026-11-25T03:30:41.320082+00:00"
+  },
+  {
+   "slot": 3,
+   "slug": "day6-music-006",
+   "file": "content/output/day6-music-006/final.mp4",
+   "title": "回家的路 一年只有一次",
+   "desc": "一年只有一次 本视频由 AI 生成。#原创歌曲 #AI音乐",
+   "status": "published",
+   "published_at": "2026-11-25T10:53:33.375767+00:00",
+   "note": "手动重试成功；原失败原因：发表按钮在封面生成完成前为 disabled，且按钮位置超出视口未滚动"
+  },
+  {
+   "slot": 4,
+   "slug": "day6-news-006",
+   "file": "content/output/day6-news-006/final.mp4",
+   "title": "每一笔都不多 加起来就是房租",
+   "desc": "加起来，就是一个月房租。 本视频由 AI 生成。#热点解读 #观察",
+   "status": "published",
+   "published_at": "2026-11-25T13:01:08.520598+00:00"
+  }
+ ]
+}

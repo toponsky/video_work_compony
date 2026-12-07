@@ -1,0 +1,41 @@
+{
+  "slug": "day5-comedy-005",
+  "type": "comedy",
+  "badge": "搞笑",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D cartoon illustration, warm cream background, bold dark outlines, simple round-headed white cartoon character, terracotta accent, no text, vertical composition",
+  "lines": [
+    "我妈让我去相亲。",
+    "我说，我还没准备好。",
+    "她说，你准备什么，人家又不一定看得上你。",
+    "我说，那你还让我去。",
+    "她说，去看看别人怎么拒绝的。"
+  ],
+  "scenes": [
+    {
+      "prompt": "round-headed white cartoon mom holding a photo, living room, flat 2D",
+      "seed": 20261501
+    },
+    {
+      "prompt": "round-headed white cartoon young man waving hands awkwardly, flat 2D",
+      "seed": 20261502
+    },
+    {
+      "prompt": "round-headed white cartoon mom pointing at him with a smirk, flat 2D",
+      "seed": 20261503
+    },
+    {
+      "prompt": "round-headed white cartoon young man facepalming, flat 2D",
+      "seed": 20261504
+    },
+    {
+      "prompt": "round-headed white cartoon mom shrugging, flat 2D",
+      "seed": 20261505
+    }
+  ],
+  "keywords": [
+    "相亲",
+    "拒绝"
+  ],
+  "hook": "她说，去看看别人怎么拒绝的"
+}

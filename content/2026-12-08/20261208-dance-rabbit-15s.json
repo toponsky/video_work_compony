@@ -1,0 +1,59 @@
+{
+ "slug": "20261208-dance-rabbit-15s",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Static full-body shot at eye level, centered. A cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in a nighttime city plaza, with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose: both short hands on hips, chest out, chin slightly raised, both feet on ground.",
+    "neg": "two people, second person, human, two rabbits, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime"
+   },
+   "end_prompt": "Same static full-body shot, same eye-level framing, same centered composition. The same cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in the same nighttime city plaza with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose changed to: one short arm raised straight up pointing to the sky, the other hand still on hip, chest out, chin slightly raised, both feet on ground.",
+   "native": false,
+   "line": "",
+   "dur": 5,
+   "action": "From both hands on hips, puff out chest, lift chin, then smoothly raise one stubby arm upward to point at the sky and hold the pose.",
+   "camera": "static eye-level full body",
+   "seed": 86730001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Static full-body shot at eye level, centered. The same cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in the same nighttime city plaza with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose: one short arm raised straight up pointing to the sky, the other hand on hip, chest out, chin slightly raised, both feet on ground.",
+    "neg": "two people, second person, human, two rabbits, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime"
+   },
+   "end_prompt": "Same static full-body shot, same eye-level framing, same centered composition. The same cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in the same nighttime city plaza with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose changed to: both short arms spread wide, hips pushed out to the left, torso and hips forming an S-curve, both feet on ground.",
+   "native": false,
+   "line": "",
+   "dur": 5,
+   "action": "From one arm raised and the other hand on hip, swing both arms wide, push hips out to the left, bend the torso into an S-curve, then freeze.",
+   "camera": "static eye-level full body",
+   "seed": 86730002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Static full-body shot at eye level, centered. The same cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in the same nighttime city plaza with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose: both short arms spread wide, hips pushed out to the left, body forming an S-curve, both feet on ground.",
+    "neg": "two people, second person, human, two rabbits, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime"
+   },
+   "end_prompt": "Same static full-body shot, same eye-level framing, same centered composition. The same cream-white fluffy 3D plush rabbit with oversized round head, short stubby arms and legs, one floppy ear, black bean eyes, pink nose, no clothes, stands in the same nighttime city plaza with distant high-rise buildings with lit windows, wet reflective stone pavement, colorful fireworks in the sky. Pose changed to: one short arm pointing diagonally downward, one leg extended out to the side with toe touching the ground, small fluffy tail raised, chin up, confident expression, both feet touching ground.",
+   "native": false,
+   "line": "",
+   "dur": 5,
+   "action": "From both arms spread wide and hips pushed out, sweep one arm diagonally downward, extend one leg out to tap the toe on the ground, lift the tail, and strike a confident final freeze.",
+   "camera": "static eye-level full body",
+   "seed": 86730003
+  }
+ ]
+}

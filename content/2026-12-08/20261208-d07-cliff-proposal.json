@@ -1,0 +1,44 @@
+{
+ "slug": "20261208-d07-cliff-proposal",
+ "type": "drama",
+ "native_audio": true,
+ "badge": "情感",
+ "hook": "不答应我就跳",
+ "reveal_line": "好，我嫁给你",
+ "end_hook": "好，我嫁给你",
+ "last_shot_type": "反击",
+ "cta_line": "",
+ "bgm_tags": "emotional cinematic strings, slow build, dramatic, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/cliff-edge.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Static close-up, a lone woman with long black hair stands on the windy hillside, camel coat collar turned up, eyes wet with tears, looking slightly upward toward the cliff edge, golden sunset backlight behind her, wind moving her hair, exactly one person, full face visible, no text.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, text, watermark, cartoon, illustration, back view, horse"
+   },
+   "end_prompt": "Same locked-off close-up and composition, her eyes still wet but now steady and brave, one tear rolling down her cheek, lips pressed together, chin lifted toward the cliff, golden backlight, exactly one person, no text.",
+   "native": true,
+   "line": "你别这样，那下面就是崖……你别吓我。",
+   "dur": 7.5,
+   "action": "She lowers her eyes, swallows hard, then lifts her chin and looks up toward the cliff edge, her tears steady.",
+   "camera": "static close-up, locked-off",
+   "seed": 86670001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/cliff-edge.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "Static medium shot, a lone man in a dark green wool coat sits on a standing white horse at the clifftop, facing camera, holding the reins, golden dusk backlight, wind in his coat, exactly one person, full body visible, no text.",
+    "neg": "two people, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, cartoon, illustration, back view"
+   },
+   "end_prompt": "Same locked-off camera and composition, he raises his right arm and points down the cliff edge, jaw tight, face resolute, white horse still standing, golden backlight, exactly one person, no text.",
+   "native": true,
+   "line": "最后问你一遍，愿不愿意嫁给我。不答应，我今天就冲下去。",
+   "dur": 7.5,
+   "action": "He lifts his right arm and points down over the cliff edge, leaning slightly forward in the saddle, then holds the pose.",
+   "camera": "static medium shot, locked-off",
+   "seed": 86670002
+  }
+ ]
+}

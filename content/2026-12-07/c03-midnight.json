@@ -1,0 +1,108 @@
+{
+ "slug": "20261207-c03-midnight",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "半夜偷吃",
+ "hook_line": "半夜饿了，就吃一口？",
+ "reveal_line": "我在喝水，真的",
+ "end_hook": "明天再减肥",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "playful pizzicato, sneaky, light comedy, bouncy, no drums",
+ "source_structure": "12-07 GPU 空闲补的第三条搞笑（backup）：30 秒 6 镜；蹑手蹑脚 → 开冰箱拿蛋糕 → 咬一口 → 灯亮僵住 → 放回去 → 明天再减肥。",
+ "note": "《半夜偷吃》6 镜；人物锁 comedy-diet 卡，场景 living-room-v2 + kitchen-v2（夜）；H3 原生出声。只进 backup。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium-full shot at night in the living room, the woman tiptoes across the wooden floor toward the kitchen doorway, one finger pressed to her lips in a shushing gesture, shoulders hunched, exaggerated sneaky expression. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light blue zip-up hoodie and grey jogger sweatpants. The room is kept exactly as image1 but at night: sage green fabric sofa, wooden coffee table, only a warm lamp glowing, the window dark blue. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark silhouette, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, daytime",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "半夜饿了，就吃一口。",
+   "dur": 5.0,
+   "action": "She tiptoes forward with an exaggerated sneaky step, finger to her lips, then glances over her shoulder at the camera.",
+   "camera": "slow handheld follow from behind, then a small push-in on her face",
+   "seed": 86500101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot at night in the kitchen, the woman stands in front of an open refrigerator, the cold white fridge light glowing on her face, both hands reaching for a small chocolate cake on the shelf, her eyes wide with greed. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light blue zip-up hoodie and grey jogger sweatpants. The kitchen is the same as image1 at night: wooden cabinets, countertop, only the fridge light and a dim range hood light on. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark silhouette, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, daytime, bright ceiling light",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "冰箱里那块蛋糕，我盯一天了。",
+   "dur": 5.0,
+   "action": "She pulls the small chocolate cake out of the fridge with both hands, holds it close, and grins at it.",
+   "camera": "slow push-in from behind her shoulder toward the cake",
+   "seed": 86500202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Close-up at night in the kitchen, the woman takes a big bite of a slice of chocolate cake, her cheeks puffed, eyes closed in bliss, a little chocolate frosting on her lip, the fridge glowing behind her. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light grey zip-up hoodie. Cinematic film still, vertical, shallow depth of field, cold fridge light mixed with warm dim light.",
+    "neg": "empty room, no person, different person, extra people, deformed hands, extra fingers, two cakes, plate, dark silhouette, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, daytime",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "就一口，没人看见。",
+   "dur": 5.0,
+   "action": "She takes another huge bite, chews with her eyes closed, then freezes with the fork still in her mouth.",
+   "camera": "static close-up, then a tiny snap zoom on her blissful face",
+   "seed": 86500303
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot at night in the kitchen, the ceiling light suddenly ON and bright, the woman freezes in the middle of the kitchen with both hands hidden behind her back, a fake innocent smile, shoulders raised, eyes wide like a caught child. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light blue zip-up hoodie and grey jogger sweatpants. The kitchen is the same as image1: wooden cabinets, countertop, sink, now brightly lit. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, cake in hands",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "……我在喝水，真的。",
+   "dur": 5.0,
+   "action": "She freezes, slowly turns her head to the camera with a stiff fake smile, and gives a tiny shrug.",
+   "camera": "static medium shot, then a slow push-in on her guilty face",
+   "seed": 86500404
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium shot at night in the kitchen, the woman quickly slides the small chocolate cake back onto the refrigerator shelf with one hand while holding a glass of water in the other, her expression overly casual. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light blue zip-up hoodie and grey jogger sweatpants. The kitchen is the same as image1 at night, fridge open, dim light. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark silhouette, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, daytime",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "蛋糕先放回去。",
+   "dur": 5.0,
+   "action": "She slides the cake back into the fridge, shuts the door with her hip, and takes a big gulp of water.",
+   "camera": "slow truck left following the cake into the fridge, then a quick push-in on her face",
+   "seed": 86500505
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Medium-full shot at night in the living room, the woman walks back toward the sofa holding a glass of water, then stops, turns to the camera and points at her own stomach with a resigned smile. Keep the character's face, hair and outfit exactly as image2: black hair in a high ponytail, light blue zip-up hoodie and grey jogger sweatpants. The room is kept exactly as image1 at night: sage green fabric sofa, wooden coffee table, warm lamp, dark window. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, dark silhouette, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, daytime, cake",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "明天再减肥。",
+   "dur": 5.0,
+   "action": "She walks to the sofa, sits down, points at her stomach, shrugs at the camera and takes a sip of water.",
+   "camera": "medium follow, then a slow push-in as she sits",
+   "seed": 86500606
+  }
+ ],
+ "asset_status": "READY-2026-12-07：comedy-diet + living-room-v2 + kitchen-v2"
+}

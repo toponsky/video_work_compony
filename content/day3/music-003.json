@@ -1,0 +1,8 @@
+{
+  "slug": "day3-music-003",
+  "type": "music",
+  "badge": "流行歌曲",
+  "audio": "content/output/day3-music-003/song.wav",
+  "lines": ["闹钟响了三遍","我还站在原地","镜子里的那个人","有点陌生","三十岁的早上","没什么不一样"],
+  "keywords": ["三十岁"]
+}

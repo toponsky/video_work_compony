@@ -1,0 +1,22 @@
+{
+  "slug": "day7-drama-007",
+  "type": "drama",
+  "badge": "剧情",
+  "style": "flat 2D cartoon illustration, warm beige background, bold dark outlines, simple round-headed characters, terracotta accent, no text, vertical composition",
+  "hook": "分手后，他每天给我点外卖",
+  "lines": [
+    {"text":"您的订单已送达。","voice":"zh-CN-YunxiNeural"},
+    {"text":"我没点。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"备注写着：记得吃饭。","voice":"zh-CN-YunxiNeural"},
+    {"text":"……退回去吧。","voice":"zh-CN-XiaoxiaoNeural"},
+    {"text":"退不了，他充了年卡。","voice":"zh-CN-YunxiNeural"}
+  ],
+  "scenes": [
+    {"prompt": "a takeout bag on a doorstep, flat 2D", "seed": 20261721},
+    {"prompt": "round-headed white cartoon girl opening the door surprised, flat 2D", "seed": 20261722},
+    {"prompt": "a receipt with a handwritten note shape, flat 2D", "seed": 20261723},
+    {"prompt": "round-headed white cartoon girl holding the phone, flat 2D", "seed": 20261724},
+    {"prompt": "a stack of takeout boxes, flat 2D", "seed": 20261725}
+  ],
+  "keywords": ["年卡","记得吃饭"]
+}

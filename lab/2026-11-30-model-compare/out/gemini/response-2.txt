@@ -1,0 +1,64 @@
+```json
+{
+  "slug": "lab-gemini-v2",
+  "type": "drama",
+  "badge": "剧情",
+  "hook": "婆婆偷拿我项链",
+  "end_hook": "下集：她竟然把项链当了",
+  "bgm_tags": "low strings, tense, rhythmic pulse",
+  "first_frame": "face",
+  "analysis": {
+    "structure": "质问-狡辩-揭穿-耍赖-强制行动的反转结构",
+    "beat_map": "L1媳妇发起质问 / L2婆婆道德绑架防守 / L3媳妇点破具体损失 / L4婆婆无理取闹 / L5媳妇以强制动作收口",
+    "what_i_changed": "将场景移至玄关，冲突点从钱包改为项链，大幅精简了台词字数以严格控制在13.5秒内，最后一句改为逼近并伸手索要的动作，增强压迫感和收尾的力度。"
+  },
+  "take": {
+    "scene": "assets/scenes/doorway-v2.png",
+    "chars": [
+      "assets/characters/woman.png",
+      "assets/characters/mother.png"
+    ],
+    "seed": 73000101,
+    "denoise": 0.85,
+    "prompt": "Medium shot, eye level, doorway scene. A young Chinese woman (black short bob hair, white crew neck t-shirt, black pants) and an elderly Chinese woman (grey short hair, olive green short-sleeve polo, dark grey pants) stand facing each other in the hallway. The young woman is on the left, the older woman on the right. Overcast lighting from the hallway. Both characters' faces, hairstyles, and clothes are strictly locked and consistent with their reference images.",
+    "neg": "multiple people, face swapping, amputation, text watermark, deformed hands, extra fingers, bad anatomy, looking at the camera",
+    "action": "The young woman points at the older woman, then holds out her hand palm up. The older woman crosses her arms and takes a half step back. The young woman steps forward, reaching out aggressively to grab the older woman's wrist.",
+    "camera": "Static camera, slow and slight push in.",
+    "two_shot": true,
+    "drive_note": "Line 1: young woman speaks, older woman mouth closed. Line 2: older woman speaks, young woman mouth closed. Line 3: young woman speaks, older woman mouth closed. Line 4: older woman speaks, young woman mouth closed. Line 5: young woman speaks, older woman mouth closed.",
+    "est_seconds": 12.4,
+    "lines": [
+      {
+        "line": "我抽屉，你翻了？",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "一家人，分什么你我。",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "里面少条项链。",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "我借戴几天怎么了。",
+        "speaker": "mother",
+        "voice": "assets/voices/mother.wav",
+        "pause": 0.2
+      },
+      {
+        "line": "现在就还我。",
+        "speaker": "woman",
+        "voice": "assets/voices/woman.wav",
+        "pause": 0.2
+      }
+    ]
+  }
+}
+```

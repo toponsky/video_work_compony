@@ -1,0 +1,30 @@
+{
+ "day": "2026-12-03",
+ "note": "day21 四版择优批次（01:00 生产）：新线 2 条（鸡蛋水测 / 刀钝碗底磨）+ 职场 1 条（邮件时间戳）。每条本地 3 版 + 火山 1 版，按 motion/时长/证据/QC 打分；只把最优一版排队列，其余留档在 content/output。分数与理由见 content/day21/production-report.md 与 content/output/*-compare.json。新线本地版为 H3 原生出声（非 TTS），字幕宋体描边无底。",
+ "items": [
+  {
+   "slot": 1, "slug": "day21-i01-egg-water", "type": "insight",
+   "file": "content/output/day21-i01-egg-water/final.mp4",
+   "title": "鸡蛋新不新鲜 一碗水就知道",
+   "desc": "这盒鸡蛋放了多久，你还一个个拿起来闻？ 闻不出来，盒子上的日期也早磨没了。 看这两碗水：沉底那颗才新鲜，浮起来那颗放一个月了。 下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #鸡蛋 #生活技巧",
+   "variant": "v1",
+   "note": "本地 v1；总分 59.1（motion 8.2 / 17.62s / ASR 98% / 证据 26）；四版第一。"
+  },
+  {
+   "slot": 2, "slug": "day21-i02-knife-bowl", "type": "insight",
+   "file": "content/output/day21-i02-knife-bowl/final.mp4",
+   "title": "刀钝了 碗底就能磨",
+   "desc": "刀切不动番茄，你就打算换一把新的？ 钝的不是刀，是刀刃这一圈被压歪了。 碗底没上釉那圈蹭二十下，番茄一碰就开。 下次带你看别的。 本视频由 AI 生成。#生活里的小真相 #冷知识 #厨房 #生活技巧 #刀具",
+   "variant": "v2",
+   "note": "本地 v2（首镜重出）；总分 54.2（motion 5.8 / 16.25s / ASR 95% / 证据 26）；四版第一。"
+  },
+  {
+   "slot": 3, "slug": "day21-w01-email-proof", "type": "drama",
+   "file": "content/output/day21-w01-email-proof/final.mp4",
+   "title": "邮件反击 这锅我不背",
+   "desc": "项目延期，凭什么让你一个人背锅？ 文件都签了，责任就在你。 您上周的邮件写着先做A项目，时间戳在这。 下次带你看别的。 本视频由 AI 生成。#职场 #打工人 #反转 #共鸣",
+   "variant": "v1",
+   "note": "本地 v1；总分 42.7（motion 4.1 / 13.12s / ASR 98% / 证据 22）。火山版 45.4 但 motion 3.1 <4.0 不过 G2，故取本地。"
+  }
+ ]
+}

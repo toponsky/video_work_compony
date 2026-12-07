@@ -1,0 +1,20 @@
+{
+  "slug": "day2-news-002",
+  "type": "news",
+  "badge": "热点解读",
+  "voice": "zh-CN-YunxiNeural",
+  "style": "flat 2D editorial illustration, clean light background, bold geometric shapes, accent red and slate, no text, vertical composition",
+  "lines": [
+    "今年换手机的人，都在喊贵。",
+    "原因有三个。",
+    "芯片在涨，屏幕在涨。",
+    "厂商也不太想卖便宜机了。"
+  ],
+  "scenes": [
+    {"prompt": "a row of floating smartphones with rising price tags, flat 2D editorial", "seed": 20261211},
+    {"prompt": "three simple icons floating: a chip, a screen, a factory, flat 2D", "seed": 20261212},
+    {"prompt": "a silicon wafer and a glass display panel with upward arrows, flat 2D", "seed": 20261213},
+    {"prompt": "a factory silhouette with premium product boxes, flat 2D", "seed": 20261214}
+  ],
+  "keywords": ["贵","芯片","屏幕"]
+}

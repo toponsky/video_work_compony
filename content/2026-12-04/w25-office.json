@@ -1,0 +1,63 @@
+{
+ "slug": "20261204-w25-office",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "方案署名被抢",
+ "hook_line": "这方案明明是我写的，你怎么能把名字换成你的？",
+ "end_hook": "下集：他会撤回汇报吗？",
+ "reveal_line": "文档创建记录在我这，你署名无效",
+ "cta_line": "关注看结果",
+ "last_shot_type": "反击",
+ "bgm_tags": "tense restrained instrumental, low strings, slow pulse, no drums",
+ "source_structure": "对照婆媳线3镜结构，同流程换职场冲突：首镜正面质问、次镜单人压回、末镜双人反击CTA。",
+ "second_beat": "主管用“团队”归属消解下属个人署名，给出他压回质问的新逻辑。",
+ "note": "底牌“文档创建记录”在第3镜8.7秒随文件夹拍桌说出；女下属逼近一步，男主管闭嘴盯文件夹。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the grey carpeted floor of the office from image1 beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds a blue clipboard folder flat against her chest with both hands, the folder's plain blue back facing the camera and no paper visible, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-question. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. She is inside the office, not a grey studio backdrop. She is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "这方案明明是我写的，你怎么能把名字换成你的？",
+   "action": "She strides three hard steps toward the camera while pressing the blue folder against her chest, swings her shoulders, stops dead and juts her chin at the lens.",
+   "camera": "Camera pulls back fast as she advances, then snaps into a hard push-in on her face.",
+   "seed": 84210001,
+   "dur": 4.2
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "Medium-full shot from head to knees of the Chinese man in his forties from image2 standing on the grey carpeted floor of the office from image1 beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, he stands facing the camera with his mouth open mid-sentence, one hand raised at chest height. Keep his face, short hair, navy polo shirt and dark trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. He is inside the office, not a grey studio backdrop. He is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/boss-tight.wav",
+   "line": "团队的东西，我作为主管汇报怎么了？",
+   "action": "He pushes up from the desk and strides three hard steps toward the camera, one arm slicing outward, then stops dead and stares at the lens.",
+   "camera": "Camera pulls back fast as he advances, then snaps into a hard push-in on his face.",
+   "seed": 84210002,
+   "dur": 4.5
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/office-v2.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the grey carpeted floor of the office from image1 beside the white desk, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she presses the blue clipboard folder down onto the white desk with her right hand and stands upright, then points at the folder with her left hand, her body squared to the camera, chin up, staring straight at the lens with her mouth open mid-sentence. Keep her short black bob, plain white shirt and dark grey trousers exactly as image2. Keep the office exactly as image1: two white desks with dark monitors, potted green plants, grey partition, white filing cabinet, black office chairs, roller blind and bright window light. She is inside the office, not a grey studio backdrop. She is wearing black leather shoes. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.92
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "文档创建记录在我这，你署名无效，下集：他会撤回汇报吗？关注看结果",
+   "action": "She walks three hard steps toward the camera thrusting the blue folder at the lens, then jabs her finger at the folder, chin up.",
+   "camera": "Camera pulls back fast as she advances, then snaps into a hard push-in on the folder and her face.",
+   "seed": 84210003,
+   "dur": 6.7
+  }
+ ],
+ "volc_prompt": "竖屏9:16，写实电影质感，快节奏剪辑，无字幕无水印无慢动作，除女下属和男主管外无其他人，全程同一现代开放办公室，人物服装固定：女下属齐耳短发白衬衫深灰西裤黑色平底鞋，男主管短发藏青Polo深色西裤黑皮鞋。全程无弯腰、下跪、蹲下、抬腿，双脚落地鞋完整可见。第一段（0-4.2秒）：女下属正面站立于办公区通道，位置偏左，双手抱一只蓝色文件夹（背面朝镜头，不露纸面文字），她上前一步质问，镜头从全景快速推至中景；她说：“这方案明明是我写的，你怎么能把名字换成你的？” 女下属双脚落地、黑色平底鞋完整可见，无弯腰下跪等动作。第二段（4.2-8.7秒）：男主管从办公桌后站起来，朝镜头走两步，摊手压回去，镜头弧线运动从左侧绕过男主管，带到女下属反应，男主管说话：“团队的东西，我作为主管汇报怎么了？” 男主管双脚落地、黑皮鞋完整可见，女下属在画面右侧，双脚落地，无弯腰下跪等动作。第三段（8.7-15.4秒）：女下属把蓝色文件夹拍在桌上，发出声响，然后快速从文件夹内抽出一张打印的文档创建记录，单手举到镜头前展示特写（记录上清晰可见创建者名字和时间），随后她逼近一步，指着文件夹反击，镜头从特写快速拉远至中景，再快速横移跟随她的逼近动作；她说：“文档创建记录在我这，你署名无效，下集：他会撤回汇报吗？关注看结果。” 女下属双脚落地、黑色平底鞋完整可见，男主管站立对面，双脚落地，无弯腰下跪等动作。"
+}

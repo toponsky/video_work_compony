@@ -1,0 +1,131 @@
+{
+ "slug": "day18-m-sample30",
+ "type": "manju",
+ "badge": "漫剧",
+ "hook": "她回府拿回娘的镯子",
+ "end_hook": "关注看下集",
+ "reveal_line": "这是我娘的东西",
+ "cta_line": "关注看下集",
+ "bgm_tags": "tense guzheng and low strings, slow build, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/gate_1.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. low angle medium close-up, tilting head up to look at the lantern under the eaves, suppressed hatred in her eyes, gaze fixed on the lantern, cold morning light mixed with snow light, subject slightly left of frame, foreground snow-covered step. The woman in the room from image1 has the face of image2 and wears the garment of assets/characters/manju-zhiwei.png. Keep her facial features and the mole under her left eye exactly as image2. Keep her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "三年了。",
+   "action": "She tilts her head up toward the lantern under the eaves and holds still.",
+   "camera": "Camera pushes in slowly from a wide shot to a medium close-up.",
+   "seed": 9101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/hall_2.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prop": "assets/faces/manju-face-liushi.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. Two women in the room from image1: the one on the left has the face of image2, the one on the right has the face of image3. medium shot, turning head slightly toward her daughter and murmuring quietly, smile not reaching her eyes, gaze directed at her daughter with insincerity, side backlight, subject positioned right of frame, foreground partial tree branch. Keep both faces exactly as image2 and image3, keep the room exactly as image1, both full bodies in frame. Only these two people, no third person. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/mother-tight.wav",
+   "line": "她怎么回来了。",
+   "action": "Liushi turns her head slightly toward her daughter and murmurs while walking.",
+   "camera": "Camera trucks left, following the two women.",
+   "seed": 9102,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/hall_1.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prop": "assets/faces/manju-face-liushi.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. Two women in the room from image1: the one on the left has the face of image2, the one on the right has the face of image3. low angle medium close-up, standing firm and raising eyes to look directly at her opponent, chin slightly lifted, gaze locked on the other woman with defiance, warm candlelight colliding with cold window light, subject positioned left, foreground candlestick shadow. Keep both faces exactly as image2 and image3, keep the room exactly as image1, both full bodies in frame. Only these two people, no third person. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "我的镯子呢。",
+   "action": "Zhiwei stands her ground and looks straight at Liushi without blinking.",
+   "camera": "Camera arcs right around the two of them.",
+   "seed": 9103,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/inner_1.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. medium close-up, holding up a twisted gold bracelet to the candlelight, examining the inner surface, eyes gradually turning cold, gaze fixed on the bracelet, candlelight casting light from below, subject centered, face half in shadow. The woman in the room from image1 has the face of image2 and wears the garment of assets/characters/manju-zhiwei.png. Keep her facial features and the mole under her left eye exactly as image2. Keep her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "这是我娘的东西。",
+   "action": "She lifts a twisted gold bangle up to the candlelight and turns it to read the inner rim.",
+   "camera": "Camera pushes in to an insert on the bangle, then tilts up to her eyes.",
+   "seed": 9104
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/inner_2.png",
+    "char": "assets/faces/manju-face-zhirou.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. full shot, walking quickly through the covered corridor, glancing back over her shoulder, guilty expression, eyes darting behind, faint light from palace lanterns, subject positioned right of frame, foreground wooden pillar. The woman in the room from image1 has the face of image2 and wears the garment of assets/characters/manju-zhirou.png. Keep her facial features and the mole under her left eye exactly as image2. Keep her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "她知道了。",
+   "action": "She walks quickly past the doorway and glances back over her shoulder.",
+   "camera": "Camera tracks behind her, slightly low.",
+   "seed": 9105
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/hall_2.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prop": "assets/faces/manju-face-liushi.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. Two women in the room from image1: the one on the left has the face of image2, the one on the right has the face of image3. low angle medium close-up, stepping forward one step, leaning in and speaking in a lowered voice, eyes intensely intimidating, gaze locked on the other person, dim candlelight with harsh shadows, subject positioned left, foreground dark silhouette edge. Keep both faces exactly as image2 and image3, keep the room exactly as image1, both full bodies in frame. Only these two people, no third person. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "一只镯子，也配？",
+   "action": "Zhiwei takes one step toward Liushi and lowers her voice.",
+   "camera": "Low angle camera pushes in slowly.",
+   "seed": 9106,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/inner_1.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. medium close-up, facing the bronze mirror, slowly removing a silver hairpin, calculating expression in her eyes, gaze meeting her own reflection, only candlelight illuminating, subject slightly right of frame, foreground edge of mirror. The woman in the room from image1 has the face of image2 and wears the garment of assets/characters/manju-zhiwei.png. Keep her facial features and the mole under her left eye exactly as image2. Keep her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "我记着呢。",
+   "action": "She slowly pulls the silver hairpin out of her hair and sets it on the dressing table.",
+   "camera": "Camera arcs slowly from her back to her face in the mirror.",
+   "seed": 9107
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/rich/gate_2.png",
+    "char": "assets/faces/manju-face-zhiwei.png",
+    "prompt": "thick oil-paint illustration, visible brushstrokes, strong chiaroscuro, deep warm brown and ink palette, cinematic. full shot, turning away from the mansion gate, walking away, stopping and half turning to glance back, cold expression, eyes glancing back at the gate, cold moonlight, subject positioned left of frame, background mansion gate blurred. The woman in the room from image1 has the face of image2 and wears the garment of assets/characters/manju-zhiwei.png. Keep her facial features and the mole under her left eye exactly as image2. Keep her garment colours exactly as the body reference. Keep the room, furniture and lighting exactly as image1. She is the only person in the frame. Any plaque or signboard is blank with NO characters. No text anywhere. Vertical composition.",
+    "neg": "text, watermark, letters, logo, chinese characters, calligraphy, plaque text, extra fingers, deformed hands, extra limbs, modern objects, modern clothing, plastic skin, oversaturated, blurry face, distorted face, cropped head, missing feet, barefoot, multiple people, cartoon mascot",
+    "denoise": 0.9
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "镯子，我拿回来了。关注看下集。",
+   "action": "She turns her back on the gate, walks away, then stops and half turns her head.",
+   "camera": "Camera pulls back to a wide shot as she walks away.",
+   "seed": 9108
+  }
+ ],
+ "last_shot_type": "悬念"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "20261203-work-1",
+ "type": "drama",
+ "badge": "职场",
+ "hook": "邮件反击，这锅我不背",
+ "end_hook": "下集：他把邮件抄送给了老板",
+ "first_frame": "face",
+ "bgm_tags": "tense strings",
+ "volc_prompt": "场景：现代办公室，白天。人物：主管男40岁衬衫领带，下属女28岁职业装。动作：主管走到下属工位前，把文件摔在桌上，手指点着下属语气严厉。下属不慌不忙打开电脑邮箱，将屏幕转向主管，同时举起手机展示邮件。运镜：跟拍主管走近，缓推文件摔桌，快推电脑屏幕邮件内容，横移展示主管表情变化。强调同一场景不换房间，始终在办公室工位区。时间轴：0-3秒跟拍主管走近，3-5秒缓推摔文件，5-8秒快推邮件，8-12秒横移主管表情，12-15秒定格下属微笑，字幕“邮件证据，拒绝背锅”。",
+ "evidence": "邮件记录显示主管明确指示优先做其他项目，时间戳为上周，直接反驳主管的指责",
+ "shots": [
+  {
+   "dur": 5,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/boss.png",
+    "prompt": "Medium close-up of the male manager in the office, he pushes a folder across the desk toward the camera, chin up.",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/boss.wav",
+   "line": "主管：这个项目延期，责任全在你，你写个检讨。",
+   "action": "pushes the folder across the desk",
+   "camera": "Camera holds",
+   "seed": 81000201
+  },
+  {
+   "dur": 5,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium shot of the young woman standing beside the desk, full body visible, she picks the folder up and opens her laptop.",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "下属：其实不然，王主管，您上周邮件里说先放一放，优先做A项目。",
+   "action": "opens laptop and turns it to camera",
+   "camera": "Camera pushes in",
+   "seed": 81000202
+  },
+  {
+   "dur": 5,
+   "compose": {
+    "scene": "assets/scenes/office-v1.png",
+    "char": "assets/characters/work-woman.png",
+    "prompt": "Medium shot of the young woman at the desk, she clicks send and turns on her heel leaving the frame.",
+    "neg": "text, watermark",
+    "denoise": 0.85
+   },
+   "voice": "assets/voices/woman.wav",
+   "line": "下属举起手机：这是您亲口批准的，时间戳清清楚楚。",
+   "action": "clicks send, stands, walks out",
+   "camera": "Camera arcs right",
+   "seed": 81000203
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "20261204-i03-honey",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "蜂蜜结晶不是坏了",
+ "hook_line": "蜂蜜结成这样，你是不是直接扔了？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "只是葡萄糖析出",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "warm marimba, curious, light, sparse, no drums",
+ "volc_prompt": "竖屏 9:16，写实生活科普，insight-kitchen：白色柜体、石英台面、木地板、右窗绿树、水槽龙头、靠墙木菜板、电水壶。30 岁中国女性，中长直发、米色开衫、白T、深蓝牛仔裤、白帆布鞋，站在台面后，双脚平踩地面。0-4秒：拿起一罐结晶发白的蜂蜜举到胸前，缓推近罐子说「蜂蜜结成这样，你是不是直接扔了？」。4-8秒：拧开盖子，木勺挖出一勺颗粒状结晶蜜，横移跟勺说「其实不然，别扔，只是葡萄糖析出。」。8-15秒：两罐并排举到胸前——左罐结晶发白颗粒感、右罐温水泡过的清亮流动，快推+环绕说「结晶不是坏，温水一泡就化开。下次带你看别的。」 同框只有两罐，不换房间、不换衣服、不要字幕水印。",
+ "source_structure": "宣言式反常识断言 + 当场亮物证（先给结论，再用一个看得见的东西对撞）。来源：抖音娱乐榜 Top1《谁再说大摆锤不吓人，我把他绑上去》的 336.09 赞粉比结构——第一镜疑问句开场，第二镜揭底，第三镜同框物证。",
+ "second_beat": "第2镜把「扔」这个动作堵死：结晶是糖析出，不是变质——先否定错误处理，第3镜的两罐对比才成立",
+ "note": "2026-12-04 01:00 夜间批次备用，新线《生活里的小真相》。3 镜，台词 17/16/23 字；第3镜证据＝两罐同框（左结晶发白、右温水化开清亮）。H3 原生出声，不 TTS。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She holds a glass jar of crystallized honey at chest height with both hands, tilting it slightly toward camera to show the pale, grainy, solidified contents. Her expression is curious, eyebrows slightly raised, eyes looking at the jar. The jar has a metal lid, about 15 centimeters tall, filled with opaque light-yellow crystallized honey with visible sugar granules. The counter is otherwise clear. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "蜂蜜结成这样，你是不是直接扔了？",
+   "action": "Pick up the glass jar of crystallized honey from the wooden cutting board and raise it to chest height, tilting it slightly to show the pale, grainy texture to camera, eyes on the camera.",
+   "camera": "Camera pushes in quickly from a full shot to a medium shot and arcs slightly to the right, stopping with her whole head, both shoulders and the raised jar inside the frame.",
+   "seed": 84100101,
+   "dur": 4.5
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter, both feet flat on the floor, white canvas shoes fully visible. Keep the character's face, hair and outfit exactly as image2. She has just unscrewed the metal lid of a glass honey jar and holds the lid in her left hand, while her right hand dips a wooden spoon into the crystallized honey. The jar sits on the quartz countertop; the spoon is lifting a clump of pale grainy honey. Her expression is calm and confident, eyes toward the camera, head slightly tilted. Natural daylight from the right window highlights the texture of the honey on the spoon. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "其实不然，别扔，只是葡萄糖析出。",
+   "action": "She digs the wooden spoon deep into the crystallized honey, lifts a thick grainy clump, and holds it up beside the open jar, eyes on the camera.",
+   "camera": "Camera pushes in quickly toward the spoon as she lifts a thick clump of crystallized honey out of the jar, ending on a close view of the grainy honey on the spoon.",
+   "seed": 84100202,
+   "dur": 4.3
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Full shot from head to feet, a woman stands on the wooden floor in front of the kitchen counter, both feet flat on the floor, white canvas shoes fully visible on the wooden floor and not blocked by the counter. The counter is behind her at hip height. Keep the character's face, hair and outfit exactly as image2. She holds two clear glass honey jars side by side in front of her chest. The left jar is the same crystallized honey from shot1, pale beige, grainy and opaque, with visible sugar crystals. The right jar is warm clear amber liquid honey, smooth and flowing, with no crystals. She tilts both jars slightly toward camera to show the difference. Her face shows a slight smile, eyes looking directly at the camera. The jars are the same size and style with metal lids. There are exactly two jars in the frame, nothing else in her hands, and her legs and white canvas shoes are clearly visible below the jars. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right with green trees outside, stainless steel sink and faucet on the left, wooden cutting board leaning against the wall, electric kettle on the counter. Her lips are closed, she does not speak. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "结晶不是坏，温水一泡就化开，下次带你看别的。",
+   "action": "Hold two glass honey jars side by side in front of chest: left jar is pale and grainy crystallized (same jar from shot1), right jar is warm clear liquid after warm water bath; tilt them to show contrast.",
+   "camera": "quick push-in to the two jars, then a short arc around them",
+   "seed": 84100303,
+   "dur": 5.8
+  }
+ ],
+ "asset_status": "READY-2026-12-03：host-a + insight-kitchen"
+}

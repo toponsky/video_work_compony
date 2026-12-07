@@ -1,0 +1,63 @@
+{
+ "slug": "20261207-i11-banana",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "香蕉别放冰箱",
+ "hook_line": "香蕉塞冰箱？",
+ "reveal_line": "低温一冻，皮就黑了",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "12-06 计划 #3：首镜＝坏结果特写+手部动作+≤7字质问；第2镜两物同框对照（黑 vs 金黄）；第3镜给做法。",
+ "note": "《生活里的小真相》3 镜，主题：香蕉别塞冰箱。第 2 镜证据：同一双手里，冷藏过的香蕉皮发黑 vs 常温香蕉金黄，两根并排、清晰分离；主体占画面 ≥8%，缩略图可辨。H3 原生出声，不 TTS。候补条目：只进 backup，当天不发。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands beside an open white refrigerator at the right of the frame, holding a bunch of five ripe yellow bananas in both hands close to her chest, about to put them into the refrigerator. Her eyebrows are raised and her eyes are on the camera. Keep the character's face, hair and outfit exactly as image2. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, foreground counter, green bananas, black bananas",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "香蕉塞冰箱？你也这么干过吧。",
+   "dur": 4.6,
+   "action": "She holds the bunch of bananas up at chest height, looks at the camera, tilts her head and raises her eyebrows.",
+   "camera": "fast push-in from medium-full to the bunch of bananas",
+   "seed": 86120201
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Close-up of a woman's hands at chest height in a bright kitchen, holding two bananas side by side and clearly separated, both pointing up toward the camera: the banana in her right hand has a dark brown-black skin, dull and chilled, with a few black patches; the banana in her left hand is bright golden yellow, smooth and ripe. Her right thumb points at the black banana. Her face is clearly visible in the upper third of the frame, looking at the camera with a serious expression, eyebrows raised. Keep the character's face, hands and outfit exactly as image2. The kitchen background is the same as image1: white cabinets, quartz countertop, large window. Cinematic film still, vertical, shallow depth of field.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, three bananas, peeled banana, rotten mushy banana, green banana, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "低温一冻，皮就黑了。",
+   "dur": 5.0,
+   "action": "She holds the black banana and the yellow banana side by side toward the camera, taps the black skin with her thumb, then shakes her head.",
+   "camera": "quick push-in to the two bananas, then a short arc around them",
+   "seed": 86120202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Medium-full shot from head to knees, a woman stands behind the kitchen counter and sets a bunch of bright yellow bananas down into a shallow wooden fruit bowl on the quartz countertop, next to two oranges. She pats the counter, looks at the camera and gives a small nod and smile. Keep the character's face, hair and outfit exactly as image2. The kitchen is kept exactly as image1: white cabinets, quartz countertop, wooden floor, large window on the right, stainless steel sink, wooden cutting board, electric kettle. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, missing legs, cropped legs, cut at waist, floating torso, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending over, crouching, dark, blue cast, different room, grey studio background, text, watermark, letters, cartoon, illustration, black bananas, refrigerator, second bowl",
+    "denoise": 0.95
+   },
+   "native": true,
+   "line": "放桌上，别进冰箱。下次带你看别的。",
+   "dur": 5.2,
+   "action": "She places the bunch of bananas into the wooden fruit bowl on the counter, pats the countertop, then gives the camera a small nod and smile.",
+   "camera": "truck left to show the fruit bowl, then a quick push-in to her face",
+   "seed": 86120303
+  }
+ ],
+ "asset_status": "READY-2026-12-05：host-a + insight-kitchen"
+}

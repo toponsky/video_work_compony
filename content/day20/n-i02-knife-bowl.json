@@ -1,0 +1,60 @@
+{
+ "slug": "day20-i02-knife-bowl",
+ "type": "insight",
+ "badge": "生活真相",
+ "hook": "刀钝了 碗底就能磨",
+ "hook_line": "刀切不动番茄，你就打算换一把新的？",
+ "end_hook": "下次带你看别的",
+ "reveal_line": "是刀刃这一圈被压歪了",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light plucked acoustic guitar, curious, gentle, sparse, no drums",
+ "source_structure": "pulse 2026-12-01 剧情·TikTok rank4「What's your next move?」（1,173,854 播放 / 160,751 赞）：只借「把观众拉进选择：你会怎么办 → 先演最直觉的做法（错） → 再演对的做法 → 给结论」这一结构；题材换成厨房，不复用原设定",
+ "second_beat": "第 2 镜不给答案，只把「换新的」这条退路拆掉：钝的不是刀本身，是刃口被压歪了——所以问题不在买不买，在磨不磨",
+ "note": "2026-12-03 夜间批次 backup，新线《生活里的小真相》。首镜主角正面 + 当面质问 + 手上具体物（刀/番茄）；三镜台词 18/18/28 字，按实测 0.20 秒/字估全片 ≈14 秒；末镜为画面证据（碗底没上釉那圈 + 一刀切开番茄），不喊关注；构图写鞋袜、禁弯腰下跪（09-qc §七 / 10-h3 §硬约束）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the tiled kitchen floor behind the counter of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she presses a large red tomato flat on the wooden chopping board with her left hand and holds a stainless steel kitchen knife in her right hand with the blade resting on the tomato skin, her body squared to the camera, chin up, mouth open mid-question, staring straight at the lens. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, chopped green scallions and garlic cloves beside the board, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "刀切不动番茄，你就打算换一把新的？",
+   "action": "She presses the tomato down and draws the knife across it once; the blade skids over the skin without cutting through, so she stops, lifts the knife and stares straight at the camera.",
+   "camera": "Camera pushes in fast from a medium-full shot to her hands and the tomato on the board.",
+   "seed": 81210101
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the tiled kitchen floor behind the counter of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, she holds the stainless steel kitchen knife up in front of her chest with the blade turned edge-on toward the camera and points at the edge with the index finger of her left hand, chin level, mouth open mid-sentence, staring straight at the lens. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, a worn wooden chopping board with a red tomato and chopped green scallions, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "钝的不是刀，是刀刃这一圈被压歪了。",
+   "action": "She turns the knife edge toward the lens, taps the blade twice with her left index finger, then lifts it higher and holds it steady.",
+   "camera": "Camera trucks right and settles tight on the blade edge, then pulls back to her face.",
+   "seed": 81210202
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/kitchen-v2.png",
+    "char": "assets/characters/woman.png",
+    "prompt": "Medium-full shot from head to knees of the young Chinese woman from image2 standing on the white tiled floor in the open space in front of the base cabinets of the kitchen from image1, framed three-quarter body with both legs and both feet clearly visible and planted flat on the floor, an upturned white ceramic bowl sits on the counter to her left with its rough unglazed ring facing up, she grips a stainless steel kitchen knife in her right hand and presses the blade flat against that rough ring, a tomato cut cleanly in half lies on the wooden board beside the bowl, her body squared to the camera, mouth open mid-sentence, staring straight at the lens. Keep her dark brown hair in a low ponytail, her plain white crew-neck t-shirt and loose black trousers exactly as image2. She is wearing black canvas sneakers with white rubber soles, both shoes fully in frame. Keep the kitchen exactly as image1: warm honey-toned wood cabinets with vertical grain above and below the counter, white square wall tiles, a window at the upper left with a white lace half-curtain, a stainless rice cooker on the counter, glass soy sauce and vinegar bottles, a black wok and a stainless steel kettle on the right. She is inside the kitchen, not a grey studio backdrop. No other person in frame. Cinematic film still, vertical.",
+    "neg": "empty room, no person, different person, extra people, second person, missing legs, cropped legs, cut at waist, floating torso, disembodied body, deformed hands, extra fingers, hand near lens, raised foot, lifted leg, mid-step, floating foot, barefoot, bare feet, deformed joints, kneeling, bending over, crouching, dark, blue cast, different room, bookshelf, refrigerator, text, watermark, letters, cartoon, illustration",
+    "denoise": 0.95
+   },
+   "voice": "assets/voices/woman-tight.wav",
+   "line": "碗底没上釉那圈蹭二十下，番茄一碰就开。下次带你看别的。",
+   "action": "She drags the blade around the rough ring at the bottom of the upturned bowl in ten quick strokes, then sets the bowl aside, lifts the knife and cuts the tomato in half in one clean stroke.",
+   "camera": "Camera arcs left around the counter and pushes in on the bowl, then follows the knife down to the cut tomato.",
+   "seed": 81210303
+  }
+ ],
+ "asset_status": "STALE-2026-12-03：旧资产（woman.png/kitchen-v2.png），新线已换 host-a + insight-kitchen，须重建 spec，禁止直接生产"
+}
