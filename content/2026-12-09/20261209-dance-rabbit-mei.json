@@ -1,0 +1,29 @@
+{
+ "slug": "20261209-dance-rabbit-mei",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "A cute fluffy cream-white 3D plush rabbit with a round head, one bent ear, black bead eyes, pink nose, no clothes, in a still sultry pose in a night city plaza: one paw on hip, shoulder dropped, chin slightly raised. Empty wet plaza with reflections, distant high-rise lights, fireworks in the sky, no people, no other animals. Static pose, no motion.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same static shot, exactly the same camera distance, framing and scale as the first image: the same cream-white 3D plush rabbit with one floppy ear, standing on the wet stone plaza with the same night skyline and fireworks. Now in the final pose: chin raised, one eye half-lidded with a smirk, hips pushed to one side, one short paw on the hip and the other short paw pointing diagonally down, tail lifted. The body is plush and chubby with short arms — arms must NOT be long or stretched. Both feet flat on the ground, full body visible. No text, no second animal, no human.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Slow and smooth rather than fast bouncing. The rabbit holds the sultry pose, then moves into slow hip circles with one paw on the hip. Roll the shoulders as the chin rises slightly. Hands glide along the body as the rabbit dips into a slow hip sway. A continuous body wave travels from chest to hips. It gives a slow glance over the shoulder at the camera with half-lidded eyes. It repeats a slow hip circle, then extends one paw diagonally downward while pushing the hip out, and ends looking back over the shoulder with half-lidded eyes and chin slightly raised. Camera slow push-in then gentle orbit, camera never stops moving.",
+   "camera": "slow push-in then gentle orbit, continuous, never static, camera never stops moving",
+   "seed": 86750001
+  }
+ ]
+}

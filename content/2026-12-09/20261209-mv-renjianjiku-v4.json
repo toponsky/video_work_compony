@@ -1,0 +1,191 @@
+{
+ "slug": "20261209-mv-renjianjiku-v4",
+ "type": "music",
+ "native_audio": true,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "note": "MV v4：11 段（s11+s12 合并为 12.08s）；9 个场景逐句对应；同一张绿幕人像贴图 → 同一人；首帧在 content/output/<slug>/stills/",
+ "shots": [
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s01.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s01.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "打卡机比闹钟还要准时",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869001,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s02.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s02.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "加班到月亮都下班告辞",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869002,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s03.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s03.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "房租吃掉一半的工资条",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869003,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s04.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s04.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "体检报告说我像年久失修",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869004,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s05.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s05.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "人间疾苦，先干为敬",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869005,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s06.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s06.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "睡不够的早晨继续硬撑",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869006,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s07.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s07.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "地铁挤成一张薄饼",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869007,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s08.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s08.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "还笑说这是城市风景",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869008,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s09.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s09.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "父母电话说别太拼命",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869009,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s10.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s10.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "我说刚吃完火锅很尽兴",
+   "dur": 7.79,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869010,
+   "silent": true
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261209-mv-renjianjiku-v4/stills/s11.png",
+    "char": "content/output/20261209-mv-renjianjiku-v4/stills/s11.png",
+    "prompt": "static eye-level full-body or chest-up shot of the same man singing, fixed camera",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle head movement only",
+   "native": false,
+   "line": "合租的灯凌晨还亮着 ／ 明天继续当个温柔的英雄",
+   "dur": 12.08,
+   "action": "He sings into the camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 869011,
+   "silent": true
+  }
+ ]
+}

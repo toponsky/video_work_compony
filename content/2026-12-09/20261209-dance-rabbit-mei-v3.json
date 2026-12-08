@@ -1,0 +1,29 @@
+{
+ "slug": "20261209-dance-rabbit-mei-v3",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Wide vertical night shot of a city plaza with tall lit skyscrapers, colourful fireworks high in the deep blue sky, wet stone paving reflecting neon. A small cream-white 3D plush rabbit with one floppy ear stands in the LOWER THIRD of the frame, its whole body only about 45 percent of the frame height, far below the fireworks, with a large empty sky area above its head. The rabbit stands upright with one paw on its hip, chin slightly raised, half-lidded eyes, facing the camera. Both feet on the ground, full body visible, exactly one rabbit, no people, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same wide vertical night shot, EXACTLY the same camera distance, framing and rabbit size as the first image (the rabbit stays small in the lower third, with the same large empty sky above its head). Same cream-white plush rabbit, one floppy ear, same night plaza with fireworks and neon reflections. Final pose: hips pushed to one side, one short paw on the hip, the other short paw raised and pointing diagonally outward, one eye half-lidded in a wink, a small smirk, tail lifted. Short chubby arms (never long or stretched), both feet flat on the ground, full body visible, exactly one rabbit, no people, no text.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Slow and smooth rather than fast bouncing. The rabbit holds the sultry pose, then moves into slow hip circles with one paw on the hip. Roll the shoulders as the chin rises slightly. Hands glide along the body as the rabbit dips into a slow hip sway. A continuous body wave travels from chest to hips. It gives a slow glance over the shoulder at the camera with half-lidded eyes. It repeats a slow hip circle, then extends one paw diagonally downward while pushing the hip out, and ends looking back over the shoulder with half-lidded eyes and chin slightly raised. Camera slow push-in then gentle orbit, camera never stops moving.",
+   "camera": "slow push-in then gentle orbit, continuous, never static, camera never stops moving",
+   "seed": 86750001
+  }
+ ]
+}
