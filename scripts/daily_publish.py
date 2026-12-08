@@ -3,6 +3,8 @@
 用法：python3 scripts/daily_publish.py --slot 1 [--queue content/queue/2026-11-25.json] [--dry]
       python3 scripts/daily_publish.py --precheck      # 17:50 只读预检，不发布
 出口码：0 正常 / 5 距上一条 <2h / 6 渠道或版本字段没落库 / 7 成片缺失且无备用（QUEUE_BROKEN）
+
+发布闸门：按 company/23-quality-gate.md 校验 qc.json（fails/human_checked/新旧）。
 """
 import argparse, json, os, subprocess, sys, datetime, time, urllib.request, urllib.error
 
@@ -97,6 +99,29 @@ def item_file_state(root, item):
 
 def _save_queue(qpath, q):
     json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _qc_gate(item):
+    """出片前强制看 QC 记录：qc.json 必须存在、fails 为空、有人工签核、且比成片新。"""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    slug = item.get("slug", "")
+    f = item.get("file") or ""
+    video = f if os.path.isabs(f) else os.path.join(root, f)
+    qc = os.path.join(root, "content", "output", slug, "qc.json")
+    if not os.path.exists(qc):
+        print(f"QC_MISSING {slug}：没有 qc.json（跑 scripts/strict_qc.py 并 --sign 签核）")
+        sys.exit(8)
+    info = json.load(open(qc, encoding="utf-8"))
+    if info.get("fails"):
+        print(f"QC_FAIL {slug}：" + "；".join(info["fails"][:3]))
+        sys.exit(8)
+    if not info.get("human_checked"):
+        print(f"QC_UNSIGNED {slug}：机检过了但没人眼签核（--sign + --human-ok 六项）")
+        sys.exit(8)
+    if os.path.exists(video) and os.path.getmtime(qc) < os.path.getmtime(video):
+        print(f"QC_STALE {slug}：qc.json 比成片旧（成片换过要重新审）")
+        sys.exit(8)
+    print(f"QC_OK {slug} 签核 {info['human_checked'].get('by')} @ {info['human_checked'].get('at')}")
 
 
 def pick_fallback(q, item, root):
@@ -261,6 +286,10 @@ def main():
         print(f"NO_ITEM slot={a.slot}"); return
     if item.get("status") == "published":
         print(f"ALREADY {item['slug']}"); return
+    # QC 闸门（2026-12-08 立）：没签核、机检 FAIL、或 QC 记录比成片旧，一律不发。
+    # 背景：12-07 夜间班自己出片自己判合格，变脸/黑尾/12 段同一机位全放过。
+    _qc_gate(item)
+
     if item.get("status") == "failed":
         print(f"PREV_FAILED {item['slug']}（等人工处理）"); return
     # MV 停线硬闸：停线期间不许任何 slug 以 mv 开头的条目占用发布槽

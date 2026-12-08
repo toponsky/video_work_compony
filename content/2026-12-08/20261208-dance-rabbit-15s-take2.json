@@ -1,0 +1,31 @@
+{
+ "slug": "20261208-dance-rabbit-15s-take2",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "A cream-white 3D plush rabbit with a round head, short arms and short legs, one floppy ear, black bean eyes, pink nose, no clothes, standing in a still confident pose with both hands on hips, chest puffed out, chin slightly raised. Night city plaza, distant high-rise buildings with lit windows, wet ground reflecting colorful lights, fireworks in the night sky. Static full body shot, eye-level, single rabbit, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime"
+   },
+   "end_prompt": "Same camera angle and composition. A cream-white 3D plush rabbit with a round head, short arms and short legs, one floppy ear, black bean eyes, pink nose, no clothes, frozen in a confident ending pose: one short arm pointing diagonally downward, one leg extended outward with toe pointing, tail raised, chin up, confident smile. Night city plaza, distant high-rise buildings with lit windows, wet ground reflecting colorful lights, fireworks in the night sky. Static full body shot, eye-level, single rabbit, no text, no watermark.",
+   "native": false,
+   "line": "",
+   "dur": 14.9,
+   "action": "The rabbit keeps dancing non-stop for the whole 15 seconds: bounce on both feet, throw short arms up and down, shimmy shoulders, twist hips left and right, hop forward twice, swing arms side to side, kick left leg out, kick right leg out, spin a half turn with arms spread, wiggle tail, step side to side, body wave, roll shoulders, bounce low, jump once, spin the other half turn, stomp in place, then point one arm diagonally downward and strike a confident pose. Camera: slow continuous push-in then a gentle orbit to the right and back; the camera never stops moving. No pauses between moves, one continuous dance.",
+   "camera": "slow push-in from full body to chest-up, then a gentle orbit to the right and back, continuous, never static",
+   "seed": 86740001,
+   "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: A 15-second continuous single-shot video. Fixed camera, eye-level, full-body view, no cuts, no zoom, no pan, no handheld shake. The entire duration locks the same night city plaza setting. Lower half of frame is wet dark stone pavement reflecting long pink, cyan, blue, and orange neon bars. Behind and beside the character are high-rise buildings with dense lit windows. Deep navy night sky. For the full 15 seconds, colorful fireworks keep bursting continuously in the sky. Not daytime, not dusk, no gray dry stone, no trees, no street lamps, no roads, no cars, no bicycles, no pedestrians, no second person, no second animal.\n\nThe character matches <Picture 1> exactly for the full 15 seconds: a cream-white 3D plush rabbit with oversized head, two long ears (left ear upright, right ear floppy), black bead eyes with small white catchlights, pink small nose, closed smiling mouth, short arms, short legs, no clothes. No buck teeth, no amber eyes, no yellowing fur, no face swap, no extra arm, no missing feet.\n\nAt 00:00.000 start in the locked night plaza. At 00:00.200 both feet bounce. At 00:01.000 short arms raise and wave. At 00:02.000 shoulders shake. At 00:03.000 hips twist left and right. At 00:04.000 hop forward twice. At 00:05.200 arms swing side to side. At 00:06.200 kick left leg. At 00:07.200 kick right leg. At 00:08.200 open arms and turn half a circle. At 00:09.200 wiggle tail. At 00:10.200 step left and right. At 00:11.200 body wave. At 00:12.000 shrug. At 00:12.800 low crouch bounce. At 00:13.400 stomp both feet and hop in place twice. At 00:14.000 clap both short hands overhead and spin a quarter turn. At 00:14.550 land into the final pose: one short arm points out to the side, one leg extends outward with toes pointed, chin up, confident smile. The final pose matches <Picture 2>. The rabbit keeps bouncing on the spot with ears flopping and tail wiggling until the very last frame, never holding still. Motion is continuous between all actions with no pause, never standing still. No text, no subtitles, no watermark, no speech, no mouthing words.\n\noverall_soundscape: Continuous distant firework bursts with soft booms and crackle. Faint open-air city plaza air tone. No dialogue, no speech, no vocal sounds.\n\nnon_diegetic_music: none."
+  }
+ ],
+ "note": "2026-12-08 10:45 attempt3：attempt2 场景/角色已锁住（motion 7.8，背景不再漂）但结尾 13.3–14.9 秒定格约 1.5 秒（每 0.5 秒窗口动作 0.79/0.50/0.50）。只改一个变量：h3_prompt 结尾时间锚（把定格拉到 14.55，13.4 起改成跳跃/拍手/转圈，明写「一直弹跳直到最后一帧，不许定住」）。首尾帧、seed、步数不变。"
+}

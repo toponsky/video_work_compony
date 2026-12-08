@@ -249,3 +249,39 @@ python3 scripts/strict_qc.py --spec <spec.json> --video content/output/<slug>/fi
 6. **AI 生成角标**在左下、不被裁掉
 
 **重做上限**：同一条片最多重做 3 次；3 次仍不过 → 停手，写清卡在哪一项，报 Owner，**不许硬发**。
+
+---
+
+# 12-08 10:20 追加 · 《不答应我就跳》v3（Owner 判 v2 不合格后重做）
+
+**Owner 判定（12-08 08:20）**：v2 三个问题——①女主是近景静态、无运镜 ②男主声音没有苦情搞笑 ③第 2 秒男主说话但画面停在女主静态帧（声画不对位）。
+
+**v3 已做到哪一步**：
+
+| 项 | 状态 |
+|---|---|
+| spec | `content/2026-12-08/20261208-c07-cliff-jia-v3.json`，**3 镜 × 5 秒**，`check_spec` PASS |
+| 三种提示词 | 分开写；每镜都有 `h3_prompt`（官方三字段 + 时间锚 + (S1)(S2) + 声线写死） |
+| 静帧 6 张 | `content/output/20261208-c07-cliff-jia-v3/stills/`，**已过 G0 并 `--sign 开发部`** |
+| 渲染 | ❌ **没跑成**：12-08 10:00–10:20 卡被另一会话（`/tmp/run_tela_locked.py`）长期占用，tela 等待超时放弃 |
+
+**今晚要做的（一条命令）**：
+
+```bash
+python3 scripts/tela_shot.py --spec content/2026-12-08/20261208-c07-cliff-jia-v3.json \
+  --shots 1,2,3 --steps 25 --out-dir content/output/20261208-c07-cliff-jia-v3
+python3 scripts/make_bgm.py --tags "tense strings turning comic, playful pizzicato, comedic timing, no drums" \
+  --seconds 16 --bpm 110 --out content/output/20261208-c07-cliff-jia-v3/bgm.wav
+python3 scripts/tela_assemble.py --spec content/2026-12-08/20261208-c07-cliff-jia-v3.json \
+  --clips content/output/20261208-c07-cliff-jia-v3/clips \
+  --bgm content/output/20261208-c07-cliff-jia-v3/bgm.wav --no-subs --no-hook \
+  --out content/output/20261208-c07-cliff-jia-v3/final.mp4
+python3 scripts/strict_qc.py --spec content/2026-12-08/20261208-c07-cliff-jia-v3.json \
+  --video content/output/20261208-c07-cliff-jia-v3/final.mp4 \
+  --out content/output/20261208-c07-cliff-jia-v3/qc.json \
+  --sign 开发部 --human-ok same_person,background,props,joke,subs,badge
+```
+
+**验收要点**：三镜都有运镜（dolly in / truck right / push in）；每镜人都在动；男主声线是「疲惫、可怜巴巴、带哭腔」；**没有一镜是静止帧 + 嘴型**。
+
+**排位**：出完进 `content/queue/2026-12-09.json` 的 09:00（12-08 09:00 已放弃，空档）。

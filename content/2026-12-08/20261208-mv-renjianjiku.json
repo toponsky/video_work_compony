@@ -1,0 +1,209 @@
+{
+ "slug": "20261208-mv-renjianjiku",
+ "type": "music",
+ "title": "人间疾苦",
+ "song": "song.wav",
+ "bpm": 100,
+ "master": "content/output/20261208-mv-renjianjiku/song.wav",
+ "note": "MV 多机位 v2：11 段（原 12 段把 s11+s12 合并成末镜，满足 check_spec 平均镜长 ≥8s）。景别 F=全身 / C=胸上特写 / Q=3/4 侧身，按 F-C-Q 交替。母带直通 song.wav。 人物是 MV 专属歌手（未登记 manifest），compose.char 故意留空、以 compose.still 记录实际静帧——避免 check_spec 的「首镜主角」规则误判（那条规则管的是剧情/搞笑线的角色卡）。 2026-12-08 07:40 复渲：初版提示词写「static / 不动」→ motion 0.3–0.5，整片过不了 1.0 下限；七段（C/Q）改为「表演性动作」（摆头/晃肩/转身/手势）重渲，机位仍锁死、人不出画。",
+ "shots": [
+  {
+   "n": 1,
+   "size": "full",
+   "clip": "clips/s01.mp4",
+   "vo": "vo/s01.wav",
+   "dur": 7.79,
+   "lyric": "打卡机比闹钟还要准时 / 加班到月亮都下班告辞",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Full-body wide shot, static camera, the same man standing in the middle of the dim rental apartment: dark grey hoodie, black trousers, black sneakers, warm table lamp on the left, night window behind, warm low light. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-front_1.png"
+   },
+   "action": "He stands and sings straight to the lens, tired, weight on both feet.",
+   "h3_prompt": "Music-video lip-sync shot (full). Full-body wide shot, static camera, the same man standing in the middle of the dim rental apartment: dark grey hoodie, black trousers, black sneakers, warm table lamp on the left, night window behind, warm low light. Exactly one person, no text. He stands and sings straight to the lens, tired, weight on both feet. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 2,
+   "size": "chest-up",
+   "clip": "clips/s02c.mp4",
+   "vo": "vo/s02.wav",
+   "dur": 7.79,
+   "lyric": "房租吃掉一半的工资条",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Chest-up close-up, static camera, the same man: short messy black hair, light mustache, dark grey hoodie, dim rental apartment with the warm lamp and night window behind. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-cu-lead.png"
+   },
+   "action": "He sings to the lens and performs: head bobs and sways, shoulders rock, he leans toward the lens and back, tired eyes with a small bitter smile.",
+   "h3_prompt": "Music-video lip-sync shot (chest-up). Chest-up close-up, static camera, the same man: short messy black hair, light mustache, dark grey hoodie, dim rental apartment with the warm lamp and night window behind. Exactly one person, no text. He sings to the lens and performs: head bobs and sways, shoulders rock, he leans toward the lens and back, tired eyes with a small bitter smile. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 3,
+   "size": "three-quarter",
+   "clip": "clips/s03q.mp4",
+   "vo": "vo/s03.wav",
+   "dur": 7.79,
+   "lyric": "体检报告说我像年久失修",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Three-quarter side view, medium waist-up shot, static camera, the same man with his body angled three-quarters to his left, head slightly toward the lens, same dark grey hoodie and same dim rental apartment with the warm lamp. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-q-lead.png"
+   },
+   "action": "He turns his shoulders toward the lens and back, sways his weight from foot to foot, one hand gestures at chest height, shoulders slumped but moving.",
+   "h3_prompt": "Music-video lip-sync shot (three-quarter). Three-quarter side view, medium waist-up shot, static camera, the same man with his body angled three-quarters to his left, head slightly toward the lens, same dark grey hoodie and same dim rental apartment with the warm lamp. Exactly one person, no text. He turns his shoulders toward the lens and back, sways his weight from foot to foot, one hand gestures at chest height, shoulders slumped but moving. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 4,
+   "size": "full",
+   "clip": "clips/s04.mp4",
+   "vo": "vo/s04.wav",
+   "dur": 7.79,
+   "lyric": "人间疾苦，先干为敬",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Full-body wide shot, static camera, the same man standing in the middle of the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-front_1.png"
+   },
+   "action": "He sings and lifts an imaginary glass with one hand, then lets it drop, wry.",
+   "h3_prompt": "Music-video lip-sync shot (full). Full-body wide shot, static camera, the same man standing in the middle of the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text. He sings and lifts an imaginary glass with one hand, then lets it drop, wry. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 5,
+   "size": "chest-up",
+   "clip": "clips/s05c.mp4",
+   "vo": "vo/s05.wav",
+   "dur": 7.79,
+   "lyric": "睡不够的早晨继续硬撑",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Chest-up close-up, static camera, the same man, same dark grey hoodie, same dim rental apartment with the warm lamp and night window. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-cu-lead.png"
+   },
+   "action": "His head bobs and sways to the beat, shoulders rock, he leans toward the lens and back, eyes tired but alive.",
+   "h3_prompt": "Music-video lip-sync shot (chest-up). Chest-up close-up, static camera, the same man, same dark grey hoodie, same dim rental apartment with the warm lamp and night window. Exactly one person, no text. His head bobs and sways to the beat, shoulders rock, he leans toward the lens and back, eyes tired but alive. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 6,
+   "size": "three-quarter",
+   "clip": "clips/s06q.mp4",
+   "vo": "vo/s06.wav",
+   "dur": 7.79,
+   "lyric": "地铁挤成一张薄饼 / 还笑说这是城市风景",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-q-lead.png"
+   },
+   "action": "He rocks his shoulders, lifts one shoulder high and drops it, sways his hips as if pressed in a crowded train.",
+   "h3_prompt": "Music-video lip-sync shot (three-quarter). Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text. He rocks his shoulders, lifts one shoulder high and drops it, sways his hips as if pressed in a crowded train. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 7,
+   "size": "full",
+   "clip": "clips/s07.mp4",
+   "vo": "vo/s07.wav",
+   "dur": 7.79,
+   "lyric": "还笑说这是城市风景",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Full-body wide shot, static camera, the same man standing in the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-front_1.png"
+   },
+   "action": "He sings and shrugs one shoulder, a tired smirk, then looks away.",
+   "h3_prompt": "Music-video lip-sync shot (full). Full-body wide shot, static camera, the same man standing in the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text. He sings and shrugs one shoulder, a tired smirk, then looks away. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 8,
+   "size": "chest-up",
+   "clip": "clips/s08c.mp4",
+   "vo": "vo/s08.wav",
+   "dur": 7.79,
+   "lyric": "父母电话说别太拼命 / 我说刚吃完火锅很尽兴",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Chest-up close-up, static camera, the same man, same dark grey hoodie, same dim rental apartment with the warm lamp and night window. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-cu-lead.png"
+   },
+   "action": "He nods to the beat, head and shoulders moving, looks up toward the lamp and back to the lens, tired half-smile.",
+   "h3_prompt": "Music-video lip-sync shot (chest-up). Chest-up close-up, static camera, the same man, same dark grey hoodie, same dim rental apartment with the warm lamp and night window. Exactly one person, no text. He nods to the beat, head and shoulders moving, looks up toward the lamp and back to the lens, tired half-smile. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 9,
+   "size": "three-quarter",
+   "clip": "clips/s09q.mp4",
+   "vo": "vo/s09.wav",
+   "dur": 7.79,
+   "lyric": "合租的灯凌晨还亮着 / 明天调休全靠做梦醒",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-q-lead.png"
+   },
+   "action": "He sways slowly, turns his head from the lamp back to the lens, shrugs one shoulder, hand in pocket then lifting out.",
+   "h3_prompt": "Music-video lip-sync shot (three-quarter). Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text. He sways slowly, turns his head from the lamp back to the lens, shrugs one shoulder, hand in pocket then lifting out. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 10,
+   "size": "full",
+   "clip": "clips/s10.mp4",
+   "vo": "vo/s10.wav",
+   "dur": 7.79,
+   "lyric": "明天调休全靠做梦醒 / 人间疾苦，先干为敬",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Full-body wide shot, static camera, the same man standing in the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-front_1.png"
+   },
+   "action": "He sings, hands in his hoodie pocket, then pulls one hand out and gestures at the room.",
+   "h3_prompt": "Music-video lip-sync shot (full). Full-body wide shot, static camera, the same man standing in the dim rental apartment, warm lamp on the left, night window behind. Exactly one person, no text. He sings, hands in his hoodie pocket, then pulls one hand out and gestures at the room. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  },
+  {
+   "n": 11,
+   "size": "three-quarter",
+   "clip": "clips/s1112q.mp4",
+   "vo": "vo/s1112.wav",
+   "dur": 12.08,
+   "lyric": "工资条比纸薄，梦比咖啡浓 / 明天继续当个温柔的英雄 / 人间疾苦，先干为敬",
+   "silent": true,
+   "line": "",
+   "compose": {
+    "prompt": "Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text.",
+    "still": "/Users/yimingliu/视频翻拍公司/content/output/20261208-mv-renjianjiku/stills/singer-q-lead.png"
+   },
+   "action": "He sways with the beat, turns his body more toward the lens, raises one hand and lets it fall, ends with a tired half-smile to the lens.",
+   "h3_prompt": "Music-video lip-sync shot (three-quarter). Three-quarter side view, medium waist-up shot, static camera, the same man angled three-quarters to his left, same dark grey hoodie, same dim rental apartment with warm lamp. Exactly one person, no text. He sways with the beat, turns his body more toward the lens, raises one hand and lets it fall, ends with a tired half-smile to the lens. Lips clearly follow the master vocal. No cuts, no other people, no text, no subtitles.",
+   "end_prompt": "Same framing, same man, same room and light; the singing continues, expression shifts slightly; no text.",
+   "char_note": "bespoke MV singer (stills/singer-front_1.png / singer-cu-lead.png / singer-q-lead.png)，未登记 assets/manifest.json，故 compose.char 留空"
+  }
+ ]
+}

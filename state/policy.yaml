@@ -1,4 +1,4 @@
-version: 2026-12-07T15:57
+version: 2026-12-08T16:20
 updated_by: CFO
 lines:
   搞笑:
@@ -7,7 +7,7 @@ lines:
   MV:
     status: active
     cadence: daily
-    note: 每天 1 条，ACE-Step 本地歌 + H3 画面
+    note: 每天 1 条（Owner 2026-12-08 确认，不再讨论降频）
   生活真相:
     status: active
     cadence: auxiliary
@@ -17,7 +17,7 @@ lines:
     note: Owner 2026-12-06 删除
   婆媳:
     status: disabled
-    note: Owner 2026-12-06 删除
+    note: 禁止恢复：有播放无互动（15k 播放 / 0 赞 0 转），Owner 2026-12-08
 production:
   windows_start: '23:30'
   gpu: fifo
@@ -38,6 +38,7 @@ budget:
   exclude:
   - power
   - network
+  confirmed_by_owner: '2026-12-08'
 providers:
   volc:
     enabled: false

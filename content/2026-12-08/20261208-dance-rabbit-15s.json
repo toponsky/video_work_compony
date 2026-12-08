@@ -21,9 +21,10 @@
    "native": false,
    "line": "",
    "dur": 5,
-   "action": "From both hands on hips, puff out chest, lift chin, then smoothly raise one stubby arm upward to point at the sky and hold the pose.",
+   "action": "It dances: at 00:00.200 it plants both stubby hands on its hips and puffs out its chest; at 00:01.400 it sways its hips to the left; at 00:02.800 it sways to the right, chin up, wobbling with tiny shuffling steps; it keeps swinging its hips side to side until the end. No people, no text.",
    "camera": "static eye-level full body",
-   "seed": 86730001
+   "seed": 86730001,
+   "h3_prompt": "integrated_multimodal_description: 5-second wide static shot of a tiny cream-white fluffy 3D plush rabbit standing alone in the middle of a huge night city plaza. Wet reflective stone pavement, tall lit skyscrapers behind it, colorful fireworks bursting in the dark sky overhead. The rabbit is small in frame, about one quarter of the frame height, full body visible, both feet on the ground, one floppy ear, black bean eyes, pink nose, no clothes, no other creature. It dances: at 00:00.200 it plants both stubby hands on its hips and puffs out its chest; at 00:01.400 it sways its hips to the left; at 00:02.800 it sways to the right, chin up, wobbling with tiny shuffling steps; it keeps swinging its hips side to side until the end. No people, no text.\noverall_soundscape: distant night city ambience, far-away firework crackle, soft wet-pavement footsteps.\nnon_diegetic_music: none."
   },
   {
    "compose": {
@@ -36,9 +37,10 @@
    "native": false,
    "line": "",
    "dur": 5,
-   "action": "From one arm raised and the other hand on hip, swing both arms wide, push hips out to the left, bend the torso into an S-curve, then freeze.",
+   "action": "It dances: at 00:00.200 it throws both stubby arms wide; at 00:01.300 it pushes its hips out to the left and bends its body into an S-curve; at 00:02.600 it swings its hips to the right and does a small half spin, ears flopping; it keeps swinging until the end. No people, no text.",
    "camera": "static eye-level full body",
-   "seed": 86730002
+   "seed": 86730002,
+   "h3_prompt": "integrated_multimodal_description: 5-second wide static shot of a tiny cream-white fluffy 3D plush rabbit standing alone in the middle of a huge night city plaza. Wet reflective stone pavement, tall lit skyscrapers behind it, colorful fireworks bursting in the dark sky overhead. The rabbit is small in frame, about one quarter of the frame height, full body visible, both feet on the ground, one floppy ear, black bean eyes, pink nose, no clothes, no other creature. It dances: at 00:00.200 it throws both stubby arms wide; at 00:01.300 it pushes its hips out to the left and bends its body into an S-curve; at 00:02.600 it swings its hips to the right and does a small half spin, ears flopping; it keeps swinging until the end. No people, no text.\noverall_soundscape: distant night city ambience, far-away firework crackle, soft wet-pavement footsteps.\nnon_diegetic_music: none."
   },
   {
    "compose": {
@@ -51,9 +53,10 @@
    "native": false,
    "line": "",
    "dur": 5,
-   "action": "From both arms spread wide and hips pushed out, sweep one arm diagonally downward, extend one leg out to tap the toe on the ground, lift the tail, and strike a confident final freeze.",
+   "action": "It dances: at 00:00.200 it points one stubby arm diagonally down; at 00:01.300 it taps one foot out to the side on the wet pavement; at 00:02.600 it lifts its chin, pops its hip, wiggles its little tail and freezes confidently while fireworks keep bursting. No people, no text.",
    "camera": "static eye-level full body",
-   "seed": 86730003
+   "seed": 86730003,
+   "h3_prompt": "integrated_multimodal_description: 5-second wide static shot of a tiny cream-white fluffy 3D plush rabbit standing alone in the middle of a huge night city plaza. Wet reflective stone pavement, tall lit skyscrapers behind it, colorful fireworks bursting in the dark sky overhead. The rabbit is small in frame, about one quarter of the frame height, full body visible, both feet on the ground, one floppy ear, black bean eyes, pink nose, no clothes, no other creature. It dances: at 00:00.200 it points one stubby arm diagonally down; at 00:01.300 it taps one foot out to the side on the wet pavement; at 00:02.600 it lifts its chin, pops its hip, wiggles its little tail and freezes confidently while fireworks keep bursting. No people, no text.\noverall_soundscape: distant night city ambience, far-away firework crackle, soft wet-pavement footsteps.\nnon_diegetic_music: none."
   }
  ]
 }

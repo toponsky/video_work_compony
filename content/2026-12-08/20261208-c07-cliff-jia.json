@@ -17,7 +17,7 @@
     "prompt": "Vertical cinematic close-up of a young woman with black high ponytail and light blue zip-up hoodie, tears welling in her eyes, standing at grassy cliff edge at golden hour, warm backlight rim light, golden haze, comedic over-earnest micro-expression, static locked-off, no other person, no text.",
     "neg": "two people in frame, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, cartoon"
    },
-   "end_prompt": "Same locked-off vertical close-up, same composition, her lips slightly parted mid-whisper as if saying '嫁', eyes reluctant and glistening, golden backlight unchanged, comedic beat.",
+   "end_prompt": "Same static close-up, same framing, same face and identity as the reference image (image2): the same young woman with black high ponytail and pale blue hoodie, at the same sunset clifftop with grass and hazy hills. Now she has just whispered one word: tears are sliding down her cheeks, her mouth is slightly open, chin trembling, eyes looking straight into the lens. Same warm backlight and rim light, same camera height. Exactly one person, no text, no watermark.",
    "native": true,
    "line": "最后问你一遍，愿不愿意嫁给我。不答应，我今天就冲下去。……嫁。",
    "dur": 10.0,
@@ -38,11 +38,11 @@
    "native": true,
    "line": "哎——！我的马！不是驾，是嫁！",
    "dur": 5.0,
-   "action": "The white horse rears and paws the air, then bolts forward in two hard strides and launches off the cliff edge; the man grips the reins, leans back and yells.",
+   "action": "The white horse rears and paws the air, then bolts forward in two hard strides and launches off the cliff edge; the man grips the reins, leans back and yells; the shot holds on them suspended in mid-air, no fade to black.",
    "camera": "static medium shot, locked-off",
    "seed": 86680002,
    "soundscape": "horse neigh, rapid hoofbeats, his startled yell '哎——！', comedic suspense then playful pizzicato.",
-   "h3_prompt": "integrated_multimodal_description: 5-second medium shot of a black-suited, slightly heavyset middle-aged man riding a white horse at a cliff edge at sunset. At 00:00.200 the horse suddenly rears up and paws the air, mane and tail whipping, loose grass and dust spraying from its hooves. At 00:00.900, S2, the man, shouts in terror, voice cracking, very fast: <d>[Chinese] 哎——！我的马！</d> At 00:01.400 the horse bolts forward in two hard pounding strides and launches off the cliff edge; by 00:02.600 both front hooves are out over empty air and the horse's body tilts down over the drop, the man still seated in the saddle leaning back with the reins. At 00:02.900, S2, the man, shouts in exasperation, fast: <d>[Chinese] 不是驾，是嫁！</d> After 00:04.200 the frame holds only the cliff edge and empty sky; no further dialogue.\noverall_soundscape: loud horse neigh, hooves stamping and scraping soil, wind rushing from far to near, clothing flutter and saddle leather creak, then a fading falling sound and echo.\nnon_diegetic_music: none."
+   "h3_prompt": "integrated_multimodal_description: 5-second medium shot of a black-suited, slightly heavyset middle-aged man riding a white horse at a cliff edge at sunset. At 00:00.200 the horse suddenly rears up and paws the air, mane and tail whipping, loose grass and dust spraying from its hooves. At 00:00.900, S2, the man, shouts in terror, voice cracking, very fast: <d>[Chinese] 哎——！我的马！</d> At 00:01.500 the horse bolts forward in two hard pounding strides and launches off the cliff edge; by 00:02.600 both front hooves are out over empty air and the horse's body tilts down over the drop, the man still seated in the saddle leaning back with the reins. At 00:02.900, S2, the man, shouts in exasperation, fast: <d>[Chinese] 不是驾，是嫁！</d> From 00:03.600 to the end the camera stays locked on the horse and rider suspended in mid-air against the sunset sky, silhouetted, no fall, no fade to black, no black frame; no further dialogue.\noverall_soundscape: loud horse neigh, hooves stamping and scraping soil, wind rushing from far to near, clothing flutter and saddle leather creak, then a comic hollow whoosh.\nnon_diegetic_music: none."
   }
  ],
  "reveal_kind": "homophone"

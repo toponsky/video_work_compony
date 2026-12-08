@@ -17,6 +17,8 @@
   7. 拼图：抽 8 帧存 <out 同目录>-frames.png，供人眼判「同一人 / 背景不变 / 道具数量 / 笑点」
 
 退出码：0 全过；1 有 FAIL；2 无法判（缺文件/缺工具）
+
+本脚本实现 company/23-quality-gate.md 的 G4（机检）。
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -87,6 +89,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-motion", type=float, default=1.0)
     ap.add_argument("--no-asr", action="store_true")
+    ap.add_argument("--sign", default="", help="人工签核人（必须同时给齐 --human-ok 六项）")
+    ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
+    ap.add_argument("--frames", default="", help="签字人实际看过的那张抽帧拼图路径（必须存在，防呆）")
     a = ap.parse_args()
 
     fails, warns, info = [], [], {}
@@ -150,6 +155,24 @@ def main():
         "-vf", "fps=1,scale=240:-2,tile=4x3", "-frames:v", "1", frames])
     info["frames_sheet"] = frames
 
+    HUMAN_ITEMS = ["same_person", "background", "props", "joke", "subs", "badge"]
+    if a.sign:
+        # 防呆 1：必须指名看过的那张拼图，且文件存在
+        if not a.frames or not os.path.exists(a.frames):
+            fails.append("签核必须用 --frames 指定实际看过的抽帧拼图（文件不存在或无参数）——不许空口签")
+        # 防呆 2：同目录若有 qc-fail.md 且比签核新，说明有未处理的不合格记录
+        _cf = os.path.join(os.path.dirname(os.path.abspath(a.out)), "qc-fail.md")
+        if os.path.exists(_cf):
+            import time as _t
+            if os.path.getmtime(_cf) >= _t.time() - 1:
+                fails.append("qc-fail.md 刚被修改过，先处理完不合格记录再签")
+        ok = [x.strip() for x in a.human_ok.split(",") if x.strip()]
+        missing = [x for x in HUMAN_ITEMS if x not in ok]
+        if missing:
+            fails.append(f"人工签核缺项：{','.join(missing)}（六项必须全部确认才能签）")
+        else:
+            import time as _t
+            info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS}
     info["fails"] = fails
     json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

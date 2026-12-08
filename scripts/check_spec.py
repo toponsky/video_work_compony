@@ -127,8 +127,8 @@ def main():
     if _typ0 == "dance":
         _errs = []
         _shots = spec.get("shots") or []
-        if len(_shots) < 2:
-            _errs.append("dance 线至少 2 镜（每镜 5–15 秒）")
+        if len(_shots) < 1:
+            _errs.append("dance 线至少 1 镜（每镜 5–15 秒）")
         for _i, _s in enumerate(_shots, 1):
             _c = _s.get("compose") or {}
             _scene = _c.get("scene", "")
@@ -145,7 +145,13 @@ def main():
                 _errs.append(f"s{_i}: 缺 action（动作）")
             _d = float(_s.get("dur") or 0)
             if not (5.0 <= _d <= 15.0):
-                _errs.append(f"s{_i}: dur={_d} 越界（dance 线 5–15 秒）")
+                _errs.append(f"s{_i}: dur={_d} 越界（dance 线单镜 5–15 秒；要 16–20 秒就拆 2 镜）")
+            # 2026-12-08 Owner：表演要妩媚，傻蹦不合格
+            _act = (_s.get("action") or "").lower()
+            _SEDUCTIVE = ("hip", "body wave", "shoulder", "glance", "lean", "smooth", "shimmy", "sway")
+            if _act and not any(w in _act for w in _SEDUCTIVE):
+                _errs.append(f"s{_i}: 动作里没有妩媚要素（hip / body wave / shoulder / glance / lean / smooth / shimmy / sway）——"
+                             "Owner 2026-12-08：傻蹦乱跳不算妩媚，判不合格")
         if _errs:
             print("阻塞：")
             for _e in _errs:
@@ -226,7 +232,7 @@ def main():
     # 8. 首镜必须「主角正面 + 当面质问」（2026-12-01 复盘 / next-plan 第 1 条）
     #    证据：两条爆款首镜都是「儿媳正面 + 一句当面质问 + 手上一个具体物」，
     #    3 秒 69.7 / 71.0；我们三条首镜是「对方独白施压」，3 秒 53.1–53.9。
-    LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead"}  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
+    LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead", "drama-horseman"}  # 2026-12-08 增补：崖边谐音梗线的男主就是主角  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
     if shots:
         c0 = (shots[0].get("compose", {}) or {}).get("char", "")
         c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])

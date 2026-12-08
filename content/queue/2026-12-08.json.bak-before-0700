@@ -1,0 +1,60 @@
+{
+ "day": "2026-12-08",
+ "platform": "sph",
+ "note": "12-08 排期（Owner 23:09 定）：09:00 cliff / 12:30 dance / 21:00 MV。三条都在 12-07 夜间生产，出片后把 status 改 ready。18:00 留空。",
+ "reserved": [
+  {
+   "slot": 1,
+   "at": "09:00",
+   "line": "搞笑",
+   "note": "《不答应我就跳》"
+  },
+  {
+   "slot": 2,
+   "at": "12:30",
+   "line": "动物舞",
+   "note": "《它跳得够妖娆》"
+  },
+  {
+   "slot": 4,
+   "at": "21:00",
+   "line": "MV",
+   "note": "《人间疾苦》"
+  }
+ ],
+ "items": [
+  {
+   "slug": "20261208-c07-cliff-jia",
+   "file": "content/output/20261208-c07-cliff-jia/final.mp4",
+   "title": "不答应我就跳",
+   "desc": "崖边求婚，他说不答应就跳下去。她含着泪说了一个字——马听成了另一个字。本视频由 AI 生成。#谐音梗 #搞笑 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 1,
+   "note": "15.29s / 1080×1920；2 镜（10.13s 女含泪特写 + 5.17s 黑西装男骑白马扬蹄冲崖）；无字幕无钩子，只留左下「AI 生成」；马前蹄越过崖沿即硬切黑（12.75s 起黑 2.5s，台词在黑里落地，全片无坠落）；tela 25 步首尾帧；镜2 重出 1 次（v1 motion 1.5 不合格 → v2 加扬蹄/冲步，可见动作段 4.6 达动作档）；BGM ACE-Step（悬疑转滑稽 110bpm）+ 马嘶/风声 + whoosh/impact；峰值 −1.5dB、LUFS −12.7；whisper 逐镜：镜1 0.708 / 镜2 0.824（「嫁」被听成「驾」为同音字预期）；strict_qc PASS",
+   "qc": "content/output/20261208-c07-cliff-jia/qc.md"
+  },
+  {
+   "slug": "20261208-dance-rabbit-15s",
+   "file": "content/output/20261208-dance-rabbit-15s/final.mp4",
+   "title": "它跳得够妖娆",
+   "desc": "广场烟花下，一只小兔子扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 2,
+   "note": "15.5s / 1080×1920 / 3 镜 × 5.17s；兔子按 Owner 口径缩到画面高 1/4（抠像重贴回同一张广场背景，见 qc.md 的方法说明）；顶部文案字幕「我跳得够妖娆吧」+ 左下「AI 生成」；音轨用参考片原声（-1.5dB 起，loudnorm 到 −14 LUFS，峰值 −5.2dB）；tela 仅首帧驱动（三镜 pose 由提示词跳，未锁尾帧）；motion 3.3（低于动作档 4.0，见 qc.md 说明）",
+   "qc": "content/output/20261208-dance-rabbit-15s/qc.md"
+  },
+  {
+   "slug": "20261208-mv-renjianjiku",
+   "file": "content/output/20261208-mv-renjianjiku/final.mp4",
+   "title": "人间疾苦",
+   "desc": "打卡机比闹钟还准时，房租吃掉一半工资条，体检报告说我像年久失修。原创 AI 歌曲《人间疾苦》，唱给每一个还在硬撑的人。本视频由 AI 生成。#原创音乐 #打工人 #人间疾苦 #AI音乐",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 4,
+   "note": "90.5s / 1080×1920；12 段 H3 音频驱动（同一歌手：灰卫衣疲惫中年男、出租屋夜灯），母带直通 song.wav（不用 H3 重生音轨）；歌词字幕按 whisper 词级时间轴 + 原歌词 22 行，宋体描边；左下「AI 生成」；峰值 −2.2dB（≤−1）、−14.3 LUFS",
+   "qc": "content/output/20261208-mv-renjianjiku/qc.md"
+  }
+ ]
+}

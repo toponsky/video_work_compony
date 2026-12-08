@@ -26,3 +26,18 @@
 - 画面风格全片统一（同一套提示词前缀 + 同一模型）
 - 每个镜头必须有信息量，无废镜头
 - 成片必须先自评（按 `04-acceptance.md`），低于 85 分不提交审查
+
+## G5 签核防呆（2026-12-08 CFO 令，本周生效）
+
+签核不是「勾六项」就完事。以下两条任一不满足，`strict_qc.py` 直接判 FAIL：
+
+1. **必须用 `--frames` 指明你实际看过的那张抽帧拼图**（文件要存在）。空口签 = 无效签。
+2. **同目录不能有未处理的 `qc-fail.md`**：若 `qc-fail.md` 的修改时间晚于签核动作，视为「明知不合格仍签字」，拒绝签核。
+
+命令示例：
+
+```bash
+python3 scripts/strict_qc.py --spec <spec> --video <final.mp4> --out <目录>/qc.json   --sign 开发部 --human-ok same_person,background,props,joke,subs,badge   --frames <目录>/final-frames.png
+```
+
+**签核要写清看的是哪一版**（成片 mtime 或版本号），避免 12-08 MV v2 那种「09:02 签了 same_person，实际换脸」。

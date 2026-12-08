@@ -28,11 +28,34 @@
    "file": "content/output/20261208-c07-cliff-jia/final.mp4",
    "title": "不答应我就跳",
    "desc": "崖边求婚，他说不答应就跳下去。她含着泪说了一个字——马听成了另一个字。本视频由 AI 生成。#谐音梗 #搞笑 #反转 #AI生成",
-   "status": "ready",
+   "status": "rejected",
    "platform": "sph",
-   "slot": 1,
-   "note": "15.29s / 1080×1920；2 镜（10.13s 女含泪特写 + 5.17s 黑西装男骑白马扬蹄冲崖）；无字幕无钩子，只留左下「AI 生成」；马前蹄越过崖沿即硬切黑（12.75s 起黑 2.5s，台词在黑里落地，全片无坠落）；tela 25 步首尾帧；镜2 重出 1 次（v1 motion 1.5 不合格 → v2 加扬蹄/冲步，可见动作段 4.6 达动作档）；BGM ACE-Step（悬疑转滑稽 110bpm）+ 马嘶/风声 + whoosh/impact；峰值 −1.5dB、LUFS −12.7；whisper 逐镜：镜1 0.708 / 镜2 0.824（「嫁」被听成「驾」为同音字预期）；strict_qc PASS",
-   "qc": "content/output/20261208-c07-cliff-jia/qc.md"
+   "slot": null,
+   "note": "15.29s / 1080×1920；v2 重做（Owner 判 v1 变脸+黑尾不合格）：镜1 尾帧 s01_end 用 Qwen-Image-Edit 锁 s01 同一张脸后重渲（首尾帧 SSIM 0.40→0.83，全程同一人）；镜2 改 h3_prompt 重渲消掉黑帧（blackdetect 无黑），跃出后空中定格，台词完整；无字幕无钩子，只留左下「AI 生成」；BGM + 3 音效；峰值 −1.5dB / −13.3 LUFS；ASR 逐镜 0.708 / 0.778；strict_qc PASS + 开发部 07:10 六项签核（qc.json）｜2026-12-08 08:20 Owner 判：①女主应为全身像且要有运镜（现在是静态近景+嘴型）②男主声音没有苦情搞笑感 ③第2秒男主说话但画面还停在女主静态帧（声画不对位）。09:00 停发，重做 v3",
+   "qc": "content/output/20261208-c07-cliff-jia/qc.json"
+  },
+  {
+   "slug": "20261208-dance-rabbit-15s-take2",
+   "file": "content/output/20261208-dance-rabbit-15s-take2/final.mp4",
+   "title": "它跳得够妖娆",
+   "desc": "广场烟花下，一只小兔子扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "status": "published",
+   "platform": "sph",
+   "slot": 2,
+   "note": "单镜一镜到底版（v2，修卡顿）：14.88s / 1080×1920 / 一镜 357 帧（tela 25 步，首尾帧）；峰值 −5.2dB（≤−1）/ −14.16 LUFS（≥−20）/ strict_qc motion 7.8（上一版 3.3，靠切镜撑的）——0–13.3 秒连续无停；音轨复用参考片原声（-1.5dB → loudnorm I=−15/TP=−1.5）；顶部常驻宋体描边文案（不压兔子）；左下「AI 生成」；无 BGM。返工记录：attempt1 判 FAIL（背景从夜广场漂成傍晚马路、兔子换脸、出现行人、无烟花）→ 补 h3_prompt 锁场景锁角色重出，细节见 content/output/20261208-dance-rabbit-15s-take2/qc-fail.md。**已知项：13.3–14.9 秒为收势定格（H3 收敛到尾帧所致），不是切镜卡顿**；attempt3（结尾时间锚后移）spec 已改好，因 GPU 被 MV v3 连续占用未排上，未出片。qc：content/output/20261208-dance-rabbit-15s-take2/qc.json（fails=[]）｜签核人：开发部 2026-12-08T11:44 六项（same_person/background/props/joke/subs/badge）",
+   "qc": "content/output/20261208-dance-rabbit-15s-take2/qc.json",
+   "published_at": "2026-12-08T12:31:02+00:00"
+  },
+  {
+   "slug": "20261208-mv-renjianjiku",
+   "file": "content/output/20261208-mv-renjianjiku/final.mp4",
+   "title": "人间疾苦",
+   "desc": "打卡机比闹钟还准时，房租吃掉一半工资条，体检报告说我像年久失修。原创 AI 歌曲《人间疾苦》，唱给每一个还在硬撑的人。本视频由 AI 生成。#原创音乐 #打工人 #人间疾苦 #AI音乐",
+   "status": "rejected",
+   "platform": "sph",
+   "slot": null,
+   "note": "90.42s / 1080×1920；v2 多机位重做（Owner 判 v1「12 段同一机位」不合格）：12 段→11 段（s11+s12 合并，过 check_spec 平均镜长 ≥8s），景别按 F 全身 / C 胸上特写 / Q 3/4 侧身 交替 11 段，逐段对歌词；复用 s01/s04/s07/s10 四段全身，新渲 7 段（s02c/s03q/s05c/s06q/s08c/s09q/s1112q）；母带直通 song.wav + 22 行歌词字幕 + 左下「AI 生成」；峰值 −2.2dB、LUFS −14.28、motion 1.2；歌词闸 mv_lyric_qc 77% PASS；strict_qc PASS + 开发部 09:02 六项签核（qc.json）｜2026-12-08 14:36 CFO 停发：抽帧 5 帧确认同一支片里出现两张脸（第3/4帧明显换脸），09:02 的 same_person 签核不成立；等 v3 装配后重新走 G4/G5",
+   "qc": "content/output/20261208-mv-renjianjiku/qc.json"
   }
  ]
 }

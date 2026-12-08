@@ -1,0 +1,62 @@
+{
+ "slug": "20261208-c07-cliff-jia-v3",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "不答应我就跳",
+ "reveal_line": "嫁",
+ "reveal_kind": "homophone",
+ "end_hook": "不是驾，是嫁",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "Full-body shot at dusk on a cliff-edge grassland. A slightly chubby middle-aged man with receding hairline, forehead sweat, wearing a too-tight black suit, sits on a white horse. The entire man and entire horse are visible from hooves to head. The horse stands near the cliff edge, one front hoof close to the lip. He keeps the reins tight. No second person, no second animal.",
+    "neg": "two people, second person, second animal, text, watermark, subtitles, legs cut off, missing feet, cropped horse"
+   },
+   "end_prompt": "Same full-body shot, same dusk clifftop, same white horse, same slightly chubby middle-aged man in a too-tight black suit. He is STILL SITTING IN THE SADDLE, both legs astride the horse, one hand holding the reins, the other arm raised forward, mouth wide open as he shouts down the cliff, sweat on his forehead, comically desperate face. The white horse stands still at the cliff edge, all four hooves on the grass. Exactly one person and one horse, no text, no watermark.",
+   "native": true,
+   "line": "最后问你一遍，愿不愿意嫁给我。不答应，我今天就冲下去。",
+   "dur": 5,
+   "action": "Slow dolly in on the full-body framing. The white horse shifts its weight, stamps at the cliff edge, and tosses its head while the man visibly tightens the reins and leans slightly forward to shout down.",
+   "camera": "slow dolly in",
+   "h3_prompt": "integrated_multimodal_description: [Shot 1, 0.0s-5.0s] A slow dolly-in full-body shot of a slightly chubby, receding-hairline man in a too-tight black suit on a white horse at a cliff edge at dusk. The horse stamps and snorts while he tightens the reins. At 0.2s he calls down in S2, a tired, slightly whiny, comically desperate middle-aged male voice, cracking on the high notes, measured slow rate: <d>[Chinese] 最后问你一遍，愿不愿意嫁给我。</d> At 2.8s he adds, still S2: <d>[Chinese] 不答应，我今天就冲下去。</d>\noverall_soundscape: Dusk cliff wind, distant insects, the horse's uneasy hoof stamps and snorts; no music.\nnon_diegetic_music: none.",
+   "seed": 86740001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Full-body shot at dusk on a cliff-edge grassland. A young woman with a high black ponytail and a pale blue zip-up hoodie stands on the grass a few meters back from the cliff edge, whole body in frame from head to white slippers, both feet on the ground. Her face is crumpled with grief, tears running down her cheeks, one hand pressed to her chest, the other hanging at her side. Warm sunset backlight, deep valley and hazy hills behind her. Exactly one person, no text, no watermark.",
+    "neg": "two people, second person, horse, second animal, text, watermark, subtitles, legs cut off, missing feet, cropped horse"
+   },
+   "end_prompt": "Same full-body shot, same dusk clifftop, same framing. The same young woman stands on the grass near the cliff edge, whole body visible, both feet on the ground. She has just said one word: her mouth is still slightly open, chin trembling, fresh tears sliding down her cheeks, eyes glistening, one hand lifted toward her face. Warm sunset backlight, no tears running? keep tears visible. Exactly one person, no text, no watermark.",
+   "native": true,
+   "line": "嫁。",
+   "dur": 5,
+   "action": "Slow lateral truck right with subtle handheld drift. She wipes tears, shakes her head, then takes one half-step forward onto the grass and stops, whispering one short word.",
+   "camera": "slow lateral truck right + slight handheld",
+   "h3_prompt": "integrated_multimodal_description: [Shot 2, 5.0s-10.0s] A slow lateral truck right with slight handheld on a full-body shot of a young woman with a high black ponytail and light blue hoodie at the cliff edge. She wipes tears, shakes her head, takes one half-step forward and stops. At 8.7s she whispers in S1, a young woman's voice, shaky, tearful, almost a whisper: <d>[Chinese] 嫁。</d>\noverall_soundscape: Dusk wind, soft grass rustle, faint tearful sniffle; no music.\nnon_diegetic_music: none.",
+   "seed": 86740002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "Full-body shot at dusk on a cliff-edge grassland. The same slightly chubby man in the tight black suit sits on the white horse at the very edge of the cliff. The entire horse and man are visible, front hooves planted on the lip, back legs gathered behind, tail lifted by wind. No second person, no second animal.",
+    "neg": "two people, second person, second animal, text, watermark, subtitles, legs cut off, missing feet, cropped horse"
+   },
+   "end_prompt": "Same tracking full-body composition at the final airborne moment. The white horse and rider are just beyond the cliff edge in mid-air, forelegs extended, hind legs trailing, the man leaning far back with one hand holding the reins and the other flung up, mouth wide in a yell.",
+   "native": true,
+   "line": "哎——！我的马！不是驾，是嫁！",
+   "dur": 5,
+   "action": "Fast push in following the horse over the edge. The horse's front hooves miss the lip, the whole body and rider pitch over the edge, and the frame cuts to black the instant they fully breach the edge.",
+   "camera": "fast push in following the horse over the edge",
+   "h3_prompt": "integrated_multimodal_description: [Shot 3, 10.0s-15.0s] A fast push-in following a white horse and rider as the horse's front hooves leave the cliff edge and both pitch out over the drop. At 13.0s the rider yells in S2, a tired, slightly whiny, comically desperate middle-aged male voice, cracking on the high notes, measured slow rate: <d>[Chinese] 哎——！我的马！不是驾，是嫁！</d> The frame cuts to black at 15.0s.\noverall_soundscape: Rushing wind, scrambling hooves then open-air drop, the man's echoing yell; no music.\nnon_diegetic_music: none.",
+   "seed": 86740003
+  }
+ ]
+}

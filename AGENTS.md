@@ -15,6 +15,7 @@
 - 视频组（H3 提示词）→ `company/10-h3-prompt.md`
 - 火山出片（Seedance 提示词）→ `company/16-volc-prompt.md`
 - 音乐 MV（原创歌 + 数字人 + 多机位 + 发布排期）→ `company/19-music-mv.md`
+- 拟人动物舞（《它跳得够妖娆》）→ `company/24-dance-animal.md`
 - 短视频加速出片（tela / H3 裸金属引擎）→ 技能 `tela`（`~/.agents/skills/tela/`）
 - 参考图拆解 / 封面拆解 / 影调复用 → 技能 `style-card`（抽风格不还原内容，出风格卡再套 Qwen/Flux/H3）
 - 生产队角色 → `roles/teams/_shared.md` + 对应队文件（`1-film.md` / `2-drama.md` / `3-science.md` / `4-news.md`）
@@ -25,6 +26,7 @@
 
 1. 本文件
 2. `company/00-charter.md`（宪法，最高优先级）
+2.5 **`company/23-quality-gate.md`（质量闸门，唯一标准：G1 立项 → G2 spec → G3 静帧 → G4 机检 → G5 人眼签核 → 发布闸门；没签核发不出去）**
 3. 你的角色卡
 4. `state/goals.md` + `state/weekly-plan.md`（当前在做什么）
 

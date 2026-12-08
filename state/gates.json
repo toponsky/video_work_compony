@@ -1,5 +1,5 @@
 {
- "version": "2026-12-07T15:57",
+ "version": "2026-12-08T16:20",
  "disabled_lines": [
   "60秒连载",
   "婆媳"
@@ -32,7 +32,8 @@
   "exclude": [
    "power",
    "network"
-  ]
+  ],
+  "confirmed_by_owner": "2026-12-08"
  },
  "production": {
   "windows_start": "23:30",
