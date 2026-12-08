@@ -218,6 +218,12 @@ def precheck(qpath):
     if bad:
         print("PRECHECK_FAIL " + ",".join(bad))
         sys.exit(7)
+    # 21:00 档留给 MV（Owner 2026-12-08 裁定：MV 每天 1 条，21:00 继续给 MV 留位）
+    slot4 = next((x for x in q["items"] if x.get("slot") == 4), None)
+    if slot4 is None:
+        print("WARN_SLOT4 21:00 档没有条目（该档要留给 MV）")
+    elif "mv" not in (slot4.get("slug") or "").lower():
+        print(f"WARN_SLOT4 21:00 档是 {slot4.get('slug')}，不是 MV（该档要留给 MV）")
     print("PRECHECK_OK")
 
 def last_publish_utc(root):

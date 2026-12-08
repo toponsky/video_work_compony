@@ -108,7 +108,7 @@ python3 scripts/strict_qc.py --spec <spec> --video <final.mp4> \
 
 | 产线 | spec 闸 | 特殊点 |
 |---|---|---|
-| 搞笑（comedy） | `check_spec` comedy 规则 | 单镜 5–15 秒，禁 5 秒碎片；资产只用 `comedy-*` |
+| 搞笑（comedy） | `check_spec` comedy 规则 | 单镜 5–15 秒，禁 5 秒碎片；资产只用 `comedy-*`；**Owner 2026-12-08：每条 15–20 秒、≤3 镜，禁止再排 30–41 秒 8 镜版本**（MV 每天占 1/3 产能） |
 | 生活真相（insight） | insight 规则 | 每天 ≤1 条；第 2 镜对照要「缩略图可辨」 |
 | 音乐 MV（music） | music 规则 + `mv_lyric_qc.py` 歌词闸（≥70%、hook ≥0.80） | 数字人口型走 ComfyUI；母带直通 |
 | 动物舞（dance） | `check_spec` dance 规则 | **单镜 15 秒优先**（3 镜 × 5 秒会卡顿）；motion ≥4.0，不够加运镜；音轨复用参考片；细则见 `company/24-dance-animal.md` |
