@@ -1,0 +1,80 @@
+{
+ "slug": "20261208-c10-mastiff",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "生个小藏獒",
+ "hook_line": "你家房子好漂亮啊？",
+ "reveal_line": "人和狗生不了的",
+ "end_hook": "人和狗生不了的",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-yard-dog.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Wide full-body shot of a rural Chinese courtyard in daylight, using the provided scene image with the lying mastiff against the wall base. A middle-aged village man stands inside the yard, looking at a plain rural village woman who stands facing him. The mastiff lies with head on paws. Rural house, wooden gate in background.",
+    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+   },
+   "end_prompt": "Same locked wide full-body camera. The middle-aged man stands in the same position, his gaze shifted to the mastiff lying against the wall base. The plain rural woman stands in the yard looking at the man. The mastiff remains lying with head on paws.",
+   "native": true,
+   "line": "喔，你家房子好漂亮啊。",
+   "dur": 6.0,
+   "action": "The man enters the yard, stops and stands still. He first looks at the woman, then shifts his gaze to the mastiff at the wall base. Camera stays locked.",
+   "camera": "fixed wide full-body, eye level, locked",
+   "h3_prompt": {
+    "integrated_multimodal_description": "In a rural yard, a middle-aged man enters and stands still. He looks at a plain rural woman, then glances at a mastiff lying by the wall. At 1.2s-2.9s, S1 says: <d>[Chinese]喔，你家房子好漂亮啊。</d> S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate.",
+    "overall_soundscape": "Rural daytime ambience, faint distant village sounds, soft dog resting breaths, no music.",
+    "non_diegetic_music": "none."
+   },
+   "seed": 86810001,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-yard-dog.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Wide full-body shot from the same locked camera position, using the provided scene image with the lying mastiff against the wall base. The middle-aged village man stands in the yard, looking at the large mastiff. The plain rural village woman stands a short distance behind him. The mastiff is lying with its head down on its paws.",
+    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+   },
+   "end_prompt": "Same locked wide full-body framing. The man now stands two steps closer to the wall, looking down at the mastiff. The mastiff has raised its head and looks back at him. The woman remains standing a short distance behind the man.",
+   "native": true,
+   "line": "对了，这里还养了一只狗。 这是藏獒，它叫豌豆。 公的还是母的？ 母的。",
+   "dur": 7.0,
+   "action": "The man walks two steps toward the mastiff, stops, and looks down at it. The mastiff raises its head. The woman stays in place. Camera remains fixed.",
+   "camera": "fixed wide full-body, eye level, locked",
+   "h3_prompt": {
+    "integrated_multimodal_description": "The man walks two steps toward the mastiff while speaking. At 0.4s-2.0s, S1 says: <d>[Chinese]对了，这里还养了一只狗。</d> At 2.2s-3.8s, S2 says: <d>[Chinese]这是藏獒，它叫豌豆。</d> At 4.1s-5.5s, S1 says: <d>[Chinese]公的还是母的？</d> At 5.8s-6.6s, S2 says: <d>[Chinese]母的。</d> The mastiff raises its head. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.",
+    "overall_soundscape": "Rural yard ambience, soft dog breaths, a subtle low snort from the mastiff after it raises its head; no music.",
+    "non_diegetic_music": "none."
+   },
+   "seed": 86810002,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-yard-dog.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Wide full-body shot of the same rural yard from the original camera angle, using the provided scene image with the mastiff against the wall base. The middle-aged man stands near the wall beside the mastiff, looking at the plain rural woman. The woman stands a short distance away, hands folded, body facing the man. The mastiff lies by the wall with its head raised.",
+    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+   },
+   "end_prompt": "Slow pan framed on the woman; she is centered, full body, looking shyly at the man, hands folded. The man remains visible at the left edge of the frame near the mastiff; the mastiff is partly visible by the wall. Same camera height and distance.",
+   "native": true,
+   "line": "那能不能叫它给我生一个小藏獒？ 人和狗生不了的。",
+   "dur": 5.0,
+   "action": "The camera slowly pans toward the woman while both people remain still. The man looks at the woman as he asks the question. The woman lowers her gaze shyly as she answers, holding still. Nobody leaves the frame.",
+   "camera": "wide full-body, tripod locked, slow pan to the woman",
+   "h3_prompt": {
+    "integrated_multimodal_description": "The camera slowly pans toward the woman. At 0.2s-1.8s, S1 says: <d>[Chinese]那能不能叫它给我生一个小藏獒？</d> At 2.0s-4.4s, S2 says: <d>[Chinese]人和狗生不了的。</d> The woman lowers her gaze, embarrassed. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.",
+    "overall_soundscape": "Rural yard ambience, soft dog breathing, faint birds, brief awkward silence after her final line; no music.",
+    "non_diegetic_music": "none."
+   },
+   "seed": 86810003,
+   "two_shot": true
+  }
+ ]
+}

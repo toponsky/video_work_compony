@@ -232,7 +232,7 @@ def main():
     # 8. 首镜必须「主角正面 + 当面质问」（2026-12-01 复盘 / next-plan 第 1 条）
     #    证据：两条爆款首镜都是「儿媳正面 + 一句当面质问 + 手上一个具体物」，
     #    3 秒 69.7 / 71.0；我们三条首镜是「对方独白施压」，3 秒 53.1–53.9。
-    LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead", "drama-horseman"}  # 2026-12-08 增补：崖边谐音梗线的男主就是主角  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
+    LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead", "drama-horseman", "comedy-village-man"}  # 2026-12-08 增补：崖边谐音梗线的男主就是主角  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
     if shots and not _is_music:
         c0 = (shots[0].get("compose", {}) or {}).get("char", "")
         c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])

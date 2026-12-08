@@ -218,12 +218,9 @@ def precheck(qpath):
     if bad:
         print("PRECHECK_FAIL " + ",".join(bad))
         sys.exit(7)
-    # 21:00 档留给 MV（Owner 2026-12-08 裁定：MV 每天 1 条，21:00 继续给 MV 留位）
-    slot4 = next((x for x in q["items"] if x.get("slot") == 4), None)
-    if slot4 is None:
-        print("WARN_SLOT4 21:00 档没有条目（该档要留给 MV）")
-    elif "mv" not in (slot4.get("slug") or "").lower():
-        print(f"WARN_SLOT4 21:00 档是 {slot4.get('slug')}，不是 MV（该档要留给 MV）")
+    # 21:00 档已取消（Owner 2026-12-08 18:00 D-20261208-04）：队列里再出现 slot 4 就是排错了
+    if any(x.get("slot") == 4 for x in q["items"]):
+        print("WARN_SLOT4 队列里有 slot 4，但 21:00 档已取消（只发 09:00/12:30/18:00）")
     print("PRECHECK_OK")
 
 def last_publish_utc(root):

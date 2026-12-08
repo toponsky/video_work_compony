@@ -26,7 +26,7 @@
    "dur": 5.0,
    "action": "The horse trots forward along the cliff edge toward camera-right for several strides while the man rises in the stirrups, waves one arm and points down the valley, shouting.",
    "camera": "slow dolly in",
-   "h3_prompt": "integrated_multimodal_description: 0.0s-2.4s，S2在崖边马上用疲惫、发颤、带哭腔的中年男声说：最后问你一遍，愿不愿意嫁给我。2.5s-4.8s，同一男声升高、带绝望说：不答应，我今天就冲下去。画面同步：马沿崖边前进几步，男主站在马鞍上挥臂指崖下，身体前后晃。\noverall_soundscape: 崖边风声、马蹄踩草与碎石的轻响、缰绳摩擦声；远处空旷山谷轻微回音；无配乐。\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, full-body wide shot, dusk clifftop; deep valley on the RIGHT side of frame, grassy ground on the LEFT, low warm sun behind. A slightly chubby man in a too-tight black suit rides a WHITE horse. The horse starts at the LEFT of the frame and walks forward several visible strides toward the RIGHT, closer to the camera, front leg lifting mid-step, mane and dust moving; the man RISES IN THE STIRRUPS, one arm thrown forward pointing down the valley, mouth wide open, shouting. Camera slowly dollies in the whole time. Exactly one person and one horse, no other people. At 00:00.600, he says in a tired, slightly whiny, comically desperate middle-aged male voice, cracking on the high notes, measured slow rate (S2): <d>[Chinese] 最后问你一遍，愿不愿意嫁给我。</d> At 00:03.000, the same voice, more desperate and louder (S2): <d>[Chinese] 不答应，我今天就冲下去。</d> At 00:04.600 he keeps pointing down the cliff, mouth still moving with the shout. No on-screen text, no subtitles, no second person.\noverall_soundscape: wind over dry grass, steady hoofbeats on soft ground growing closer, one horse snort, leather reins creaking, distant valley air.\nnon_diegetic_music: none.",
    "seed": 86750001
   },
   {
@@ -45,7 +45,7 @@
    "dur": 5.0,
    "action": "She walks forward three steps to the cliff edge, both arms reaching out, then presses one hand over her mouth, sobbing.",
    "camera": "slow lateral truck right + slight handheld",
-   "h3_prompt": "integrated_multimodal_description: 0.0s-1.8s，S1在崖沿用颤抖、带泪、近似耳语但咬字清楚的年轻女声说：我嫁……我嫁。「嫁」字清晰，语速 normal。1.8s-5.0s，只剩风声和呼吸。画面同步：女主朝崖沿走三步，伸手想拦，又缩回捂脸。\noverall_soundscape: 轻风、草叶摩擦、女主抽泣的轻微呼吸声；远处马打响鼻；无配乐。\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, full-body wide shot, same dusk clifftop; deep valley on the RIGHT side of frame, grassy ground on the LEFT. A young woman in a light blue zip-up hoodie, grey jogger pants and white slippers stands two meters back from the edge. She is CRYING HARD: both hands pressed over her face, shoulders shaking, head down; then she RUSHES FORWARD to the cliff edge, both arms stretched out in front of her, mouth open mid-word, tears on her cheeks. She is NEVER smiling and never laughing; her face stays grief-stricken the entire shot. Camera slowly trucks right with a slight handheld sway. Exactly one person, no other people. At 00:01.000, she says in a young woman's voice, shaky, tearful, cracking, normal speaking rate (S1): <d>[Chinese] 我嫁……我嫁。</d> At 00:04.200 she keeps sobbing, hands reaching out over the edge, no more speech. No on-screen text, no subtitles, no second person.\noverall_soundscape: wind over grass, a woman's gasping sobs close to the microphone, fabric rustle as she moves.\nnon_diegetic_music: none.",
    "seed": 86750002
   },
   {

@@ -1,47 +1,6 @@
 {
- "scanned_at": "2026-12-08T20:00:04",
+ "scanned_at": "2026-12-08T20:04:32",
  "approved_total": 5,
- "buffer_items": 4,
- "items": [
-  {
-   "slug": "20261208-dance-rabbit-15s-take3",
-   "duration": 14.88,
-   "signed_by": "跳舞组",
-   "signed_at": "2026-12-08T16:23:43",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261208-c07-cliff-jia",
-   "duration": 15.29,
-   "signed_by": "开发部",
-   "signed_at": "2026-12-08T07:10:07",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261208-mv-renjianjiku",
-   "duration": 90.42,
-   "signed_by": "开发部",
-   "signed_at": "2026-12-08T09:02:54",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261208-dance-rabbit-15s",
-   "duration": 15.5,
-   "signed_by": "开发部",
-   "signed_at": "2026-12-08T06:49:33",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  }
- ]
+ "buffer_items": 0,
+ "items": []
 }

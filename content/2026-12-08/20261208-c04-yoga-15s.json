@@ -23,7 +23,8 @@
    "dur": 15.0,
    "action": "0-5s: she unrolls the yoga mat and stands on it striking a pose; 5-10s: she wobbles, drops onto the mat, grabs the phone and scrolls; 10-15s: she pats the mat and says the line with a complaining face",
    "camera": "static eye-level full-body, locked-off",
-   "seed": 86640001
+   "seed": 86640001,
+   "h3_prompt": "integrated_multimodal_description: Locked-off camera, full-body shot, one continuous 15-second take in a bright living room. Each spoken phrase is under 3 seconds, with 0.8-1.2 second action beats between lines. A young woman with a high black ponytail, light blue zip-up hoodie, grey jogger pants, and white slippers unrolls a purple yoga mat on the floor and smooths it flat. From 00:00.800, S1 (a young woman's voice, breathless, slightly whining, casual speaking rate): <d>[Chinese] 瑜伽第一天，先把垫子铺好。</d> She continues smoothing the mat. From 00:04.600, S1: <d>[Chinese] 这个动作要坚持三十秒。</d> She steps onto the mat, stands centered, raises both arms overhead, and holds the pose. From 00:08.600, S1: <d>[Chinese] 手臂好酸啊。</d> Her arms tremble and her body sways. From 00:11.800, S1: <d>[Chinese] 这垫子是不是太软了。</d> She lowers her arms, wobbles, and sinks down onto the mat, flopping onto her back. From 00:13.600, S1: <d>[Chinese] 根本站不住。</d> After 00:14.600, she grabs her phone, scrolls briefly while lying on the mat, then slaps the mat with one hand in complaint. She stays fully inside the locked frame the entire time and never walks out of frame. No on-screen text, no subtitles, no second person.\noverall_soundscape: Soft living-room room tone and faint indoor ambience; the rustling friction of the purple yoga mat unrolling and shifting underfoot; her breathless, slightly whining voice; light panting from the shaky pose; a soft phone swipe and scroll sound; and a muted fabric slap on the mat at the end.\nnon_diegetic_music: none."
   }
  ]
 }
