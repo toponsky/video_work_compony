@@ -1,0 +1,49 @@
+{
+ "slug": "20261208-c07-cliff-jia",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "不答应我就跳",
+ "reveal_line": "嫁",
+ "end_hook": "嫁",
+ "last_shot_type": "反击",
+ "cta_line": "",
+ "bgm_tags": "comedic suspense then playful pizzicato, comic timing, no drums",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "Vertical cinematic close-up of a young woman with black high ponytail and light blue zip-up hoodie, tears welling in her eyes, standing at grassy cliff edge at golden hour, warm backlight rim light, golden haze, comedic over-earnest micro-expression, static locked-off, no other person, no text.",
+    "neg": "two people in frame, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, cartoon"
+   },
+   "end_prompt": "Same locked-off vertical close-up, same composition, her lips slightly parted mid-whisper as if saying '嫁', eyes reluctant and glistening, golden backlight unchanged, comedic beat.",
+   "native": true,
+   "line": "最后问你一遍，愿不愿意嫁给我。不答应，我今天就冲下去。……嫁。",
+   "dur": 10.0,
+   "action": "Tears shimmer, her lower lip trembles; she whispers the single word '嫁' with a reluctant exhale and holds the expression.",
+   "camera": "static close-up, locked-off",
+   "seed": 86680001,
+   "soundscape": "low male voice-over delivers the proposal, wind, soft tearful female whisper '嫁'.",
+   "h3_prompt": "integrated_multimodal_description: 10-second close-up, front-facing chest-up shot of a 20-something woman with a high black ponytail and pale blue hoodie at a sunset cliff edge. She faces the camera the entire time; no full body, no feet shown. Her eyes are wet and her lips tremble, but her mouth stays closed except at 00:08.200 when she speaks once. At 00:00.400, an off-screen male voice, S2, distant, tense, slightly ingratiating, medium-slow, says <d>[Chinese] 最后问你一遍，愿不愿意嫁给我。</d> At 00:04.600, S2, off-screen, rises to sharp and threatening, faster, says <d>[Chinese] 不答应，我今天就冲下去。</d> At 00:08.200, S1, the woman, speaks tearfully, breathy, extremely light, slow; only her lips move for this line: <d>[Chinese] 嫁。</d> At 00:09.000, she closes her eyes and a single tear falls; no further dialogue.\noverall_soundscape: Cliff-edge wind at sunset, faint distant waves, soft fabric rustle from the pale blue hoodie, and the off-screen male voice echoing from outside the frame; after 00:09.000, only wind and a quiet tearful breath.\nnon_diegetic_music: none."
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "Vertical cinematic medium shot of a man in black suit riding a white horse, horse standing still at cliff edge facing forward, golden hour backlight, warm rim light, grassy cliff, comedic tension, static locked-off, no other person, no text.",
+    "neg": "two people in frame, second person, clone, duplicate body, extra limbs, deformed hands, missing feet, text, watermark, cartoon"
+   },
+   "end_prompt": "Same cinematic medium shot, same dusk clifftop and same white horse, same black suit. Now the horse has launched forward off the cliff edge: both front hooves are already past the edge in the air, the horse's body is tilted down over the drop, and the man is STILL SEATED ON THE SADDLE, leaning back, gripping the reins with both hands, mouth open, eyes wide, legs still around the horse. He is riding the horse off the cliff, not falling off it. Camera stays on the cliff edge from the side, warm orange sunset sky, dark valley below. Exactly one person, exactly one horse, no text, no watermark.",
+   "native": true,
+   "line": "哎——！我的马！不是驾，是嫁！",
+   "dur": 5.0,
+   "action": "The white horse suddenly charges forward and jumps off the cliff edge; the man grips the reins and leans back with a startled yell.",
+   "camera": "static medium shot, locked-off",
+   "seed": 86680002,
+   "soundscape": "horse neigh, rapid hoofbeats, his startled yell '哎——！', comedic suspense then playful pizzicato.",
+   "h3_prompt": "integrated_multimodal_description: 5-second medium shot of a black-suited, slightly heavyset middle-aged man riding a white horse at a cliff edge. At 00:00.300, the horse suddenly surges forward, its front hooves step off the cliff edge, and horse and rider plunge outward and downward together while the man is still in the saddle. At 00:00.800, S2, the man, shouts in terror, voice cracking, very fast: <d>[Chinese] 哎——！我的马！</d> At 00:02.800, S2, the man, shouts in exasperation, fast: <d>[Chinese] 不是驾，是嫁！</d> After 00:04.200, the frame holds only the cliff edge and empty sky; no further dialogue.\noverall_soundscape: Horse neigh, hooves stamping and scraping soil, wind rushing from far to near, clothing flutter and saddle leather creak, then a fading falling sound and echo.\nnon_diegetic_music: none."
+  }
+ ],
+ "reveal_kind": "homophone"
+}

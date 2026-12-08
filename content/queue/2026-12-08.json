@@ -22,5 +22,17 @@
    "note": "《人间疾苦》"
   }
  ],
- "items": []
+ "items": [
+  {
+   "slug": "20261208-c07-cliff-jia",
+   "file": "content/output/20261208-c07-cliff-jia/final.mp4",
+   "title": "不答应我就跳",
+   "desc": "崖边求婚，他说不答应就跳下去。她含着泪说了一个字——马听成了另一个字。本视频由 AI 生成。#谐音梗 #搞笑 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 1,
+   "note": "15.29s / 1080×1920；2 镜（10.13s 女含泪特写 + 5.17s 黑西装男骑白马扬蹄冲崖）；无字幕无钩子，只留左下「AI 生成」；马前蹄越过崖沿即硬切黑（12.75s 起黑 2.5s，台词在黑里落地，全片无坠落）；tela 25 步首尾帧；镜2 重出 1 次（v1 motion 1.5 不合格 → v2 加扬蹄/冲步，可见动作段 4.6 达动作档）；BGM ACE-Step（悬疑转滑稽 110bpm）+ 马嘶/风声 + whoosh/impact；峰值 −1.5dB、LUFS −12.7；whisper 逐镜：镜1 0.708 / 镜2 0.824（「嫁」被听成「驾」为同音字预期）；strict_qc PASS",
+   "qc": "content/output/20261208-c07-cliff-jia/qc.md"
+  }
+ ]
 }

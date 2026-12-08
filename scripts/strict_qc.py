@@ -49,14 +49,25 @@ def motion(path):
     return float(m.group(1)) if m else None
 
 
-def asr(path):
-    wav = "/tmp/_qc.wav"
-    sh(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
+def asr(path, start=None, dur=None, tag="_qc"):
+    """转写整片，或只转写 [start, start+dur] 这一段（逐镜对台词用）。
+
+    2026-12-07 修：旧实现把整片转写文本和每一句台词逐一比，多镜片里短台词
+    （如 2 镜片的第 2 句）必然被整段文字稀释到 0.45 以下——那是度量 bug，不是口播错。
+    现在按 spec 的镜长切段、逐镜转写、逐镜比，比旧口径更严。
+    """
+    wav = f"/tmp/_qc_{tag}.wav"
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    if start is not None:
+        cmd += ["-ss", f"{max(0.0, float(start)):.3f}"]
+    if dur is not None:
+        cmd += ["-t", f"{float(dur):.3f}"]
+    sh(cmd + ["-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
     outdir = "/tmp/_qc_asr"
     os.makedirs(outdir, exist_ok=True)
     sh(["whisper", wav, "--model", "small", "--language", "zh",
         "--output_format", "txt", "--output_dir", outdir])
-    p = os.path.join(outdir, "_qc.txt")
+    p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
 
 
@@ -117,14 +128,21 @@ def main():
     if mo is not None and mo < a.min_motion:
         fails.append(f"动作强度 {mo} < {a.min_motion}（几乎不动）")
 
-    lines = [s.get("line") or "" for s in spec.get("shots", []) if (s.get("line") or "").strip()]
-    if lines and not a.no_asr and has_audio:
-        text = asr(a.video)
-        info["asr"] = text[:300]
-        for ln in lines:
-            r = sim(ln, text)
-            if r < 0.45:
-                fails.append(f"口播对不上（相似度 {r:.2f}）：想说的「{ln[:20]}…」")
+    shots = spec.get("shots", [])
+    if any((s.get("line") or "").strip() for s in shots) and not a.no_asr and has_audio:
+        t0, per = 0.0, []
+        for i, s in enumerate(shots, 1):
+            ln = (s.get("line") or "").strip()
+            d = float(s.get("dur") or 0)
+            if ln:
+                # 逐镜切段转写：镜内多停顿也允许，只比台词本身
+                seg = asr(a.video, start=t0, dur=max(0.5, d), tag=f"s{i}")
+                r = sim(ln, seg)
+                per.append({"shot": i, "line": ln, "asr": seg, "sim": round(r, 3)})
+                if r < 0.45:
+                    fails.append(f"口播对不上（镜{i} 相似度 {r:.2f}）：想说的「{ln[:20]}…」")
+            t0 += d
+        info["asr"] = per
 
     frames = os.path.join(os.path.dirname(os.path.abspath(a.out)),
                           os.path.splitext(os.path.basename(a.video))[0] + "-frames.png")

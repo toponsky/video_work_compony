@@ -38,11 +38,11 @@
    "native": true,
    "line": "哎——！我的马！不是驾，是嫁！",
    "dur": 5.0,
-   "action": "The white horse suddenly charges forward and jumps off the cliff edge; the man grips the reins and leans back with a startled yell.",
+   "action": "The white horse rears and paws the air, then bolts forward in two hard strides and launches off the cliff edge; the man grips the reins, leans back and yells.",
    "camera": "static medium shot, locked-off",
    "seed": 86680002,
    "soundscape": "horse neigh, rapid hoofbeats, his startled yell '哎——！', comedic suspense then playful pizzicato.",
-   "h3_prompt": "integrated_multimodal_description: 5-second medium shot of a black-suited, slightly heavyset middle-aged man riding a white horse at a cliff edge. At 00:00.300, the horse suddenly surges forward, its front hooves step off the cliff edge, and horse and rider plunge outward and downward together while the man is still in the saddle. At 00:00.800, S2, the man, shouts in terror, voice cracking, very fast: <d>[Chinese] 哎——！我的马！</d> At 00:02.800, S2, the man, shouts in exasperation, fast: <d>[Chinese] 不是驾，是嫁！</d> After 00:04.200, the frame holds only the cliff edge and empty sky; no further dialogue.\noverall_soundscape: Horse neigh, hooves stamping and scraping soil, wind rushing from far to near, clothing flutter and saddle leather creak, then a fading falling sound and echo.\nnon_diegetic_music: none."
+   "h3_prompt": "integrated_multimodal_description: 5-second medium shot of a black-suited, slightly heavyset middle-aged man riding a white horse at a cliff edge at sunset. At 00:00.200 the horse suddenly rears up and paws the air, mane and tail whipping, loose grass and dust spraying from its hooves. At 00:00.900, S2, the man, shouts in terror, voice cracking, very fast: <d>[Chinese] 哎——！我的马！</d> At 00:01.400 the horse bolts forward in two hard pounding strides and launches off the cliff edge; by 00:02.600 both front hooves are out over empty air and the horse's body tilts down over the drop, the man still seated in the saddle leaning back with the reins. At 00:02.900, S2, the man, shouts in exasperation, fast: <d>[Chinese] 不是驾，是嫁！</d> After 00:04.200 the frame holds only the cliff edge and empty sky; no further dialogue.\noverall_soundscape: loud horse neigh, hooves stamping and scraping soil, wind rushing from far to near, clothing flutter and saddle leather creak, then a fading falling sound and echo.\nnon_diegetic_music: none."
   }
  ],
  "reveal_kind": "homophone"
