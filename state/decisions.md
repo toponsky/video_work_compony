@@ -1660,3 +1660,16 @@
 ## D-20261207-20 · 广播：拟人动物舞 5 秒样片执行方案已出：demands/2026-12-08-ai-
 - 时间：2026-12-07 22:34
 - 来源：company-policy 技能
+
+## D-20261207-10 · 文件管理：文本进 Git，媒体进 NAS
+- 时间：2026-12-07 23:45
+- 类型：基础设施
+- 决策人：Owner（"同意，二进制文件可以放在 NAS 上…check in to github"）
+- 内容：
+  1. **文本资产**（company/roles/state/scripts/content queue/projects 记录）→ Git 私有库 `github.com/toponsky/video_work_compony`，只存文本
+  2. **媒体**（mp4/wav/png、assets、content/output）→ NAS `toponsky@192.168.178.20:~/视频翻拍公司`，**不进 Git、不放 Pi**
+  3. `.gitignore` 硬排除媒体与密钥；仓库当前 806 文件 / 5.0 MB
+  4. 检查点：`bash scripts/git_checkpoint.sh "说明"`（重要节点手动 + 每日）
+  5. 媒体备份：`bash scripts/media_backup_nas.sh`（每日 23:00 定时）
+- 技术备注：NAS 的 rsync 在 4000+ 文件时 `io_read` 报错（RC=11），改用 **tar 流**，已验证可传
+- NAS 容量：5.3T 已用 5.0T，剩 288G（够放当前 11GB，但要留意）
