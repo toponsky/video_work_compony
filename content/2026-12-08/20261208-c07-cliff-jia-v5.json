@@ -1,0 +1,71 @@
+{
+ "slug": "20261208-c07-cliff-jia-v5",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "不答应我就跳",
+ "reveal_line": "我嫁",
+ "reveal_kind": "homophone",
+ "end_hook": "不是驾，是嫁",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "full-body wide shot, same dusk cliff-edge location in every shot: deep valley on the RIGHT side of frame, grassy ground on the LEFT, warm orange sky, low sun behind. a slightly chubby Chinese man in his late 30s in a modern tight BLACK SUIT, crooked white shirt collar, receding hairline, sweaty forehead, riding a WHITE horse. The horse stands near the LEFT side of the frame at the cliff edge, all four hooves on the grass, head up. The man sits in the saddle, one hand on the reins, the other hand raised beside his head. Exactly one person, one horse, no text.",
+    "neg": "two people, second person, ancient costume, robe, armor, brown horse, black horse, smiling, laughing, happy expression, text, watermark, subtitles, missing feet, cropped horse, back view"
+   },
+   "end_prompt": "full-body wide shot, same dusk cliff-edge location in every shot: deep valley on the RIGHT side of frame, grassy ground on the LEFT, warm orange sky, low sun behind. a slightly chubby Chinese man in his late 30s in a modern tight BLACK SUIT, crooked white shirt collar, receding hairline, sweaty forehead, riding a WHITE horse. The horse has moved SEVERAL STRIDES FORWARD and to the RIGHT of the frame, now much closer to the camera and near the cliff drop, front-left leg lifted mid-step, mane and dust flying. The man is standing up in the stirrups, one arm thrown forward pointing down the cliff, mouth wide open shouting. Exactly one person, one horse, no text.",
+   "native": {
+    "speaker": "S2",
+    "voice": "a tired, slightly whiny, comically desperate middle-aged male voice, cracking on the high notes, measured slow rate"
+   },
+   "line": "最后问你一遍，愿不愿意嫁给我。不答应，我今天就冲下去。",
+   "dur": 5.0,
+   "action": "The horse trots forward along the cliff edge toward camera-right for several strides while the man rises in the stirrups, waves one arm and points down the valley, shouting.",
+   "camera": "slow dolly in",
+   "h3_prompt": "integrated_multimodal_description: 0.0s-2.4s，S2在崖边马上用疲惫、发颤、带哭腔的中年男声说：最后问你一遍，愿不愿意嫁给我。2.5s-4.8s，同一男声升高、带绝望说：不答应，我今天就冲下去。画面同步：马沿崖边前进几步，男主站在马鞍上挥臂指崖下，身体前后晃。\noverall_soundscape: 崖边风声、马蹄踩草与碎石的轻响、缰绳摩擦声；远处空旷山谷轻微回音；无配乐。\nnon_diegetic_music: none.",
+   "seed": 86750001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prompt": "full-body wide shot, same dusk cliff-edge location in every shot: deep valley on the RIGHT side of frame, grassy ground on the LEFT, warm orange sky, low sun behind. a young Chinese woman in her 20s in a MODERN LIGHT BLUE zip-up hoodie, GREY jogger pants, WHITE slippers, high black ponytail, face wet with tears, shoulders shaking, crying hard — she is NOT smiling. She stands two meters back from the cliff edge, both hands pressed against her cheeks, head down, tears dripping off her chin. Exactly one person, no text.",
+    "neg": "two people, second person, ancient costume, robe, armor, brown horse, black horse, smiling, laughing, happy expression, text, watermark, subtitles, missing feet, cropped horse, back view"
+   },
+   "end_prompt": "full-body wide shot, same dusk cliff-edge location in every shot: deep valley on the RIGHT side of frame, grassy ground on the LEFT, warm orange sky, low sun behind. a young Chinese woman in her 20s in a MODERN LIGHT BLUE zip-up hoodie, GREY jogger pants, WHITE slippers, high black ponytail, face wet with tears, shoulders shaking, crying hard — she is NOT smiling. She has walked forward to the very edge of the grass, body leaning toward the valley, both arms stretched out in front of her as if to stop someone, mouth open mid-word, tears on her cheeks. Exactly one person, no text.",
+   "native": {
+    "speaker": "S1",
+    "voice": "a young woman's voice, shaky, tearful, almost a whisper, normal rate, clear articulation"
+   },
+   "line": "我嫁……我嫁。",
+   "dur": 5.0,
+   "action": "She walks forward three steps to the cliff edge, both arms reaching out, then presses one hand over her mouth, sobbing.",
+   "camera": "slow lateral truck right + slight handheld",
+   "h3_prompt": "integrated_multimodal_description: 0.0s-1.8s，S1在崖沿用颤抖、带泪、近似耳语但咬字清楚的年轻女声说：我嫁……我嫁。「嫁」字清晰，语速 normal。1.8s-5.0s，只剩风声和呼吸。画面同步：女主朝崖沿走三步，伸手想拦，又缩回捂脸。\noverall_soundscape: 轻风、草叶摩擦、女主抽泣的轻微呼吸声；远处马打响鼻；无配乐。\nnon_diegetic_music: none.",
+   "seed": 86750002
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-cliff.png",
+    "char": "assets/characters/drama-horseman.png",
+    "prompt": "full-body wide shot, Same dusk clifftop location as the other shots: deep valley on the right side of frame, grassy ground on the left, warm orange sky. The man is a slightly chubby Chinese man in his late 30s wearing a modern BLACK SUIT that is a size too tight, a crooked white shirt collar, black leather shoes, receding hairline, sweaty forehead. He rides a WHITE horse. No ancient costume, no robe, no armor. The white horse stands at the cliff edge facing the drop, the man sits in the saddle holding the reins, tense. Exactly one person, one horse, no text.",
+    "neg": "two people, second person, ancient costume, robe, armor, brown horse, black horse, text, watermark, subtitles, missing feet, cropped horse, back view"
+   },
+   "end_prompt": "full-body wide shot, Same dusk clifftop location as the other shots: deep valley on the right side of frame, grassy ground on the left, warm orange sky. The man is a slightly chubby Chinese man in his late 30s wearing a modern BLACK SUIT that is a size too tight, a crooked white shirt collar, black leather shoes, receding hairline, sweaty forehead. He rides a WHITE horse. No ancient costume, no robe, no armor. The white horse is now in mid-air just past the cliff edge, front hooves over the void, body angled downward, the man still in the saddle arched back and shouting, reins taut. Exactly one person, one horse, no text.",
+   "native": {
+    "speaker": "S2",
+    "voice": "a tired, slightly whiny, comically desperate middle-aged male voice, cracking on the high notes, measured slow rate"
+   },
+   "line": "哎——！我的马！不是驾，是嫁！",
+   "dur": 5.0,
+   "action": "The horse lurches forward over the edge; the man yanks backward in the saddle then throws one arm up; the camera rushes in following the horse as it tips over the cliff; hooves kick up dirt; the horse and rider drop into the valley; stay in frame until the final beat.",
+   "camera": "fast push in following the horse over the edge",
+   "h3_prompt": "integrated_multimodal_description: 0.0s-4.8s，S2破音大喊：哎——！我的马！不是驾，是嫁！「驾」与「嫁」形成谐音反转，尾音破裂。画面同步：镜头快速推向越过崖沿的马，草屑与尘土扬起。\noverall_soundscape: 马蹄冲出崖沿的重响、石块滚落深谷、风声骤强、男主破音嘶吼；无配乐。\nnon_diegetic_music: none.",
+   "seed": 86750003
+  }
+ ]
+}
