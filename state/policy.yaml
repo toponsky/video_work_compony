@@ -1,4 +1,4 @@
-version: 2026-12-08T16:20
+version: 2026-12-08T17:57
 updated_by: CFO
 lines:
   搞笑:
@@ -31,8 +31,8 @@ publish:
   - 09:00
   - '12:30'
   - '18:00'
-  - '21:00'
   min_gap_hours: 2
+  note: Owner 2026-12-08：每天 3 条；21:00 档取消（去掉 21:00 腾出产能攒缓冲）
 budget:
   monthly_cap_cny: 1000
   exclude:
@@ -67,3 +67,8 @@ engines:
   h3_mv: comfyui
   h3_image: comfyui
   note: Owner 2026-12-07：H3 视频一律走 tela；MV 数字人口型与 H3 生图仍走 ComfyUI
+buffer:
+  target_days: 2
+  slots_per_day: 3
+  target_items: 6
+  rule: 20:00 生产单先补池子，池子达标再排次日档；发布坏片时优先从池子顶上
