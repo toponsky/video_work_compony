@@ -107,11 +107,20 @@ def main():
     ap.add_argument("--n", type=int, default=1)
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--ref", help="参考图（走 /images/edits）")
+    ap.add_argument("--crop", help="出图后等比放大再 center-crop 到 WxH，如 864x1536（LinSeek 无 9:16）")
     a = ap.parse_args()
     prompt = a.prompt or (open(a.prompt_file, encoding="utf-8").read().strip() if a.prompt_file else None)
     if not prompt: sys.exit("缺 --prompt 或 --prompt-file")
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     gen(prompt, a.out, a.size, a.n, a.model, a.ref)
+    if a.crop:
+        w, h = a.crop.lower().split("x")
+        raw = a.out + ".raw.png"
+        os.replace(a.out, raw)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf",
+                        f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", a.out], check=True)
+        os.remove(raw)
+        print(f"crop → {a.crop}")
 
 if __name__ == "__main__":
     main()

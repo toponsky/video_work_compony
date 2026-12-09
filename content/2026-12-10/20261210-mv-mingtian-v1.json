@@ -13,8 +13,8 @@
  "shots": [
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s01.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s01.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s01.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s01.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -24,12 +24,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870100
+   "seed": 870100,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s01.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s02.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s02.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/fix/s02.png",
+    "char": "content/output/20261210-mv-mingtian/stills/fix/s02.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -39,12 +40,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870101
+   "seed": 870101,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/fix/s02.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s03.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s03.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s03.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s03.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -54,12 +56,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870102
+   "seed": 870102,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s03.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s04.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s04.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/fix/s04.png",
+    "char": "content/output/20261210-mv-mingtian/stills/fix/s04.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -69,12 +72,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870103
+   "seed": 870103,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/fix/s04.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s05.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s05.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s05.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s05.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -84,12 +88,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870104
+   "seed": 870104,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s05.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s06.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s06.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/fix/s06.png",
+    "char": "content/output/20261210-mv-mingtian/stills/fix/s06.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -99,12 +104,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870105
+   "seed": 870105,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/fix/s06.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s07.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s07.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s07.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s07.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -114,12 +120,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870106
+   "seed": 870106,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s07.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s08.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s08.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s08.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s08.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -129,12 +136,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870107
+   "seed": 870107,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s08.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s09.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s09.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/fix/s09.png",
+    "char": "content/output/20261210-mv-mingtian/stills/fix/s09.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -144,12 +152,13 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870108
+   "seed": 870108,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/fix/s09.png"
   },
   {
    "compose": {
-    "scene": "content/output/20261210-mv-mingtian-v1/stills/s10.png",
-    "char": "content/output/20261210-mv-mingtian-v1/stills/s10.png",
+    "scene": "content/output/20261210-mv-mingtian/stills/s10.png",
+    "char": "content/output/20261210-mv-mingtian/stills/s10.png",
     "prompt": "static eye-level shot of the same man singing in this location",
     "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
    },
@@ -159,7 +168,8 @@
    "dur": 8.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
-   "seed": 870109
+   "seed": 870109,
+   "first_frame": "content/output/20261210-mv-mingtian/stills/s10.png"
   }
  ]
 }

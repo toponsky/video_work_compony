@@ -126,9 +126,12 @@ def main():
     if punch.get("freeze_sec"):
         a.freeze_tail = float(punch["freeze_sec"])
     _laugh = punch.get("laugh") or {}
+    a.sfx_meta = []
     if _laugh.get("file"):
         _lf = _laugh["file"] if os.path.isabs(_laugh["file"]) else os.path.join(ROOT, _laugh["file"])
         if os.path.exists(_lf):
+            a.sfx_meta.append({"dur": _laugh.get("dur"), "fade": _laugh.get("fade"),
+                               "offset": _laugh.get("offset")})
             a.sfx.append("%s:%s:%s" % (_laugh.get("at", punch.get("freeze_start", 0)),
                                        _lf, _laugh.get("gain", "-6dB")))
         else:
@@ -249,12 +252,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     idx = 1
     if a.bgm:
         inputs += ["-stream_loop", "-1", "-i", a.bgm]  # BGM 比成片短就循环，别让后半段静音
-        _bgm_end = total
-        if punch.get("bgm_stop") and punch.get("punchline_at"):
-            _bgm_end = max(0.2, float(punch["punchline_at"]))
-            print(f"[punch] BGM 在笑点处收住：{_bgm_end:.2f}s（之后留白给笑声）", flush=True)
-        flt.append(f"[{idx}:a]aresample=48000,apad,atrim=0:{_bgm_end},volume={a.bgm_gain},apad,atrim=0:{total}[bg0]")
-        flt.append("[bg0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[bg]")
+        _gap0 = float(punch.get("bgm_gap_at") or 0)
+        _gaplen = float(punch.get("bgm_gap_sec") or 0)
+        _after = punch.get("bgm_after_gain") or a.bgm_gain
+        chain = f"[{idx}:a]aresample=48000,apad,atrim=0:{total},volume={a.bgm_gain}"
+        if _gaplen > 0:
+            # 笑点处只开一个小洞（默认 0.8s），洞后换一个电平回来，整段不断
+            _gap1 = _gap0 + _gaplen
+            chain += f",volume=enable='between(t,{_gap0:.2f},{_gap1:.2f})':volume=0.02"
+            chain += f",volume=enable='gte(t,{_gap1:.2f})':volume={_after}"
+            print(f"[punch] BGM 在 {_gap0:.2f}–{_gap1:.2f}s 开洞（{_gaplen:.2f}s），之后回到 {_after}", flush=True)
+        flt.append(chain + "[bg0]")
+        if punch.get("bgm_duck") is False:
+            flt.append("[bg0]anull[bg]")
+            print("[punch] 关闭 BGM 闪避（按 spec 固定电平）", flush=True)
+        else:
+            flt.append("[bg0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[bg]")
         mix.append("[bg]")
         idx += 1
     for k, spec_sfx in enumerate(a.sfx):
@@ -264,9 +277,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         gain = parts[2] if len(parts) > 2 else "0.8"
         if not os.path.exists(path):
             sys.exit(f"音效不存在 {path}")
+        while len(a.sfx_meta) <= k:
+            a.sfx_meta.append({})
         inputs += ["-i", path]
         ms = int(at * 1000)
-        flt.append(f"[{idx}:a]aresample=48000,volume={gain},adelay={ms}|{ms}[fx{k}]")
+        fx = f"[{idx}:a]aresample=48000,volume={gain}"
+        if k < len(a.sfx_meta):
+            _m = a.sfx_meta[k]
+            if _m.get("dur"):
+                _off = float(_m.get("offset") or 0)
+                fx += f",atrim={_off:.2f}:{_off + float(_m['dur']):.2f},asetpts=PTS-STARTPTS"
+            if _m.get("fade"):
+                fx += f",afade=t=out:st={max(0.0, float(_m.get('dur') or 0) - float(_m['fade'])):.2f}:d={float(_m['fade']):.2f}"
+        flt.append(fx + f",adelay={ms}|{ms}[fx{k}]")
         mix.append(f"[fx{k}]")
         idx += 1
     flt.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,"

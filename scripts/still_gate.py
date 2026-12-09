@@ -168,6 +168,7 @@ def main():
     ap.add_argument("--video", help="成片，按镜抽首/末帧")
     ap.add_argument("--shots", type=int, default=3)
     ap.add_argument("--sign", help="人工看过脚之后签核（写 stills/.feet-checked，解锁 h3_drama4.py）")
+    ap.add_argument("--note", default="", help="签核备注：看到了什么")
     a = ap.parse_args()
     if a.dir:
         paths = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir))

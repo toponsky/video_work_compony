@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-10",
+ "items": [
+  {
+   "slot": 1,
+   "slug": "20261210-insight-chopping",
+   "title": "砧板别泡着过夜",
+   "desc": "砧板泡一夜就算洗干净了？木头喝饱水，霉从里面长出来。本视频由 AI 生成。#生活小妙招 #食品安全 #AI生成",
+   "file": "content/output/20261210-insight-chopping/final.mp4",
+   "status": "ready",
+   "platform": "sph",
+   "note": "2026-12-09 22:30 主管按 Owner 裁定 A 上位：slot1=砧板，冰箱降为备用。砧板 G5 待重跑（ASR 加简体提示后 0.917 应过），08:15 前未签则自动降级到 backup 的冰箱片",
+   "backup": {
+    "slug": "20261210-insight-fridge",
+    "file": "content/output/20261210-insight-fridge/final.mp4",
+    "title": "冰箱别塞满",
+    "desc": "冰箱塞得没缝，冷气根本转不动。本视频由 AI 生成。#生活小妙招 #AI生成"
+   }
+  },
+  {
+   "slot": 2,
+   "slug": "20261210-dance-rabbit-mei-v7b",
+   "title": "我扭得够妖娆吧（v7b）",
+   "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "file": "content/output/20261210-dance-rabbit-mei-v7b/final.mp4",
+   "status": "ready",
+   "platform": "sph",
+   "note": "v7b：锁场景/锁角色前缀生效（v7 因 prompt 缺场景/角色锁 → H3 造出影棚棕兔，整条报废）；14.375s / 1080×1920 / motion 6.7 / 峰值 −5.2dB / −14.14 LUFS；耳顶全程不裁（最高 t=5s 约 y≈300）、文案 0–5.0s 零压；参考片原声音轨；qc.json 跳舞组 2026-12-09T20:55:57 六项签核，fails=[]",
+   "qc": "content/output/20261210-dance-rabbit-mei-v7b/qc.json"
+  },
+  {
+   "slug": "20261210-c12-door",
+   "file": "content/output/20261210-c12-door/final.mp4",
+   "title": "先别急着关门",
+   "desc": "她以为又来了个说媒的，忙着关门；他一手顶住门，一手攥着瓦刀……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 3,
+   "note": "18.67s（17.625 正片 + 1.0 定格）/ 1080×1920 / 3 镜 5.875s。声音三件套：BGM（sneaky comic suspense, 112bpm）在 13.90s 笑点句开口处硬断；17.625s 起 1s 定格；17.675s 进 crowd-laugh-sfx.wav（−6dB）。G4：strict_qc PASS（fails=[]；口播 0.737/0.915/0.567；−4.4dB / −15.09 LUFS / motion 2.3）。G5：搞笑组 2026-12-09T21:26:20 六项签。道具：瓦刀 1 把全程在男人右手，女人空手。",
+   "qc": "content/output/20261210-c12-door/qc.json"
+  }
+ ],
+ "platform": "sph",
+ "day": "2026-12-10"
+}

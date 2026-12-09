@@ -1,0 +1,95 @@
+{
+ "slug": "20261210-c12-door",
+ "title": "先别急着关门",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "先别急着关门",
+ "hook_line": "先别急着关门，你找谁？",
+ "reveal_line": "我是来给你家换那块破瓦的，你以为我来提亲啊？",
+ "end_hook": "我是来给你家换那块破瓦的，你以为我来提亲啊？",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "瓦刀",
+  "count": 1,
+  "shots": [
+   1,
+   2,
+   3
+  ]
+ },
+ "note": "（pro 初稿 + 我按闸门复核改动）三次都在同一扇门口：门缝从半掩→拉开→猛关，男的一步逼近，靠门缝和身体位移制造动作，不靠手势。",
+ "shots": [
+  {
+   "dur": 5.875,
+   "line": "男：先别急着关门，你找谁？／女：你谁啊？有事？／男：我……来干活。",
+   "action": "农村院门关到一半，女人停下回身，男人站在门外，一手拿瓦刀，另一手挡在门边，探头朝里看。",
+   "camera": "中景，固定机位，侧拍院门，双人同框，院墙和门框在前景。",
+   "compose": {
+    "prompt": "Medium shot, fixed camera, a rural courtyard doorway: white plaster wall, red brick pillar, aluminium window, a metal door standing half-closed at forty-five degrees. A rural man stands outside the door on the left, one hand holding a bricklayer's trowel at hip height, the other hand flat against the edge of the door, body leaning slightly forward, eyes on the woman. A rural woman stands inside the doorway on the right, one hand on the door latch, chin up, eyes on the man. Corn cobs hanging under the eaves, a small patch of broken tiles visible on the roof ridge behind them, warm late-afternoon side light. Static moment, no motion. Exactly two people, one trowel, no text.",
+    "neg": "motion blur, walking, running, turning, reaching, brand, text, watermark, third person, animal, extra object, hand switching trowel",
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-front.png",
+    "prop": "assets/characters/comedy-brickworker-woman-front.png"
+   },
+   "end_prompt": "Medium shot, fixed camera, same composition and camera position. The metal door is now open at seventy degrees, pushed by the woman. The man has not moved his feet; his body is a little further forward, trowel still at hip height in one hand, the other hand still on the door edge, eyes on her face. The woman stands square in the doorway, one hand still on the latch, chin up, eyes on his face. Same corn cobs, same broken roof tiles, same light. Exactly two people, one trowel, no text.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, fixed camera, medium shot at a rural courtyard doorway: white plaster wall, red brick pillar, aluminium window, a metal door, corn cobs under the eaves, a small patch of broken tiles on the roof ridge behind them, warm late-afternoon light. The man is the man in the first frame: 45-year-old Chinese rural man, thin and wiry, sunburnt weathered face, short flat black hair grey at the temples, dark navy-blue work jacket over a grey crew-neck sweater, loose black work trousers, worn black canvas shoes. He holds a bricklayer's trowel in his right hand, LOW, at his side, the whole time; it never leaves his hand and he never raises it. The woman is the woman in the first frame: 32-year-old Chinese rural woman, slim, round face, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers, black cloth shoes. They hold eye contact the whole time; his eyes are on her face, hers on his. The metal door stands half closed at forty-five degrees. The woman pushes it open a little further as she speaks. At 00:00.500 the man says, keeping his trowel down (S1): <d>[Chinese] 先别急着关门，大姐。</d> At 00:02.200 the woman answers, one hand on the latch, chin up (S2): <d>[Chinese] 你谁啊？有事？</d> At 00:04.000 the man answers, eyes on her (S1): <d>[Chinese] 我……来干活。</d> No on-screen text, no subtitles, no third person, no other object.\noverall_soundscape: outdoor rural ambience, faint wind, distant birds, the creak of the metal door, shoes shifting on concrete.\nnon_diegetic_music: none.",
+   "seed": 87120001,
+   "native": true
+  },
+  {
+   "dur": 5.875,
+   "line": "女：这年头啥活？又是来相看的吧？／男：不是，我瞧你家房顶……／女：房顶关你啥事？闲得？",
+   "action": "女人把门又拉开、上下打量他，语气不耐烦；男人没退，反而往门槛逼近一步，瓦刀一直在手里。",
+   "camera": "中景，固定机位，侧拍院门，双人同框，角度与上一镜一致。",
+   "compose": {
+    "prompt": "Medium shot, fixed camera, same doorway: white plaster wall, red brick pillar, metal door open at seventy degrees. The man stands outside the door, feet together, one hand holding a bricklayer's trowel at his side, eyes on the woman. The woman stands in the doorway, one hand on her hip, mouth open as she speaks, eyes on the man. Corn cobs under the eaves, broken roof tiles visible behind them, warm light. Static moment, no motion. Exactly two people, one trowel, no text.",
+    "neg": "motion blur, walking, running, turning back, brand, text, watermark, third person, animal, extra object, second trowel, hand switching trowel, pointing finger",
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-threeq.png",
+    "prop": "assets/characters/comedy-brickworker-woman-threeq.png"
+   },
+   "end_prompt": "Medium shot, fixed camera, same composition and camera position. The man has taken one step closer to the threshold and now stands much nearer the camera, bigger in frame, trowel still in the same hand at his side, eyes on her face. The woman has taken half a step out of the doorway, one hand dropping off her hip, eyes on his face. Same doorway, same corn cobs, same broken roof tiles, same light. Exactly two people, one trowel, no text.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, fixed camera, medium shot at a rural courtyard doorway: white plaster wall, red brick pillar, aluminium window, a metal door, corn cobs under the eaves, a small patch of broken tiles on the roof ridge behind them, warm late-afternoon light. The man is the man in the first frame: 45-year-old Chinese rural man, thin and wiry, sunburnt weathered face, short flat black hair grey at the temples, dark navy-blue work jacket over a grey crew-neck sweater, loose black work trousers, worn black canvas shoes. He holds a bricklayer's trowel in his right hand, LOW, at his side, the whole time; it never leaves his hand and he never raises it. The woman is the woman in the first frame: 32-year-old Chinese rural woman, slim, round face, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers, black cloth shoes. They hold eye contact the whole time; his eyes are on her face, hers on his. The woman stands just inside the door, one hand on her hip. The man stays outside it. He does NOT raise the trowel and does not point with his free hand; the only thing he moves is his chin, jerking it up once toward the roof. At 00:00.400 the woman says, frowning (S2): <d>[Chinese] 这年头啥活？又是来相看的吧？</d> At 00:02.300 the man answers, chin jerking up toward the roof, trowel still down at his side (S1): <d>[Chinese] 不是，我瞧你家房顶……</d> At 00:04.200 the woman cuts in, eyes on him (S2): <d>[Chinese] 房顶关你啥事？闲得？</d> No on-screen text, no subtitles, no third person, no pointed finger, no raised trowel.\noverall_soundscape: outdoor rural ambience, faint wind, distant birds, the metal door creaking, fabric rustle.\nnon_diegetic_music: none.",
+   "seed": 87120002,
+   "native": true
+  },
+  {
+   "dur": 5.875,
+   "line": "女：少废话，不说我关门了。／男：我是来给你家换那块破瓦的，你以为我来提亲啊？",
+   "action": "女人作势关门、门板真的往镜头方向摆过来，男人没躲、单手顶住门，把话说完。",
+   "camera": "中景，固定机位，侧拍院门，双人同框，角度与上一镜一致。",
+   "compose": {
+    "prompt": "Medium shot, fixed camera, same doorway: metal door open at seventy degrees, the man standing at the threshold, one hand holding a bricklayer's trowel at his side, eyes on the woman; the woman inside the doorway, both hands on the edge of the door, body turned to push it, eyes on him. Corn cobs under the eaves, broken roof tiles behind them, warm light. Static moment, no motion. Exactly two people, one trowel, no text.",
+    "neg": "motion blur, walking away, brand, text, watermark, third person, animal, extra object, second trowel, hand switching trowel",
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-front.png",
+    "prop": "assets/characters/comedy-brickworker-woman-front.png"
+   },
+   "end_prompt": "Medium shot, fixed camera, same composition and camera position. The metal door has swung a third of the way toward the camera, pushed by the woman; the man has not stepped back, his free hand is now flat against the moving door, the trowel still in the other hand at his side, mouth open as he speaks, eyes on her. The woman leans into the door, both hands on it, eyes wide. Same doorway, same corn cobs, same broken roof tiles, same light. Exactly two people, one trowel, no text.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, fixed camera, medium shot at a rural courtyard doorway: white plaster wall, red brick pillar, aluminium window, a metal door, corn cobs under the eaves, a small patch of broken tiles on the roof ridge behind them, warm late-afternoon light. The man is the man in the first frame: 45-year-old Chinese rural man, thin and wiry, sunburnt weathered face, short flat black hair grey at the temples, dark navy-blue work jacket over a grey crew-neck sweater, loose black work trousers, worn black canvas shoes. He holds a bricklayer's trowel in his right hand, LOW, at his side, the whole time; it never leaves his hand and he never raises it. The woman is the woman in the first frame: 32-year-old Chinese rural woman, slim, round face, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers, black cloth shoes. They hold eye contact the whole time; his eyes are on her face, hers on his. The woman is pushing the metal door, the door swings a third of the way toward the camera; the man does not step back and puts his free left hand flat on the moving door, the trowel still low in his right. At 00:00.500 the woman says, pushing the door (S2): <d>[Chinese] 少废话，不说我关门了。</d> At 00:02.600 the man answers, loud and clear, hand on the door, eyes on her face (S1): <d>[Chinese] 我是来给你家换那块破瓦的，你以为我来提亲啊？</d> He holds that pose to the end of the shot. No on-screen text, no subtitles, no third person, no other object.\noverall_soundscape: outdoor rural ambience, the metal door creaking and swinging, his voice carrying clearly, faint wind.\nnon_diegetic_music: none.",
+   "seed": 87120003,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky comedic suspense, sneaky plucked strings, light tension, woodblock ticks, stinger-friendly, no drums kit, instrumental",
+  "bgm_stop": true,
+  "punchline_at": 13.9,
+  "punchline_text": "我是来给你家换那块破瓦的，你以为我来提亲啊？",
+  "freeze_start": 17.625,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 17.675,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  },
+  "bgm_gap_at": 13.9,
+  "bgm_gap_sec": 0.8,
+  "bgm_after_gain": "-3dB",
+  "bgm_duck": false
+ }
+}

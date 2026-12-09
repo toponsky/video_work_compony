@@ -1,15 +1,87 @@
 {
+ "day": "2026-12-10",
  "date": "2026-12-10",
+ "platform": "sph",
+ "built_at": "2026-12-09T22:30:00+00:00",
+ "built_by": "开发部 · 22:30 建队列班（session-574cd3ee）",
+ "note": "12-10 队列（2026-12-09 22:30 建队列班落盘，按 company/23-quality-gate.md 建队时逐条过 G4/G5）。① 12-09 队列没有 status=backup/ready 的结转条目（3 条已发、其余在 blocked）→ 候选全部来自 12-09 夜班已出成片。② 排期按 D-20261209-05 / D-20261209-08 映射：09:00 同批发 slot1+slot2、12:30 slot3、18:00 slot4。③ 发布闸门四项逐条查（qc.json 存在 + fails=[] + human_checked 六项 + qc.json 不旧于 final.mp4）：slot1 砧板 22:32:10 生活真相组签核（旧 qc 是 FAIL，strict_qc 度量修复后重签，详见该条 note）；slot2 v7b 20:55:57 跳舞组签核；slot3 c12 21:26:20 搞笑组签核。④ 18:00 slot4 留空：《明天会更好吗》只有 song.wav + qc-lyrics.json，无 final.mp4、无 qc.json → 不放未签核片。⑤ 冰箱机械闸全过（fails=[]、19:17 六项签），但 19:40 需求单 / D-20261209-13 已按「静帧美型、不像生活真相线」把第 1 条换成砧板 → 只作 slot1 backup，不占正选。⑥ 生产已于 18:50 提前启动（D-20261209-14），今晚 23:30 班只补位核对；生产会话只补条目，不整文件重写（坑库 H4）。",
  "items": [
   {
    "slot": 1,
-   "slug": "20261210-insight-fridge",
-   "title": "冰箱别塞满",
-   "desc": "冰箱塞得没缝，冷气根本转不动。本视频由 AI 生成。#生活小妙招 #AI生成",
-   "file": "content/output/20261210-insight-fridge/final.mp4",
+   "slug": "20261210-insight-chopping",
+   "file": "content/output/20261210-insight-chopping/final.mp4",
+   "title": "砧板别泡着过夜",
+   "desc": "砧板泡一夜就算洗干净了？木头喝饱水，霉从里面长出来。本视频由 AI 生成。#生活小妙招 #食品安全 #AI生成",
    "status": "ready",
    "platform": "sph",
-   "note": "2026-12-09 19:20 生活真相组交付并签核（15.54s / 1080×1920 / motion 1.70/4.84/2.71 / −14.34 LUFS）；主管复审通过（10.3s 跳切以旁白「门又被拉开」衔接，判可接受）；人物美型偏差已记录，本条不复用进池"
+   "qc": "content/output/20261210-insight-chopping/qc.json",
+   "note": "生活真相（D-20261209-13 后由备选 B1 顶上，替代冰箱）。15.54s / 1080×1920 / 3 镜 ×5s；motion 3.3、峰值 −1.9dB、响度 −16.61 LUFS。G4 strict_qc PASS（fails=[]）：22:30 之前的旧 qc 是 FAIL（镜2 口播 0.417，whisper 把简体转繁体导致字面相似度误判）；strict_qc.py 度量修复后（company/23-quality-gate.md 2026-12-09 22:30 变更记录，0.45 阈值不动、校验项不删）22:32:10 重跑 = 0.909/0.917/0.909、fails=[]。G5：生活真相组 2026-12-09T22:32:10 六项签，frames_sheet=g5-frames.png。建队列时该条正在重签，22:32 签完复核通过才准入（未签核前不放行）；12-10 09:00 与 slot2 同批发布。",
+   "backup": {
+    "slug": "20261210-insight-fridge",
+    "file": "content/output/20261210-insight-fridge/final.mp4",
+    "title": "冰箱别塞满",
+    "desc": "冰箱塞得没缝，冷气根本转不动。本视频由 AI 生成。#生活小妙招 #AI生成",
+    "status": "pending",
+    "platform": "sph",
+    "note": "备用，不占正选。机械闸全过：fails=[]、生活真相组 2026-12-09T19:17:37 六项签、qc 新于成片（15.54s / 3 镜）。但 19:40 需求单 / D-20261209-13 已按「静帧美型、不像生活真相线」把第 1 条换成砧板 → 只在 slot1 文件损坏时由 daily_publish 自动顶上；启用当早须报 Owner/CFO 确认口径。"
+   }
+  },
+  {
+   "slot": 2,
+   "slug": "20261210-dance-rabbit-mei-v7b",
+   "file": "content/output/20261210-dance-rabbit-mei-v7b/final.mp4",
+   "title": "我扭得够妖娆吧",
+   "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "status": "ready",
+   "platform": "sph",
+   "qc": "content/output/20261210-dance-rabbit-mei-v7b/qc.json",
+   "note": "跳舞线（v7 重渲：action 前缀锁场景+锁角色；v7 因缺前缀漂成影棚棕兔整条报废）。14.375s / 1080×1920 / 1 镜 340 帧；motion 6.7、峰值 −5.2dB、−14.14 LUFS；参考片原声 14.875s；耳顶全程不裁、文案 0–5.0s 零压。G4 strict_qc --min-motion 4.0 PASS（fails=[]）；G5 跳舞组 2026-12-09T20:55:57 六项签（证 evidence 见 qc.json）。标题按交接单/屏上文案《我扭得够妖娆吧》（系列口号「扭」= Owner 2026-12-09 09:10 定）；12-10 09:00 与 slot1 同批发布。",
+   "title_note": "22:26 骨架原写「我扭得够妖娆吧（v7b）」——内部版本号不进标题，已去后缀。"
+  },
+  {
+   "slot": 3,
+   "slug": "20261210-c12-door",
+   "file": "content/output/20261210-c12-door/final.mp4",
+   "title": "先别急着关门",
+   "desc": "她以为又来了个说媒的，忙着关门；他一手顶住门，一手攥着瓦刀……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "qc": "content/output/20261210-c12-door/qc.json",
+   "note": "18.62s（17.625 正片 + 1.0 定格）/ 3 镜 5.875s。重混 v2（Owner 22:5x 判「没 BGM、笑声不对」后）：BGM 换成 bgm2（bouncy pizzicato 120bpm）全片 −7dB，13.90–14.70s 开 0.8s 洞；笑声换 crowd-laugh-sfx2.wav，17.675s 进 +6dB、截 1.25s、末 0.3s 淡出，定格窗实测 −15.4dB（与人声同量级）。G4：strict_qc PASS（fails=[]；−4.5dB / −14.82 LUFS / motion 2.4）。G5：搞笑组-lead 2026-12-09T23:08:59 六项自签。"
+  }
+ ],
+ "blocked": [
+  {
+   "slug": "20261210-mv-mingtian",
+   "reason": "18:00 slot4 留空：只有 song.wav + qc-lyrics.json（20:32 / 21:10），无 final.mp4、无 qc.json → 未装配，G4/G5 均未过。且 MV 线 A（停线复盘）/ B（连排 1 条）Owner 12-10 12:00 前才定（reviews/2026-12-09-review.md）→ 不排未签核片。"
+  },
+  {
+   "slug": "20261208-c04-yoga-15s",
+   "reason": "缺 human_checked（G5 未签）→ 不得进明天队列。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v4",
+   "reason": "缺 human_checked（G5 未签）→ 不得进明天队列。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v5",
+   "reason": "缺 human_checked（G5 未签）→ 不得进明天队列。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v6",
+   "reason": "G4 硬 FAIL：motion 2.8 < 4.0（几乎不动）→ 不签、不进队列。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v5",
+   "reason": "G4 硬 FAIL：motion 3.2 < 4.0 + 文案压兔子 9/15 秒 → 不签、不进队列。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v6b",
+   "reason": "Owner 2026-12-09 09:15 亲自验收（等效 G5）PASS，但属缓冲池、不占档期；与 slot2 v7b 同系列，12-10 不重复上档。"
+  },
+  {
+   "slug": "20261209-c11-wafang-gpt",
+   "reason": "缓冲池条目（Owner 18:52 定 B 版入池，不占档期）；12-10 无搞笑空槽（slot3 已是 c12）→ 不排。"
   }
  ]
 }

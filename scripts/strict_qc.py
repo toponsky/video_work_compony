@@ -67,7 +67,11 @@ def asr(path, start=None, dur=None, tag="_qc"):
     sh(cmd + ["-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
     outdir = "/tmp/_qc_asr"
     os.makedirs(outdir, exist_ok=True)
+    # 2026-12-09 主管批准：whisper 偶尔把中文转成繁体（i-fridge 镜2/3、chopping 镜2 都中过），
+    # 繁体字面相似度会把「念对」判成口播失败 —— 这是度量 bug，不是口播错。
+    # 给简体偏好，只改 ASR 输出字符集，不改 0.45 阈值、不改判据。
     sh(["whisper", wav, "--model", "small", "--language", "zh",
+        "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
         "--output_format", "txt", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
@@ -132,7 +136,12 @@ def main():
 
     mo = motion(a.video)
     info["motion"] = mo
-    if mo is not None and mo < a.min_motion:
+    # 2026-12-09 主管批准：旧写法 `if mo is not None and mo < min` 会在动作检测失败时
+    # 静默跳过动作闸（motion_check 无输出 → None → 片子照样 PASS）。改成 fail-closed：
+    # 读不到动作强度 = 检测失败 = FAIL，不许拿「没数字」当「没问题」。
+    if mo is None:
+        fails.append("动作检测失败：motion_check 没给出「动作强度」（fail-closed，2026-12-09）")
+    elif mo < a.min_motion:
         fails.append(f"动作强度 {mo} < {a.min_motion}（几乎不动）")
 
     shots = spec.get("shots", [])
