@@ -1,0 +1,165 @@
+{
+ "slug": "20261210-mv-mingtian-v1",
+ "type": "music",
+ "native_audio": true,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "note": "MV《明天会更好吗》10 镜 × 8.5s = 85s；每镜 2 句歌词；母带直通；LinSeek 12 张首帧（批 3–5）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s01.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s01.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "地铁挤到手机举不高／加班的路灯陪我熬",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870100
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s02.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s02.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "房租涨得比工资还早／体检报告我拖着不敢瞧",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870101
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s03.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s03.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "明天会更好吗，谁也不敢答／房租压着肩，家还在很远",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870102
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s04.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s04.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "天黑了也得往前走／碗里有饭，就还没倒下",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870103
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s05.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s05.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "父母的电话总说家常／我笑着说最近也挺忙",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870104
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s06.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s06.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "房东说下月又要商量／楼下的早餐摊亮着光",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870105
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s07.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s07.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "明天会更好吗，谁也不敢答／房租压着肩，家还在很远",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870106
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s08.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s08.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "天黑了也得往前走／碗里有饭，就还没倒下",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870107
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s09.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s09.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "明天怎么样，没人签保障／先把今天这步，踩稳当",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870108
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261210-mv-mingtian-v1/stills/s10.png",
+    "char": "content/output/20261210-mv-mingtian-v1/stills/s10.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "明天会更好吗，谁也不敢答／我背着光走，影子有点烫",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 870109
+  }
+ ]
+}
