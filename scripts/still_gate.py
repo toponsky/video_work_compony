@@ -188,7 +188,9 @@ def main():
         stamp = os.path.join(a.dir, ".feet-checked")
         with open(stamp, "w", encoding="utf-8") as f:
             f.write(f"signed_by={a.sign}\nsigned_at={time.strftime('%Y-%m-%dT%H:%M:%S')}\n"
-                    f"sheet={os.path.basename(out)}\nverdict=人工已看：双脚落地、无悬空腿\n")
+                    f"sheet={os.path.basename(out)}\n"
+                    f"verdict=人工已看：{a.note or '（未填具体判定）'}\n"
+                    f"note=签署人需在 --note 里写清看到了什么；脚不入画的镜头写「本镜脚不入画，改判构图/道具」\n")
         print("SIGNED", stamp, "by", a.sign)
         print("h3_drama4.py 现在可以开跑；静帧改过之后必须重新 --sign")
         return 0

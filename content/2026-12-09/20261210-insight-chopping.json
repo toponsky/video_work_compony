@@ -1,0 +1,80 @@
+{
+ "slug": "20261210-insight-chopping",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "砧板别泡着过夜",
+ "hook_line": "砧板泡一夜，就算洗干净了？",
+ "reveal_line": "霉从里面长出来",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "今晚生产单备选 B1（demands/2026-12-09-tonight.md）。结构：首镜＝砧板泡在浑水里 + 当面质问（泡一夜算洗干净？）；第 2 镜＝把背面翻过来，霉斑可辨 + 反常识（木头喝饱水，霉从里面长）；第 3 镜＝做法（擦干立起来）+ 系列钩子。",
+ "note": "《生活里的小真相》备选 B1 · 《砧板别泡着过夜》15.0s / 3 镜 × 5.0s。人物走主管 2026-12-09 19:2x 定的新口径（普通 30 岁、素颜、家居服、真实老厨房，不美型）；3 张静帧用 LinSeek gpt-image-2.6：s01 出卡，s02/s03 以 s01 为 --ref 锁脸（预算 3 张 ≈ $0.13，主管已批）。compose.char 写实为 assets/characters/insight-host-b.png（主管 2026-12-09 已把 check_spec 的 LEAD_CHARS + hook 问号检查改为只适用喜剧/剧情线，insight 不再套用，故可写真名）。该卡 2026-12-10 用 LinSeek 出 1 张、G0 过后入库；本片不依赖卡片文件本身——首帧就是 stills/s0N.png（s01 兼作此卡候选）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。compose.scene/char 只是资产登记（过 check_spec 资产闸），实际首帧是 stills/s0N.png。",
+ "asset_status": "PENDING-2026-12-09：等执行会话出 s01–s03 三张静帧 + 本组 G0 签核后再渲",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536",
+   "role": "镜1首帧 + host-b 定妆候选"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref stills/s01.png",
+   "role": "镜2首帧"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref stills/s01.png",
+   "role": "镜3首帧"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still. An ordinary Chinese woman in her thirties, no makeup, tired natural face, natural skin texture, dark hair tied back in a low bun, wearing a faded grey cotton T-shirt and a beige apron, stands at an old stainless-steel kitchen sink with a white tiled backsplash, worn wooden cabinets and a small dish rack. Her hands hold a wooden chopping board half-submerged in a plastic basin of cloudy water in the sink; she looks straight into the camera with a sceptical questioning face. Waist-up framing, natural daylight from a small window on the left, slightly warm tone, mild lens vignette, real home kitchen, nothing luxurious. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, slim fashion figure, young girl, different person, extra people, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, modern luxury kitchen, stainless steel fridge"
+   },
+   "native": true,
+   "line": "砧板泡一夜，就算洗干净了？",
+   "dur": 5.0,
+   "action": "She lifts one corner of the board out of the water and lets it drop back with a small splash, wipes her palm on her apron, points down at the cloudy water, then looks back at the camera and raises her eyebrows.",
+   "camera": "static waist-up, very slight slow push-in",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn ordinary Chinese woman in her thirties, no makeup, dark hair in a low bun, faded grey cotton T-shirt, beige apron, stands at an old stainless-steel kitchen sink with a white tiled backsplash and worn wooden cabinets; a wooden chopping board lies half-submerged in a plastic basin of cloudy water in the sink.\nFIRST FRAME: she stands at the sink, both hands on the wooden board in the basin, looking at the lens with a sceptical face.\nACTION: she lifts one corner of the board out of the water and lets it drop back with a small splash, wipes her palm on her apron, points down at the cloudy water, then looks back at the camera and raises her eyebrows.\nCamera: static, waist-up, very slight slow push-in.\nWarm natural daylight from the small window on the left, photorealistic, realistic skin texture, real home kitchen, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.8 and fills the shot): 砧板泡一夜，就算洗干净了？",
+   "seed": 86120240
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, close medium shot. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige apron, stands at the same old kitchen sink with white tiled backsplash and worn wooden cabinets. She holds a wet wooden chopping board up with its BACK facing the camera: dark grey-green mould patches, water stains and one thin crack are clearly visible in the wood grain, the wood looks soaked and swollen. Her frowning face is in the upper third of the frame, slightly out of focus, eyes on the board. Natural daylight from the left. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, clean unspotted wood, dry board, shiny new board, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "木头喝饱水，霉从里面长出来。",
+   "dur": 5.0,
+   "action": "She turns the board slightly so the dark grey-green mould patches face the camera, rubs one patch with her thumb, then shakes her head and looks straight at the lens.",
+   "camera": "static close medium shot, very slight slow push-in on the mould patches",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit (faded grey cotton T-shirt, beige apron), same old kitchen sink with white tiled backsplash and worn wooden cabinets.\nFIRST FRAME: close medium shot, she holds the wet wooden board up with its back toward the camera, dark mould patches visible; her frowning face in the upper third of the frame.\nACTION: she turns the board slightly so the dark grey-green mould patches face the camera, rubs one patch with her thumb, then shakes her head and looks straight at the lens.\nCamera: static close medium shot, very slight slow push-in on the mould patches.\nWarm natural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.7 and fills the shot): 木头喝饱水，霉从里面长出来。",
+   "seed": 86120250
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige apron, stands at the counter beside the same old kitchen sink with white tiled backsplash and worn wooden cabinets. She holds a wooden chopping board upright on its edge, its bottom on the sink drainboard and its top edge against the tiled wall; her other hand holds a small dry cloth. She looks into the camera with a calm small nod. Natural daylight from the left, real home kitchen. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "擦干立起来。下次带你看别的。",
+   "dur": 5.0,
+   "action": "She wipes the board dry with the cloth, sets it upright and steady against the wall, pats the top edge once, then turns her head to the camera and nods.",
+   "camera": "static medium shot, slightly slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same old kitchen sink with white tiled backsplash and worn wooden cabinets.\nFIRST FRAME: medium shot from head to waist; she holds the wooden board upright on its edge on the sink drainboard, its top edge against the tiled wall, a small dry cloth in her other hand, looking at the lens with a small nod.\nACTION: she wipes the board dry with the cloth, sets it upright and steady against the wall, pats the top edge once, then turns her head to the camera and nods.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nWarm natural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 擦干立起来。下次带你看别的。",
+   "seed": 86120260
+  }
+ ]
+}

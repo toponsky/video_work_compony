@@ -16,6 +16,7 @@
 - 火山出片（Seedance 提示词）→ `company/16-volc-prompt.md`
 - 音乐 MV（原创歌 + 数字人 + 多机位 + 发布排期）→ `company/19-music-mv.md`
 - 拟人动物舞（《它跳得够妖娆》）→ `company/24-dance-animal.md`
+- 生活真相（生活里的小真相，辅助线）→ `roles/teams/4-insight.md`
 - 短视频加速出片（tela / H3 裸金属引擎）→ 技能 `tela`（`~/.agents/skills/tela/`）
 - 参考图拆解 / 封面拆解 / 影调复用 → 技能 `style-card`（抽风格不还原内容，出风格卡再套 Qwen/Flux/H3）
 - 生产队角色 → `roles/teams/_shared.md` + 对应队文件（`1-film.md` / `2-drama.md` / `3-science.md` / `4-news.md`）

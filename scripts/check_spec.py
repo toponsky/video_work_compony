@@ -194,8 +194,9 @@ def main():
         if _t == "insight":
             if "assets/scenes/insight-" not in _blob2:
                 errors.append("insight 线必须用 assets/scenes/insight-*.png")
-            if "assets/characters/host-" not in _blob2:
-                errors.append("insight 线必须用 assets/characters/host-*.png")
+            # 2026-12-09 主管：insight 线人物卡接受 host-* 或 insight-*（组规用 insight-* 前缀，闸门不再只认 host-）
+            if not ("assets/characters/host-" in _blob2 or "assets/characters/insight-" in _blob2):
+                errors.append("insight 线必须用 assets/characters/host-*.png 或 insight-*.png")
 
     if "take" in spec:
         check_take(spec, voices, chars, errors, warns)
@@ -233,7 +234,9 @@ def main():
     #    证据：两条爆款首镜都是「儿媳正面 + 一句当面质问 + 手上一个具体物」，
     #    3 秒 69.7 / 71.0；我们三条首镜是「对方独白施压」，3 秒 53.1–53.9。
     LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead", "drama-horseman", "comedy-village-man", "comedy-village-man-front", "comedy-village-man-threeq", "comedy-brickworker-man", "comedy-brickworker-man-front", "comedy-brickworker-man-threeq", "comedy-brickworker-woman-front", "comedy-brickworker-woman-threeq"}  # 2026-12-08 增补：崖边谐音梗线的男主就是主角  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
-    if shots and not _is_music:
+    # 2026-12-09 修：主角质问/反问 hook 这两条是「反转喜剧」的口径，不适用于 insight/dance 等生活线
+    _ask_genre = str(spec.get("type") or "").lower() not in ("insight", "dance", "mv")
+    if shots and not _is_music and _ask_genre:
         c0 = (shots[0].get("compose", {}) or {}).get("char", "")
         c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])
         if c0id and c0id not in LEAD_CHARS:

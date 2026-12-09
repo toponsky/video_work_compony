@@ -1,0 +1,66 @@
+{
+ "slug": "20261210-insight-fridge",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "冰箱别塞满",
+ "hook_line": "冰箱塞这么满？",
+ "reveal_line": "冷气根本转不动",
+ "end_hook": "下次带你看别的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "source_structure": "需求单 demands/2026-12-09-tonight.md 第 1 条（生活真相 / 15s / 3 镜 / 明天 09:00）。结构：首镜＝塞爆的冰箱+当面质问+抛出反常识结论（冷气转不动）；第 2 镜＝对照证据（门关不上→抽两盒→门自己关严）；第 3 镜＝做法+原来如此（留三成空）+系列钩子。",
+ "note": "《冰箱别塞满》15s / 3 镜 × 5.0s。① 首帧 3 张由 CFO 用 gpt-image-2.6 出（原 s01b/s02b/s03c，已按管线改名 s01/s02/s03），本组 G0 已签（2026-12-09 18:56）；② t01 上一版判 FAIL（motion 0.7 < 1.0，且开头念了分镜说明），本版按主管新 prompt（prompts/t01.v3.txt）重出，动作层加大位移；③ 仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end；④ 首镜台词在主管 t01.v2 原句「冰箱塞这么满，冷气根本转不动。」基础上只把逗号改问号（G2 要求 hook_line 带质问），其余逐字不动；⑤ 人物沿用本片定妆（灰针织+白百褶裙+白帆布鞋），与 host-a 人物卡造型不同，本版不改卡，待主管决定是否回写人物卡。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Vertical 9:16 photorealistic cinematic film still, medium-full shot from head to feet. A Chinese woman in her late 20s stands on the right side of the frame beside an open stainless-steel refrigerator on the left, the fridge packed full with clear plastic containers of fruit and vegetables on every shelf. Her right hand grips the fridge door handle, her left hand rests on the door edge; her body is slightly angled toward the camera and she looks straight into the lens with a calm questioning face. She wears a light grey ribbed knit top with three-quarter sleeves, a white pleated mini skirt and white canvas sneakers, both feet flat on the wooden floor. Bright white kitchen: white cabinets, marble countertop, wooden cutting board, a vase of white flowers by the window on the right, warm daylight from the right. No text, no watermark, no subtitles.",
+    "neg": "empty room, no person, different person, second person, extra people, missing feet, cropped feet, floating torso, cut at waist, deformed hands, extra fingers, raised foot, lifted leg, kneeling, bending, dark, blue cast, different room, grey studio background, text, watermark, letters, subtitles, cartoon, illustration, closed fridge, empty fridge",
+    "denoise": 1.0
+   },
+   "native": true,
+   "line": "冰箱塞这么满？冷气根本转不动。",
+   "dur": 5.0,
+   "action": "She pulls the fridge door wider, leans in and pushes a stack of containers back with her palm; the door still will not close. She yanks one container out, frowns at the door, then turns her head to the camera.",
+   "camera": "static medium-full shot, head to feet, fridge on the left, subject on the right, very slight slow push-in",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nA Chinese woman in her late 20s, light grey ribbed knit top, white pleated mini skirt, white canvas sneakers, stands beside an open refrigerator on the left of the frame; the fridge is packed full of clear food containers on every shelf, bright white kitchen behind her with white cabinets, marble countertop and a window with white flowers on the right.\nFIRST FRAME: she stands beside the open fridge door, right hand on the handle, body turned slightly toward camera, looking at the lens.\nACTION: she pulls the fridge door wider, leans in and pushes a stack of containers back with her palm; the door still will not close; she yanks one container out, frowns at the door, then turns her head to the camera.\nCamera: static, medium-full shot from head to feet, subject on the right, fridge on the left, very slight slow push-in.\nWarm bright domestic kitchen light, photorealistic, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.8 and fills the shot): 冰箱塞这么满？冷气根本转不动。",
+   "seed": 86120210
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Vertical 9:16 photorealistic cinematic film still, medium shot from mid-thigh up. The same Chinese woman stands on the right of the frame with the open stainless-steel refrigerator on her left, its shelves packed tight with stacked clear plastic containers of fruit and vegetables. Her left hand holds the fridge door edge, her right index finger points at a stack of containers; she looks into the lens with a slightly troubled face. Same outfit: light grey ribbed knit top with three-quarter sleeves, white pleated mini skirt. Bright white kitchen: white cabinets, marble countertop, wooden cutting board, white flowers by the window on the right, warm daylight from the right. No text, no watermark, no subtitles.",
+    "neg": "empty room, no person, different person, second person, extra people, deformed hands, extra fingers, three hands, dark, blue cast, different room, grey studio background, text, watermark, letters, subtitles, cartoon, illustration, cold blue fridge light, empty fridge, different outfit, jeans",
+    "denoise": 1.0
+   },
+   "native": true,
+   "line": "门关不上，别怪门，是塞太满了。",
+   "dur": 5.0,
+   "action": "She pulls two containers out and hugs them against her chest, then pushes the fridge door shut with her hip and hand; the door closes cleanly with a soft click. She blinks at the door, looks back at the camera and raises her eyebrows.",
+   "camera": "static medium shot from mid-thigh up, fridge on the left, slight slow push-in toward the closing fridge door",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame Chinese woman, same outfit: light grey ribbed knit top, white pleated mini skirt, white canvas sneakers. Same bright white kitchen, open refrigerator on the left, shelves packed tight with clear plastic containers.\nFIRST FRAME: medium shot from mid-thigh up; her left hand holds the fridge door edge, her right index finger points at the packed containers, she looks at the camera with a troubled face.\nACTION: she pulls out two containers and hugs them against her chest, then pushes the fridge door shut with her hip and her hand; the door closes cleanly with a soft click; she blinks at the closed door, looks back at the camera and raises her eyebrows.\nCamera: static medium shot from mid-thigh up, fridge on the left, slight slow push-in toward the closing door.\nWarm bright domestic kitchen light, photorealistic, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.7 and fills the shot): 门关不上，别怪门，是塞太满了。",
+   "seed": 86120220
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Vertical 9:16 photorealistic cinematic film still, medium-full shot from head to feet. The same Chinese woman stands beside the open stainless-steel refrigerator on the left, holding a clear plastic container of mixed salad in both hands at chest height, looking into the lens with a small understanding nod. Same outfit: light grey ribbed knit top with three-quarter sleeves, white pleated mini skirt, white canvas sneakers, both feet flat on the wooden floor. Bright white kitchen: white cabinets, marble countertop, wooden cutting board, white flowers by the window on the right, warm daylight from the right. No text, no watermark, no subtitles.",
+    "neg": "empty room, no person, different person, second person, extra people, missing feet, cropped feet, floating torso, deformed hands, extra fingers, raised foot, lifted leg, three hands, dark, blue cast, different room, grey studio background, text, watermark, letters, subtitles, cartoon, illustration, different outfit, jeans",
+    "denoise": 1.0
+   },
+   "native": true,
+   "line": "留三成空就行。下次带你看别的。",
+   "dur": 5.0,
+   "action": "She sets the container down on the counter, spreads the remaining containers apart so clear gaps open between them and in front of the cold-air vent, closes the fridge door with one hand, pats the door twice, then turns to the camera and gives one small nod.",
+   "camera": "static medium-full shot, head to feet, fridge on the left, slight slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame Chinese woman, same outfit: light grey ribbed knit top, white pleated mini skirt, white canvas sneakers. Same bright white kitchen, open refrigerator on the left.\nFIRST FRAME: medium-full shot from head to feet; she holds a clear plastic container of mixed salad in both hands at chest height and looks at the camera.\nACTION: she sets the container down on the counter, spreads the remaining containers apart so clear gaps open between them and in front of the cold-air vent, closes the fridge door with one hand, pats the door twice, then turns to the camera and gives one small nod.\nCamera: static medium-full shot from head to feet, fridge on the left, slight slow push-in to her face at the end.\nWarm bright domestic kitchen light, photorealistic, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 留三成空就行。下次带你看别的。",
+   "seed": 86120230
+  }
+ ],
+ "asset_status": "首帧 3 张已有并 G0 签核（2026-12-09 18:56，生活真相组）：content/output/20261210-insight-fridge/stills/{s01,s02,s03}.png（原 CFO 出资的 s01b/s02b/s03c，已按 tela 管线改名；被否版本在 stills/_alt/）。场景卡 assets/scenes/insight-kitchen.png、人物卡 assets/characters/host-a.png（本片造型见 note，未回写卡）。仅首帧驱动，无尾帧。"
+}
