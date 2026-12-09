@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""LinSeek 站外 GPT Image 出图（公司所有图片的唯一入口）。
+
+用法：
+  python3 scripts/linseek_image.py --prompt-file p.txt --out out.png
+  python3 scripts/linseek_image.py --prompt "..." --out out.png --size 1024x1536 --n 2
+  python3 scripts/linseek_image.py --prompt "..." --out out.png --model gpt-image-2.6-sunburst
+  python3 scripts/linseek_image.py --prompt "..." --out out.png --ref ref.png   # 图生图/编辑
+
+规格：
+  base  https://linseekai.com/external/openai/v1
+  key   钥匙串 linseek-ext-key（站外，只出图；站内 key 只走 H3 视频）
+  模型  gpt-image-2.6-sunburst（默认）；可选 gpt-image-2 / 2.5-flare / 2.5-sunburst / 2.6-flare
+  成本  ≈ $0.044/张（1024×1536 实测余额差），脚本会记 state/linseek-cost.json
+"""
+import argparse, base64, json, os, ssl, subprocess, sys, time, urllib.request, datetime
+
+CTX = ssl.create_default_context()
+CTX.check_hostname = False
+CTX.verify_mode = ssl.CERT_NONE   # 该站证书链不全，与 curl -k 等价
+
+BASE = "https://linseekai.com/external/openai/v1"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+COST = os.path.join(ROOT, "state", "linseek-cost.json")
+DEFAULT_MODEL = "gpt-image-2.6-sunburst"
+
+def get_key():
+    k = os.environ.get("LINSEEK_EXT_KEY", "").strip()
+    if k: return k
+    try:
+        return subprocess.check_output(["security", "find-generic-password", "-s", "linseek-ext-key", "-w"],
+                                       text=True).strip()
+    except Exception:
+        sys.exit("找不到站外 key：设 LINSEEK_EXT_KEY 或写进钥匙串 linseek-ext-key")
+
+def wallet_usd(key):
+    try:
+        req = urllib.request.Request("https://www.linseekai.com/v1/billing", headers={"Authorization": f"Bearer {key}"})
+        d = json.load(urllib.request.urlopen(req, timeout=20, context=CTX))
+        return float(d.get("wallet", {}).get("available_usd") or 0)
+    except Exception:
+        return None
+
+def log_cost(n, before, after):
+    rec = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "images": n,
+           "wallet_before": before, "wallet_after": after}
+    if before is not None and after is not None:
+        rec["spent_usd"] = round(before - after, 6)
+    hist = []
+    if os.path.exists(COST):
+        try: hist = json.load(open(COST, encoding="utf-8"))
+        except Exception: hist = []
+    hist.append(rec)
+    json.dump(hist[-500:], open(COST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if rec.get("spent_usd") is not None:
+        print(f"成本：{n} 张 ${rec['spent_usd']:.4f}（余额 {before:.4f} → {after:.4f}）")
+
+def gen(prompt, out, size="1024x1536", n=1, model=DEFAULT_MODEL, ref=None, timeout=300):
+    key = get_key()
+    w0 = wallet_usd(key)
+    if ref:
+        # 图生图/编辑：OpenAI 兼容 /images/edits（multipart）
+        b = "----dsh" + str(int(time.time()))
+        fields = {"model": model, "prompt": prompt, "size": size, "n": str(n)}
+        body = b""
+        for k, v in fields.items():
+            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+        body += (f'--{b}\r\nContent-Disposition: form-data; name="image"; filename="{os.path.basename(ref)}"\r\n'
+                 f'Content-Type: image/png\r\n\r\n').encode() + open(ref, "rb").read() + b"\r\n"
+        body += f"--{b}--\r\n".encode()
+        url = BASE + "/images/edits"
+        req = urllib.request.Request(url, data=body, headers={
+            "Authorization": f"Bearer {key}", "Content-Type": f"multipart/form-data; boundary={b}"})
+    else:
+        payload = json.dumps({"model": model, "prompt": prompt, "n": n, "size": size}).encode()
+        req = urllib.request.Request(BASE + "/images/generations", data=payload, headers={
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    t0 = time.time()
+    try:
+        res = json.load(urllib.request.urlopen(req, timeout=timeout, context=CTX))
+    except urllib.error.HTTPError as e:
+        sys.exit(f"HTTP {e.code}: {e.read()[:300].decode(errors='ignore')}")
+    imgs = res.get("data") or []
+    if not imgs:
+        sys.exit(f"无图返回：{str(res)[:300]}")
+    outs = []
+    for i, item in enumerate(imgs):
+        p = out if len(imgs) == 1 else out.replace(".png", f"-{i+1}.png").replace(".jpg", f"-{i+1}.jpg")
+        if item.get("b64_json"):
+            open(p, "wb").write(base64.b64decode(item["b64_json"]))
+        elif item.get("url"):
+            open(p, "wb").write(urllib.request.urlopen(item["url"], timeout=120, context=CTX).read())
+        else:
+            sys.exit(f"未知返回结构：{list(item)}")
+        outs.append(p)
+    w1 = wallet_usd(get_key())
+    log_cost(len(imgs), w0, w1)
+    print(f"完成 {len(outs)} 张 / {time.time()-t0:.1f}s / 模型 {model}")
+    for p in outs: print(" →", p)
+    return outs
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prompt"); ap.add_argument("--prompt-file")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--size", default="1024x1536")
+    ap.add_argument("--n", type=int, default=1)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--ref", help="参考图（走 /images/edits）")
+    a = ap.parse_args()
+    prompt = a.prompt or (open(a.prompt_file, encoding="utf-8").read().strip() if a.prompt_file else None)
+    if not prompt: sys.exit("缺 --prompt 或 --prompt-file")
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    gen(prompt, a.out, a.size, a.n, a.model, a.ref)
+
+if __name__ == "__main__":
+    main()

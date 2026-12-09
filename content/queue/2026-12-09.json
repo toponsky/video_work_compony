@@ -21,22 +21,24 @@
    "file": "content/output/20261209-c10-mastiff-v2/final.mp4",
    "title": "人和狗生不了的",
    "desc": "在农村院子夸完人家房子，他又看上了院里的藏獒……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "slot": 3,
    "note": "c10 v4（Owner 2026-12-09 10:34 亲口「c10 过了」）：15.29s / 1080×1920 / 2 镜（4.46s 进院边走边夸 + 10.83s 贴在狗边问完）。针对 Owner 06:38 两条缺陷重做——镜1 改成他朝镜头真走两步、人逐渐变大（不再是裁切放大的死帧）；删掉会瞬移的那一镜，狗从趴到站起来是真实位移。G4：strict_qc PASS（fails=[]；motion 1.8；峰值 −1.5dB / −13.05 LUFS）。G5：搞笑组签核（依据 Owner 10:34 亲口过片），证据 full-frames.png 18 格全覆盖。｜12:05 CFO 按新映射改为 slot3（12:30 搞笑档）",
-   "qc": "content/output/20261209-c10-mastiff-v2/qc.json"
+   "qc": "content/output/20261209-c10-mastiff-v2/qc.json",
+   "published_at": "2026-12-09T12:31:03+00:00"
   },
   {
    "slug": "20261209-mv-renjianjiku-v4",
    "file": "content/output/20261209-mv-renjianjiku-v4/final.mp4",
    "title": "人间疾苦",
    "desc": "打卡机、加班、房租、体检报告——一首唱给打工人的《人间疾苦》。原创 AI 歌曲 MV。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "slot": 4,
    "note": "90.5s / 1080×1920；11 段逐句对歌词、9 场景、同一张人像。修复版（00:42）：只对 s06/s07/s08 三段裁底 175px（去 H3 乱码文字），其余 8 段原构图不裁（s01/s11 脚在画面内），裁完重烧 subs + 左下「AI 生成」角标；原件 final-v4-orig.mp4 留档；虚化带版/全片裁底版均 superseded。G4 音乐闸（开发部 23:35 授权）：strict_qc --no-asr PASS（fails=[]；−1.2dB / −13.99 LUFS / motion 1.6）+ mv_lyric_qc PASS 77.3%（≥70%）。G5：MV组 2026-12-09T00:47:36 六项签；抽帧 person-check-fixed.png（11 段 × 首/尾 22 格）+ evidence-51-55.png + scan-bottom-after-fix.png；s02/s04/s08/s10 段尾特写为已知特征不重渲；s02C 白织物原片固有、接受。｜12:05 CFO 按新映射改为 slot4（18:00 MV 档）",
-   "qc": "content/output/20261209-mv-renjianjiku-v4/qc.json"
+   "qc": "content/output/20261209-mv-renjianjiku-v4/qc.json",
+   "published_at": "2026-12-09T18:01:25+00:00"
   }
  ],
  "blocked": [

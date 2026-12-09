@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""LinSeek 钱包与出图成本看门狗（每日）。
+- 读钱包余额 → 与上次快照比 → 记当日花费
+- 输出：余额、今日花费、本月累计、是否低于阈值
+- 追加 state/linseek-daily.csv
+用法：python3 scripts/linseek_watch.py [--quiet]
+"""
+import argparse, csv, datetime, json, os, ssl, subprocess, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SNAP = os.path.join(ROOT, "state", "linseek-wallet.json")
+CSV = os.path.join(ROOT, "state", "linseek-daily.csv")
+LOW_USD = 3.0
+CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+
+def key():
+    k = os.environ.get("LINSEEK_EXT_KEY", "").strip()
+    if k: return k
+    try:
+        return subprocess.check_output(["security","find-generic-password","-s","linseek-ext-key","-w"], text=True).strip()
+    except Exception:
+        sys.exit("找不到 linseek-ext-key")
+
+def wallet():
+    req = urllib.request.Request("https://www.linseekai.com/v1/billing",
+                                 headers={"Authorization": f"Bearer {key()}"})
+    d = json.load(urllib.request.urlopen(req, timeout=20, context=CTX))
+    return float(d.get("wallet", {}).get("available_usd") or 0)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--quiet", action="store_true"); a = ap.parse_args()
+    w = wallet()
+    today = datetime.date.today().isoformat()
+    prev = {}
+    if os.path.exists(SNAP):
+        try: prev = json.load(open(SNAP, encoding="utf-8"))
+        except Exception: prev = {}
+    last_w = prev.get("wallet")
+    last_day = prev.get("day")
+    spent = round(last_w - w, 4) if last_w is not None else None
+    json.dump({"day": today, "wallet": w, "prev_day": last_day, "prev_wallet": last_w},
+              open(SNAP, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 月度累计：读 CSV 本月 sum
+    month_total = 0.0
+    if os.path.exists(CSV):
+        for row in csv.DictReader(open(CSV, encoding="utf-8")):
+            if row.get("date", "").startswith(today[:7]):
+                try: month_total += float(row.get("spent_usd") or 0)
+                except Exception: pass
+    row_spent = spent if spent is not None and spent >= 0 else 0.0
+    new = not os.path.exists(CSV)
+    with open(CSV, "a", encoding="utf-8", newline="") as f:
+        wr = csv.writer(f)
+        if new: wr.writerow(["date","wallet_before","wallet_after","spent_usd"])
+        wr.writerow([today, "" if last_w is None else f"{last_w:.6f}", f"{w:.6f}", f"{row_spent:.4f}"])
+    month_total += row_spent
+    if not a.quiet:
+        print(f"LinSeek 余额 ${w:.2f}（阈值 ${LOW_USD}）")
+        print(f"今日出图花费 ${row_spent:.4f}" + ("" if spent is not None else "（首次快照，无法算差）"))
+        print(f"本月累计 ${month_total:.4f}")
+        if w < LOW_USD: print(f"ALERT 余额低于 ${LOW_USD}，需充值")
+
+if __name__ == "__main__":
+    main()

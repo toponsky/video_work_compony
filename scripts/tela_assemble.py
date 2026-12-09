@@ -20,11 +20,55 @@
 import argparse, json, os, re, subprocess, sys
 
 AI_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UPSCALE = os.path.join(ROOT, "scripts", "upscale_video.py")
+GPU_GATE = os.path.join(ROOT, "scripts", "gpu_gate.py")
 
 
 def dur(p):
     return float(subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode().strip())
+
+
+def probe_wh(p):
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                   "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", p]
+                                  ).decode().strip()
+    w, h = out.split("x")[:2]
+    return int(w), int(h)
+
+
+def _gate(cmd):
+    return subprocess.run([sys.executable, GPU_GATE, cmd, "--engine", "comfy", "--wait", "1800"]).returncode
+
+
+def upscale_clip(src, out, w=1080, h=1920, fps=24, chunk=200):
+    """RealESRGAN 超分单个镜头；按 chunk 帧分块避免显存爆，最后无损拼接。"""
+    total = dur(src)
+    frames = int(total * fps) + 1
+    parts = []
+    for k, skip in enumerate(range(0, frames, chunk)):
+        part = os.path.join(os.path.dirname(out), os.path.basename(out).replace(".mp4", f"_p{k}.mp4"))
+        cap = min(chunk, frames - skip)
+        r = subprocess.run([sys.executable, UPSCALE, "--in", src, "--out", part,
+                            "--w", str(w), "--h", str(h), "--fps", str(fps),
+                            "--cap", str(cap), "--skip", str(skip)],
+                           capture_output=True, text=True, timeout=3600)
+        if os.path.exists(part) and os.path.getsize(part) > 1000:
+            parts.append(part)
+        else:
+            print("upscale chunk fail", k, (r.stdout or "")[-200:], flush=True)
+            return None
+    lst = out + ".txt"
+    with open(lst, "w") as f:
+        for q in parts:
+            f.write(f"file '{os.path.abspath(q)}'\n")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0",
+                        "-i", lst, "-c", "copy", out], capture_output=True, text=True)
+    if not os.path.exists(out) or os.path.getsize(out) < 1000:
+        print("upscale concat fail", (r.stderr or "")[-200:], flush=True)
+        return None
+    return out
 
 
 def wrap(line, n=16):
@@ -62,6 +106,11 @@ def main():
     ap.add_argument("--no-badge", action="store_true")
     ap.add_argument("--no-subs", action="store_true", help="不烧字幕（Owner 2026-12-07：这条片不要字幕）")
     ap.add_argument("--no-hook", action="store_true", help="不烧开场钩子字幕")
+    ap.add_argument("--no-upscale", action="store_true",
+                    help="跳过 RealESRGAN 超分（草稿/预览用；正式出片必须超分）")
+    ap.add_argument("--upscale-chunk", type=int, default=200, help="超分分块帧数，默认 200（约 8 秒）")
+    ap.add_argument("--freeze-tail", type=float, default=0.0,
+                    help="结尾定格秒数：克隆最后一帧延长画面，音频同步补静音（笑声等用 --sfx 加）")
     a = ap.parse_args()
 
     if not a.bgm and not a.no_bgm:
@@ -77,6 +126,30 @@ def main():
             sys.exit(f"缺片段 {p}")
         clips.append((i, p, shot))
 
+    # ---- 超分：逐镜 RealESRGAN → 1080×1920（Owner 2026-12-09 定，tela 线正式口径）----
+    if a.no_upscale:
+        prepared = [(i, p, shot) for i, p, shot in clips]
+    else:
+        need = [(i, p) for i, p, _ in clips
+                if (lambda wh: wh[0] < 1080 or wh[1] < 1920)(probe_wh(p))]
+        up_map = {}
+        if need:
+            if _gate("acquire") != 0:
+                sys.exit("GPU 锁等待超时，超分未做；急用可加 --no-upscale")
+            try:
+                for i, p in need:
+                    hd = os.path.join(a.clips, f"t{i:02d}-hd.mp4")
+                    w0, h0 = probe_wh(p)
+                    print(f"upscale t{i:02d} {w0}×{h0} → 1080×1920 …", flush=True)
+                    if upscale_clip(p, hd, 1080, 1920, 24, a.upscale_chunk) is None:
+                        sys.exit(f"超分失败 t{i:02d}")
+                    up_map[i] = hd
+            finally:
+                _gate("release")
+        prepared = [(i, up_map.get(i, p), shot) for i, p, shot in clips]
+        print("upscaled:", ", ".join(f"t{i:02d}" for i in sorted(up_map)) or "already-1080", flush=True)
+
+    clips = prepared
     lst = os.path.join(a.clips, "concat-final.txt")
     with open(lst, "w") as f:
         for _, p, _ in clips:
@@ -144,13 +217,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         vf += (f",drawtext=fontfile='{AI_FONT}':text='AI 生成':fontcolor=white@0.85:fontsize=32:"
                f"box=1:boxcolor=black@0.45:boxborderw=10:x=40:y=h-80")
     video = os.path.join(a.clips, "_video.mp4")
+    if a.freeze_tail > 0:
+        vf += f",tpad=stop_mode=clone:stop_duration={a.freeze_tail}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-vf", vf, "-an",
                     "-c:v", "libx264", "-crf", "19", "-preset", "medium", video], check=True)
 
     # ---- 音频：口播 + BGM（闪避）+ 音效 ----
-    total = dur(joined)
+    total = dur(joined) + max(0.0, a.freeze_tail)
     inputs = ["-i", joined]
-    flt = ["[0:a]aresample=48000,asplit=2[voc][sc]"]
+    flt = [f"[0:a]aresample=48000,apad,atrim=0:{total},asplit=2[voc][sc]"]
     mix = ["[voc]"]
     idx = 1
     if a.bgm:
@@ -195,7 +270,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if m and float(m.group(1)) < -45:
         print(f"SILENT_FINAL mean={m.group(1)}dB 检查音轨")
         sys.exit(3)
-    print(f"done {out} {dur(out):.1f}s mean={m.group(1) if m else '?'}dB max={mx.group(1) if mx else '?'}dB")
+    print(f"done {out} {dur(out):.1f}s mean={m.group(1) if m else '?'}dB max={mx.group(1) if mx else '?'}dB"
+          + (f" freeze_tail={a.freeze_tail}s" if a.freeze_tail else ""))
 
 
 if __name__ == "__main__":

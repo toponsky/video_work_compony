@@ -1804,3 +1804,28 @@
 - 背景：09:40 改发布映射（1=生活真相 2=跳舞 3=搞笑 4=MV）时，当天队列未同步，仍为 slot2=c10 / slot3=MV → 12:30 会误发 MV、18:00 空档
 - 处置：c10《人和狗生不了的》→ slot3（12:30）；MV《人间疾苦》→ slot4（18:00）
 - 教训：**改发布映射必须当天就把队列 slot 对一遍**，不能只对明天生效
+
+## D-20261209-09 · tela 产线改用 RealESRGAN 超分
+- 时间：2026-12-09 14:52
+- 类型：技术 / 质量
+- 决策人：Owner（"要改成 RealESRGAN 超分"）
+- 背景：12-07 切 tela 后，`tela_assemble.py` 的 1080×1920 是 ffmpeg `scale`（bicubic），SOP 里写的「超分」只存在于旧 ComfyUI 线（`h3_take.py` / `finalize_video.py`）——即 tela 线实际没超分，和 SOP 口径不一致；480p 云端素材用 ffmpeg 放大后面部糊。
+- 改法：
+  1. `scripts/tela_assemble.py` 拼接前**逐镜**跑 `upscale_video.py`（RealESRGAN_x2plus → 1080×1920），按 200 帧分块防显存爆；1080 以上的素材跳过；`--no-upscale` 只给草稿/预览。
+  2. 超分需要 GPU：脚本自己抢 `gpu_gate`（engine=comfy），父进程已持锁时走嵌套放行。
+  3. `state/policy.yaml` engines 增加 `h3_final_upscale: realesrgan`。
+- 代价：每 5 秒镜多约 30–60 秒卡时（15 秒片约 +2–3 分钟）。
+- 待办：用一条真实片（c11-wafang-v2）验证 25 步本地素材 + 新超分的成片质量，并与云端 480p 素材对比。
+
+## D-20261209-09 · 所有图片改用 LinSeek 站外 GPT Image 2.6 Sunburst
+- 时间：2026-12-09 18:25
+- 类型：技术路线 / 成本
+- 决策人：Owner
+- 内容：
+  1. **所有图片**（分镜静帧、人物卡、场景、封面、头图、MV 首帧）一律用 `gpt-image-2.6-sunburst`
+  2. base `https://linseekai.com/external/openai/v1`，用**站外 key**（钥匙串 `linseek-ext-key`）；站内 key 仅能走 H3 视频，暂不用
+  3. 视频渲染不变：**MV 走本地 ComfyUI**（音频驱动口型），其余走**本地 tela**；首帧/尾帧/动作三类 prompt 分开写
+  4. **已存在的本地生成 assets 要删除并用新模型重生成**——但**必须先备份到 NAS 再删**
+  5. 成本记账：`scripts/linseek_image.py` 每次自动记余额差；`scripts/linseek_watch.py` 每日更新，低于 $3 报警
+- 实测：单张 1024×1536 约 36 秒、**$0.0444/张**（≈¥0.32）；钱包初始 $5.98
+- 工具：`scripts/linseek_image.py`（生成/编辑）、`scripts/linseek_watch.py`（成本）

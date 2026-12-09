@@ -1,4 +1,4 @@
-version: 2026-12-09T09:40
+version: 2026-12-09T18:06
 updated_by: CFO
 lines:
   搞笑:
@@ -50,6 +50,15 @@ providers:
   local_h3:
     enabled: true
     price_per_segment_cny: 0
+    note: 视频渲染：MV 走本地 ComfyUI（音频驱动口型），其余走本地 tela；首尾帧 + 三类 prompt 分开写
+  linseek_image:
+    enabled: true
+    model: gpt-image-2.6-sunburst
+    base: https://linseekai.com/external/openai/v1
+    key_ref: keychain:linseek-ext-key
+    scope: 所有图片（分镜静帧/人物卡/场景/封面/头图/MV首帧）
+    price_usd_per_image: 0.0444
+    note: Owner 2026-12-09：图片一律走站外 GPT Image；站内 key 只走 H3 视频（暂不用）
 forbidden:
   subjects:
   - 婆婆
@@ -66,7 +75,10 @@ engines:
   h3_video: tela
   h3_mv: comfyui
   h3_image: comfyui
-  note: Owner 2026-12-07：H3 视频一律走 tela；MV 数字人口型与 H3 生图仍走 ComfyUI
+  h3_final_upscale: realesrgan
+  note: Owner 2026-12-07：H3 视频一律走 tela；MV 数字人口型与 H3 生图仍走 ComfyUI。 Owner 2026-12-09：tela
+    线成片统一走 RealESRGAN 超分（tela_assemble 拼接前逐镜超分）， ffmpeg scale 只允许出现在 --no-upscale
+    的草稿里。
 buffer:
   target_days: 2
   slots_per_day: 3
