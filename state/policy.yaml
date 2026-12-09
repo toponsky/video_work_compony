@@ -1,4 +1,4 @@
-version: 2026-12-08T17:57
+version: 2026-12-09T09:37
 updated_by: CFO
 lines:
   搞笑:
@@ -10,8 +10,8 @@ lines:
     note: 每天 1 条（Owner 2026-12-08 确认，不再讨论降频）
   生活真相:
     status: active
-    cadence: auxiliary
-    note: 15 秒，辅助线
+    cadence: daily_max_1
+    note: Owner 2026-12-09：每天可排 1 条（辅助线，但允许占一个档位）
   60秒连载:
     status: disabled
     note: Owner 2026-12-06 删除
@@ -72,3 +72,10 @@ buffer:
   slots_per_day: 3
   target_items: 6
   rule: 20:00 生产单先补池子，池子达标再排次日档；发布坏片时优先从池子顶上
+daily_mix:
+  slots: 3
+  lines:
+  - MV
+  - 生活真相
+  - 搞笑
+  note: Owner 2026-12-09：MV 一天一个 + 生活真相 1 条 + 其余给搞笑
