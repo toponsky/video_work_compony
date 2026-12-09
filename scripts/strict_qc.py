@@ -106,6 +106,8 @@ def main():
     has_audio = any(s.get("codec_type") == "audio" for s in streams)
     dur = float(p.get("format", {}).get("duration") or 0)
     want = sum(float(s.get("dur") or 0) for s in spec.get("shots", []))
+    # 2026-12-09 Owner 硬要求：搞笑片结尾定格 1 秒，这段时长算进 spec
+    want += float((spec.get("punch") or {}).get("freeze_sec") or 0)
     info.update(resolution=f"{v.get('width')}x{v.get('height')}", duration=round(dur, 2),
                 spec_duration=round(want, 2), has_audio=has_audio)
 

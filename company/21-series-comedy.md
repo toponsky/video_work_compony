@@ -36,3 +36,45 @@
 减肥第一天 / 周末计划 / 半夜偷吃 / 早起跑步 / 戒奶茶 / 学英语 / 存钱 / 打扫卫生 / 早睡 / 健身卡
 
 > 每个题材的一句话承诺：**她决定要做 → 立刻没做到 → 给出一个荒诞但真实感强的理由。**
+
+## 声音上的搞笑（Owner 2026-12-09 18:20 硬要求，从下一条起执行）
+
+> Owner 原话：「加 bgm，增强搞笑性。最后加长 1 秒静止帧，然后去网上找一个哄堂大笑的声响加进去。」
+> 三条不是「最好有」，是**出一条查一条**。
+
+### 1. 三条硬要求
+
+| # | 要求 | 落地方式 |
+|---|---|---|
+| A | BGM 要增强搞笑，轻快/鬼祟/滑稽，**跟动作卡点** | BGM 在笑点句处**收住**（不是淡出，是断），笑点句裸着说完；笑点前的 BGM 走「sneaky pizzicato / 鬼祟」类 tags |
+| B | **结尾定格 1 秒** | 笑点句说完后 `tpad=stop_mode=clone` 复制最后一帧 1 秒，画面不动、不加新动作 |
+| C | **哄堂大笑**音效在定格那 1 秒进来 | 真实人群笑声（CC0），不许合成/不许 TTS；点位落在定格起点 +0.05s |
+
+### 2. spec 里必须有 `punch` 块（装配脚本直接读，不靠口头交代）
+
+```json
+"punch": {
+  "bgm_tags": "sneaky comic pizzicato strings, cheeky woodblock, playful staccato, stops dead, no drums kit, instrumental",
+  "bgm_stop": true,
+  "punchline_at": 13.6,
+  "punchline_text": "我是来给你家修瓦房的，王婶让我来的。",
+  "freeze_start": 15.5,
+  "freeze_sec": 1.0,
+  "laugh": {"at": 15.55, "file": "assets/sfx/laugh/crowd-laugh-sfx.wav", "gain": "-6dB"}
+}
+```
+
+- `punchline_at`：成片时间轴（秒），**笑点句开口那一刻**；BGM 在这里断掉
+- `freeze_start` / `freeze_sec`：定格起点与时长（`freeze_sec` 同时算进 spec 总时长，`strict_qc` 已认）
+- `laugh.at`：笑声进来那一刻，一般 = `freeze_start + 0.05`
+- 笑声文件：`assets/sfx/laugh/crowd-laugh-sfx.wav`（3.2s 真人哄堂大笑，CC0，已 loudnorm 到 −14 LUFS / 峰值 −4.5dB，来源见同目录 README）；**文件没到位时装配只打一行跳过，不报错不静默**
+
+### 3. 谁做什么
+
+- **出单（组里）**：写 `punch` 块 + 给出 BGM tags + 在 `h3_prompt` 里确认笑点句的落点
+- **素材（Owner 指定人）**：找 CC0 真人笑声 → `assets/sfx/laugh/`
+- **装配（执行会话）**：`tela_assemble.py --bgm <bgm> --bgm-gain=-19dB --no-subs --no-hook`，脚本自动读 `punch`：断 BGM / 定格 / 加笑声
+
+### 4. 模板
+
+`content/2026-12-09/20261209-c11-wafang-v2.json`（16.50s，含 1s 定格）——第一条按新三条做的片子，其它片子照抄这个 `punch` 结构。

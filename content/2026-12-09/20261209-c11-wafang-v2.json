@@ -65,5 +65,18 @@
    "h3_prompt": "integrated_multimodal_description: Single continuous take, medium two shot in a swept concrete courtyard in front of a newly renovated single-storey village house: white plaster, red brick piers, corn bundles under the eave, a broken patch of missing tiles on the roof, warm late-afternoon light. The woman: 32-year-old Chinese rural woman, slim, round face, a single long black braid over her left shoulder, pale yellow short-sleeved cotton blouse tucked into dark grey loose trousers, black cloth shoes, hands quiet, a small towel folded in her left hand. The man: 45-year-old Chinese rural man, thin and wiry, sunburnt weathered face, deep forehead lines, short flat black hair grey at the temples, dark navy-blue work jacket over a grey crew-neck sweater, loose black work trousers, worn black canvas shoes, BOTH HANDS STILL IN HIS JACKET POCKETS. They look straight into each other's eyes. At 00:00.400 the woman steps half a pace closer to him, chin up, eyes on his face, and asks (S1): <d>[Chinese] 那…你看我这人咋样？</d> At 00:02.400 the man takes half a pace backwards, both hands still in his pockets, shoulders slightly raised, and answers flatly, eyes still on her face (S2): <d>[Chinese] 我是来给你家修瓦房的，王婶让我来的。</d> He keeps his hands in his pockets to the end of the shot. No on-screen text, no subtitles, no third person.\noverall_soundscape: courtyard ambience, footsteps on concrete, cloth rustle, a distant dog.\nnon_diegetic_music: none.",
    "native": true
   }
- ]
+ ],
+ "punch": {
+  "bgm_tags": "sneaky comic pizzicato strings, cheeky woodblock, playful staccato, light village comedy, builds to a punchline, stops dead, no drums kit, instrumental",
+  "bgm_stop": true,
+  "punchline_at": 13.6,
+  "punchline_text": "我是来给你家修瓦房的，王婶让我来的。",
+  "freeze_start": 15.5,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.55,
+   "file": "assets/sfx/laugh/crowd-laugh-sfx.wav",
+   "gain": "-6dB"
+  }
+ }
 }

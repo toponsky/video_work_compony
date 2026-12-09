@@ -118,6 +118,21 @@ def main():
                  "确实不要就显式 --no-bgm")
 
     spec = json.load(open(a.spec, encoding="utf-8"))
+    # ---- 搞笑线硬要求（Owner 2026-12-09 18:20）：BGM 卡点 + 结尾定格 1s + 哄堂大笑 ----
+    # spec["punch"] = {"punchline_at": 14.9, "freeze_sec": 1.0,
+    #                  "laugh": {"at": 15.5, "file": "assets/sfx/laugh/crowd-laugh-01.wav", "gain": "-8dB"},
+    #                  "bgm_stop": true}
+    punch = spec.get("punch") or {}
+    if punch.get("freeze_sec"):
+        a.freeze_tail = float(punch["freeze_sec"])
+    _laugh = punch.get("laugh") or {}
+    if _laugh.get("file"):
+        _lf = _laugh["file"] if os.path.isabs(_laugh["file"]) else os.path.join(ROOT, _laugh["file"])
+        if os.path.exists(_lf):
+            a.sfx.append("%s:%s:%s" % (_laugh.get("at", punch.get("freeze_start", 0)),
+                                       _lf, _laugh.get("gain", "-6dB")))
+        else:
+            print(f"[punch] 笑声素材还没到位，跳过：{_lf}", flush=True)
     out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.clips)), "final.mp4")
     clips = []
     for i, shot in enumerate(spec["shots"], 1):
@@ -230,7 +245,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     idx = 1
     if a.bgm:
         inputs += ["-stream_loop", "-1", "-i", a.bgm]  # BGM 比成片短就循环，别让后半段静音
-        flt.append(f"[{idx}:a]aresample=48000,apad,atrim=0:{total},volume={a.bgm_gain}[bg0]")
+        _bgm_end = total
+        if punch.get("bgm_stop") and punch.get("punchline_at"):
+            _bgm_end = max(0.2, float(punch["punchline_at"]))
+            print(f"[punch] BGM 在笑点处收住：{_bgm_end:.2f}s（之后留白给笑声）", flush=True)
+        flt.append(f"[{idx}:a]aresample=48000,apad,atrim=0:{_bgm_end},volume={a.bgm_gain},apad,atrim=0:{total}[bg0]")
         flt.append("[bg0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[bg]")
         mix.append("[bg]")
         idx += 1
@@ -246,7 +265,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         flt.append(f"[{idx}:a]aresample=48000,volume={gain},adelay={ms}|{ms}[fx{k}]")
         mix.append(f"[fx{k}]")
         idx += 1
-    flt.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0,"
+    flt.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,"
                               "alimiter=limit=0.95[aout]")
     mixed = os.path.join(a.clips, "_mixed.m4a")
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
@@ -254,8 +273,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     "-c:a", "aac", "-b:a", "192k", mixed], check=True)
 
     normalized = os.path.join(a.clips, "_mixed_norm.m4a")
+    _af = "loudnorm=I=-15:TP=-1.5:LRA=11"
+    if punch.get("freeze_sec"):
+        # 定格结尾别把笑声硬切掉：最后 0.25s 淡出
+        _af += f",afade=t=out:st={max(0.0, total - 0.25):.2f}:d=0.25"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mixed,
-                    "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+                    "-af", _af,
                     "-c:a", "aac", "-b:a", "192k", normalized], check=True)
     mixed = normalized
 

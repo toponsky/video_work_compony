@@ -40,6 +40,18 @@ def main():
     spent = round(last_w - w, 4) if last_w is not None else None
     json.dump({"day": today, "wallet": w, "prev_day": last_day, "prev_wallet": last_w},
               open(SNAP, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 今日真实花费：优先取逐次记录的余额差之和（更准，不怕跨天快照）
+    cost_json = os.path.join(ROOT, "state", "linseek-cost.json")
+    day_sum = 0.0
+    if os.path.exists(cost_json):
+        try:
+            for r in json.load(open(cost_json, encoding="utf-8")):
+                if str(r.get("at", "")).startswith(today) and r.get("spent_usd") is not None:
+                    day_sum += float(r["spent_usd"])
+        except Exception:
+            pass
+    if day_sum > 0:
+        spent = round(day_sum, 4)
     # 月度累计：读 CSV 本月 sum
     month_total = 0.0
     if os.path.exists(CSV):
