@@ -153,7 +153,9 @@ def main():
                           os.path.splitext(os.path.basename(a.video))[0] + "-frames.png")
     sh(["ffmpeg", "-v", "error", "-y", "-i", a.video,
         "-vf", "fps=1,scale=240:-2,tile=4x3", "-frames:v", "1", frames])
-    info["frames_sheet"] = frames
+    info["frames_sheet_auto"] = frames
+    # 签核时以「实际看过的那张图」为准（2026-12-08：自动图只盖 11s，漏了镜3 笑点 → 判无效签）
+    info["frames_sheet"] = a.frames if (a.frames and os.path.exists(a.frames)) else frames
 
     HUMAN_ITEMS = ["same_person", "background", "props", "joke", "subs", "badge"]
     if a.sign:

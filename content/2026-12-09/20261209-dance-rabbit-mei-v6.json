@@ -1,0 +1,30 @@
+{
+ "slug": "20261209-dance-rabbit-mei-v6",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Very wide vertical night shot of a city plaza: huge lit skyscrapers, fireworks high in the deep blue sky filling the upper half, wet stone paving reflecting neon in the bottom quarter. The rabbit is TINY and placed very low: its whole body, from ear tips to feet, occupies only about 26 percent of the image height, and its ear tips start at about 62 percent of the image height measured from the top, so the entire upper 60 percent of the frame is empty sky, fireworks and buildings. A small cream-white 3D plush rabbit with one floppy ear stands with one paw on its hip, chin slightly raised, half-lidded eyes, facing the camera, both feet on the ground. Exactly one rabbit, no people, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same very wide vertical night shot, EXACTLY the same camera distance and rabbit size as the reference image: the rabbit stays tiny and very low, ear tips at about 62 percent of the image height from the top, the upper 60 percent is empty sky, fireworks and buildings. Same cream-white plush rabbit, one floppy ear, same plaza and neon reflections. Final pose: caught mid slow half-turn, body angled three-quarters away, head turned back over the shoulder toward the camera with a sly half-lidded look, tail lifted, one short paw still raised. Short chubby arms, both feet on the ground, full body visible, exactly one rabbit, no people, no text.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Slow and smooth rather than fast bouncing. The rabbit stays in the lower half of the frame the whole time, never walks toward the camera, never grows in frame, feet planted in the same spot. It starts with a big slow hip circle on one side, then a full hip sway left and right with much larger amplitude, shoulders rolling, hands gliding along the body; then it drops into a deep body wave from chest to hips; then it performs ONE slow half-turn, leading with the hips, head turning last, glancing back over the shoulder at the camera with half-lidded eyes; then it turns back, plants both feet, pushes one hip out and holds a confident smirk with one short paw raised. Camera is locked off, framing never changes.",
+   "camera": "static eye-level full-body shot, camera locked, no zoom, no push-in, no orbit",
+   "seed": 86790001
+  }
+ ],
+ "note": "v6（第二轮 2-1，进缓冲池）：按 23:52 备忘——静帧兔子约 26–30% 画幅、耳顶 y≈1200（提示词与 v5/stills2 同源）；动作加大幅度（大幅胯、深波浪、一次慢半转身回眸）；camera static；1 镜 14s；音轨用参考片原声 14.875s（−1.5dB→loudnorm）；文案按 v4+A′ 教训先算显示窗口。"
+}

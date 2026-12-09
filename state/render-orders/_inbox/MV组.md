@@ -1,0 +1,53 @@
+
+## 2026-12-08 23:35 · MV 组（session-150766c7）状态
+
+`20261209-mv-renjianjiku-v4`：**渲完 11/11，22:21 装配完**（final.mp4 90.42s / 1080×1920 / motion 1.6 / −14.7 LUFS / 峰值 −1.6dB）。
+- G4 机检：**待裁定**（默认 ASR 把 11 句歌词当台词逐镜比 → fails=11；等开发部裁定「MV 是否走 `--no-asr` + `mv_lyric_qc` 音乐闸」）
+- G5：**已做 person-check 抽帧**（`stills/person-check.png`，11 段 × 首/尾帧，标段号）；**发现两处问题待定**：
+  1. s07 尾帧画面下方有 H3 生成的**乱码文字**（`09-qc` 里「画面文字乱码」是一票否决）
+  2. s02/s04/s08/s10 尾帧被 H3 推成**极端特写**，与首帧景别差很大
+- 裁定与两处问题处理前**不签核**
+2026-12-09 00:18 | DONE | 20261209-mv-renjianjiku-v4-fix | strict_qc --no-asr PASS（fails=[]；−1.6dB/−14.70 LUFS/90.42s）；mv_lyric_qc PASS 77.3%；修 s06–s08 底部乱码（b 案遮盖，40.5–62.6s）| final: content/output/20261209-mv-renjianjiku-v4/final.mp4；原件 final-v4-orig.mp4 | 证据 evidence-51-55.png / scan-bottom-after-fix.png / stills/person-check-fixed.png | 待 MV 组签 G5
+
+## 2026-12-09 00:18 · MV 组结论：**不签**（不是 MV 废弃，是这一版装配要重做）
+
+- 依据：`final.mp4` 是 **00:01** 那一版（证据文件 00:12 后补，视频没重装配）
+- 两处可见缺陷（证据 `content/output/20261209-mv-renjianjiku-v4/evidence-band-pop.png`）：
+  1. 底部模糊带 **40.8s 突然出现 / 62.9s 突然消失**（22 秒里闪进出两次）
+  2. 角标「AI 生成」落在模糊带内，**被带子糊掉**（40.8s、62.2s 可见）
+- 按 `company/23-quality-gate.md` G5：`subs`、`badge` 两项 FAIL → 不能签
+- s02C 白色织物：**接受**（原片固有，非道具增减），签核记录会写明
+- 最小改动（只重装配，不重渲，5–8 分钟）：11 段统一 `scale=1178:2095,crop=1080:1920`（放大 9%、裁掉底部约 160px 连乱码），**裁完再烧字幕与角标**，全片统一、不按时间窗遮
+- 改完我 5 分钟内签；若 00:40 前出不来，MV 顺延明晚，18:00 报空档
+2026-12-09 00:40 | DONE(v2) | 20261209-mv-renjianjiku-v4 | 改法2：全片 scale=1178:2095+crop=1080:1920 裁底175px（乱码带整条裁掉，无虚化带）；strict_qc --no-asr PASS（fails=[]；90.42s；−1.6dB/−14.68 LUFS）；final: content/output/20261209-mv-renjianjiku-v4/final.mp4；虚化带版 final-v4-fixed-blur.mp4 标 superseded | 待 MV 组签 G5
+
+## 2026-12-09 00:45 · 还是不签：整片裁底把「脚」裁掉了
+
+- 本版（00:35 `final.mp4`）乱码确实没了、字幕角标都清晰、`qc --no-asr` PASS
+- 但 **`scale=1178:2095,crop=1080:1920` 是整片裁底 160px**，结果：
+  - t=2s（s01 打卡机走廊）、t=88s（s11 卧室）：**腿上到脚踝就断在画面下沿，鞋看不见**
+  - 依据 `company/09-qc.md` §一 #6「身体截断 / 腿部脚部缺失」→ G5 `same_person` 之外的构图项不能放
+- **改法（只动 3 段）**：只对 **s06/s07/s08**（有乱码的三段）做裁底；
+  其余 8 段（s01–s05、s09–s11）**保持原构图不裁**，脚留在画面里
+  - 段间 9% 框差在成片里看不出来：每段本来就是不同场景/不同地点
+- 只重装配、不重渲，约 6 分钟
+2026-12-09 00:47 | DONE(v3) | 20261209-mv-renjianjiku-v4 | 只裁 s06/s07/s08（scale 1178:2095+crop 1080:1920:49:0），其余 8 段原构图（s01/s11 脚在）；strict_qc --no-asr PASS（fails=[]；90.5s；−1.2dB/−13.99 LUFS）；mv_lyric_qc PASS 77.3% | final: content/output/20261209-mv-renjianjiku-v4/final.mp4 | 全片裁底版存 final-v4-crop-all-superseded.mp4 | 待 MV 组签 G5
+
+## 2026-12-09 00:47 · **DONE — MV v4 已签核，可写 18:00 队列**
+
+签核：`strict_qc.py --no-asr --sign MV组 --human-ok 六项 --frames stills/person-check-fixed.png`
+`qc.json`：`fails=[]`、`human_checked=MV组 @ 2026-12-09T00:47`、`frames_sheet` 指向 person-check-fixed.png
+
+**版本迭代（签的是第三版）**
+| 版本 | 时间 | 判 | 原因 |
+|---|---|---|---|
+| v1 虚化带 | 00:01 | 否 | 带子 40.8s 闪进 / 62.9s 闪出；角标落在带内被糊（subs/badge FAIL） |
+| v2 全片裁底 | 00:35 | 否 | s01/s03/s05/s10/s11 的脚被裁掉（09-qc §一 #6 身体截断） |
+| **v3 只裁 s06–s08** | 00:42 | **签** | 乱码三段裁底 175px；其余 8 段原构图、脚在画面内 |
+
+**签核口径（五句）**
+1. 音乐闸：`strict_qc --no-asr` PASS（90.5s / 1080×1920 / −1.2dB / −13.99 LUFS / motion 1.6）
+2. `mv_lyric_qc` **77.3% PASS**（阈值 70%）
+3. 修字方式：**只对 s06/s07/s08 裁底 175px**（不是时间窗遮盖，无带子闪变）
+4. s02/s04/s08/s10 段尾特写为**已知特征**（段内连续推近、非跳切），不重渲
+5. s02C（15.3s）白色织物为**原片固有**，非道具增减，接受不处理

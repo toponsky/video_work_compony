@@ -1,0 +1,49 @@
+{
+ "slug": "20261209-c10-mastiff-v2",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "生个小藏獒",
+ "hook_line": "你家房子好漂亮啊？",
+ "reveal_line": "人和狗生不了的",
+ "end_hook": "人和狗生不了的",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "v4（2026-12-09 07:36，Owner 06:38 判「前三秒人物一动不动」「第七秒狗子头突然变向」）：两个毛病的根因是同一个——**首尾帧来自两次独立生成**：狗在两帧里不是同一个姿态，H3 只能在中途把狗头瞬移；而镜1 的尾帧只是首帧裁切放大、人没位移，H3 就一个动作都不做。改法：①镜1 尾帧改成「他真的朝镜头走两步、人变大」（同底图同 seed，背景逐像素一致），并把「喔，你家房子好漂亮啊」挪进镜1，开场不再干站；②删掉「走向狗」那一镜（正是它会瞬移的那一镜），改成 3.5s 进院 + 10.8s 一镜到底贴在狗边问完：狗站起来是**真实位移**，不再是两帧之间硬切姿态；③两镜都只有一个主体动作，狗的初始姿态在两帧里一致。",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-courtyard-inside.png",
+    "char": "assets/characters/comedy-village-man-front.png",
+    "prompt": "Use image1 as the background and keep it unchanged: modern two-storey farmhouse, white and stone facade, balconies, red double door, grey stone bench, potted plants, scooter, grey paved courtyard, warm late-afternoon light. Insert the man, exactly the person in image2: 38-year-old Chinese rural man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. He stands in the middle of the courtyard about five meters from camera, full body about 50 percent of frame height, one foot forward as if he has just walked in, body angled toward the house, chin lifted looking up at the facade. Exactly one person, no dog, no other people, no text.",
+    "neg": "woman, dog, second person, two people, text, watermark, subtitles, missing feet, cropped legs, night, shabby house, back view"
+   },
+   "end_prompt": "Use image1 as the background and keep it unchanged: modern two-storey farmhouse, white and stone facade, balconies, red double door, grey stone bench, potted plants, scooter, grey paved courtyard, warm light. Insert the man — exactly the person in image2: 38-year-old Chinese rural man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. He has walked two steps toward the camera and now stands closer, full body about 70 percent of frame height, both feet on the paving, chin lifted looking up at the house. Exactly one person, no dog, no other people, no text.",
+   "native": true,
+   "line": "喔，你家房子好漂亮啊。",
+   "dur": 4.6,
+   "action": "The gate swings open and the man steps into the courtyard, walks two steps onto the paving and stops, lifting his chin to look up at the house.",
+   "camera": "slow push-in, eye level, full body",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, full-body wide shot inside a large paved Chinese courtyard, modern two-storey farmhouse behind, warm late-afternoon light. The man is the man in the first frame: 38-year-old Chinese rural man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. He walks two heavy steps toward the camera, each leather sole landing audibly on the stone, then stops, lifts his chin and looks up at the house admiringly. Camera slowly pushes in with him. At 00:01.200 he says, chin up, pleased (S1): <d>[Chinese] 喔，你家房子好漂亮啊。</d> Exactly one person, no dog, no other people. No on-screen text.\noverall_soundscape: loud crisp footsteps of leather shoes on stone paving, the scooter ticking as it cools, wide courtyard ambience, distant birds.\nnon_diegetic_music: none.",
+   "seed": 86850001
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-yard-withdog.png",
+    "char": "assets/characters/comedy-village-man-threeq.png",
+    "prop": "assets/characters/comedy-village-woman-front.png",
+    "prompt": "(首帧沿用 s02.png = J：他弯腰指着趴着的狗，女人在红门右；尾帧 K：狗站起来冲他叫，他直起来冻住。两帧同 seed 86851100 生成，狗只在中间「站起来」这一件事上变化)",
+    "neg": "third person, two dogs, different woman, different man, extra arm, extra hand, text, watermark, subtitles, missing feet, cropped legs, back view"
+   },
+   "end_prompt": "(尾帧 = /tmp 的 K：狗站起来吼他；见 note)",
+   "native": true,
+   "two_shot": true,
+   "line": "对了，这里还养了一只狗。是公的还是母的？母的。那能不能叫它给我生一个小藏獒？人和狗生不了的。啊……",
+   "dur": 13.0,
+   "action": "He leans over the dog and asks; she answers and refuses shyly with one hand at her mouth; the dog hauls itself up and barks at him; he straightens and freezes with his mouth open.",
+   "camera": "static medium shot, small push in when the dog rises",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, medium shot. Big paved courtyard in front of a modern two-storey farmhouse, red double door, corn cobs under the eaves, warm late-afternoon light. The man is bent over a huge Tibetan mastiff that lies on the paving in the centre of the frame, his right hand pointing at its head, his eyes on the dog: 38-year-old Chinese rural man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman stands at the right edge of the frame in front of the red door, hands folded: 35-year-old Chinese rural woman, black hair in a low bun, faded floral blouse under a blue apron, dark trousers, black cloth shoes. At 00:00.500 the man says, looking down at the dog (S1): <d>[Chinese] 对了，这里还养了一只狗。</d> At 00:02.400 he asks (S1): <d>[Chinese] 是公的还是母的？</d> At 00:04.000 the woman answers (S2): <d>[Chinese] 母的。</d> At 00:05.000 the man says eagerly, leaning a little further over the dog (S1): <d>[Chinese] 那能不能叫它给我生一个小藏獒？</d> As he asks, the mastiff hauls itself up onto its feet. At 00:07.000 the woman answers shyly, one hand raised to her mouth, head tilted down (S2): <d>[Chinese] 人和狗生不了的。</d> At 00:09.000 the man straightens up and freezes, eyebrows up, eyes wide, mouth open, and lets out one long drawn-out flat confused syllable (S1): <d>[Chinese] 啊……</d> At 00:10.600 the dog barks once, loudly, up into his face; he does not move and stays frozen to the end of the shot. No on-screen text, no subtitles, no third person.\noverall_soundscape: courtyard ambience, a light breeze, heavy paws on paving, cloth rustle, one deep dog bark close to camera.\nnon_diegetic_music: none.",
+   "seed": 86850002
+  }
+ ]
+}

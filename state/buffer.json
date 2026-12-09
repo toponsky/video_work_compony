@@ -1,6 +1,27 @@
 {
- "scanned_at": "2026-12-08T20:04:32",
- "approved_total": 5,
- "buffer_items": 0,
- "items": []
+ "scanned_at": "2026-12-09T08:16:20",
+ "approved_total": 9,
+ "buffer_items": 2,
+ "items": [
+  {
+   "slug": "20261209-c11-wafang",
+   "duration": 17.62,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-09T01:39:12",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261208-c10-mastiff",
+   "duration": 18.33,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-09T00:04:33",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  }
+ ]
 }

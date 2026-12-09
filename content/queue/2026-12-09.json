@@ -1,0 +1,79 @@
+{
+ "day": "2026-12-09",
+ "platform": "sph",
+ "note": "12-09 队列（23:30 生产班收尾实填；按开发部主管 23:35/00:00-00:01 裁定改写，改前改后见下）。改前（22:33 骨架）：reserved 写作 c07(09:00)/c04-yoga(12:30)/18:00 待定空档，items=[]；改后：1=09:00 跳舞 A′、2=12:30 搞笑 c10、3=18:00 MV v4 修复版。依据 Owner 21:20「三组两轮」队序（demands/2026-12-08-tonight.md 的 20:00 版作废）。三条均满足 company/23-quality-gate.md 发布闸门：content/output/<slug>/qc.json 存在 + fails=[] + human_checked 六项 + qc.json 不旧于成片。第二轮（dance v6b / comedy 第二条）在产，只进缓冲池，不占档期。",
+ "reserved": [],
+ "items": [
+  {
+   "slug": "20261209-dance-rabbit-mei-v4",
+   "file": "content/output/20261209-dance-rabbit-mei-v4/final-v4a.mp4",
+   "title": "它跳得真够妖娆吧",
+   "desc": "夜广场烟花下，一只小兔子扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 1,
+   "note": "A′（开发部 00:00 授权重开 v4）：v4 全画幅画面（motion 4.8）+ 参考片原声 14.875s（−1.5dB → loudnorm I=−15/TP=−1.5）+ 文案「我扭得够妖娆吧」只显示 0–5.5s、6.0s 前完全淡出（显示期零压）；左下 AI 角标常驻。G4：strict_qc --min-motion 4.0 --no-asr PASS（fails=[]；14.375s / 1080×1920 / −14.14 LUFS / 峰值 −5.2dB）。G5：跳舞组 2026-12-09T00:01:15 六项签（qc.json 同目录；证据 v4a-evidence.png）。v5 判 FAIL（motion 3.2、文案压 9/15 秒）不进队列；v4 原档 final.mp4 / final-shrink.mp4 保留不动。｜2026-12-09 07:55 Owner 裁定：系列口号统一用「跳」，标题改《它跳得真够妖娆吧》，成片不动",
+   "qc": "content/output/20261209-dance-rabbit-mei-v4/qc.json"
+  },
+  {
+   "slug": "20261209-c10-mastiff-v2",
+   "file": "content/output/20261209-c10-mastiff-v2/final.mp4",
+   "title": "人和狗生不了的",
+   "desc": "在农村院子夸完人家房子，他又看上了院里的藏獒……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 2,
+   "note": "c10 v3（2026-12-09 06:02 签）：17.62s / 1080×1920；3 镜 3.54+6.58+7.29s。针对 Owner 03:25 六条重做——镜1 推门进院只有他一人；背景统一为院内看正房；镜2 他说完「房子好漂亮」转身走到狗边、弯腰指着狗、眼睛锁在狗身上，镜头随他推向狗；女人全程同一张卡同一身高（碎花+蓝围裙+黑布鞋，与 sheet_1 一致）；末句「人和狗生不了的」后狗站起冲他叫、他补一声错愕「啊……」。修掉的根因：stills_from_spec 没把 compose.prop 传给 qwen_compose，双人镜头里的女人一直是模型瞎编的（Owner 这次指的「飘了」就是它）。G4：strict_qc PASS（fails=[]；口播 0.947/0.881；峰值 −1.5dB / −13.9 LUFS / motion 1.1）。G5：搞笑组 2026-12-09T06:01:18 六项签（same_person,background,props,joke,subs,badge），证据 full-frames.png 18 格全覆盖 + g5-evidence.md。",
+   "qc": "content/output/20261209-c10-mastiff-v2/qc.json"
+  },
+  {
+   "slug": "20261209-mv-renjianjiku-v4",
+   "file": "content/output/20261209-mv-renjianjiku-v4/final.mp4",
+   "title": "人间疾苦",
+   "desc": "打卡机、加班、房租、体检报告——一首唱给打工人的《人间疾苦》。原创 AI 歌曲 MV。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 3,
+   "note": "90.5s / 1080×1920；11 段逐句对歌词、9 场景、同一张人像。修复版（00:42）：只对 s06/s07/s08 三段裁底 175px（去 H3 乱码文字），其余 8 段原构图不裁（s01/s11 脚在画面内），裁完重烧 subs + 左下「AI 生成」角标；原件 final-v4-orig.mp4 留档；虚化带版/全片裁底版均 superseded。G4 音乐闸（开发部 23:35 授权）：strict_qc --no-asr PASS（fails=[]；−1.2dB / −13.99 LUFS / motion 1.6）+ mv_lyric_qc PASS 77.3%（≥70%）。G5：MV组 2026-12-09T00:47:36 六项签；抽帧 person-check-fixed.png（11 段 × 首/尾 22 格）+ evidence-51-55.png + scan-bottom-after-fix.png；s02/s04/s08/s10 段尾特写为已知特征不重渲；s02C 白织物原片固有、接受。",
+   "qc": "content/output/20261209-mv-renjianjiku-v4/qc.json"
+  }
+ ],
+ "blocked": [
+  {
+   "slug": "20261209-dance-rabbit-mei-v5",
+   "reason": "G4 硬 FAIL：motion 3.2 < 4.0（static+慢舞帧间差上限）+ 文案压兔子 9/15 秒（H3 第 5 次推满画幅）；按闸门不签、进缓冲池留档，不占 09:00"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v6",
+   "reason": "第二轮候选，G4 硬 FAIL：motion 2.8 < 4.0（static+慢舞；zoompan 1.22 也只 3.3，不许靠推近凑分）；不签、不进池，已改 v6b（A′ 配方）重出"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v4",
+   "reason": "缺 human_checked（G5 未签）；20:00 单已作废，本次未排签核，不进队列"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v5",
+   "reason": "缺 human_checked（G5 未签）；同上"
+  },
+  {
+   "slug": "20261208-c04-yoga-15s",
+   "reason": "缺 human_checked（G5 未签）；同上"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia",
+   "reason": "12-08 队列 status=rejected + state/voided.json 已作废（Owner 09:00 判死），不属 backup/ready"
+  },
+  {
+   "slug": "20261208-mv-renjianjiku",
+   "reason": "12-08 队列 status=rejected + voided（CFO 14:36 停发：同一支片两张脸）"
+  },
+  {
+   "slug": "20261208-dance-rabbit-15s-take2",
+   "reason": "12-08 已发布（12:31），不重发"
+  },
+  {
+   "slug": "20261208-dance-rabbit-15s-take3",
+   "reason": "state/voided.json 已作废（Owner 18:10 清池），且不在 12-08 队列 backup/ready"
+  }
+ ]
+}

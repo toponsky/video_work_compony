@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--shots", default="")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--seed-offset", type=int, default=0)
+    ap.add_argument("--denoise", type=float, default=1.0, help="传给 qwen_compose；立绘类镜头用 0.85 保留背景")
     ap.add_argument("--char", default="", help="覆盖 spec 里的人物卡（用某张已出的静帧当人物参考更稳）")
     ap.add_argument("--scene", default="", help="覆盖场景图")
     ap.add_argument("--w", type=int, default=864)
@@ -54,6 +55,12 @@ def main():
                    "--w", str(a.w), "--h", str(a.h)]
             if c.get("neg"):
                 cmd += ["--neg", c["neg"]]
+            # 双人镜头：spec 里 compose.prop 是第二个人（image3），必须传，不然模型自己编一个
+            prop = c.get("prop") or ""
+            if prop:
+                cmd += ["--prop", prop]
+            if a.denoise != 1.0:
+                cmd += ["--denoise", str(a.denoise)]
             t0 = time.time()
             print(f"[stills] {fname} seed={seed + (0 if kind == 'first' else 1)} ...", flush=True)
             r = subprocess.run(cmd, capture_output=True, text=True)

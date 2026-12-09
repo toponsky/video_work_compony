@@ -15,20 +15,16 @@
     "scene": "assets/scenes/comedy-village-yard-dog.png",
     "char": "assets/characters/comedy-village-man.png",
     "prop": "assets/characters/comedy-village-woman.png",
-    "prompt": "Wide full-body shot of a rural Chinese courtyard in daylight, using the provided scene image with the lying mastiff against the wall base. A middle-aged village man stands inside the yard, looking at a plain rural village woman who stands facing him. The mastiff lies with head on paws. Rural house, wooden gate in background.",
-    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+    "prompt": "Same locked wide full-body camera, eye level, in a rural Chinese courtyard: red wooden door and strings of dried corn cobs on the left wall, the giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lying against the wall with head raised. Warm late-afternoon light. The man is exactly the person in image2: a 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a low bun, weathered honest face, faded floral blouse under a BLUE APRON, dark trousers, black cloth shoes. Do not change her hairstyle, face or clothes. The man has just walked in and stands at the left of the frame, looking up at the house with a slight nod, one hand in his jacket pocket. The woman stands on the right, hands clasped in front of her apron, looking at him. Exactly two people, one dog, no text.",
+    "neg": "third person, extra people, different woman, different man, white hair, purple floral blouse, red shirt, two dogs, puppy, standing dog, text, watermark, subtitles, missing feet, cropped legs, city, modern building, back view"
    },
-   "end_prompt": "Same locked wide full-body camera. The middle-aged man stands in the same position, his gaze shifted to the mastiff lying against the wall base. The plain rural woman stands in the yard looking at the man. The mastiff remains lying with head on paws.",
+   "end_prompt": "Same locked wide full-body camera, eye level, in a rural Chinese courtyard: red wooden door and strings of dried corn cobs on the left wall, the giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lying against the wall with head raised. Warm late-afternoon light. The man is exactly the person in image2: a 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a low bun, weathered honest face, faded floral blouse under a BLUE APRON, dark trousers, black cloth shoes. Do not change her hairstyle, face or clothes. Same composition. The man has stopped and turned his head toward the woman, mouth open mid-sentence, one hand raised to gesture at the house. The woman still stands with hands clasped. Exactly two people, one dog, no text.",
    "native": true,
    "line": "喔，你家房子好漂亮啊。",
    "dur": 6.0,
-   "action": "The man enters the yard, stops and stands still. He first looks at the woman, then shifts his gaze to the mastiff at the wall base. Camera stays locked.",
-   "camera": "fixed wide full-body, eye level, locked",
-   "h3_prompt": {
-    "integrated_multimodal_description": "In a rural yard, a middle-aged man enters and stands still. He looks at a plain rural woman, then glances at a mastiff lying by the wall. At 1.2s-2.9s, S1 says: <d>[Chinese]喔，你家房子好漂亮啊。</d> S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate.",
-    "overall_soundscape": "Rural daytime ambience, faint distant village sounds, soft dog resting breaths, no music.",
-    "non_diegetic_music": "none."
-   },
+   "action": "The man walks two steps into the yard and stops; he turns his head to look at the woman, then glances sideways at the mastiff lying by the wall, then back to her, nodding at the house.",
+   "camera": "slow push-in, eye level, full body",
+   "h3_prompt": "integrated_multimodal_description: In a rural yard, a middle-aged man enters and stands still. He looks at a plain rural woman, then glances at a mastiff lying by the wall. At 1.2s-2.9s, S1 says: <d>[Chinese]喔，你家房子好漂亮啊。</d> S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate.\noverall_soundscape: Rural daytime ambience, faint distant village sounds, soft dog resting breaths, no music.\nnon_diegetic_music: none.",
    "seed": 86810001,
    "two_shot": true
   },
@@ -37,20 +33,16 @@
     "scene": "assets/scenes/comedy-village-yard-dog.png",
     "char": "assets/characters/comedy-village-man.png",
     "prop": "assets/characters/comedy-village-woman.png",
-    "prompt": "Wide full-body shot from the same locked camera position, using the provided scene image with the lying mastiff against the wall base. The middle-aged village man stands in the yard, looking at the large mastiff. The plain rural village woman stands a short distance behind him. The mastiff is lying with its head down on its paws.",
-    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+    "prompt": "Wide full-body shot, same locked camera as shot 1: red wooden door and strings of dried corn cobs on the wall behind; foreground is empty packed earth. The man is exactly the person in image2: 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown shoes; he stands in the middle of the frame turned toward the left, looking down at the mastiff. The woman is exactly the person in image3: 35-year-old Chinese rural woman, black hair in a low bun, faded floral blouse under a blue apron, dark trousers, black cloth shoes; she stands on the right with her hands clasped in front of her apron, hands completely EMPTY. The giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lies BEHIND them near the wall, clearly smaller than the people, head raised. Exactly two people, one dog, no text, no watermark. Hands are empty: no cloth, no rag, no towel, nothing held in either hand.",
+    "neg": "third person, extra people, different woman, different man, white hair, purple floral blouse, red shirt, two dogs, puppy, standing dog, text, watermark, subtitles, missing feet, cropped legs, city, modern building, back view, white cloth, rag, towel, cloth in hand, tissue"
    },
-   "end_prompt": "Same locked wide full-body framing. The man now stands two steps closer to the wall, looking down at the mastiff. The mastiff has raised its head and looks back at him. The woman remains standing a short distance behind the man.",
+   "end_prompt": "Same locked wide full-body camera, eye level, in a rural Chinese courtyard: red wooden door and strings of dried corn cobs on the left wall, the giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lying against the wall with head raised. Warm late-afternoon light. The man is exactly the person in image2: a 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a low bun, weathered honest face, faded floral blouse under a BLUE APRON, dark trousers, black cloth shoes. Do not change her hairstyle, face or clothes. Same composition. The woman has stepped forward and is speaking, chin slightly up, mouth open, both hands empty and gesturing; the man is looking at her with a puzzled frown, one eyebrow raised. The dog still lies with head raised. Exactly two people, one dog, no text. Framing rule: this is the SAME wide shot as shot 1 — red wooden door and corn cobs on the wall behind, the two people occupy the middle of the frame at human scale, the mastiff lies in the MID-GROUND near the wall and is clearly smaller than the people, never filling the frame. Hands are empty: no cloth, no rag, no towel, nothing held in either hand.",
    "native": true,
    "line": "对了，这里还养了一只狗。 这是藏獒，它叫豌豆。 公的还是母的？ 母的。",
    "dur": 7.0,
-   "action": "The man walks two steps toward the mastiff, stops, and looks down at it. The mastiff raises its head. The woman stays in place. Camera remains fixed.",
-   "camera": "fixed wide full-body, eye level, locked",
-   "h3_prompt": {
-    "integrated_multimodal_description": "The man walks two steps toward the mastiff while speaking. At 0.4s-2.0s, S1 says: <d>[Chinese]对了，这里还养了一只狗。</d> At 2.2s-3.8s, S2 says: <d>[Chinese]这是藏獒，它叫豌豆。</d> At 4.1s-5.5s, S1 says: <d>[Chinese]公的还是母的？</d> At 5.8s-6.6s, S2 says: <d>[Chinese]母的。</d> The mastiff raises its head. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.",
-    "overall_soundscape": "Rural yard ambience, soft dog breaths, a subtle low snort from the mastiff after it raises its head; no music.",
-    "non_diegetic_music": "none."
-   },
+   "action": "He walks three steps toward the mastiff and points at it; the dog lifts its head; the woman follows a step behind, wiping her hands on her apron.",
+   "camera": "slow truck right toward the dog, eye level, full body",
+   "h3_prompt": "integrated_multimodal_description: The man walks two steps toward the mastiff while speaking. At 0.4s-2.0s, S1 says: <d>[Chinese]对了，这里还养了一只狗。</d> At 2.2s-3.8s, S2 says: <d>[Chinese]这是藏獒，它叫豌豆。</d> At 4.1s-5.5s, S1 says: <d>[Chinese]公的还是母的？</d> At 5.8s-6.6s, S2 says: <d>[Chinese]母的。</d> The mastiff raises its head. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.\noverall_soundscape: Rural yard ambience, soft dog breaths, a subtle low snort from the mastiff after it raises its head; no music.\nnon_diegetic_music: none.",
    "seed": 86810002,
    "two_shot": true
   },
@@ -59,20 +51,16 @@
     "scene": "assets/scenes/comedy-village-yard-dog.png",
     "char": "assets/characters/comedy-village-man.png",
     "prop": "assets/characters/comedy-village-woman.png",
-    "prompt": "Wide full-body shot of the same rural yard from the original camera angle, using the provided scene image with the mastiff against the wall base. The middle-aged man stands near the wall beside the mastiff, looking at the plain rural woman. The woman stands a short distance away, hands folded, body facing the man. The mastiff lies by the wall with its head raised.",
-    "neg": "two dogs, extra people, third person, text, watermark, subtitles, missing feet, back view, city, modern building"
+    "prompt": "Same locked wide full-body camera, eye level, in a rural Chinese courtyard: red wooden door and strings of dried corn cobs on the left wall, the giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lying against the wall with head raised. Warm late-afternoon light. The man is exactly the person in image2: a 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a low bun, weathered honest face, faded floral blouse under a BLUE APRON, dark trousers, black cloth shoes. Do not change her hairstyle, face or clothes. The man has turned to face the woman on the right, one hand pointing back at the dog. She stands facing him, hands clasped. Exactly two people, one dog, no text. Framing rule: this is the SAME wide shot as shot 1 — red wooden door and corn cobs on the wall behind, the two people occupy the middle of the frame at human scale, the mastiff lies in the MID-GROUND near the wall and is clearly smaller than the people, never filling the frame.",
+    "neg": "third person, extra people, different woman, different man, white hair, purple floral blouse, red shirt, two dogs, puppy, standing dog, text, watermark, subtitles, missing feet, cropped legs, city, modern building, back view"
    },
-   "end_prompt": "Slow pan framed on the woman; she is centered, full body, looking shyly at the man, hands folded. The man remains visible at the left edge of the frame near the mastiff; the mastiff is partly visible by the wall. Same camera height and distance.",
+   "end_prompt": "Same locked wide full-body camera, eye level, in a rural Chinese courtyard: red wooden door and strings of dried corn cobs on the left wall, the giant Tibetan mastiff (grey-black coat, tan legs, lion mane) lying against the wall with head raised. Warm late-afternoon light. The man is exactly the person in image2: a 38-year-old Chinese man, short receding hair, round plain face with stubble, faded grey zip jacket over a dark T-shirt, black trousers, brown leather shoes. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a low bun, weathered honest face, faded floral blouse under a BLUE APRON, dark trousers, black cloth shoes. Do not change her hairstyle, face or clothes. Same composition. The woman is speaking shyly: head tilted down, cheeks flushed, one hand at her mouth, mouth open; the man is frozen, eyebrows up, mouth slightly open, stunned. Exactly two people, one dog, no text. Framing rule: this is the SAME wide shot as shot 1 — red wooden door and corn cobs on the wall behind, the two people occupy the middle of the frame at human scale, the mastiff lies in the MID-GROUND near the wall and is clearly smaller than the people, never filling the frame.",
    "native": true,
    "line": "那能不能叫它给我生一个小藏獒？ 人和狗生不了的。",
    "dur": 5.0,
-   "action": "The camera slowly pans toward the woman while both people remain still. The man looks at the woman as he asks the question. The woman lowers her gaze shyly as she answers, holding still. Nobody leaves the frame.",
-   "camera": "wide full-body, tripod locked, slow pan to the woman",
-   "h3_prompt": {
-    "integrated_multimodal_description": "The camera slowly pans toward the woman. At 0.2s-1.8s, S1 says: <d>[Chinese]那能不能叫它给我生一个小藏獒？</d> At 2.0s-4.4s, S2 says: <d>[Chinese]人和狗生不了的。</d> The woman lowers her gaze, embarrassed. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.",
-    "overall_soundscape": "Rural yard ambience, soft dog breathing, faint birds, brief awkward silence after her final line; no music.",
-    "non_diegetic_music": "none."
-   },
+   "action": "He gestures at the dog then at himself; the woman turns her face away, hands pressed together, shy, then answers.",
+   "camera": "slow pan right from the man to the woman, eye level, full body",
+   "h3_prompt": "integrated_multimodal_description: The camera slowly pans toward the woman. At 0.2s-1.8s, S1 says: <d>[Chinese]那能不能叫它给我生一个小藏獒？</d> At 2.0s-4.4s, S2 says: <d>[Chinese]人和狗生不了的。</d> The woman lowers her gaze, embarrassed. S1 uses an ordinary middle-aged man's voice, casual, a bit nosy, normal rate. S2 uses a plain rural woman's voice, shy, soft, slightly embarrassed, slow rate.\noverall_soundscape: Rural yard ambience, soft dog breathing, faint birds, brief awkward silence after her final line; no music.\nnon_diegetic_music: none.",
    "seed": 86810003,
    "two_shot": true
   }

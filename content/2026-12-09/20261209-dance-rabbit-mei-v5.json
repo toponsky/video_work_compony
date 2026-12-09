@@ -1,0 +1,30 @@
+{
+ "slug": "20261209-dance-rabbit-mei-v5",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Wide vertical night shot of a city plaza: tall lit skyscrapers, colourful fireworks high in the deep blue sky, wet stone paving reflecting neon. A SMALL cream-white 3D plush rabbit with one floppy ear stands in the LOWER QUARTER of the frame, its whole body only about 30 percent of the frame height, both feet on the ground in the lower third, and a very large empty area above its head — the top half of the image contains only sky, fireworks and buildings. The rabbit stands upright with one paw on its hip, chin slightly raised, half-lidded eyes, facing the camera. Exactly one rabbit, no people, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same wide vertical night shot, EXACTLY the same camera distance, framing and rabbit size as the first image (the rabbit stays small and low, with the same large empty area above its head). Same cream-white plush rabbit, one floppy ear, same night plaza with fireworks and neon reflections. Final pose: hips pushed to one side, one short paw on the hip, the other short paw raised and pointing diagonally outward, one eye half-lidded in a wink, a small smirk, tail lifted. Short chubby arms (never long or stretched), both feet flat on the ground, full body visible, exactly one rabbit, no people, no text.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Slow and smooth rather than fast bouncing. The rabbit stays in the lower half of the frame the whole time, never walks toward the camera, never grows in frame, feet planted in the same spot. It holds the sultry pose, then moves into slow hip circles with one paw on the hip; rolls the shoulders as the chin rises; hands glide along the body as it dips into a slow hip sway; a continuous body wave travels from chest to hips; it glances over its shoulder with half-lidded eyes; finally it points one paw diagonally outward and holds a confident smirk. Camera is locked off, the framing never changes.",
+   "camera": "static eye-level full-body shot, camera locked, no zoom, no push-in, no orbit",
+   "seed": 86770001
+  }
+ ],
+ "note": "v5：按 CFO 22:30 口径——音轨用参考片原声（research/refs/20261207-rednote-6a90e467.mp4，取 14.875s，volume=-1.5dB + loudnorm）；构图按 H3 会长 2–4 倍设计（兔子约 30% 画幅、耳朵顶端 y≈1200）；动作写死不靠近镜头、不放大；camera static（控不住推近，四版已验证）。"
+}

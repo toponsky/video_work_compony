@@ -1,0 +1,68 @@
+{
+ "slug": "20261209-c11-wafang",
+ "type": "comedy",
+ "native_audio": true,
+ "badge": "搞笑",
+ "hook": "修瓦房的",
+ "hook_line": "你有房吗？",
+ "reveal_line": "我是来给你家修瓦房的",
+ "end_hook": "我是来给你家修瓦房的",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-courtyard.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. They stand facing each other two meters apart in the middle of the yard, both full body; she has her hands clasped in front of her apron, he stands with his arms at his sides, listening. Exactly two people, no text.",
+    "neg": "shoulder bag, handbag, different woman, bob haircut, blue sweater, dark dress, different man, white jacket, two dogs, dog, extra people, third person, text, watermark, subtitles, missing feet, city"
+   },
+   "end_prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. Same composition. The woman is speaking: chin slightly raised, mouth open, one hand lifted a little; the man listens with a polite nod. Exactly two people, no text.",
+   "native": true,
+   "line": "你有房吗？城里有房吗？有啊，三间大瓦房，刚翻的新瓦。",
+   "dur": 6.0,
+   "action": "Woman clasps hands, inhales, asks with hopeful smile; man nods once, answers, adjusts tool bag strap; woman leans slightly forward, blinking.",
+   "camera": "Locked-off, full-body two-shot, slow push-in 1.00→1.06x; no one exits frame.",
+   "h3_prompt": "integrated_multimodal_description: Rural courtyard, red gate, corn cobs, full-body two-shot. [0.0-3.0] S1, a plain rural woman's voice, shy, soft, slightly hopeful, slow rate: “你有房吗？城里有房吗？” She clasps her hands and looks at the man. [3.0-6.0] S2, an ordinary rural man's voice, flat, honest, a bit slow, normal rate: “有啊，三间大瓦房，刚翻的新瓦。” He gives a small nod, tool bag strap shifts.\noverall_soundscape: Light rural courtyard air, faint distant sparrows, soft wind through corn leaves, no music.\nnon_diegetic_music: none.",
+   "seed": 86830001,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-courtyard.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. Same composition. The woman tilts her head and asks, one hand on her apron; the man answers with a small shrug, mouth open. Exactly two people, no text.",
+    "neg": "shoulder bag, handbag, different woman, bob haircut, blue sweater, dark dress, different man, white jacket, two dogs, dog, extra people, third person, text, watermark, subtitles, missing feet, city"
+   },
+   "end_prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. Same composition. The man is gesturing with one hand as he explains, the woman listens with a hopeful face, hands still clasped. Exactly two people, no text.",
+   "native": true,
+   "line": "那有车吗？四个轮的那种。有车，三轮的，能拉一车砖。",
+   "dur": 6.0,
+   "action": "Woman tucks hair, asks with small smile; man nods twice, answers, raises three fingers, hooks thumb in belt; woman leans a little closer.",
+   "camera": "Locked-off, full-body two-shot, slight handheld drift; no one exits frame.",
+   "h3_prompt": "integrated_multimodal_description: Same rural courtyard, full-body two-shot, slight handheld. [0.0-3.0] S1, a plain rural woman's voice, shy, soft, slightly hopeful, slow rate: “那有车吗？四个轮的那种。” She tucks hair behind ear, hopeful. [3.0-6.0] S2, an ordinary rural man's voice, flat, honest, a bit slow, normal rate: “有车，三轮的，能拉一车砖。” He raises three fingers and gives a plain nod.\noverall_soundscape: Rural village ambience, leaves rustling, distant village sounds, soft cloth rustle, no music.\nnon_diegetic_music: none.",
+   "seed": 86830002,
+   "two_shot": true
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/comedy-village-courtyard.png",
+    "char": "assets/characters/comedy-village-man.png",
+    "prop": "assets/characters/comedy-village-woman.png",
+    "prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. Same composition. The woman looks down shyly with a small smile, one hand at her cheek; the man stands still, arms at his sides. Exactly two people, no text.",
+    "neg": "shoulder bag, handbag, different woman, bob haircut, blue sweater, dark dress, different man, white jacket, two dogs, dog, extra people, third person, text, watermark, subtitles, missing feet, city"
+   },
+   "end_prompt": "Locked wide full-body camera, eye level, in the same rural courtyard: faded red wooden door with strings of dried corn cobs above it, grey brick wall, packed dirt ground, warm late-afternoon light. No dog, no other people. The man is exactly the person in image2: a 38-year-old Chinese rural man, short receding hair, round plain face with stubble, a faded GREY zip-up jacket over a dark T-shirt, BLACK trousers, brown leather shoes. He carries nothing in his hands. The woman is exactly the person in image3: a 35-year-old Chinese rural woman, black hair in a LOW BUN, weathered honest face, a faded FLORAL cotton blouse under a BLUE APRON, dark trousers, black cloth shoes. Same composition. The man holds up a folded paper work order in one hand and is speaking plainly; the woman's face drops, eyebrows up, stunned. Exactly two people, no text.",
+   "native": true,
+   "line": "那…你看我这人咋样？我是来给你家修瓦房的，王婶让我来的。",
+   "dur": 5.5,
+   "action": "Woman tucks hair and asks shyly; man blinks, pulls folded work order from chest pocket, unfolds it, reads flatly; woman's hopeful expression drops into awkward surprise.",
+   "camera": "Locked-off, full-body two-shot, slow push toward both characters 1.00→1.12x; no one exits frame.",
+   "h3_prompt": "integrated_multimodal_description: Same rural courtyard, full-body two-shot, slow push toward both. [0.0-2.5] S1, a plain rural woman's voice, shy, soft, slightly hopeful, slow rate: “那…你看我这人咋样？” She shifts from foot to foot, hands clasped. [2.5-5.5] S2, an ordinary rural man's voice, flat, honest, a bit slow, normal rate: “我是来给你家修瓦房的，王婶让我来的。” He unfolds a work order, reads it, woman's hopeful face freezes.\noverall_soundscape: Rural ambience, a hen clucks once, paper rustles as he unfolds the work order, no music.\nnon_diegetic_music: none.",
+   "seed": 86830003,
+   "two_shot": true
+  }
+ ]
+}
