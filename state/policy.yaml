@@ -1,4 +1,4 @@
-version: 2026-12-09T18:06
+version: 2026-12-09T18:09
 updated_by: CFO
 lines:
   搞笑:
@@ -93,3 +93,8 @@ daily_mix:
     '2': 跳舞
     '3': 搞笑
     '4': MV
+assets_replacement:
+  mode: lazy
+  rule: 不批量重生成；某个资产**第一次被用到时**，用 gpt-image-2.6-sunburst 重出，旧图移到 assets/_legacy/，新图顶替
+  per_asset_limit_images: 3
+  note: Owner 2026-12-09：分批慢慢替换（不一次性花 30–60 元）

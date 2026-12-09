@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--denoise", type=float, default=1.0, help="传给 qwen_compose；立绘类镜头用 0.85 保留背景")
     ap.add_argument("--char", default="", help="覆盖 spec 里的人物卡（用某张已出的静帧当人物参考更稳）")
     ap.add_argument("--scene", default="", help="覆盖场景图")
+    ap.add_argument("--engine", default="linseek", choices=["linseek","qwen"], help="图源：Owner 2026-12-09 起默认 linseek（GPT Image 2.6 Sunburst）")
     ap.add_argument("--w", type=int, default=864)
     ap.add_argument("--h", type=int, default=1536)
     a = ap.parse_args()
@@ -48,6 +49,30 @@ def main():
             if a.keep and os.path.exists(out) and os.path.getsize(out) > 100_000:
                 print(f"[stills] {fname} 已存在，跳过", flush=True)
                 continue
+            if a.engine == "linseek":
+                # Owner 2026-12-09：图片改用 LinSeek GPT Image 2.6 Sunburst（本地 qwen/h3 停用）
+                # 站外只接受 1024x1024 / 1024x1536 / 1536x1024，出图后按目标比例 center-crop
+                pf = os.path.join(stills, f"_{fname}.prompt.txt")
+                open(pf, "w", encoding="utf-8").write((prompt or "") + "\n")
+                raw = os.path.join(stills, f"_{fname}.raw.png")
+                lc = [sys.executable, os.path.join(ROOT, "scripts", "linseek_image.py"),
+                      "--prompt-file", pf, "--out", raw, "--size", "1024x1536"]
+                ref = a.char or c.get("char")
+                if ref:
+                    lc += ["--ref", ref]
+                t0 = time.time()
+                print(f"[stills] {fname} (linseek) ...", flush=True)
+                r = subprocess.run(lc, capture_output=True, text=True)
+                if r.returncode != 0 or not os.path.exists(raw):
+                    print((r.stdout or "")[-500:], flush=True); print((r.stderr or "")[-500:], flush=True)
+                    sys.exit(f"[stills] {fname} linseek 失败")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf",
+                                f"scale={a.w}:{a.h}:force_original_aspect_ratio=increase,crop={a.w}:{a.h}",
+                                out], check=True)
+                os.remove(raw)
+                print(f"[stills] {fname} ok {time.time() - t0:.0f}s", flush=True)
+                continue
+
             cmd = [sys.executable, QWEN,
                    "--scene", a.scene or c["scene"], "--char", a.char or c["char"],
                    "--prompt", prompt, "--out", out,
