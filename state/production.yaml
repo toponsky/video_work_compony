@@ -1,4 +1,4 @@
-version: 2026-12-09T09:45
+version: 2026-12-09T09:49
 qc:
   motion:
     action: 4.0
@@ -61,3 +61,5 @@ night:
   fallback_required: 3
   fallback_source: demands/<日期>-tonight.md 的「备选题」段（20:00 生产单必写 3 条）
   escalate_if_stuck_min: 45
+  order_rule: 按「最早上线时间」排，不按组排：生活真相→跳舞→搞笑→MV；同一档两条（生活真相+跳舞）先做完
+  min_deliverable: 09:00 两条（生活真相+跳舞）必须先出；12:30 搞笑次之；18:00 MV 最后
