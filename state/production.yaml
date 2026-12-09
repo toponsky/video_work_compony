@@ -1,4 +1,4 @@
-version: 2026-12-07T22:00
+version: 2026-12-09T09:45
 qc:
   motion:
     action: 4.0
@@ -54,3 +54,10 @@ render_owner:
     renderer: 生产会话（qwen_compose 出图算占卡，统一由生产会话调度）
     g0_signer: dev-dept（只看图、签 still_gate，不占卡）
     rule: 首帧/尾帧由生产会话渲染；dev-dept 拿到 png 后审图（单人/无数字/无品牌/构图合理）并 --sign，发现问题改 spec 而不是自己重出。
+night:
+  idle_threshold_min: 30
+  fill_rule: GPU 空闲 >30 分钟 且 缓冲池<目标 且 未到 06:30 → 必须开下一条，不许收工
+  stop_condition: 只有三种情况可以停：①池子≥目标 ②到 06:30 ③连续 2 条被 G4/G5 判 FAIL 且备选题用尽
+  fallback_required: 3
+  fallback_source: demands/<日期>-tonight.md 的「备选题」段（20:00 生产单必写 3 条）
+  escalate_if_stuck_min: 45

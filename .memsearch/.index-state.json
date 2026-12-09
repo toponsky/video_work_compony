@@ -3,9 +3,9 @@
   "failed_files": [],
   "indexed_chunks": 5,
   "indexed_files": 17,
-  "last_completed_at": "2026-12-09T09:35:14.076931Z",
-  "last_started_at": "2026-12-09T09:35:08.202162Z",
-  "last_success_at": "2026-12-09T09:35:14.076931Z",
+  "last_completed_at": "2026-12-09T09:41:03.404064Z",
+  "last_started_at": "2026-12-09T09:40:56.711844Z",
+  "last_success_at": "2026-12-09T09:41:03.404064Z",
   "milvus_uri": "~/.memsearch/milvus.db",
   "operation": "index",
   "paths": [
@@ -14,5 +14,5 @@
   "schema_version": 1,
   "status": "ok",
   "total_files": 17,
-  "updated_at": "2026-12-09T09:35:14.076931Z"
+  "updated_at": "2026-12-09T09:41:03.404064Z"
 }

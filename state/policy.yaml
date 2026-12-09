@@ -1,4 +1,4 @@
-version: 2026-12-09T09:37
+version: 2026-12-09T09:40
 updated_by: CFO
 lines:
   搞笑:
@@ -27,12 +27,12 @@ production:
   motion_emotion: 0.5
   gpu_lock: 'on'
 publish:
-  slots:
+  runs:
   - 09:00
   - '12:30'
   - '18:00'
   min_gap_hours: 2
-  note: Owner 2026-12-08：每天 3 条；21:00 档取消（去掉 21:00 腾出产能攒缓冲）
+  note: 09:00 一次同批发 slot1+slot2（生活真相+跳舞）；12:30 slot3；18:00 slot4
 budget:
   monthly_cap_cny: 1000
   exclude:
@@ -73,9 +73,11 @@ buffer:
   target_items: 6
   rule: 20:00 生产单先补池子，池子达标再排次日档；发布坏片时优先从池子顶上
 daily_mix:
-  slots: 3
-  lines:
-  - MV
-  - 生活真相
-  - 搞笑
-  note: Owner 2026-12-09：MV 一天一个 + 生活真相 1 条 + 其余给搞笑
+  publish_runs: 3
+  items_per_day: 4
+  note: Owner 2026-12-09：跳舞不许砍；早上生活真相+跳舞同批发（09:00 --slots 1,2）；12:30 搞笑；18:00 MV
+  slot_map:
+    '1': 生活真相
+    '2': 跳舞
+    '3': 搞笑
+    '4': MV
