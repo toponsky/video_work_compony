@@ -1850,3 +1850,13 @@
   1. 每日 09:05 watchdog 新增第 4 项：`linseek_watch.py`（余额/今日/本月，<$3 邮件告警）+ `linseek_cost_sync.py`（写入中台 `category=linseek_image`）
   2. **暂不找 IT 改中台代码**；先跑 3 天，确认成本正确入账、页面显示是否可接受，再一次性找 IT（改分类中文映射 + 加余额卡）
 - 已验证：中台 `POST /api/cost` 接受新分类，今日已写入 id=334（¥0.64 / USD 0.0889）
+
+## D-20261209-12 · 修瓦（c11）改用 GPT Image 2 静帧版；静帧沉淀为 assets
+- 时间：2026-12-09 18:52
+- 类型：内容 / 资产
+- 决策人：Owner（"b and c"）
+- 内容：
+  1. **B 版**（`content/output/c11-three-versions/B-gpt-stills.mp4`，16.54s，GPT Image 2 静帧 + 本地 tela）作为 c11 的正式版本，登记进缓冲池（slug `20261209-c11-wafang-gpt`）
+  2. **静帧沉淀为资产**：6 张（s01/s02/s03 + 各自 _end）复制到 `assets/lines/comedy/wafang-gpt/`，以后重制直接用，不再重复付费
+  3. 旧本地静帧版（`20261209-c11-wafang`、`-v2`）保留在池但降级为备选
+- 池子：2/6 → **3/6**
