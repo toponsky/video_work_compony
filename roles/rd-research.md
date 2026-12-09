@@ -27,3 +27,11 @@ research/rd/trials/<主题>.md      试跑记录（做了什么/结果/值不值
 - AI 漫剧：单集结构、分镜自动化、口型/配音链路
 - ComfyUI：工作流模板、新节点、能直接替代我们现有环节的
 - RunningHub：`runninghub.ai`（国际）与 `runninghub.cn`（国内）新端点、新应用、价格变化
+
+## 预算（Owner 2026-12-09 定：B 方案）
+- **每天 $1–2 美元**（≈¥7–14）用于试跑：RunningHub 按次、临时 API、模型下载
+- **不单独立账**，走现有台账：图片用 `linseek_image.py`（自动记 `state/linseek-cost.json`）；
+  其他按实际发生写 `/api/cost`（category 用 `rd_trial`）
+- **单次超过 $2 或累计超当日上限 → 必须先报 CFO**，不许先花后报
+- 每天在雷达文件末尾写一行 `今日研究花费：$X / 上限 $2`
+- **不许买订阅/包月**（需 Owner 批）；不许下载 >5GB 的模型（需 CFO 批）

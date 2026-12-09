@@ -1892,3 +1892,15 @@
   4. 产出物固定三处：`research/rd/<日期>-radar.md`、`toolbox.md`、`trials/`
   5. 纳入每日 08:15 All Hands（standup 成员从 5 个变 6 个）
 - 文档：`roles/rd-research.md`
+
+## D-20261209-16 · R&D 预算 B 方案（每天 $1–2）
+- 时间：2026-12-09 20:20
+- 类型：预算
+- 决策人：Owner（"4 b"）
+- 内容：
+  1. R&D 每天研究预算 **$1–2**（≈¥7–14），用于试跑（RunningHub 按次/临时 API/模型下载）
+  2. 单次 >$2 或当日累计超上限 → 先报 CFO，不许先花后报
+  3. 不许买订阅/包月（需 Owner 批）；不许下载 >5GB 模型（需 CFO 批）
+  4. 每日雷达末尾写一行 `今日研究花费：$X / 上限 $2`
+  5. 出图走 `linseek_image.py`（自动记账）；其他写 `/api/cost`，category=`rd_trial`
+- 文档：`roles/rd-research.md` 末尾
