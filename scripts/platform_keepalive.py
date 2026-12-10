@@ -13,7 +13,7 @@
   python3 scripts/platform_keepalive.py --quiet
 退出码：0 全部 OK；2 有平台需扫码；3 探测异常（不是登录问题）
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, urllib.request, datetime, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "state", "platform-keepalive.log")
@@ -110,6 +110,19 @@ def main():
             err = True
         if not a.quiet:
             print(f"[{PLATFORMS[k]['name']}] {r['status']} — {r['detail']}")
+    # 把本轮结果推给中台 /publish 页（best-effort，失败不影响退出码）
+    try:
+        payload = {"checked_at": now,
+                   # 页面上的平台 id：视频号在 publish_events 里叫 channels，不是 sph
+                   "items": {("channels" if r["platform"] == "sph" else r["platform"]):
+                             {"state": "ok" if r["status"] == "OK" else r["status"].lower(), "at": now} for r in results}}
+        req = urllib.request.Request("http://192.168.178.132:8080/api/keepalive",
+                                     data=json.dumps(payload, ensure_ascii=False).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=10).read()
+    except Exception as e:
+        log(f"{now} KEEPALIVE_PUSH_FAIL {str(e)[:80]}")
+
     if need_scan:
         body = "以下平台登录失效，需要扫码：" + "、".join(need_scan) + "\n" + json.dumps(results, ensure_ascii=False, indent=1)
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),

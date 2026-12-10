@@ -1,4 +1,4 @@
-version: 2026-12-10T23:15
+version: 2026-12-10T23:42
 updated_by: CFO
 lines:
   搞笑:
@@ -121,3 +121,7 @@ publish_platforms:
   volume: 全量同步：每天 5 条内容全部三平台同步
   adaptation: 同一条视频、同标题、同简介直接发；只在平台硬性要求不同时做必要适配（时长/比例/标签格式），不改内容
   note: 鸣总 2026-12-10 23:15：所有视频发视频号/抖音/小红书，不发 YouTube
+  rhythm: 同批同时发：08:30 / 12:30 / 18:00 三个批次，三平台同时
+  sph_owner: 视频号由 daily_publish.py 发；抖音+小红书由 xhs-flow 发（dy.py / runner.py），两套不交叉，防重复
+  news_platforms: 新闻片三平台都发
+  tags: 尽量多加话题标签（#），标题主体不变；各平台按其推荐补足话题
