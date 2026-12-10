@@ -1,0 +1,36 @@
+{
+ "resolution": "704x1280",
+ "duration": 17.67,
+ "spec_duration": 17.62,
+ "has_audio": true,
+ "peak_db": 0.0,
+ "mean_db": -14.0,
+ "lufs": -10.36,
+ "motion": 1.3,
+ "asr": [
+  {
+   "shot": 1,
+   "line": "男：先别急着关门，大姐。／女：你谁啊？有事？／男：我……来干活。",
+   "asr": "先别急着关门,大姐。\n你谁呀?有事儿?\n我……来干活儿。",
+   "sim": 0.821
+  },
+  {
+   "shot": 2,
+   "line": "女：这年头啥活？又是来相看的吧？／男：不是，我瞧你家房顶……／女：房顶关你啥事？闲得？",
+   "asr": "这年头啥活儿,又是来相看的吧?\n不是,我瞧你家房顶。\n房顶关你啥事儿?闲的?",
+   "sim": 0.885
+  },
+  {
+   "shot": 3,
+   "line": "女：少废话，不说我关门了。／男：我是来给你家换那块破瓦的，你以为我来提亲啊？",
+   "asr": "少废话,不说我关门了。\n我是来给你家换那块破瓦的,你以为我来提倾啊?",
+   "sim": 0.933
+  }
+ ],
+ "frames_sheet_auto": "/Users/yimingliu/视频翻拍公司/research/rd/trials/c12-door-drama/final-tela-frames.png",
+ "frames_sheet": "/Users/yimingliu/视频翻拍公司/research/rd/trials/c12-door-drama/final-tela-frames.png",
+ "fails": [
+  "分辨率 704x1280 ≠ 1080x1920",
+  "峰值 0.0dB > −1dB（会削顶）"
+ ]
+}

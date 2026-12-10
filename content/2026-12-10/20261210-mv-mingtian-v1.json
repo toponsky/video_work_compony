@@ -9,7 +9,7 @@
  "last_shot_type": "揭底",
  "cta_line": "",
  "bgm_tags": "",
- "note": "MV《明天会更好吗》10 镜 × 8.5s = 85s；每镜 2 句歌词；母带直通；LinSeek 12 张首帧（批 3–5）",
+ "note": "MV《明天会更好吗》10 镜：s01–s09 各 8.5s + s10 13.5s（末镜延展 5s 吃掉 90s 母带缺口，定格收尾）= 90.0s；母带直通；首帧 LinSeek 12 张（s02/s04/s06/s09/s12 用 stills/fix/）",
  "shots": [
   {
    "compose": {
@@ -165,7 +165,7 @@
    "end_prompt": "same framing, same man, subtle movement only",
    "silent": true,
    "line": "明天会更好吗，谁也不敢答／我背着光走，影子有点烫",
-   "dur": 8.5,
+   "dur": 13.5,
    "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
    "camera": "static",
    "seed": 870109,

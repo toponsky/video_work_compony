@@ -1,4 +1,4 @@
-version: 2026-12-09T18:09
+version: 2026-12-10T07:47
 updated_by: CFO
 lines:
   搞笑:
@@ -59,6 +59,13 @@ providers:
     scope: 所有图片（分镜静帧/人物卡/场景/封面/头图/MV首帧）
     price_usd_per_image: 0.0444
     note: Owner 2026-12-09：图片一律走站外 GPT Image；站内 key 只走 H3 视频（暂不用）
+    daily_soft_cap_usd: 1.5
+    low_balance_usd: 3.0
+  kling_motion:
+    enabled: false
+    status: experiment_only
+    limit: 每周最多 1 条实验，单条 ≤¥3；仅在 R&D 记录并报 CFO 后使用
+    reason: 手部红块伪影 + 背景棚拍失控，不能上主线
 forbidden:
   subjects:
   - 婆婆

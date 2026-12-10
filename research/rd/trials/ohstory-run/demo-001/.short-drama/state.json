@@ -1,0 +1,35 @@
+{
+  "artifacts": {},
+  "authority": {
+    "/creator_authority/production_profile": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:29:26.862252Z",
+      "value_sha256": "ee4c09b13c68f13acfa4030589610ffe164ea718e31417e8cfaab30ba275916b"
+    },
+    "/format/aspect_ratio": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:29:26.862252Z",
+      "value_sha256": "8e22f972a30c4a20d6d18e1215ab25af1794dbe69eb9f06eec147c036c5ceb4e"
+    },
+    "/format/episode_count": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:29:26.862252Z",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    "/format/pacing": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:29:30.847101Z",
+      "value_sha256": "0a5958f78f5f59da14daa5403646bc6713970198e456dad18e561e7ee4130d3e"
+    },
+    "/format/target_seconds_per_episode": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:29:26.862252Z",
+      "value_sha256": "c72ae9676454d7cc0014583a9d0a2e28553d5c62f087c7562b5307ebd1cc84c8"
+    }
+  },
+  "last_action": "configured",
+  "project_id": "SD-263904919A56",
+  "project_layout_mode": "auto",
+  "schema_version": "2.0",
+  "updated_at": "2026-12-10T00:29:30.847520Z"
+}

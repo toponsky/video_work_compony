@@ -1,0 +1,93 @@
+{
+ "slug": "20261210-c-b2-charger",
+ "title": "借个充电器",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "借充电器？",
+ "hook_line": "有充电器吗？",
+ "reveal_line": "不是手机，是电瓶。",
+ "end_hook": "不是手机，是电瓶。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "旧帆布工具袋（内装电瓶车电池）",
+  "hand": "right",
+  "count": 1,
+  "shots": [
+   1,
+   2,
+   3
+  ],
+  "reveal": "末镜左手拉开袋口，袋内露出黑色电瓶车电池（带红黑接线柱），不是手机"
+ },
+ "note": "女人以为借充电器充手机，男人打开布袋露出电瓶车电池，视觉反差笑点。｜2026-12-10 03:20 搞笑组复核：补 native、h3 三字段换行。｜时长口径：tela frames_for(5.0)=119 帧=4.958s×3=14.875s 正片 +1.0s 定格=15.875s；punch 里的 11.92/14.88/14.93 按这个口径算，若实渲时长有出入，按同一规则重算。",
+ "shots": [
+  {
+   "dur": 5.167,
+   "line": "男：有充电器吗？／女：你的呢？",
+   "action": "男人站在院门口，右手提旧帆布袋，袋口半开；女人从门内探出半身，手扶门框，警惕看向男人。",
+   "camera": "中景，双人，平拍",
+   "compose": {
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-front.png",
+    "prop": "assets/characters/comedy-brickworker-woman-front.png",
+    "prompt": "Medium shot, man standing at courtyard gate, right hand holding worn canvas tool bag, bag flap half open, woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes — standing inside doorway, looking at man with suspicion, white wall red brick pier, aluminum window, metal door, corn strings under eave, broken tile on ridge, cement ground outside, natural daylight.",
+    "neg": "text, subtitles, brand, watermark, extra people, animals, motion blur, walking, steps, turns, reaches"
+   },
+   "end_prompt": "Medium shot, same angle, man right hand still holding worn canvas tool bag, woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes — arms crossed, both looking at each other.",
+   "h3_prompt": "integrated_multimodal_description:\nAt 00:00.500 (S1): <d>[Chinese] 有充电器吗？</d>\nAt 00:02.000 (S2): <d>[Chinese] 你的呢？</d> The man stands at the courtyard gate, looking into the woman's eyes. The woman stands inside the doorway, looking back at him. The man's right hand holds a worn canvas tool bag, and the bag stays in his right hand throughout the shot. The bag flap is half open, hinting something bulky inside.\noverall_soundscape: rural courtyard ambience, distant rooster crow, soft wind rustling corn husks.\nnon_diegetic_music: none.",
+   "seed": 12345678,
+   "native": true
+  },
+  {
+   "dur": 5.167,
+   "line": "男：手机没电了，充完就走。／女：你自己没充电器？",
+   "action": "男人右手把布袋提到身前，左手隔着布袋拍一下，发出闷响；女人上下打量布袋，皱眉。",
+   "camera": "中近景，双人，过肩",
+   "compose": {
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-front.png",
+    "prop": "assets/characters/comedy-brickworker-woman-front.png",
+    "prompt": "Medium close-up, over-the-shoulder, man standing facing woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes —, right hand holding worn canvas tool bag in front of chest, left hand resting on bag, woman looking at bag with suspicion, white wall red brick pier, aluminum window, metal door, corn strings under eave, broken tile on ridge, cement ground outside, natural daylight. CRITICAL PROP LOCK: the worn canvas bag stays in the MAN's right hand in every frame; the woman's hands are empty and she never touches or holds the bag.",
+    "neg": "text, subtitles, brand, watermark, extra people, animals, motion blur, walking, steps, turns, reaches, woman holding the bag, woman touching the bag, bag in woman's hands, two bags, bag changing hands, extra object"
+   },
+   "end_prompt": "Medium close-up, same angle, man right hand still holding worn canvas tool bag, woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes — leaning slightly forward peering at bag, both looking at bag. CRITICAL PROP LOCK: the worn canvas bag stays in the MAN's right hand in every frame; the woman's hands are empty and she never touches or holds the bag.",
+   "h3_prompt": "integrated_multimodal_description:\nAt 00:00.500 (S1): <d>[Chinese] 手机没电了，充完就走。</d>\nAt 00:02.000 (S2): <d>[Chinese] 你自己没充电器？</d> The man and woman look at each other's eyes, then both glance at the bag. The man's right hand holds the worn canvas tool bag, the bag stays in his right hand throughout. His left hand pats the bag gently.\noverall_soundscape: rural courtyard ambience, faint clucking of hens, soft wind.\nnon_diegetic_music: none.",
+   "seed": 87654321,
+   "native": true
+  },
+  {
+   "dur": 5.167,
+   "line": "男：不是手机，是电瓶。／女：电瓶？！",
+   "action": "男人右手把布袋口转向女人，左手拉开袋口，露出里面的黑色电瓶车电池（带红黑接线柱）；女人瞪大眼，表情定住。",
+   "camera": "近景，双人，平拍",
+   "compose": {
+    "scene": "assets/scenes/comedy-brick-house-modern_3.png",
+    "char": "assets/characters/comedy-brickworker-man-front.png",
+    "prop": "assets/characters/comedy-brickworker-woman-front.png",
+    "prompt": "Close-up, man standing facing woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes —, right hand holding worn canvas tool bag at chest height, bag flap closed, woman looking at bag with suspicion, white wall red brick pier, aluminum window, metal door, corn strings under eave, broken tile on ridge, cement ground outside, natural daylight. CRITICAL PROP LOCK: the worn canvas bag stays in the MAN's right hand in every frame; the woman's hands are empty and she never touches or holds the bag.",
+    "neg": "text, subtitles, brand, watermark, extra people, animals, motion blur, walking, steps, turns, reaches, woman holding the bag, woman touching the bag, bag in woman's hands, two bags, bag changing hands, extra object"
+   },
+   "end_prompt": "Close-up, same angle, man right hand still holding worn canvas tool bag with flap open, left hand resting on bag edge, large black electric bicycle battery with red and black terminals visible inside bag, woman — the woman is a 32-year-old Chinese rural woman with a single long black braid over her left shoulder, wearing a pale yellow short-sleeved cotton blouse and dark grey loose trousers and black cloth shoes —'s eyes wide and mouth open in shock, both looking at battery. CRITICAL PROP LOCK: the worn canvas bag stays in the MAN's right hand in every frame; the woman's hands are empty and she never touches or holds the bag.",
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, close-up two shot at a courtyard doorway: white plaster wall, red brick pier, corn bundles under the eave, warm afternoon light. The man: 45-year-old Chinese rural man, thin and wiry, sunburnt face, short flat black hair grey at the temples, dark navy-blue work jacket over a grey crew-neck sweater, loose black work trousers. He holds a worn canvas tool bag in his right hand at chest height; with his left hand he pulls the flap open and turns the opening toward her. The woman: 32-year-old Chinese rural woman, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers. She looks into the open bag. Both keep their eyes on each other's faces, then both look down into the bag. At 00:00.600 the man says slowly and clearly, one short pause after the first three words, looking at her (S1): <d>[Chinese] 不是手机，是电瓶。</d> At 00:03.000 the woman gasps, eyes wide, mouth open (S2): <d>[Chinese] 电瓶？！</d> Inside the open bag a black electric-bicycle battery with red and black terminals is clearly visible. The bag stays in his right hand the whole time. No on-screen text, no subtitles, no third person.\noverall_soundscape: rural courtyard ambience, a beat of silence before he speaks, a short intake of breath from the woman.\nnon_diegetic_music: none.",
+   "seed": 23456789,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "rural comedic tension, plucked string, subtle trombone",
+  "bgm_stop": true,
+  "punchline_at": 12.33,
+  "punchline_text": "不是手机，是电瓶。",
+  "freeze_start": 15.5,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.55,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

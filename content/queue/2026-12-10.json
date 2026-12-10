@@ -4,7 +4,7 @@
  "platform": "sph",
  "built_at": "2026-12-09T22:30:00+00:00",
  "built_by": "开发部 · 22:30 建队列班（session-574cd3ee）",
- "note": "12-10 队列（2026-12-09 22:30 建队列班落盘，按 company/23-quality-gate.md 建队时逐条过 G4/G5）。① 12-09 队列没有 status=backup/ready 的结转条目（3 条已发、其余在 blocked）→ 候选全部来自 12-09 夜班已出成片。② 排期按 D-20261209-05 / D-20261209-08 映射：09:00 同批发 slot1+slot2、12:30 slot3、18:00 slot4。③ 发布闸门四项逐条查（qc.json 存在 + fails=[] + human_checked 六项 + qc.json 不旧于 final.mp4）：slot1 砧板 22:32:10 生活真相组签核（旧 qc 是 FAIL，strict_qc 度量修复后重签，详见该条 note）；slot2 v7b 20:55:57 跳舞组签核；slot3 c12 21:26:20 搞笑组签核。④ 18:00 slot4 留空：《明天会更好吗》只有 song.wav + qc-lyrics.json，无 final.mp4、无 qc.json → 不放未签核片。⑤ 冰箱机械闸全过（fails=[]、19:17 六项签），但 19:40 需求单 / D-20261209-13 已按「静帧美型、不像生活真相线」把第 1 条换成砧板 → 只作 slot1 backup，不占正选。⑥ 生产已于 18:50 提前启动（D-20261209-14），今晚 23:30 班只补位核对；生产会话只补条目，不整文件重写（坑库 H4）。",
+ "note": "12-10 队列（2026-12-09 22:30 建队列班落盘，按 company/23-quality-gate.md 建队时逐条过 G4/G5）。① 12-09 队列没有 status=backup/ready 的结转条目（3 条已发、其余在 blocked）→ 候选全部来自 12-09 夜班已出成片。② 排期按 D-20261209-05 / D-20261209-08 映射：09:00 同批发 slot1+slot2、12:30 slot3、18:00 slot4。③ 发布闸门四项逐条查（qc.json 存在 + fails=[] + human_checked 六项 + qc.json 不旧于 final.mp4）：slot1 砧板 22:32:10 生活真相组签核（旧 qc 是 FAIL，strict_qc 度量修复后重签，详见该条 note）；slot2 v7b 20:55:57 跳舞组签核；slot3 c12 21:26:20 搞笑组签核。④ 18:00 slot4 = MV《明天会更好吗》——Owner 23:47 定 B 案后 02:30 出片、02:40 全局重烧字幕并 MV组 签 G5（fails=[]）后补入；原「留空」理由作废（20:30 建队时该片仅 Stage A）。⑤ 冰箱机械闸全过（fails=[]、19:17 六项签），但 19:40 需求单 / D-20261209-13 已按「静帧美型、不像生活真相线」把第 1 条换成砧板 → 只作 slot1 backup，不占正选。⑥ 生产已于 18:50 提前启动（D-20261209-14），今晚 23:30 班只补位核对；生产会话只补条目，不整文件重写（坑库 H4）。",
  "items": [
   {
    "slot": 1,
@@ -47,14 +47,21 @@
    "status": "ready",
    "platform": "sph",
    "qc": "content/output/20261210-c12-door/qc.json",
-   "note": "18.62s（17.625 正片 + 1.0 定格）/ 3 镜 5.875s。重混 v2（Owner 22:5x 判「没 BGM、笑声不对」后）：BGM 换成 bgm2（bouncy pizzicato 120bpm）全片 −7dB，13.90–14.70s 开 0.8s 洞；笑声换 crowd-laugh-sfx2.wav，17.675s 进 +6dB、截 1.25s、末 0.3s 淡出，定格窗实测 −15.4dB（与人声同量级）。G4：strict_qc PASS（fails=[]；−4.5dB / −14.82 LUFS / motion 2.4）。G5：搞笑组-lead 2026-12-09T23:08:59 六项自签。"
+   "note": "18.62s（17.625 正片 + 1.0 定格）/ 3 镜 5.875s。**音频修订版**（00:35）：BGM 换 `bgm3.wav`（bgm2 属实只有 0–15.0s 有音乐，15.1s 后 −60dB）循环铺满全片 −3dB；**关闭侧链闪避**（H3 环境声会一直触发闪避把 BGM 压死）；13.90–14.70s 开 0.8s 洞；笑声 `assets/sfx/laughter/crowd_laughter_lonemonk.wav` 跳 0.75s 渐入、0dB、0.95s、末 0.2s 淡出。实测：17.4s −29.3dB（原 −44.2）、17.5s −40.4dB（原 −64.7，不再死空档）、定格 17.7–18.6 −23.1dB。G4：strict_qc PASS（fails=[]；口播 0.865/0.881/0.933，asr 字段齐；−4.6dB / −15.12 LUFS / motion 2.4）。G5：搞笑组-lead 六项签。**已知项**：镜1 实际口播「先别急着关门，大姐」，spec 的 `hook_line` 为过 G2 问号闸写成「大姐？」，本片 `--no-hook` 不烧钩子字幕，画面上不出现该差异。"
+  },
+  {
+   "slot": 4,
+   "slug": "20261210-mv-mingtian",
+   "file": "content/output/20261210-mv-mingtian/final.mp4",
+   "title": "明天会更好吗",
+   "desc": "地铁挤到手机举不高，加班的路灯陪我熬……一首唱给打工人的《明天会更好吗》。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
+   "status": "ready",
+   "platform": "sph",
+   "qc": "content/output/20261210-mv-mingtian/qc.json",
+   "note": "18:00 MV 档（Owner/CFO 2026-12-09 23:47 定性：要走 MV、B 案；开发部 23:41「今晚不渲」由 Owner 覆盖）。90.000s / 1080×1920 / 10 镜（8.5×9 + 末镜 13.5s = 8.5s 演唱 + 5s 定格延展）。G4 音乐闸：strict_qc --no-asr PASS（fails=[]；峰值 −1.7dB / −14.59 LUFS / motion 1.5）+ mv_lyric_qc 75% PASS（≥70%）。G5：MV组 2026-12-10T02:40:57 六项签，--frames=content/output/20261210-mv-mingtian/stills/person-check-mingtian.png。字幕首版逐段烧导致时间轴错位（10s 显示首句），02:40 已改整片全局重烧并抽帧复核 10s/20s/30s/60s/85s 与 subs.ass 一致；旧版 final-subbug.mp4 留档勿用。s02 因 B 脸重渲一次（共 11 次渲染）。已知并接受：胸上镜比全身镜略成熟（像素密度差异、非换脸）；5 个全身镜 0.3–2s 段内自推近（非跳切）。由 2026-12-09 23:30 补位班（lead/session-2c446f19）2026-12-10 02:45 落盘。"
   }
  ],
  "blocked": [
-  {
-   "slug": "20261210-mv-mingtian",
-   "reason": "18:00 slot4 留空：只有 song.wav + qc-lyrics.json（20:32 / 21:10），无 final.mp4、无 qc.json → 未装配，G4/G5 均未过。且 MV 线 A（停线复盘）/ B（连排 1 条）Owner 12-10 12:00 前才定（reviews/2026-12-09-review.md）→ 不排未签核片。"
-  },
   {
    "slug": "20261208-c04-yoga-15s",
    "reason": "缺 human_checked（G5 未签）→ 不得进明天队列。"

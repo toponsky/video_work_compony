@@ -1,8 +1,28 @@
 {
- "scanned_at": "2026-12-09T23:32:35",
- "approved_total": 17,
- "buffer_items": 4,
+ "scanned_at": "2026-12-10T04:45:25",
+ "approved_total": 20,
+ "buffer_items": 6,
  "items": [
+  {
+   "slug": "20261210-dance-rabbit-mei-b3",
+   "duration": 14.38,
+   "signed_by": "跳舞组",
+   "signed_at": "2026-12-10T03:45:46",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261210-c-b2-charger",
+   "duration": 16.54,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-10T04:38:42",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
   {
    "slug": "20261209-dance-rabbit-mei-v6b",
    "duration": 14.38,

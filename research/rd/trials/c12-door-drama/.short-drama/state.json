@@ -1,0 +1,30 @@
+{
+  "artifacts": {},
+  "authority": {
+    "/creator_authority/production_profile": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:38:22.037851Z",
+      "value_sha256": "ee4c09b13c68f13acfa4030589610ffe164ea718e31417e8cfaab30ba275916b"
+    },
+    "/format/episode_count": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:38:22.037851Z",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    "/format/pacing": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:38:22.037851Z",
+      "value_sha256": "0a5958f78f5f59da14daa5403646bc6713970198e456dad18e561e7ee4130d3e"
+    },
+    "/format/target_seconds_per_episode": {
+      "decision": "direct:configure",
+      "set_at": "2026-12-10T00:38:22.037851Z",
+      "value_sha256": "47dbcc7b1dbfc28ff1c2a300953f53b64b0ab7760cebcae5a307571e7c80e07e"
+    }
+  },
+  "last_action": "configured",
+  "project_id": "SD-ED290F07100C",
+  "project_layout_mode": "auto",
+  "schema_version": "2.0",
+  "updated_at": "2026-12-10T00:38:22.038348Z"
+}

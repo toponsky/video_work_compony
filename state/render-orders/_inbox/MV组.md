@@ -67,3 +67,13 @@
 - 歌词闸：`mv_lyric_qc` **PASS 75%**（≥70%）
 
 未做（等 Owner 结论）：音频切段、10 段渲染、装配、G4/G5。
+2026-12-10 02:35 | DONE | 20261210-mv-mingtian | G4 PASS（--no-asr，fails=[]；90.000s；−1.7dB / −14.59 LUFS；motion 1.5）；歌词闸 75% | final: content/output/20261210-mv-mingtian/final.mp4 | G5 材料 stills/person-check-mingtian.png | s02 因 B 脸重渲一次
+2026-12-10 02:40 | FIX(subs) | 20261210-mv-mingtian | 字幕改全局重烧（原逐段烧→时间轴错位）；final 90.000s / −1.7dB / −14.59 LUFS / qc PASS fails=[]；旧版 final-subbug.mp4 留档
+
+## 2026-12-10 02:41 · **DONE — 《明天会更好吗》已签 G5**
+
+- 成片：`content/output/20261210-mv-mingtian/final.mp4`（**90.000s** / 1080×1920 / −1.7dB / −14.59 LUFS / motion 1.5）
+- 签核：`qc.json` `human_checked = MV组 @ 2026-12-10T02:40:57`，六项齐全，`--frames = stills/person-check-mingtian.png`
+- 口径：音乐闸 `--no-asr`（fails=[]）+ 歌词闸 `mv_lyric_qc` 75% PASS + 10 镜同脸（20 格抽帧）+ 末镜 13.5s = 8.5s 演唱 + 5s 定格延展 + 字幕已全局重烧（10s/20s/60s/80s 抽帧核对与 subs.ass 一致）
+- 已知并接受：胸上镜比全身镜略「成熟」（像素密度差异，非换脸）；5 个全身镜 0.5–2s 段内自推近（非跳切）；首版字幕错位已作废（`final-subbug.mp4` 留档勿用）
+- 队列：12-10 **slot4 = MV = 18:00**，可定稿

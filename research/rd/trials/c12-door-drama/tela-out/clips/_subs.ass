@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S, Songti SC, 46, &H00FFFFFF, &H00000000, &H00000000, 1, 1, 4, 0, 2, 50, 50, 220, 1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:02.08,S,,0,0,0,,先别急着关门，大姐。
+Dialogue: 0,0:00:02.20,0:00:03.88,S,,0,0,0,,你谁啊？有事？
+Dialogue: 0,0:00:04.00,0:00:05.81,S,,0,0,0,,我……来干活。
+Dialogue: 0,0:00:06.31,0:00:08.09,S,,0,0,0,,这年头啥活？又是来相看的吧？
+Dialogue: 0,0:00:08.21,0:00:09.99,S,,0,0,0,,不是，我瞧你家房顶……
+Dialogue: 0,0:00:10.11,0:00:11.71,S,,0,0,0,,房顶关你啥事？闲得？
+Dialogue: 0,0:00:12.31,0:00:14.29,S,,0,0,0,,少废话，不说我关门了。
+Dialogue: 0,0:00:14.41,0:00:17.62,S,,0,0,0,,我是来给你家换那块破瓦的，\N你以为我来提亲啊？

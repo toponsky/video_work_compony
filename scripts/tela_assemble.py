@@ -243,8 +243,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # ---- 音频：口播 + BGM（闪避）+ 音效 ----
     total = dur(joined) + max(0.0, a.freeze_tail)
     inputs = ["-i", joined]
-    # 2026-12-09 修：没有 BGM 时不能 asplit（[sc] 无人消费 → ffmpeg 234），只在有 BGM 时才拆侧链
-    if a.bgm:
+    # 2026-12-09 修：没有 BGM 时不能 asplit（[sc] 无人消费 → ffmpeg 234）
+    _need_duck = bool(a.bgm) and (punch.get("bgm_duck") is not False)
+    if _need_duck:
         flt = [f"[0:a]aresample=48000,apad,atrim=0:{total},asplit=2[voc][sc]"]
     else:
         flt = [f"[0:a]aresample=48000,apad,atrim=0:{total}[voc]"]
