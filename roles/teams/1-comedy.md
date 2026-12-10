@@ -10,4 +10,6 @@
 **资产**：只用 comedy-* 自己的资产
 **验收**：G1→G5 全过；G4 strict_qc；G5 组签核 + 人眼六项（同一人/背景不变/道具数量/笑点/字幕/AI 角标）
 **交付**：`content/output/<slug>/final.mp4` + `qc.json`（fails 空 + human_checked）
+**跑 5090 的引擎都走同一个口**：凡是会占 GPU 的（ComfyUI 队列 / tela / VoxCPM2 / IndexTTS / ACE-Step / 超分换脸…），**按能力算，不按脚本名算**——唯一提交口是执行会话 `session-dc0f1373`（`session_send` + 落 `state/render-orders/<日期>-<组>-<slug>.md`），**组里不得自己提交，包括「先跑一条看看」「只试 5 秒」**。见 `company/25-engine-access.md`（2026-12-10 生效，待并入 `23-quality-gate.md` §5）。
+
 **组签**：`--sign 搞笑组`

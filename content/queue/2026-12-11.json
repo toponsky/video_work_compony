@@ -1,0 +1,212 @@
+{
+ "day": "2026-12-11",
+ "date": "2026-12-11",
+ "platform": "sph",
+ "built_at": "2026-12-10T22:30:00+00:00",
+ "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
+ "note": "12-11 队列骨架（2026-12-10 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 口径）。依据：demands/2026-12-10-tonight.md §三/§八（必做 4 条 → 12-11 四档）+ state/next-plan.md「2026-12-11 计划」#1。① 今日（12-10）队列没有 status=backup/ready 的结转条目——4 条全部 published（09:00 双发因视频号登录失效顺延到 12:14/12:15，12:30 档 14:21，18:00 档 18:01），其余在 blocked；明天 4 档全部由今晚 23:30 生产班出片，本骨架先写 4 条 planned slug + slot 映射，出片 + G4 fails=[] + G5 六项签核后由生产班回填 status=ready（只补条目、不整文件重写，坑库 H4）。② 22:30 实况：4 条均无 final.mp4 / qc.json（GPU 22:27 起被新闻 v5 的 comfy 任务占用、lock ttl 至 ~23:27，生产 23:30 才开）→ 依 G5 口径全部只能 pending，不得写 ready、不得拿未签核片顶槽。③ 发布闸门由 scripts/daily_publish.py 硬拦：qc.json 缺失 / fails 非空 / 无 human_checked / qc.json 旧于 final.mp4，任一 → exit 8 拒发；本队列不因「骨架已写」而放松。④ 四档映射：09:00 同批 slot1+slot2（--slots 1,2，同批不算连续发布）、12:30 slot3、18:00 slot4。⑤ slot4 为条件槽：MV 线连续 7 条完播 <5%（12-10 复盘建议停线、Y 已推翻），鸣总 12-11 12:00 前须二选一并落文件（next-plan #3）；选 A 停线 → 12:00 前把 slot4 换池内片并报鸣总（不许空档）；选 B 连排 → 照发但写死 T+24h 完播仍 <5% 即停。MV 母带 song.wav 在 22:30 仍不存在——MV 交接单 §1 要求先出 90s 母带 + mv_lyric_qc ≥70% 才许渲，23:30 第四顺位约 01:30 上卡、06:30 硬停；若 12:00 前母带/口型没起来，按停线处置。⑥ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC。",
+ "schedule": {
+  "09:00": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4
+  ]
+ },
+ "carryover_check": {
+  "source": "content/queue/2026-12-10.json",
+  "checked_at": "2026-12-10T22:30:00+00:00",
+  "items_total": 4,
+  "published": 4,
+  "backup_or_ready_with_file": 0,
+  "detail": "12-10 四条全部 published（published_at 12:14:27 / 12:15:57 / 14:21:19 / 18:01:18），无 status=backup/ready 的未发条目 → 无结转候选。队列内唯一嵌套 backup（slot1.backup = 20261210-insight-fridge）的 status 为 pending、且已计入 state/buffer.json 的 backups，不属 ready 条目；按 demand §四 只作池内 backup、启用前须报口径。"
+ },
+ "items": [
+  {
+   "slug": "20261211-news-v5",
+   "file": "",
+   "title": "新闻（待定名）",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "slot": 1,
+   "note": "22:50 鸣总改档：新闻进 08:30 正式档；待新闻组交样+G5+CFO 过目"
+  },
+  {
+   "slot": 2,
+   "slug": "20261211-insight-banana",
+   "file": "content/output/20261211-insight-banana/final.mp4",
+   "title": "香蕉别放冰箱",
+   "desc": "香蕉塞冰箱？低温一冻，皮先黑了。皮黑了不算坏，可味道已经走了，常温挂着就行。本视频由 AI 生成。#生活小妙招 #冷知识 #水果保鲜 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "qc": "content/output/20261211-insight-banana/qc.json",
+   "spec": "content/2026-12-10/20261211-insight-banana.json",
+   "line": "生活真相",
+   "note": "生活真相（生产单必做 #1，12-11 09:00 slot1 与跳舞同批）。spec check_spec PASS（3 条 end_prompt 警告＝首帧驱动已知、须 --allow-no-end）。静态素材齐：3 张静帧 + G0 已签（生活真相组 2026-12-10T20:11:22，stills/.feet-checked，人物卡 insight-host-b）；交接单 21:55 已出，P0 第一顺位 23:30 上卡，期望 00:10 前出 final+qc、00:40 前组签 G5、08:15 前入队。硬线：evidence_on_screen_s 实测 ≤4.0（计划 0.0，回执写实测秒数）、240px 可辨、主体 ≥8%、动作 ≥1.0、口播逐镜 ≥0.45（**不许 --no-asr**）。出片前保持 pending；G4/G5 未齐不得改 ready。｜22:50 鸣总改档：生活真相 → slot2"
+  },
+  {
+   "slot": 3,
+   "slug": "20261211-c13-savings",
+   "file": "content/output/20261211-c13-savings/final.mp4",
+   "title": "存钱",
+   "desc": "她正往罐里塞硬币，说藏了三千八；男人把罐子倒扣，桌上只有三个钢镚儿……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "qc": "content/output/20261211-c13-savings/qc.json",
+   "spec": "content/2026-12-11/20261211-c13-savings.json",
+   "line": "搞笑",
+   "note": "搞笑《存钱》2 镜长镜（生产单必做 #3；A/B 第 2 臂，对 c12 的 3 镜）。spec check_spec PASS（1 条警告：镜2 台词约 4.4s 低于 5s 下限，已知）。静帧 4 张 + G0 已签（搞笑组 2026-12-10T20:13:32）；交接单 21:54 已出；00:40 上卡、01:10 出 final、01:30 前组签 G5（距 12-11 12:30 有余量）。硬线：2 镜 / 平均镜长 ≥7s / 被议论对象 4–5s 内进画面 / punch 块齐全（BGM 12.60s 笑点处硬断 + 14.87s 起 1.0s 定格 + 14.92s 真人哄堂大笑）/ 口播逐镜 ≥0.45 且 **不许 --no-asr** / 陶罐 1 个、末帧桌面正好 3 枚硬币。｜22:50 鸣总改档：搞笑 → slot3",
+   "backup": {
+    "slug": "20261209-c11-wafang-v2",
+    "file": "content/output/20261209-c11-wafang-v2/final.mp4",
+    "title": "我是来修瓦房的",
+    "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+    "qc": "content/output/20261209-c11-wafang-v2/qc.json",
+    "note": "池内搞笑顶位（搞笑组 2026-12-09T18:29:36 六项签，fails=[]，15.50s；鸣总 2026-12-09 13:05「ok 吧」口头认可）。仅在 slot3 的 final 存在且 qc 已签、但成片文件损坏/被截断时自动顶上；final/qc 缺失时同样 exit 8 告警，人工池顶。"
+   }
+  },
+  {
+   "slot": 4,
+   "slug": "20261211-mv-daozhan",
+   "file": "content/output/20261211-mv-daozhan/final.mp4",
+   "title": "还没到站",
+   "desc": "清晨的地铁刚好错过一班，我把昨天留在上一节车厢……一首唱给赶路人的《还没到站》。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
+   "status": "pending",
+   "platform": "sph",
+   "qc": "content/output/20261211-mv-daozhan/qc.json",
+   "spec": "content/2026-12-10/20261211-mv-daozhan.json",
+   "line": "MV",
+   "conditional": true,
+   "note": "MV《还没到站》（生产单必做 #4，条件槽）。spec check_spec PASS（10 镜 / 90.0s / 平均 9.0s；1 条警告缺 reveal_line）；片名已定（MV 交接单 22:15）。**22:30 实况：母带 content/output/20261211-mv-daozhan/song.wav 仍不存在**；交接单 §1 要求先 make_bgm 出 90s 母带 + mv_lyric_qc ≥70% 才许渲。首帧 19 张（7 卡 + 12 首帧，含 5 张同脸修正）G0 已过。23:30 第四顺位 ≈01:30 上卡、06:30 硬停。**停线待决**：reviews/2026-12-10-review.md 第三节判「建议停线复盘」（7 条 <5%、B 案两次真执行无改善、Y 已推翻），next-plan 2026-12-11 #3 要求鸣总 12-11 12:00 前二选一并落文件——A 停线 → 12:00 前把 slot4 换池内片并报鸣总（不许空档）；B 连排 → 照发，但须写死「T+24h（12-11 22:00 复采）完播仍 <5% 即停」。若 B：平均镜长 ≥8s、逐镜对歌词、mv_lyric_qc ≥70%、同一张脸（22 格抽帧）、motion ≥1.0、音乐闸 --no-asr 仅限 MV、母带直通 + 左下「AI 生成」。｜22:50 鸣总改档：MV → slot4"
+  },
+  {
+   "slot": 5,
+   "slug": "20261211-dance-rabbit-mei-v8",
+   "file": "content/output/20261211-dance-rabbit-mei-v8/final.mp4",
+   "title": "我扭得够妖娆吧",
+   "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+   "status": "pending",
+   "platform": "sph",
+   "qc": "content/output/20261211-dance-rabbit-mei-v8/qc.json",
+   "spec": "content/2026-12-10/20261211-dance-rabbit-mei-v8.json",
+   "line": "跳舞",
+   "note": "跳舞 v8（生产单必做 #2，12-11 09:00 slot2 与生活真相同批）。spec check_spec PASS（20:06）；1 镜 340 帧、tela --audio none + 参考片原声。静帧 s01/s01_end + G0 已签（跳舞组 2026-12-10T20:24；兔子占画幅 47–50%、耳顶 y≈818）；23:30 第二顺位。硬线：motion ≥4.0（strict_qc --min-motion 4.0；不许推近/zoompan/抖动凑分）、同一只白兔 + 同一夜广场、耳顶全程不裁、文案 0–5.0s 零压、参考原声 −1.5dB→loudnorm I=−15/TP=−1.5、左下「AI 生成」。期望 00:40 左右出片、01:00 前组签 G5。｜22:50 鸣总改档：跳舞 → slot5",
+   "backup": {
+    "slug": "20261210-dance-rabbit-mei-b3",
+    "file": "content/output/20261210-dance-rabbit-mei-b3/final.mp4",
+    "title": "我扭得够妖娆吧",
+    "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
+    "qc": "content/output/20261210-dance-rabbit-mei-b3/qc.json",
+    "note": "池内跳舞顶位（跳舞组 2026-12-10T03:45:46 六项签，fails=[]，motion 4.7，14.375s）。仅在 slot2 的 final 存在且 qc 已签、但成片文件损坏/被截断时由 daily_publish 自动顶上；若 final 或 qc 根本没出（QC_MISSING），脚本 exit 8 告警，需人工从池顶取（不许静默空档）。"
+   }
+  }
+ ],
+ "fallback_pool": {
+  "note": "池口径＝state/buffer.json + state/voided.json（IT 2026-12-10 08:25 对齐），6/6 满；仅供坏片/停线时按「先池顶」人工或发布班取用，不进 slot、不改本队列，除非当班落文件并报备。本班 22:30 已按 G5 口径逐条复核：以下 6 条 qc.json 均存在、fails=[]、human_checked 六项齐、qc 不旧于 final.mp4。",
+  "items": [
+   {
+    "slug": "20261210-dance-rabbit-mei-b3",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "跳舞组",
+    "signed_at": "2026-12-10T03:45:46",
+    "motion": 4.7,
+    "wired_as": "slot2.backup"
+   },
+   {
+    "slug": "20261209-dance-rabbit-mei-v6b",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "鸣总（等效 G5）",
+    "signed_at": "2026-12-09T09:09:55",
+    "motion": 5.5,
+    "wired_as": null
+   },
+   {
+    "slug": "20261209-c11-wafang-v2",
+    "line": "搞笑",
+    "dur": 15.5,
+    "signed_by": "搞笑组",
+    "signed_at": "2026-12-09T18:29:36",
+    "motion": 1.2,
+    "wired_as": "slot3.backup"
+   },
+   {
+    "slug": "20261209-c11-wafang-gpt",
+    "line": "搞笑",
+    "dur": 16.54,
+    "signed_by": "搞笑组",
+    "signed_at": "2026-12-09T20:15:15",
+    "motion": 1.2,
+    "wired_as": null
+   },
+   {
+    "slug": "20261210-c-b2-charger",
+    "line": "搞笑",
+    "dur": 16.54,
+    "signed_by": "搞笑组",
+    "signed_at": "2026-12-10T04:38:42",
+    "motion": 2.2,
+    "wired_as": null
+   },
+   {
+    "slug": "20261210-insight-fridge",
+    "line": "生活真相",
+    "dur": 15.54,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-09T19:17:37",
+    "motion": 3.1,
+    "wired_as": null,
+    "requires_approval": true,
+    "note": "只作 backup（12-10 队列同口径）。静帧被判美型、不像生活真相线 → 启用前须报鸣总/CFO 确认口径（demands/2026-12-10-tonight.md §四）。本班未把它接成 slot1.backup，避免自动顶位绕过口径确认。"
+   }
+  ]
+ },
+ "blocked": [
+  {
+   "slug": "20261208-c04-yoga-15s",
+   "reason": "G5 未签：qc.json 存在、fails=[]、qc 不旧于成片，但 human_checked 缺失（2026-12-08 至今未补）→ 不得进 12-11 队列。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v4",
+   "reason": "G5 未签：qc.json 存在、fails=[]、qc 不旧于成片，但 human_checked 缺失 → 不得进 12-11 队列。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v5",
+   "reason": "G5 未签：qc.json 存在、fails=[]、qc 不旧于成片，但 human_checked 缺失 → 不得进 12-11 队列。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia-v3",
+   "reason": "G4 硬 FAIL：qc.fails 非空（镜2 口播相似度 0.00，「嫁。」对不上），且无 human_checked → 死条目。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v5",
+   "reason": "G4 不达标 + G5 未签：qc.motion 3.2 < 4.0（跑时未带 --min-motion，fails 才为空——不能当 PASS），human_checked 缺失 → 不得进队列。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v6",
+   "reason": "G4 硬 FAIL：qc.fails=['动作强度 2.8 < 4.0（几乎不动）']，且无 human_checked → 死条目。"
+  },
+  {
+   "slug": "20261208-c07-cliff-jia",
+   "reason": "12-08 队列已记 status=rejected + state/voided.json 作废，不属 backup/ready。"
+  },
+  {
+   "slug": "20261210-news-car-export",
+   "reason": "新闻样片（v2/v5/irl 多版）：qc.json 存在、fails=[]，但无 human_checked；且新闻线默认只进缓冲池、不占 4 档（D-20261210-05/06）→ 12-11 不排，不计为「被拦」。",
+   "category": "line_not_scheduled"
+  }
+ ],
+ "empty_slots": [],
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "22:30 建队时 4 条均未出片、无 qc.json → 已签核可发 = 0 条；「4 槽都有 planned」≠「4 槽可发」。发布前 daily_publish.py 逐条过 qc 硬闸，任一不过该槽当日不发并告警。",
+  "pending_reason": "GPU 22:27 起被新闻 v5 的 comfy 任务占用（state/gpu.lock，ttl 至 ~23:27），生产班 23:30 开；4 条均为今晚生产单必做。",
+  "spec_g2": "4 条 spec 22:30 实跑 check_spec 全部 PASS（警告已逐条记在 item.note）"
+ }
+}

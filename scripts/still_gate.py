@@ -32,6 +32,8 @@ import urllib.request
 import uuid
 
 HOST = "http://192.168.178.104:8188"
+# company/25 引擎申请制（2026-12-10）：占 5090 的调用必须走执行会话；--local-only 时不碰 ComfyUI
+LOCAL_ONLY = False
 Q = ("描述画面里人物的脚，一句话，不要评价画面质量：\n"
      "有几只脚可见、是否都踩在地面上、有没有一条腿抬起或悬空、有没有脚被切掉。\n"
      "例：两只鞋都踩在地面上，没有抬腿。 / 一只脚悬空在茶几上方，另一只脚着地。")
@@ -122,12 +124,12 @@ def from_stills(paths):
     codes = []
     for p in image_list:
         try:
-            up = upload(p)
+            up = None if LOCAL_ONLY else upload(p)
         except Exception as e:
             print(f"{os.path.basename(p)}\tUPLOAD_FAIL {e}")
             codes.append("?")
             continue
-        ans = ask(up)
+        ans = None if LOCAL_ONLY else ask(up)
         if ans is None:
             code = "?"
         else:
@@ -154,8 +156,8 @@ def from_video(video, shots):
     print(f"[sheet] {out}")
     codes = []
     for p in frames:
-        up = upload(p)
-        ans = ask(up)
+        up = None if LOCAL_ONLY else upload(p)
+        ans = None if LOCAL_ONLY else ask(up)
         code = "?"   # VLM 不改判定，只给提示文本
         codes.append(code)
         print(f"{os.path.basename(p)}\t{code}\t{(ans or '')[:40]}")
@@ -163,13 +165,17 @@ def from_video(video, shots):
 
 
 def main():
+    global LOCAL_ONLY
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", help="静帧目录（跑 *.png，除 still_feet_sheet.png）")
     ap.add_argument("--video", help="成片，按镜抽首/末帧")
     ap.add_argument("--shots", type=int, default=3)
     ap.add_argument("--sign", help="人工看过脚之后签核（写 stills/.feet-checked，解锁 h3_drama4.py）")
     ap.add_argument("--note", default="", help="签核备注：看到了什么")
+    ap.add_argument("--local-only", action="store_true", dest="local_only",
+                    help="只做本地裁剪+拼图+写戳，不向 ComfyUI 提交 QwenVL（company/25：占 5090 须走执行会话）")
     a = ap.parse_args()
+    LOCAL_ONLY = bool(getattr(a, "local_only", False))
     if a.dir:
         paths = [os.path.join(a.dir, f) for f in sorted(os.listdir(a.dir))
                  if f.lower().endswith((".png", ".jpg")) and "sheet" not in f]

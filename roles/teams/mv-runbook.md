@@ -938,3 +938,5 @@ python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-03.jso
 >    与 mv01 基准一致；`-1.5 dB` → 峰值 −0.9 dB，`-2 dB` → −1.7 dB，见 E13）
 >
 > 也就是说：**除了 GPU 那几步的机时，本手册的每条命令都在这台机器上跑过一遍。**
+
+**跑 5090 的引擎都走同一个口**：凡是会占 GPU 的（ComfyUI 队列 / tela / VoxCPM2 / IndexTTS / ACE-Step / 超分换脸…），**按能力算，不按脚本名算**——唯一提交口是执行会话 `session-dc0f1373`（`session_send` + 落 `state/render-orders/<日期>-<组>-<slug>.md`），**组里不得自己提交，包括「先跑一条看看」「只试 5 秒」**。见 `company/25-engine-access.md`（2026-12-10 生效，待并入 `23-quality-gate.md` §5）。

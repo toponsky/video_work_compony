@@ -1,4 +1,4 @@
-version: 2026-12-10T15:05
+version: 2026-12-10T22:48
 updated_by: CFO
 lines:
   搞笑:
@@ -20,8 +20,8 @@ lines:
     note: 禁止恢复：有播放无互动（15k 播放 / 0 赞 0 转），Owner 2026-12-08
   新闻:
     status: active
-    cadence: as_capacity
-    note: Owner 2026-12-10 新建；向开发组汇报、受开发组管理；默认进缓冲池，不占现有 4 档
+    cadence: daily_max_1
+    note: 鸣总 2026-12-10 22:50：新闻进 08:30 正式档（原为样片不排期）
 production:
   windows_start: '23:30'
   gpu: fifo
@@ -32,11 +32,11 @@ production:
   gpu_lock: 'on'
 publish:
   runs:
-  - 09:00
+  - 08:30
   - '12:30'
   - '18:00'
   min_gap_hours: 2
-  note: 09:00 一次同批发 slot1+slot2（生活真相+跳舞）；12:30 slot3；18:00 slot4
+  note: 08:30 同批 slot1+2（新闻+生活真相）；12:30 slot3（搞笑）；18:00 同批 slot4+5（MV+跳舞）
 budget:
   monthly_cap_cny: 1000
   exclude:
@@ -97,13 +97,14 @@ buffer:
   rule: 20:00 生产单先补池子，池子达标再排次日档；发布坏片时优先从池子顶上
 daily_mix:
   publish_runs: 3
-  items_per_day: 4
-  note: Owner 2026-12-09：跳舞不许砍；早上生活真相+跳舞同批发（09:00 --slots 1,2）；12:30 搞笑；18:00 MV
+  items_per_day: 5
+  note: 鸣总 2026-12-10 22:50：08:30 发 新闻+香蕉；12:30 搞笑；18:00 发 MV+跳舞
   slot_map:
-    '1': 生活真相
-    '2': 跳舞
+    '1': 新闻
+    '2': 生活真相
     '3': 搞笑
     '4': MV
+    '5': 跳舞
 assets_replacement:
   mode: lazy
   rule: 不批量重生成；某个资产**第一次被用到时**，用 gpt-image-2.6-sunburst 重出，旧图移到 assets/_legacy/，新图顶替

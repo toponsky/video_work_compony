@@ -1,0 +1,165 @@
+{
+ "slug": "20261211-mv-daozhan",
+ "type": "music",
+ "native_audio": true,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "note": "MV《还没到站》10 镜 = 9×8.5 + 13.5 = 90.0s；母带直通；LinSeek 12 张首帧（复用 mingtian-man 角色卡）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s01.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s01.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "清晨的地铁刚好错过一班／我把昨天留在上一节车厢",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871100
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s02.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s02.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "路线图贴着掌心微微发烫／下一班风会吹向什么地方",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871101
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s03.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s03.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "还没到站，先别下车／广播里的地名还不像家",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871102
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s04.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s04.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "还没到站，先别下车／天窗外面已经亮起来了",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871103
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s05.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s05.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "拖着行李箱穿过新的闸口／工牌换过几次名字没换",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871104
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s06.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s06.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "便利店热饮烫着陌生路口／等路灯亮起继续往前走",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871105
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s07.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s07.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "还没到站，先别下车／广播里的地名还不像家",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871106
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s08.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s08.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "还没到站，先别下车／天窗外面已经亮起来了",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871107
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s09.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s09.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "离终点还差几次转乘／我把沿途站牌都当成纪念",
+   "dur": 8.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871108
+  },
+  {
+   "compose": {
+    "scene": "content/output/20261211-mv-daozhan/stills/s10.png",
+    "char": "content/output/20261211-mv-daozhan/stills/s10.png",
+    "prompt": "static eye-level shot of the same man singing in this location",
+    "neg": "two people, second person, extra limbs, deformed hands, text, watermark"
+   },
+   "end_prompt": "same framing, same man, subtle movement only",
+   "silent": true,
+   "line": "车窗上雨痕斜着往后流／还没到站，这一程还没看够",
+   "dur": 13.5,
+   "action": "He sings to camera, lips follow the vocals, one continuous take, no cuts.",
+   "camera": "static",
+   "seed": 871109
+  }
+ ]
+}

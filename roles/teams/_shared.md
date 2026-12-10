@@ -84,3 +84,5 @@ python3 scripts/still_gate.py --dir <stills> --sign 生活真相组 \
 1. **跨会话发消息必须用完整 session ID**（`session-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`，5 段全写）。只写前 8 位会报 `no open or saved session`；发不进去就**落 `state/render-orders/_inbox/<对方>.md`**，不许自己接管对方的活（渲染只走执行会话）。
 2. **签核必须写「文件名 + mtime + 执行的命令」**。签的版本与实际发的版本不一致 = **无效签**（12-10 c12 的 `final.mp4` vs `final-v2.mp4` 就是这个坑）。
 3. **槽位只认 `state/policy.yaml` 的 `daily_mix.slot_map`**：1 生活真相 / 2 跳舞 / 3 搞笑 / 4 MV。**主管和 CFO 都不许口头改**，要改先改 policy 文件。
+
+**跑 5090 的引擎都走同一个口**：凡是会占 GPU 的（ComfyUI 队列 / tela / VoxCPM2 / IndexTTS / ACE-Step / 超分换脸…），**按能力算，不按脚本名算**——唯一提交口是执行会话 `session-dc0f1373`（`session_send` + 落 `state/render-orders/<日期>-<组>-<slug>.md`），**组里不得自己提交，包括「先跑一条看看」「只试 5 秒」**。见 `company/25-engine-access.md`（2026-12-10 生效，待并入 `23-quality-gate.md` §5）。
