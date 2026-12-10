@@ -13,7 +13,16 @@ set -uo pipefail
 SCOPE="${1:-channels,xhs,douyin,youtube}"
 # 日报只在 05:00 全平台封账那一轮发（不带参数调用）。
 # 补采（channels 等）只更新库和看板，不发邮件，避免一天收到好几封同标题日报。
-if [ "$#" -gt 0 ]; then export VIDEOSTATS_DIGEST=0; else export VIDEOSTATS_DIGEST=1; fi
+PARTIAL=0
+if [ "$#" -gt 0 ]; then export VIDEOSTATS_DIGEST=0; PARTIAL=1; else export VIDEOSTATS_DIGEST=1; fi
 if [ "$#" -gt 0 ]; then shift; fi
 export VIDEOSTATS_PLATFORMS="$SCOPE"
-exec bash "$HOME/.agents/skills/video-stats-collect/scripts/collect.sh" "$@"
+bash "$HOME/.agents/skills/video-stats-collect/scripts/collect.sh" "$@"
+RC=$?
+# 补采（只刷视频号）采完立刻把播放/完播同步进「公司发布」表（CFO 2026-12-10 批准）：
+# 不跑这句，白天 /company 的播放数要等到 21:30 / 21:50 才刷新。
+if [ "$PARTIAL" = "1" ] && [ "$SCOPE" = "channels" ]; then
+  echo "--- sync_company（补采后同步 /company）---"
+  python3 "$(cd "$(dirname "$0")" && pwd)/sync_company.py" || true
+fi
+exit $RC

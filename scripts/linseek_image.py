@@ -100,6 +100,11 @@ def gen(prompt, out, size="1024x1536", n=1, model=DEFAULT_MODEL, ref=None, timeo
     return outs
 
 def main():
+    # 硬闸（Owner D-20261210-03）：充值到账前冻结新出图，只用已有静帧
+    flag = os.path.join(ROOT, "state", "linseek-stop.flag")
+    if os.path.exists(flag) and os.environ.get("LINSEEK_FORCE", "0") != "1":
+        sys.exit("LINSEEK_FROZEN：state/linseek-stop.flag 存在，出图已冻结（Owner D-20261210-03）。"
+                 "到账后由 IT 删 flag；仅调试可用 LINSEEK_FORCE=1 绕过")
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt"); ap.add_argument("--prompt-file")
     ap.add_argument("--out", required=True)
