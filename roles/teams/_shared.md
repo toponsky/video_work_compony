@@ -78,3 +78,9 @@ python3 scripts/still_gate.py --dir <stills> --sign 生活真相组 \
 - **不适用**：日更单条（日更换链路实测更贵：图片 +67%，motion 从 2.4 掉到 1.3）
 - **不新增闸门**：只作文档骨架 + 立项清单，不许改 `check_spec` / 队列 / 现有脚本
 - 模板由 R&D 出草案，开发部审后并进 `AGENTS.md` 索引
+
+## 三条纪律（CFO 2026-12-10 07:55 定，本周生效）
+
+1. **跨会话发消息必须用完整 session ID**（`session-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`，5 段全写）。只写前 8 位会报 `no open or saved session`；发不进去就**落 `state/render-orders/_inbox/<对方>.md`**，不许自己接管对方的活（渲染只走执行会话）。
+2. **签核必须写「文件名 + mtime + 执行的命令」**。签的版本与实际发的版本不一致 = **无效签**（12-10 c12 的 `final.mp4` vs `final-v2.mp4` 就是这个坑）。
+3. **槽位只认 `state/policy.yaml` 的 `daily_mix.slot_map`**：1 生活真相 / 2 跳舞 / 3 搞笑 / 4 MV。**主管和 CFO 都不许口头改**，要改先改 policy 文件。
