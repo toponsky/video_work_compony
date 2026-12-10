@@ -3,7 +3,7 @@
   "slug": "20261210-news-car-export",
   "title": "中国汽车出口首次年内破千万辆",
   "platform": "视频号（竖屏）",
-  "duration_target": 59.5,
+  "duration_target": 58.3,
   "g2": "N/A —— scripts/check_spec.py 无 type=news 规则（见 state/news-open-questions.md B1）；本 spec 供 strict_qc 做时长/口播比对，G2 结论待主管批豁免",
   "style": {
     "resolution": "1080x1920",
@@ -13,33 +13,132 @@
     "no_bgm": true
   },
   "sources": [
-    {"fact": "1-11月出口1030.3万辆 同比+62.4% 首次年内破千万", "url": "http://www.cnr.cn/erwen/erwen3.html?id=31035812", "src": "央视新闻客户端 2026-12-10"},
-    {"fact": "同上（第三方数据）", "url": "https://jnzstatic.cs.com.cn/zzb/htmlInfo/140445.html", "src": "中证金牛座/中证网 2026-12-10"},
-    {"fact": "2025全年出口709.8万辆", "url": "https://www.sohu.com/a/1112987478_120988576", "src": "上海证券报 2026-12-10"},
-    {"fact": "11月单月103.2万辆 同比+41.8% 环比-3.2%", "url": "https://www.163.com/dy/article/LDQ3EKRD05199NHJ.html", "src": "中国经营报 2026-12-10"},
-    {"fact": "新能源出口占比连续6个月超50%", "url": "http://www.cnr.cn/erwen/erwen3.html?id=31035812", "src": "央视新闻客户端 2026-12-10"}
+    {
+      "fact": "1-11月出口1030.3万辆 同比+62.4% 首次年内破千万",
+      "url": "http://www.cnr.cn/erwen/erwen3.html?id=31035812",
+      "src": "央视新闻客户端 2026-12-10"
+    },
+    {
+      "fact": "同上（第三方数据）",
+      "url": "https://jnzstatic.cs.com.cn/zzb/htmlInfo/140445.html",
+      "src": "中证金牛座/中证网 2026-12-10"
+    },
+    {
+      "fact": "2025全年出口709.8万辆",
+      "url": "https://www.sohu.com/a/1112987478_120988576",
+      "src": "上海证券报 2026-12-10"
+    },
+    {
+      "fact": "11月单月103.2万辆 同比+41.8% 环比-3.2%",
+      "url": "https://www.163.com/dy/article/LDQ3EKRD05199NHJ.html",
+      "src": "中国经营报 2026-12-10"
+    },
+    {
+      "fact": "新能源出口占比连续6个月超50%",
+      "url": "http://www.cnr.cn/erwen/erwen3.html?id=31035812",
+      "src": "央视新闻客户端 2026-12-10"
+    }
   ],
   "assets_license": [
-    {"file": "source_cc0/port-aerial-02.webm", "license": "CC BY 3.0", "credit": "Port of Cork aerial — Wikimedia Commons — CC BY 3.0"},
-    {"file": "charts/c1..c6*.png", "license": "自制（PIL）", "credit": "本片自制图表"},
-    {"file": "vo/l1..l8.aiff", "license": "自制 TTS", "credit": "AI 语音合成（macOS Tingting）"}
+    {
+      "file": "source/cTO0hzF7erg.mp4",
+      "license": "央视公开播出画面（Owner 授权引用，D-20261210-06，版权风险 Owner 承担）",
+      "credit": "来源：央视财经、央视新闻"
+    },
+    {
+      "file": "charts/c1..c6*.png",
+      "license": "自制（PIL）",
+      "credit": "本片自制图表"
+    },
+    {
+      "file": "vo/l1..l8.aiff",
+      "license": "自制 TTS",
+      "credit": "AI 语音合成（macOS Tingting）"
+    }
   ],
   "shots": [
-    {"i": 1, "dur": 7.0, "visual": "video:source_cc0/port-aerial-02.webm 00:06.00-00:13.00", "line": "一千零三十万辆。今年前11个月，中国汽车出口首次在一年之内突破一千万辆。"},
-    {"i": 2, "dur": 9.1, "visual": "chart:charts/c1-big-number.png", "line": "中国汽车工业协会12月10日公布：前11个月出口1030.3万辆，同比增长62.4%。"},
-    {"i": 3, "dur": 8.2, "visual": "chart:charts/c2-compare.png", "line": "这意味着，今年前11个月，已经比2025年全年的709.8万辆，多卖了320万辆。"},
-    {"i": 4, "dur": 7.4, "visual": "video:source_cc0/port-aerial-02.webm 00:18.00-00:25.40 + overlay:charts/c3-november-overlay.png", "line": "11月单月出口103.2万辆，同比增长41.8%，环比下降3.2%。"},
-    {"i": 5, "dur": 6.3, "visual": "chart:charts/c4-new-energy-share.png", "line": "更值得注意的是结构：新能源汽车出口占比，已经连续六个月超过一半。"},
-    {"i": 6, "dur": 6.2, "visual": "chart:charts/c5-half.png", "line": "也就是说，卖到海外的中国车里，每两辆就有一辆是新能源。"},
-    {"i": 7, "dur": 5.6, "visual": "video:source_cc0/port-aerial-02.webm 00:40.00-00:45.60", "line": "为了把车运出去，已经有车企在自建滚装船队和海外渠道。"},
-    {"i": 8, "dur": 9.7, "visual": "chart:charts/c6-sources.png", "line": "数据来源：中国汽车工业协会，2026年12月10日。资料画面来自 Wikimedia Commons，CC BY 3.0 许可。"}
+    {
+      "i": 1,
+      "dur": 7.0,
+      "visual": "video:source/cTO0hzF7erg.mp4 00:01:25.42-00:01:32.42",
+      "line": "一千零三十万辆。今年前11个月，中国汽车出口首次在一年之内突破一千万辆。"
+    },
+    {
+      "i": 2,
+      "dur": 9.1,
+      "visual": "chart:charts/c1-big-number.png",
+      "line": "中国汽车工业协会12月10日公布：前11个月出口1030.3万辆，同比增长62.4%。"
+    },
+    {
+      "i": 3,
+      "dur": 8.2,
+      "visual": "chart:charts/c2-compare.png",
+      "line": "这意味着，今年前11个月，已经比2025年全年的709.8万辆，多卖了320万辆。"
+    },
+    {
+      "i": 4,
+      "dur": 7.4,
+      "visual": "video:source/cTO0hzF7erg.mp4 00:01:03.40-00:01:10.80 + overlay:charts/c3-november-overlay.png",
+      "line": "11月单月出口103.2万辆，同比增长41.8%，环比下降3.2%。"
+    },
+    {
+      "i": 5,
+      "dur": 6.3,
+      "visual": "chart:charts/c4-new-energy-share.png",
+      "line": "更值得注意的是结构：新能源汽车出口占比，已经连续六个月超过一半。"
+    },
+    {
+      "i": 6,
+      "dur": 6.2,
+      "visual": "video:source/cTO0hzF7erg.mp4 00:01:49.40-00:01:55.60",
+      "line": "也就是说，卖到海外的中国车里，每两辆就有一辆是新能源。"
+    },
+    {
+      "i": 7,
+      "dur": 5.6,
+      "visual": "video:source/cTO0hzF7erg.mp4 00:02:41.20-00:02:46.80",
+      "line": "为了把车运出去，已经有车企在自建滚装船队和海外渠道。"
+    },
+    {
+      "i": 8,
+      "dur": 8.5,
+      "visual": "chart:charts/c6-sources.png",
+      "line": "数据来源：中国汽车工业协会，2026年12月10日。资料画面：央视财经、央视新闻。"
+    }
   ],
   "vo": {
     "dir": "vo/",
-    "files": ["l1.aiff", "l2.aiff", "l3.aiff", "l4.aiff", "l5.aiff", "l6.aiff", "l7.aiff", "l8.aiff"],
-    "durations": [6.648, 8.386, 7.561, 7.018, 5.588, 4.919, 4.860, 9.352],
-    "starts": [0.20, 7.20, 16.30, 24.50, 31.90, 38.20, 44.40, 50.00],
-    "note": "第8句已重录：资料画面改为 Wikimedia Commons（CC BY 3.0），不含任何新闻台画面"
+    "files": [
+      "l1.aiff",
+      "l2.aiff",
+      "l3.aiff",
+      "l4.aiff",
+      "l5.aiff",
+      "l6.aiff",
+      "l7.aiff",
+      "l8.aiff"
+    ],
+    "durations": [
+      6.648,
+      8.386,
+      7.561,
+      7.018,
+      5.588,
+      4.919,
+      4.86,
+      7.796
+    ],
+    "starts": [
+      0.2,
+      7.2,
+      16.3,
+      24.5,
+      31.9,
+      38.2,
+      44.4,
+      50.0
+    ],
+    "note": "第8句已重录：资料画面=央视财经、央视新闻（Owner 授权 D-20261210-06）"
   },
   "subs": "subs/subs.ass"
 }
