@@ -13,13 +13,15 @@ API = "http://192.168.178.132:8080/api/cost"
 SRC = "linseek_image"
 
 def today_spend(day):
+    """取当天最后一条（watch 写的是「今日累计」，同一天会重复追加多行，求和会翻倍）。"""
     if not os.path.exists(CSV): return 0.0, 0
-    tot = 0.0; n = 0
+    last = None; n = 0
     for r in csv.DictReader(open(CSV, encoding="utf-8")):
         if r.get("date") == day:
-            try: tot += float(r.get("spent_usd") or 0); n += 1
+            n += 1
+            try: last = float(r.get("spent_usd") or 0)
             except Exception: pass
-    return tot, n
+    return (last or 0.0), n
 
 def already(day):
     try:
