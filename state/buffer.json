@@ -1,7 +1,8 @@
 {
- "scanned_at": "2026-12-10T08:23:30",
+ "scanned_at": "2026-12-10T08:25:24",
  "approved_total": 20,
- "buffer_items": 6,
+ "buffer_items": 5,
+ "backup_items": 1,
  "items": [
   {
    "slug": "20261210-dance-rabbit-mei-b3",
@@ -34,16 +35,6 @@
    ]
   },
   {
-   "slug": "20261210-insight-fridge",
-   "duration": 15.54,
-   "signed_by": "生活真相组",
-   "signed_at": "2026-12-09T19:17:37",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
    "slug": "20261209-c11-wafang-gpt",
    "duration": 16.54,
    "signed_by": "搞笑组",
@@ -58,6 +49,18 @@
    "duration": 16.5,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-09T18:29:36",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  }
+ ],
+ "backups": [
+  {
+   "slug": "20261210-insight-fridge",
+   "duration": 15.54,
+   "signed_by": "生活真相组",
+   "signed_at": "2026-12-09T19:17:37",
    "published": false,
    "final": [
     "final.mp4"

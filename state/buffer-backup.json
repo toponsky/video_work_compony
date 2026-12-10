@@ -1,0 +1,6 @@
+{
+ "note": "只作档期 backup、不计入缓冲池「真实可用」条数；规则见 state/buffer-pool.md。由 buffer_scan.py 读取。",
+ "slugs": [
+  "20261210-insight-fridge"
+ ]
+}

@@ -12,7 +12,7 @@
 | 4 | 20261210-dance-rabbit-mei-b3 | 14.375s | PASS（fails=[]；motion 4.7；−5.2dB / −14.14 LUFS） | 跳舞组（2026-12-10T03:45:46 六项签，证据 final-v2-frames.png） | 2026-12-10 03:45 | 缓冲池（Patch v2 只改首尾帧构图：兔子 15–20%→~55% 画幅、耳顶 y≈790；v1 motion 0.7 FAIL 留档 `qc-fail-attempt1.json`） |
 | 5 | 20261210-c-b2-charger | 16.54s | PASS（fails=[]；口播 0.889/0.706/0.900；−2.9dB / −14.64 LUFS / motion 2.2） | 搞笑组（2026-12-10T04:38:42 六项签，含 asr） | 2026-12-10 04:38 | 缓冲池（B2《借个充电器》：LinSeek 6 图、袋始终男人右手、末帧电瓶可见、定格+真人哄堂大笑；第 1 次镜3 口播 0.30 FAIL 留档 `qc-fail-attempt1.json`） |
 
-**当前：5 / 6**（真实可用 = 上述 1–5；`20261210-insight-fridge` 只作 12-10 slot1 backup，不计）
+**当前：6 / 6**（口径：`state/buffer.json` + `state/voided.json`，由 `buffer_scan.py` 生成；已排除已发布 / 已排期 / rejected / voided。2026-12-10 08:25 IT 按 CFO 今日口径对齐）
 
 - **2026-12-09 09:15 Owner 裁决**：v6b 原版接收（不是裁切版），Owner 亲自看过并接受「耳朵被上沿裁」的构图 → 记为 **G5 等效签核（签核人=Owner）**，入池；此后「Owner 亲自验收」一律视为有效 G5。跳舞组 01:12 的旧 B 判按此覆盖、留档不再争议。
 - **c11-wafang-gpt 偏离项（已签，写明理由）**：① 这一版**烧了字幕**（B 版形态，Owner 18:50 选定），不是意外，故 `subs` 记「有字幕且逐句正确」；② 片头 1.6s 有「我是来修瓦房的」钩子字幕；③ 这一版**没有哄堂大笑**（笑声素材 18:22 才到位，此片 17:24 装配），下次复用要补。
@@ -20,3 +20,4 @@
 - **2026-12-10 03:45 入池 B3**：结论更新进 `state/dance-motion-conflict-2026-12-09.md` §七：**瓶颈是「主体占画幅太小」，不是「不许推近」**（15% → motion 0.7；55% → 4.7，同 prompt/seed/帧数，只改静帧）；**v8 基线 = 兔子 50–55% 画幅 + 机位锁定**，pan-follow 降为可选加强项。
 - **2026-12-10 04:50 夜巡收口（本班）**：B3 + B2 入池 → **真实可用 5/6**；**表内原 B3/B2 各重复记两行，已清理合并、v1 作废行改为「作废不计」**；两次首版 FAIL 均留 `qc-fail-attempt1.json` 不进池；12-10 队列 4 条 ready 未动（04:44 实跑 precheck = 4 可发 / 0 坏）。
 - **图片口径**：本班（03:00 后）实耗 **26 张 / $1.1556**（钱包 $3.1354 → $1.9798，按钱包差额计）；`linseek-cost.json` 有 1 条重复记账（03:29:32）和若干 `images` 字段少记，待 `cost_sync` 校正；`linseek-wallet.json` 仍停 $5.002 / 12-09 未刷新。
+- **2026-12-10 08:25 IT 按 CFO 口径对齐数字**：池子只认 `state/buffer.json`，6 条 = `dance-rabbit-mei-b3` / `c-b2-charger` / `dance-rabbit-mei-v6b` / `insight-fridge` / `c11-wafang-gpt` / `c11-wafang-v2`。`insight-fridge` 现计入：12-10 slot1 用的是 `insight-chopping`，fridge 未被排期，属可用备货。表内各行仍由开发部维护，数字以 buffer.json 为准。

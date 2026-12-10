@@ -45,27 +45,53 @@ def main():
     day_sum = 0.0
     if os.path.exists(cost_json):
         try:
+            seen_k = set()
             for r in json.load(open(cost_json, encoding="utf-8")):
-                if str(r.get("at", "")).startswith(today) and r.get("spent_usd") is not None:
-                    day_sum += float(r["spent_usd"])
+                if not str(r.get("at", "")).startswith(today) or r.get("spent_usd") is None:
+                    continue
+                k = (r.get("at"), r.get("images"), r.get("spent_usd"))
+                if k in seen_k:  # cost_sync 已知有重复记账（2026-12-10 03:29:32）
+                    continue
+                seen_k.add(k)
+                day_sum += float(r["spent_usd"])
         except Exception:
             pass
     if day_sum > 0:
         spent = round(day_sum, 4)
-    # 月度累计：读 CSV 本月 sum
-    month_total = 0.0
-    if os.path.exists(CSV):
-        for row in csv.DictReader(open(CSV, encoding="utf-8")):
-            if row.get("date", "").startswith(today[:7]):
-                try: month_total += float(row.get("spent_usd") or 0)
-                except Exception: pass
     row_spent = spent if spent is not None and spent >= 0 else 0.0
-    new = not os.path.exists(CSV)
-    with open(CSV, "a", encoding="utf-8", newline="") as f:
-        wr = csv.writer(f)
-        if new: wr.writerow(["date","wallet_before","wallet_after","spent_usd"])
-        wr.writerow([today, "" if last_w is None else f"{last_w:.6f}", f"{w:.6f}", f"{row_spent:.4f}"])
-    month_total += row_spent
+    # CSV 一天一行（upsert）。旧版每次运行都追加一行，月度累计把当日花费重复累加（2026-12-10 修）。
+    rows = []
+    if os.path.exists(CSV):
+        try: rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+        except Exception: rows = []
+    bydate = {}
+    for r in rows:
+        if r.get("date"):
+            bydate[r["date"]] = r  # 同一天只保留最后一行，清掉旧版重复行
+    bydate[today] = {"date": today,
+                     "wallet_before": "" if last_w is None else f"{last_w:.6f}",
+                     "wallet_after": f"{w:.6f}", "spent_usd": f"{row_spent:.4f}"}
+    rows = [bydate[d] for d in sorted(bydate)]
+    with open(CSV, "w", encoding="utf-8", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=["date", "wallet_before", "wallet_after", "spent_usd"])
+        wr.writeheader(); wr.writerows(rows)
+    # 月度累计：以逐次记账 linseek-cost.json 为准（按 (at,images,spent) 去重），CSV 只做快照。
+    month_total = 0.0
+    if os.path.exists(cost_json):
+        try:
+            seen_k = set()
+            for r in json.load(open(cost_json, encoding="utf-8")):
+                if not str(r.get("at", "")).startswith(today[:7]):
+                    continue
+                k = (r.get("at"), r.get("images"), r.get("spent_usd"))
+                if k in seen_k:
+                    continue
+                seen_k.add(k)
+                month_total += float(r.get("spent_usd") or 0)
+        except Exception:
+            month_total = 0.0
+    if month_total <= 0:
+        month_total = row_spent
     if not a.quiet:
         print(f"LinSeek 余额 ${w:.2f}（阈值 ${LOW_USD}）")
         print(f"今日出图花费 ${row_spent:.4f}" + ("" if spent is not None else "（首次快照，无法算差）"))
