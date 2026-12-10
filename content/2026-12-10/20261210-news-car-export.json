@@ -3,14 +3,15 @@
   "slug": "20261210-news-car-export",
   "title": "中国汽车出口首次年内破千万辆",
   "platform": "视频号（竖屏）",
-  "duration_target": 58.3,
+  "duration_target": 63.3,
   "g2": "N/A —— scripts/check_spec.py 无 type=news 规则（见 state/news-open-questions.md B1）；本 spec 供 strict_qc 做时长/口播比对，G2 结论待主管批豁免",
   "style": {
     "resolution": "1080x1920",
-    "subtitle": "宋体描边无底（ass/subs.ass）",
+    "subtitle": "宋体描边无底（subs/subs_v3.ass）",
     "badge": "右下 AI 生成（图表已内嵌；视频段由装配 drawtext 叠）",
     "source_line": "画面常驻来源行：数据来源 中国汽车工业协会 2026-12-10",
-    "no_bgm": true
+    "no_bgm": true,
+    "note": "时效性铁律：事件 2026-12-10；画面=当日发布的自制数据图表（无拍摄画面）；资料画面占比 0%"
   },
   "sources": [
     {
@@ -41,104 +42,111 @@
   ],
   "assets_license": [
     {
-      "file": "source/cTO0hzF7erg.mp4",
-      "license": "央视公开播出画面（Owner 授权引用，D-20261210-06，版权风险 Owner 承担）",
-      "credit": "来源：央视财经、央视新闻"
+      "file": "charts/c0..c7*.png",
+      "license": "自制（PIL，0 成本）",
+      "credit": "本片自制数据图表"
     },
     {
-      "file": "charts/c1..c6*.png",
-      "license": "自制（PIL）",
-      "credit": "本片自制图表"
-    },
-    {
-      "file": "vo/l1..l8.aiff",
-      "license": "自制 TTS",
-      "credit": "AI 语音合成（macOS Tingting）"
+      "file": "vo_v3/A_male/l1..l8.wav",
+      "license": "MiniMax TTS 商业授权（RunningHub）",
+      "credit": "配音：MiniMax 预设男声 Deep_Voice_Man"
     }
   ],
   "shots": [
     {
       "i": 1,
-      "dur": 7.0,
-      "visual": "video:source/cTO0hzF7erg.mp4 00:01:25.42-00:01:32.42",
-      "line": "一千零三十万辆。今年前11个月，中国汽车出口首次在一年之内突破一千万辆。"
+      "dur": 10.0,
+      "visual": "chart:charts/c0-hook.png",
+      "line": "一千万辆。前11个月，中国汽车出口首次年内破千万。跟你什么关系？出口车里一半以上是新能源。"
     },
     {
       "i": 2,
       "dur": 9.1,
       "visual": "chart:charts/c1-big-number.png",
-      "line": "中国汽车工业协会12月10日公布：前11个月出口1030.3万辆，同比增长62.4%。"
+      "line": "中汽协12月10日公布：前11个月出口1030.3万辆，同比增长62.4%。"
     },
     {
       "i": 3,
       "dur": 8.2,
       "visual": "chart:charts/c2-compare.png",
-      "line": "这意味着，今年前11个月，已经比2025年全年的709.8万辆，多卖了320万辆。"
+      "line": "比2025年全年的709.8万辆，多卖了320万辆。"
     },
     {
       "i": 4,
-      "dur": 7.4,
-      "visual": "video:source/cTO0hzF7erg.mp4 00:01:03.40-00:01:10.80 + overlay:charts/c3-november-overlay.png",
+      "dur": 9.0,
+      "visual": "chart:charts/c3-month.png",
       "line": "11月单月出口103.2万辆，同比增长41.8%，环比下降3.2%。"
     },
     {
       "i": 5,
       "dur": 6.3,
       "visual": "chart:charts/c4-new-energy-share.png",
-      "line": "更值得注意的是结构：新能源汽车出口占比，已经连续六个月超过一半。"
+      "line": "新能源出口占比，已连续六个月超过一半。"
     },
     {
       "i": 6,
       "dur": 6.2,
-      "visual": "video:source/cTO0hzF7erg.mp4 00:01:49.40-00:01:55.60",
-      "line": "也就是说，卖到海外的中国车里，每两辆就有一辆是新能源。"
+      "visual": "chart:charts/c5-half.png",
+      "line": "换句话说，卖到海外的中国车，新能源已经是主力。"
     },
     {
       "i": 7,
-      "dur": 5.6,
-      "visual": "video:source/cTO0hzF7erg.mp4 00:02:41.20-00:02:46.80",
-      "line": "为了把车运出去，已经有车企在自建滚装船队和海外渠道。"
+      "dur": 6.0,
+      "visual": "chart:charts/c7-daily.png",
+      "line": "已经有车企在自建滚装船队和海外渠道。"
     },
     {
       "i": 8,
       "dur": 8.5,
       "visual": "chart:charts/c6-sources.png",
-      "line": "数据来源：中国汽车工业协会，2026年12月10日。资料画面：央视财经、央视新闻。"
+      "line": "数据来源：中国汽车工业协会，2026年12月10日。本片画面：当天数据图表。"
     }
   ],
   "vo": {
-    "dir": "vo/",
+    "dir": "vo_v4b/F1_female/",
     "files": [
-      "l1.aiff",
-      "l2.aiff",
-      "l3.aiff",
-      "l4.aiff",
-      "l5.aiff",
-      "l6.aiff",
-      "l7.aiff",
-      "l8.aiff"
+      "l1.wav",
+      "l2.wav",
+      "l3.wav",
+      "l4.wav",
+      "l5.wav",
+      "l6.wav",
+      "l7.wav",
+      "l8.wav"
     ],
     "durations": [
-      6.648,
-      8.386,
-      7.561,
-      7.018,
-      5.588,
-      4.919,
-      4.86,
-      7.796
+      9.72,
+      7.81,
+      6.18,
+      8.63,
+      4.17,
+      5.01,
+      4.8,
+      7.83
     ],
     "starts": [
       0.2,
-      7.2,
-      16.3,
-      24.5,
-      31.9,
-      38.2,
-      44.4,
-      50.0
+      10.2,
+      19.3,
+      27.5,
+      36.5,
+      42.8,
+      49.0,
+      55.0
     ],
-    "note": "第8句已重录：资料画面=央视财经、央视新闻（Owner 授权 D-20261210-06）"
+    "voice": {
+      "engine": "Seed Audio（RunningHub bytedance/doubao-seed-audio-1.0）参考克隆",
+      "ref": "assets/voices/news-anchor-f.wav",
+      "desc": "35 岁左右、声音明亮干净、字正腔圆的新闻女主播，语速平稳，克制不带情绪",
+      "speech_rate": 10,
+      "note": "全片同一音色、统一语速，不为凑时长逐句变速；个别长句改的是字数"
+    }
   },
-  "subs": "subs/subs.ass"
+  "subs": "subs/subs_v4.ass",
+  "version": "v4（女声定稿版：Seed Audio 克隆 news-anchor-f，rate 10 平稳语速；S1=10.0 / S4=9.0）",
+  "timeliness": {
+    "event_date": "2026-12-10",
+    "footage_date": "无拍摄画面（自制数据图表，制作于 2026-12-10）",
+    "archive_footage_ratio": "0%"
+  }
 }

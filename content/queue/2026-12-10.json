@@ -58,10 +58,11 @@
    "file": "content/output/20261210-mv-mingtian/final.mp4",
    "title": "明天会更好吗",
    "desc": "地铁挤到手机举不高，加班的路灯陪我熬……一首唱给打工人的《明天会更好吗》。本视频由 AI 生成。#原创音乐 #打工人 #AI音乐",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "qc": "content/output/20261210-mv-mingtian/qc.json",
-   "note": "18:00 MV 档（Owner/CFO 2026-12-09 23:47 定性：要走 MV、B 案；开发部 23:41「今晚不渲」由 Owner 覆盖）。90.000s / 1080×1920 / 10 镜（8.5×9 + 末镜 13.5s = 8.5s 演唱 + 5s 定格延展）。G4 音乐闸：strict_qc --no-asr PASS（fails=[]；峰值 −1.7dB / −14.59 LUFS / motion 1.5）+ mv_lyric_qc 75% PASS（≥70%）。G5：MV组 2026-12-10T02:40:57 六项签，--frames=content/output/20261210-mv-mingtian/stills/person-check-mingtian.png。字幕首版逐段烧导致时间轴错位（10s 显示首句），02:40 已改整片全局重烧并抽帧复核 10s/20s/30s/60s/85s 与 subs.ass 一致；旧版 final-subbug.mp4 留档勿用。s02 因 B 脸重渲一次（共 11 次渲染）。已知并接受：胸上镜比全身镜略成熟（像素密度差异、非换脸）；5 个全身镜 0.3–2s 段内自推近（非跳切）。由 2026-12-09 23:30 补位班（lead/session-2c446f19）2026-12-10 02:45 落盘。"
+   "note": "18:00 MV 档（Owner/CFO 2026-12-09 23:47 定性：要走 MV、B 案；开发部 23:41「今晚不渲」由 Owner 覆盖）。90.000s / 1080×1920 / 10 镜（8.5×9 + 末镜 13.5s = 8.5s 演唱 + 5s 定格延展）。G4 音乐闸：strict_qc --no-asr PASS（fails=[]；峰值 −1.7dB / −14.59 LUFS / motion 1.5）+ mv_lyric_qc 75% PASS（≥70%）。G5：MV组 2026-12-10T02:40:57 六项签，--frames=content/output/20261210-mv-mingtian/stills/person-check-mingtian.png。字幕首版逐段烧导致时间轴错位（10s 显示首句），02:40 已改整片全局重烧并抽帧复核 10s/20s/30s/60s/85s 与 subs.ass 一致；旧版 final-subbug.mp4 留档勿用。s02 因 B 脸重渲一次（共 11 次渲染）。已知并接受：胸上镜比全身镜略成熟（像素密度差异、非换脸）；5 个全身镜 0.3–2s 段内自推近（非跳切）。由 2026-12-09 23:30 补位班（lead/session-2c446f19）2026-12-10 02:45 落盘。",
+   "published_at": "2026-12-10T18:01:18+00:00"
   }
  ],
  "blocked": [

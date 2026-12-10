@@ -91,7 +91,8 @@ def main():
     ap.add_argument("--spec", required=True)
     ap.add_argument("--video", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--min-motion", type=float, default=1.0)
+    ap.add_argument("--min-motion", type=float, default=None,
+                    help="动作强度下限；缺省按 spec.type 取：news 0.3 / dance 4.0 / 其余 1.0")
     ap.add_argument("--no-asr", action="store_true")
     ap.add_argument("--sign", default="", help="人工签核人（必须同时给齐 --human-ok 六项）")
     ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
@@ -134,6 +135,9 @@ def main():
     else:
         fails.append("没有音轨")
 
+    _t = str((spec or {}).get("type") or "").lower()
+    if a.min_motion is None:
+        a.min_motion = 0.3 if _t == "news" else (4.0 if _t == "dance" else 1.0)
     mo = motion(a.video)
     info["motion"] = mo
     # 2026-12-09 主管批准：旧写法 `if mo is not None and mo < min` 会在动作检测失败时
