@@ -1,4 +1,4 @@
-version: 2026-12-10T07:47
+version: 2026-12-10T15:05
 updated_by: CFO
 lines:
   搞笑:
@@ -18,6 +18,10 @@ lines:
   婆媳:
     status: disabled
     note: 禁止恢复：有播放无互动（15k 播放 / 0 赞 0 转），Owner 2026-12-08
+  新闻:
+    status: active
+    cadence: as_capacity
+    note: Owner 2026-12-10 新建；向开发组汇报、受开发组管理；默认进缓冲池，不占现有 4 档
 production:
   windows_start: '23:30'
   gpu: fifo
