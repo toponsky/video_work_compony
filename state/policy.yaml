@@ -1,4 +1,4 @@
-version: 2026-12-10T22:48
+version: 2026-12-10T23:15
 updated_by: CFO
 lines:
   搞笑:
@@ -110,3 +110,14 @@ assets_replacement:
   rule: 不批量重生成；某个资产**第一次被用到时**，用 gpt-image-2.6-sunburst 重出，旧图移到 assets/_legacy/，新图顶替
   per_asset_limit_images: 3
   note: Owner 2026-12-09：分批慢慢替换（不一次性花 30–60 元）
+publish_platforms:
+  enabled:
+  - sph
+  - douyin
+  - xiaohongshu
+  disabled:
+  - youtube
+  account_profile: ego lite Profile 2（三个平台都已登录）
+  volume: 全量同步：每天 5 条内容全部三平台同步
+  adaptation: 同一条视频、同标题、同简介直接发；只在平台硬性要求不同时做必要适配（时长/比例/标签格式），不改内容
+  note: 鸣总 2026-12-10 23:15：所有视频发视频号/抖音/小红书，不发 YouTube
