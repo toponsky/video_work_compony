@@ -38,6 +38,7 @@ const r = await p.evaluate(() => {
   return { title: t, url: location.href, loginHits: hit, bodyLen: body.length };
 });
 console.log("KA:" + JSON.stringify(r));
+try { await task.finish({ keep: false }); } catch (e) {}
 '''
 
 SPH_JS = '''const SPACE = "ka-sph-" + Date.now();
@@ -59,6 +60,7 @@ const r = await p.evaluate(async () => {
   } catch (e) { return { err: -1, error: String(e).slice(0, 120) }; }
 });
 console.log("KA:" + JSON.stringify(r));
+try { await task.finish({ keep: false }); } catch (e) {}
 '''
 
 def log(line):
