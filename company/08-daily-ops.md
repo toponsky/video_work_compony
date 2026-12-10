@@ -20,7 +20,7 @@
 | 16:00 | 发布第 2 条 | IT |
 | 19:00 | 发布第 3 条 | IT |
 | 21:00 | 发布第 4 条 + 回填中台 | IT |
-| 21:30 | 向 Owner 汇报当日经营（自动） | CFO |
+| 21:30 | 向 鸣总 汇报当日经营（自动） | CFO |
 | 00:30 | 生成「当日成片页」并挂到 `/company` 按天查看（自动，`scripts/daily_gallery.py`） | 开发部 |
 
 ## 1. 生产（一条命令）
@@ -151,7 +151,7 @@ python3 scripts/daily_publish.py --slot N
 | 存储 | 0.02 元/条 | NAS 分摊 |
 | **单条合计** | **0.22 元** | DeepSeek 改余额差实测（D-20261202-03），另按日计入 `deepseek` |
 | 宽带 | 不记账 | 2026-12-01 起停止分摊，`network` 类目已停用（D-20261201-01） |
-| 折旧 | 不计 | Owner 决定 |
+| 折旧 | 不计 | 鸣总 决定 |
 
 日成本 = 条数 × 0.22 + DeepSeek 实测日均；按 3 条/天 ≈ 0.7 元/天（+ DeepSeek 实测）。
 查询：`GET /api/cost?from=&to=`（by_day / by_category / totals）。

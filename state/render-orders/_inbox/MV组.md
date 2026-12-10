@@ -52,13 +52,13 @@
 4. s02/s04/s08/s10 段尾特写为**已知特征**（段内连续推近、非跳切），不重渲
 5. s02C（15.3s）白色织物为**原片固有**，非道具增减，接受不处理
 
-## 2026-12-09 23:40 · MV《明天会更好吗》**今晚不渲（待 Owner A/B）**
+## 2026-12-09 23:40 · MV《明天会更好吗》**今晚不渲（待 鸣总 A/B）**
 
-依据：`reviews/2026-12-09-review.md` 第三节 + `state/next-plan.md` #2 —— MV 连续第 6 条 <5%（v4 42 播 / 0.0% / avg 2.95s），复盘**推荐 A 停线复盘**，要求 Owner **12-10 12:00 前**二选一；`content/queue/2026-12-10.json` **无 MV 槽**。
+依据：`reviews/2026-12-09-review.md` 第三节 + `state/next-plan.md` #2 —— MV 连续第 6 条 <5%（v4 42 播 / 0.0% / avg 2.95s），复盘**推荐 A 停线复盘**，要求 鸣总 **12-10 12:00 前**二选一；`content/queue/2026-12-10.json` **无 MV 槽**。
 
 结论：**Stage B 不交单、不占卡**；Stage A 产物留档备用。
 
-已就位（Owner 若选 B，可直接开渲）：
+已就位（鸣总 若选 B，可直接开渲）：
 - spec：`content/2026-12-10/20261210-mv-mingtian-v1.json` — **本轮已修正静帧路径**：原指向 `content/output/20261210-mv-mingtian-v1/stills/`（空目录），现逐镜写死真实路径，s02/s04/s06/s09/s12 指向 `stills/fix/`
 - 校验：`check_spec` **PASS（10 镜 / 85.0s / 平均 8.5s）**
 - 首帧：`content/output/20261210-mv-mingtian/stills/`（s01–s10 正选 + s11/s12 备）；修图 5 张在 `stills/fix/`
@@ -66,7 +66,7 @@
 - 字幕：`subs.ass`
 - 歌词闸：`mv_lyric_qc` **PASS 75%**（≥70%）
 
-未做（等 Owner 结论）：音频切段、10 段渲染、装配、G4/G5。
+未做（等 鸣总 结论）：音频切段、10 段渲染、装配、G4/G5。
 2026-12-10 02:35 | DONE | 20261210-mv-mingtian | G4 PASS（--no-asr，fails=[]；90.000s；−1.7dB / −14.59 LUFS；motion 1.5）；歌词闸 75% | final: content/output/20261210-mv-mingtian/final.mp4 | G5 材料 stills/person-check-mingtian.png | s02 因 B 脸重渲一次
 2026-12-10 02:40 | FIX(subs) | 20261210-mv-mingtian | 字幕改全局重烧（原逐段烧→时间轴错位）；final 90.000s / −1.7dB / −14.59 LUFS / qc PASS fails=[]；旧版 final-subbug.mp4 留档
 

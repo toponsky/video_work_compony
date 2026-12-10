@@ -1,6 +1,6 @@
 # oh-story-dsh 试装实测（2026-12-10 00:16）
 
-> 决定：Owner 2026-12-10 00:15「zenstory-ai/oh-story-dsh 可以试一试」→ R&D 先做**隔离试装**（不动公司 `web` profile、不动当前 GUI）。
+> 决定：鸣总 2026-12-10 00:15「zenstory-ai/oh-story-dsh 可以试一试」→ R&D 先做**隔离试装**（不动公司 `web` profile、不动当前 GUI）。
 > 结论：**装得上、装好了、没启动服务**。下一步要不要真试用一个独立沙盒（端口/DSH_HOME 全隔离）等你点头。
 
 ## 一、环境核对（全过）
@@ -96,7 +96,7 @@ dsh plugin --profile ohstory remove @oh-story/dsh && rm -rf ~/.dsh/profiles/ohst
 
 ---
 
-## 九、实际启动记录（2026-12-10 00:3x，Owner 要求「改成本地 LAN access」）
+## 九、实际启动记录（2026-12-10 00:3x，鸣总 要求「改成本地 LAN access」）
 
 - 沙盒 HOME：`~/.dsh-ohstory`（8.9MB，独立 sessions/profile/storages，**不共享公司 236MB 会话库**）
 - 安装：`DSH_HOME=~/.dsh-ohstory dsh plugin --profile web add @oh-story/dsh@0.1.32` → +1 package，725ms
@@ -108,7 +108,7 @@ dsh plugin --profile ohstory remove @oh-story/dsh && rm -rf ~/.dsh/profiles/ohst
 
 ---
 
-## 十、清理记录（2026-12-10 00:4x，Owner 令「3090 环境彻底清理」）
+## 十、清理记录（2026-12-10 00:4x，鸣总 令「3090 环境彻底清理」）
 
 - 停止：`job_kill` 结束 3090 沙盒进程；`lsof -nP -iTCP:3090` 已无监听，无残留 `dsh` 进程。
 - 删除：`~/.dsh-ohstory`（8.9MB 沙盒 HOME）、`~/.dsh/profiles/ohstory`（主 HOME 里的隔离 profile）、以及 `/tmp/ohstory-web.log`、`/tmp/oh_page.html`、`/tmp/oh_index.html`、`/tmp/ohcookies.txt`。
@@ -120,7 +120,7 @@ dsh plugin --profile ohstory remove @oh-story/dsh && rm -rf ~/.dsh/profiles/ohst
 
 ---
 
-## 十一、正式装进本环境（2026-12-10 00:5x，Owner：「装到这里吧」）
+## 十一、正式装进本环境（2026-12-10 00:5x，鸣总：「装到这里吧」）
 
 - **目标**：当前公司 `web` profile（就是本会话在用的环境），不是沙盒。
 - **方式**：`plugin_manager install_bundle @oh-story/dsh@0.1.32`（走 DSH 插件管理器，非手改文件）

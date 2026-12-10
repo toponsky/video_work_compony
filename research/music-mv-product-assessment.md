@@ -96,10 +96,10 @@
 
 | 项 | 规定 | 依据 |
 |---|---|---|
-| 形象 | `h3_image.py` 出 **5 个候选定妆图 → Owner 选 1**，之后全季不变 | `company/17-manju.md` §7.1.1（形象与声音必须 Owner 选） |
+| 形象 | `h3_image.py` 出 **5 个候选定妆图 → 鸣总 选 1**，之后全季不变 | `company/17-manju.md` §7.1.1（形象与声音必须 鸣总 选） |
 | 机位 | 只做 **3 张首帧**（正面胸像 / 侧 45°/ 近侧脸仰角），同一光源同一服装；4–5 段特写轮流用这 3 张 | 跨镜换脸是我们的老问题（D-20261130-05 婆媳第 2 镜）；`h3_take.py` 的结论是「只有一张首帧就没有换脸」 |
 | 禁止 | 一段特写配一张新静帧 | 必换脸 |
-| 歌 | `minimax_music3` 本地优先（caption + lyrics + max_duration），备 `Ace_Step_1.5`（tags + lyrics + language=zh）；一次出 **3–5 首候选**，Owner/产品部挑 1 | 本次实查节点；挑歌同 §7.1.1 精神 |
+| 歌 | `minimax_music3` 本地优先（caption + lyrics + max_duration），备 `Ace_Step_1.5`（tags + lyrics + language=zh）；一次出 **3–5 首候选**，鸣总/产品部挑 1 | 本次实查节点；挑歌同 §7.1.1 精神 |
 | 歌词文本 | 走技能 `deepseek-pro` 写，不手写 | 公司文本纪律 |
 | 禁止 | ① 用参考样本原曲／平台曲库（拿不到音频文件，且触红线 1）② 用参考样本的演唱会现场影像（用 `style-card` 抽风格，不还原内容） | 宪法 §6.1、`style-card` 纪律 |
 | AI 标识 | **画面常驻「AI 数字人」角标，全程不消失** | `company/04-acceptance.md` §1 第 5 条（一票否决）、`09-acceptance-estate-video.md:29` |
@@ -133,7 +133,7 @@
 | 4 | **选歌** | 只有 `make_bgm.py`，`lyrics` 硬编码 `[inst]` → **只能出纯器乐**；人声歌的图得手搓 ComfyUI graph，没 spec 入口 | `make_bgm.py`（ACE-Step 1.5 器乐）；ComfyUI 节点 `MiniMaxMusic3TextEncode` + `EmptyMiniMaxMusic3LatentAudio`、`TextEncodeAceStepAudio1.5`（支持 lyrics / language=zh）均**未封装成脚本** | **无 `scripts/make_song.py`**：歌词→歌→多候选→挑 1 的全流程；无「3–5 首挑 1」的试听/评分流程 | **高**（每做一条都要手搓图，出错率高） |
 | 5 | **歌词时间轴** | 最硬的一关。music3 / ACE-Step 节点**只输出音频，不输出对齐歌词时间戳**；`burn_spec_subs.py` 是「按台词均分时长」，3 分钟 40+ 句均分误差到秒级，**不可用**；whisper 转 169 秒要 **5 分 15 秒**且出繁体错字（22:19 实测） | `burn_spec_subs.py`（均分，**不可用**）、`render_subs_fix.py`（只修换行）、`whisper` CLI（可出时间码但错字需校） | **无 `scripts/align_lyrics.py`**：歌音频 → ASR 强制对齐 → 人工校 2–3 处 → 输出「句-时间码」表给烧字幕用 | **最高**（最硬，且错了就是「假」——大字歌词和唱词差半句，观众立刻不信） |
 | 6 | 机时/产能 | 35 秒 ≈46 分钟 GPU（按 561 秒/镜 × 8 段折算）；169 秒 ≈94 分钟；日常 3 条 ≈9 分钟/条 | `comfy_queue.py`（排队纪律）、`night_orchestrator.py`（夜间总装）、`night_drive_one.py` | 无「长片档期」排程（长片和日更抢同一张卡） | 高（挤掉日更） |
-| 7 | 发布位 | 视频号日发上限 **2**，日更 3 条已占满；`state/accounts.md` 仍写「待接入」、粉丝空白（过期） | `make_queue.py`（**已内置 `music` 标签**：`#原创歌曲 #AI音乐 #治愈 #深夜 #单曲循环`）、`daily_publish.py`（按 slot 发） | 发布位要 CFO/Owner 定（第 4 位 or 替换 1 条剧情位） | 中 |
+| 7 | 发布位 | 视频号日发上限 **2**，日更 3 条已占满；`state/accounts.md` 仍写「待接入」、粉丝空白（过期） | `make_queue.py`（**已内置 `music` 标签**：`#原创歌曲 #AI音乐 #治愈 #深夜 #单曲循环`）、`daily_publish.py`（按 slot 发） | 发布位要 CFO/鸣总定（第 4 位 or 替换 1 条剧情位） | 中 |
 
 ### 3.2 升级路径（「每天 1 条」不是做不到，是每步都要付代价）
 
@@ -142,7 +142,7 @@
 | **L0** 单条试验（现在） | 1 条 | 技术闸通过 | 无 |
 | **L1** 每周 1 条 | 4 条/月 | 补 `make_song.py` + `align_lyrics.py` + MV 混音口径；占「每周 1 条长片」档期 | 漫剧那一周停一集 |
 | **L2** 隔天 1 条 | 15 条/月 | L1 + 唱歌口型达标 + 机时排程（长片走夜间批次） | 漫剧全线让位 |
-| **L3** 每天 1 条 | 30 条/月 | L2 + 机时翻 5 倍（≈46 分钟/条 → 单卡 6–8 小时/天只做 MV） | **砍掉剧情线或漫剧线**，需 Owner 决定——这是唯一真正的天花板 |
+| **L3** 每天 1 条 | 30 条/月 | L2 + 机时翻 5 倍（≈46 分钟/条 → 单卡 6–8 小时/天只做 MV） | **砍掉剧情线或漫剧线**，需 鸣总 决定——这是唯一真正的天花板 |
 
 > 换句话说：**卡点在「歌词对齐」和「唱歌口型」两个未知项，不在钱。** 现金侧本地全链路是个位数元量级，和剧情线同一个量级（0.22 元）；贵的是机时和档期。
 
@@ -248,7 +248,7 @@ Undo: 停发、3 条全部下架归档，回 D-20261130-02
 
 ```
 APPROVAL NEEDED (#MV-02 主唱形象与声音)
-What: h3_image.py 出 5 个定妆候选 + music3 出 3–5 首歌候选，由 Owner 选 1 张脸 + 1 首
+What: h3_image.py 出 5 个定妆候选 + music3 出 3–5 首歌候选，由 鸣总 选 1 张脸 + 1 首
 Files: assets/faces/、assets/manifest.json
 Cost: 本地，≈1 元
 Undo: 换候选重选（不发布前无痕迹）

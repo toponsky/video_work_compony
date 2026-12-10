@@ -1,0 +1,62 @@
+{
+  "type": "news",
+  "slug": "20261210-news-irl-cpi",
+  "title": "爱尔兰11月通胀：住房能源涨10.2%",
+  "version": "v5-irl",
+  "duration_target": 80.0,
+  "g2": "N/A：check_spec.py 无 type=news 规则（已报主管 B1）",
+  "shots": [
+    {
+      "i": 1,
+      "dur": 8.5,
+      "line": "爱尔兰人最关心的账单又变了。11月，全国消费者价格同比上涨4.2%，比10月的4.3%略低。"
+    },
+    {
+      "i": 2,
+      "dur": 7.083,
+      "line": "但住房、水、电、燃气这一项，一年涨了10.2%。数据来自爱尔兰中央统计局，12月10日发布。"
+    },
+    {
+      "i": 3,
+      "dur": 6.375,
+      "line": "这跟你有什么关系？如果你在付房租、或者背着房贷，涨得最凶的就是这两样。"
+    },
+    {
+      "i": 4,
+      "dur": 10.625,
+      "line": "同一天的一份分析对比了全国各郡：18个郡，还房贷已经比租房便宜，平均每月差1103欧元，一年超过1.3万欧元。"
+    },
+    {
+      "i": 5,
+      "dur": 9.917,
+      "line": "通胀整体在回落，但住房和能源还在高位。11月物价环比其实下降了0.3%。数据来源：爱尔兰中央统计局，2026年12月10日。"
+    }
+  ],
+  "sources": [
+    {
+      "fact": "CPI 同比+4.2%（10月+4.3%）；环比-0.3%；剔除能源食品+3.3%",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "src": "CSO CPI November 2026, 2026-12-10 11:00"
+    },
+    {
+      "fact": "住房水电气+10.2%；交通+8.5%；烟酒+4.8%；教育-0.7%",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexnovember2026/",
+      "src": "CSO 同页"
+    },
+    {
+      "fact": "18郡房贷<租金，平均月差€1,103、年>€13,000",
+      "url": "https://extra.ie/2026/12/10/news/counties-where-mortgage-cheaper-than-rent",
+      "src": "extra.ie 2026-12-10（引 Mortgage Navigators 分析，BPFI+Daft 数据）"
+    }
+  ],
+  "subs": "subs-v5irl.ass",
+  "duration_plan": {
+    "open": 4.0,
+    "male": 15.583,
+    "female": 17.0,
+    "charts": 14.0,
+    "material": 12.0,
+    "close": 9.917,
+    "outro": 7.5
+  }
+}

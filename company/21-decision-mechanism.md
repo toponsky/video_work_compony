@@ -1,6 +1,6 @@
 # 21 · 公司级决策机制（2026-12-06 定）
 
-> 事故背景：Owner 两次说「MV 改成每天一条」，决策写进 `decisions.md`，
+> 事故背景：鸣总 两次说「MV 改成每天一条」，决策写进 `decisions.md`，
 > 但 `state/mv-stop.flag` 还立着，发布脚本照样拒发。**说了三遍才生效。**
 
 ## 一、问题的本质
@@ -28,7 +28,7 @@ state/*.flag + state/gates.json   ← 硬闸，自动生成，不许手改
 
 ## 三、一次决策的标准流程（5 步）
 
-1. **Owner 说一句**（比如「MV 每天一条」）
+1. **鸣总说一句**（比如「MV 每天一条」）
 2. **CFO 改 `state/policy.yaml`**（改一行，version 加时间戳）
 3. **跑 `policy_apply.py`** → 硬闸自动增删
 4. **跑 `gate_audit.py`** → 确认没有残留冲突
@@ -46,7 +46,7 @@ state/*.flag + state/gates.json   ← 硬闸，自动生成，不许手改
 
 | 谁 | 能做什么 |
 |---|---|
-| Owner | 定方向、改目标、放行/禁止产线 |
+| 鸣总 | 定方向、改目标、放行/禁止产线 |
 | CFO | 写 policy.yaml、跑 apply、审计、汇报 |
 | 其他会话 | **只读** `state/gates.json` 和 `policy.yaml`，不许改 |
 

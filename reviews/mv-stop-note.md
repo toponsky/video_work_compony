@@ -37,7 +37,7 @@ exit=3
 ## 三、解线条件（谁解、怎么解）
 
 1. 先做复盘：MV 的封面/前 3 秒为什么没有人留（曲风？封面？开头没人声？），写进 `reviews/`。
-2. 由 Owner 点头后：删 `state/mv-stop.flag`，在 `reviews/` 追加解线记录。
+2. 由 鸣总 点头后：删 `state/mv-stop.flag`，在 `reviews/` 追加解线记录。
 3. **不要改 `daily_publish.py` 里的闸**——改掉就等于又回到「文字令」。
 
 ## 四、未做

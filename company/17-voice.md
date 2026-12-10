@@ -84,17 +84,17 @@ python3 ~/.agents/skills/runninghub/scripts/runninghub.py \
 
 旧音色备份：`assets/voices/archive-20261202/`
 
-## 八、新角色音色的审定（2026-12-02 Owner 要求）
+## 八、新角色音色的审定（2026-12-02 鸣总 要求）
 
-**新出场角色的音色，必须由 Owner 本人试听后确认，不许直接投产。**
+**新出场角色的音色，必须由 鸣总 本人试听后确认，不许直接投产。**
 
 流程：
 
 ```
 1. 用 voice_design.py 生成 2–3 个候选（不同描述）
 2. 归一化到 -16 LUFS
-3. 打包发给 Owner 试听（附每个候选的描述词）
-4. Owner 回复"用第 N 个" → 才执行 --promote
+3. 打包发给 鸣总 试听（附每个候选的描述词）
+4. 鸣总 回复"用第 N 个" → 才执行 --promote
 5. 存档：assets/voices/<角色>.wav + archive-<日期>/
 ```
 

@@ -45,7 +45,7 @@ G5 签核：搞笑组 2026-12-09T06:01:18，六项全过，证据 `g5-evidence.m
 
 ## 4. 别的
 
-- 坑库新增 A7 / A8 / D11 / D12 / H8（`company/23-quality-gate.md` §8），变更记录也记了「Owner 04:1x 口头授权本条由搞笑组自己渲，临时覆盖 12-08 渲染独占」。
+- 坑库新增 A7 / A8 / D11 / D12 / H8（`company/23-quality-gate.md` §8），变更记录也记了「鸣总 04:1x 口头授权本条由搞笑组自己渲，临时覆盖 12-08 渲染独占」。
 - 回执：`content/output/20261209-c10-mastiff-v2/render-report.md`；inbox 已写 DONE。
 - 缓冲池 1/6（c11），没动。
 

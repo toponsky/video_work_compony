@@ -42,7 +42,7 @@
 - 出处：InsightFace 官方 <http://www.insightface.ai/> / <https://www.insightface.ai/ja/solutions/face-swapping>：代码 MIT，但"**预训练模型仅供非商业学术研究使用**"，商用需单独购买授权。
 - 现状：v1 用过 ReActor 换脸（侧脸特写），**v2 成品未使用换脸**，所以条 1 成片不含 inswapper 产物。
 
-## 待办（交给 Owner / CFO 定）
+## 待办（交给 鸣总 / CFO 定）
 
 1. **H3 的三条路**（选一）：
    - a) 联系 `api@minimax.io` 拿排除区域授权（周期未知）
@@ -61,5 +61,5 @@
 
 - **2026-12-03 08:33** MV 从 09:00 队列撤下（未发布）。
 - **2026-12-03 08:40** 今日全队列（4 条）status 改 `blocked`，08:40 兜底任务已删除。
-  - 恢复命令（Owner 一句话后执行）：`python3 scripts/resume_queue.py --day 2026-12-03`
+  - 恢复命令（鸣总 一句话后执行）：`python3 scripts/resume_queue.py --day 2026-12-03`
   - 或手工把 items[].status 改回 `pending`、删掉 `block_reason`。

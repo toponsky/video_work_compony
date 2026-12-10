@@ -1,0 +1,82 @@
+{
+ "slug": "20261211-insight-banana",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "香蕉别放冰箱",
+ "hook_line": "香蕉塞冰箱？",
+ "reveal_line": "皮黑了不算坏",
+ "end_hook": "转给那个总把香蕉塞冰箱的人",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": 0.0,
+ "evidence_plan": "两串香蕉同框（黑皮 vs 金黄）从第 1 帧就在画面里，持续到镜2 结束（约 10s）；证据主体为两串香蕉，s1 近景下合计占画面 ≥8%，240px 缩略图靠色相（黑 vs 金黄）可辨。执行会话回执必须写**实测**上屏秒数（成片里两串同框且可辨的第一帧时刻）。",
+ "source_structure": "需求单 demands/2026-12-11-insight-spec-v2.md（v2 香蕉版）。三节拍重排为「证据先行」：镜1＝两串同框 + 当面质问 + 结论（低温一冻皮先黑）；镜2＝台面并排 + 反常识后半（皮黑不算坏，但味道走了）；镜3＝做法（常温挂着）+ 末尾只说转给谁。",
+ "note": "《生活里的小真相》· 《香蕉别放冰箱》15.5s（spec 5.0/5.0/5.5）/ 3 镜。证据要求（12-08 复盘结论）：证据 ≤4s 上屏、240px 可辨、主体 ≥8% —— 本片把两串香蕉放进镜 1 首帧，`evidence_on_screen_s` 计划值 0.0，实测值由执行会话写回执。人物用已入库新卡 `assets/characters/insight-host-b.png`（普通 30 上下、素颜、家居服，2026-12-10 入库），三张静帧都以它为 `--ref` 锁脸；不再用 12-09 那张美型卡。图片：3 张 LinSeek gpt-image-2.6（$0.0444×3），主管/CFO 今晚批的额度内（生产单 §七 图片预算 23 张含本条 3 张）；需求单 v2 引用的「LinSeek 冻结令 D-20261210-03」条件是「到账前不得新出图」，Owner 12-10 已充值到账（生产单 §七 余额 $6.58），冻结条件不再成立，故按批额度出图。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。时长口径：spec 合计 15.5s，tela 逐镜实际约 +0.167s（B1 实测），成片预计 ≈16.0s，落在 spec ±0.6s 窗口内。",
+ "asset_status": "PENDING-2026-12-10 20:xx：3 张静帧由生活真相组出（LinSeek，--ref insight-host-b），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜1首帧（证据镜：两串同框）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref stills/s01.png",
+   "role": "镜2首帧"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref stills/s01.png",
+   "role": "镜3首帧"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, close medium shot. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair tied in a low bun, wearing a faded grey cotton T-shirt and a beige linen apron, holds two bunches of bananas up side by side at chest height toward the camera: the bunch in her right hand is dark blackened and shrivelled with black patches, the bunch in her left hand is bright golden yellow, plump and ripe. Both bunches fill the centre of the frame and are clearly separated, the black one on the left and the golden one on the right. Her frowning face is in the upper third of the frame, eyes on the lens. An old white-tiled kitchen with wooden cabinets behind her, slightly out of focus. Natural daylight from the left, real home kitchen, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, green bananas, peeled banana, rotten mushy banana, three bunches, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "香蕉塞冰箱？低温一冻，皮先黑。",
+   "dur": 5.0,
+   "action": "She lifts the black bunch half a hand higher, turns it slightly so its black skin faces the camera, taps the black skin once with her thumb, then brings the golden bunch up level with it and looks straight into the lens with raised eyebrows.",
+   "camera": "static close medium shot, very slight slow push-in on the two bunches",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn ordinary Chinese woman in her thirties, no makeup, dark hair in a low bun, faded grey cotton T-shirt, beige linen apron, stands in an old white-tiled kitchen holding two bunches of bananas up side by side toward the camera: the left bunch is blackened and shrivelled, the right bunch is bright golden yellow.\nFIRST FRAME: close medium shot, she holds the two bunches side by side at chest height, black on the left, golden on the right, her serious face in the upper third looking at the lens.\nACTION: she lifts the black bunch half a hand higher, turns it slightly so its black skin faces the camera, taps the black skin once with her thumb, then brings the golden bunch up level with it and looks straight into the lens with raised eyebrows.\nCamera: static close medium shot, very slight slow push-in on the two bunches.\nNatural daylight from the left, photorealistic, realistic skin texture, real home kitchen, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 香蕉塞冰箱？低温一冻，皮先黑。",
+   "seed": 86120270
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige linen apron, stands behind a worn wooden kitchen counter in an old white-tiled kitchen with wooden upper cabinets and a closed stainless-steel refrigerator on the right. Two bunches of bananas lie side by side on the counter in front of her: the left bunch blackened and shrivelled with black patches, the right bunch bright golden yellow and plump. Her right index finger points at the black bunch; she looks into the lens with a serious face. Natural daylight from the left, real home kitchen, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, green bananas, peeled banana, three bunches, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, open fridge"
+   },
+   "native": true,
+   "line": "皮黑了不算坏，可味道已经走了。",
+   "dur": 5.0,
+   "action": "She picks the black bunch up, turns it over to show its dark wrinkled back, presses the skin lightly with her thumb, puts it back beside the golden bunch, then sweeps her hand over both bunches and looks into the lens.",
+   "camera": "static medium shot, very slight slow push-in toward the two bunches",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit (faded grey cotton T-shirt, beige linen apron), same old white-tiled kitchen with wooden cabinets and a closed stainless-steel refrigerator on the right.\nFIRST FRAME: medium shot from head to waist; she stands behind the wooden counter where two bunches of bananas lie side by side, black on the left, golden on the right; her right index finger points at the black bunch, serious face toward the lens.\nACTION: she picks the black bunch up, turns it over to show its dark wrinkled back, presses the skin lightly with her thumb, puts it back beside the golden bunch, then sweeps her hand over both bunches and looks into the lens.\nCamera: static medium shot, very slight slow push-in toward the two bunches.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 皮黑了不算坏，可味道已经走了。",
+   "seed": 86120280
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to knees. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige linen apron, stands beside a white-tiled kitchen wall and holds a bright golden yellow bunch of bananas up by its stem next to a small metal wall hook; her other hand rests at her side. A closed stainless-steel refrigerator stands on the right in the background, wooden counter behind her. She looks into the lens with a small calm nod. Natural daylight from the left, real home kitchen, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, black bananas, three bunches, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, open fridge"
+   },
+   "native": true,
+   "line": "常温挂着。转给那个总把香蕉塞冰箱的人",
+   "dur": 5.5,
+   "action": "She hangs the bunch on the wall hook, gives it one gentle pat, then turns her head to the camera and nods once.",
+   "camera": "static medium shot, slightly slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5.5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same kitchen; a small metal wall hook on the white-tiled wall, the closed stainless-steel refrigerator on the right in the background.\nFIRST FRAME: medium shot from head to knees; she stands beside the tiled wall holding the bright golden bunch of bananas up by its stem next to the wall hook, looking into the lens with a small calm nod.\nACTION: she hangs the bunch on the wall hook, gives it one gentle pat, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): 常温挂着。转给那个总把香蕉塞冰箱的人",
+   "seed": 86120290
+  }
+ ]
+}

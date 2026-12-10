@@ -1,12 +1,12 @@
 # 22 · 生产级决策（第二层）
 
-> 公司级在 `state/policy.yaml`（Owner 定方向）；**生产级在 `state/production.yaml`**（怎么算合格、怎么排期）。
+> 公司级在 `state/policy.yaml`（鸣总定方向）；**生产级在 `state/production.yaml`**（怎么算合格、怎么排期）。
 
 ## 一、三层结构
 
 | 层 | 文件 | 回答 | 写者 |
 |---|---|---|---|
-| **公司级** | `state/policy.yaml` | 做哪几条线、预算多少、禁什么 | Owner 定，CFO 写 |
+| **公司级** | `state/policy.yaml` | 做哪几条线、预算多少、禁什么 | 鸣总定，CFO 写 |
 | **生产级** | `state/production.yaml` | 什么算合格、重出几次、队列谁写 | CFO / 开发部 |
 | **单条级** | `projects/<slug>/qc-log.md` | 这条为什么返工、失败几次、卡在哪 | 生产执行者 |
 
@@ -50,12 +50,12 @@
 2. 相关脚本自动生效（`motion_check.py` 已读它）
 3. 单条决策记进 `projects/<slug>/qc-log.md`
 
-**不需要 Owner 批**（除非涉及预算、产线增减、发布纪律）。
+**不需要 鸣总 批**（除非涉及预算、产线增减、发布纪律）。
 
 ## 四、和公司级的关系
 
 ```
-Owner 说"MV 每天一条"
+鸣总说"MV 每天一条"
       → policy.yaml 改（公司级）
       → policy_apply.py 拆/建 flag
       → production.yaml 里 publish.slots 决定它排哪档

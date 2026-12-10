@@ -1,4 +1,4 @@
-# 本地生成资产清单（qwen_compose / h3_image，待 Owner 确认后删除并改用 LinSeek 重生）
+# 本地生成资产清单（qwen_compose / h3_image，待 鸣总 确认后删除并改用 LinSeek 重生）
 
 生成时间：2026-12-09 18:10　合计 **170** 张
 

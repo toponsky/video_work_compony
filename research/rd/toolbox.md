@@ -27,6 +27,6 @@
 | # | 工具/能力 | 适用产线 | 成本 | 状态 | 证据 |
 |---|---|---|---|---|---|
 | 11 | `zenstory-ai/drama-skills`（MIT，5565★）12 个短剧/漫剧 skill | 搞笑/生活真相 | 0（纯文本） | 已试读（vendor 副本） | `research/rd/trials/vendor/`；`2026-12-10-drama-skills-borrow.md` |
-| 12 | `@oh-story/dsh` 0.1.32（MIT，DSH 插件，33 skills + 7 roles + 4 工作台） | 全部视频线 | 0 安装成本；出图/视频按调用计 | **试装过、已按 Owner 令清理**（2026-12-10 00:4x，环境回退到试装前） | `2026-12-10-oh-story-dsh-trial.md`；`dsh --profile ohstory --dump-config` 组合成功 |
+| 12 | `@oh-story/dsh` 0.1.32（MIT，DSH 插件，33 skills + 7 roles + 4 工作台） | 全部视频线 | 0 安装成本；出图/视频按调用计 | **试装过、已按 鸣总 令清理**（2026-12-10 00:4x，环境回退到试装前） | `2026-12-10-oh-story-dsh-trial.md`；`dsh --profile ohstory --dump-config` 组合成功 |
 | 13 | `SlavaSexton/ComfyUI-Agent-Kit`（Apache-2.0，128★）ComfyUI/H3 驱动 + 75 提示词配方 | ComfyUI 出片 | 0 | 待读（只读评估） | GitHub API 元数据；README |
 | 14 | `eternityspring/shuohao-skills`（Apache-2.0，7608★）拆角色/分镜 | 搞笑线 | 0 | 待读 | GitHub API 元数据 |
