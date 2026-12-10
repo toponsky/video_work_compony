@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""三平台登录态保活心跳（视频号 / 抖音 / 小红书），2026-12-10 鸣总批准，先试跑。
+
+做法（只读，绝不改登录态、不模拟扫码、不发内容）：
+  视频号：沿用 sph_keepalive 的 post_list 探针（errCode 0 = OK，300342 = 失效）
+  抖音  ：打开 creator.douyin.com，看是否落到登录页 / 是否出现"扫码登录"
+  小红书：打开 creator.rednote.com，同上
+每平台结果追加 state/platform-keepalive.log，并按需发邮件。
+
+用法：
+  python3 scripts/platform_keepalive.py            # 三个平台都跑
+  python3 scripts/platform_keepalive.py --only sph,douyin
+  python3 scripts/platform_keepalive.py --quiet
+退出码：0 全部 OK；2 有平台需扫码；3 探测异常（不是登录问题）
+"""
+import argparse, datetime, json, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = os.path.join(ROOT, "state", "platform-keepalive.log")
+PROFILE = "Profile 2"
+
+PLATFORMS = {
+    "sph": {"name": "视频号", "url": "https://channels.weixin.qq.com/platform"},
+    "douyin": {"name": "抖音", "url": "https://creator.douyin.com/creator-micro/home"},
+    "xhs": {"name": "小红书", "url": "https://creator.rednote.com/new/note-manager"},
+}
+
+DOM_JS = '''const SPACE = "ka-" + Date.now();
+const task = await taskSpace(SPACE, { profileId: "%(profile)s" });
+const p = task.page("p1");
+await p.goto("%(url)s", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(()=>{});
+await p.waitForTimeout(3500);
+const r = await p.evaluate(() => {
+  const t = (document.title || "").slice(0, 80);
+  const body = (document.body ? document.body.innerText : "").slice(0, 4000);
+  const loginWords = ["扫码登录", "登录后", "请登录", "手机号登录", "验证码登录"];
+  const hit = loginWords.filter(w => body.includes(w));
+  return { title: t, url: location.href, loginHits: hit, bodyLen: body.length };
+});
+console.log("KA:" + JSON.stringify(r));
+'''
+
+SPH_JS = '''const SPACE = "ka-sph-" + Date.now();
+const task = await taskSpace(SPACE, { profileId: "%(profile)s" });
+const p = task.page("p1");
+await p.goto("%(url)s", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(()=>{});
+await p.waitForTimeout(2500);
+const r = await p.evaluate(async () => {
+  const finder = localStorage.getItem("finder_username") || "";
+  const pageUrl = encodeURIComponent("https://channels.weixin.qq.com/platform/post/list");
+  const url = "/micro/content/cgi-bin/mmfinderassistant-bin/post/post_list?_aid=" + crypto.randomUUID() +
+              "&_rid=" + crypto.randomUUID() + "&_pageUrl=" + pageUrl;
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pageSize: 1, timestamp: String(Date.now()), _log_finder_uin: "",
+        _log_finder_id: finder, rawKeyBuff: "", pluginSessionId: null, scene: 7, reqScene: 7 }) });
+    const j = await res.json();
+    return { err: j.errCode, finder: !!finder };
+  } catch (e) { return { err: -1, error: String(e).slice(0, 120) }; }
+});
+console.log("KA:" + JSON.stringify(r));
+'''
+
+def log(line):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    open(LOG, "a", encoding="utf-8").write(line + "\n")
+
+def run_ego(js, timeout=200):
+    r = subprocess.run(["ego-browser", "nodejs"], input=js, capture_output=True, text=True, timeout=timeout)
+    out = (r.stdout or "") + (r.stderr or "")
+    line = next((l for l in out.splitlines() if l.startswith("KA:")), None)
+    if not line:
+        return None, out.strip().splitlines()[-3:]
+    return json.loads(line[3:]), []
+
+def check(key):
+    cfg = PLATFORMS[key]
+    js = (SPH_JS if key == "sph" else DOM_JS) % {"profile": PROFILE, "url": cfg["url"]}
+    d, tail = run_ego(js)
+    if d is None:
+        return {"platform": key, "status": "EGO_ERR", "detail": " | ".join(tail)[:200]}
+    if key == "sph":
+        err = d.get("err")
+        if err == 0: return {"platform": key, "status": "OK", "detail": f"finder={d.get('finder')}"}
+        if err == 300342: return {"platform": key, "status": "AUTH_FAIL", "detail": "300342 需扫码"}
+        return {"platform": key, "status": "UNEXPECTED", "detail": json.dumps(d, ensure_ascii=False)[:160]}
+    hits = d.get("loginHits") or []
+    if hits:
+        return {"platform": key, "status": "AUTH_FAIL", "detail": "页面出现登录词: " + ",".join(hits) + " | url=" + str(d.get("url"))[:80]}
+    return {"platform": key, "status": "OK", "detail": f"title={d.get('title')} bodyLen={d.get('bodyLen')}"}
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="sph,douyin,xhs")
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args()
+    keys = [k.strip() for k in a.only.split(",") if k.strip() in PLATFORMS]
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    results, need_scan, err = [], [], False
+    for k in keys:
+        try:
+            r = check(k)
+        except Exception as e:
+            r = {"platform": k, "status": "EGO_ERR", "detail": str(e)[:160]}
+        results.append(r)
+        log(f"{now} {k} {r['status']} {r['detail']}")
+        if r["status"] == "AUTH_FAIL":
+            need_scan.append(PLATFORMS[k]["name"])
+        elif r["status"] in ("EGO_ERR", "UNEXPECTED"):
+            err = True
+        if not a.quiet:
+            print(f"[{PLATFORMS[k]['name']}] {r['status']} — {r['detail']}")
+    if need_scan:
+        body = "以下平台登录失效，需要扫码：" + "、".join(need_scan) + "\n" + json.dumps(results, ensure_ascii=False, indent=1)
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+                        "--subject", "【视频翻拍公司】平台登录失效：" + "、".join(need_scan),
+                        "--body", body], timeout=120)
+        sys.exit(2)
+    sys.exit(3 if err else 0)
+
+if __name__ == "__main__":
+    main()

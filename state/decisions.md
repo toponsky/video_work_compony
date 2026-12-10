@@ -2099,3 +2099,18 @@
   4. **适配**：同一条视频 / 同标题 / 同简介直接发；**只在平台硬性要求不同时**做必要适配（时长/比例/标签格式），不改内容
 - 落地：`state/policy.yaml` 新增 `publish_platforms`
 - 待 IT 评估（已下单）：三平台发布链路如何接进现有 `daily_publish.py` 流程、各平台硬性差异清单、登录保活
+
+## D-20261210-12 · 保活心跳扩到三平台（先试跑）
+- 时间：2026-12-10 23:32
+- 类型：运维
+- 决策人：鸣总（"你把视频号那个心跳 script 里加上其他两个平台"）
+- 内容：
+  1. 新增 `scripts/platform_keepalive.py`：视频号 / 抖音 / 小红书 三平台登录态心跳，**只读**，不改登录态、不模拟扫码、不发内容
+  2. 视频号沿用 post_list 探针（errCode 0 = OK，300342 = 失效）
+  3. 抖音 / 小红书用页面探测（是否落到登录页），并记录 title/bodyLen 供判别
+  4. 失效自动发邮件（三平台分别点名），日志 `state/platform-keepalive.log`
+- **首次实测（23:31–23:32）：三平台全部 OK**
+  - 视频号 `OK finder=True`
+  - 抖音 `OK title=抖音创作者中心 bodyLen=756`
+  - 小红书 `OK title=rednote Creator Center bodyLen=65`
+- 待办：接进每小时定时（先观察 24h 误报率再定）
