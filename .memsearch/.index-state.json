@@ -1,18 +1,13 @@
 {
   "collection": "ms__a3747f24",
-  "failed_files": [],
-  "indexed_chunks": 5,
-  "indexed_files": 19,
-  "last_completed_at": "2026-12-11T20:56:22.727915Z",
-  "last_started_at": "2026-12-11T20:56:17.516012Z",
-  "last_success_at": "2026-12-11T20:56:22.727915Z",
+  "last_started_at": "2026-12-11T22:01:15.597972Z",
+  "last_success_at": "2026-12-11T21:55:53.739454Z",
   "milvus_uri": "~/.memsearch/milvus.db",
   "operation": "index",
   "paths": [
     "/Users/yimingliu/\u89c6\u9891\u7ffb\u62cd\u516c\u53f8/.memsearch/memory"
   ],
   "schema_version": 1,
-  "status": "ok",
-  "total_files": 19,
-  "updated_at": "2026-12-11T20:56:22.727915Z"
+  "status": "running",
+  "updated_at": "2026-12-11T22:01:15.597972Z"
 }

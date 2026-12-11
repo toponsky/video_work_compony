@@ -1300,5 +1300,12 @@
   "wallet_before": 22.001894,
   "wallet_after": 21.957448,
   "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T21:57:19",
+  "images": 1,
+  "wallet_before": 21.957448,
+  "wallet_after": 21.913002,
+  "spent_usd": 0.044446
  }
 ]
