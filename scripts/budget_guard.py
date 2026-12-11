@@ -67,7 +67,7 @@ def save_state(s):
 
 
 def send_email(subject, body):
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                     "--subject", subject, "--body", body], timeout=120)
 
 

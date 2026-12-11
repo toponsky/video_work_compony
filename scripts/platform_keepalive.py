@@ -142,7 +142,7 @@ def main():
 
     if need_scan:
         body = "以下平台登录失效，需要扫码：" + "、".join(need_scan) + "\n" + json.dumps(results, ensure_ascii=False, indent=1)
-        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                         "--subject", "【视频翻拍公司】平台登录失效：" + "、".join(need_scan),
                         "--body", body], timeout=120)
         sys.exit(2)

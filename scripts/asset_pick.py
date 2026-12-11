@@ -23,7 +23,7 @@ def post(path, body):
 def mail(subject, body):
     try:
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "scripts", "notify_email.py"), "--subject", "【视频翻拍公司】" + subject, "--body", body],
+                        "scripts", "alert.py"), "--subject", "【视频翻拍公司】" + subject, "--body", body],
                        timeout=120)
     except Exception as e:
         print("邮件失败:", str(e)[:80], file=sys.stderr)

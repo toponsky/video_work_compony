@@ -171,7 +171,7 @@ def ensure_playable(q, qpath, item):
         # 告警（2026-12-03）：坏片无备用时没人知道，今天必须发邮件
         try:
             import subprocess as _sp
-            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                      "--subject", "【视频翻拍公司】发布失败：无可用备用",
                      "--body", f"slot={item['slot']} {item['slug']} 坏片且无备用，今天这条没发出去。\n{why}"],
                     timeout=120)
@@ -322,7 +322,7 @@ def main():
         print(msg)
         try:
             import subprocess as _sp
-            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                      "--subject", "【视频翻拍公司】发布失败：文件缺失",
                      "--body", msg + f"\n\nslot={a.slot} 队列未改状态，请人工处理。"],
                     timeout=120)

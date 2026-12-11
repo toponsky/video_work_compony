@@ -14,7 +14,7 @@ def run(cmd, timeout=1800):
 
 def send_mail(subject, body):
     try:
-        subprocess.run([sys.executable, os.path.join(ROOT,"scripts","notify_email.py"),
+        subprocess.run([sys.executable, os.path.join(ROOT,"scripts","alert.py"),
                         "--subject", PREFIX+subject, "--body", body], timeout=120)
         print("邮件已发")
     except Exception as e:

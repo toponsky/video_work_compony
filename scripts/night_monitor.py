@@ -49,7 +49,7 @@ def main():
     open(os.path.join(ROOT,"state","alerts.log"),"a",encoding="utf-8").write(line+"\n")
 
     if issues and a.email:
-        r=subprocess.run(["python3",os.path.join(ROOT,"scripts","notify_email.py"),
+        r=subprocess.run(["python3",os.path.join(ROOT,"scripts","alert.py"),
             "--subject","【视频翻拍公司】夜间异常","--body","\n".join(issues)],capture_output=True,text=True)
         print("email:", (r.stdout or r.stderr).strip()[:120])
 

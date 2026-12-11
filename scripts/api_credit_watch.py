@@ -401,7 +401,7 @@ def main():
     if a.dry:
         print("\n[dry] 邮件内容：\n" + body)
         return
-    rc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_email.py"),
+    rc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                          "--subject", "【视频翻拍公司】API 余额告警", "--body", body],
                         capture_output=True, text=True, timeout=180)
     print("邮件:", "已发送" if rc.returncode == 0 else f"失败 {rc.returncode} {(rc.stdout + rc.stderr)[-200:]}")
