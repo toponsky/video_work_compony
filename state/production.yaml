@@ -5,6 +5,10 @@ qc:
     dialogue: 1.0
     emotion: 0.5
     dead_frame: 0.2
+    action_effect: 3.0
+    action_combat: 4.0
+    note: 2026-12-11 CFO 分档：真打斗/多人交手仍 4.0；法术/特效/情绪表演 ≥3.0 且须人工观感通过（qc.json 记 manual-look
+      by X + 结论）
   av_sync_max_diff_s: 0.15
   lyric_qc:
     pass_rate: 0.7
