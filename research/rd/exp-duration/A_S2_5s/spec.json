@@ -1,0 +1,13 @@
+{
+ "slug": "A_S2_5s",
+ "title": "A_S2_5s",
+ "type": "manju",
+ "native_audio": false,
+ "shots": [
+  {
+   "dur": 5.0,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, low bedside angle inside a 3D boudoir in the morning, camera slowly pushing in, gauze curtains, warm light through paper lattice. the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves lies on her side, eyes closed; the maid A LUAN: 17-year-old Chinese maid, round face, simple bun, pale blue cotton blouse with a grey apron kneels holding a medicine bowl; the heroine's eyes snap open, she sits bolt upright and grabs the maid's wrist, staring at her; the maid recoils, the bowl tilting. Wide framing, figures about thirty percent of frame height. No speech, no on-screen text.\noverall_soundscape: birdsong outside, silk rustle, a small ceramic clink, sharp breaths.\nnon_diegetic_music: none.",
+   "seed": 20261401
+  }
+ ]
+}
