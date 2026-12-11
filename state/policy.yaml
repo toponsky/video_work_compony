@@ -69,10 +69,10 @@ providers:
     daily_soft_cap_usd: 1.5
     low_balance_usd: 3.0
   kling_motion:
-    enabled: false
-    status: experiment_only
-    limit: 每周最多 1 条实验，单条 ≤¥3；仅在 R&D 记录并报 CFO 后使用
-    reason: 手部红块伪影 + 背景棚拍失控，不能上主线
+    enabled: true
+    status: limited
+    limit: 仅「单人法术/出掌」近景点缀；≤2 镜/集；≤¥2/镜；每次使用前报 CFO
+    reason: motion 可到 3.3–10.7 且背景可控；手部红块仍在；参考视频语义比 motion 数值重要
 forbidden:
   subjects:
   - 婆婆

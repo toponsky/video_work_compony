@@ -255,7 +255,8 @@ def main():
     reveal = spec.get("reveal_line") or ""
     hook = spec.get("hook_line") or ""
     if not reveal and not _is_music:
-        errors.append("缺 reveal_line：没有底牌，等于没有反转")
+        if str(spec.get("type") or "").lower() != "news":
+            errors.append("缺 reveal_line：没有底牌，等于没有反转")
     elif _is_music:
         nchar = 999
     else:
@@ -271,7 +272,8 @@ def main():
             errors.append(f"reveal_line「{reveal}」是 hook_line 的子串——等于首镜再念一遍，不是反转")
     END = spec.get("end_hook") or ""
     if not _is_music and not END:
-        errors.append("缺 系列钩子 end_hook：必须写，且必须原样出现在某镜台词里")
+        if str(spec.get("type") or "").lower() != "news":
+            errors.append("缺 系列钩子 end_hook：必须写，且必须原样出现在某镜台词里")
     elif not _is_music and not any(_norm(END) in _norm(l) for l in all_lines if l):
         errors.append(f"系列钩子 end_hook「{END}」没有出现在任何一镜的台词里——只写在字段里观众一个字也听不到")
     CTA = spec.get("cta_line") or ""
@@ -279,9 +281,9 @@ def main():
         errors.append(f"cta_line「{CTA}」写进了字段但没被念出来——要么删掉，要么放进末镜台词")
     LAST_TYPES = ("反击", "揭底", "悬念")
     lst = spec.get("last_shot_type") or ""
-    if not lst and not _is_music:
+    if not lst and not _is_music and str(spec.get("type") or "").lower() != "news":
         errors.append(f"缺 last_shot_type：末镜类型必须从 {'/'.join(LAST_TYPES)} 里选一个（禁「让步」）")
-    elif not _is_music and not any(t in lst for t in LAST_TYPES):
+    elif not _is_music and str(spec.get("type") or "").lower() != "news" and not any(t in lst for t in LAST_TYPES):
         errors.append(f"last_shot_type「{lst}」不合格：只接受 {'/'.join(LAST_TYPES)}——末镜不许让步")
 
     # 10. 2026-12-03 新增（next-plan 第 2、5 条），只告警不阻塞：
@@ -309,9 +311,10 @@ def main():
             # 2026-12-03：新线主持人音色未审定（17-voice §八），本版只做「画面 + 字幕」，
             # 不挂音色、不合成旁白（D-20261202-11）。静默镜允许没有 voice。
             pass
-        elif not voice_ref:
+        elif not voice_ref and str(spec.get("type") or "").lower() != "news":
+            # 2026-12-11：新闻线用数字人驱动音频（drv-*），不是逐镜 voice；按产线分流，不套用 voice 字段要求
             errors.append(f"s{i}: 缺 voice 字段")
-        elif not v:
+        elif not v and str(spec.get("type") or "").lower() != "news":
             errors.append(f"s{i}: voice「{voice_ref}」没在 assets/manifest.json 登记")
 
         # 2. 角色与音色性别匹配
@@ -370,7 +373,9 @@ def main():
         except (TypeError, ValueError):
             _durs.append(0.0)
     _total = sum(_durs)
-    if len(_durs) >= 2 and _total >= 25 and _total / len(_durs) < 8:
+    if str(spec.get("type") or "").lower() == "news":
+        pass  # 2026-12-11：新闻线按「数字人+图表段」设计，段长天然 <8s，碎片镜闸不适用（按产线分流）
+    elif len(_durs) >= 2 and _total >= 25 and _total / len(_durs) < 8:
         errors.append(
             f"碎片镜：{_total:.0f}s 被切成 {len(_durs)} 镜（平均 {_total/len(_durs):.1f}s）。"
             "H3 单镜可出 15 秒（10-h3-prompt §9.6），改成 ≤3 镜、每镜 12–15 秒一镜到底；"
