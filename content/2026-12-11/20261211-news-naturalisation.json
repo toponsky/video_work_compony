@@ -1,0 +1,130 @@
+{
+  "type": "news",
+  "slug": "20261211-news-naturalisation",
+  "title": "爱尔兰入籍政策：法案拟调整居住年限",
+  "version": "v1",
+  "duration_target": 85.291,
+  "event_date": "2026-12-09",
+  "event_date_on_screen": [
+    {
+      "timecode": "00:04.0-00:08.5",
+      "kind": "旁白",
+      "text": "12 月 9 日，爱尔兰政府批准发布一项法案"
+    },
+    {
+      "timecode": "00:04.5-00:08.0",
+      "kind": "字幕+画面角标",
+      "text": "12 月 9 日 · 司法部公告"
+    },
+    {
+      "timecode": "01:05.8-01:15.0",
+      "kind": "旁白",
+      "text": "来源：司法部 12 月 9 日公告"
+    },
+    {
+      "timecode": "01:05.8-01:19.3",
+      "kind": "字幕/来源条",
+      "text": "来源：司法部公告 2026-12-09"
+    }
+  ],
+  "policy_exception": {
+    "authorized_by": "值班（主管）2026-12-11",
+    "decision": "D-20261211-02",
+    "window_hours": 72,
+    "reason": "政策类新闻性锚点为首次公开日；Owner 指定选题",
+    "must_show_event_date": true
+  },
+  "timeliness_check": {
+    "publish_at": "2026-12-12T08:30:00+00:00",
+    "event_at": "2026-12-09T10:52:00+00:00",
+    "hours_before_publish": 69.6,
+    "rule": "≤72h（政策例外）"
+  },
+  "status_on_screen": "法案，未生效",
+  "shots": [
+    {
+      "i": 1,
+      "seg": "open2shot",
+      "dur": 4.0,
+      "start": 0,
+      "line": ""
+    },
+    {
+      "i": 2,
+      "seg": "m1a",
+      "dur": 9.917,
+      "start": 4.0,
+      "line": "12 月 9 日，爱尔兰政府批准发布一项法案：入籍的门槛要改。"
+    },
+    {
+      "i": 3,
+      "seg": "m1b",
+      "dur": 9.208,
+      "start": 13.917,
+      "line": "法案拟把一般申请人的可计算居住期，从 5 年提高到 8 年。"
+    },
+    {
+      "i": 4,
+      "seg": "f1a",
+      "dur": 4.958,
+      "start": 23.125,
+      "line": "爱尔兰公民的配偶和民事伴侣，从 3 年提高到 5 年。"
+    },
+    {
+      "i": 5,
+      "seg": "f1b",
+      "dur": 12.75,
+      "start": 28.083,
+      "line": "还拟增加语言能力和公民知识测试，以及自给自足、良好移民记录、无欠款要求；临时许可不计入居住期。"
+    },
+    {
+      "i": 6,
+      "seg": "chart-c1",
+      "dur": 5.0,
+      "start": 40.833,
+      "line": ""
+    },
+    {
+      "i": 7,
+      "seg": "chart-c2",
+      "dur": 4.0,
+      "start": 45.833,
+      "line": ""
+    },
+    {
+      "i": 8,
+      "seg": "material",
+      "dur": 12.0,
+      "start": 49.833,
+      "line": ""
+    },
+    {
+      "i": 9,
+      "seg": "chart-c3",
+      "dur": 4.0,
+      "start": 61.833,
+      "line": ""
+    },
+    {
+      "i": 10,
+      "seg": "m2",
+      "dur": 13.458,
+      "start": 65.833,
+      "line": "目前的规则没有变：5 年居住期仍然适用，直到新法生效。来源：司法部 12 月 9 日公告。"
+    },
+    {
+      "i": 11,
+      "seg": "end2shot",
+      "dur": 6.0,
+      "start": 79.291,
+      "line": ""
+    }
+  ],
+  "subs": "subs-v1.ass",
+  "charts": [
+    "c1-conditions",
+    "c2-timeline",
+    "c3-becoming-law",
+    "c4-sources"
+  ]
+}

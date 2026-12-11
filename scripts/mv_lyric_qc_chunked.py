@@ -141,8 +141,7 @@ def main():
         if text:
             parts.append(text)
 
-    if not full:
-        # 补跑超时/失败的块（只补一次，超时放宽到 2 倍）
+    # 补跑超时/失败的块（只补一次，超时放宽到 2 倍）
     if not full:
         retry = [c for c in chunks if c[0] in {x["chunk"] for x in skips}]
         for idx, start, d, w in retry:
