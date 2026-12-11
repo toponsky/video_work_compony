@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, low bedside angle inside a 3D boudoir in the morning, camera slowly pushing in, gauze curtains, warm light through paper lattice. The heroine lies on her side, eyes closed; the maid kneels beside the bed holding a medicine bowl. The maid leans slightly forward and speaks softly and timidly (S2): <d>[Chinese] 小姐，该喝药了。</d> The heroine's eyes snap open. Wide framing, figures about thirty percent of frame height. No on-screen text.
+overall_soundscape: birdsong outside, silk rustle, a small ceramic clink.
+non_diegetic_music: none.

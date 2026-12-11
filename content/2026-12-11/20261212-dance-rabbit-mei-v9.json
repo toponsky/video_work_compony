@@ -1,0 +1,30 @@
+{
+ "slug": "20261212-dance-rabbit-mei-v9",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Very wide vertical night shot of a city plaza: tall lit skyscrapers, fireworks high in the deep blue sky, wet stone paving reflecting neon. The rabbit is SMALL and sits very low in the frame: its ear tips start at about 73 percent of the image height from the top (the upper 70 percent is empty sky, fireworks and buildings), and its whole body is only about 20 percent of the image height, both feet on the ground in the bottom fifth of the frame. A small cream-white 3D plush rabbit with one floppy ear stands with one paw on its hip, chin slightly raised, half-lidded eyes, facing the camera. Exactly one rabbit, no people, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same very wide vertical night shot, EXACTLY the same camera distance and rabbit size as the reference image: ear tips at about 73 percent of image height, the upper 70 percent empty sky, fireworks and buildings. Same cream-white plush rabbit, one floppy ear, same plaza and neon reflections. Final pose: hips pushed to one side, one short paw on the hip, the other short paw raised and pointing diagonally outward, one eye half-lidded in a wink, small smirk, tail lifted. Short chubby arms, both feet flat on the ground, full body visible, exactly one rabbit, no people, no text.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Locked scene and character for the whole clip: night city plaza with wet reflective pavement, distant lit skyscrapers, colour fireworks in the deep blue sky, no other people; one cream-white 3D plush rabbit with an oversized round head, black bead eyes, pale pink inner ears (one ear floppy), short chubby arms and legs, no clothes. The rabbit stays exactly this rabbit and the background stays exactly this plaza for all 14 seconds. Big sultry dancing that travels SIDEWAYS only. The rabbit keeps moving the whole time: two wide side-steps to the left with a slow shoulder roll with the hips swinging, then two wide side-steps back to the right with the arms thrown out, a full 360-degree slow spin with the arms drifting overhead at the centre of the frame, a big hip circle, a deep body wave, one small hop landing in the same spot, then a slow half-turn with a glance over the shoulder, and a final hip push with one short paw raised. It never walks toward or away from the camera and its size in frame stays completely constant — no approach, no push-in, no zoom. Camera is locked off and does not move; the framing never changes.",
+   "camera": "static eye-level full-body shot, camera locked, no zoom, no push-in, no orbit, fixed framing",
+   "seed": 86840001
+  }
+ ],
+ "note": "v9（12-12 18:00 slot5）：沿用 v8 基线——兔子 50–55% 画幅 + 机位锁定；action 开头锁场景/锁角色；只做横向位移；文案 0–5.0s；参考原声。"
+}

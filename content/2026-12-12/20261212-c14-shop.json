@@ -1,0 +1,79 @@
+{
+ "slug": "20261212-c14-shop",
+ "title": "这瓶是明年的",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "过期酱油退钱？",
+ "hook_line": "这酱油过期了，给退钱不？",
+ "reveal_line": "这瓶是明年的",
+ "end_hook": "这瓶是明年的",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "大瓶酱油（1.5L 深色瓶身红标签）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "男人把瓶身转过来，指着瓶盖上的喷码"
+ },
+ "note": "女要退过期酱油，男反转发现生产日期是明年，用“这瓶是明年的”当场揭穿。｜2026-12-11 20:15 搞笑组补齐 h3_prompt：锁死 single continuous take / locked camera / no close-ups，动作全部改成身体尺度（走进来、放瓶、拿起、转身），不写看标签小字。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "女：这酱油过期了，给退钱不？／男：拿过来我瞧瞧。",
+   "action": "女拎着塑料袋从门口走到柜台前，把塑料袋放到台面上，拿出一瓶大瓶酱油放稳；男从柜台后伸手拿过瓶子。",
+   "camera": "中全景锁定机位，两人全身在画内，柜台在中间，无切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-shop-counter-D1.png",
+    "char": "assets/characters/comedy-shop-D1-cast.png",
+    "prop": "assets/characters/comedy-shop-D1-cast.png",
+    "prompt": "medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot. In a village shop interior, concrete floor, glass display counter in center, shelves with unreadable products behind, plastic door curtain at left, a scale on counter. A man stands behind the counter, hands resting on counter, abacus beside him, looking at the woman. A woman stands in front of the counter, holding a plastic bag with a large dark bottle shape, facing the man. Both full body visible, counter between them. Soft daylight from door, no text signs, no logos.",
+    "neg": "close-up, insert shot, macro, cut, close up of hands, text, watermark, third person, extra person, animal, brand logo, readable words",
+    "end_prompt": "Same medium full shot, locked camera, same scene, same camera position. The woman stands in front of the counter, empty plastic bag on counter beside her, looking at the man. The man now holds the large soy sauce bottle with both hands, bottle resting on counter, looking at the woman. No close-up, bottle whole visible. No text, no cuts.",
+    "h3_prompt": "Single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. The two characters maintain eye contact whenever speaking. At 00:00.500 (S1): <d>[Chinese] 这酱油过期了，给退钱不？</d> The woman takes a step closer to the counter, puts the plastic bag on the counter, takes out the large soy sauce bottle and places it on the counter. At 00:05.000 (S2): <d>[Chinese] 拿过来我瞧瞧。</d> The man reaches across the counter, takes the bottle, turns it slightly. They look at each other. No cuts.",
+    "seed": 20261212
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame from head to feet, no cuts, no close-ups, no insert shot, no macro shot, no cut to hands — A village corner-shop interior: concrete floor, a glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip door curtain at the left, an old scale and an abacus on the counter, warm afternoon light from the doorway. the woman — 34-year-old Chinese villager, curly permed hair, a light cardigan over a printed blouse, cloth slippers, holding a plastic shopping bag with one large dark soy-sauce bottle inside. She walks in from the doorway, sets the bag on the counter and takes out the large soy-sauce bottle with both hands, then puts it down on the counter. the man — 52-year-old Chinese village shopkeeper, heavyset, faded blue work apron over a checked shirt, sleeves rolled up, short grey hair, standing behind the counter. He leans forward, his eyes on her face, then picks the bottle up with one hand. At 00:00.600 the woman says, holding the bottle up (S2): <d>[Chinese] 这酱油过期了，给退钱不？</d> At 00:04.500 the man reaches out and takes the bottle (S1): <d>[Chinese] 拿过来我瞧瞧。</d> The two never leave the frame; the camera never cuts. No on-screen text, no subtitles, no third person.\noverall_soundscape: village shop ambience, the plastic curtain rustling, a bottle set down on the counter, a distant bicycle.\nnon_diegetic_music: none.",
+   "native": true,
+   "end_prompt": "medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot — A village corner-shop interior: concrete floor, a glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip door curtain at the left, an old scale and an abacus on the counter, warm afternoon light from the doorway. the woman — 34-year-old Chinese villager, curly permed hair, a light cardigan over a printed blouse, cloth slippers stands at the counter with both hands still resting on the large soy-sauce bottle that stands upright on the counter in front of her, eyes on his face. the man — 52-year-old Chinese village shopkeeper, heavyset, faded blue work apron over a checked shirt, short grey hair, standing behind the counter leans across the counter, his right hand closing on the bottle neck, eyes on her face. Both fully in frame head to feet. Exactly two people, one bottle, no text."
+  },
+  {
+   "dur": 7.1,
+   "line": "男：这瓶是明年的。／女：啊？不可能！",
+   "action": "男拿着酱油瓶，把瓶身转过来，指着瓶盖处，抬头对女说；女愣住，身体往后微微一仰。",
+   "camera": "中全景锁定机位，两人全身在画内，柜台在中间，无切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-shop-counter-D1.png",
+    "char": "assets/characters/comedy-shop-D1-cast.png",
+    "prop": "assets/characters/comedy-shop-D1-cast.png",
+    "prompt": "Medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot. Same village shop counter scene. A man stands behind the counter holding a large dark soy sauce bottle with red label, bottle placed on counter, facing the woman. A woman stands in front of the counter, empty plastic bag beside her, looking at the man. Both full body visible, counter between them. Soft daylight, no text, no logos.",
+    "neg": "close-up, insert shot, macro, cut, close up of hands, text, watermark, third person, extra person, animal, brand logo, readable words",
+    "end_prompt": "Same medium full shot, locked camera, same scene, same camera position. The man still holds the bottle, now turns it toward the woman and points at the cap area with one finger, looking at her. The woman freezes, mouth slightly open, eyes wide, body leaning back slightly. No close-up, no text, no cuts.",
+    "h3_prompt": "Single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. The two characters maintain eye contact when speaking. At 00:04.500 (S1): <d>[Chinese] 这瓶是明年的。</d> The man turns the bottle, points at the cap area, then looks at the woman. At 00:06.000 (S2): <d>[Chinese] 啊？不可能！</d> The woman freezes, leaning back slightly, staring at the man. No cuts.",
+    "seed": 12345678
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame from head to feet, no cuts, no close-ups, no insert shot, no macro shot, no cut to hands — A village corner-shop interior: concrete floor, a glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip door curtain at the left, an old scale and an abacus on the counter, warm afternoon light from the doorway. the man — 52-year-old Chinese village shopkeeper, heavyset, faded blue work apron over a checked shirt, sleeves rolled up, short grey hair, standing behind the counter. He stands behind the counter holding the large soy-sauce bottle in his right hand at chest height, turning it slowly so the cap faces him, his eyes on the cap, then he looks up at her. the woman — 34-year-old Chinese villager, curly permed hair, a light cardigan over a printed blouse, cloth slippers, holding a plastic shopping bag with one large dark soy-sauce bottle inside. She stands in front of the counter, both hands on the counter top, looking at his face. At 00:00.500 the man says, deadpan, bottle in hand, looking at her (S1): <d>[Chinese] 这瓶是明年的。</d> At 00:04.000 the woman's mouth falls open, she blinks, and she leans forward over the counter (S2): <d>[Chinese] 啊？不可能！</d> Both stay fully in frame the whole shot; the camera never cuts. No on-screen text, no subtitles, no third person.\noverall_soundscape: village shop ambience, a faint buzz of the refrigerator, the bottle turning in his hand.\nnon_diegetic_music: none.",
+   "native": true,
+   "end_prompt": "medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot — A village corner-shop interior: concrete floor, a glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip door curtain at the left, an old scale and an abacus on the counter, warm afternoon light from the doorway. the man — 52-year-old Chinese village shopkeeper, heavyset, faded blue work apron over a checked shirt, short grey hair, standing behind the counter stands behind the counter holding the large soy-sauce bottle up at chest height in his right hand, the cap turned toward him, eyebrows up, looking at her. the woman — 34-year-old Chinese villager, curly permed hair, a light cardigan over a printed blouse, cloth slippers leans forward over the counter with both hands on the counter top, mouth open, eyes wide, looking at the bottle. Both fully in frame head to feet. Exactly two people, one bottle, no text."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky village shop comedy, subtle tension, no text",
+  "bgm_stop": true,
+  "punchline_at": 12.5,
+  "punchline_text": "这瓶是明年的",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

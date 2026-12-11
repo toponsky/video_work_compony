@@ -1,0 +1,82 @@
+{
+ "slug": "20261212-insight-knife",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "菜刀用完别泡水",
+ "hook_line": "菜刀也泡着过夜？",
+ "reveal_line": "泡一夜就起锈",
+ "end_hook": "转给那个总把刀泡水槽的人",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": 0.0,
+ "evidence_plan": "证据＝锈刀（橙褐色锈斑、刃口发乌）vs 亮刀（银亮）并排同框。为避免 240px 辨识度不足，**证据镜放镜1**（两把刀并排举到胸前、占画面中心），首帧即同框 → `evidence_on_screen_s` 计划 0.0s；镜2 再回到水槽/台面解释「泡着过夜」的场景（立 flag 后置、旁白承接）。执行会话回执写**实测**秒数（成片里两把刀同框且可辨的第一帧时刻）。",
+ "source_structure": "需求单 demands/2026-12-12-insight-spec.md（v1 菜刀版）。三节拍：镜1＝刀泡水槽（立 flag）+ 锈刀 vs 亮刀同框（证据，≤4s 上屏）；镜2＝两把并排举到胸前（破功，锈斑特写）；镜3＝擦干挂上磁性刀条、锈刀留台面（收尾+转给谁）。",
+ "note": "《生活里的小真相》· 《菜刀用完别泡水》15.5s（spec 5.0/5.0/5.5）/ 3 镜。证据 ≤4s：**证据镜提到第 1 镜**——两把刀并排举到胸前、首帧即同框（旧设计放水槽镜会牺牲 240px 辨识度，改序后证据从 0.0s 起且更大）人物用已入库 `assets/characters/insight-host-b.png`（普通/素颜/家居服），3 张静帧都以它为 `--ref` 锁脸；图片：3 张 LinSeek（$0.0444×3，今晚 CFO 批的 13 张额度内含本条 3 张）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。道具：锈刀 + 亮刀两把，全片数量不变；镜3 两把都在画面（亮刀上墙、锈刀在台面）。",
+ "asset_status": "PENDING-2026-12-11 20:xx：3 张静帧由生活真相组出（LinSeek，--ref insight-host-b），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜1首帧（证据镜：锈刀 vs 亮刀并排，两把同框）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜2首帧（锈刀泡水槽 + 亮刀台面）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜3首帧（亮刀挂墙、锈刀台面）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, close medium shot. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige linen apron, holds two kitchen knives up side by side at chest height toward the camera: the knife in her left hand has a wooden handle and a blade covered in orange-brown rust patches with a dull dark edge; the knife in her right hand is clean and dry with a bright silver blade. Both blades fill the centre of the frame and are clearly separated, rusty on the left, bright on the right. Her frowning face is in the upper third of the frame, looking at the lens. Old white-tiled kitchen slightly out of focus behind her. Natural daylight from the left. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, sharp gore, deformed hands, extra fingers, three knives, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "菜刀也泡着过夜？第二天就锈。",
+   "dur": 5.0,
+   "action": "She turns the rusty blade slightly so its orange-brown patches face the camera, flicks one thumb across the dull edge, then brings the bright blade up level with it and looks straight into the lens.",
+   "camera": "static close medium shot, very slight slow push-in on the two blades",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit (faded grey cotton T-shirt, beige linen apron), same old white-tiled kitchen.\nFIRST FRAME: close medium shot, she holds two kitchen knives up side by side at chest height toward the camera — the rusty wooden-handled one on the left, the clean bright-silver one on the right — her frowning face in the upper third looking at the lens.\nACTION: she turns the rusty blade slightly so its orange-brown patches face the camera, flicks one thumb across the dull edge, then brings the bright blade up level with it and looks straight into the lens.\nCamera: static close medium shot, very slight slow push-in on the two blades.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 泡一夜就起锈，腥味带进菜里。",
+   "seed": 86120310
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair tied in a low bun, wearing a faded grey cotton T-shirt and a beige linen apron, stands between an old stainless-steel kitchen sink on the left and a worn wooden counter on the right, in an old white-tiled kitchen with worn wooden upper cabinets. In the sink on the left, a wooden-handled kitchen knife lies half-submerged in water, its blade showing clear orange-brown rust patches and a dull darkened edge. On the counter on the right, a second kitchen knife lies clean and dry, its blade bright silver. Her left hand points at the rusty knife in the sink, her right hand points at the bright knife on the counter; she looks straight into the camera with a serious questioning face. Natural daylight from the left, real home kitchen, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, deformed hands, extra fingers, blood, sharp gore, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, modern luxury kitchen, brand logo"
+   },
+   "native": true,
+   "line": "泡一夜就起锈，腥味带进菜里。",
+   "dur": 5.0,
+   "action": "She lifts the rusty knife a few centimetres out of the water by its handle, lets the water drip off, taps the rusty blade once with her finger, then looks back at the camera and raises her eyebrows.",
+   "camera": "static medium shot, very slight slow push-in toward the two knives",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn ordinary Chinese woman in her thirties, no makeup, dark hair in a low bun, faded grey cotton T-shirt, beige linen apron, stands between an old stainless-steel sink and a worn wooden counter in an old white-tiled kitchen. A wooden-handled kitchen knife lies half-submerged in the sink water, its blade covered in orange-brown rust; a second clean knife with a bright silver blade lies on the counter.\nFIRST FRAME: she stands between them, left hand pointing at the rusty knife in the sink, right hand pointing at the bright knife on the counter, looking at the lens with a serious questioning face.\nACTION: she lifts the rusty knife a few centimetres out of the water by its handle, lets the water drip off, taps the rusty blade once with her finger, then looks back at the camera and raises her eyebrows.\nCamera: static medium shot, very slight slow push-in toward the two knives.\nNatural daylight from the left, photorealistic, realistic skin texture, real home kitchen, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 菜刀也泡着过夜？第二天就锈。",
+   "seed": 86120300
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to knees. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige linen apron, stands at a white-tiled kitchen wall and holds a clean bright-silver kitchen knife up against a small magnetic knife strip mounted on the wall; her other hand holds a dry cloth. The rusty wooden-handled knife lies on the wooden counter to her right, still visible. Old white-tiled kitchen, stainless-steel sink on the left, natural daylight from the left, real home kitchen, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, sharp gore, deformed hands, extra fingers, three knives, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "擦干挂起来。转给那个总把刀泡水槽的人",
+   "dur": 5.5,
+   "action": "She slides the bright knife onto the magnetic strip, wipes the strip once with the cloth, then turns her head to the camera and nods once.",
+   "camera": "static medium shot, slightly slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5.5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same old white-tiled kitchen; a small magnetic knife strip on the tiled wall, the stainless sink on the left.\nFIRST FRAME: medium shot from head to knees; she stands at the wall holding the clean bright knife up against the magnetic strip, a dry cloth in her other hand; the rusty knife lies on the counter to her right.\nACTION: she slides the bright knife onto the magnetic strip, wipes the strip once with the cloth, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): 擦干挂起来。转给那个总把刀泡水槽的人",
+   "seed": 86120320
+  }
+ ]
+}

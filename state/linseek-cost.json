@@ -1216,5 +1216,89 @@
   "wallet_before": 22.624138,
   "wallet_after": 22.4908,
   "spent_usd": 0.133338
+ },
+ {
+  "at": "2026-12-11T20:04:04",
+  "images": 1,
+  "wallet_before": 22.4908,
+  "wallet_after": 22.446354,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T20:05:04",
+  "images": 1,
+  "wallet_before": 22.446354,
+  "wallet_after": 22.401908,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T20:05:30",
+  "images": 1,
+  "wallet_before": 22.446354,
+  "wallet_after": 22.357462,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:05:39",
+  "images": 1,
+  "wallet_before": 22.401908,
+  "wallet_after": 22.313016,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:06:23",
+  "images": 1,
+  "wallet_before": 22.313016,
+  "wallet_after": 22.26857,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T20:06:30",
+  "images": 1,
+  "wallet_before": 22.313016,
+  "wallet_after": 22.224124,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:06:52",
+  "images": 1,
+  "wallet_before": 22.26857,
+  "wallet_after": 22.179678,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:07:17",
+  "images": 1,
+  "wallet_before": 22.224124,
+  "wallet_after": 22.135232,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:07:47",
+  "images": 1,
+  "wallet_before": 22.179678,
+  "wallet_after": 22.090786,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-11T20:08:22",
+  "images": 1,
+  "wallet_before": 22.090786,
+  "wallet_after": 22.04634,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T20:09:26",
+  "images": 1,
+  "wallet_before": 22.04634,
+  "wallet_after": 22.001894,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-11T20:10:10",
+  "images": 1,
+  "wallet_before": 22.001894,
+  "wallet_after": 21.957448,
+  "spent_usd": 0.044446
  }
 ]
