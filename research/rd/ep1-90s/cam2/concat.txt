@@ -1,0 +1,6 @@
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c1.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c2.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c3.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c4.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c5.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/ep1-90s/cam2/c6.mp4'
