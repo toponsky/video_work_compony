@@ -55,6 +55,46 @@
    "status": "success",
    "error": "",
    "at": "2026-12-11T13:06:15"
+  },
+  "20261211-news-naturalisation|2026-12-11|douyin": {
+   "slug": "20261211-news-naturalisation",
+   "day": "2026-12-11",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T17:02:55"
+  },
+  "20261211-news-naturalisation|2026-12-11|xhs": {
+   "slug": "20261211-news-naturalisation",
+   "day": "2026-12-11",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T17:03:57"
+  },
+  "20261211-news-naturalisation|2026-12-11|channels": {
+   "slug": "20261211-news-naturalisation",
+   "day": "2026-12-11",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T17:04:02"
+  },
+  "20261209-c11-wafang-v2|2026-12-11|douyin": {
+   "slug": "20261209-c11-wafang-v2",
+   "day": "2026-12-11",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T17:06:41"
+  },
+  "20261209-c11-wafang-v2|2026-12-11|xhs": {
+   "slug": "20261209-c11-wafang-v2",
+   "day": "2026-12-11",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T17:07:26"
   }
  }
 }

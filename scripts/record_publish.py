@@ -90,7 +90,15 @@ def main():
         except Exception as e:
             print("WARN publish-events 失败:", str(e)[:120])
 
-    # 3) 本地台账
+    # 3) 统一写发布流水（publish-channels.log），三平台都留痕
+    try:
+        with open(os.path.join(ROOT, "state", "publish-channels.log"), "a", encoding="utf-8") as f:
+            f.write(f"{datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')} {a.slug} {plat} {a.status}"
+                    + (f" {a.error[:80]}" if a.error else "") + "\n")
+    except Exception:
+        pass
+
+    # 4) 本地台账
     led["items"][key] = {"slug": a.slug, "day": a.day, "platform": plat, "status": a.status,
                          "error": a.error, "at": datetime.datetime.now().isoformat(timespec="seconds")}
     ledger_save(led)
