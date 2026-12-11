@@ -28,6 +28,7 @@ const r = await p.evaluate(async () => {
   } catch (e) { return { err: -1, error: String(e).slice(0, 120) }; }
 });
 console.log("PREFLIGHT:" + JSON.stringify(r));
+try { await completeTaskSpace(task.id ?? task.taskId ?? SPACE, { keep: false }); } catch (e) {}
 '''
 
 def main():

@@ -86,3 +86,9 @@ python3 scripts/still_gate.py --dir <stills> --sign 生活真相组 \
 3. **槽位只认 `state/policy.yaml` 的 `daily_mix.slot_map`**：1 生活真相 / 2 跳舞 / 3 搞笑 / 4 MV。**主管和 CFO 都不许口头改**，要改先改 policy 文件。
 
 **跑 5090 的引擎都走同一个口**：凡是会占 GPU 的（ComfyUI 队列 / tela / VoxCPM2 / IndexTTS / ACE-Step / 超分换脸…），**按能力算，不按脚本名算**——唯一提交口是执行会话 `session-dc0f1373`（`session_send` + 落 `state/render-orders/<日期>-<组>-<slug>.md`），**组里不得自己提交，包括「先跑一条看看」「只试 5 秒」**。见 `company/25-engine-access.md`（2026-12-10 生效，待并入 `23-quality-gate.md` §5）。
+
+## 发布闸门三条坑（2026-12-11 夜班踩出，全线适用）
+
+1. **非标准目录的片子必须先落 slug 目录**：`daily_publish._qc_gate` 硬编码读 `content/output/<slug>/qc.json`；片子放在 `.../v5/v5irl/` 这类子目录时，必须复制成 `content/output/<slug>/{final.mp4,qc.json}` 才能过闸（新闻片就是这么救的）
+2. **`--dry` 有副作用（已修）**：旧代码在 dry 判断前写 `state/publish-channels.log`，会把「上次发布」推进、触发 2 小时间隔误判。预检**只用 `--precheck`**，别用 `--dry`
+3. **队列要写 `profile: "Profile 2"`**：缺这个字段时浏览器回退分支会误报 `NO_LOGIN 所有 profile 均未登录`（API 默认 Profile 2 不受影响）

@@ -138,6 +138,21 @@ def main():
     _t = str((spec or {}).get("type") or "").lower()
     if a.min_motion is None:
         a.min_motion = 0.3 if _t == "news" else (4.0 if _t == "dance" else 1.0)
+    # 2026-12-11 新增（新闻片 25 秒静音事故）：整片不许出现 >1.5s 的静音段
+    _sd = subprocess.run(["ffmpeg", "-hide_banner", "-i", a.video,
+                          "-af", "silencedetect=noise=-50dB:d=1.5", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    _sil = []
+    for line in _sd.splitlines():
+        if "silence_start" in line and "silence_end" not in line:
+            try: _sil.append(float(line.split("silence_start:")[1].split()[0]))
+            except Exception: pass
+        if "silence_duration" in line:
+            try:
+                d = float(line.split("silence_duration:")[1].split()[0])
+                if d > 1.5: fails.append(f"静音段 {d:.1f}s（@{_sil[-1] if _sil else 0:.1f}s 起）>1.5s 上限")
+            except Exception: pass
+
     mo = motion(a.video)
     info["motion"] = mo
     # 2026-12-09 主管批准：旧写法 `if mo is not None and mo < min` 会在动作检测失败时

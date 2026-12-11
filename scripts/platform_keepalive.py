@@ -114,10 +114,25 @@ def main():
             print(f"[{PLATFORMS[k]['name']}] {r['status']} — {r['detail']}")
     # 把本轮结果推给中台 /publish 页（best-effort，失败不影响退出码）
     try:
-        payload = {"checked_at": now,
+        # 先把自己这轮开的 space 关掉（CFO 2026-12-10：心跳不留 tab），再数残留
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"),
+                            "--close", "--prefix", "ka-"], capture_output=True, text=True, timeout=180)
+        except Exception:
+            pass
+        # 残留 space 数（CFO 2026-12-10：>0 要能在 /publish 一眼看到）
+        try:
+            sc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--count"],
+                                capture_output=True, text=True, timeout=120)
+            spaces = int((sc.stdout or "0").strip().splitlines()[-1] or 0)
+        except Exception:
+            spaces = None
+        payload = {"checked_at": now, "spaces": spaces,
                    # 页面上的平台 id：视频号在 publish_events 里叫 channels，不是 sph
                    "items": {("channels" if r["platform"] == "sph" else r["platform"]):
                              {"state": "ok" if r["status"] == "OK" else r["status"].lower(), "at": now} for r in results}}
+        if spaces:
+            log(f"{now} SPACES_LEAK {spaces}")
         req = urllib.request.Request("http://192.168.178.132:8080/api/keepalive",
                                      data=json.dumps(payload, ensure_ascii=False).encode(),
                                      headers={"Content-Type": "application/json"}, method="POST")

@@ -5,8 +5,8 @@
  "badge": "搞笑",
  "hook": "藏钱被抓",
  "hook_line": "你又在藏钱？",
- "reveal_line": "三千八？就这仨钢镚儿！",
- "end_hook": "三千八？就这仨钢镚儿！",
+ "reveal_line": "就、这、三个钢镚儿！",
+ "end_hook": "就、这、三个钢镚儿！",
  "last_shot_type": "揭底",
  "cta_line": "",
  "props": {
@@ -19,10 +19,10 @@
   "prop_visible_at_s": 4.5,
   "reveal": "男人把存钱罐倒扣过来，罐口朝下，只有三枚硬币掉在桌上"
  },
- "note": "末句揭穿罐里只有三个钢镚儿，与女人报的“三千八”形成反差｜2026-12-10 20:15 搞笑组复核：2 镜长镜（7.79+7.08=14.87s 正片 +1.0 定格），A/B 第 2 臂，只换题材不动结构。",
+ "note": "末句揭穿罐里只有三个钢镚儿，与女人报的“三千八”形成反差｜2026-12-10 20:15 搞笑组复核：2 镜长镜（7.79+7.08=14.87s 正片 +1.0 定格），A/B 第 2 臂，只换题材不动结构。｜2026-12-11 04:50 v2 口径：镜2 台词改「三千八百？／就、这、三个钢镚儿！」（避同音），实际镜长 8.00+7.29=15.29s（tela 固定 +5 帧），punch 时间锚随之重算。",
  "shots": [
   {
-   "dur": 7.8,
+   "dur": 8.0,
    "line": "男：你又在藏钱？\n女：别嚷嚷，就三千八。",
    "action": "女人坐在方桌前，桌上摆着一个陶制存钱罐，她左手扶着罐子，右手正把三枚硬币往罐口里放；男人从金属门进来，站定在门框旁，盯着她的手。",
    "camera": "中景，微俯角，两人同框，女在桌前，男在门口",
@@ -34,13 +34,13 @@
     "neg": "third person, two women, two men, different woman, different man, extra jar, two jars, coins on the table, extra object, text, watermark, subtitles, missing feet, back view"
    },
    "end_prompt": "Interior of a renovated brick farmhouse room: white plaster and red brick wall, aluminium-framed window, metal door at the right, a wooden table in the middle, cement floor, warm afternoon light coming from the window. Same camera and framing. The man has stepped two paces into the room and now stands beside the table, closer to the camera, both hands at his sides, eyes on her. the woman: 32-year-old Chinese rural woman, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers sits at the table, both hands now covering the clay piggy-bank jar, chin up, eyes on his face. Static moment, no motion. Exactly two people, one clay jar, no text.",
-   "h3_prompt": "integrated_multimodal_description: Medium shot inside renovated brick farmhouse.\nAt 00:00.500 (S1): <d>[Chinese] 你又在藏钱？</d> Man stands at metal doorframe, looking at woman. Woman seated at table, left hand on clay jar, right hand holding three coins.\nAt 00:03.500 (S2): <d>[Chinese] 别嚷嚷，就三千八。</d> Woman looks up at man, then down at coins.\nAt 00:04.500 prop jar visible clearly on table, woman's hand on jar, three coins in the other hand. Both lock eyes.\noverall_soundscape: soft indoor air, faint clink of coins, faint breeze through eaves.\nnon_diegetic_music: none.",
+   "h3_prompt": "single continuous take, locked camera, one medium shot for the whole clip, no cuts, no hard cut, no close-ups, no camera change, no cut to a face close-up, framing stays identical from first frame to last. integrated_multimodal_description: Medium shot inside renovated brick farmhouse.\nAt 00:00.500 (S1): <d>[Chinese] 你又在藏钱？</d> Man stands at metal doorframe, looking at woman. Woman seated at table, left hand on clay jar, right hand holding three coins.\nAt 00:03.500 (S2): <d>[Chinese] 别嚷嚷，就三千八。</d> Woman looks up at man, then down at coins.\nAt 00:04.500 prop jar visible clearly on table, woman's hand on jar, three coins in the other hand. Both lock eyes.\noverall_soundscape: soft indoor air, faint clink of coins, faint breeze through eaves.\nnon_diegetic_music: none.",
    "seed": 20261211,
    "native": true
   },
   {
-   "dur": 7.1,
-   "line": "男：三千八？就这仨钢镚儿！",
+   "dur": 7.29,
+   "line": "男：三千八百？／男：就、这、三个钢镚儿！",
    "action": "男人走到桌前，拿起存钱罐，罐口朝下倒了倒，只有三枚硬币落在桌上；女人愣住了，看着他的眼睛。",
    "camera": "同机位中景，微俯角，两人同框，男在桌前手拿罐子，女坐着仰头",
    "compose": {
@@ -51,7 +51,7 @@
     "neg": "third person, two women, two men, different woman, different man, extra jar, two jars, coins on the table, extra object, text, watermark, subtitles, missing feet, back view"
    },
    "end_prompt": "Interior of a renovated brick farmhouse room: white plaster and red brick wall, aluminium-framed window, metal door at the right, a wooden table in the middle, cement floor, warm afternoon light coming from the window. Same camera and framing. The man's right hand has turned the clay jar UPSIDE DOWN above the table, the jar mouth pointing down, THREE small coins lying on the table-top underneath it, his eyes on the coins. the woman: 32-year-old Chinese rural woman, a single long black braid over her left shoulder, pale yellow short-sleeved blouse, dark grey loose trousers sits opposite, mouth open, eyes wide, staring at the three coins. The jar is empty. Static moment, no motion. Exactly two people, one clay jar, exactly three coins, no text.",
-   "h3_prompt": "integrated_multimodal_description: Same medium shot.\nAt 00:00.500 (S1): <d>[Chinese] 三千八？</d> Man says looking at jar. He holds the jar steady. Woman looks at him.\nAt 00:05.000 (S1): <d>[Chinese] 就这仨钢镚儿！</d> Man turns jar upside down, three coins fall onto table with a clatter. Woman looks at coins, then back at man, both eyes meet. Jar stays upside down in man's right hand.\noverall_soundscape: coin clatter, faint echo of jar, no background noise except soft indoor air.\nnon_diegetic_music: none.",
+   "h3_prompt": "single continuous take, locked camera, one medium shot for the whole clip, no cuts, no hard cut, no close-ups, no camera change, no cut to a face close-up, framing stays identical from first frame to last. integrated_multimodal_description: Same medium shot.\nAt 00:00.500 (S1): <d>[Chinese] 三千八百？</d> Man says looking at jar. He holds the jar steady. Woman looks at him.\nAt 00:05.000 (S1): <d>[Chinese] 就、这、三个钢镚儿！</d> Man turns jar upside down, three coins fall onto table with a clatter. Woman looks at coins, then back at man, both eyes meet. Jar stays upside down in man's right hand.\noverall_soundscape: coin clatter, faint echo of jar, no background noise except soft indoor air.\nnon_diegetic_music: none.",
    "seed": 20261212,
    "native": true
   }
@@ -59,12 +59,12 @@
  "punch": {
   "bgm_tags": "comedic, folk, plucky, suspense",
   "bgm_stop": true,
-  "punchline_at": 12.6,
-  "punchline_text": "三千八？就这仨钢镚儿！",
-  "freeze_start": 14.87,
+  "punchline_at": 13.0,
+  "punchline_text": "就、这、三个钢镚儿！",
+  "freeze_start": 15.29,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 14.92,
+   "at": 15.34,
    "file": "assets/sfx/laugh/crowd-laugh-sfx2.wav",
    "gain": "0dB",
    "dur": 0.95,

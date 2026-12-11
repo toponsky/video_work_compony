@@ -403,9 +403,10 @@ def main():
         print("NO_LOGIN 所有 profile 均未登录"); return
     cmd += ["--profile", chosen]
     print(f"USING_PROFILE {chosen}", flush=True)
-    _log_channel(ROOT, item["slug"], "ui")
+    # 2026-12-11 修：--dry 绝不能写发布日志（旧代码先写后判，会把「上次发布」推进 → 触发 2h 间隔误判）
     if a.dry:
         print("DRY", " ".join(cmd)); return
+    _log_channel(ROOT, item["slug"], "ui")
     print(f"PUBLISH slot={a.slot} {q['platform']} {item['slug']}", flush=True)
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     out = (r.stdout or "") + (r.stderr or "")

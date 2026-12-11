@@ -80,7 +80,11 @@ def main():
 
     if a.lyrics.endswith(".json"):
         meta = json.load(open(a.lyrics, encoding="utf-8"))
-        lyrics_text, hook = meta.get("lyrics", ""), meta.get("hook", "")
+        # 2026-12-11 修：歌稿有两种字段写法（lyrics / lines），只认 lyrics 会把「用 lines 的文件」解析成 0 行 → 假 FAIL
+        lyrics_text = meta.get("lyrics") or meta.get("lines") or ""
+        if isinstance(lyrics_text, list):
+            lyrics_text = "\n".join(str(x) for x in lyrics_text)
+        hook = meta.get("hook") or ""
     else:
         lyrics_text, hook = open(a.lyrics, encoding="utf-8").read(), ""
 

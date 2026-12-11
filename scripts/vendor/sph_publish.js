@@ -173,5 +173,8 @@
     out.message = String((e && e.message) || e).slice(0, 300);
     try { await page.screenshot({ path: `${SHOTS}/sph-exception.png` }); } catch {}
     finish();
+  } finally {
+    // 收尾关 space（CFO 2026-12-10：发布不留 tab；成功/失败都走这里）
+    try { await completeTaskSpace(task.id ?? task.taskId ?? SPACE, { keep: false }); } catch (e) {}
   }
 })();
