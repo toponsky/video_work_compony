@@ -32,10 +32,11 @@
    "file": "content/output/20261210-news-irl-cpi-v6b/final.mp4",
    "title": "爱尔兰通胀再降，房租还在涨",
    "desc": "12 月 10 日爱尔兰公布最新 CPI：整体通胀回落，房租、水电燃气仍是涨幅最高的一项。本视频由 AI 生成。",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "slot": 1,
-   "note": "2026-12-11 04:33 主管回填 ready：85.291s / 1080×1920；G5 新闻组 03:43:54 六项；成片级 ASR 补充核验 qc-v6-asr.json fails=[]（数字/时间/机构名相似度 0.913–1.000）；sources.md 齐（CSO 一手 + extra.ie 交叉）；样片，Owner 亲审｜05:22 主管按 _qc_gate 口径落 slug 目录：final.mp4 + qc.json（源自 qc-v6.json 03:43:54 六项签）+ qc-asr.json（补充核验 fails=[]）"
+   "note": "2026-12-11 04:33 主管回填 ready：85.291s / 1080×1920；G5 新闻组 03:43:54 六项；成片级 ASR 补充核验 qc-v6-asr.json fails=[]（数字/时间/机构名相似度 0.913–1.000）；sources.md 齐（CSO 一手 + extra.ie 交叉）；样片，Owner 亲审｜05:22 主管按 _qc_gate 口径落 slug 目录：final.mp4 + qc.json（源自 qc-v6.json 03:43:54 六项签）+ qc-asr.json（补充核验 fails=[]）｜08:30 已发（API 直发，clipKey=15074143187239046309，/videos/68.mp4）",
+   "published_at": "2026-12-11T08:32:19+00:00"
   },
   {
    "slot": 2,
@@ -43,12 +44,13 @@
    "file": "content/output/20261211-insight-banana/final.mp4",
    "title": "香蕉别放冰箱",
    "desc": "香蕉塞冰箱？低温一冻，皮先黑了。皮黑了不算坏，可味道已经走了，常温挂着就行。本视频由 AI 生成。#生活小妙招 #冷知识 #水果保鲜 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "qc": "content/output/20261211-insight-banana/qc.json",
    "spec": "content/2026-12-10/20261211-insight-banana.json",
    "line": "生活真相",
-   "note": "生活真相（生产单必做 #1；12-11 08:30 同批 slot2，与新闻同批）。spec check_spec PASS（3 条 end_prompt 警告＝首帧驱动已知、须 --allow-no-end）。静态素材齐：3 张静帧 + G0 已签（生活真相组 2026-12-10T20:11:22，stills/.feet-checked，人物卡 insight-host-b）；交接单 21:55 已出，P0 第一顺位 23:30 上卡，期望 00:10 前出 final+qc、00:40 前组签 G5、08:15 前入队。硬线：evidence_on_screen_s 实测 ≤4.0（计划 0.0，回执写实测秒数）、240px 可辨、主体 ≥8%、动作 ≥1.0、口播逐镜 ≥0.45（**不许 --no-asr**）。出片前保持 pending；G4/G5 未齐不得改 ready。｜22:50 鸣总改档：生活真相 → slot2｜03:47 生产班回填 ready：G5 六项签核（生活真相组 03:47:28，fails=[]；15.54s/1080×1920/−2.0dB/−14.19LUFS/motion 1.9；口播 0.75/1.00/1.00；evidence 0.0s；240px 可辨；主体 16.12%≥8%；尾段 ASR 完整；B 版镜1 重渲 11.89–16.12%）。qc 新于 final ✓"
+   "note": "生活真相（生产单必做 #1；12-11 08:30 同批 slot2，与新闻同批）。spec check_spec PASS（3 条 end_prompt 警告＝首帧驱动已知、须 --allow-no-end）。静态素材齐：3 张静帧 + G0 已签（生活真相组 2026-12-10T20:11:22，stills/.feet-checked，人物卡 insight-host-b）；交接单 21:55 已出，P0 第一顺位 23:30 上卡，期望 00:10 前出 final+qc、00:40 前组签 G5、08:15 前入队。硬线：evidence_on_screen_s 实测 ≤4.0（计划 0.0，回执写实测秒数）、240px 可辨、主体 ≥8%、动作 ≥1.0、口播逐镜 ≥0.45（**不许 --no-asr**）。出片前保持 pending；G4/G5 未齐不得改 ready。｜22:50 鸣总改档：生活真相 → slot2｜03:47 生产班回填 ready：G5 六项签核（生活真相组 03:47:28，fails=[]；15.54s/1080×1920/−2.0dB/−14.19LUFS/motion 1.9；口播 0.75/1.00/1.00；evidence 0.0s；240px 可辨；主体 16.12%≥8%；尾段 ASR 完整；B 版镜1 重渲 11.89–16.12%）。qc 新于 final ✓｜08:30 已发（API 直发，clipKey=15074143873209142473，/videos/69.mp4）",
+   "published_at": "2026-12-11T08:33:37+00:00"
   },
   {
    "slot": 3,
