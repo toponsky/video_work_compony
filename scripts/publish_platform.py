@@ -26,6 +26,8 @@ def main():
     ap.add_argument("--timeout", type=int, default=20)
     ap.add_argument("--profile", default=None, help="ego profile id/name，用于多账号")
     ap.add_argument("--dry", action="store_true", help="只走到「发表」按钮可用为止，不提交")
+    ap.add_argument("--slug", default="", help="片子 slug；给了就回写中台 platforms + publish_events")
+    ap.add_argument("--day", default="", help="发布日 YYYY-MM-DD（默认今天）")
     a = ap.parse_args()
     c = CFG[a.platform]
     job = {"file": os.path.abspath(a.file), "title": a.title, "desc": a.desc, "timeout_min": a.timeout}
@@ -53,6 +55,18 @@ def main():
     if not res.get("ok"):
         print("--- tail ---")
         print(out[-800:])
+
+    # 回写中台（2026-12-11）：成功/失败都记，/publish 三平台列与去重都靠它
+    if a.slug and not a.dry and a.platform in ("dy", "xhs", "sph"):
+        plat = {"dy": "douyin", "xhs": "xhs", "sph": "sph"}[a.platform]
+        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "record_publish.py"),
+               "--slug", a.slug, "--platform", plat,
+               "--status", "success" if res.get("ok") else "failed",
+               "--title", a.title,
+               "--error", ("" if res.get("ok") else str(res.get("error") or res.get("stage") or "FAIL"))[:120]]
+        if a.day:
+            cmd += ["--day", a.day]
+        subprocess.run(cmd, timeout=120)
 
 if __name__ == "__main__":
     main()

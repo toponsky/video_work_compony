@@ -1,0 +1,24 @@
+{
+ "slug": "20261211-manju-3d",
+ "title": "穿越复仇·30秒漫剧样片 v4（3D 国漫 + 云 BGM + 后期运镜）",
+ "type": "manju",
+ "native_audio": false,
+ "note": "3D 国漫风格：1 张 3D 人物设定 + 3 组首尾端点帧；H3 长镜（5.667/12.75/11.333s）；云 BGM（MiniMax music-2.6）；VoxCPM 台词；后期 ffmpeg 运镜。",
+ "shots": [
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, high angle above a misty night cliff outside a palace wall, camera slowly drifting down, cold blue moonlight, distant lit palace roofs and one warm lantern far below, volumetric mist. A refined 3D-CG young Chinese noble girl in a torn white-and-pale-cyan hanfu stands at the very edge with her wrists bound behind her back, body arched backward as if just shoved; she twists her head up toward the camera, eyes wide with shock and defiance, hair and sleeves whipping; the next instant she is shoved off the edge and falls away from the cliff, face turning up toward the camera, eyes closing, hair and wide sleeves fanning upward as mist rushes past. No speech, no on-screen text.\noverall_soundscape: rushing wind, distant palace bell, fabric snapping, a low ominous drone.\nnon_diegetic_music: none.",
+   "seed": 20261231
+  },
+  {
+   "dur": 12.75,
+   "h3_prompt": "integrated_multimodal_description: One long continuous take, no cuts, inside a detailed 3D ancient boudoir in the morning: carved wooden bed with translucent gauze curtains, ornate bronze mirror and dressing table, sunlight through paper lattice, dust motes. The 3D-CG girl in the torn white-and-pale-cyan hanfu lies on her side on the bed, eyes closed, one hand hanging off the edge; then her eyes snap open, she pushes herself up, swings her legs off the bed, stands and walks three slow deliberate steps to the bronze mirror while the camera follows behind her shoulder; she presses one fingertip against the mirror surface, lifts her chin, and her lips curl into a cold thin smile, eyes half-lidded and sharp. Camera ends close on her reflection. No speech, no on-screen text.\noverall_soundscape: birdsong outside, silk rustle, bare feet on wooden floor, a soft bronze ring, her breathing steadying.\nnon_diegetic_music: none.",
+   "seed": 20261232
+  },
+  {
+   "dur": 11.333,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, no cuts, in a richly detailed 3D courtyard at dusk with red lacquered pillars and hanging red lanterns. The 3D-CG girl kneels on one knee in the center of the stone floor, a long sword point-down into the stone in front of her, both hands on the pommel, head bowed, hair veiling her face; she slowly lifts her head, rises to her full height, draws the sword up and holds it horizontally at her side, then turns her head to look straight into the camera, chin lifted, eyes burning cold and unforgiving, as a rising wind of pale-blue energy lifts her sleeves and hair and swirls dust and dry leaves around her boots. At 00:07.500 she says in a low, cold, restrained young female voice, almost a whisper (S1): <d>[Chinese] 这一世，我回来了。</d> Camera slowly pushes in and holds on her face. No on-screen text.\noverall_soundscape: wind through the courtyard, lanterns creaking, leaves scraping stone, a distant bell, then a low energy hum.\nnon_diegetic_music: none.",
+   "seed": 20261233
+  }
+ ]
+}

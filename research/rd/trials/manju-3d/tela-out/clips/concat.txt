@@ -1,0 +1,3 @@
+file '/Users/yimingliu/视频翻拍公司/research/rd/trials/manju-3d/tela-out/clips/t01.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/trials/manju-3d/tela-out/clips/t02.mp4'
+file '/Users/yimingliu/视频翻拍公司/research/rd/trials/manju-3d/tela-out/clips/t03.mp4'

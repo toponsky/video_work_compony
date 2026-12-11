@@ -1,0 +1,24 @@
+{
+ "slug": "20261211-manju-30s-v2",
+ "title": "穿越复仇·30秒漫剧样片 v2（长镜头版）",
+ "type": "manju",
+ "native_audio": false,
+ "note": "按 Owner 反馈重做：3 个长镜头（5.0 / 14.875 / 10.125s），复用 v1 首尾帧，不新增图片。",
+ "shots": [
+  {
+   "dur": 5.0,
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, steep top-down camera falling with the subject, slight orbit, speed-ramped: misty night cliff outside a palace wall, cold blue moonlight, distant lit roofs and one warm lantern above. the young heroine: 18-year-old Chinese noble girl, delicate pale face, a small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered hanfu with wide sleeves, cold determined eyes falls backward off the cliff, white-and-pale-cyan hanfu and sleeve ribbons whipping upward, one hand reaching toward the receding lantern; the camera falls with her and slowly orbits, mist streaming past. She turns face-up mid-air and closes her eyes. No speech, no on-screen text.\noverall_soundscape: rushing wind, distant palace bell, fabric snapping, a low ominous drone.\nnon_diegetic_music: none.",
+   "seed": 20261211
+  },
+  {
+   "dur": 14.875,
+   "h3_prompt": "integrated_multimodal_description: One long continuous take, no cuts, inside an ancient boudoir in the morning: carved wooden bed with layered gauze curtains, bronze mirror and dressing table, sunlight through paper lattice, dust motes. Camera starts low at the bed and slowly pushes in as the young heroine: 18-year-old Chinese noble girl, delicate pale face, a small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered hanfu with wide sleeves, cold determined eyes snaps her eyes open, sits bolt upright, one hand pressed to her chest, breathing hard; then she swings her legs off the bed, stands, and walks two slow steps to the bronze mirror while the camera follows and settles behind her shoulder; she touches her own cheek, meets her reflection's eyes, and her mouth curves into a slow cold smile, eyes half-lidded and sharp. Camera ends close on the mirror reflection of her smiling face. No speech, no on-screen text.\noverall_soundscape: birdsong outside, silk rustle, bare feet on wooden floor, a soft bronze ring, her breath steadying.\nnon_diegetic_music: none.",
+   "seed": 20261212
+  },
+  {
+   "dur": 10.125,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, no cuts, in a richly detailed courtyard with red lacquered pillars and hanging red lanterns at late afternoon. Camera orbits slowly around the young heroine: 18-year-old Chinese noble girl, delicate pale face, a small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered hanfu with wide sleeves, cold determined eyes as she raises her right palm; a ring of pale-blue glowing talisman runes coils around her fingers and condenses into a glowing sphere, cold light on her face, sleeves and lanterns lifted by the rising air. She thrusts the palm forward and a shockwave of pale-blue energy and scattered leaves bursts outward, lanterns swinging hard; a blurred gold-red figure in the background is knocked backward, only silhouette visible. Dust settles; she lowers her hand, lifts her chin and raises her eyes to the camera as it pushes into a close-up. At 00:08.000 she says in a low, cold, steady young female voice, almost a whisper (S1): <d>[Chinese] 这一世，我回来了。</d> Camera holds on her face. No on-screen text.\noverall_soundscape: rising energy hum, wind chimes rattling, concussive boom, debris scattering, lanterns creaking, then wind and her quiet breath.\nnon_diegetic_music: none.",
+   "seed": 20261213
+  }
+ ]
+}

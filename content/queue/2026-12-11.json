@@ -58,7 +58,7 @@
    "file": "content/output/20261209-c11-wafang-v2/final.mp4",
    "title": "我是来修瓦房的",
    "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "qc": "content/output/20261209-c11-wafang-v2/qc.json",
    "line": "搞笑",
@@ -70,7 +70,8 @@
     "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
     "qc": "content/output/20261209-c11-wafang-gpt/qc.json",
     "note": "池内搞笑二次备选（搞笑组签，fails=[]，16.54s）。仅在 slot3 主件损坏/截断时自动顶上。"
-   }
+   },
+   "published_at": "2026-12-11T13:06:07+00:00"
   },
   {
    "slot": 4,
