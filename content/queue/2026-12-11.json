@@ -79,12 +79,13 @@
    "file": "content/output/20261210-c-b2-charger/final.mp4",
    "title": "扫码充电宝",
    "desc": "她借了个充电宝，一看押金九十九，扫完发现是按分钟扣钱……本视频由 AI 生成。#搞笑 #日常 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "qc": "content/output/20261210-c-b2-charger/qc.json",
    "line": "搞笑",
    "conditional": true,
-   "note": "12-11 18:00 slot4：**MV 顺延，池内补位**（MV《还没到站》今晚不渲：03:02 重开后剩余时间不足 3.5–4h，且歌词闸因 whisper 在 90s 歌上死循环无法出可信结论；song.wav/spec/歌词闸留明早，已报开发部/CFO）。补位片 20261210-c-b2-charger：16.54s / 搞笑组 G5 2026-12-10T04:38:42 六项 / fails=[] / qc 新于成片。不空档、不重发旧 MV。｜05:20 生产班回填 ready"
+   "note": "12-11 18:00 slot4：**MV 顺延，池内补位**（MV《还没到站》今晚不渲：03:02 重开后剩余时间不足 3.5–4h，且歌词闸因 whisper 在 90s 歌上死循环无法出可信结论；song.wav/spec/歌词闸留明早，已报开发部/CFO）。补位片 20261210-c-b2-charger：16.54s / 搞笑组 G5 2026-12-10T04:38:42 六项 / fails=[] / qc 新于成片。不空档、不重发旧 MV。｜05:20 生产班回填 ready",
+   "published_at": "2026-12-11T18:01:01+00:00"
   },
   {
    "slot": 5,
@@ -92,7 +93,7 @@
    "file": "content/output/20261211-dance-rabbit-mei-v8/final.mp4",
    "title": "我扭得够妖娆吧",
    "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "qc": "content/output/20261211-dance-rabbit-mei-v8/qc.json",
    "spec": "content/2026-12-10/20261211-dance-rabbit-mei-v8.json",
@@ -105,7 +106,8 @@
     "desc": "夜广场烟花下，一只小白兔扭得比烟花还妖娆。本视频由 AI 生成。#AI动物 #搞笑 #烟花 #魔性舞蹈",
     "qc": "content/output/20261210-dance-rabbit-mei-b3/qc.json",
     "note": "池内跳舞顶位（跳舞组 2026-12-10T03:45:46 六项签，fails=[]，motion 4.7，14.375s）。仅在 slot5 的 final 存在且 qc 已签、但成片文件损坏/被截断时由 daily_publish 自动顶上；若 final 或 qc 根本没出（QC_MISSING），脚本 exit 8 告警，需人工从池顶取（不许静默空档）。"
-   }
+   },
+   "published_at": "2026-12-11T18:02:23+00:00"
   }
  ],
  "fallback_pool": {

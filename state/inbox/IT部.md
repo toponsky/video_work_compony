@@ -23,3 +23,11 @@ GPU 互斥闸（方案 A）上线：tela 与 ComfyUI 串行，先抢 state/gpu.l
 - 结论：**条目在发布当刻出现**（09:00 / 12:30 / 18:00）；**数字**（播放/点赞/完播）每天主要刷新三次：05:10（05:00 采完后）、21:30、21:50；12:00 和 15:30 的视频号补采**不写** company 表。
 - 证据：`scripts/collect_retry.py` 采完即跑 `sync_company.py`；21:30 经营汇报第一步也是 `sync_company.py`；`scripts/daily_publish.py` 发完立刻登记中台。
 - 下一步：要白天数字也跟上，我在 12:00/15:30 补采后各加一句 `sync_company`（几秒、无额外成本），你说一声。
+
+## 2026-12-11 18:45 · 18:00 档三平台补齐（IT 执行）
+
+- 事件：18:00 批次只发了视频号（`20261210-c-b2-charger` 18:01、`20261211-dance-rabbit-mei-v8` 18:02），抖音/小红书未发；18:40 `verify_platforms.py` 发出「三平台未齐」告警邮件。
+- 处理：18:42–18:44 用 `scripts/publish_platform.py` 补齐 2 片 × 抖音/小红书共 4 条，全部 `ok:true`（dy stage=verify；xhs found_in_manager=true）。中台 platforms 已回写 `["sph","douyin","xhs"]`，`verify_platforms.py --no-email` 输出 `ALL_OK 三平台齐`（当日 6 条全齐）。
+- 证据：`logs/publish-20261211-1840-threeplat-backfill.log`；`state/publish-ledger.json` 4 条 success；`state/publish-channels.log` 18:43:15 / 18:43:40 / 18:44:18 / 18:44:43 四条；ego 残留 space 0。
+- 根因：视频号由 08:30/12:30/18:00 三个定时任务跑 `daily_publish.py` 自动发；**抖音/小红书没有对应定时任务，靠人工事后补**，18:00 档漏了这一步。
+- 下一步（需 CFO/Owner 批）：把 dy+xhs 补发并入三批发布任务，或加一个批次后 20 分钟的兜底任务，否则每天仍可能漏。

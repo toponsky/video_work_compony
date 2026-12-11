@@ -95,6 +95,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-11T17:07:26"
+  },
+  "20261210-c-b2-charger|2026-12-11|douyin": {
+   "slug": "20261210-c-b2-charger",
+   "day": "2026-12-11",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T18:43:15"
+  },
+  "20261210-c-b2-charger|2026-12-11|xhs": {
+   "slug": "20261210-c-b2-charger",
+   "day": "2026-12-11",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T18:43:40"
+  },
+  "20261211-dance-rabbit-mei-v8|2026-12-11|douyin": {
+   "slug": "20261211-dance-rabbit-mei-v8",
+   "day": "2026-12-11",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T18:44:18"
+  },
+  "20261211-dance-rabbit-mei-v8|2026-12-11|xhs": {
+   "slug": "20261211-dance-rabbit-mei-v8",
+   "day": "2026-12-11",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-11T18:44:43"
   }
  }
 }
