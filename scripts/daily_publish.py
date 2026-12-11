@@ -400,7 +400,22 @@ def main():
             chosen = pr; break
         print(f"PREFLIGHT_FAIL {pr}: {r.stdout.strip()[:80]}", flush=True)
     if not chosen:
-        print("NO_LOGIN 所有 profile 均未登录"); return
+        print("NO_LOGIN 所有 profile 均未登录", flush=True)
+        # 2026-12-11：登录失效必须立刻告警（鸣总假期口径 D-20261211-09：登录失效也算叫醒条件）
+        try:
+            import subprocess as _sp
+            _sp.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                     "--level", "urgent",
+                     "--subject", "【视频翻拍公司】视频号登录失效，发布无法进行",
+                     "--body", (f"slot={a.slot} {item['slug']} 发布前 preflight 全部失败（NO_LOGIN / AUTH_FAIL）。\n"
+                                f"试过的 profile: {chain}\n"
+                                f"请扫码：https://channels.weixin.qq.com/platform\n"
+                                f"扫完回一句，我立刻重跑 slot={a.slot}")],
+                    timeout=120)
+            print("AUTH_ALERT_SENT", flush=True)
+        except Exception as e:
+            print("告警失败:", str(e)[:80], flush=True)
+        return
     cmd += ["--profile", chosen]
     print(f"USING_PROFILE {chosen}", flush=True)
     # 2026-12-11 修：--dry 绝不能写发布日志（旧代码先写后判，会把「上次发布」推进 → 触发 2h 间隔误判）
