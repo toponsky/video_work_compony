@@ -56,12 +56,14 @@ def main():
                 day_sum += float(r["spent_usd"])
         except Exception:
             pass
-    if day_sum > 0:
-        spent = round(day_sum, 4)
-    # 充值日：钱包变多时不能把当天花费抹成 0（D-20261210-04 偏差 1 的根因）
+    # 口径（2026-12-12 CFO 定）：**钱包差额为准**，逐次记账只做交叉核对。
+    # 旧逻辑在 day_sum>0 时用 cost.json 求和覆盖钱包差，导致 12-12 记成 $4.71（真实 $1.7778）。
     topup = round(w - last_w, 4) if last_w is not None and w > last_w + 0.005 else 0.0
-    if topup and spent is not None and spent < 0:
-        spent = day_sum if "day_sum" in dir() else spent
+    wallet_diff = round(last_w - w, 4) if last_w is not None else None
+    if wallet_diff is not None and wallet_diff >= -0.005:
+        spent = max(0.0, wallet_diff + topup)      # 充值日把充值额加回，避免把花费算成负数
+    elif day_sum > 0:
+        spent = day_sum                              # 没有可用快照时才退回逐次记账
     row_spent = spent if spent is not None and spent >= 0 else 0.0
     # CSV 一天一行（upsert）。旧版每次运行都追加一行，月度累计把当日花费重复累加（2026-12-10 修）。
     rows = []
@@ -72,30 +74,24 @@ def main():
     for r in rows:
         if r.get("date"):
             bydate[r["date"]] = r  # 同一天只保留最后一行，清掉旧版重复行
+    # 同一天重复跑（钱包没动）时不要用 0 覆盖已记录的花费
+    prev_today = bydate.get(today)
+    if (wallet_diff is not None and abs(wallet_diff) < 0.005 and prev_today
+            and float(prev_today.get("spent_usd") or 0) > 0):
+        row_spent = float(prev_today.get("spent_usd") or 0)
+        last_w_disp = prev_today.get("wallet_before") or ("" if last_w is None else f"{last_w:.6f}")
+    else:
+        last_w_disp = "" if last_w is None else f"{last_w:.6f}"
     bydate[today] = {"date": today,
-                     "wallet_before": "" if last_w is None else f"{last_w:.6f}",
+                     "wallet_before": last_w_disp,
                      "wallet_after": f"{w:.6f}", "spent_usd": f"{row_spent:.4f}", "topup_usd": f"{topup:.4f}"}
     rows = [bydate[d] for d in sorted(bydate)]
     with open(CSV, "w", encoding="utf-8", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=["date", "wallet_before", "wallet_after", "spent_usd", "topup_usd"])
         wr.writeheader(); wr.writerows(rows)
-    # 月度累计：以逐次记账 linseek-cost.json 为准（按 (at,images,spent) 去重），CSV 只做快照。
-    month_total = 0.0
-    if os.path.exists(cost_json):
-        try:
-            seen_k = set()
-            for r in json.load(open(cost_json, encoding="utf-8")):
-                if not str(r.get("at", "")).startswith(today[:7]):
-                    continue
-                k = (r.get("at"), r.get("images"), r.get("spent_usd"))
-                if k in seen_k:
-                    continue
-                seen_k.add(k)
-                month_total += float(r.get("spent_usd") or 0)
-        except Exception:
-            month_total = 0.0
-    if month_total <= 0:
-        month_total = row_spent
+    # 月度累计：口径与台账一致——按 CSV 的每日钱包差额求和（cost.json 仅交叉核对）。
+    month_total = sum(float(r.get("spent_usd") or 0) for r in rows
+                      if str(r.get("date", "")).startswith(today[:7]))
     if not a.quiet:
         print(f"LinSeek 余额 ${w:.2f}（阈值 ${LOW_USD}）")
         print(f"今日出图花费 ${row_spent:.4f}" + ("" if spent is not None else "（首次快照，无法算差）"))

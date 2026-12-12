@@ -83,3 +83,16 @@ python3 $P ask --file /tmp/prompt.txt --out /tmp/spec.json --max-tokens 16000
 - 核不到 → 写「**未核**」，不许用「应该是」「组里说」代替证据
 
 **代价说明**：12-11 一天内三次转述失真（hook 闸、新闻静音、comfy/tela 广播），根源都是「听别人说就转」。这条比事后认错重要。
+
+## 结论必须有出处（2026-12-12 CFO 加严，与 12-11「转述前先核原始文件」合并）
+
+**任何「X 通了 / X 没通 / X 已发 / X 没发」的结论，必须带三查之一：**
+1. **查调度侧**：`schedule_list` / `schedule.json` —— 谁在什么时候跑、跑没跑
+2. **查日志**：`state/publish-channels.log`、`logs/publish-all-*.log`、`logs/publish-*.log`
+3. **查字段**：中台 `platforms`、`qc.json` 的 `verdict` / `human_checked`
+
+**三查都没有 → 写「未核」，不许写结论。**
+
+**今日反例（12-12）**：
+- 12:00 我说「三平台自动化没通」→ 只查了 `scripts/` 有没有现成脚本，**没查调度侧**，实际 18:00 自动发了
+- 18:03 我说「要手动补三平台」→ **没核日志**就去准备，实际自动化已发完
