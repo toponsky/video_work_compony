@@ -56,7 +56,7 @@
    "file": "content/output/20261211-news-saving/final.mp4",
    "title": "爱尔兰家庭储蓄率 Q3 2026（19.6%）",
    "desc": "爱尔兰家庭储蓄率 Q3 2026 出炉：每 5 欧元可支配收入，家庭存下将近 1 欧元；储蓄率 19.6%。这是 12 月 11 日中央统计局公布的三季度初值。本视频由 AI 生成。#爱尔兰 #经济数据 #储蓄率 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "新闻",
    "conditional": true,
@@ -69,18 +69,20 @@
     "发布前 G4 fails=[] + 新闻组 G5 六项签核（human_checked 六项齐）+ qc.json 不旧于 final.mp4",
     "08:15 前 preflight_sph.py 必须 PASS"
    ],
-   "note": "12-12 08:30 slot1（与 slot2 同批；slot2 本班为空）。依据 demands/2026-12-11-tonight.md §三 #1 + §八；12-12 计划 #4 追加硬线：≤60s + 前 5 秒结论前置。时效：事件 12-11 11:00 → 12-12 08:30 为 21.5h ≤24h ✓。字幕/来源角标按 spec：片内出现事件日期（12-11）、来源条 CSO、男女交替同演播室、右下「AI 生成」、宋体描边字幕。改不出合规版 → 按 D-20261211-09 空档/报 CFO，不许拿过期新闻凑。；【01:01 生产班回填 ready】数字人版交付（f1b 首次 FAIL 背景米黄+幻觉，seed 20261213 重渲 1 次过，抽 0.5/3/6/9s 四帧验冷蓝无文字）；B 版 `v1/final-v2b.mp4` 留档未交付；时长 65.667s 经主管 D-20261211-09 豁免；交付说明 DELIVERY.md §三/§四 已记构成偏离与两句 ASR 差异。",
-   "qcheck": "fails=[] / 新闻组 G5 2026-12-12T01:00:35 六项齐 / qc 新于 final / 65.67s / −15.04 LUFS / 峰值 −3.3dB / asr_notes s2+s6 齐"
+   "note": "12-12 08:30 slot1（与 slot2 同批；slot2 本班为空）。依据 demands/2026-12-11-tonight.md §三 #1 + §八；12-12 计划 #4 追加硬线：≤60s + 前 5 秒结论前置。时效：事件 12-11 11:00 → 12-12 08:30 为 21.5h ≤24h ✓。字幕/来源角标按 spec：片内出现事件日期（12-11）、来源条 CSO、男女交替同演播室、右下「AI 生成」、宋体描边字幕。改不出合规版 → 按 D-20261211-09 空档/报 CFO，不许拿过期新闻凑。；【01:01 生产班回填 ready】数字人版交付（f1b 首次 FAIL 背景米黄+幻觉，seed 20261213 重渲 1 次过，抽 0.5/3/6/9s 四帧验冷蓝无文字）；B 版 `v1/final-v2b.mp4` 留档未交付；时长 65.667s 经主管 D-20261211-09 豁免；交付说明 DELIVERY.md §三/§四 已记构成偏离与两句 ASR 差异。｜08:30 已发（API 直发，clipKey=15074867540994428067，/videos/74.mp4）",
+   "qcheck": "fails=[] / 新闻组 G5 2026-12-12T01:00:35 六项齐 / qc 新于 final / 65.67s / −15.04 LUFS / 峰值 −3.3dB / asr_notes s2+s6 齐",
+   "published_at": "2026-12-12T08:31:22+00:00"
   },
   {
    "slug": "20261212-c15-parcel",
    "file": "content/output/20261212-c15-parcel/final.mp4",
    "title": "我妈寄了一箱土",
    "desc": "",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "slot": 2,
-   "note": "05:20 CFO 补位：跳 slot2（原定生活真相，昨夜 insight-knife 未过闸无人可替），用池内已签搞笑片顶上｜05:35 CFO 更正标题为 spec 原名《我妈寄了一箱土》"
+   "note": "05:20 CFO 补位：跳 slot2（原定生活真相，昨夜 insight-knife 未过闸无人可替），用池内已签搞笑片顶上｜05:35 CFO 更正标题为 spec 原名《我妈寄了一箱土》｜08:30 已发（API 直发，clipKey=15074868176389999814，/videos/75.mp4）",
+   "published_at": "2026-12-12T08:32:50+00:00"
   },
   {
    "slot": 3,
