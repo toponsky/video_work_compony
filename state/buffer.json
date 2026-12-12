@@ -1,34 +1,14 @@
 {
- "scanned_at": "2026-12-12T05:14:01",
+ "scanned_at": "2026-12-12T05:15:40",
  "approved_total": 27,
- "buffer_items": 3,
+ "buffer_items": 1,
  "backup_items": 1,
  "items": [
-  {
-   "slug": "20261210-dance-rabbit-mei-b3",
-   "duration": 14.38,
-   "signed_by": "跳舞组",
-   "signed_at": "2026-12-10T03:45:46",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
   {
    "slug": "20261209-dance-rabbit-mei-v6b",
    "duration": 14.38,
    "signed_by": "Owner",
    "signed_at": "2026-12-09T09:09:55",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261212-c15-parcel",
-   "duration": 16.33,
-   "signed_by": "搞笑组",
-   "signed_at": "2026-12-12T03:51:19",
    "published": false,
    "final": [
     "final.mp4"
