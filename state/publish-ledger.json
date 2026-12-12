@@ -127,6 +127,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-11T18:44:43"
+  },
+  "20261211-news-saving|2026-12-12|douyin": {
+   "slug": "20261211-news-saving",
+   "day": "2026-12-12",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T08:34:56"
+  },
+  "20261211-news-saving|2026-12-12|xhs": {
+   "slug": "20261211-news-saving",
+   "day": "2026-12-12",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T08:35:24"
+  },
+  "20261212-c15-parcel|2026-12-12|douyin": {
+   "slug": "20261212-c15-parcel",
+   "day": "2026-12-12",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T08:35:56"
+  },
+  "20261212-c15-parcel|2026-12-12|xhs": {
+   "slug": "20261212-c15-parcel",
+   "day": "2026-12-12",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T08:36:16"
   }
  }
 }

@@ -65,6 +65,51 @@ def register_pi(day, platform, item, published_at):
 MIN_GAP_H = float(os.environ.get("MIN_PUBLISH_GAP_H", "2"))
 
 
+def fanout_platforms(item, q):
+    """视频号发成功后自动补抖音+小红书（2026-12-12 CFO 要求：三平台是一个动作）。
+    单平台失败不影响其它；失败各自走 alert.py 飞书告警。"""
+    if os.environ.get("PUBLISH_FANOUT", "1") != "1":
+        print("FANOUT_SKIP 环境变量关闭", flush=True); return
+    day = q.get("day") or datetime.date.today().isoformat()
+    # 去重：台账里已成功的平台直接跳过（同 slug+day+platform 只发一次）
+    led = {}
+    try:
+        led = json.load(open(os.path.join(ROOT, "state", "publish-ledger.json"), encoding="utf-8")).get("items", {})
+    except Exception:
+        pass
+    pmap = {"dy": "douyin", "xhs": "xhs"}
+    for plat in ("dy", "xhs"):
+        if led.get(f"{item['slug']}|{day}|{pmap[plat]}", {}).get("status") == "success":
+            print(f"FANOUT_SKIP_DUP {plat} {item['slug']}", flush=True)
+            continue
+        cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_platform.py"), plat,
+               "--file", os.path.join(ROOT, item["file"]), "--title", item["title"],
+               "--desc", item.get("desc", ""), "--slug", item["slug"], "--day", day]
+        print(f"FANOUT {plat} {item['slug']}", flush=True)
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+            out = (r.stdout or "") + (r.stderr or "")
+        except Exception as e:
+            out = f"EXCEPTION {e}"
+        ok = '"ok": true' in out or '"found_in_manager": true' in out
+        print(("FANOUT_OK " if ok else "FANOUT_FAIL ") + f"{plat} {item['slug']}", flush=True)
+        if not ok:
+            print(out[-500:], flush=True)
+            try:
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                                "--level", "urgent",
+                                "--title", f"{plat} 发布失败（三平台齐发）",
+                                "--body", f"{item['slug']} 在 {plat} 失败：\n{out[-400:]}"], timeout=90)
+            except Exception as e:
+                print("ALERT_FAIL", str(e)[:80], flush=True)
+        # 每次发布后清理 ego space，防累积
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--close"],
+                           capture_output=True, text=True, timeout=180)
+        except Exception:
+            pass
+
+
 def mv_stopped(root):
     """MV 线停线硬闸（2026-12-05 Owner 定，next-plan 第 2 条）。
 
@@ -223,8 +268,9 @@ def precheck(qpath):
         print("WARN_SLOT4 队列里有 slot 4；2026-12-09 起 slot4 = MV，18:00 发（旧文案「21:00 档已取消」已作废）")
     print("PRECHECK_OK")
 
-def last_publish_utc(root):
-    """读 state/publish-channels.log 里最近一条发布时刻（UTC）。"""
+def last_publish_utc(root, channels=None):
+    """读 state/publish-channels.log 里最近一条发布时刻（UTC）。
+    channels 给定时只算这些渠道（跨平台不该互相卡 2 小时间隔）。"""
     p = os.path.join(root, "state", "publish-channels.log")
     if not os.path.exists(p):
         return None
@@ -239,6 +285,9 @@ def last_publish_utc(root):
             continue
         if t.tzinfo is None:
             t = t.replace(tzinfo=datetime.timezone.utc)
+        ch = parts[2] if len(parts) > 2 else ""
+        if channels and ch not in channels:
+            continue
         if last is None or t > last:
             last = t
     return last
@@ -305,7 +354,7 @@ def main():
     # 11-30 三条在 134 秒内发完（12:22:17 / 12:23:19 / 12:24:29），等于同一波流量切成三份：
     # 播放 1,054 / 679 / 562，合计 2,295 ≈ 前一天两条之和 2,251。这条验收连挂 4 天，不再靠人排班。
     if not a.force:
-        lp = last_publish_utc(ROOT)
+        lp = last_publish_utc(ROOT, ("api", "ui"))   # 只看视频号自己的发布
         if lp:
             gap = (datetime.datetime.now(datetime.timezone.utc) - lp).total_seconds() / 3600.0
             if gap < MIN_GAP_H:
@@ -379,6 +428,7 @@ def main():
                     print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库，已试 sync_versions 仍缺）", flush=True)
                     sys.exit(6)
                 print("FIELDS_OK", item["slug"])
+                fanout_platforms(item, q)
                 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
                                capture_output=True, text=True, timeout=180)
                 return
@@ -450,6 +500,7 @@ def main():
             print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库）", flush=True)
             sys.exit(6)
         print("FIELDS_OK", item["slug"])
+        fanout_platforms(item, q)
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
                        capture_output=True, text=True, timeout=180)
     else:

@@ -1,4 +1,4 @@
-version: 2026-12-11T08:56
+version: 2026-12-12T09:44
 updated_by: CFO
 lines:
   搞笑:
@@ -8,6 +8,7 @@ lines:
     status: active
     cadence: daily
     note: 每天 1 条，先做一个月再评估（鸣总 2026-12-11）；完播 0.7% 继续盯但不停线
+    mv_missing_ok: 缺档可接受，但不许放水降闸；缺档当天报 CFO
   生活真相:
     status: active
     cadence: daily_max_1
@@ -22,6 +23,16 @@ lines:
     status: active
     cadence: daily_max_1
     note: 鸣总 2026-12-10 22:50：新闻进 08:30 正式档（原为样片不排期）
+  3D漫剧:
+    status: active
+    cadence: weekly_max_1
+    owner: R&D（试产）
+    scope: 只做对白/情绪/群像驱动题材（宅斗/宫斗/虐恋/权谋）；**禁动作戏**（H3+Kling 均做不到）
+    card_window: 仅 09:00 前 / 17:00 后；09:00–17:00 归日更加产
+    acceptance: 1080×1920 / 单集 85–95s / motion 按对白线 ≥1.0（不按动作线）/ 跨镜同脸同装 / 2 个音乐卡点
+      / 单集现金 ≤$1.5
+    review: 先做 1 集（12-15 前）；鸣总看片后再定是否续排
+    note: 鸣总 2026-12-12 09:40 批 A 案立项（限对白/情绪/群像）
 production:
   windows_start: '23:30'
   gpu: fifo
@@ -113,10 +124,10 @@ daily_mix:
     '3': 搞笑
     '4': MV
     '5': 跳舞
-mv_hook_audit:  # D-20261212-04 ②（CFO 2026-12-12 08:20 批）
-  before: '2026-12-15 前：鸣总抽听 MV hook（人耳）'
+mv_hook_audit:
+  before: 2026-12-15 前：鸣总抽听 MV hook（人耳）
   after: '2026-12-15 后：改用 ASR 转写作机器判据——ASR 全对 = 可听清；qc.json 记 asr_verified: true/false'
-  rule: 'manual_listen 不许留空当 PASS；空 = 无效签，不得发片'
+  rule: manual_listen 不许留空当 PASS；空 = 无效签，不得发片
 assets_replacement:
   mode: lazy
   rule: 不批量重生成；某个资产**第一次被用到时**，用 gpt-image-2.6-sunburst 重出，旧图移到 assets/_legacy/，新图顶替
