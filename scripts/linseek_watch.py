@@ -58,6 +58,10 @@ def main():
             pass
     if day_sum > 0:
         spent = round(day_sum, 4)
+    # 充值日：钱包变多时不能把当天花费抹成 0（D-20261210-04 偏差 1 的根因）
+    topup = round(w - last_w, 4) if last_w is not None and w > last_w + 0.005 else 0.0
+    if topup and spent is not None and spent < 0:
+        spent = day_sum if "day_sum" in dir() else spent
     row_spent = spent if spent is not None and spent >= 0 else 0.0
     # CSV 一天一行（upsert）。旧版每次运行都追加一行，月度累计把当日花费重复累加（2026-12-10 修）。
     rows = []
@@ -70,10 +74,10 @@ def main():
             bydate[r["date"]] = r  # 同一天只保留最后一行，清掉旧版重复行
     bydate[today] = {"date": today,
                      "wallet_before": "" if last_w is None else f"{last_w:.6f}",
-                     "wallet_after": f"{w:.6f}", "spent_usd": f"{row_spent:.4f}"}
+                     "wallet_after": f"{w:.6f}", "spent_usd": f"{row_spent:.4f}", "topup_usd": f"{topup:.4f}"}
     rows = [bydate[d] for d in sorted(bydate)]
     with open(CSV, "w", encoding="utf-8", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=["date", "wallet_before", "wallet_after", "spent_usd"])
+        wr = csv.DictWriter(f, fieldnames=["date", "wallet_before", "wallet_after", "spent_usd", "topup_usd"])
         wr.writeheader(); wr.writerows(rows)
     # 月度累计：以逐次记账 linseek-cost.json 为准（按 (at,images,spent) 去重），CSV 只做快照。
     month_total = 0.0

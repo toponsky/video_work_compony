@@ -10,10 +10,10 @@
  "cta_line": "",
  "last_shot_type": "揭底",
  "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
- "evidence_on_screen_s": 0.0,
+ "evidence_on_screen_s": null,
  "evidence_plan": "证据＝锈刀（橙褐色锈斑、刃口发乌）vs 亮刀（银亮）并排同框。为避免 240px 辨识度不足，**证据镜放镜1**（两把刀并排举到胸前、占画面中心），首帧即同框 → `evidence_on_screen_s` 计划 0.0s；镜2 再回到水槽/台面解释「泡着过夜」的场景（立 flag 后置、旁白承接）。执行会话回执写**实测**秒数（成片里两把刀同框且可辨的第一帧时刻）。",
  "source_structure": "需求单 demands/2026-12-12-insight-spec.md（v1 菜刀版）。三节拍：镜1＝刀泡水槽（立 flag）+ 锈刀 vs 亮刀同框（证据，≤4s 上屏）；镜2＝两把并排举到胸前（破功，锈斑特写）；镜3＝擦干挂上磁性刀条、锈刀留台面（收尾+转给谁）。",
- "note": "《生活里的小真相》· 《菜刀用完别泡水》15.5s（spec 5.0/5.0/5.5）/ 3 镜。证据 ≤4s：**证据镜提到第 1 镜**——两把刀并排举到胸前、首帧即同框（旧设计放水槽镜会牺牲 240px 辨识度，改序后证据从 0.0s 起且更大）人物用已入库 `assets/characters/insight-host-b.png`（普通/素颜/家居服），3 张静帧都以它为 `--ref` 锁脸；图片：3 张 LinSeek（$0.0444×3，今晚 CFO 批的 13 张额度内含本条 3 张）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。道具：锈刀 + 亮刀两把，全片数量不变；镜3 两把都在画面（亮刀上墙、锈刀在台面）。",
+ "note": "《生活里的小真相》· 《菜刀用完别泡水》15.5s（spec 5.0/5.0/5.5）/ 3 镜。证据 ≤4s：**证据镜提到第 1 镜**——两把刀并排举到胸前、首帧即同框（旧设计放水槽镜会牺牲 240px 辨识度，改序后证据从 0.0s 起且更大）人物用已入库 `assets/characters/insight-host-b.png`（普通/素颜/家居服），3 张静帧都以它为 `--ref` 锁脸；图片：3 张 LinSeek（$0.0444×3，今晚 CFO 批的 13 张额度内含本条 3 张）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。道具：锈刀 + 亮刀两把，全片数量不变；镜3 两把都在画面（亮刀上墙、锈刀在台面）。 ｜ 2026-12-12 08:22 该片三次 FAIL 留档，从未实测「证据上屏秒数」→ 按 CFO 令置 null（0=实测在第0秒，null=未测）",
  "asset_status": "PENDING-2026-12-11 20:xx：3 张静帧由生活真相组出（LinSeek，--ref insight-host-b），G0 待签",
  "stills_plan": [
   {
