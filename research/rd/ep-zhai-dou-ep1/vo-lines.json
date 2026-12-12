@@ -1,0 +1,14 @@
+[
+ {"shot":1,"speaker":"S1","text":"又是这一天。","offset":1.2},
+ {"shot":2,"speaker":"S1","text":"上一世，我就是喝了那碗汤。","offset":1.0},
+ {"shot":3,"speaker":"S2","text":"昭儿，寿宴上，母亲敬你一碗醒神汤。","offset":2.0},
+ {"shot":4,"speaker":"S2","text":"趁热喝了，别让宾客看笑话。","offset":1.0},
+ {"shot":5,"speaker":"S1","text":"母亲这碗汤，熬了三年了吧？","offset":2.2},
+ {"shot":6,"speaker":"S2","text":"你胡说什么？","offset":1.2},
+ {"shot":7,"speaker":"S3","text":"小姐，银针……黑了！","offset":1.0},
+ {"shot":9,"speaker":"S1","text":"毒在汤里，账在库里——钥匙在您手里，母亲还想说什么？","offset":1.2},
+ {"shot":9,"speaker":"S1","text":"掌家的钥匙，从今日起，归我。","offset":4.6},
+ {"shot":10,"speaker":"S2","text":"你、你敢！","offset":1.0},
+ {"shot":11,"speaker":"S1","text":"谁还想喝这碗汤？","offset":2.6},
+ {"shot":12,"speaker":"S1","text":"账本还没烧完。","offset":4.0}
+]

@@ -1,0 +1,69 @@
+{
+ "slug": "20261212-ep-zhai-dou-ep1",
+ "title": "宅斗 · 第一集《这一世，我不喝那碗药》",
+ "type": "manju",
+ "native_audio": false,
+ "note": "A 案首批：对白驱动、无动作戏；12 对白镜；台词 12 句；打脸 S9 一镜内完成；钩子 S12 单独特写。",
+ "shots": [
+  {
+   "dur": 8.5,
+   "h3_prompt": "",
+   "seed": 20261601
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "",
+   "seed": 20261602
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide high angle over a 3D courtyard birthday banquet at dusk, red lanterns, guests at long tables. the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery sits on the raised seat; the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu sits below, eyes lowered. The stepmother rises and lifts a small covered porcelain bowl of soup toward the heroine, smiling thinly, and says in a warm, false, sweet voice (S2): <d>[Chinese] 昭儿，寿宴上，母亲敬你一碗醒神汤。</d> Guests watch. No on-screen text.\noverall_soundscape: banquet murmur, silk rustle, a soft ceramic lid ring, distant music.\nnon_diegetic_music: none.",
+   "seed": 20261603
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium close shot: the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery leans over the table and pushes the soup bowl toward the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu, smiling; her smile tightens, eyes going cold as she says softly (S2): <d>[Chinese] 趁热喝了，别让宾客看笑话。</d> The heroine does not move. Camera holds. No on-screen text.\noverall_soundscape: banquet murmur, porcelain scrape, silk rustle.\nnon_diegetic_music: none.",
+   "seed": 20261604
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium close shot: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu looks down at the steaming soup bowl on the table, calm; then she lifts her eyes slowly to the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery and says quietly (S1): <d>[Chinese] 母亲这碗汤，熬了三年了吧？</d> Camera holds on her eyes. No on-screen text.\noverall_soundscape: banquet murmur fading, steam hiss, a distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261605
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up of the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery's face: her false smile disappears, eyes widening with alarm, then settling into cold fury as she snaps (S2): <d>[Chinese] 你胡说什么？</d> Camera holds. No on-screen text.\noverall_soundscape: a sharp intake of breath, banquet murmur dying.\nnon_diegetic_music: none.",
+   "seed": 20261606
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close shot on the soup bowl: the maid's hands slide a silver needle into the soup; the needle is lifted out, its tip blackened, the hands trembling as she whispers (S3): <d>[Chinese] 小姐，银针……黑了！</d> Camera holds. No on-screen text.\noverall_soundscape: a hush, a thin metallic ring, a gasp.\nnon_diegetic_music: none.",
+   "seed": 20261607
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide shot of the 3D banquet: guests rise in shock, hands over mouths; the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery freezes on the raised seat, her hand gripping the table edge. No speech, no on-screen text.\noverall_soundscape: chairs scraping, gasps, a dropped cup rolling.\nnon_diegetic_music: none.",
+   "seed": 20261608
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium wide shot in the banquet: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu rises with the blackened silver needle in one hand and says quietly (S1): <d>[Chinese] 毒在汤里，账在库里——钥匙在您手里，母亲还想说什么？</d> She reaches to the table, lifts the household key ring and holds it up into the lantern light: <d>[Chinese] 掌家的钥匙，从今日起，归我。</d> the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery's hand clenches empty at her side; guests watch, silent. Camera holds on the hero. No on-screen text.\noverall_soundscape: ringing key ring, a hush, silk rustle, distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261609
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up of the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery's furious face: her hand jerks up, gold pins trembling, then she staggers back a step, mouth open, humiliated, as she chokes out (S2): <d>[Chinese] 你、你敢！</d> Camera holds. No on-screen text.\noverall_soundscape: a sharp breath, jewelry clinking, a hush.\nnon_diegetic_music: none.",
+   "seed": 20261610
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu stands in the banquet hall with the key ring in her hand, guests bowing or looking down; she turns her head slowly across them and says quietly (S1): <d>[Chinese] 谁还想喝这碗汤？</d> No one meets her eyes. Camera holds. No on-screen text.\noverall_soundscape: silence, a chair creak, wind in the lanterns.\nnon_diegetic_music: none.",
+   "seed": 20261611
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, extreme close-up of the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu's face lit by red lantern light, the banquet blurred behind her. Her expression settles into a cold, still stare into the camera, and she says in a low, quiet voice (S1): <d>[Chinese] 账本还没烧完。</d> Camera holds, slowly pushing in. No on-screen text.\noverall_soundscape: a hush, a single distant bell, a lantern flame guttering.\nnon_diegetic_music: none.",
+   "seed": 20261612
+  }
+ ]
+}
