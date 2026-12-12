@@ -1,0 +1,75 @@
+{
+ "slug": "20261212-c15-parcel",
+ "title": "我妈寄了一箱土",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "取件变开箱",
+ "hook_line": "取件码多少？",
+ "reveal_line": "我妈寄了一箱土",
+ "end_hook": "我妈寄了一箱土",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "超大纸箱（半人高，胶带十字封口）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "箱子里装满黑土，她伸手抓了一把"
+ },
+ "note": "她以为收到的是文件，结果掀开是一箱老家寄来的土。｜2026-12-12 03:12 D2：结构同 D1（2 镜长镜 8.0+7.1），全新卡+新景，动作全身体尺度（搬箱、蹲下、掀盖），不写看快递单小字。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "男：取件码多少？／女：三二八。／男：喏，这个。／女：我买的文件哪有这么大？",
+   "action": "女走进驿站，男从柜台后绕出，走向货架间费力搬出一个超大纸箱，放在女面前地上；女看到箱子，后退小半步，疑惑地看男。",
+   "camera": "中全景锁定机位，两人全身在画内，箱子入画后也在画内。",
+   "compose": {
+    "scene": "assets/scenes/comedy-parcel-D2.png",
+    "char": "assets/characters/comedy-courier-D2-front.png",
+    "prop": "assets/characters/comedy-officewoman-D2-front.png",
+    "prompt": "Wide medium shot, locked camera, old residential community parcel station, floor-to-ceiling shelves, tiled floor, an electric scooter at the door, an old computer on the counter; a male courier stands behind the counter and a female customer stands in front of the counter, both full body, looking at each other; the oversized cardboard box is not yet visible, placed near the shelf; natural daylight, flat composition, realistic style, no readable text, no logos",
+    "neg": "close-up, insert shot, macro, cut, close up of hands, readable text, watermark, third person, animal, brand logo"
+   },
+   "end_prompt": "Same locked camera and wide medium shot, the male courier has placed the oversized cardboard box on the floor in front of the female customer, box has cross tape; the female customer has taken a small step back, looking puzzled; the male courier stands upright wiping sweat; the box is between them, label illegible; full body, no readable text, no logos",
+   "h3_prompt": "At 00:00.500 (S1): <d>[Chinese] 取件码多少？</d> At 00:01.800 (S2): <d>[Chinese] 三二八。</d> At 00:03.200 (S1): <d>[Chinese] 喏，这个。</d> At 00:05.500 (S2): <d>[Chinese] 我买的文件哪有这么大？</d> single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot; the male courier walks around the counter, goes to the shelf, lifts the oversized cardboard box, at 4.5 seconds the box enters the frame, he places it on the floor in front of the female customer; the female leans back; wide medium shot, both full body, physical actions; no readable text",
+   "seed": 20261212,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "女：我看看是什么。／女：土？／男：真是土啊。／女：我妈寄了一箱土。",
+   "action": "女弯腰试搬箱子，搬不动放下；男后退一步；女蹲下掀开纸箱盖，露出整箱黑土，身体后仰愣住；男走近一步探头看；女抬头看男。",
+   "camera": "中全景锁定机位，两人全身在画内，箱子在两人之间。",
+   "compose": {
+    "scene": "assets/scenes/comedy-parcel-D2.png",
+    "char": "assets/characters/comedy-courier-D2-front.png",
+    "prop": "assets/characters/comedy-officewoman-D2-front.png",
+    "prompt": "Wide medium shot, locked camera, same parcel station, the male courier stands upright beside the box, the female customer bends over with both hands on the box; the oversized cardboard box is half person height, cross tape, label illegible; tiled floor, floor-to-ceiling shelves; no readable text, no logos",
+    "neg": "close-up, insert shot, macro, cut, close up of hands, readable text, watermark, third person, animal, brand logo"
+   },
+   "end_prompt": "Same locked camera and wide medium shot, the female customer is squatting on the floor, the cardboard box lid is open, inside is full of black soil; the male courier stands beside looking down; the female looks up shocked; full body, no readable text, no logos",
+   "h3_prompt": "At 00:00.500 (S2): <d>[Chinese] 我看看是什么。</d> At 00:02.000 (S2): <d>[Chinese] 土？</d> At 00:03.500 (S1): <d>[Chinese] 真是土啊。</d> At 00:05.000 (S2): <d>[Chinese] 我妈寄了一箱土。</d> single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot; the female customer tries to lift the box, fails, puts it down; the male courier steps back; the female squats down and opens the box lid, revealing black soil; the male steps closer and peers in; physical actions; wide medium shot; no readable text",
+   "seed": 20261213,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky comedic tension, light percussion, cartoon trombone, bouncy",
+  "bgm_stop": true,
+  "punchline_at": 13.6,
+  "punchline_text": "我妈寄了一箱土",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

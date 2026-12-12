@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-11T16:37:23",
- "approved_total": 24,
- "buffer_items": 4,
+ "scanned_at": "2026-12-12T05:14:01",
+ "approved_total": 27,
+ "buffer_items": 3,
  "backup_items": 1,
  "items": [
   {
@@ -25,20 +25,10 @@
    ]
   },
   {
-   "slug": "20261211-news-naturalisation",
-   "duration": 69.9,
-   "signed_by": "新闻组",
-   "signed_at": "2026-12-11T11:28:09",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261209-c11-wafang-gpt",
-   "duration": 16.54,
+   "slug": "20261212-c15-parcel",
+   "duration": 16.33,
    "signed_by": "搞笑组",
-   "signed_at": "2026-12-09T20:15:15",
+   "signed_at": "2026-12-12T03:51:19",
    "published": false,
    "final": [
     "final.mp4"

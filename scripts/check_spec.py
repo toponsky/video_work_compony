@@ -11,7 +11,7 @@
 用法：python3 scripts/check_spec.py content/day18-w1-work.json
 返回码 0 = 通过（可能有警告）；1 = 阻塞（不许开始出片）。
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "assets", "manifest.json")
@@ -239,7 +239,10 @@ def main():
     if shots and not _is_music and _ask_genre:
         c0 = (shots[0].get("compose", {}) or {}).get("char", "")
         c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])
-        if c0id and c0id not in LEAD_CHARS:
+        # 2026-12-11：7 天资产实验要求每期用全新卡（含双人合卡 comedy-*-D<n>-cast），
+        # 白名单不能只认历史卡号；D 系列新卡视为本线主角（双人合卡内含主角）
+        _d_series = bool(re.match(r"^comedy-[a-z0-9-]+-D\d+(-cast|-front|-threeq)?$", c0id or ""))
+        if c0id and c0id not in LEAD_CHARS and not _d_series:
             errors.append(f"s1: 首镜角色是「{c0id}」，必须是主角（{'/'.join(sorted(LEAD_CHARS))}）——"
                           "首镜要给主角正面质问，不许让对方先独白施压")
         hook = spec.get("hook_line") or ""

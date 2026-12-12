@@ -4,7 +4,7 @@
  "platform": "sph",
  "built_at": "2026-12-11T22:30:00+00:00",
  "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
- "note": "12-12 队列骨架（2026-12-11 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径 + 12-12 计划筛选）。依据：demands/2026-12-11-tonight.md（CFO 20:00 定档）§三/§八、state/next-plan.md「2026-12-12 计划」（22:05）、reviews/2026-12-11-review.md（22:05）。① 今日（12-11）队列 5/5 全部 published（08:32:19 / 08:33:37 / 13:06:07 / 18:01:01 / 18:02:23）→ **无 status=backup/ready 的结转条目，结转候选 = 0**；队列内两条嵌套 backup 与 fallback_pool 六条逐条实查 QC，仅 20261209-c11-wafang-gpt 四项全过，已接 slot3.backup。② **本班按 12-12 计划筛选，不自动照发**：slot5 跳舞 **判停不进主档**（12-11 计划 #5 判据触发：3 秒四连降 47.2→44.4→40.6→38.9；next-plan #2 明令「12-12 队列无 dance 主档」+ 报鸣总）；slot2 生活真相 **说教型 slug 不得进队列**（next-plan #3：12-12 起只发反转/故事型，否则停 1 天）→ 08:30 本班只剩 slot1、18:00 本班只剩 slot4。③ 三条进队条目均为**待产 pending**（23:30 生产班出片后回填 ready，只补条目不整文件重写，坑库 H4），且都带硬条件：news spec G2 FAIL 15 项 + 65.667s>60s 硬线；c14 spec G2 FAIL 1 项 + 2 镜 vs 3 镜指令冲突待裁定；MV 歌词闸 0.65<0.70 未过。**条件不解除不得出片/不得发布**。④ 发布闸门由 scripts/daily_publish.py 硬拦：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → exit 8 拒发；本队列不因「骨架已写」而放松。⑤ 08:15 前 preflight_sph.py 必须 PASS（12-11 AUTH_FAIL 300342 连续第 2 天）。⑥ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。",
+ "note": "12-12 队列骨架（2026-12-11 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径 + 12-12 计划筛选）。依据：demands/2026-12-11-tonight.md（CFO 20:00 定档）§三/§八、state/next-plan.md「2026-12-12 计划」（22:05）、reviews/2026-12-11-review.md（22:05）。① 今日（12-11）队列 5/5 全部 published（08:32:19 / 08:33:37 / 13:06:07 / 18:01:01 / 18:02:23）→ **无 status=backup/ready 的结转条目，结转候选 = 0**；队列内两条嵌套 backup 与 fallback_pool 六条逐条实查 QC，仅 20261209-c11-wafang-gpt 四项全过，已接 slot3.backup。② **本班按 12-12 计划筛选，不自动照发**：slot5 跳舞 **判停不进主档**（12-11 计划 #5 判据触发：3 秒四连降 47.2→44.4→40.6→38.9；next-plan #2 明令「12-12 队列无 dance 主档」+ 报鸣总）；slot2 生活真相 **说教型 slug 不得进队列**（next-plan #3：12-12 起只发反转/故事型，否则停 1 天）→ 08:30 本班只剩 slot1、18:00 本班只剩 slot4。③ 三条进队条目均为**待产 pending**（23:30 生产班出片后回填 ready，只补条目不整文件重写，坑库 H4），且都带硬条件：news spec G2 FAIL 15 项 + 65.667s>60s 硬线；c14 spec G2 FAIL 1 项 + 2 镜 vs 3 镜指令冲突待裁定；MV 歌词闸 0.65<0.70 未过。**条件不解除不得出片/不得发布**。④ 发布闸门由 scripts/daily_publish.py 硬拦：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → exit 8 拒发；本队列不因「骨架已写」而放松。⑤ 08:15 前 preflight_sph.py 必须 PASS（12-11 AUTH_FAIL 300342 连续第 2 天）。⑥ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。 ⑦【23:50 生产班增补】slot4 MV 撤（D-20261211-10：hook_sim 0.667<0.80、B 案仅限 ≤6 字、manual_listen 自述机器核、所称 CFO 17:15 例外查无原文；MV 组 12 字批文改 14 字引用记明日例会），改池内 c11-wafang-gpt 顶位（D-20261211-11；c-b2-charger 已于 12-11 18:01 发布不可复用）。其余槽位不变。",
  "schedule": {
   "08:30": [
    1
@@ -56,7 +56,7 @@
    "file": "content/output/20261211-news-saving/final.mp4",
    "title": "爱尔兰家庭储蓄率 Q3 2026（19.6%）",
    "desc": "爱尔兰家庭储蓄率 Q3 2026 出炉：每 5 欧元可支配收入，家庭存下将近 1 欧元；储蓄率 19.6%。这是 12 月 11 日中央统计局公布的三季度初值。本视频由 AI 生成。#爱尔兰 #经济数据 #储蓄率 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "新闻",
    "conditional": true,
@@ -69,7 +69,18 @@
     "发布前 G4 fails=[] + 新闻组 G5 六项签核（human_checked 六项齐）+ qc.json 不旧于 final.mp4",
     "08:15 前 preflight_sph.py 必须 PASS"
    ],
-   "note": "12-12 08:30 slot1（与 slot2 同批；slot2 本班为空）。依据 demands/2026-12-11-tonight.md §三 #1 + §八；12-12 计划 #4 追加硬线：≤60s + 前 5 秒结论前置。时效：事件 12-11 11:00 → 12-12 08:30 为 21.5h ≤24h ✓。字幕/来源角标按 spec：片内出现事件日期（12-11）、来源条 CSO、男女交替同演播室、右下「AI 生成」、宋体描边字幕。改不出合规版 → 按 D-20261211-09 空档/报 CFO，不许拿过期新闻凑。"
+   "note": "12-12 08:30 slot1（与 slot2 同批；slot2 本班为空）。依据 demands/2026-12-11-tonight.md §三 #1 + §八；12-12 计划 #4 追加硬线：≤60s + 前 5 秒结论前置。时效：事件 12-11 11:00 → 12-12 08:30 为 21.5h ≤24h ✓。字幕/来源角标按 spec：片内出现事件日期（12-11）、来源条 CSO、男女交替同演播室、右下「AI 生成」、宋体描边字幕。改不出合规版 → 按 D-20261211-09 空档/报 CFO，不许拿过期新闻凑。；【01:01 生产班回填 ready】数字人版交付（f1b 首次 FAIL 背景米黄+幻觉，seed 20261213 重渲 1 次过，抽 0.5/3/6/9s 四帧验冷蓝无文字）；B 版 `v1/final-v2b.mp4` 留档未交付；时长 65.667s 经主管 D-20261211-09 豁免；交付说明 DELIVERY.md §三/§四 已记构成偏离与两句 ASR 差异。",
+   "qcheck": "fails=[] / 新闻组 G5 2026-12-12T01:00:35 六项齐 / qc 新于 final / 65.67s / −15.04 LUFS / 峰值 −3.3dB / asr_notes s2+s6 齐"
+  },
+  {
+   "slug": "20261212-c15-parcel",
+   "file": "content/output/20261212-c15-parcel/final.mp4",
+   "title": "快递到了",
+   "desc": "",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 2,
+   "note": "05:20 CFO 补位：跳 slot2（原定生活真相，昨夜 insight-knife 未过闸无人可替），用池内已签搞笑片顶上"
   },
   {
    "slot": 3,
@@ -77,7 +88,7 @@
    "file": "content/output/20261212-c14-shop/final.mp4",
    "title": "这瓶是明年的",
    "desc": "她来退过期的酱油，老板拿起瓶身一看：这瓶是明年的。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "搞笑",
    "conditional": true,
@@ -90,7 +101,7 @@
     "口播逐镜 ≥0.45，不许 --no-asr",
     "发布前 G4 fails=[] + 搞笑组 G5 六项签核 + qc.json 不旧于 final.mp4"
    ],
-   "note": "12-12 12:30 slot3。依据 demands §三 #3（D1《这瓶是明年的》，7 天新资产实验第 1 条）+ 12-12 计划 #5（复刻农村反转模板）。G0：静帧 s01/s01_end/s02/s02_end 已出（20:07–20:10，LinSeek），still_gate 已签（.feet-checked 20:10）。punch 块齐（BGM 笑点硬断 + 1s 定格 + 真人哄堂大笑）。兜底：已接池内 20261209-c11-wafang-gpt（搞笑组 2026-12-09T20:15:15 六项 / fails=[] / qc 新于成片）——主件出不来/坏片时由发布班按 demand §四 改指池顶并报 CFO，不许空档、不许拿未签核片子顶。",
+   "note": "12-12 12:30 slot3。依据 demands §三 #3（D1《这瓶是明年的》，7 天新资产实验第 1 条）+ 12-12 计划 #5（复刻农村反转模板）。G0：静帧 s01/s01_end/s02/s02_end 已出（20:07–20:10，LinSeek），still_gate 已签（.feet-checked 20:10）。punch 块齐（BGM 笑点硬断 + 1s 定格 + 真人哄堂大笑）。兜底：已接池内 20261209-c11-wafang-gpt（搞笑组 2026-12-09T20:15:15 六项 / fails=[] / qc 新于成片）——主件出不来/坏片时由发布班按 demand §四 改指池顶并报 CFO，不许空档、不许拿未签核片子顶。；【02:45 生产班回填 ready】第 1 版 motion 0.9 FAIL 已留档 final-v2b.mp4；本版镜2 改身体位移动作层重渲，motion 1.1 过闸，16.33s（15.1+1.0 定格）；punch 块按 spec（BGM 12.50s 硬断 + 1s 定格 + 笑声）。",
    "backup": {
     "slug": "20261209-c11-wafang-gpt",
     "file": "content/output/20261209-c11-wafang-gpt/final.mp4",
@@ -98,27 +109,32 @@
     "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
     "qc": "content/output/20261209-c11-wafang-gpt/qc.json",
     "note": "池内搞笑顶位（搞笑组 2026-12-09T20:15:15 六项签，fails=[]，16.54s，qc 新于成片）。仅在 slot3 主件缺失/损坏/失败时按 demand §四 人工改指；启用前报 CFO。"
-   }
+   },
+   "qcheck": "fails=[] / motion 1.1≥1.0 / E4 两镜无镜内切点 / ASR 0.88、0.76 / 峰值 −1.5dB / −15.08 LUFS / qc(02:38) 新于 final(02:26) / human_checked 搞笑组 2026-12-12T02:38:01 六项齐"
   },
   {
    "slot": 4,
-   "slug": "20261211-mv-daozhan",
-   "file": "content/output/20261211-mv-daozhan/final.mp4",
-   "title": "还没到站",
-   "desc": "一首关于「还没到站」的歌：错过一班地铁，拖着行李箱穿过新的闸口，工牌换过几次名字。还没到站，先别下车。本视频由 AI 生成。#AI音乐 #MV #原创歌曲 #AI生成",
-   "status": "pending",
+   "slug": "20261209-c11-wafang-gpt",
+   "file": "content/output/20261209-c11-wafang-gpt/final.mp4",
+   "title": "我是来修瓦房的（GPT 版）",
+   "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
+   "status": "ready",
    "platform": "sph",
-   "line": "MV",
-   "conditional": true,
-   "spec": "content/2026-12-10/20261211-mv-daozhan.json",
-   "qc": "content/output/20261211-mv-daozhan/qc.json",
-   "conditions": [
-    "歌词闸现 FAIL：qc-lyrics.json pass_rate 0.65 <0.70（hook_sim 1.0）→ 不许降闸；按交接单 §1 换 seed 重出母带过 ≥0.70（最多 3 次），或按 D-20261211-01b B 案人工听审（仅覆盖 hook 闸，pass_rate 仍须 ≥0.70）后才许上卡渲 10 段",
-    "10 镜平均镜长 8.5s ≥8；逐镜对歌词；同一张脸（抽帧 22 格）；motion ≥1.0",
-    "音乐闸 --no-asr 仅限 MV；90.0s±0.6 / 1080×1920；字幕整片一次烧；左下「AI 生成」常驻",
-    "发布前 G4 fails=[] + MV组 G5 六项签核 + qc.json 不旧于 final.mp4"
-   ],
-   "note": "12-12 18:00 slot4（与 slot5 同批；slot5 本班为空）。依据 鸣总 D-20261211-02 #3「MV 继续每天一条，先做一个月再评估」+ demands §三 #4。G2：check_spec PASS（10 镜/90.0s，1 警告无 reveal_line）。12-11 因剩余时间不足 + 歌词闸 whisper 不可用未渲、18:00 由池内 charger 顶替；母带 song.wav 90s 已在（07:48）、12 张首帧已过 G0。兜底：无池内 MV → 18:00 前报 CFO 决定（不重发旧 MV、不静默空档）。"
+   "line": "搞笑",
+   "qc": "content/output/20261209-c11-wafang-gpt/qc.json",
+   "qcheck": "fails=[] / human_checked 搞笑组 2026-12-09T20:15:15 六项齐 / qc 新于 final / 16.54s",
+   "replaces": "20261211-mv-daozhan",
+   "note": "MV 撤（hook 闸证据不齐，未降闸，D-20261211-10），slot4 由池内 c11-wafang-gpt 顶位（D-20261211-11；原定的 c-b2-charger 已于 12-11 18:01 发布，不可复用）。23:50 生产班补条，不改其他槽。发布前 daily_publish.py 逐条过 qc 硬闸。"
+  },
+  {
+   "slug": "20261210-dance-rabbit-mei-b3",
+   "file": "content/output/20261210-dance-rabbit-mei-b3/final.mp4",
+   "title": "我扭得够妖娆吧",
+   "desc": "",
+   "status": "ready",
+   "platform": "sph",
+   "slot": 5,
+   "note": "05:20 CFO 补位：跳 slot5（昨夜无跳舞 v9），用池内已签跳舞 b3 顶上"
   }
  ],
  "fallback_pool": {
@@ -196,6 +212,10 @@
   ]
  },
  "blocked": [
+  {
+   "slug": "20261211-mv-daozhan",
+   "reason": "MV 今晚不渲：hook 闸证据不齐（hook_sim 0.667<0.80；D-20261211-01b B 案仅限 ≤6 字钩子，本曲钩子 14 字；manual_listen 证据自述为 ASR+波形非人耳；所称 CFO 17:15 例外在 decisions 查无记录）→ 主管裁定 D-20261211-10 不予例外、不降闸。素材全留档，明晚重做（钩子 ≤12 字 + 真人听审署名留痕 + pass_rate ≥0.70 有余量）。"
+  },
   {
    "slug": "20261212-insight-knife",
    "reason": "内容结构被复盘否决：说教型（12-12 计划 #3 明令「说教型 slug 不得进队列」，12-12 起生活真相只发反转/故事型，否则停 1 天）。spec check_spec PASS（3 警告）也不进；需改反转写法、重过 G2/G0 后重新提交。"
