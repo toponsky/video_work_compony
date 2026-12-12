@@ -982,3 +982,24 @@ next: 明早值班经理按本交班 6 条执行；07:45 例会过 5 项待办�
 - 执行会话 20:00 那次再核取消（无改动即免）；**23:25 报「开卡前核三样」**，23:30 按 `state/night-shift-plan-2026-12-12.md` 跑。
 - P1/P2 正式 spec：协调员核 `check_spec` PASS 后才给清关令；**骨架不渲**。
 - v10 spec 只在 12-13 目录（12-11 目录那份是 v9）——路径口径已确认。
+
+### 2026-12-12 20:05 · 20:00 巡检（夜班前）
+
+- **12-13 队列定版变更（CFO 20:12 / `D-20261212-14`）**：**slot4 = `20261212-insight-ricepot`**（ready 16:17:19）；b3/v6b 不用（撞 slot5 同日两条跳舞）、fridge 不用（backup-only/曾被质疑）。`state/queue-plan-2026-12-13.md` 已由主管重写定版；队列待 22:30 建（slot1 空 / slot2 kettle / slot3 c16-REDO / slot4 ricepot / slot5 v10）。
+- **12-12 发布收官**：18:00 批 **c11-wafang-gpt 18:01 API + dy/xhs success**、**v9 18:03 API + dy/xhs success** → **三平台齐（当天 5 条全发：08:31/08:32/12:31/18:01/18:03）**。
+- **视频号登录**：14:40/15:40/15:58 曾 AUTH_FAIL 300342（已投飞书/取新码）；**20:03 实跑 `preflight_sph.py` = OK「视频号已登录」** → 12-13 08:30 发布无登录阻塞（发布班 08:00 仍需再 preflight 一次）。
+- **P1 `20261213-c17-proof`**：`check_spec` FAIL 6 项 ASSET_MISSING（图未出，正常）；但发现**设计错误**：s1/s2 `prop` 与 `char` 同为 `comedy-applicant-D4-front.png`（应为窗口办事员第二人卡）→ 已令搞笑组 **00:30 出图前改正 + asset 先落地 + check_spec 0 阻塞才交单**。
+- **P2 `20261213-insight-egg`**：`check_spec` **PASS（3 镜，3 警告）**，00:30 后出 3 图、01:55 上卡。
+- **池（20:03 时点）**：3 条 + backup 1（ricepot 待队列落档后转入 slot4）。
+- **卡**：`gpu.lock` 无持有 / nvidia 0% / ComfyUI 0/0 → 空卡待命；今晚 23:30 按 `night-shift-plan-2026-12-12.md` 开卡。
+- 执行会话约定：20:00 再核取消（无变动）；**23:25 报「开卡前核三样」**；02:20 报「c16-REDO + P1 + P2 装配状态 + 各闸结果」。
+
+### 2026-12-12 22:30 · 建队列班交班（12-13 队列已落盘）
+
+- **文件**：`content/queue/2026-12-13.json`（22:33 落盘；顶层 `platform=sph`，3 条 items，schedule `{08:30:[], 12:30:[3], 18:00:[4,5]}`）。
+- **进队 3 条**：slot3 `20261212-c16-hukou`(-REDO，今晚 23:55 渲，pending)｜slot4 `20261212-insight-ricepot`（**已签核可发**，pending/gate=ready）｜slot5 `20261213-dance-rabbit-mei-v10`（今晚 23:30 渲，pending；backup=`20261210-dance-rabbit-mei-b3`，四查全过）。
+- **空槽 2 个**：slot1 新闻空档（`D-20261212-10`）；**slot2 空 = kettle 被拦**：`20261213-insight-kettle` 的 `qc.json` 缺 `human_checked`——15:03:39 的 G5 签核被 16:17 那次无 `--sign` 的 `strict_qc` 整跑覆盖，`daily_publish._qc_gate` 实测 `QC_UNSIGNED / exit 8`。**本班不放行**；报告 `state/empty-slots/20261213-slot2-kettle-blocked.md`。另：生活真相 `daily_max_1` + reviews §五 / next-plan 12-13 计划 #2 的双发冲突 → 全天只留 ricepot 1 条，kettle 即使补签也只能替换不能并列。
+- **QC 4 项查（本班口径：qc.json 存在 / fails=[] / human_checked / qc 新于成片）**：ricepot 全过（sha256 与 `qc_assembly` 一致）｜b3 / v6b / fridge 全过但按线级不接主档｜kettle 缺签核｜旧 c16 无 qc.json（作废 artifact）→ 不候。
+- **今晚 23:30 班不需要为本条做额外动作**：仍按 `state/night-shift-plan-2026-12-12.md` 渲 v10 + D3-REDO；出片后写 `qc.json` + 组 G5 六项，再把队列对应条目 status 改 ready（只补条目不重写，H4）。**不要替生活真相组给 kettle 补签**。
+- **发布班（08:00/12:00/17:45）**：08:30 无机检可发条目（slot1/slot2 空）；若要保档，CFO 一句话把 ricepot 放 slot2、slot4 空（与 12-13 计划 #2 ① 同向）。preflight 每批前 15 分钟必留痕（12-12 留痕 0 条）。
+- **22:30 precheck 实测**：`OK slot3 / OK slot4 / BROKEN slot5（今晚才出片，正常）/ → 备用 b3`，exit=7（预期，非故障）。
