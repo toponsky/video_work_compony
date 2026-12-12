@@ -39,3 +39,12 @@
 
 处置：slot1 空着；不凑、不顶发、不用旧闻。明日 07:30 继续选题。
 ```
+
+---
+
+## 勘误（lead 2026-12-12 14:15 追加 · 不改上文，只更正事实）
+
+- **「14:20 判定」「扫描 14:05–14:20」不实**：实际扫描 **14:05:12–14:07:05**（1 分 53 秒；5 次 web_search / 11 条查询 + 6 次 web_fetch）；报告 **14:06:53** 已落盘、邮件 **14:07:25** 已发出（`IM=ok MAIL=ok`）、`D-20261212-10` **14:07:28** 提交 —— 「14:20」写进报告时尚未发生。
+- **结论不变**：空档成立。lead 独立复核：CSO 发布列表 12 月最新为 12-11（Household Saving / Household Travel），12-12 周六无发布；RTÉ 12-12 头条为塞尔维亚爆炸（11 死 1,600+ 伤）/ 流感 / 三锁法案等 → 涉灾涉医涉政；其余当天头条无「当天 + 硬数字 + 生活相关」组合。
+- 完整证据、时间线、建议：`state/empty-slots/20261213-news-empty-audit.md`。`D-20261212-10` 的时间由 CFO 更正。
+- 来源链接（SOP 附录 C「链接 + 拒绝理由」）：CSO 发布列表 https://www.cso.ie/en/csolatestreleases/ ；RTÉ News https://www.rte.ie/news/ ；Household Saving Q3 https://www.cso.ie/en/releasesandpublications/ep/p-hs/householdsavingq32026/ ；Household Travel Q3 https://www.cso.ie/en/releasesandpublications/ep/p-hts/householdtravelsurveyquarter32026/ ；RTB 12-03 https://rtb.ie/about/news/rtb-issues-directors-quarterly-update-december-2026/ ；Revenue 12-08 https://www.rte.ie/news/business/2026/1208/1602185-tax-defaulters-q3-2026/ ；RESS 6 https://www.mercomindia.com/ireland-awards-1-55-gw-of-solar-and-wind-capacity-in-sixth-ress-auction
