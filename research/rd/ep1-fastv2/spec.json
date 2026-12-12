@@ -1,0 +1,69 @@
+{
+ "slug": "20261212-ep1-fastv2",
+ "title": "穿越复仇·90s 快节奏试片 v2（12 短镜）",
+ "type": "manju",
+ "native_audio": false,
+ "note": "试片；12 短镜 8×8.5s+4×5.667s=90.67s；8 镜复用昨晚端点帧，6 镜新出 12 张；动作段走 b) 后期。",
+ "shots": [
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: Single continuous take, high crane shot above a misty night cliff, camera slowly tilting down and drifting forward, cold blue moonlight, palace roofs far below. the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves stands at the very edge, wrists bound behind her back; the guard ZHAO WU: 30-year-old Chinese guard, tall and broad, scarred cheek, black lamellar armor over dark red under-robe, shaved temples stands half a step behind her and raises one arm, then shoves her off the edge. She falls away from the cliff, arms pulled back, hair and wide sleeves fanning upward; the camera tilts down and follows her fall while the guard stays small at the ledge looking down. Wide framing, figures about thirty percent of frame height. No speech, no on-screen text.\noverall_soundscape: rushing wind, distant palace bell, armor creak, a low ominous drone.\nnon_diegetic_music: none.",
+   "seed": 20261501
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close falling shot through mist at night, camera falling with her, cold blue moonlight. the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu falls face-up toward camera, eyes closing, hair and wide sleeves streaming upward, mist rushing past; the camera drifts closer to her face as her eyes shut. No speech, no on-screen text.\noverall_soundscape: rushing wind, a distant bell, fabric snapping.\nnon_diegetic_music: none.",
+   "seed": 20261502
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, low bedside angle inside a 3D boudoir in the morning, camera slowly pushing in, gauze curtains, warm light through paper lattice. the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves lies on her side, eyes closed; the maid A LUAN: 17-year-old Chinese maid, round face, simple bun, pale blue cotton blouse with a grey apron kneels holding a medicine bowl; the heroine's eyes snap open, she sits bolt upright and grabs the maid's wrist, staring at her; the maid recoils, the bowl tilting. Wide framing, figures about thirty percent of frame height. No speech, no on-screen text.\noverall_soundscape: birdsong outside, silk rustle, a small ceramic clink, sharp breaths.\nnon_diegetic_music: none.",
+   "seed": 20261503
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot in a 3D boudoir in the morning. the maid A LUAN: 17-year-old maid, round face, simple bun, pale blue cotton blouse with grey apron kneels by the bed offering a medicine bowl; the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu lies on her side, then her eyes snap open and she seizes the maid's wrist, sitting up sharply; the maid recoils, the bowl tilts and medicine spills. No speech, no on-screen text.\noverall_soundscape: birdsong, silk rustle, ceramic clink, a sharp gasp.\nnon_diegetic_music: none.",
+   "seed": 20261504
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close side shot at an ornate 3D bronze mirror in a boudoir in the morning. the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu stands before it with her eyes closed, one hand on the dressing table; she opens her eyes and meets her own reflection, her lips curling into a cold thin smile, eyes half-lidded and sharp. Camera slowly pushes in on her reflection. No speech, no on-screen text.\noverall_soundscape: birdsong, a soft bronze ring, her steady breathing.\nnon_diegetic_music: none.",
+   "seed": 20261505
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, high wide angle over a 3D courtyard banquet at dusk, camera slowly panning across the tables, red lanterns, bronze wine vessels, blurred guests and servants. the villainess PEI YU: 24-year-old Chinese noblewoman, cold regal face, phoenix eyes, high ornate bun with gold pins, luxurious gold-and-crimson 3D hanfu with embroidered phoenix patterns sits on the raised seat at the far end; the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves stands alone among the tables, small in frame. The villainess suddenly smashes a wine cup on the table and raises her arm; servants flinch, every guest turns toward the heroine, who does not move. Wide framing, heroine about twenty-five percent of frame height. No speech, no on-screen text.\noverall_soundscape: banquet murmur, a sharp ceramic smash, wine splashing, silk rustle, a distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261506
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot in a 3D courtyard banquet at dusk. the villainess PEI YU: 24-year-old noblewoman, cold regal face, phoenix eyes, high ornate bun with gold pins, luxurious gold-and-crimson 3D hanfu with phoenix patterns sits on the raised seat, raises a bronze wine cup and smiles coldly toward the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu who stands small among the tables; the villainess suddenly smashes the cup down, wine and shards flying, guests flinching. No speech, no on-screen text.\noverall_soundscape: banquet murmur, a sharp ceramic smash, wine splashing, gasps.\nnon_diegetic_music: none.",
+   "seed": 20261507
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, side over-the-shoulder angle on a long 3D veranda at dusk, camera drifting laterally, red pillars and hanging lanterns, garden beyond. the villainess PEI YU: 24-year-old Chinese noblewoman, cold regal face, phoenix eyes, high ornate bun with gold pins, luxurious gold-and-crimson 3D hanfu with embroidered phoenix patterns steps close to the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves and jabs a finger toward her face; the maid A LUAN: 17-year-old Chinese maid, round face, simple bun, pale blue cotton blouse with a grey apron waits behind the heroine, hands clasped. The heroine suddenly seizes the villainess' pointing wrist and twists it; the villainess' face contorts, her arm bends, the maid covers her mouth. Wide framing, figures about thirty percent of frame height. No speech, no on-screen text.\noverall_soundscape: wind chimes, silk swish, a sharp gasp, footsteps on wet stone.\nnon_diegetic_music: none.",
+   "seed": 20261508
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium close two-shot on a 3D veranda at dusk, red pillars and lanterns. the villainess PEI YU: 24-year-old noblewoman, cold regal face, phoenix eyes, high ornate bun with gold pins, luxurious gold-and-crimson 3D hanfu with phoenix patterns jabs a finger toward the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu's face; the heroine catches the pointing wrist and twists it, the villainess' face contorting, her arm bent. Camera holds. No speech, no on-screen text.\noverall_soundscape: wind chimes, silk swish, a sharp gasp.\nnon_diegetic_music: none.",
+   "seed": 20261509
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, low ground-level angle in a 3D night courtyard, camera shaking slightly then pushing in, red lanterns, flying leaves. the guard ZHAO WU: 30-year-old Chinese guard, tall and broad, scarred cheek, black lamellar armor over dark red under-robe, shaved temples lunges with a curved blade raised; the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves twists sideways and thrusts her palm forward, a shockwave of pale-blue energy bursts outward and the guard is thrown backward off his feet, his blade spinning away; other guards stumble, dust and leaves swirl, lanterns swing. Wide framing, figures about thirty-five percent of frame height. No speech, no on-screen text.\noverall_soundscape: blade whistle, concussive boom, armor clatter, debris scattering, ringing silence.\nnon_diegetic_music: none.",
+   "seed": 20261510
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, in a 3D night courtyard from behind the heroine, camera slowly pushing in and then orbiting to her front as she turns: the heroine SHEN ZHAO: 18-year-old Chinese noble girl as refined 3D CG character, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu with wide sleeves stands alone in the center facing away, torn hanfu and hair lifted by wind, a long sword point-down in her hand, blurred guards and guests at the edges of the frame, red lanterns glowing. She turns to face the camera, chin lifted, eyes burning cold, the sword horizontal at her side, pale-blue energy flickering along the blade. At 00:09.500 she says in a low, cold, restrained young female voice, almost a whisper (S1): <d>[Chinese] 这一世，我回来了。</d> Camera holds on her face. No on-screen text.\noverall_soundscape: wind through the courtyard, lantern creak, distant bell, a low energy hum.\nnon_diegetic_music: none.",
+   "seed": 20261511
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up in a 3D night courtyard: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, torn white-and-pale-cyan layered silk hanfu stands with her back half to camera, then turns her head and shoulders to face the lens, chin lifted, eyes burning cold, pale-blue energy flickering; blurred guards and guests beyond, red lanterns. At 00:04.000 she says in a low, cold, restrained young female voice, almost a whisper (S1): <d>[Chinese] 这一世，我回来了。</d> Camera holds on her face. No on-screen text.\noverall_soundscape: night wind, lantern creak, a distant bell, a low energy hum.\nnon_diegetic_music: none.",
+   "seed": 20261512
+  }
+ ]
+}
