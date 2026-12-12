@@ -1,0 +1,75 @@
+{
+ "slug": "20261212-c16-hukou",
+ "title": "它也是家里一口人",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "给狗上户口？",
+ "hook_line": "同志，能给俺家狗上个户口不？",
+ "reveal_line": "它也是家里一口人",
+ "end_hook": "它也是家里一口人",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "皱巴巴的表格（A4，红头，字不可读）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "表格上「姓名」一栏他填了狗的名字"
+ },
+ "note": "老汉把狗当家人，登记表上姓名栏填了狗名，末句强调人狗同权。｜2026-12-12 12:15 D3：结构同 D2（2 镜长镜 8.0+7.1），全新卡+新景，动作全身体尺度。｜2026-12-12 13:10 按 motion 0.51 FAIL 改镜2 动作层：她起身绕桌四步、把表格拍在桌面、退一步抱臂；老汉后退半步摊手。台词/镜数/时长/首尾帧/punch 未动。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "男：同志，能给俺家狗上个户口不？／女：狗？上什么户口。",
+   "action": "老汉拎着红塑料袋走进村委会，把袋子放脚边，从怀里掏出皱巴巴表格递到桌上；女主任坐在桌后抬头看。",
+   "camera": "中全景锁定机位，两人全身在画内，同机位；无切无特写。",
+   "compose": {
+    "scene": "assets/scenes/comedy-village-committee-D3.png",
+    "char": "assets/characters/comedy-committee-woman-D3-front.png",
+    "prop": "assets/characters/comedy-oldfarmer-D3-front.png",
+    "prompt": "Medium long shot, locked camera, no cuts. A village committee office with concrete floor, white wall, glass window, unreadable notices on wall. A 46-year-old woman with short hair, red armband, dark blue tracksuit, black cloth shoes sits behind a long wooden desk. An old farmer, 58, wearing old Mao suit and cloth shoes, stands in front of desk holding a red plastic bag containing a wine bottle, the bag on the floor. He has not yet taken out the form. On the desk: red ink pad and a pen. Natural window light from left, both full body in frame, camera at mid-close distance. The farmer faces the woman, his hands empty, the crumpled A4 form not yet visible. The woman looks up at him. No readable text, no close-ups, no insert shot, no macro shot, no third person, no animal.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
+   },
+   "end_prompt": "Same medium long shot, locked camera, no cuts. The old farmer has taken out a crumpled A4 form with red header and unreadable text, and placed it on the desk in front of the woman. His hand is still on the form as he slides it toward her. The red plastic bag remains on the floor. The woman leans slightly forward, one hand reaching toward the form, her eyes on the farmer. The form is visible on the desk, but the text is unreadable. Both full body in frame, facing each other. Natural light, same composition, same angle. No close-ups, no insert shot, no macro shot, no cuts, no readable text, no watermark, no third person, no animal.",
+   "h3_prompt": "Scene: Village committee office, medium long shot, locked camera, both full body in frame. Action: At start, old farmer walks in from right frame carrying red plastic bag, puts bag down, then at 00:04.500 he pulls out a crumpled A4 form from his inner pocket and places it on the desk, sliding it toward the woman. The woman remains seated, watches him. Dialogue: At 00:00.500 (S2): <d>[Chinese] 同志，能给俺家狗上个户口不？</d> (S2=old farmer). At 00:05.300 (S1): <d>[Chinese] 狗？上什么户口。</d> (S1=young woman behind the counter, dry and flat). single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot.",
+   "seed": 12345680,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "女：姓名？ 男：来福……它也是家里一口人。",
+   "action": "女主任拿过表格放在面前，低头扫一眼，抬头问姓名；老汉挠挠头，答狗名并补一句。",
+   "camera": "中全景锁定机位，两人全身在画内，同机位；无切无特写。",
+   "compose": {
+    "scene": "assets/scenes/comedy-village-committee-D3.png",
+    "char": "assets/characters/comedy-committee-woman-D3-front.png",
+    "prop": "assets/characters/comedy-oldfarmer-D3-front.png",
+    "prompt": "Same medium long shot, locked camera, no cuts. The woman now holds the crumpled A4 form, looking down at it briefly (but not reading any readable text, just glancing). The old farmer stands in same position, his red plastic bag on floor. The desk still has red ink pad and pen. Both full body in frame, same angle and composition as shot 1. The form is held by the woman, its red header and unreadable text visible but not readable. No close-ups, no insert shot, no macro shot, no cuts, no readable text, no watermark, no third person, no animal.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
+   },
+   "end_prompt": "Same medium long shot, locked camera, no cuts. The woman still holds the form, looking at the farmer with a puzzled expression, one eyebrow raised. The farmer has one hand scratching his head, looking earnest, his lips parted as he finishes his line. The form is still in the woman's hand, unreadable. The red plastic bag on floor. Both full body in frame, same composition. No close-ups, no insert shot, no macro shot, no cuts, no readable text, no watermark, no third person, no animal.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium long shot, both people fully in frame from head to feet, no cuts, no close-ups, no insert shot, no macro shot — Village committee office: white walls, a long dark wooden desk across the frame, tiled floor, a window with green trees outside, a notice board with unreadable papers, a red ink pad box on the desk. The woman — 46-year-old Chinese village women's committee officer, short hair, dark blue tracksuit with a red armband, black cloth shoes — starts seated behind the desk holding the crumpled A4 form in both hands. The man — 58-year-old Chinese villager in an old grey Mao-style jacket, black cloth shoes — stands in front of the desk with a red plastic bag hanging from one hand. At 00:00.300 the woman STANDS UP, WALKS four steps around the end of the desk, comes to the front, SLAPS the crumpled form down on the desk top in front of him, then steps back one pace and folds her arms, eyes on his face. At 00:01.500 the woman asks, chin up, looking at him (S1): <d>[Chinese] 姓名？</d> At 00:04.500 the man TAKES HALF A STEP BACK, spreads both hands out to his sides palms up, and answers, eyes on her face (S2): <d>[Chinese] 来福……它也是家里一口人。</d> Both bodies keep crossing the frame; the camera never moves and never cuts. No on-screen text, no subtitles, no third person, no animal.\noverall_soundscape: village office ambience, chair legs scraping, four footsteps on tile, a paper slapped on the desk, a faint ceiling fan.\nnon_diegetic_music: none.",
+   "seed": 87654321,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "upbeat playful chinese folk comedy, whimsical, light percussion",
+  "bgm_stop": true,
+  "punchline_at": 13.5,
+  "punchline_text": "它也是家里一口人",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

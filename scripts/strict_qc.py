@@ -51,6 +51,20 @@ def motion(path):
     return float(m.group(1)) if m else None
 
 
+ECHO_MARKS = ("请用简体中文输出", "以下是普通话的句子", "以下是普通话", "请用简体中文")
+NEUTRAL_PROMPT = "以下是普通话简体中文字幕。"
+
+
+def _is_prompt_echo(txt):
+    """whisper 在长静音开头的切片上会回显 initial_prompt（2026-12-12 取证）。
+    判据：文本非空、且几乎整段是提示词子串。"""
+    t = (txt or "").strip()
+    if not t:
+        return False
+    hits = sum(t.count(m) for m in ECHO_MARKS)
+    return hits >= 2 or (hits >= 1 and len(t) < 60)
+
+
 def asr(path, start=None, dur=None, tag="_qc"):
     """转写整片，或只转写 [start, start+dur] 这一段（逐镜对台词用）。
 
@@ -65,6 +79,16 @@ def asr(path, start=None, dur=None, tag="_qc"):
     if dur is not None:
         cmd += ["-t", f"{float(dur):.3f}"]
     sh(cmd + ["-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
+    # 主管 2026-12-12 13:56 追认（D-20261212-08）测量层修复 ①：切片先剪掉头尾静音再送 whisper。
+    # 回声幻觉的触发条件是「切片开头有较长的非语音环境声」，剪静音即可根治大部分。
+    # 只改送进 ASR 的音频，不改 0.45 阈值、不改判据。
+    wav_trim = wav.replace(".wav", "_trim.wav")
+    sh(["ffmpeg", "-v", "error", "-y", "-i", wav,
+        "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
+               "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse",
+        wav_trim])
+    if os.path.exists(wav_trim) and os.path.getsize(wav_trim) > 8000:
+        wav = wav_trim
     outdir = "/tmp/_qc_asr"
     os.makedirs(outdir, exist_ok=True)
     # 2026-12-09 主管批准：whisper 偶尔把中文转成繁体（i-fridge 镜2/3、chopping 镜2 都中过），
@@ -72,6 +96,22 @@ def asr(path, start=None, dur=None, tag="_qc"):
     # 给简体偏好，只改 ASR 输出字符集，不改 0.45 阈值、不改判据。
     sh(["whisper", wav, "--model", "small", "--language", "zh",
         "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
+        "--output_format", "txt", "--output_dir", outdir])
+    p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
+    txt = open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
+    return txt
+
+
+def asr_retry(path, tag, first):
+    """兜底（测量层修复 ②，主管 2026-12-12 13:56 追认（D-20261212-08）)：首转是提示词回声时，用中性提示重转一次取较优。
+    不静默：调用方必须打印 ASR_RETRY 并在 qc.json 留痕。"""
+    outdir = "/tmp/_qc_asr_retry"
+    os.makedirs(outdir, exist_ok=True)
+    wav = f"/tmp/_qc_{tag}_trim.wav"
+    if not os.path.exists(wav):
+        wav = f"/tmp/_qc_{tag}.wav"
+    sh(["whisper", wav, "--model", "small", "--language", "zh",
+        "--initial_prompt", NEUTRAL_PROMPT,
         "--output_format", "txt", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
@@ -173,7 +213,19 @@ def main():
                 # 逐镜切段转写：镜内多停顿也允许，只比台词本身
                 seg = asr(a.video, start=t0, dur=max(0.5, d), tag=f"s{i}")
                 r = sim(ln, seg)
-                per.append({"shot": i, "line": ln, "asr": seg, "sim": round(r, 3)})
+                rec = {"shot": i, "line": ln, "asr": seg, "sim": round(r, 3)}
+                if r < 0.1 and _is_prompt_echo(seg):
+                    first_txt, first_sim = seg, r
+                    seg2 = asr_retry(a.video, f"s{i}", seg)
+                    r2 = sim(ln, seg2)
+                    print(f"ASR_RETRY 镜{i} prompt_echo  first={first_sim:.2f} retry={r2:.2f}", flush=True)
+                    rec.update({"asr_retry": True, "asr_retry_reason": "prompt_echo",
+                                "asr_first": first_txt, "asr_first_sim": round(first_sim, 3),
+                                "asr_retry_text": seg2})
+                    if r2 > r:
+                        rec.update({"asr": seg2, "sim": round(r2, 3)})
+                per.append(rec)
+                r = float(rec.get("sim", r))
                 if r < 0.45:
                     fails.append(f"口播对不上（镜{i} 相似度 {r:.2f}）：想说的「{ln[:20]}…」")
             t0 += d

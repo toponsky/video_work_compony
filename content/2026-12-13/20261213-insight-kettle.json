@@ -1,0 +1,82 @@
+{
+ "slug": "20261213-insight-kettle",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "壶底那层白",
+ "hook_line": "壶底这层白，你也没管过吧？",
+ "reveal_line": "是钙镁结的垢",
+ "end_hook": "转给那个天天烧水不洗壶的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": null,
+ "evidence_plan": "证据＝结垢壶底（厚白垢糊住刻度线）vs 擦净金属亮面，同框。**证据镜放第 1 镜**、两壶底在首帧同框；`evidence_on_screen_s` 按 **D-20261212-05 口径**：**未实测前写 null，不写 0**；执行会话在成片上实测后把实际秒数回填（spec/回执/qc 三处一致）。240px 靠「白垢哑光 vs 金属反光」可辨；主体目标 ≥8%（本组初测白垢 11.66%）。",
+ "source_structure": "需求单 demands/2026-12-13-insight-spec.md（水壶版）。三节拍「证据先行」：镜1＝两个壶底同框（白垢 vs 亮面，证据 0s 上屏）；镜2＝结垢壶底对着镜头看垢/刻度线被糊（破功、反常识：不是脏是钙镁沉淀，越厚越费电）；镜3＝倒白醋泡一晚、指干净壶底（收尾+转给谁）。",
+ "note": "《生活里的小真相》· 《水壶底那层白，别一直不管》16.0s（spec 5.0/5.0/6.0）/ 3 镜。证据 ≤4s：两壶底从**镜1 首帧**就在同一画面（不是拖到第 2 镜），`evidence_on_screen_s` 计划 0.0。台词红线：**只说「不是脏、是钙镁结的垢」「越厚越费电/烧得慢/水发涩」，不说有毒、不涉健康**（需求单 §二.2）。末句原样「转给那个天天烧水不洗壶的」，不念关注 CTA。人物用已入库 `assets/characters/insight-host-b.png`（普通/素颜/家居服/老厨房）。**出图事故与补救（如实记录）**：首版镜1 出图**漏了 --ref** → 生成了另一个女人（酒红花衫），作废进 `stills/_alt/s01-wrong-person.png`；为**不超 3 张图额度**，改用已出的镜2 原图（她抱着结垢壶底 + 台面干净壶底，正是证据构图）做镜1，并把该图做镜1；镜2 首帧改用**保留老厨房背景的裁切**（首版极特写让 H3 生成了现代厨房背景 + 灰T印大字「DCROMS」→ 作废进 `_alt/s02-bad-bg-text.png`，重渲镜2）——**全程仍只花 3 张图的预算（$0.1332）**，没有第 4 张。图片：3 张 LinSeek（$0.0444×3，D-20261212-08 加产 11 张额度内，**不超 3 张**）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = 本 spec 的 action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），执行会话需显式 --allow-no-end。台词时长自检：镜1 12 字≈3.6s/5.0s、镜2 16 字≈4.8s/5.0s、镜3 19 字≈5.7s/6.0s，均 ≥70% 且留 ≥0.2s 尾量（learned from 菜刀静音闸）。",
+ "asset_status": "PENDING-2026-12-12 12:xx：3 张静帧由生活真相组出（LinSeek，--ref insight-host-b），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "LinSeek：s02 原图（她抱着结垢壶底、下方干净壶底）——见 note",
+   "role": "镜1首帧（证据镜：结垢壶底 + 亮面同框）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "本地裁切 s01/原s02 的中部特写（不新增出图）",
+   "role": "镜2首帧（结垢壶底特写）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --ref insight-host-b",
+   "role": "镜3首帧（倒白醋）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair tied in a low bun, wearing a faded grey cotton T-shirt and a beige linen apron, stands at a worn wooden kitchen counter in an old white-tiled kitchen. She holds a heavily scaled electric kettle bottom tilted up toward the camera with both hands: thick white crust covers the metal and the embossed water-level lines under it are faint. Her face is in the upper third of the frame, frowning slightly, eyes on the crust. The clean bright kettle bottom rests on the counter in the lower part of the frame as contrast. Natural daylight from the left. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, brand logo, readable digits, printed labels, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, white mould fuzz on metal, green mould, rust, three kettles, deformed hands, extra fingers\n"
+   },
+   "native": true,
+   "line": "壶底这层白，你也没管过吧？",
+   "dur": 5.0,
+   "action": "She tilts the scaled bottom slowly left and right so the white crust catches the light, then sets it down beside the clean one, taps the clean metal once with a knuckle, and looks into the lens.",
+   "camera": "static, very slight slow push-in from the two bottom faces toward her eyes",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old white-tiled kitchen; the same two kettle bottoms.\nFIRST FRAME: medium close-up from chest up; the woman holds the heavily scaled kettle bottom tilted up toward the camera with both hands, the thick white crust catching the light; her frowning face in the upper third, eyes on the crust; the clean bright kettle bottom rests on the counter in the lower part of the frame.\nACTION: she tilts the scaled bottom slowly left and right so the white crust catches the light, then sets it down beside the clean one, taps the clean metal once with a knuckle, and looks into the lens.\nCamera: static, very slight slow push-in from the two bottom faces toward her eyes.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 壶底这层白，你也没管过吧？",
+   "seed": 86120340
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair tied back, wearing a plain faded grey cotton T-shirt and a beige linen apron, stands at a worn wooden kitchen counter in an old white-tiled kitchen with worn wooden cabinets. She holds a heavily scaled electric kettle bottom tilted up toward the camera with both hands, the thick white limescale crust covering the metal; her face is in the upper third, frowning slightly, eyes on the crust. The clean bright kettle bottom appears at the bottom edge of the frame on the counter. Natural daylight from the left. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, readable digits, printed labels, white mould fuzz, green mould, rust, three kettles, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast\n"
+   },
+   "native": true,
+   "line": "不是脏，是钙镁结的垢，越厚越费电",
+   "dur": 5.0,
+   "action": "Her finger traces slowly along one of the water-level lines buried under the scale, then her other hand's knuckle taps the clean metal rim once; her eyes come into the top of the frame looking into the lens.",
+   "camera": "static, very slight slow push-in on the crust texture",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old white-tiled kitchen; the same two kettle bottoms.\nFIRST FRAME: medium close-up from chest up; the woman holds the heavily scaled kettle bottom tilted up toward the camera with both hands, the thick white crust catching the light; her frowning face in the upper third, eyes on the crust; the clean bright kettle bottom appears at the bottom edge of the frame.\nACTION: she tilts the scaled bottom slowly left and right so the white crust catches the light, then traces one of the buried water-level lines with a fingertip; she sets it down beside the clean one, taps the clean metal once with a knuckle, and looks into the lens.\nCamera: static, very slight slow push-in from the two bottom faces toward her eyes.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.5 and fills the shot): 不是脏，是钙镁结的垢，越厚越费电",
+   "seed": 86120360
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, faded grey cotton T-shirt and beige linen apron, stands at the worn wooden kitchen counter in the old white-tiled kitchen, pouring white vinegar from a plain glass bottle into the heavily scaled electric kettle; the clean bright kettle bottom lies beside it on the counter. She looks into the camera with a calm, matter-of-fact face. Natural daylight from the left. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, brand logo, readable digits, printed labels, white mould fuzz, green mould, rust, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast, extra people"
+   },
+   "native": true,
+   "line": "白醋泡一晚。转给那个天天烧水不洗壶的",
+   "dur": 6.0,
+   "action": "She pours a short stream of white vinegar into the scaled kettle, sets the bottle down, points once at the scaled bottom and once at the clean one, then turns her head to the camera and nods once.",
+   "camera": "static medium shot, slightly slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 6 seconds, no cuts.\nSame old white-tiled kitchen; the same counter; a plain glass bottle of white vinegar.\nFIRST FRAME: medium shot from head to waist; the woman stands at the counter holding the plain glass bottle, about to pour into the heavily scaled kettle; the clean bright kettle bottom lies beside it; she looks into the lens with a calm face.\nACTION: she pours a short stream of white vinegar into the scaled kettle, sets the bottle down, points once at the scaled bottom and once at the clean one, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): 白醋泡一晚。转给那个天天烧水不洗壶的",
+   "seed": 86120350
+  }
+ ]
+}

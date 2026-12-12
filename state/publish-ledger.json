@@ -159,6 +159,22 @@
    "status": "success",
    "error": "",
    "at": "2026-12-12T08:36:16"
+  },
+  "20261212-c14-shop|2026-12-12|douyin": {
+   "slug": "20261212-c14-shop",
+   "day": "2026-12-12",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T12:31:46"
+  },
+  "20261212-c14-shop|2026-12-12|xhs": {
+   "slug": "20261212-c14-shop",
+   "day": "2026-12-12",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T12:32:08"
   }
  }
 }

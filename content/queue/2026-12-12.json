@@ -90,7 +90,7 @@
    "file": "content/output/20261212-c14-shop/final.mp4",
    "title": "这瓶是明年的",
    "desc": "她来退过期的酱油，老板拿起瓶身一看：这瓶是明年的。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "conditional": true,
@@ -112,7 +112,8 @@
     "qc": "content/output/20261209-c11-wafang-gpt/qc.json",
     "note": "池内搞笑顶位（搞笑组 2026-12-09T20:15:15 六项签，fails=[]，16.54s，qc 新于成片）。仅在 slot3 主件缺失/损坏/失败时按 demand §四 人工改指；启用前报 CFO。"
    },
-   "qcheck": "fails=[] / motion 1.1≥1.0 / E4 两镜无镜内切点 / ASR 0.88、0.76 / 峰值 −1.5dB / −15.08 LUFS / qc(02:38) 新于 final(02:26) / human_checked 搞笑组 2026-12-12T02:38:01 六项齐"
+   "qcheck": "fails=[] / motion 1.1≥1.0 / E4 两镜无镜内切点 / ASR 0.88、0.76 / 峰值 −1.5dB / −15.08 LUFS / qc(02:38) 新于 final(02:26) / human_checked 搞笑组 2026-12-12T02:38:01 六项齐",
+   "published_at": "2026-12-12T12:31:06+00:00"
   },
   {
    "slot": 4,
@@ -129,14 +130,17 @@
    "note": "MV 撤（hook 闸证据不齐，未降闸，D-20261211-10），slot4 由池内 c11-wafang-gpt 顶位（D-20261211-11；原定的 c-b2-charger 已于 12-11 18:01 发布，不可复用）。23:50 生产班补条，不改其他槽。发布前 daily_publish.py 逐条过 qc 硬闸。"
   },
   {
-   "slug": "20261210-dance-rabbit-mei-b3",
-   "file": "content/output/20261210-dance-rabbit-mei-b3/final.mp4",
-   "title": "我扭得够妖娆吧",
-   "desc": "",
+   "slug": "20261212-dance-rabbit-mei-v9",
+   "file": "content/output/20261212-dance-rabbit-mei-v9/final.mp4",
+   "title": "我摇得够妖娆吧（v9）",
+   "desc": "我一摇，整条街都安静了。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
    "status": "ready",
    "platform": "sph",
    "slot": 5,
-   "note": "05:20 CFO 补位：跳 slot5（昨夜无跳舞 v9），用池内已签跳舞 b3 顶上"
+   "note": "【14:05 生产班按主管令换片】v9 双闸过（12:05 机检+签核），按 D-20261212-05 换作 12-12 18:00 slot5「新集样本」；原池内 dance-b3 改作 backup（不再直发）。边界口径：主体包围盒 48–52%（D-04 三项取二：motion 4.6+前3秒钩子）。",
+   "backup": "20261210-dance-rabbit-mei-b3",
+   "qc": "content/output/20261212-dance-rabbit-mei-v9/qc.json",
+   "qcheck": "fails=[] / motion 4.6≥4.0 / 13.667s（spec 14.0，差 0.33 在容差）/ 峰值 −5.2dB / −14.14 LUFS / qc 新于 final / human_checked 跳舞组 2026-12-12T12:05:45 六项"
   }
  ],
  "fallback_pool": {
