@@ -19,7 +19,7 @@
   "prop_visible_at_s": 4.5,
   "reveal": "表格上「姓名」一栏他填了狗的名字"
  },
- "note": "老汉把狗当家人，登记表上姓名栏填了狗名，末句强调人狗同权。｜2026-12-12 12:15 D3：结构同 D2（2 镜长镜 8.0+7.1），全新卡+新景，动作全身体尺度。｜2026-12-12 13:10 按 motion 0.51 FAIL 改镜2 动作层：她起身绕桌四步、把表格拍在桌面、退一步抱臂；老汉后退半步摊手。台词/镜数/时长/首尾帧/punch 未动。",
+ "note": "老汉把狗当家人，登记表上姓名栏填了狗名，末句强调人狗同权。｜2026-12-12 12:15 D3：结构同 D2（2 镜长镜 8.0+7.1），全新卡+新景，动作全身体尺度。｜2026-12-12 13:10 按 motion 0.51 FAIL 改镜2 动作层：她起身绕桌四步、把表格拍在桌面、退一步抱臂；老汉后退半步摊手。台词/镜数/时长/首尾帧/punch 未动。｜2026-12-12 15:42 **prop 断链修复**：两镜 compose.prop 原本指向不存在的 comedy-oldfarmer-D3-front.png（我漏出），改指存在的 comedy-village-man-front.png；台词/结构/时长/punch 未动。",
  "shots": [
   {
    "dur": 8.0,
@@ -29,7 +29,7 @@
    "compose": {
     "scene": "assets/scenes/comedy-village-committee-D3.png",
     "char": "assets/characters/comedy-committee-woman-D3-front.png",
-    "prop": "assets/characters/comedy-oldfarmer-D3-front.png",
+    "prop": "assets/characters/comedy-village-man-front.png",
     "prompt": "Medium long shot, locked camera, no cuts. A village committee office with concrete floor, white wall, glass window, unreadable notices on wall. A 46-year-old woman with short hair, red armband, dark blue tracksuit, black cloth shoes sits behind a long wooden desk. An old farmer, 58, wearing old Mao suit and cloth shoes, stands in front of desk holding a red plastic bag containing a wine bottle, the bag on the floor. He has not yet taken out the form. On the desk: red ink pad and a pen. Natural window light from left, both full body in frame, camera at mid-close distance. The farmer faces the woman, his hands empty, the crumpled A4 form not yet visible. The woman looks up at him. No readable text, no close-ups, no insert shot, no macro shot, no third person, no animal.",
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
    },
@@ -46,7 +46,7 @@
    "compose": {
     "scene": "assets/scenes/comedy-village-committee-D3.png",
     "char": "assets/characters/comedy-committee-woman-D3-front.png",
-    "prop": "assets/characters/comedy-oldfarmer-D3-front.png",
+    "prop": "assets/characters/comedy-village-man-front.png",
     "prompt": "Same medium long shot, locked camera, no cuts. The woman now holds the crumpled A4 form, looking down at it briefly (but not reading any readable text, just glancing). The old farmer stands in same position, his red plastic bag on floor. The desk still has red ink pad and pen. Both full body in frame, same angle and composition as shot 1. The form is held by the woman, its red header and unreadable text visible but not readable. No close-ups, no insert shot, no macro shot, no cuts, no readable text, no watermark, no third person, no animal.",
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
    },

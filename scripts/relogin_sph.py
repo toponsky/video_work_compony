@@ -126,6 +126,12 @@ def main():
         print("已登录，不需要扫码：", url)
         return 0
     crop_qr()
+    # 二维码已落盘成 PNG，ego 窗口不需要留（2026-12-12 CFO：不留 tab）
+    try:
+        close_js = 'await completeTaskSpace("%s", { keep: false }).catch(()=>{})' % SPACE
+        subprocess.run(["ego-browser", "nodejs"], input=close_js, capture_output=True, text=True, timeout=60)
+    except Exception:
+        pass
     return 0
 
 

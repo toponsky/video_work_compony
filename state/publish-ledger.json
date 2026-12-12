@@ -175,6 +175,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-12T12:32:08"
+  },
+  "20261209-c11-wafang-gpt|2026-12-12|douyin": {
+   "slug": "20261209-c11-wafang-gpt",
+   "day": "2026-12-12",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T18:01:32"
+  },
+  "20261209-c11-wafang-gpt|2026-12-12|xhs": {
+   "slug": "20261209-c11-wafang-gpt",
+   "day": "2026-12-12",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T18:02:02"
+  },
+  "20261212-dance-rabbit-mei-v9|2026-12-12|douyin": {
+   "slug": "20261212-dance-rabbit-mei-v9",
+   "day": "2026-12-12",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T18:03:51"
+  },
+  "20261212-dance-rabbit-mei-v9|2026-12-12|xhs": {
+   "slug": "20261212-dance-rabbit-mei-v9",
+   "day": "2026-12-12",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-12T18:04:09"
   }
  }
 }

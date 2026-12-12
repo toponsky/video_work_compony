@@ -121,26 +121,28 @@
    "file": "content/output/20261209-c11-wafang-gpt/final.mp4",
    "title": "我是来修瓦房的（GPT 版）",
    "desc": "她以为来的是相亲对象，问他有房有车；他老实答三间大瓦房、三轮车，最后掏出一张单子……本视频由 AI 生成。#搞笑 #农村 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "qc": "content/output/20261209-c11-wafang-gpt/qc.json",
    "qcheck": "fails=[] / human_checked 搞笑组 2026-12-09T20:15:15 六项齐 / qc 新于 final / 16.54s",
    "replaces": "20261211-mv-daozhan",
-   "note": "MV 撤（hook 闸证据不齐，未降闸，D-20261211-10），slot4 由池内 c11-wafang-gpt 顶位（D-20261211-11；原定的 c-b2-charger 已于 12-11 18:01 发布，不可复用）。23:50 生产班补条，不改其他槽。发布前 daily_publish.py 逐条过 qc 硬闸。"
+   "note": "MV 撤（hook 闸证据不齐，未降闸，D-20261211-10），slot4 由池内 c11-wafang-gpt 顶位（D-20261211-11；原定的 c-b2-charger 已于 12-11 18:01 发布，不可复用）。23:50 生产班补条，不改其他槽。发布前 daily_publish.py 逐条过 qc 硬闸。",
+   "published_at": "2026-12-12T18:01:01+00:00"
   },
   {
    "slug": "20261212-dance-rabbit-mei-v9",
    "file": "content/output/20261212-dance-rabbit-mei-v9/final.mp4",
    "title": "我摇得够妖娆吧（v9）",
    "desc": "我一摇，整条街都安静了。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "slot": 5,
    "note": "【14:05 生产班按主管令换片】v9 双闸过（12:05 机检+签核），按 D-20261212-05 换作 12-12 18:00 slot5「新集样本」；原池内 dance-b3 改作 backup（不再直发）。边界口径：主体包围盒 48–52%（D-04 三项取二：motion 4.6+前3秒钩子）。",
    "backup": "20261210-dance-rabbit-mei-b3",
    "qc": "content/output/20261212-dance-rabbit-mei-v9/qc.json",
-   "qcheck": "fails=[] / motion 4.6≥4.0 / 13.667s（spec 14.0，差 0.33 在容差）/ 峰值 −5.2dB / −14.14 LUFS / qc 新于 final / human_checked 跳舞组 2026-12-12T12:05:45 六项"
+   "qcheck": "fails=[] / motion 4.6≥4.0 / 13.667s（spec 14.0，差 0.33 在容差）/ 峰值 −5.2dB / −14.14 LUFS / qc 新于 final / human_checked 跳舞组 2026-12-12T12:05:45 六项",
+   "published_at": "2026-12-12T18:03:22+00:00"
   }
  ],
  "fallback_pool": {

@@ -1,0 +1,75 @@
+{
+ "slug": "20261213-c17-proof",
+ "title": "先给我开个证明",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "开证明行吗？",
+ "hook_line": "开证明行吗？",
+ "reveal_line": "那我到底是谁？",
+ "end_hook": "那我到底是谁？",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "折过的 A4 证明（字不可读）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "她把纸推回窗台，纸停在两人之间"
+ },
+ "note": "用循环证明把身份逼成哲学提问。｜2026-12-12 16:35 D4 正式 spec（deepseek-pro 写，按骨架 §6：末句「那我到底是谁？」之后无台词）；资产待 00:30 后出，asset 不存在前 check_spec 会 ASSET_MISSING（预期）。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "开证明行吗？什么证明？证明我是我。先让村委开证明，证明你是你。",
+   "action": "男村民从右侧走向窗口，把折过的A4纸从右手换到左手放到窗台上，推向对讲孔；女办事员坐在窗后，身体前倾又坐直，说话时把纸推回一点。",
+   "camera": "中全景锁定机位，平视，两人同框，玻璃窗在中间，固定机位无运动。",
+   "compose": {
+    "scene": "assets/scenes/comedy-committee-window-D4.png",
+    "char": "assets/characters/comedy-applicant-D4-front.png",
+    "prop": "assets/characters/comedy-applicant-D4-front.png",
+    "prompt": "Medium wide shot, locked camera, level angle. Village committee service window with glass partition, counter with intercom hole, row of plain number plates on wall (unreadable), concrete floor. Male villager, 40s, old dark jacket, cloth shoes, stands right of frame facing window, holding folded A4 paper (unreadable) in right hand near waist. Female clerk, 35s, dark uniform jacket, ponytail, seated behind glass on left, hands on counter. Both in frame. Overcast daylight, soft shadows, flat lighting, realistic.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo"
+   },
+   "end_prompt": "Same camera and framing. Male has placed folded A4 paper on counter near intercom hole, right hand still resting on paper; female leans slightly forward, one hand near paper, both looking at each other through glass.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Medium wide shot, level angle. Male villager walks two steps to window, holds folded A4 paper in right hand, then places it on counter near intercom hole at 4.5s. Female clerk sits behind glass, leans forward then back. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 开证明行吗？</d>\nAt 00:02.000 (S2): <d>[Chinese] 什么证明？</d>\nAt 00:03.000 (S1): <d>[Chinese] 证明我是我。</d>\nAt 00:04.500 (S2): <d>[Chinese] 先让村委开证明，证明你是你。</d> Body-scale actions only, no close-ups on paper, no reading of text.",
+   "seed": 29481736,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "村委说让来这儿开。这儿得先有村委的证明。那我到底是谁？",
+   "action": "男村民后退半步摊手，女办事员把纸又推回窗台中间，男指自己胸口，最后摊手问。",
+   "camera": "中全景锁定机位，平视，两人同框，玻璃窗在中间，固定机位无运动。",
+   "compose": {
+    "scene": "assets/scenes/comedy-committee-window-D4.png",
+    "char": "assets/characters/comedy-applicant-D4-front.png",
+    "prop": "assets/characters/comedy-applicant-D4-front.png",
+    "prompt": "Medium wide shot, locked camera, level angle. Same framing as previous shot. Male villager stands at window, folded A4 paper on counter between him and female clerk. Female clerk seated behind glass, one hand on counter near paper. Male has one hand raised in questioning gesture. Overcast daylight, soft shadows, flat lighting.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo"
+   },
+   "end_prompt": "Same camera and framing. Male has stepped back half a pace, both hands spread, looking at clerk; female clerk holds paper in one hand slightly pushed toward male; frozen moment.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Medium wide shot, level angle. Male villager stands at window, folded A4 paper on counter. Female clerk pushes paper slightly toward male. Male steps back half a pace, spreads hands, points to own chest. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 村委说让来这儿开。</d>\nAt 00:02.500 (S2): <d>[Chinese] 这儿得先有村委的证明。</d>\nAt 00:05.500 (S1): <d>[Chinese] 那我到底是谁？</d> No more dialog after last line.",
+   "seed": 58294017,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky, comedic, tension, loop, plucky strings, awkward pause",
+  "bgm_stop": true,
+  "punchline_at": 13.5,
+  "punchline_text": "那我到底是谁？",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

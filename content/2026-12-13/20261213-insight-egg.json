@@ -1,0 +1,82 @@
+{
+ "slug": "20261213-insight-egg",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "热蛋别带壳",
+ "hook_line": "带壳鸡蛋进微波炉会咋样？",
+ "reveal_line": "带壳鸡蛋进微波炉会炸",
+ "end_hook": "转给那个拿鸡蛋直接进微波炉的人",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": null,
+ "evidence_plan": "证据＝微波炉内盘子上**同屏对照**：左带壳鸡蛋已炸开（壳裂+蛋液溅盘/内壁）、右扎孔完好蛋。**镜1 首帧就是炸后状态**（不给完好蛋在前）；两枚蛋同一盘同框、240px 靠「碎裂溅液 vs 完整蛋」可辨；主体（双蛋+盘）目标 ≥8%。按 D-20261212-05：`evidence_on_screen_s` 未实测写 **null**，成片实测回填 spec/回执/qc 三处。",
+ "source_structure": "主管 16:26 批复骨架 `content/2026-12-13/P2-insight-egg-skeleton.md`。三节拍：镜1（证据镜，炸后同屏对照 + 字幕「模拟演示」）→ 镜2（开门指内壁蛋液碎壳，后果）→ 镜3（牙签扎孔做法 + 末句转给谁）。",
+ "note": "《生活里的小真相》P2 · 《微波炉热鸡蛋别带壳》15.0s（5.0/5.0/5.0）/ 3 镜。**红线**：① 字幕必须出现「模拟演示」（镜1 台词开头含，tela_assemble 按 line 烧字幕 → 字幕必出）；② 只讲「会炸/弄一炉子蛋液碎壳/难清理」，**不涉烫伤、有毒、健康、人身伤害**，画面只拍蛋与炉腔、不拍人受伤；③ **不许拼假爆点**（镜1 是炸后状态的真实画面，不做后期合成爆炸）。**镜1 必须是炸后**（不先给完好蛋）；同屏对照左炸开/右扎孔完好；240px 可辨、主体 ≥8%。**口播带 `<d>` 锚**：h3_prompt 内 `<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外（company/10-h3-prompt §2/§3）；镜1 台词已含「模拟演示」→ ASR 会一并转出。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡）；3 张图走 **12-13 日额度**（本单 3 张）。首帧/尾帧/动作三种提示词分开写：首帧 = prompts/s0N.firstframe.txt，动作 = action，口播 = h3_prompt 引号里那一句；仅首帧驱动（无尾帧），需 --allow-no-end。台词时长自检：15 字≈4.5s/5.0s（90%，留尾 0.5s）。",
+ "asset_status": "PENDING-2026-12-13 00:30 后：3 张静帧待出（LinSeek，12-13 额度，--ref insight-host-b），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536",
+   "role": "镜1首帧（证据镜：炉内同屏 左炸开/右扎孔完好）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜2首帧（开门指内壁）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜3首帧（牙签扎孔）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, close-up inside a microwave oven, camera at plate level, front view. On a white ceramic plate on the microwave turntable: on the LEFT, one chicken egg has exploded — the shell is cracked open, egg white and yolk are splattered across the plate and onto the microwave interior wall, shell fragments visible; on the RIGHT, one intact chicken egg with several tiny toothpick holes in its top, clean and whole. Both eggs are on the same plate, clearly separated, both fully visible in one frame. Grey-white microwave interior walls with a little splatter, microwave light from above, natural kitchen light from the open door side. Photorealistic, no text, no watermark, no subtitles.",
+    "neg": "cartoon, illustration, human, hand, face, blood, fire, smoke, brand logo, readable digits, printed labels, two exploded eggs, three eggs, clean microwave, empty plate, text, watermark, subtitles, dark, blue cast"
+   },
+   "native": true,
+   "line": "模拟演示：带壳鸡蛋进微波炉会炸",
+   "dur": 5.0,
+   "action": "The exploded mess stays still; a thin strand of egg white slowly slides down the interior wall; the intact egg on the right does not move; the microwave light flickers slightly.",
+   "camera": "static close-up, very slight slow push-in toward the two eggs",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nInside a microwave oven: on a white plate, on the left an exploded chicken egg — cracked shell, egg white and yolk splattered across the plate and the interior wall; on the right an intact egg with tiny toothpick holes.\nFIRST FRAME: close-up at plate level from the front, both eggs on the same plate, the exploded one on the left and the intact one on the right, clearly separated; splatter visible on the interior wall.\nACTION: the exploded mess stays still; a thin strand of egg white slowly slides down the interior wall; the intact egg on the right does not move; the microwave light flickers slightly.\nCamera: static close-up, very slight slow push-in toward the two eggs.\nGrey-white microwave interior lit from above, photorealistic, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 模拟演示：带壳鸡蛋进微波炉会炸</d>",
+   "seed": 86120410
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair tied in a low bun, wearing a plain faded grey cotton T-shirt and a beige linen apron, stands in an old white-tiled kitchen beside an open microwave oven; her right hand holds the microwave door open, her left hand points at the splattered interior wall and the plate with egg white, yolk and shell fragments. Her face is in the upper third, frowning with a slightly resigned expression, looking from the splattered interior toward the camera. Old wooden cabinets and white tiles behind, natural daylight from the left. Photorealistic, no text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, fire, smoke, brand logo, readable digits, printed labels, deformed hands, extra fingers, clean interior, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "弄了一炉子蛋液碎壳，太难清理了",
+   "dur": 5.0,
+   "action": "She swings the door open a little wider, leans in and points at the plate and the interior wall, then wipes her finger on the door edge and looks into the lens with a resigned expression.",
+   "camera": "static medium shot, slight slow push-in toward the open microwave and her face",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn old white-tiled Chinese kitchen; a microwave oven with its door open; the plate inside with splattered egg white, yolk and shell fragments.\nFIRST FRAME: medium shot from chest up; the woman stands beside the open microwave, right hand holding the door, left hand pointing at the splattered interior wall, frowning; her face in the upper third looking from the interior toward the lens.\nACTION: she swings the door open a little wider, leans in and points at the plate and the interior wall, then wipes her finger on the door edge and looks into the lens with a resigned expression.\nCamera: static medium shot, slight slow push-in toward the open microwave and her face.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.3 and fills the shot): <d>[Chinese] 弄了一炉子蛋液碎壳，太难清理了</d>",
+   "seed": 86120420
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, dark hair in a low bun, plain faded grey cotton T-shirt and beige linen apron, stands at a worn wooden kitchen counter in the old white-tiled kitchen, holding a raw chicken egg in one hand and a wooden toothpick in the other, about to prick small holes in the top of the egg; a small clear glass bowl sits on the counter below. Her face is in the upper third, looking down at the egg with a calm, matter-of-fact expression. Natural daylight from the left. Photorealistic, no text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, fire, smoke, brand logo, readable digits, printed labels, cracked egg, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "转给那个拿鸡蛋直接进微波炉的人",
+   "dur": 5.0,
+   "action": "She pricks the top of the egg three or four times with the toothpick, turns the egg slightly, then holds it up toward the camera and nods once.",
+   "camera": "static medium close-up, very slight slow push-in on her hands and the egg",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old white-tiled kitchen; a worn wooden counter with a small glass bowl.\nFIRST FRAME: medium close-up from chest up; the woman holds a raw chicken egg in one hand and a wooden toothpick in the other, about to prick small holes in the top of the egg; her face in the upper third, looking down at the egg.\nACTION: she pricks the top of the egg three or four times with the toothpick, turns the egg slightly, then holds it up toward the camera and nods once.\nCamera: static medium close-up, very slight slow push-in on her hands and the egg.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 转给那个拿鸡蛋直接进微波炉的人</d>",
+   "seed": 86120430
+  }
+ ]
+}

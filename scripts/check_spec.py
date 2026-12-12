@@ -365,6 +365,18 @@ def main():
         if not (s_.get("end_prompt") or "").strip():
             warns.append(f"s{i}: 没有 end_prompt（尾帧）——首尾帧驱动会退化成只锁首帧")
 
+    # 5.9 资产存在性（2026-12-12 新增，A7 复发：compose.prop 指向不存在的卡 → H3 自己编第二个人）
+    _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for i, s_ in enumerate(shots, 1):
+        comp = s_.get("compose", {}) or {}
+        for key in ("char", "prop", "scene"):
+            v = (comp.get(key) or "").strip()
+            if not v:
+                continue
+            ap = v if os.path.isabs(v) else os.path.join(_root, v)
+            if not os.path.exists(ap):
+                errors.append(f"s{i}: {key} 指向不存在的资产 {v}（ASSET_MISSING）——模型会自己编人/编景")
+
     # 6. 碎片镜闸（2026-12-07 Owner 第 N 次强调，写进闸门）：
     #    本地 H3 单镜能出 15 秒（10-h3-prompt §9.6），30 秒的片子切成 6×5 秒是旧写法：
     #    每镜独立生成 → 脸/光/衣漂移，接缝明显。总时长 ≥25 秒却平均镜长 <8 秒 → 直接阻塞。

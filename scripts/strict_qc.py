@@ -117,6 +117,32 @@ def asr_retry(path, tag, first):
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
 
 
+def asr_upgrade(path, tag):
+    """测量层修复 ③（主管 2026-12-12 14:36 书面批）：small 转写 <0.45 时，用 medium 重转一次。
+    硬限制：medium 结果也必须 >=0.45 才算过；数字类台词另做数字一致性核验（数字错则直接 FAIL）。"""
+    outdir = "/tmp/_qc_asr_medium"
+    os.makedirs(outdir, exist_ok=True)
+    wav = f"/tmp/_qc_{tag}_trim.wav"
+    if not os.path.exists(wav):
+        wav = f"/tmp/_qc_{tag}.wav"
+    sh(["whisper", wav, "--model", "medium", "--language", "zh",
+        "--initial_prompt", "以下是普通话简体中文字幕。",
+        "--output_format", "txt", "--output_dir", outdir])
+    p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
+    return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
+
+
+def digits_ok(line, heard):
+    """数字一致性：台词里的每个数字串必须原样出现在转写里（1103 不能变别的写法）。"""
+    pat = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+    want = pat.findall(line or "")
+    if not want:
+        return True, []
+    got = set(pat.findall(heard or ""))
+    missing = [w for w in want if w not in got]
+    return (not missing), missing
+
+
 def norm(s):
     return re.sub(r"[^\u4e00-\u9fff0-9a-zA-Z]", "", s or "")
 
@@ -138,6 +164,26 @@ def main():
     ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
     ap.add_argument("--frames", default="", help="签字人实际看过的那张抽帧拼图路径（必须存在，防呆）")
     a = ap.parse_args()
+
+    # 2026-12-12 新增：QC 单实例锁（同一时刻只允许一个 strict_qc 跑；避免 3 个 whisper 同时抢 CPU）
+    # 用 flock 排队而不是直接退出：后来的自动等待，不会把别人的跑变成失败。
+    import fcntl, time as _t
+    _lock_path = "/tmp/strict_qc.lock"
+    _lf = open(_lock_path, "w")
+    _waited = 0
+    while True:
+        try:
+            fcntl.flock(_lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except BlockingIOError:
+            if _waited == 0:
+                print("QC_LOCK_WAIT 另一个 strict_qc 在跑，排队等待…", flush=True)
+            _t.sleep(5); _waited += 5
+            if _waited > 3600:
+                print("QC_LOCK_TIMEOUT 等锁超过 1 小时", flush=True); sys.exit(9)
+    if _waited:
+        print(f"QC_LOCK_ACQUIRED 等待 {_waited}s", flush=True)
+
 
     fails, warns, info = [], [], {}
     if not os.path.exists(a.video):
@@ -224,10 +270,28 @@ def main():
                                 "asr_retry_text": seg2})
                     if r2 > r:
                         rec.update({"asr": seg2, "sim": round(r2, 3)})
+                if r < 0.45:
+                    # 修复 ③：medium 重转一次（硬限制：medium 也须 >=0.45；数字须一致）
+                    small_txt, small_sim = rec["asr"], r
+                    med_txt = asr_upgrade(a.video, f"s{i}")
+                    r_med = sim(ln, med_txt)
+                    d_ok, d_missing = digits_ok(ln, med_txt)
+                    print(f"ASR_UPGRADE 镜{i} small={small_sim:.2f} medium={r_med:.2f} digits_ok={d_ok}",
+                          flush=True)
+                    rec.update({"asr_model_tiebreak": "medium",
+                                "asr_small_text": small_txt, "asr_small_sim": round(small_sim, 3),
+                                "asr_medium_text": med_txt, "asr_medium_sim": round(r_med, 3),
+                                "digits_ok": d_ok, "digits_missing": d_missing})
+                    if r_med >= 0.45 and d_ok:
+                        rec.update({"asr": med_txt, "sim": round(r_med, 3)})
+                    elif r_med > r and d_ok:
+                        rec.update({"asr": med_txt, "sim": round(r_med, 3)})  # 记录较优值但仍 FAIL
                 per.append(rec)
                 r = float(rec.get("sim", r))
                 if r < 0.45:
                     fails.append(f"口播对不上（镜{i} 相似度 {r:.2f}）：想说的「{ln[:20]}…」")
+                elif rec.get("asr_model_tiebreak") == "medium" and not rec.get("digits_ok", True):
+                    fails.append(f"数字不符（镜{i}）：台词数字未在转写中出现（缺 {rec.get('digits_missing')}）")
             t0 += d
         info["asr"] = per
 
