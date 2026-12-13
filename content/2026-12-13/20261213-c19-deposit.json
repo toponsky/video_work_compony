@@ -72,5 +72,10 @@
    "offset": 0.75
   },
   "punchline_text_alt": null
+ },
+ "demand": {
+  "signal": "拿一整袋鸡蛋当押金——大件道具的视觉笑点",
+  "evidence": "查不到（无「押金/鸡蛋」题材先例；仅到类目，不到题材）",
+  "test_only": true
  }
 }

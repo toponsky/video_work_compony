@@ -71,5 +71,10 @@
    "fade": 0.2,
    "offset": 0.75
   }
+ },
+ "demand": {
+  "signal": "妈妈寄来的包裹永远超出想象",
+  "evidence": "本站同类：c15 自身 3,060 播 / 61.6% 完播（api/company，2026-12-13 23:10 取数），线内第 2 高",
+  "test_only": false
  }
 }

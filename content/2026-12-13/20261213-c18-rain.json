@@ -71,5 +71,10 @@
    "fade": 0.2,
    "offset": 0.75
   }
+ },
+ "demand": {
+  "signal": "算命挑吉日挑出全雨天",
+  "evidence": "查不到（无同题材数据；pulse 搞笑类目 n=15 中位倍率 2.79，只到类目不到题材）",
+  "test_only": true
  }
 }

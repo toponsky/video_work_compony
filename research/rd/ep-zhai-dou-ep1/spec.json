@@ -65,5 +65,10 @@
    "h3_prompt": "integrated_multimodal_description: One continuous take, extreme close-up of the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu's face lit by red lantern light, the banquet blurred behind her. Her expression settles into a cold, still stare into the camera, and she says in a low, quiet voice (S1): <d>[Chinese] 账本还没烧完。</d> Camera holds, slowly pushing in. No on-screen text.\noverall_soundscape: a hush, a single distant bell, a lantern flame guttering.\nnon_diegetic_music: none.",
    "seed": 20261612
   }
- ]
+ ],
+ "demand": {
+  "signal": "宅斗（重生嫡女 vs 继母）题材，中文观众有稳定观看需求（YouTube 侧有公开播放数据）",
+  "evidence": "查不到（视频号渠道）；YouTube 宅斗短剧播放 39–66 万、复仇题材 212 万（公开元数据 2026-12-13），但本片 87s 不符 YouTube ≥8 分钟政策，不能算本渠道证据",
+  "test_only": true
+ }
 }
