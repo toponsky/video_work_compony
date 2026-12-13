@@ -1,4 +1,4 @@
-version: 2026-12-13T08:56
+version: 2026-12-13T22:29
 updated_by: CFO
 lines:
   搞笑:
@@ -150,8 +150,8 @@ publish_platforms:
   - sph
   - douyin
   - xiaohongshu
-  disabled:
   - youtube
+  disabled: []
   account_profile: ego lite Profile 2（三个平台都已登录）
   volume: 全量同步：每天 5 条内容全部三平台同步
   adaptation: '**按平台适配**（鸣总 2026-12-13 授权）：不必三平台同片；可按平台做适合该平台的内容/形式/时长/标题。此条覆盖 D-20261210-11/13
@@ -180,3 +180,9 @@ publish_platforms:
     douyin: 32
     deadline: '2027-01-04'
     checkpoint: 2026-12-22（第 7 天）硬判：视频号<120 或 小红书<280 → 换打法
+  youtube_rule:
+    enabled: true
+    only: ≥8 分钟长内容（合集/数字人解说/长剧）
+    ban: 15 秒等短内容不发 YouTube
+    reason: 鸣总 2026-12-13 提出对接 YouTube 长视频；短内容发 YT 无意义（频道 75 条仅 4,739 播放，均值 63）
+    decided_at: 2026-12-13T22:55
