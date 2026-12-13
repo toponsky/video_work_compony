@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-13T09:06:46",
- "approved_total": 36,
- "buffer_items": 7,
+ "scanned_at": "2026-12-13T15:03:19",
+ "approved_total": 39,
+ "buffer_items": 9,
  "backup_items": 1,
  "items": [
   {
@@ -15,10 +15,40 @@
    ]
   },
   {
+   "slug": "20261213-insight-washveg",
+   "duration": 14.42,
+   "signed_by": "生活真相组",
+   "signed_at": "2026-12-13T09:38:17",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261213-insight-toothpaste",
    "duration": 11.93,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T08:00:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261213-c18-rain",
+   "duration": 16.33,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-13T10:41:24",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "duration": 14.38,
+   "signed_by": "跳舞组",
+   "signed_at": "2026-12-13T10:30:18",
    "published": false,
    "final": [
     "final.mp4"
@@ -49,16 +79,6 @@
    "duration": 15.46,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T01:50:50",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261211-news-naturalisation",
-   "duration": 69.9,
-   "signed_by": "新闻组",
-   "signed_at": "2026-12-11T11:28:09",
    "published": false,
    "final": [
     "final.mp4"

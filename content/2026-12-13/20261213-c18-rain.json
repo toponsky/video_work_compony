@@ -19,7 +19,7 @@
   "prop_visible_at_s": 4.5,
   "reveal": "她把麻袋往矮桌上一墩"
  },
- "note": "嫂子扛来一袋玉米，先生却挑的全是雨天吉日，她一墩粮袋问泡了谁管，先生用“雨天才留得住人”双关点题。｜2026-12-13 08:05 D5：结构同 D4（2 镜长镜 8.0+7.1），大件道具=半人高玉米麻袋参与动作；新卡新景不复用 D1–D4。",
+ "note": "嫂子扛来一袋玉米，先生却挑的全是雨天吉日，她一墩粮袋问泡了谁管，先生用“雨天才留得住人”双关点题。｜2026-12-13 08:05 D5：结构同 D4（2 镜长镜 8.0+7.1），大件道具=半人高玉米麻袋参与动作；新卡新景不复用 D1–D4。｜2026-12-13 10:15 镜2 台词顺序修复：删掉重复锚（原来「全下雨」「雨天才留得住人」各写了两遍），改成三句各一次、按 0.3/2.0/4.2 排列，笑点只留最后一次在末尾，并加「Say each line exactly once, in this exact order」硬约束。",
  "shots": [
   {
    "dur": 8.0,
@@ -40,7 +40,7 @@
   },
   {
    "dur": 7.1,
-   "line": "男：初八有雨，十三有雨，十九还有雨。／女：全下雨？那这粮泡了谁管？／男：雨天才留得住人。",
+   "line": "女：全下雨？那这粮泡了谁管？／男：初八有雨，十三有雨，十九还有雨。／男：雨天才留得住人。",
    "action": "她一把拎起麻袋口，闷哼着甩上矮桌，麻袋砸得桌板一震；先生吓得往后一缩，随后抬手说点题的话。",
    "camera": "中全景锁定机位，两人全身在画内",
    "compose": {
@@ -51,7 +51,7 @@
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, extra hands, deformed hands, extra props"
    },
    "end_prompt": "Same locked camera and framing; the bulging corn sack now lies across the low table, the woman stands beside it with hands on hips, facing the fortune-teller; the fortune-teller leans back and raises one palm as he delivers the final line. No new objects.",
-   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. S1 bends, grips sack neck with both hands, swings bulging sack up and slams it onto low table at 00:01.200; S2 flinches backward.\nAt 00:01.500 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>.\nAt 00:04.800 (S2): <d>[Chinese] 雨天才留得住人</d>. S1 holds sack on table with both hands; S2 leans back and raises one palm. No further dialogue after final line. End at 00:07.100.\nAt 00:00.400 (S2): <d>[Chinese] 初八有雨，十三有雨，十九还有雨。</d>\nAt 00:02.800 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>\nAt 00:04.900 (S2): <d>[Chinese] 雨天才留得住人。</d>",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — Rural grain-drying yard: concrete floor covered with drying maize kernels, a low wooden table between them, a plastic sheet, distant brick houses, warm morning light. S1 is the 38-year-old rural woman, floral shirt with sleeves rolled up, dark trousers, standing beside the table with a bulging half-person-high maize sack. S2 is the 63-year-old bald fortune teller in a grey long gown, sitting behind the low table. At 00:01.200 the woman grips the sack neck with both hands, swings the sack up and slams it down on the table; the old man flinches back and raises one palm. At 00:00.300 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d> At 00:02.000 (S2): <d>[Chinese] 初八有雨，十三有雨，十九还有雨。</d> At 00:04.200 (S2): <d>[Chinese] 雨天才留得住人。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: yard ambience, a heavy sack slammed on wood, one footstep back, a light wind.\nnon_diegetic_music: none.",
    "seed": 20261214,
    "native": true
   }
@@ -59,7 +59,7 @@
  "punch": {
   "bgm_tags": "light rural comedy, dry guzheng and woodblock, mischievous",
   "bgm_stop": true,
-  "punchline_at": 12.9,
+  "punchline_at": 13.5,
   "punchline_text": "雨天才留得住人",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,

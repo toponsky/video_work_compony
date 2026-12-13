@@ -10,7 +10,7 @@
  "cta_line": "",
  "last_shot_type": "揭底",
  "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
- "evidence_on_screen_s": null,
+ "evidence_on_screen_s": 0.0,
  "evidence_plan": "证据＝**大件同框对比**：左盆洗洁精泡沫水泡着青菜（泡沫厚白）、右盆清水冲菜（几乎无泡），两盆占满画面。**镜1 首帧即同框、0s 上屏**；主体为两个大盆（大件，非细长物），G0 前用官方 `scripts/subject_ratio.py` 实测（判据 ≥8%，目标 ≥10%）、按静帧×0.85 折损预估。按 D-20261212-05：未实测写 **null**，成片实测回填三处。",
  "source_structure": "今日加产 #1（主管 07:58）。三节拍：镜1（证据镜：两盆同框泡沫 vs 清水，台词只问不解释）→ 镜2（捞起挂泡沫的菜看，反常识：洗洁精是洗碗的、冲不干净有残留）→ 镜3（流水冲洗做法 + 末句转给谁）。",
  "note": "《生活里的小真相》加产 · 《洗菜别用洗洁精泡》15.0s（5.0/5.0/5.0）/ 3 镜。**教训应用（P3 牙膏）**：证据取大件（两个大盆）、禁细长物；G0 前用官方脚本实测主体占比，<8% 不收。台词红线：只说「洗洁精是洗碗的、冲不干净有残留」「流水冲洗」，**不做健康断言**（不说中毒/肠胃/健康后果）。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡），普通/素颜/家居服/真实老厨房。口播带 `<d>` 锚：`<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外。台词时长：镜1 15 字≈4.5s、镜2 15 字≈4.5s、镜3 16 字≈4.8s（均 ≥70%，镜3 尾量 0.2s 偏紧→尾段 ASR 复验）。镜1 首帧＝重出的 s01b（`--ref insight-host-b` 锁人，只拍双手，灰T短袖；官方 subject_ratio 原值 15.64%）；原裁切版留 `_alt/s01-crop-no-person.png`。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",

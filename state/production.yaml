@@ -67,3 +67,16 @@ night:
   escalate_if_stuck_min: 45
   order_rule: 按「最早上线时间」排，不按组排：生活真相→跳舞→搞笑→MV；同一档两条（生活真相+跳舞）先做完
   min_deliverable: 09:00 两条（生活真相+跳舞）必须先出；12:30 搞笑次之；18:00 MV 最后
+backlog:
+  target_min: 3
+  fill_within_min: 10
+  sources:
+  - 己签资产的变体（不同 seed/运镜）
+  - 旧片超分
+  - 备用镜（给池子补冗余）
+  - A/B 对照版
+  cost_note: 变体/超分/备用镜 图片成本 $0（复用现有静帧），只耗 GPU 时间
+  window_target: 09:00-23:00 利用率 ≥80%；全天均值 ≥50%
+  idle_rule: 白天窗口空转 >10 分钟 → 立刻从 backlog 取一条开渲，不等组里交单
+  owner: 开发部（当日值班主管）
+  note: 鸣总 2026-12-13 定：不许空转，卡空即喂 backlog

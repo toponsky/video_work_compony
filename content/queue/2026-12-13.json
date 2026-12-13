@@ -68,7 +68,7 @@
    "file": "content/output/20261212-c16-hukou/final.mp4",
    "title": "它也是家里一口人",
    "desc": "他抱着狗来上户口，登记表姓名栏填了狗名。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -84,7 +84,8 @@
    "contingency": "未过闸 → B1《先给我开个证明》（demand §四 B1，进池候选）；未出片不得顶，空档报 CFO。insight-fridge 顶 slot3 必须同时撤 slot4 ricepot。",
    "note": "12-13 12:30 slot3。依据 demands/2026-12-12-tonight.md §三 #3（D3 加产，搞笑线农村反转模板第 7 条复现）+ D-20261212-12（c16 判重做：旧版 prop 断链、第二人被模型编造；旧片留档不签不进队列）。今晚渲完 G4/G5 过闸后由生产班把本条目 status 改 ready（只补条目不重写）。验收：5 秒 ≥55%、8 秒 ≥50%、完播 ≥45%（12-13 计划 #4）。【00:40 生产班回填 ready】c16-REDO 00:23 覆盖 final.mp4、qc 00:30、搞笑组 G5 00:37:55；第二人=男村民，punch 按实测 11.5s 重装。旧版 final-v1-void.mp4 留档不签。；【00:43 生产班回填 ready】REDO 版已覆盖同路径 final.mp4（sha a0377f92…≠旧 459397c4…）；旧版 final-v1-void.mp4 留档未签；G5 搞笑组 00:37:55 六项（附 note：prop 修复/男村民/punch 11.5 实测）；qc_assembly 保留（未丢）。",
    "qcheck": "fails=[] / motion 1.5 / ASR 0.75·0.85（镜2 medium tiebreak）/ punch 11.5 重装 / qc_assembly 有 / human_checked 搞笑组 2026-12-13T00:37:55 六项 / qc 新于 final / final sha a0377f92…（REDO 版，旧版 final-v1-void.mp4 留档）",
-   "profile": "Profile 2"
+   "profile": "Profile 2",
+   "published_at": "2026-12-13T12:31:04+00:00"
   },
   {
    "slot": 4,

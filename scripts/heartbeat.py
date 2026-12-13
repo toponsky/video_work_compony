@@ -12,7 +12,7 @@
 用法：python3 scripts/heartbeat.py [--quiet]
 退出码：0 正常 / 2 有异常（已告警）
 """
-import argparse, datetime, json, os, re, subprocess, sys
+import argparse, datetime, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
@@ -84,6 +84,31 @@ def check_pool(quiet):
     if n is not None and n < 3:
         alert("pool-low", "缓冲池不足 3 条", f"当前 {n} 条（截至 {now().strftime('%H:%M')}），假期容易断档", quiet)
 
+
+def check_gpu_window(quiet):
+    """白天窗口 09:00-23:00：利用率 <30% 且无渲染进程 → 告警（D-20261213-15）"""
+    now_dt = datetime.datetime.now()
+    if not (9 <= now_dt.hour < 23):
+        return
+    try:
+        d = json.loads(urllib.request.urlopen(
+            f"http://192.168.178.132:8080/api/gpu/day?day={datetime.date.today().isoformat()}",
+            timeout=10).read())
+        vals = [v for v in (d.get("avg") or []) if v is not None]
+    except Exception:
+        say("gpu-window: 取不到", quiet); return
+    if len(vals) < 3:
+        return
+    last3 = vals[-3:]
+    avg = sum(last3) / len(last3)
+    busy = subprocess.run(["pgrep", "-fl", "tela_shot|tela_run|strict_qc"],
+                          capture_output=True, text=True).stdout.strip()
+    say(f"gpu-window(09-23): 近30分钟均值 {avg:.0f}% | 渲染进程 {'有' if busy else '无'}", quiet)
+    if avg < 30 and not busy:
+        alert("gpu-window-idle", "白天窗口 GPU 利用率低",
+              f"近 30 分钟均值 {avg:.0f}%（目标 ≥80%），且无渲染进程。\n"
+              f"按 D-20261213-15：立刻喂 backlog（变体/超分/备用镜）。", quiet)
+
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
     if not os.path.exists(p):
@@ -134,7 +159,7 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     try:
-        check_gpu(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
+        check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
         check_login(a.quiet); check_publish_fail(a.quiet); check_schedules(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
