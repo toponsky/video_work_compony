@@ -109,6 +109,25 @@ def main():
         sys.exit("用法：python3 scripts/check_spec.py <spec.json>")
     spec_path = sys.argv[1]
     spec = json.load(open(spec_path, encoding="utf-8"))
+    # 需求优先闸（2026-12-13 鸣总定，company/32-demand-first.md）
+    # spec 必须带 demand.signal + demand.evidence；无证据只能 test_only=true（每周 ≤2 条）
+    _dm = spec.get("demand") or {}
+    _sig = (_dm.get("signal") or "").strip()
+    _evi = (_dm.get("evidence") or "").strip()
+    _test = bool(_dm.get("test_only"))
+    _DEMAND_ERR = []
+    if not _dm:
+        _DEMAND_ERR.append("缺 demand 字段：需 {signal, evidence, test_only}（company/32-demand-first.md）")
+    else:
+        if not _sig:
+            _DEMAND_ERR.append("demand.signal 为空：一句话说清这条片回应什么需求")
+        if not _test and not _evi:
+            _DEMAND_ERR.append("demand.evidence 为空且 test_only=false：无证据必须标 test_only=true（每周 ≤2 条）")
+    if _DEMAND_ERR:
+        print("DEMAND_FAIL " + spec_path.split("/")[-1])
+        for e in _DEMAND_ERR:
+            print("  - " + e)
+        sys.exit(88)
     _, voices, chars = load_manifest()
     errors, warns = [], []
     _is_music = (spec.get("type") or "") == "music"
