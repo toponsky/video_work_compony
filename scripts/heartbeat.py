@@ -187,11 +187,16 @@ def check_login(quiet):
         alert("login-fail", f"平台登录失效：{','.join(bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
 def check_publish_fail(quiet):
+    """最近 2 小时有 failed 才告警；同 slug+平台之后已 success 的不算（自愈闭环）。
+
+    2026-12-13 22:08 误报：slot5 22:03:52 失败、22:05:10 重试成功，心跳只看到
+    failed 行又发了一条 urgent。判据改成「按 slug+平台看最后一次结果」。
+    """
     p = os.path.join(STATE, "publish-channels.log")
     if not os.path.exists(p): return
     cutoff = now() - datetime.timedelta(hours=2)
-    bad = []
-    for line in open(p, encoding="utf-8", errors="ignore").read().splitlines()[-80:]:
+    recs = []   # (ts, slug, plat, status, raw)
+    for line in open(p, encoding="utf-8", errors="ignore").read().splitlines()[-200:]:
         if not re.match(r"^\d{4}-\d{2}-\d{2}T", line): continue
         try:
             ts = datetime.datetime.fromisoformat(line[:25].replace("Z", "+00:00"))
@@ -199,12 +204,24 @@ def check_publish_fail(quiet):
                 ts = ts.replace(tzinfo=datetime.timezone.utc)
         except Exception:
             continue
-        if ts < cutoff: continue
-        if re.search(r"AUTH_FAIL|NO_LOGIN|300342|FAIL|error", line, re.I):
-            bad.append(line[:120])
+        parts = line[26:].split()
+        if len(parts) < 3:
+            continue
+        recs.append((ts, parts[0], parts[1], parts[2], line[:120]))
+    bad, healed = [], []
+    for ts, slug, plat, status, raw in recs:
+        if ts < cutoff or status != "failed":
+            continue
+        # 之后同 slug+平台 成功过 → 视为自愈，不告警
+        if any(t2 >= ts and s2 == slug and p2 == plat and st2 == "success"
+               for t2, s2, p2, st2, _ in recs):
+            healed.append(raw); continue
+        bad.append(raw)
+    if healed:
+        say(f"publish: {len(healed)} 条失败已被后续成功覆盖（自愈，不告警）", quiet)
     if bad:
         alert("publish-fail", "最近 2 小时有发布失败", "\n".join(bad[-5:]), quiet)
-    else:
+    elif not healed:
         say("publish: 最近 2 小时无失败记录", quiet)
 
 def check_schedules(quiet):
