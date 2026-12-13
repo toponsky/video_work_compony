@@ -40,9 +40,11 @@ def qc_ok(slug):
         return None
 
 def penalties(day):
+    """返回 [(line, reason, points)]；points 缺省 10"""
     try:
         d = json.load(open(PENALTY_FILE, encoding="utf-8"))
-        return [(x.get("line"), x.get("reason")) for x in d if x.get("day") == day]
+        return [(x.get("line"), x.get("reason"), float(x.get("points", 10)))
+                for x in d if x.get("day") == day]
     except Exception:
         return []
 
@@ -85,9 +87,11 @@ def main():
             if it.get("completion_rate"):
                 s["comp_sum"] += float(it["completion_rate"]); s["comp_n"] += 1
 
-    pen = {}
-    for line, reason in penalties(days[0] if len(days) == 1 else days[-1]):
-        pen.setdefault(line or "其他", []).append(reason)
+    pen, pen_points = {}, {}
+    for line, reason, pts in penalties(days[0] if len(days) == 1 else days[-1]):
+        k = line or "其他"
+        pen.setdefault(k, []).append(reason)
+        pen_points[k] = pen_points.get(k, 0.0) + pts
 
     rows = []
     for line, s in agg.items():
@@ -97,12 +101,16 @@ def main():
         score += 20 * (s["platform_full"] / s["published"]) if s["published"] else 0
         avg_comp = (s["comp_sum"] / s["comp_n"]) if s["comp_n"] else 0
         score += 20 * min(1.0, avg_comp / 0.5)
-        n_pen = len(pen.get(line, []))
-        score -= 10 * n_pen
+        score -= pen_points.get(line, 0.0)
         rows.append({"line": line, "score": round(max(0, score), 1),
                      "produced": s["produced"], "passed": s["passed"], "checked": s["checked"],
                      "published": s["published"], "platform_full": s["platform_full"],
                      "avg_completion": round(avg_comp, 3), "penalties": pen.get(line, [])})
+    if pen_points.get("CFO"):
+        rows.append({"line": "CFO", "score": round(max(0, 100 - pen_points["CFO"]), 1),
+                     "produced": None, "passed": None, "checked": None, "published": None,
+                     "platform_full": None, "avg_completion": None,
+                     "penalties": pen.get("CFO", [])})
     rows.sort(key=lambda r: -r["score"])
     for i, r in enumerate(rows, 1):
         r["rank"] = i

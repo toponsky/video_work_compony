@@ -31,3 +31,20 @@ GPU 互斥闸（方案 A）上线：tela 与 ComfyUI 串行，先抢 state/gpu.l
 - 证据：`logs/publish-20261211-1840-threeplat-backfill.log`；`state/publish-ledger.json` 4 条 success；`state/publish-channels.log` 18:43:15 / 18:43:40 / 18:44:18 / 18:44:43 四条；ego 残留 space 0。
 - 根因：视频号由 08:30/12:30/18:00 三个定时任务跑 `daily_publish.py` 自动发；**抖音/小红书没有对应定时任务，靠人工事后补**，18:00 档漏了这一步。
 - 下一步（需 CFO/Owner 批）：把 dy+xhs 补发并入三批发布任务，或加一个批次后 20 分钟的兜底任务，否则每天仍可能漏。
+
+## 2026-12-13 22:10 · 心跳「发布失败」误报修复（`scripts/heartbeat.py`）
+
+- 触发：22:08:15 心跳再发 urgent「最近 2 小时有发布失败」，内容为 22:03:52 `dance-rabbit-mei-v10 channels failed`×2；但同条视频号 22:05:10 已重试成功（台账 success、后台已见），属误报。
+- 根因：`check_publish_fail()` 只扫最近 2h 含 `FAIL/error` 的日志行，不看同 slug+平台之后是否已 success → 一次瞬时失败的 failed 事件会在 2h 内反复触发。
+- 修改：解析 `state/publish-channels.log` 的 `<ts> <slug> <plat> <status>` 四列，按 slug+平台判定——**failed 之后有 success 的视为自愈，不告警**；仍保留「2h 内无成功覆盖的失败」告警。
+- 验证：`python3 -m py_compile` 通过；4 组单测（真实日志→0 告警；未自愈→1 告警；合成自愈→0 告警；超 2h→0 告警）全过；清理了 `state/heartbeat-dedup.json` 的 `publish-fail` 键，避免新失败被 1h TTL 挡掉。
+- 下一步：下次心跳（≤15 分钟）`state/heartbeat.log` 应见「2 条失败已被后续成功覆盖（自愈，不告警）」；失败明细仍可从 `state/publish-ledger.json` 与中台 publish_events 查，不再占 urgent。
+
+## 2026-12-13 22:12 · `sync_company.py` 今日 4 条全不匹配（已修，commit `499b53c`）
+
+- 触发：恢复邮件称「公司表同步已完成」，复核发现 `/api/company` 12-13 仍是 `views=0`。
+- 根因（两处）：① `/api/company` 返回的 `platforms` 已是 **list**，脚本仍 `json.loads(...)` → TypeError 被 `except` 吞成 `plats=[]` → 无 `video_id` 的新条目永远匹配不上（老条目靠 `video_id` 直连更新，掩盖了问题）；② 视频号 18:00 批 22:03/22:05 才补发，超出 ±15 分钟窗 → c17/v10 配不上 sph 行。
+- 修改：`platforms` str/list 都吃；sph 行匹配窗放宽到 **6h**（其它平台仍 15 分钟，标题 ≥3 字门禁保留）。
+- 验证：`updated 60→64`；全表 before/after 只差 c17/v10 的 `video_id`（无误配）；`/api/company` 12-13 `views 0→1118`；`/api/channel-stats?days=1` 今日 5 条 sph 行 4 条补上 `slug`（剩 1 条是 kettle 同 md5 双发、没有公司条目，属发布纪律，非同步 bug）。
+- 下一步：**21:30 汇报/05:10 采集**再跑 `sync_company.py` 时请确认 `updated` 计数包含当日条目；若 `updated` 长期等于 60 左右而当日有新片，优先怀疑匹配窗/类型问题。
+- 完整复核：`state/after-login-verify-20261213.md`。
