@@ -1,0 +1,161 @@
+{
+  "type": "news",
+  "slug": "20261214-news-naturalisation-timeline",
+  "title": "入籍 5 改 8：什么时候算、你在不在里面",
+  "version": "v1",
+  "duration_target": 58.085,
+  "demand": {
+    "signal": "在爱尔兰的华人/准移民要搞清楚『新政对我什么时候生效、我算不算』——不是要看改革背景综述",
+    "evidence": "小红书关键词指数（rnote.dev，2026-12-13）：『爱尔兰入籍』searchScore 11,210（30 天 +23.1%）、阅读 3,289,354；下游行动词「入籍最新消息」1,344 分/189,988 阅读、「入籍时间线」「入籍改革」「5改8」；供给侧笔记 −12.3%、发文账号 −16.4%、曝光 −61.4%；头部 Top10 中 7/10 发布于 30 天前（供给断层）；近 30 天唯一进前三的新内容是「新政预计不给过渡期」（6,225 阅读）",
+    "test_only": false
+  },
+  "event_date": "2026-12-09",
+  "event_date_note": "政策类：首次公开日 = 2026-12-09 司法部公告（72h 例外，D-20261211-02）；片内出现『12 月 9 日』",
+  "event_date_on_screen": [
+    {
+      "timecode": "00:11.3-00:12.0",
+      "kind": "字幕角标",
+      "text": "2026-12-09 司法部公告"
+    },
+    {
+      "timecode": "00:39.3-00:47.0",
+      "kind": "旁白/字幕",
+      "text": "来源：司法部 2026-12-09 公告 · 法案草案 2026-09-21"
+    }
+  ],
+  "hook_in_first_3s": {
+    "text": "8 年要来了，你现在排第几？",
+    "audio_window": [
+      0.0,
+      3.0
+    ],
+    "on_screen": "大字『5 年 → 8 年』+『你现在排第几』",
+    "verify": [
+      {
+        "method": "ASR",
+        "window": [
+          0.0,
+          3.2
+        ],
+        "expect_contains": [
+          "8 年",
+          "排第几"
+        ]
+      },
+      {
+        "method": "抽帧",
+        "frames": [
+          "0.5",
+          "1.5",
+          "2.5"
+        ],
+        "expect": "字幕/大字包含『8 年』或『排第几』"
+      },
+      {
+        "method": "时长",
+        "rule": "hook 段 ≤3.6s（落地误差 ≤0.1s）"
+      }
+    ]
+  },
+  "sources_first_hand": [
+    {
+      "id": "S1",
+      "what": "政府批准发布法案；拟 5→8 年、配偶 3→5 年；文本待发布、未生效",
+      "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-jim-ocallaghan-and-minister-colm-brophy-receive-government-approval-to-publish-the-irish-nationality-and-citizenship-bill-2026/",
+      "published": "2026-12-09",
+      "quote": "An increase in the qualifying period of reckonable residence from five years to eight years"
+    },
+    {
+      "id": "S2",
+      "what": "生效方式：部长以命令指定生效日（可分批）；已提交申请者不受新居住期算法影响（Head 2 / Head 9 解释）",
+      "url": "https://assets.gov.ie/static/documents/cadca21c/General_Scheme_of_the_Irish_Nationality_and_Citizenship_Amendment_Bill_2026.pdf",
+      "published": "2026-09-21",
+      "quote": "This Act shall come into operation on such day or days as the Minister may appoint by order… / …do not apply to applicants that have already submitted an application for naturalisation prior to the commencement of this legislation."
+    },
+    {
+      "id": "S3",
+      "what": "Oireachtas 司法委员会报告：建议公平过渡安排（建议，非政府承诺）",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/committee/dail/34/joint_committee_on_justice_home_affairs_and_migration/reports/2026/2026-12-10_report-on-pre-legislative-scrutiny-of-the-general-scheme-of-the-irish-nationality-and-citizenship-amendment-bill-2026_en.pdf",
+      "published": "2026-12-10"
+    }
+  ],
+  "policy_exception": {
+    "authorized_by": "值班（主管）",
+    "decision": "D-20261211-02",
+    "window_hours": 72,
+    "reason": "政策类；首次公开日 2026-12-09",
+    "must_show_event_date": true
+  },
+  "timeliness_check": {
+    "publish_at": "2026-12-15T08:30:00+00:00",
+    "event_at": "2026-12-09T10:52:00+00:00",
+    "hours_before_publish": 117.6,
+    "rule": "72h 政策例外 —— **超了**，见 warning"
+  },
+  "warnings": [
+    "本片若 12-15 08:30 发布，距 2026-12-09 首次公开 117.6h > 72h；需在片内补『最新进展日期』或改发布日；交值班裁定"
+  ],
+  "status_on_screen": "法案拟 · 未生效 · 官方未明确项已标注",
+  "shots": [
+    {
+      "i": 1,
+      "seg": "hook-m",
+      "dur": 3.542,
+      "start": 0,
+      "line": "8 年要来了，你现在排第几？"
+    },
+    {
+      "i": 2,
+      "seg": "m-what",
+      "dur": 7.792,
+      "start": 3.542,
+      "line": "法案拟把一般申请人的入籍居住期，从 5 年改成 8 年；爱尔兰公民的配偶和民事伴侣，从 3 年改成 5 年。"
+    },
+    {
+      "i": 3,
+      "seg": "f-when",
+      "dur": 12.042,
+      "start": 11.334,
+      "line": "关键看生效日。法案草案写的是：由部长用命令指定生效日期，可以分批生效；具体日期，官方还没公布。"
+    },
+    {
+      "i": 4,
+      "seg": "f-who",
+      "dur": 9.917,
+      "start": 23.376,
+      "line": "草案还写：生效前已经提交入籍申请的人，新的居住期算法不适用；还没提交的，生效后按新规则算。"
+    },
+    {
+      "i": 5,
+      "seg": "chart-timeline",
+      "dur": 6.0,
+      "start": 33.293,
+      "line": ""
+    },
+    {
+      "i": 6,
+      "seg": "m-unclear",
+      "dur": 7.792,
+      "start": 39.293,
+      "line": "官方目前没明确三件事：生效日期、已提交申请怎么认定、语言和公民知识测试的标准。"
+    },
+    {
+      "i": 7,
+      "seg": "chart-sources",
+      "dur": 6.0,
+      "start": 47.085,
+      "line": ""
+    },
+    {
+      "i": 8,
+      "seg": "end2shot",
+      "dur": 5.0,
+      "start": 53.085,
+      "line": ""
+    }
+  ],
+  "charts": [
+    "c1-timeline",
+    "c2-three-groups"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "success": true,
+ "code": 200,
+ "data": {
+  "code": 0,
+  "msg": "成功",
+  "guid": null,
+  "success": true,
+  "data": {
+   "upSearchWords": [
+    {
+     "searchWord": "爱尔兰",
+     "relevanceRank": 1,
+     "searchScore": 0.0,
+     "readTotalCount": 0,
+     "noteNum": 0,
+     "brandTag": 2
+    },
+    {
+     "searchWord": "爱尔兰护照",
+     "relevanceRank": 2,
+     "searchScore": 5878.0,
+     "readTotalCount": 3133829,
+     "noteNum": 1323,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰入籍申请",
+     "relevanceRank": 3,
+     "searchScore": 373.0,
+     "readTotalCount": 43625,
+     "noteNum": 162,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰移民",
+     "relevanceRank": 4,
+     "searchScore": 17234.0,
+     "readTotalCount": 7097762,
+     "noteNum": 4843,
+     "brandTag": 0
+    }
+   ],
+   "downSearchWords": [
+    {
+     "searchWord": "爱尔兰入籍最新消息",
+     "relevanceRank": 1,
+     "searchScore": 1344.0,
+     "readTotalCount": 189988,
+     "noteNum": 420,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰入籍时间线",
+     "relevanceRank": 2,
+     "searchScore": 0.0,
+     "readTotalCount": 0,
+     "noteNum": 0,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰入籍改革",
+     "relevanceRank": 3,
+     "searchScore": 0.0,
+     "readTotalCount": 0,
+     "noteNum": 0,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰入籍5改8",
+     "relevanceRank": 4,
+     "searchScore": 103.0,
+     "readTotalCount": 6486,
+     "noteNum": 36,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "爱尔兰入籍进度",
+     "relevanceRank": 5,
+     "searchScore": 0.0,
+     "readTotalCount": 0,
+     "noteNum": 0,
+     "brandTag": 0
+    },
+    {
+     "searchWord": "愛爾蘭入籍",
+     "relevanceRank": 6,
+     "searchScore": 261.0,
+     "readTotalCount": 7173,
+     "noteNum": 52,
+     "brandTag": 0
+    }
+   ]
+  }
+ },
+ "billed": true
+}
