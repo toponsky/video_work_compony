@@ -1961,5 +1961,23 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-13T20:05:54",
+  "images": 1,
+  "wallet_before": 67.490624,
+  "wallet_after": 67.401732,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-13T20:06:07",
+  "images": 1,
+  "wallet_before": 67.446178,
+  "wallet_after": 67.357286,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.088892
  }
 ]
