@@ -30,3 +30,15 @@
 
 ## 6. 今日新规矩/教训（07:45 例会）
 D-20261213-16 指令覆盖规则（[覆盖 原令时间] 前缀）/ D-20261213-17 heartbeat 误报治理 + 死 run 判定规程（≥20 分钟 + 先看远端 out + scp 回收）/ subject_ratio 唯一口径（官方脚本判 8%·新单 12-15 要求 ≥10%）/ check_spec 台词占比告警 / KEEP_SIGNATURE 重跑不抹签核 / dance 线 tela_assemble 固定静音（补参考音兜底、根因待查）/ 换 seed 重渲不保证语音生成（必 ASR 验）/ 决策 ID 重号已由主管修（D-16/D-17）/ 我两次笔误 punch 值（c16 13.5、c19 13.5 实为 11.5/12.0）被执行会话按语义纠正。
+
+## 7. 12-14 队列（22:30 建队班已建，22:34 落盘）
+- `schedule={08:30:[1,2], 12:30:[3], 18:00:[4,5]}`、empty_slots [1]（新闻空档，note 指向 `state/empty-slots/`）。
+- **slot2 `20261214-insight-grease`（油网）**：spec PASS / G0 20:07:54 / SUBMITTED 20:08 → **今晚渲 3 镜**（证据镜 subject_ratio 官方 16.24%）。
+- **slot3 `20261213-c20-quitsmoke`（搞笑 D7?）**：spec PASS / G0 20:11:01 / SUBMITTED → **今晚渲 2 镜**。
+- **slot4 `20261213-c18-rain`（D5）**：**已 ready**（fails=[] / G5 10:41:24 / qc_assembly 齐）→ 22:37 我回填。
+- **slot5 `20261214-dance-rabbit-mei-v13`**：spec PASS / G0 20:06:23 / SUBMITTED → **今晚渲 1 镜（`--frames 340`）**。
+- 22:37 precheck：**1 可发（slot4）/ 3 坏（slot2/3/5 待渲）**——夜班渲完 G4/G5 后回填 ready。
+
+## 8. 长口播（trial）——成本口径修正（执行会话 22:35 实测）
+- tela 原生口播 ≈ **1.65s/帧**（不是我 §5 的 3.79，那是 ComfyUI VRGDG 音频驱动价）：60s≈25min / 3min≈69min / 5min≈114min。
+- `content/2026-12-14/trial-talkhead-60s.json` spec PASS（5 镜 6 警告）/ G0 已签 / 2 张图表卡（matplotlib）/ 首帧 `host-a.png`（白名单内、零新增图）→ **明早 09:00 开渲 900 帧 ≈25 分钟，11:00 前交片**；换脸需 08:30 前说。

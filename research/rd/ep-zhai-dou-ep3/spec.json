@@ -1,0 +1,69 @@
+{
+ "slug": "20261213-ep-zhai-dou-ep3",
+ "title": "宅斗 · 第三集《宫里的印，他们也知道了》",
+ "type": "manju",
+ "native_audio": false,
+ "note": "A 案第 3 集准备稿（未渲染）：对白驱动无动作；12 镜；复用 ep1/ep2 七镜端点帧，新出 5 镜 10 张。等鸣总看 ep1+ep2 批准后渲。",
+ "shots": [
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide shot of a 3D mansion gate courtyard in daylight: the imperial clerk, a 40-year-old official in dark blue robe with a black gauze cap, holding a sealed document arrives with two attendants holding a sealed document; the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu walks out and the clerk unrolls the document. No speech, no on-screen text.\noverall_soundscape: courtyard birds, gate hinges, boots on stone, paper unrolling.\nnon_diegetic_music: none.",
+   "seed": 20261801
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up of the stepmother PEI YU, 38-year-old noblewoman in gold-and-crimson hanfu's face as she reads the official document: her hands tremble, the paper crinkles, and she whispers (S2): <d>[Chinese] 这……这是官府的印？</d> No on-screen text.\noverall_soundscape: paper crinkle, a sharp breath.\nnon_diegetic_music: none.",
+   "seed": 20261802
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium close shot: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu stands with the ledger held against her chest, watching the stepmother PEI YU, 38-year-old noblewoman in gold-and-crimson hanfu read, her expression cold and still, as she says quietly (S1): <d>[Chinese] 母亲，账是您做的，印是您盖的。</d> No on-screen text.\noverall_soundscape: courtyard birds, a hush.\nnon_diegetic_music: none.",
+   "seed": 20261803
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the imperial clerk, a 40-year-old official in dark blue robe with a black gauze cap, holding a sealed document questions with a finger on the document, then turns it toward the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu and points at a red seal. No speech, no on-screen text.\noverall_soundscape: courtyard birds, paper rustle.\nnon_diegetic_music: none.",
+   "seed": 20261804
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the stepmother PEI YU, 38-year-old noblewoman in gold-and-crimson hanfu turns on the servants and snaps (S2): <d>[Chinese] 谁许你们查我？</d> The servants flinch. No on-screen text.\noverall_soundscape: footsteps retreating, a sharp breath.\nnon_diegetic_music: none.",
+   "seed": 20261805
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, two-shot across a desk: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu lays the ledger open and says quietly (S1): <d>[Chinese] 差爷，账在这，请您核印。</d> No on-screen text.\noverall_soundscape: heavy book laid down, paper rustle.\nnon_diegetic_music: none.",
+   "seed": 20261806
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up: the clerk compares the red seal on the official document with the seal on the ledger, then looks up at the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu and bows slightly. No speech, no on-screen text.\noverall_soundscape: paper rustle, a small seal click, a hush.\nnon_diegetic_music: none.",
+   "seed": 20261807
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the stepmother PEI YU, 38-year-old noblewoman in gold-and-crimson hanfu's legs give way and she sinks onto a chair, one hand covering her face, whispering (S2): <d>[Chinese] 我不过是……想让昭儿活得像个人。</d> No on-screen text.\noverall_soundscape: chair scrape, a stifled sob.\nnon_diegetic_music: none.",
+   "seed": 20261808
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu takes the household keys from the table and says quietly (S1): <d>[Chinese] 从今日起，府里的事，我来管。</d> No on-screen text.\noverall_soundscape: keys ringing, a hush, distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261809
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide shot of the 3D mansion hall: servants and guests kneel or bow as the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu passes with the key ring in her hand. No speech, no on-screen text.\noverall_soundscape: robes rustling, a low murmur, a bell.\nnon_diegetic_music: none.",
+   "seed": 20261810
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, dusk in a quiet 3D study, candlelight: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu sits alone with ledgers stacked beside her, looks out of the window, then lowers her eyes to a new letter with an unfamiliar wax seal, expression turning wary. No speech, no on-screen text.\noverall_soundscape: candle sputter, distant evening bell, paper rustle.\nnon_diegetic_music: none.",
+   "seed": 20261811
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, extreme close-up: an unfamiliar wax seal with a carved black crest, candle flame reflected; the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu's fingers lift the letter, the seal cracking, her cold eyes above it as she says quietly (S1): <d>[Chinese] 宫里的印……他们也知道了。</d> No on-screen text.\noverall_soundscape: a wax crack, candle sputter, a distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261812
+  }
+ ]
+}

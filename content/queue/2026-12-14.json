@@ -1,0 +1,363 @@
+{
+ "day": "2026-12-14",
+ "date": "2026-12-14",
+ "platform": "sph",
+ "built_at": "2026-12-13T22:30:00+00:00",
+ "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
+ "note": "12-14 队列骨架（2026-12-13 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径）。依据：demands/2026-12-13-tonight.md（CFO 20:00 定档）§三/§四/§八、state/next-plan.md「2026-12-14 计划」（22:14）、state/handoff-2026-12-13-night.md、state/buffer.json（22:26 扫）、content/2026-12-14/ + content/2026-12-13/ 实有 spec。① 今日（12-13）队列 4 条**全部 published**（kettle 08:34 / c16 12:31 / c17 18:01+sph 22:03 补发 / v10 18:03+sph 22:05 补发）→ **无 status=backup/ready 的结转条目**；唯一 backup/ready 候选 `20261210-dance-rabbit-mei-b3`（12-13 队列 slot5.backup，文件存在）四查全过，但 12-14 跳舞同日只留 1 条（slot5=v13、备位=v12）→ b3 留池不接，QC 硬拦 0 条。② **仅 1 条「已签可发」**：slot4 `20261213-c18-rain`（四查全过 + qc_assembly sha 一致 + 未发布）→ 进队，gate=ready。③ slot2/3/5 是**今晚 23:30 生产班的产物**（此刻文件尚不存在、未签核，status 统一 pending、gate=pending_production），出片后必须 strict_qc（G4）+ 组 G5 六项签核才回填 ready；**pending 不等于可发**。④ slot1 新闻空档（需求单 §三 #1 / §八 定档；证据 state/empty-slots/20261214-news-empty.md）→ 08:30 只发 slot2 一条。⑤ 生活真相 ≤1/天（policy daily_max_1）：全天仅 grease 1 条。⑥ 发布闸门不变：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → scripts/daily_publish.py exit 8 拒发；本队列不因「骨架已写」而放松。⑦ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。⑧ 22:30 实跑 `daily_publish.py --precheck --queue content/queue/2026-12-14.json`：**slot4 OK（11.6MiB） / slot2/3/5 BROKEN（文件未生成，PRECHECK_EMPTY slot1,2,3 同因）→ 但这是今晚 23:30 生产前的正常态，不是失败**；exit=7 为预期，发布班按批次 08:15 / 12:15 / 17:45 前复跑（详见 `precheck_at_build`）。",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "schedule_note": "08:30：slot1 空 + slot2 grease（只发 1 条）；12:30：slot3 c20；18:00：slot4 c18-rain（顶 MV 缺档）+ slot5 v13。与 state/policy.yaml publish.runs / slots 口径一致（08:30 slot1+2 / 12:30 slot3 / 18:00 slot4+5）。",
+ "profile": "Profile 2",
+ "profile_note": "API 路径默认 Profile 2；**每批前 15 分钟 preflight_sph.py 必须 PASS 并在 logs/ 留时间戳**（08:15 / 12:15 / 17:45）。12-13 18:00 批视频号 300342 丢档已于 22:03:20（c17）/ 22:05:10（v10）补回，sph-missing 待补 0（D-20261213-19）→ **07:00 只做验证**，无待补。假期模式 12-14 起生效，sph 失效按 D-20261213-16 **自动降级 dy/xhs，但必须响亮标记**（队列 note 写「缺视频号+原因码」、状态 published_partial、飞书告警、日报列「缺视频号」清单），不许静默。",
+ "carryover_check": {
+  "source": "content/queue/2026-12-13.json",
+  "checked_at": "2026-12-13T22:30:00+00:00",
+  "items_total": 4,
+  "published": 4,
+  "backup_or_ready_with_file": 1,
+  "detail": "12-13 队列 4 条全部 published（slot2 kettle 08:34｜slot3 c16 12:31:04｜slot4 c17 18:01:08 + sph 22:03:20 补发｜slot5 v10 18:03:02 + sph 22:05:10 补发；D-20261213-19）→ 无未发的结转条目。递归扫描 status∈(backup/ready/pending) 且 file 存在：仅 1 条 = slot5.backup `20261210-dance-rabbit-mei-b3`（final 2026-12-10T03:44，14.38s）。四查：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-10T03:45:46 六项 / qc(03:45) 新于 final(03:44)，另 motion 4.7≥4.0 —— **全过 → QC 硬拦 0 条**。但 12-14 不需接它：slot5 用今晚生产的 v13，备位按需求单 §四 B3 用 v12（motion 8.2 > b3 4.7）；b3 仍留 state/buffer.json 正选。"
+ },
+ "empty_slots": [
+  1
+ ],
+ "empty_slots_note": {
+  "1": "新闻空档：按 CFO 2026-12-13 20:00 生产单 §三 #1 / §八 定档「12-14 08:30 slot1 空，无合规当天题材就不凑、不顶旧闻（D-20261212-10 口径延续）；08:30 只发 slot2 一条」。12-14 是周一，policy lines.新闻.cadence=weekdays_only 允许发，本次空档属「无合规当天题材」而非周末结构空档。证据 state/empty-slots/20261214-news-empty.md（本班不重扫题材，只记录判定来源）。池内 news-naturalisation（12-09 事件）已超 24h，D-20261211-09 不许顶。"
+ },
+ "gate_state": {
+  "signed_ready_now": 1,
+  "signed_ready_now_note": "slot4 `20261213-c18-rain` 四查全过（qc.json 存在 10:41:24 / fails=[] / human_checked 搞笑组 2026-12-13T10:41:24 六项齐 / qc.json(10:41) 新于 final.mp4(10:33)）+ qc_assembly.final.sha256 = ac4f4ed3…（实测 sha256 一致）+ 16.33s / 1080×1920 / motion 1.8≥1.0（搞笑/对白线）/ 峰值 −3.7dB / −14.88 LUFS / ASR 0.69·0.92；未发布过（content/queue/*.json、ledger、publish-channels.log 无记录）。",
+  "pending_production": "slot2 `20261214-insight-grease`（今晚 23:30–00:30，3 镜 15.0s）、slot3 `20261213-c20-quitsmoke`（00:30–01:20，2 镜 8.0+7.1）、slot5 `20261214-dance-rabbit-mei-v13`（01:20–02:00，340 帧）。三条 G0 均已签、spec 已过 G2、交接单已 SUBMITTED（20:08 / 20:11 / 20:08），由执行会话 session-dc0f1373 23:30 起独占渲染；**出片后必须 strict_qc + 组 G5 六项签核才回填 ready**，壳子里 pending 不等于可发；任一不过按需求单 §四 备选顶（B1 wrapfilm / B2 c19-deposit / B3 v12）。",
+  "qc_blocked": "0 条（今日队列结转候选仅 b3，四查全过；无「qc.json 缺 / fails 非空 / 无 human_checked / qc 旧于成片」的条目）。",
+  "spec_g2": "22:30 实跑 check_spec：`20261214-insight-grease` PASS（3 镜，3 条 no-end 警告——insight 线仅首帧驱动 --allow-no-end，非阻塞）/ `20261213-c20-quitsmoke` PASS（2 镜 0 警告）/ `20261214-dance-rabbit-mei-v13` PASS（1 镜 dance 线）。slot4 已签成片不重跑 G2。",
+  "preflight": "每批前 15 分钟 preflight_sph.py 必须 PASS 并在 logs/ 留时间戳（08:15 / 12:15 / 17:45）；07:00 先复检视频号（12-13 丢档已补回，只验证无待补）。假期模式 sph 失效 → 自动降级 dy/xhs + 响亮标记（D-20261213-16），不许静默。"
+ },
+ "owner_decisions_needed": [
+  "**slot4 片名待确认**：`20261213-c18-rain` 的 spec.title 是《雨天才留得住人》（git 自建单起未变），CFO 20:00 生产单写《喜事挑吉日》（= spec.hook）。本队按**最新需求单**取《喜事挑吉日》（发布用队列 title）；若内容侧以 spec.title 为准，18:00 前改 queue title 即可（两处名称都在 spec 里，不影响文件/QC）。",
+  "**生活真相口径冲突（slot2）**：12-14 排的《油烟机油网》是「后果/说教型」；state/next-plan.md 12-14 计划 #5 写「说教型 → 改反转/故事型或停 1 天」。CFO 20:00 生产单已定档 08:30 slot2 并已出图/G0/SUBMITTED；本队按 CFO 单进队。若要执行 #5，须 08:00 前改排或停 1 天（slot2 空档，备 B1 wrapfilm 也同属说教型、不解决口径）。",
+  "**视频号 07:00 复检**：若 08:30 前仍 300342 → 按假期降级发 dy/xhs 并标 `published_partial` + 飞书 + 日报清单（D-20261213-16），不许静默；08:30 前须把「缺视频号+原因码」写进本队列 note。",
+  "**MV 线**：slot4 顶 MV 缺档（mv_missing_ok，D-20261212-07，不放水降 hook 闸）；12-14 12:00 前仍须给 A/B/C 硬决定（next-plan 12-14 #2）。本队列无 MV 槽与该缺档口径一致。",
+  "**今夜 3 条生产任一条 G4/G5 FAIL**：按需求单 §四 备选顶（B1 wrapfilm→slot2 / B2 c19-deposit→slot3 或 slot4 / B3 v12→slot5），顶上也要过闸；备选尽则空档并报 CFO，**不许拿未签核片顶**。"
+ ],
+ "items": [
+  {
+   "slot": 2,
+   "slug": "20261214-insight-grease",
+   "file": "content/output/20261214-insight-grease/final.mp4",
+   "title": "油烟机油网，别等到滴油再洗",
+   "desc": "油网挂满厚油，油正一颗一颗往下滴；油网糊住吸力变小，噪音越来越大。本视频由 AI 生成。#生活小妙招 #油烟机 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "pending_production",
+   "spec": "content/2026-12-14/20261214-insight-grease.json",
+   "qc": "content/output/20261214-insight-grease/qc.json",
+   "produce": "今晚 23:30–00:30 渲 3 镜（5.0/5.0/5.0 = 15.0s，--allow-no-end）+ 装配 + strict_qc（禁 --no-asr）；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-13-生活真相组-20261214-insight-grease.md（G0 已签 2026-12-13T20:07:54 / SUBMITTED 20:08 / 4 图含 1 张返工）。",
+   "conditions": [
+    "G4：strict_qc（禁 --no-asr）fails=[]；motion ≥1.0（生活真相/对白线）；峰值 ≤−1.0dB；LUFS ≥−20（目标 −15）；1080×1920；时长 15.0±0.6s",
+    "证据：0s 上屏（镜1 首帧即「油在滴」）、240px 缩略图可辨、官方 scripts/subject_ratio.py 成片原值 ≥10%（CFO 线，严于常规 8%）",
+    "台词占比告警清零（3 镜各 21 字，≥19 字硬线）；**只说吸力/噪音/油滴，绝不碰油烟与健康**",
+    "G5：生活真相组六项签核（same_person·background·props·joke·subs·badge）写进 qc.json.human_checked；evidence_on_screen_s 成片实测后回填（未实测保持 null，D-20261212-05）"
+   ],
+   "backup": {
+    "slug": "20261213-insight-wrapfilm",
+    "file": "content/output/20261213-insight-wrapfilm/final.mp4",
+    "title": "保鲜膜别直接盖热菜",
+    "desc": "热菜别直接盖保鲜膜，闷着的水汽和油会让膜贴到菜上。本视频由 AI 生成。#生活小妙招 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 生活真相组 2026-12-13T19:58:11 六项齐 / qc.json(19:58) 新于 final.mp4(19:45)；15.42s / 1080×1920 / motion 3.2≥1.0 / 峰值 −2.3dB / −15.02 LUFS / qc_assembly sha 一致；未发布过。",
+    "note": "需求单 §四 B1：slot2 不过时顶上（池内已签，0 生产 0 新图）；顶上后仍须走发布闸门。"
+   },
+   "note": "12-14 08:30 slot2（08:30 只发本条；slot1 新闻空档）。依据 CFO 2026-12-13 20:00 生产单 §三 #2 + §八。**本条目是今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；出片后 strict_qc + G5 六项才回填 ready。备选 wrapfilm（§四 B1）。"
+  },
+  {
+   "slot": 3,
+   "slug": "20261213-c20-quitsmoke",
+   "file": "content/output/20261213-c20-quitsmoke/final.mp4",
+   "title": "这次真戒了",
+   "desc": "他嘴上说戒烟，手里却掏出第二包，直接打脸。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "pending_production",
+   "spec": "content/2026-12-13/20261213-c20-quitsmoke.json",
+   "qc": "content/output/20261213-c20-quitsmoke/qc.json",
+   "produce": "今晚 00:30–01:20 渲 2 镜（8.0+7.1）+ punch 装配；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-13-搞笑组-20261213-c20-quitsmoke.md（6 图额度用满 / G0 自签 20:11 / spec PASS 20:34 / SUBMITTED 20:11）。",
+   "conditions": [
+    "G4：strict_qc（禁 --no-asr）fails=[]；motion ≥1.0（搞笑/对白线）；峰值 ≤−1.0dB；LUFS ≥−20；1080×1920；时长 16.3s±0.6（spec 2 镜 8.0+7.1 + 1.0s 定格，以装配实测为准）",
+    "2 镜长镜、镜内无 >0.35 硬切点（E4）；对象（烟）4–5s 进画（spec 3.6s）；末句「这次我真戒了」后无台词",
+    "punch 三件齐：BGM 硬断 / 1s 定格 / 真人哄堂大笑",
+    "口播逐镜 ASR ≥0.45（不许 --no-asr）；G5 搞笑组六项签核写进 qc.json.human_checked"
+   ],
+   "backup": {
+    "slug": "20261213-c19-deposit",
+    "file": "content/output/20261213-c19-deposit/final.mp4",
+    "title": "先交押金",
+    "desc": "她来退鸡蛋，老板说先交押金。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项齐 / qc.json(19:51) 新于 final.mp4(19:36)；16.33s / 1080×1920 / motion 1.1≥1.0 / 峰值 −1.4dB / −15.92 LUFS / qc_assembly sha 一致；未发布过。",
+    "note": "需求单 §四 B2：slot3 不过时顶上；若 slot4 出问题也可顶 slot4。"
+   },
+   "note": "12-14 12:30 slot3。依据 CFO 20:00 生产单 §三 #3：D7 新片《这次真戒了》，2 镜长镜 8.0+7.1（切法不动），「只改一处」= 题材换成戒烟打脸 + 末镜可见新状态（第二包递出）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。spec 落在 content/2026-12-13/（今晚按 12-13 编号生产、去向 12-14）。"
+  },
+  {
+   "slot": 4,
+   "slug": "20261213-c18-rain",
+   "file": "content/output/20261213-c18-rain/final.mp4",
+   "title": "喜事挑吉日",
+   "desc": "嫂子扛来一袋玉米找先生挑办喜事的日子，先生挑的全是雨天吉日。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "ready": true,
+   "spec": "content/2026-12-13/20261213-c18-rain.json",
+   "qc": "content/output/20261213-c18-rain/qc.json",
+   "qcheck": "fails=[] / G5 搞笑组 2026-12-13T10:41:24 六项 / qc_assembly 齐 / 顺序锚修复 v2（v1 乱序留档）/ punch 13.5 实测",
+   "title_note": "CFO 需求单写《喜事挑吉日》（=spec.hook），spec.title 实为《雨天才留得住人》；本队按最新需求单取《喜事挑吉日》，待确认（见 owner_decisions_needed[0]）。",
+   "backup": {
+    "slug": "20261213-c19-deposit",
+    "file": "content/output/20261213-c19-deposit/final.mp4",
+    "title": "先交押金",
+    "status": "ready",
+    "qcheck": "四查全过（同上 slot3.backup）；motion 1.1≥1.0；未发布过。",
+    "note": "需求单 §四 B2：slot4 出问题时可顶。"
+   },
+   "note": "12-14 18:00 slot4（顶 MV 缺档；mv_missing_ok，D-20261212-07 不放水降 hook 闸）。依据 CFO 20:00 生产单 §三 #4：池内已签已过闸，**0 生产 0 新图**，直接进队。发布前只需再跑 daily_publish 的 QC 闸（已签核 10:41:24）。；【22:37 生产班回填 ready】c18-rain D5 v2（顺序锚修复）qc fails=[]、G5 10:41:24、qc_assembly 齐。"
+  },
+  {
+   "slot": 5,
+   "slug": "20261214-dance-rabbit-mei-v13",
+   "file": "content/output/20261214-dance-rabbit-mei-v13/final.mp4",
+   "title": "我一蹦就够妖娆吧",
+   "desc": "夜广场烟花下，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "line": "跳舞",
+   "gate": "pending_production",
+   "spec": "content/2026-12-14/20261214-dance-rabbit-mei-v13.json",
+   "qc": "content/output/20261214-dance-rabbit-mei-v13/qc.json",
+   "produce": "今晚 01:20–02:00 渲 1 镜 340 帧（14s）+ RealESRGAN 超分 + 补参考片原声；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-13-跳舞组-20261214-dance-v13.md（G0 已签 20:07 / SUBMITTED 20:08）。",
+   "conditions": [
+    "motion ≥4.0（strict_qc --min-motion 4.0；不许推近/zoompan/剪辑凑，12-09 v5 教训）；fails=[]",
+    "时长 13.7–15.0s（目标 14.4s；<13.7 必须重渲 1 次，不许拿参考音硬拉）；1080×1920；有音轨（dance 线 tela_assemble 固定静音 → 补参考音兜底）",
+    "主体画幅 58–60%、耳顶全程不裁、文案 0–5.0s 不压主体、6.0s 后无文案",
+    "G5 跳舞组六项签核写进 qc.json.human_checked；title 与屏上文案一致（**内部版本号不进 title**）"
+   ],
+   "backup": {
+    "slug": "20261213-dance-rabbit-mei-v12",
+    "file": "content/output/20261213-dance-rabbit-mei-v12/final.mp4",
+    "title": "我一跺就够妖娆吧",
+    "desc": "夜广场烟花下，一只小白兔一跺脚就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-13T10:30:18 六项齐 / qc.json(10:30) 新于 final.mp4(10:24)；14.38s / 1080×1920 / motion 8.2≥4.0 / 峰值 −5.2dB / −14.14 LUFS / qc_assembly sha 一致；未发布过。",
+    "note": "需求单 §四 B3：v13 不过时顶上；再备 v11 / b3（同日跳舞只留 1 条）。"
+   },
+   "note": "12-14 18:00 slot5。依据 CFO 20:00 生产单 §三 #5（v13：慢摇两拍→突然下蹲弹起指镜头，慢-快对比钩子 + 8 字胯/双臂画圈/单脚两周转/深波浪/小跳/半转身）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。"
+  }
+ ],
+ "fallback_pool": {
+  "note": "池口径＝state/buffer.json（22:26 扫：11 正选 + 1 备）+ state/voided.json；22:30 逐条实查 qc.json（存在 / fails=[] / human_checked / qc 不旧于成片 + 线级 motion 阈值）。可用但未接主档的条目列在这里，不得因「已签核」就绕过线级/同日/时效闸。",
+  "items": [
+   {
+    "slug": "20261213-insight-wrapfilm",
+    "line": "生活真相",
+    "dur": 15.42,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-13T19:58:11",
+    "qc_check": "pass",
+    "wired_as": "slot2.backup"
+   },
+   {
+    "slug": "20261213-c19-deposit",
+    "line": "搞笑",
+    "dur": 16.33,
+    "signed_by": "搞笑组",
+    "signed_at": "2026-12-13T19:51:34",
+    "qc_check": "pass",
+    "wired_as": "slot3.backup + slot4.backup"
+   },
+   {
+    "slug": "20261213-dance-rabbit-mei-v12",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "跳舞组",
+    "signed_at": "2026-12-13T10:30:18",
+    "qc_check": "pass",
+    "wired_as": "slot5.backup"
+   },
+   {
+    "slug": "20261210-dance-rabbit-mei-b3",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "跳舞组",
+    "signed_at": "2026-12-10T03:45:46",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "同日跳舞只留 1 条：slot5=v13、备位=v12（motion 8.2 > b3 4.7）；b3 留池"
+   },
+   {
+    "slug": "20261213-dance-rabbit-mei-v11",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "跳舞组",
+    "signed_at": "2026-12-13T02:57:50",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "同日跳舞只留 1 条；v12 作备选优先（motion 8.2 > 7.5）"
+   },
+   {
+    "slug": "20261209-dance-rabbit-mei-v6b",
+    "line": "跳舞",
+    "dur": 14.38,
+    "signed_by": "Owner（等效 G5）",
+    "signed_at": "2026-12-09T09:09:55",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "同日跳舞只留 1 条；旧版低 motion（5.5）不作首选"
+   },
+   {
+    "slug": "20261213-insight-washveg",
+    "line": "生活真相",
+    "dur": 14.42,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-13T09:38:17",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "生活真相 ≤1/天（policy daily_max_1）；slot2 已排 grease，不可并列"
+   },
+   {
+    "slug": "20261213-insight-toothpaste",
+    "line": "生活真相",
+    "dur": 11.93,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-13T08:00:50",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "生活真相 ≤1/天；slot2 已排 grease"
+   },
+   {
+    "slug": "20261212-insight-ricepot",
+    "line": "生活真相",
+    "dur": 16.25,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-12T16:17:19",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "生活真相 ≤1/天；slot2 已排 grease"
+   },
+   {
+    "slug": "20261213-insight-egg",
+    "line": "生活真相",
+    "dur": 15.46,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-13T01:50:50",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "生活真相 ≤1/天；slot2 已排 grease"
+   },
+   {
+    "slug": "20261210-insight-fridge",
+    "line": "生活真相",
+    "dur": 15.54,
+    "signed_by": "生活真相组",
+    "signed_at": "2026-12-09T19:17:37",
+    "qc_check": "pass",
+    "wired_as": null,
+    "blocked": "backup-only（美型/说教争议，启用须 CFO/鸣总口径）；且与 daily_max_1 冲突"
+   }
+  ]
+ },
+ "blocked": [
+  {
+   "slug": "20261213-insight-kettle",
+   "type": "already_published",
+   "reason": "12-13 08:34 已发布（视频号重复 2 条待删 1 条，需授权）——视频号不重发，不可复用。"
+  },
+  {
+   "slug": "20261212-c16-hukou",
+   "type": "already_published",
+   "reason": "12-13 12:31:04 已发布，不可复用。"
+  },
+  {
+   "slug": "20261213-c17-proof",
+   "type": "already_published",
+   "reason": "12-13 18:01:08 已发布（sph 22:03:20 补发），不可复用。"
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v10",
+   "type": "already_published",
+   "reason": "12-13 18:03:02 已发布（sph 22:05:10 补发），不可复用。"
+  },
+  {
+   "slug": "20261210-dance-rabbit-mei-b3",
+   "type": "policy_not_wired",
+   "reason": "QC 四查全过（qc 2026-12-10T03:45:46 / fails=[] / qc 新于 final / motion 4.7≥4.0 / 未发布），但同日跳舞只留 1 条（slot5=v13、备位=v12）→ 不接位，留池；非 QC 拦截。"
+  },
+  {
+   "slug": "20261210-insight-fridge",
+   "type": "backup_only",
+   "reason": "QC 四查全过，但 backup-only（美型/说教争议，启用须 CFO/鸣总口径）；生活真相 ≤1/天，slot2 已排 grease。"
+  },
+  {
+   "slug": "20261209-c11-wafang-gpt",
+   "type": "already_published",
+   "reason": "12-12 18:01 已发布，不可复用。"
+  },
+  {
+   "slug": "20261209-c11-wafang-v2",
+   "type": "already_published",
+   "reason": "12-11 13:06 已发布，不可复用。"
+  },
+  {
+   "slug": "20261210-c-b2-charger",
+   "type": "already_published",
+   "reason": "12-11 18:01 已发布，不可复用。"
+  },
+  {
+   "slug": "20261211-news-naturalisation",
+   "type": "expired",
+   "reason": "事件 12-09，已超 24h 时效；D-20261211-09 明令不许顶新闻档。"
+  }
+ ],
+ "sources": [
+  "company/23-quality-gate.md",
+  "demands/2026-12-13-tonight.md（CFO 20:00 定档；git eaff201）",
+  "state/next-plan.md「2026-12-14 计划」（22:14）",
+  "state/handoff-2026-12-13-night.md",
+  "state/policy.yaml（2026-12-13T22:29，CFO）",
+  "state/buffer.json（22:26 扫）+ state/voided.json + state/buffer-pool.md",
+  "state/decisions.md（D-20261212-07/10/11、D-20261213-16/17/18/19）",
+  "reviews/2026-12-13-review.md",
+  "state/render-orders/2026-12-13-生活真相组-20261214-insight-grease.md、2026-12-13-搞笑组-20261213-c20-quitsmoke.md、2026-12-13-跳舞组-20261214-dance-v13.md",
+  "content/2026-12-14/20261214-insight-grease.json、20261214-dance-rabbit-mei-v13.json",
+  "content/2026-12-13/20261213-c20-quitsmoke.json、20261213-c18-rain.json",
+  "content/queue/2026-12-13.json",
+  "state/empty-slots/20261214-news-empty.md"
+ ],
+ "precheck_at_build": {
+  "at": "2026-12-13T22:30:00+00:00",
+  "cmd": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-14.json",
+  "exit": 7,
+  "result": "1 条可发 / 3 条坏（预期：slot2/3/5 成片 tonight 23:30 后才落盘）",
+  "per_slot": {
+   "2": "BROKEN 20261214-insight-grease（文件不存在）→ 备用 20261213-insight-wrapfilm",
+   "3": "BROKEN 20261213-c20-quitsmoke（文件不存在）→ 备用 20261213-c19-deposit",
+   "4": "OK 20261213-c18-rain 11.6MiB",
+   "5": "BROKEN 20261214-dance-rabbit-mei-v13（文件不存在）→ 备用 20261213-dance-rabbit-mei-v12"
+  },
+  "empty": "PRECHECK_EMPTY slot1,slot2,slot3（slot1 设计空档；slot2/3 成片未生成）",
+  "note": "precheck 只读、不改队列；exit 7 不代表建队列失败。发布前必须重跑，届时 4 条应全部 OK（或按 backup 顶）。"
+ }
+}
