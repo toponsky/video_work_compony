@@ -1,63 +1,98 @@
 {
- "type": "trial",
+ "type": "news",
  "slug": "trial-talkhead-60s",
  "title": "数字人长口播 · 60 秒技术样片",
  "version": "v1",
  "duration_target": 60.0,
  "purpose": "验证「同一首帧 + 同一 seed + 模板逐字不变」能否跨 5 段数字人不漂；样片不求好看，只验链路",
  "not_for": "不进队列 / 不进池 / 不发布，产物落 content/output/talkhead-trial-60s/",
- "shared_first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+ "shared_first_frame": "assets/characters/host-a.png",
  "shared_seed": 20261240,
  "shots": [
   {
    "n": 1,
    "dur": 7.5,
-   "compose": "digital_human",
-   "first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+   "compose": {
+    "scene": "assets/characters/host-a.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Locked medium close-up of a calm studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, beige tailored blazer over white top, seated facing camera, head and shoulders fully in frame.",
+    "neg": "close-up of face only, insert shot, cut, camera move, extra person, text, watermark"
+   },
+   "first_frame": "assets/characters/host-a.png",
    "seed": 20261240,
    "line": "每 5 欧元可支配收入，爱尔兰家庭就能存下将近 1 欧元。",
    "action": "开场，正视镜头，右手轻抬示意",
-   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 每 5 欧元可支配收入，爱尔兰家庭就能存下将近 1 欧元。</d> Action: 开场，正视镜头，右手轻抬示意. No subtitles, no watermark, no logo, no extra person, no scene change."
+   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 每 5 欧元可支配收入，爱尔兰家庭就能存下将近 1 欧元。</d> Action: 开场，正视镜头，右手轻抬示意. No subtitles, no watermark, no logo, no extra person, no scene change.",
+   "camera": "中近景锁定机位，头肩完整在画内，无切镜无推拉。",
+   "native": true
   },
   {
    "n": 2,
    "dur": 7.5,
-   "compose": "digital_human",
-   "first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+   "compose": {
+    "scene": "assets/characters/host-a.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Locked medium close-up of a calm studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, beige tailored blazer over white top, seated facing camera, head and shoulders fully in frame.",
+    "neg": "close-up of face only, insert shot, cut, camera move, extra person, text, watermark"
+   },
+   "first_frame": "assets/characters/host-a.png",
    "seed": 20261240,
    "line": "12 月 11 日，中央统计局公布三季度数据，储蓄率是 19.6%。",
    "action": "说到日期时右手指向右侧图表位",
-   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 12 月 11 日，中央统计局公布三季度数据，储蓄率是 19.6%。</d> Action: 说到日期时右手指向右侧图表位. No subtitles, no watermark, no logo, no extra person, no scene change."
+   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 12 月 11 日，中央统计局公布三季度数据，储蓄率是 19.6%。</d> Action: 说到日期时右手指向右侧图表位. No subtitles, no watermark, no logo, no extra person, no scene change.",
+   "camera": "中近景锁定机位，头肩完整在画内，无切镜无推拉。",
+   "native": true
   },
   {
    "n": 3,
    "dur": 7.5,
-   "compose": "digital_human",
-   "first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+   "compose": {
+    "scene": "assets/characters/host-a.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Locked medium close-up of a calm studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, beige tailored blazer over white top, seated facing camera, head and shoulders fully in frame.",
+    "neg": "close-up of face only, insert shot, cut, camera move, extra person, text, watermark"
+   },
+   "first_frame": "assets/characters/host-a.png",
    "seed": 20261240,
    "line": "上一季度是 19.9%，这次略低一点；2023 年以来平均是 18.8%。",
    "action": "说到两个数字时左手比出小幅手势",
-   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 上一季度是 19.9%，这次略低一点；2023 年以来平均是 18.8%。</d> Action: 说到两个数字时左手比出小幅手势. No subtitles, no watermark, no logo, no extra person, no scene change."
+   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 上一季度是 19.9%，这次略低一点；2023 年以来平均是 18.8%。</d> Action: 说到两个数字时左手比出小幅手势. No subtitles, no watermark, no logo, no extra person, no scene change.",
+   "camera": "中近景锁定机位，头肩完整在画内，无切镜无推拉。",
+   "native": true
   },
   {
    "n": 4,
    "dur": 7.5,
-   "compose": "digital_human",
-   "first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+   "compose": {
+    "scene": "assets/characters/host-a.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Locked medium close-up of a calm studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, beige tailored blazer over white top, seated facing camera, head and shoulders fully in frame.",
+    "neg": "close-up of face only, insert shot, cut, camera move, extra person, text, watermark"
+   },
+   "first_frame": "assets/characters/host-a.png",
    "seed": 20261240,
    "line": "统计局说，小幅下降是因为消费涨得比收入快：消费涨 1.4%，收入涨 1.1%。",
    "action": "身体略前倾，强调「消费涨得比收入快」",
-   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 统计局说，小幅下降是因为消费涨得比收入快：消费涨 1.4%，收入涨 1.1%。</d> Action: 身体略前倾，强调「消费涨得比收入快」. No subtitles, no watermark, no logo, no extra person, no scene change."
+   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 统计局说，小幅下降是因为消费涨得比收入快：消费涨 1.4%，收入涨 1.1%。</d> Action: 身体略前倾，强调「消费涨得比收入快」. No subtitles, no watermark, no logo, no extra person, no scene change.",
+   "camera": "中近景锁定机位，头肩完整在画内，无切镜无推拉。",
+   "native": true
   },
   {
    "n": 5,
    "dur": 7.5,
-   "compose": "digital_human",
-   "first_frame": "content/output/20261210-news-car-export/v5/anchor-f-v2.png",
+   "compose": {
+    "scene": "assets/characters/host-a.png",
+    "char": "assets/characters/host-a.png",
+    "prompt": "Locked medium close-up of a calm studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, beige tailored blazer over white top, seated facing camera, head and shoulders fully in frame.",
+    "neg": "close-up of face only, insert shot, cut, camera move, extra person, text, watermark"
+   },
+   "first_frame": "assets/characters/host-a.png",
    "seed": 20261240,
    "line": "这些数字还是初值，明年一月可能修订，先当参考，别急着下结论。",
    "action": "收尾，坐直，双手交叠",
-   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 这些数字还是初值，明年一月可能修订，先当参考，别急着下结论。</d> Action: 收尾，坐直，双手交叠. No subtitles, no watermark, no logo, no extra person, no scene change."
+   "h3_prompt": "Locked scene and character for the whole clip: a calm indoor studio news desk, soft even key light, clean light-grey background, no other people, no on-screen text; one 32-year-old East-Asian woman, shoulder-length black hair, wearing a beige tailored blazer over a white top, seated facing the camera at a fixed medium close-up framing, head and shoulders fully in frame, same face, same hair, same clothing, same background throughout, no cuts, no camera movement. She speaks directly to camera in fluent natural Mandarin, natural lip sync, calm confident delivery, spoken only once, fills the shot. Spoken line: <d>[Chinese] 这些数字还是初值，明年一月可能修订，先当参考，别急着下结论。</d> Action: 收尾，坐直，双手交叠. No subtitles, no watermark, no logo, no extra person, no scene change.",
+   "camera": "中近景锁定机位，头肩完整在画内，无切镜无推拉。",
+   "native": true
   }
  ],
  "cards": [
@@ -84,5 +119,7 @@
   "声音清楚",
   "字幕对得上",
   "每段抽 3 帧核脸/背景/衣着"
- ]
+ ],
+ "spec_exception": "本样片**故意**用 5 段 × 7.5s（而非 check_spec 建议的 ≤3 镜 ×12–15s）：验证变量是「跨段不漂」，段数越多越能暴露漂移；段短则单段失败成本低（重渲一段仅 ≈5 分钟）。此项已报 G0，属技术验证样片的刻意例外，不进生产流程。",
+ "note": "首帧用已登记主角资产 `assets/characters/host-a.png`（零新增图）；5 段全部同一张首帧 + 同一 seed 20261240，这是本次验证的核心变量。原先想用 news-car 的 anchor-f-v2，但它不在 check_spec 的主角白名单内，改用 host-a 更合规且同脸。"
 }
