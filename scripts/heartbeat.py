@@ -218,7 +218,16 @@ def check_publish_fail(quiet):
             healed.append(raw); continue
         bad.append(raw)
     if healed:
-        say(f"publish: {len(healed)} 条失败已被后续成功覆盖（自愈，不告警）", quiet)
+        # 2026-12-13 修：同一次失败被两条链路各写一行 → 计数翻倍（今晚 22:03:52 的 v10 就是 2 行同一事件）
+        # 按 (slug, 平台, 小时) 去重后再报数
+        _uk = []
+        for _raw in healed:
+            _pp = _raw[26:].split()
+            _k = (_pp[0], _pp[1], _raw[:13]) if len(_pp) >= 3 else (_raw, "", "")
+            if _k not in _uk:
+                _uk.append(_k)
+        say(f"publish: {len(_uk)} 次失败已被后续成功覆盖（自愈，不告警）：" +
+            "；".join(f"{a}/{b}@{c[11:13]}时" for a, b, c in _uk), quiet)
     if bad:
         alert("publish-fail", "最近 2 小时有发布失败", "\n".join(bad[-5:]), quiet)
     elif not healed:

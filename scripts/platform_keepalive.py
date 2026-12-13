@@ -91,11 +91,30 @@ def check(key):
         return {"platform": key, "status": "AUTH_FAIL", "detail": "页面出现登录词: " + ",".join(hits) + " | url=" + str(d.get("url"))[:80]}
     return {"platform": key, "status": "OK", "detail": f"title={d.get('title')} bodyLen={d.get('bodyLen')}"}
 
+def in_publish_window(now=None):
+    """发布窗口内让路：08:25-08:45 / 12:25-12:45 / 17:55-18:20
+    理由（2026-12-13）：心跳与发布同窗口抢 ego space → `page label not found`。
+    心跳是可延后的，发布不是。"""
+    n = now or datetime.datetime.now()
+    h, m = n.hour, n.minute
+    windows = [(8, 25, 45), (12, 25, 45), (17, 55, 60), (18, 0, 20)]
+    for wh, m0, m1 in windows:
+        if h == wh and m0 <= m < m1:
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="sph,douyin,xhs")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--force", action="store_true", help="发布窗口内也强制跑（默认让路）")
     a = ap.parse_args()
+    if in_publish_window() and not getattr(a, "force", False):
+        msg = f"{datetime.datetime.now().strftime('%H:%M')} PUBLISH_WINDOW_SKIP 发布窗口内让路（避免抢 ego space）"
+        print(msg)
+        log(f"{datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')} SKIP publish-window")
+        return 0
     keys = [k.strip() for k in a.only.split(",") if k.strip() in PLATFORMS]
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     results, need_scan, err = [], [], False

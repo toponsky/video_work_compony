@@ -101,8 +101,9 @@
    "qc": "content/output/20261213-c17-proof/qc.json",
    "ready": true,
    "qcheck": "四查全过：qc.json 存在(01:26) / fails=[] / human_checked 搞笑组 2026-12-13T01:29:29 六项齐 / qc.json(01:26) 新于 final.mp4(01:23)；16.333s / 1080×1920 / motion 1.5≥1.0 / 峰值 −4.1dB / −16.73 LUFS / ASR 1.0·1.0 / qc_assembly=single_full_run；未发布过。",
-   "note": "12-13 18:00 slot4（MV 档顶位）。依据 CFO 2026-12-13 01:57 `D-20261213-01`：原 `D-20261212-14` 的 slot4 ricepot 由本条替代（避免同日两条生活真相说教型），ricepot 留池。12-13 组合 = 08:30 生活真相(kettle) / 12:30 搞笑(c16) / 18:00 搞笑(c17)+跳舞(v10)。c17 v1 motion 0.8 FAIL 留档 final-v1-fail-motion08.mp4，v2 motion 1.5 过。｜18:0x sph 300342 失效，降级发 dy+xhs 成功（CFO 18:02 令）；视频号待扫码后补发｜22:0x 视频号已补发（clipKey 见日志），三平台齐",
-   "profile": "Profile 2"
+   "note": "12-13 18:00 slot4（MV 档顶位）。依据 CFO 2026-12-13 01:57 `D-20261213-01`：原 `D-20261212-14` 的 slot4 ricepot 由本条替代（避免同日两条生活真相说教型），ricepot 留池。12-13 组合 = 08:30 生活真相(kettle) / 12:30 搞笑(c16) / 18:00 搞笑(c17)+跳舞(v10)。c17 v1 motion 0.8 FAIL 留档 final-v1-fail-motion08.mp4，v2 motion 1.5 过。｜18:0x sph 300342 失效，降级发 dy+xhs 成功（CFO 18:02 令）；视频号待扫码后补发｜22:0x 视频号已补发（clipKey 见日志），三平台齐｜sph 23:10 已补发",
+   "profile": "Profile 2",
+   "published_at": "2026-12-13T23:10:49.429231+00:00"
   },
   {
    "slot": 5,
@@ -133,9 +134,10 @@
     "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-10T03:45:46 六项齐 / qc.json(03:45) 新于 final.mp4(03:44)；motion 4.7≥4.0；14.38s；1080×1920；未发布过。",
     "note": "仅 v10 未过闸时由发布班按 backup 顶位（仍只算当日 1 条跳舞）；启用前报 CFO。"
    },
-   "note": "12-13 18:00 slot5。依据 demands/2026-12-12-tonight.md §三 #5 + D-20261212-04①（v10 强制改进：画幅 55–58% / 大动作 / 前 3 秒钩子三项全落）。今晚渲完 G4/G5 过闸后由生产班把 status 改 ready（只补条目不重写）。【00:08 生产班回填 ready】v10 重渲 1 次（v1 13.667s<13.7 留档 clips/t01-v1-short.mp4；v2 --frames 340→14.375s）；执行会话 23:59 DONE、跳舞组 G5 00:02:51 签；qc_assembly 齐。；【00:17 生产班回填 ready】首版 13.667s<13.7 已重渲留档 t01-v1-short.mp4；本版 14.375s motion 7.9、画幅 57–60%、耳顶全程不裁（G5 note）。｜18:0x sph 300342 失效，降级发 dy+xhs 成功（CFO 18:02 令）；视频号待扫码后补发｜22:0x 视频号已补发（clipKey 见日志），三平台齐",
+   "note": "12-13 18:00 slot5。依据 demands/2026-12-12-tonight.md §三 #5 + D-20261212-04①（v10 强制改进：画幅 55–58% / 大动作 / 前 3 秒钩子三项全落）。今晚渲完 G4/G5 过闸后由生产班把 status 改 ready（只补条目不重写）。【00:08 生产班回填 ready】v10 重渲 1 次（v1 13.667s<13.7 留档 clips/t01-v1-short.mp4；v2 --frames 340→14.375s）；执行会话 23:59 DONE、跳舞组 G5 00:02:51 签；qc_assembly 齐。；【00:17 生产班回填 ready】首版 13.667s<13.7 已重渲留档 t01-v1-short.mp4；本版 14.375s motion 7.9、画幅 57–60%、耳顶全程不裁（G5 note）。｜18:0x sph 300342 失效，降级发 dy+xhs 成功（CFO 18:02 令）；视频号待扫码后补发｜22:0x 视频号已补发（clipKey 见日志），三平台齐｜sph 23:10 已补发",
    "qcheck": "fails=[] / motion 7.9≥4.0 / 14.375s（spec 14.0，+0.375 在 ±0.6 内）/ 峰值 −5.2dB / −14.14 LUFS / human_checked 跳舞组 2026-12-13T00:02:51 六项 / qc_assembly=single_full_run / qc 新于 final",
-   "profile": "Profile 2"
+   "profile": "Profile 2",
+   "published_at": "2026-12-13T23:10:49.429663+00:00"
   }
  ],
  "fallback_pool": {
