@@ -1,11 +1,14 @@
 {
- "duration": 22.32,
- "lufs": "-16.23",
- "tp": "-1.49",
- "lra": "3.10",
- "silence_d0.5_pct": 17.9,
- "silence_d0.25_pct": 21.0,
+ "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/sample-30s-vo-final.wav",
+ "duration": 22.46,
+ "lufs": "-16.16",
+ "tp": "-1.59",
+ "lra": "2.00",
+ "silence_d0.5_pct": 3.1,
+ "silence_d0.3_pct": 9.8,
+ "silence_d0.25_pct": 9.8,
  "chars": 83,
- "speech_sec_per_char": 0.24,
- "atempo": 1.0059
+ "speech_sec_per_char": 0.244,
+ "atempo": 0.7957,
+ "note": "音量 -16 LUFS（两遍 loudnorm，TP -1.59）；静音：块内 0.3s / 块间 0.7s；测量 silencedetect -35dB"
 }
