@@ -67,9 +67,9 @@ def main():
     if burn: lines.append(f"近 7 天现金日均 ¥{burn}")
     checks = []
     if ds is not None:
-        checks.append(("DeepSeek", ds, 664.97, "CNY"))
+        checks.append(("DeepSeek", ds, 963.72, "CNY"))
     if ls is not None:
-        checks.append(("LinSeek", ls, 18.29, "USD"))
+        checks.append(("LinSeek", ls, 68.20, "USD"))
     for name, bal, start, unit in checks:
         pct = bal / start * 100 if start else 0
         runway = f"，约 {bal/burn:.0f} 天" if (burn and unit == "CNY") else ""
