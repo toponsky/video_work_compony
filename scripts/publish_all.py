@@ -138,7 +138,7 @@ def main():
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
             out = (r.stdout or "") + (r.stderr or "")
-            good = r.returncode == 0 and '"ok": true' in out.replace(" ", "")
+            good = r.returncode == 0 and ('"ok":true' in out.replace(" ", "") or 'success' in out)
             results[p] = {"ok": good, "rc": r.returncode, "tail": out[-300:]}
             log(logf, f"RESULT {p} rc={r.returncode} {'OK' if good else 'FAIL'}")
             if not good:

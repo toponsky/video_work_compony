@@ -48,6 +48,9 @@ publish:
   - '18:00'
   min_gap_hours: 2
   note: 08:30 同批 slot1+2（新闻+生活真相）；12:30 slot3（搞笑）；18:00 同批 slot4+5（MV+跳舞）
+  degrade_on_sph_fail: true
+  degrade_note: 假期模式（2026-12-14→2027-01-04）：视频号 AUTH_FAIL 时自动降级发 dy+xhs，但必须响亮标记（队列
+    note + SPH_MISSING + 飞书 + 日报「缺视频号」清单），不许静默
 budget:
   monthly_cap_cny: 1000
   exclude:

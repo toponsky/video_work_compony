@@ -239,6 +239,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-13T12:31:59"
+  },
+  "20261213-c17-proof|2026-12-13|douyin": {
+   "slug": "20261213-c17-proof",
+   "day": "2026-12-13",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-13T18:01:08"
+  },
+  "20261213-c17-proof|2026-12-13|xhs": {
+   "slug": "20261213-c17-proof",
+   "day": "2026-12-13",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-13T18:01:37"
+  },
+  "20261213-dance-rabbit-mei-v10|2026-12-13|douyin": {
+   "slug": "20261213-dance-rabbit-mei-v10",
+   "day": "2026-12-13",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-13T18:02:34"
+  },
+  "20261213-dance-rabbit-mei-v10|2026-12-13|xhs": {
+   "slug": "20261213-dance-rabbit-mei-v10",
+   "day": "2026-12-13",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-13T18:03:02"
   }
  }
 }

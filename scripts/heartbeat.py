@@ -31,15 +31,16 @@ def say(msg, quiet):
     if not quiet:
         print(line)
 
-def alert(key, title, body, quiet):
-    """同 key 1 小时内只发一次"""
+def alert(key, title, body, quiet, ttl=None):
+    """同 key 在 ttl 秒内只发一次（默认 DEDUP_TTL=3600）"""
+    ttl = DEDUP_TTL if ttl is None else ttl
     try:
         d = json.load(open(DEDUP, encoding="utf-8"))
     except Exception:
         d = {}
     ts = d.get(key)
-    if ts and (now().timestamp() - ts) < DEDUP_TTL:
-        say(f"DEDUP {key}（1 小时内已告警，跳过）", quiet)
+    if ts and (now().timestamp() - ts) < ttl:
+        say(f"DEDUP {key}（{ttl//60} 分钟内已告警，跳过）", quiet)
         return
     d[key] = now().timestamp()
     json.dump(d, open(DEDUP, "w", encoding="utf-8"))
@@ -85,10 +86,48 @@ def check_pool(quiet):
         alert("pool-low", "缓冲池不足 3 条", f"当前 {n} 条（截至 {now().strftime('%H:%M')}），假期容易断档", quiet)
 
 
+# 2026-12-13 新增：交接期 / 计划性停渲豁免（值班经理 17:1x 请求；D-20261213-09）
+EXPECTED_IDLE_WINDOWS = [("16:50", "17:10"), ("23:05", "23:45"), ("04:55", "05:40")]
+
+
+def _in_expected_window(now_dt):
+    hm = now_dt.strftime("%H:%M")
+    for a, b in EXPECTED_IDLE_WINDOWS:
+        if a <= hm <= b:
+            return f"交接期 {a}-{b}"
+    p = os.path.join(STATE, "gpu-idle-expected.yaml")
+    if os.path.exists(p):
+        try:
+            txt = open(p, encoding="utf-8").read()
+            until = None
+            for line in txt.splitlines():
+                if line.strip().startswith("until:"):
+                    until = line.split(":", 1)[1].strip().strip('"\'')
+            if until:
+                cur = now_dt.strftime("%H:%M")
+                if cur <= until:
+                    return f"计划性空闲（state/gpu-idle-expected.yaml until {until}）"
+        except Exception:
+            pass
+    return None
+
+
+def _last_busy_hm(vals):
+    """给个粗略「最近一次 >30% 出现在第几段」——无法精确到分钟时写明是段号"""
+    for i in range(len(vals) - 1, -1, -1):
+        if vals[i] and vals[i] > 30:
+            return f"{len(vals)-i} 段前（>30%）"
+    return None
+
+
 def check_gpu_window(quiet):
-    """白天窗口 09:00-23:00：利用率 <30% 且无渲染进程 → 告警（D-20261213-15）"""
+    """白天窗口 09:00-23:00：利用率 <30% 且无渲染进程 → 告警（D-20261213-15 / D-20261213-09）"""
     now_dt = datetime.datetime.now()
     if not (9 <= now_dt.hour < 23):
+        return
+    exempt = _in_expected_window(now_dt)
+    if exempt:
+        say(f"gpu-window: 跳过（{exempt}）", quiet)
         return
     try:
         d = json.loads(urllib.request.urlopen(
@@ -105,9 +144,33 @@ def check_gpu_window(quiet):
                           capture_output=True, text=True).stdout.strip()
     say(f"gpu-window(09-23): 近30分钟均值 {avg:.0f}% | 渲染进程 {'有' if busy else '无'}", quiet)
     if avg < 30 and not busy:
-        alert("gpu-window-idle", "白天窗口 GPU 利用率低",
-              f"近 30 分钟均值 {avg:.0f}%（目标 ≥80%），且无渲染进程。\n"
-              f"按 D-20261213-15：立刻喂 backlog（变体/超分/备用镜）。", quiet)
+        # 证据：功率/占用/lock/最近忙时点，让值班 1 秒判断「真空转 vs 计划性停」
+        try:
+            nv = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,power.draw", "--format=csv,noheader"],
+                                capture_output=True, text=True, timeout=8).stdout.strip()
+        except Exception:
+            nv = "n/a"
+        lock = os.path.join(STATE, "gpu.lock")
+        lock_owner = "-"
+        if os.path.exists(lock):
+            try:
+                lock_owner = open(lock, encoding="utf-8").read().strip()[:40]
+            except Exception:
+                lock_owner = "?"
+        last_busy = f"{last_busy_hm}" if (last_busy_hm := _last_busy_hm(vals)) else "n/a"
+        alert("gpu-window-idle", "白天窗口 GPU 利用率低（带判据）",
+              f"近 30 分钟均值 {avg:.0f}%（目标 ≥80%）｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
+              f"若这是计划性停渲：写 state/gpu-idle-expected.yaml（until: HH:MM + reason）即可停止告警。\n"
+              f"否则按 D-20261213-07：立刻喂 backlog（变体/超分/备用镜）。",
+              quiet, ttl=1200)  # 20 分钟，不再 1 小时
+    else:
+        # GPU 恢复忙 → 解除去重键，下次真掉下去能立刻再报
+        try:
+            d = json.load(open(DEDUP, encoding="utf-8"))
+            if "gpu-window-idle" in d:
+                d.pop("gpu-window-idle"); json.dump(d, open(DEDUP, "w", encoding="utf-8"))
+        except Exception:
+            pass
 
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
