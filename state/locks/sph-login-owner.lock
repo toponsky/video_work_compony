@@ -1,0 +1,9 @@
+session-d11ce89f-3be4-4a53-948e-15377fb8ff13
+since=2026-12-13T18:47:00+00:00
+expires=2026-12-14T09:00:00+00:00
+owner=lead (IM 会话：视频号登录失效需扫码 18:40)
+scope=视频号登录页 sph-login-qr + 缺视频号补发（2026-12-13 slot4 c17-proof / slot5 v10）
+rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）
+page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码，可直接扫屏幕）
+snap=python3 scripts/sph_login_recover.py --snap --deliver   # 现截活动码到 content/sph-qr.png 并复制到 ~/.dsh/im/
+note=ego_sweep 在 lock 有效期间保留 sph-login-qr，不再每 2 小时把登录页关掉

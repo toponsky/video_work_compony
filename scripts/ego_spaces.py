@@ -5,6 +5,7 @@
   python3 scripts/ego_spaces.py            # 列出当前 agent 创建的 space
   python3 scripts/ego_spaces.py --count    # 只输出数量（心跳/自检用）
   python3 scripts/ego_spaces.py --close    # 关掉所有 agent 创建的 space（keep:false）
+  python3 scripts/ego_spaces.py --close --keep sph-login-qr   # 保留指定 space（扫码登录恢复用）
 
 退出码：0 = 无残留；1 = 有残留；2 = ego 调用失败
 """
@@ -22,8 +23,10 @@ CLOSE_JS = '''(async () => {
   const list = await listTaskSpaces();
   const arr = Array.isArray(list) ? list : (list?.spaces ?? []);
   const PREFIX = "__PREFIX__";
+  const KEEP = __KEEP__;   // 扫码登录恢复期间不许关掉登录页（关了扫了也不落 cookie）
   const mine = arr.filter(s => (s.createdBy === "agent" || s.createdBy == null)
-                                && (!PREFIX || String(s.name || "").startsWith(PREFIX)));
+                                && (!PREFIX || String(s.name || "").startsWith(PREFIX))
+                                && !KEEP.includes(String(s.name || "")));
   const done = [];
   for (const s of mine) {
     try { await completeTaskSpace(s.id ?? s.taskId, { keep: false }); done.push(s.name); }
@@ -41,10 +44,18 @@ def run(js, timeout=120):
 
 def main():
     prefix = ""
+    keep = []
     for i, a in enumerate(sys.argv):
         if a == "--prefix" and i + 1 < len(sys.argv):
             prefix = sys.argv[i + 1]
-    out = run((CLOSE_JS.replace("__PREFIX__", prefix) if "--close" in sys.argv else JS))
+        if a == "--keep" and i + 1 < len(sys.argv):
+            keep = [x.strip() for x in sys.argv[i + 1].split(",") if x.strip()]
+    if "--close" in sys.argv:
+        js = (CLOSE_JS.replace("__PREFIX__", prefix)
+                      .replace("__KEEP__", json.dumps(keep, ensure_ascii=False)))
+    else:
+        js = JS
+    out = run(js)
     line = next((l for l in out.splitlines() if l.startswith(("SPACES:", "CLOSED:", "SPACES_ERR:"))), None)
     if not line:
         print("EGO_ERR 无输出：" + out.strip().splitlines()[-1][:160] if out.strip() else "EGO_ERR 空输出")

@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""视频号扫码登录：自愈看守 + 18:00 批补发（2026-12-13 事故后固化）。
+
+背景（2026-12-13 16:40 起 2 小时故障）：
+  - 视频号网页会话到期后必须手机扫码；二维码只在登录页打开时有效，页面一关扫了也不落 cookie。
+  - ego 清扫（每 2 小时 :15）会在没有发布进程时把所有 space 关掉 → 登录页被杀，扫码窗口作废。
+  - 每封「登录失效」告警会拉起新会话，多会话同时重取二维码 → 互相把对方的码作废（17:27–18:12 至少 6 次）。
+  本脚本 = 唯一看守：保持登录页打开、页面被清掉就自己重开、一登录就补发缺的视频号，不再靠人盯。
+
+用法：
+  python3 scripts/sph_login_recover.py                 # 后台看守（默认到次日 09:00）
+  python3 scripts/sph_login_recover.py --snap          # 现截当前活动码到 content/sph-qr.png（不重载页面，不废码）
+  python3 scripts/sph_login_recover.py --snap --deliver # 再复制一份到 ~/.dsh/im/，供 dsh_im_return_file 投递
+  python3 scripts/sph_login_recover.py --deadline 2026-12-13T22:00
+  python3 scripts/sph_login_recover.py --publish-only  # 已确认登录时，只做一次补发
+
+输出：state/sph-login-recover.log；退出码 0=已恢复并补发完成/无需补发，3=到点仍未扫码，1=异常
+"""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(PROJ, "scripts"))
+PY = sys.executable
+SPACE = "sph-login-qr"
+LOG = os.path.join(PROJ, "state", "sph-login-recover.log")
+OUT_PNG = os.path.join(PROJ, "content", "sph-qr.png")
+IM_DIR = os.path.expanduser("~/.dsh/im")
+PI = "http://192.168.178.132:8080"
+POLL = 20            # 每 20s 看一次登录页有没有跳走
+PREFLIGHT_EVERY = 180  # 每 3 分钟用接口复核一次（页面没跳走但已登录的情况）
+
+
+def log(msg):
+    line = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S") + " " + msg
+    print(line, flush=True)
+    try:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+
+# ---------- ego 操作 ----------
+
+def _ego(js, timeout=120):
+    r = subprocess.run(["ego-browser", "nodejs"], input=js, capture_output=True, text=True, timeout=timeout)
+    return (r.stdout or "") + (r.stderr or "")
+
+
+URL_JS = '''(async () => {
+  const list = await listTaskSpaces();
+  const arr = Array.isArray(list) ? list : (list?.spaces ?? []);
+  const s = arr.find(x => x.name === "%s");
+  if (!s) { console.log("NOSPACE"); return; }
+  const t = await taskSpace(s.id ?? s.taskId);
+  const ps = await t.pages();
+  console.log("URL:" + (ps[0] ? await ps[0].url() : ""));
+})().catch(e => console.log("EGO_ERR:" + String(e).slice(0, 160)));
+'''
+
+
+def page_url():
+    out = _ego(URL_JS % SPACE, timeout=90)
+    if "NOSPACE" in out:
+        return None, "NOSPACE"
+    line = next((l[4:] for l in out.splitlines() if l.startswith("URL:")), None)
+    if line is None:
+        return None, "EGO_ERR " + out.strip().splitlines()[-1][:120] if out.strip() else "EGO_ERR 空输出"
+    return line, ""
+
+
+def reopen_login():
+    """重开登录页并截一张码；页面保持打开（扫码后要它在线才能落 cookie）。"""
+    import relogin_sph
+    url = relogin_sph.shot(True)
+    if "login" in url:
+        relogin_sph.crop_qr()
+        log("REOPEN 登录页已重开并出码 " + url[:90])
+    else:
+        log("REOPEN 打开后不是登录页（可能刚恢复）：" + url[:90])
+    return url
+
+
+def snap(fresh=False):
+    """现截当前页面的活动码（默认不重载，避免把正在被扫的码作废）。"""
+    import relogin_sph
+    if fresh:
+        return OUT_PNG, reopen_login()
+    raw = os.path.join("/tmp", "sph-qr-snap.png")
+    js = '''(async () => {
+      const list = await listTaskSpaces();
+      const arr = Array.isArray(list) ? list : (list?.spaces ?? []);
+      const s = arr.find(x => x.name === "%s");
+      if (!s) { console.log("NOSPACE"); return; }
+      const t = await taskSpace(s.id ?? s.taskId);
+      const ps = await t.pages();
+      if (!ps[0]) { console.log("NOPAGE"); return; }
+      await ps[0].screenshot({ path: "%s" });
+      console.log("URL:" + await ps[0].url());
+    })().catch(e => console.log("EGO_ERR:" + String(e).slice(0, 160)));
+    ''' % (SPACE, raw)
+    out = _ego(js, timeout=120)
+    if "NOSPACE" in out or "NOPAGE" in out:
+        return None, "NOSPACE"
+    if "EGO_ERR" in out:
+        return None, out.strip().splitlines()[-1][:160]
+    relogin_sph.RAW_PNG = raw
+    try:
+        relogin_sph.crop_qr()
+    except SystemExit:
+        return None, "没裁到二维码（可能仍「加载失败」或已登录）"
+    url = next((l[4:] for l in out.splitlines() if l.startswith("URL:")), "")
+    return OUT_PNG, url
+
+
+def deliver(path):
+    os.makedirs(IM_DIR, exist_ok=True)
+    dst = os.path.join(IM_DIR, "sph-qr-" + datetime.datetime.now().strftime("%H%M%S") + ".png")
+    shutil.copyfile(path, dst)
+    return dst
+
+
+def qr_expired(path):
+    """判断裁出的码是不是「已过期」那张。
+
+    微信把过期码糊化并在中心盖刷新图标：纯黑像素几乎消失。实测有效码
+    纯黑(<20)占比 0.22–0.23，过期糊化码 ≈0，取阈值 0.05。
+    （2026-12-13 19:53 现截投给鸣总的就是一张过期码，白等一轮，故加此自检。）
+    """
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("L")
+        n = float(im.width * im.height)
+        black = sum(1 for v in im.getdata() if v < 20)
+        return black / n < 0.05
+    except Exception:
+        return False
+
+
+# ---------- 登录态 / 补发 ----------
+
+def preflight():
+    try:
+        r = subprocess.run([PY, os.path.join(PROJ, "scripts", "preflight_sph.py")],
+                           capture_output=True, text=True, timeout=180)
+        out = ((r.stdout or "") + "\n" + (r.stderr or "")).strip().splitlines()
+        return r.returncode, (out[-1] if out else "")
+    except Exception as e:
+        return 1, "EXC " + str(e)[:80]
+
+
+def load_day():
+    """优先看守的补发日：环境变量 > 最近一个 published_partial 的日子。"""
+    env = os.environ.get("SPH_RECOVER_DAY")
+    if env:
+        return env
+    best = None
+    qdir = os.path.join(PROJ, "content", "queue")
+    for fn in sorted(os.listdir(qdir), reverse=True):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            q = json.load(open(os.path.join(qdir, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        part = [it for it in q.get("items", []) if it.get("status") == "published_partial"]
+        if part:
+            return fn[:-5]
+    return best or datetime.date.today().isoformat()
+
+
+def pending_slots(day):
+    q = json.load(open(os.path.join(PROJ, "content", "queue", f"{day}.json"), encoding="utf-8"))
+    return [(int(it.get("slot")), it.get("slug")) for it in q.get("items", [])
+            if it.get("status") == "published_partial" and it.get("slug")]
+
+
+def sph_already(slug, day):
+    try:
+        data = json.load(urllib.request.urlopen(f"{PI}/api/company", timeout=15))
+        for r in data.get("items", []):
+            if r.get("day") == day and r.get("slug") == slug:
+                plats = r.get("platforms") or []
+                if isinstance(plats, str):
+                    try:
+                        plats = json.loads(plats)
+                    except Exception:
+                        plats = []
+                if "sph" in plats:
+                    return "PI"
+    except Exception as e:
+        log(f"PI_CHECK_FAIL {e}")
+    for lp in ("state/publish-ledger.json",):
+        try:
+            d = json.load(open(os.path.join(PROJ, lp), encoding="utf-8"))
+            if f"{slug}|{day}|sph" in d:
+                return "LEDGER"
+        except Exception:
+            pass
+    return ""
+
+
+def alert(level, title, body):
+    try:
+        subprocess.run([PY, os.path.join(PROJ, "scripts", "alert.py"),
+                        "--level", level, "--title", title, "--body", body],
+                       capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        log("ALERT_FAIL " + str(e)[:80])
+
+
+def finalize_pi(slug, day):
+    base = f"{PI}/api/company"
+    try:
+        data = json.load(urllib.request.urlopen(base, timeout=15))
+    except Exception as e:
+        log(f"FINALIZE_GET_FAIL {slug} {e}")
+        return False
+    row = next((i for i in data.get("items", []) if i.get("slug") == slug and i.get("day") == day), None)
+    if not row:
+        log(f"FINALIZE_NO_ROW {slug}")
+        return False
+    plats = row.get("platforms") or []
+    if isinstance(plats, str):
+        try:
+            plats = json.loads(plats)
+        except Exception:
+            plats = []
+    for p in ("sph", "douyin", "xhs"):
+        if p not in plats:
+            plats.append(p)
+    body = json.dumps({"platforms": plats, "status": "published"}, ensure_ascii=False).encode()
+    req = urllib.request.Request(f"{base}/{slug}", data=body,
+                                 headers={"Content-Type": "application/json"}, method="PATCH")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            ok = resp.status in (200, 204)
+        log(f"FINALIZE {slug} platforms={plats} status=published ok={ok}")
+        return ok
+    except Exception as e:
+        log(f"FINALIZE_PATCH_FAIL {slug} {e}")
+        return False
+
+
+def publish_sph(slot, slug, day):
+    lockpath = os.path.join(PROJ, "state", "locks", f"publish-{day}-slot{slot}.lock")
+    os.makedirs(os.path.dirname(lockpath), exist_ok=True)
+    lf = open(lockpath, "a+")
+    try:
+        fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        log(f"SLOT{slot} LOCKED 另一发布进程占锁，放弃（不重复发布）")
+        lf.close()
+        return False
+    try:
+        r = subprocess.run([PY, os.path.join(PROJ, "scripts", "publish_all.py"),
+                            "--slot", str(slot), "--platforms", "sph", "--day", day],
+                           capture_output=True, text=True, timeout=1800, cwd=PROJ)
+        tail = "\n".join(((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-4:])
+        log(f"SLOT{slot} PUBLISH rc={r.returncode} :: {tail[:400]}")
+        alert("normal" if r.returncode == 0 else "urgent",
+              f"视频号补发 slot={slot} {slug} " + ("成功" if r.returncode == 0 else "失败"), tail)
+        return r.returncode == 0
+    finally:
+        try:
+            fcntl.flock(lf, fcntl.LOCK_UN)
+        finally:
+            lf.close()
+
+
+def expire_lock():
+    """看守结束（已恢复或到点）→ 立刻让 lock 过期，清扫任务就能照常回收 space。"""
+    try:
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        with open(os.path.join(PROJ, "state", "locks", "sph-login-owner.lock"), "a", encoding="utf-8") as f:
+            f.write(f"\nclosed_at={now}\nexpires={now}\n")
+        log("LOCK expired（看守结束）")
+    except Exception as e:
+        log("LOCK_EXPIRE_FAIL " + str(e)[:80])
+
+
+def republish(start=None):
+    day = load_day()
+    log(f"REPUBLISH 检查 {day} 的 published_partial 条目")
+    done = []
+    for slot, slug in pending_slots(day):
+        why = sph_already(slug, day)
+        if why:
+            log(f"SLOT{slot} {slug} sph 已在册（{why}），跳过")
+            done.append((slot, "skip"))
+            continue
+        if start and time.time() < start:
+            log(f"SLOT{slot} 未到最早补发时间，暂缓")
+            continue
+        ok = publish_sph(slot, slug, day)
+        if ok:
+            finalize_pi(slug, day)
+            done.append((slot, "ok"))
+        else:
+            done.append((slot, "fail"))
+    summary = ",".join(f"slot{s}={r}" for s, r in done) or "无待补发条目"
+    log("REPUBLISH_RESULT " + summary)
+    return summary, done
+
+
+# ---------- 主流程 ----------
+
+def check_loop(deadline, publish_start=None):
+    if page_url()[0] is None:
+        reopen_login()
+    n = 0
+    last_pf = 0.0
+    while time.time() < deadline:
+        n += 1
+        url, err = page_url()
+        if err == "NOSPACE":
+            log(f"#{n} 登录页不见了（可能被清扫关掉）→ 重开")
+            reopen_login()
+            time.sleep(5)
+            continue
+        if err:
+            log(f"#{n} 查页面失败：{err}")
+        if url and "login" not in url:
+            log(f"#{n} 页面已跳离登录页（疑似扫码完成）：{url[:90]}")
+            rc, out = preflight()
+            log(f"#{n} preflight rc={rc} {out[:80]}")
+            if rc == 0:
+                return True
+        if time.time() - last_pf >= PREFLIGHT_EVERY:
+            last_pf = time.time()
+            rc, out = preflight()
+            if rc == 0:
+                log(f"#{n} preflight LOGIN_OK {out[:60]}")
+                return True
+            log(f"#{n} preflight rc={rc} {out[:70]} url={'login' if (url and 'login' in url) else (url or '')[:60]}")
+        elif n % 6 == 0:
+            log(f"#{n} 看守中 url={'login' if (url and 'login' in url) else (url or '')[:60]}")
+        time.sleep(POLL)
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--snap", action="store_true", help="现截当前活动码（不重载）")
+    ap.add_argument("--fresh", action="store_true", help="配合 --snap：重开登录页再截")
+    ap.add_argument("--deliver", action="store_true", help="把码复制到 ~/.dsh/im/")
+    ap.add_argument("--publish-only", action="store_true", help="只做一次补发")
+    ap.add_argument("--deadline", default="", help="看守截止时间，如 2026-12-13T22:00；默认次日 09:00")
+    ap.add_argument("--publish-start", default="", help="早于该时间不补发（避免深夜误发），如 2026-12-14T08:30")
+    a = ap.parse_args()
+
+    if a.snap:
+        p, url = snap(fresh=a.fresh)
+        if not p:
+            print("SNAP_FAIL " + str(url))
+            return 1
+        expired = qr_expired(p)
+        if expired and not a.fresh:
+            log("SNAP 当前码已过期（糊化+刷新图标）→ 重载登录页重取，不投过期码")
+            print("SNAP_EXPIRED 当前码已过期 → 重载重取")
+            p, url = snap(fresh=True)
+            if not p:
+                print("SNAP_FAIL " + str(url))
+                return 1
+            expired = qr_expired(p)
+        if expired:
+            print("SNAP_STALE 重载后码仍糊化（iframe 可能加载失败），不投递 " + str(url)[:80])
+            return 2
+        print("SNAP_OK " + p + " " + str(url)[:90])
+        if a.deliver:
+            print("DELIVER " + deliver(p))
+        return 0
+
+    if a.publish_only:
+        rc, out = preflight()
+        log(f"publish-only preflight rc={rc} {out[:80]}")
+        if rc != 0:
+            print("NOT_LOGGED_IN " + out[:120])
+            return 2
+        print("REPUBLISH " + republish()[0])
+        return 0
+
+    if a.deadline:
+        deadline = datetime.datetime.fromisoformat(a.deadline).timestamp()
+    else:
+        tomorrow = (datetime.datetime.now() + datetime.timedelta(days=1)).date()
+        deadline = datetime.datetime.combine(tomorrow, datetime.time(9, 0)).timestamp()
+    publish_start = datetime.datetime.fromisoformat(a.publish_start).timestamp() if a.publish_start else None
+
+    log(f"===== recover watch start deadline={datetime.datetime.fromtimestamp(deadline)} =====")
+    if check_loop(deadline, publish_start):
+        log("LOGIN_RECOVERED 进入补发")
+        time.sleep(3)
+        summary, done = republish(start=publish_start)
+        expire_lock()
+        alert("normal", "视频号登录已恢复", "扫码成功，补发结果：" + summary)
+        return 0
+    log("WATCH_RESULT=still_auth_fail（到点仍未扫码，未补发；登录页保持打开）")
+    expire_lock()
+    alert("urgent", "视频号仍未扫码登录", "看守到点仍未恢复，08:30/05:00 的发布与采集会失败，需人工扫码。")
+    return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

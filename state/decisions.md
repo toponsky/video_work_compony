@@ -2909,3 +2909,11 @@ python3 scripts/publish_all.py --slot N
     4. **日报列出「缺视频号」清单**，不许只在日志里
   - 假期结束后改回显式降级
 - 开发部同时修掉一个真 bug：`publish_all.py` 的成功判定 `'"ok": true' in out.replace(" ","")` 永远匹配不上 → 已改为 `'"ok":true' in out.replace(" ","") or 'success' in out`
+
+## D-20261213-18 · 18:00 批视频号丢档（2026-12-13 21:00 到点判定）
+
+- **事实**：视频号登录 17:21 起失效（300342），至 21:00 未恢复（19:58 复检仍 300342）
+- **影响**：18:00 批 `20261213-c17-proof` / `20261213-dance-rabbit-mei-v10` **抖音+小红书已发**（18:01:08–18:03:02），**视频号未发**
+- **判定**：按主管 18:47 口径 —— **记「18:00 批视频号丢档」**，队列保持 `published_partial`
+- **补发**：**明早 07:00 复检**，登录恢复即用 `publish_all --slot 4/5 --platforms sph` 补两条；**补前必须 GET-merge platforms**（`publish_sph_api.py` upsert 会覆盖，`record_publish` SKIP_DUP 不补列）
+- **08:30 前补不回来** → 08:30 照发新内容，这两条顺延到当天任一窗口补；**宁晚勿丢**

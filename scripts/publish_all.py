@@ -13,6 +13,7 @@ CFO 2026-12-12 12:08 令：假期里没有「12:35 手动补」这种动作，�
   1. 读队列 content/queue/<day>.json，取该 slot 的 slug/file/title/desc
   2. 校验：文件存在、qc.json 存在且新于成片、human_checked 非空（复用发布闸门口径）
   3. 逐平台调用 scripts/publish_platform.py（--slug 让他回写中台 platforms）
+     3.5 台账里已 success 的平台直接 SKIP（防「重跑一条命令」变成双发）
   4. 任一平台失败 → scripts/alert.py --level urgent 飞书，写清平台+错误
   5. 收尾：跑 scripts/verify_platforms.py --day <day> 打印三平台核验
   6. 全过程写 logs/publish-all-<day>-slot<N>.log
@@ -61,6 +62,48 @@ def gate(item):
     if os.path.getmtime(qc) < os.path.getmtime(video):
         return False, "QC_STALE（qc.json 比成片旧）"
     return True, "OK"
+
+
+PLAT_LEDGER = {"sph": "channels", "dy": "douyin", "xhs": "xhs", "yt": "youtube"}
+
+
+def ledger_ok(slug, day, p):
+    """台账（state/publish-ledger.json）里同 slug+day+平台 已经 success 就不再发。
+
+    口径与 daily_publish.fanout_platforms 的 FANOUT_SKIP_DUP 一致。
+    2026-12-13 事故：18:00 批视频号挂 → 降级只发 dy+xhs，两条实际都成功，
+    但 publish_all 判失败，告警正文让「重跑 publish_all.py --slot 4」——
+    照做会把 dy/xhs 双发。加这一层，重跑自动跳过已成功平台。
+    """
+    try:
+        items = json.load(open(os.path.join(ROOT, "state", "publish-ledger.json"),
+                               encoding="utf-8")).get("items", {})
+    except Exception:
+        return False
+    return items.get(f"{slug}|{day}|{PLAT_LEDGER.get(p, p)}", {}).get("status") == "success"
+
+
+def judge(rc, out):
+    """成功判定只认 publish_platform.py 打印的结果 JSON（ok / found_in_manager）。
+
+    旧口径 `'"ok": true' in out.replace(" ", "")` 永远不成立（去空格后子串还带空格），
+    曾把成功发布判成失败并发假告警；而 `'success' in out` 又会把 xhs 失败页
+    `/publish/success?...` 误判为成功。两种子串都不能用。
+    """
+    if rc != 0:
+        return False
+    for line in out.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        if isinstance(r, dict) and "ok" in r:
+            return bool(r.get("ok")) or bool(r.get("found_in_manager"))
+    flat = out.replace(" ", "")
+    return ('"ok":true' in flat) or ('"found_in_manager":true' in flat)
 
 
 def alert(title, body):
@@ -126,6 +169,10 @@ def main():
 
     results = {}
     for p in plats:
+        if not a.dry and ledger_ok(item["slug"], day, p):
+            results[p] = {"ok": True, "rc": 0, "tail": "SKIP_DUP 台账已 success"}
+            log(logf, f"SKIP {p} ({PLAT_NAMES[p]})：台账已 success，不重复发")
+            continue
         cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_platform.py"), p,
                "--file", os.path.join(ROOT, item["file"]) if not os.path.isabs(item["file"]) else item["file"],
                "--title", item.get("title", ""), "--desc", item.get("desc", ""),
@@ -138,7 +185,7 @@ def main():
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
             out = (r.stdout or "") + (r.stderr or "")
-            good = r.returncode == 0 and ('"ok":true' in out.replace(" ", "") or 'success' in out)
+            good = judge(r.returncode, out)
             results[p] = {"ok": good, "rc": r.returncode, "tail": out[-300:]}
             log(logf, f"RESULT {p} rc={r.returncode} {'OK' if good else 'FAIL'}")
             if not good:
@@ -154,7 +201,8 @@ def main():
         detail = "\n".join(f"- {PLAT_NAMES[p]}：rc={results[p]['rc']} {results[p]['tail'][-160:]}" for p in failed)
         alert(f"发布失败 slot={a.slot} {item['slug']}",
               f"平台：{', '.join(PLAT_NAMES[p] for p in failed)}\n{detail}\n"
-              f"需要：确认登录/网络后重跑 publish_all.py --slot {a.slot}")
+              f"需要：确认登录/网络后重跑（台账已成功的平台会自动 SKIP）"
+              f" python3 scripts/publish_all.py --slot {a.slot}")
 
     # 收尾核验
     try:

@@ -67,6 +67,13 @@ night:
   escalate_if_stuck_min: 45
   order_rule: 按「最早上线时间」排，不按组排：生活真相→跳舞→搞笑→MV；同一档两条（生活真相+跳舞）先做完
   min_deliverable: 09:00 两条（生活真相+跳舞）必须先出；12:30 搞笑次之；18:00 MV 最后
+backlog_priority:  # CFO 2026-12-13 18:20 裁定
+  - 1 新内容（有钱出图）      # 最优先：超分能填卡但不出内容
+  - 2 备用镜变体（图 $0）
+  - 3 旧片超分（限量 ≤2 条/天）
+  - 4 A/B 装配（CPU，不占卡）
+  rule: 假期唯一目的是粉丝，不是利用率数字；记分卡看有效产出（进队列条数）
+
 backlog:
   target_min: 3
   fill_within_min: 10

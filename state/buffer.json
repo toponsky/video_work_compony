@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-13T17:52:11",
- "approved_total": 39,
- "buffer_items": 9,
+ "scanned_at": "2026-12-13T20:01:26",
+ "approved_total": 41,
+ "buffer_items": 11,
  "backup_items": 1,
  "items": [
   {
@@ -85,10 +85,30 @@
    ]
   },
   {
+   "slug": "20261213-insight-wrapfilm",
+   "duration": 15.42,
+   "signed_by": "生活真相组",
+   "signed_at": "2026-12-13T19:58:11",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261213-dance-rabbit-mei-v11",
    "duration": 14.38,
    "signed_by": "跳舞组",
    "signed_at": "2026-12-13T02:57:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261213-c19-deposit",
+   "duration": 16.33,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-13T19:51:34",
    "published": false,
    "final": [
     "final.mp4"

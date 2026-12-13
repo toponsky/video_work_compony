@@ -503,6 +503,33 @@ def main():
             print("AUTH_ALERT_SENT", flush=True)
         except Exception as e:
             print("告警失败:", str(e)[:80], flush=True)
+
+        # 2026-12-13 假期降级（CFO 18:12 令，policy: publish.degrade_on_sph_fail）
+        # sph 挂掉不 abort 整批：继续把该条降级发到 dy + xhs，并响亮标记
+        _deg = False
+        try:
+            _pol = open(os.path.join(ROOT, "state", "policy.yaml"), encoding="utf-8").read()
+            _deg = "degrade_on_sph_fail: true" in _pol
+        except Exception:
+            _deg = False
+        if _deg:
+            print("SPH_SKIPPED AUTH_FAIL 降级发 dy+xhs", flush=True)
+            fanout_platforms(item, q)   # 内部有 DUP 检查，不会重复发
+            item["status"] = "published_partial"
+            item["note"] = ((item.get("note") or "") + "｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph").strip("｜")
+            item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            try:
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                                "--level", "urgent",
+                                "--subject", f"【缺视频号】{item['slug']} 已降级发 dy+xhs",
+                                "--body", (f"slot={a.slot} {item['slug']}\n"
+                                           f"视频号 300342 失效，已发抖音+小红书，队列标 published_partial\n"
+                                           f"扫码后请补：python3 scripts/publish_all.py --slot {a.slot} --platforms sph")],
+                               timeout=120)
+            except Exception:
+                pass
+            print(f"PARTIAL {item['slug']}（dy+xhs 已发，sph 待补）", flush=True)
         return
     cmd += ["--profile", chosen]
     print(f"USING_PROFILE {chosen}", flush=True)

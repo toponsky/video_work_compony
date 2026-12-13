@@ -4,6 +4,8 @@
 规则：
   - 没有正在跑的发布/采集（daily_publish / publish_platform / collect_* / preflight）才动手
   - 关掉所有 agent 创建的 space（keep:false），保留用户自己的浏览器窗口
+  - **例外**：state/locks/sph-login-owner.lock 有效（视频号正在等扫码）时保留登录页 space
+    sph-login-qr —— 登录页被关掉的话，用户扫码也不会落 cookie（2026-12-13 18:15 因此白扫）。
   - 清完把结果写 state/ego-sweep.log，并打一行 SWEPT: N
 
 用法：python3 scripts/ego_sweep.py [--force]
@@ -14,6 +16,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "state", "ego-sweep.log")
 BUSY = ("daily_publish.py", "publish_platform.py", "publish_sph_api.py", "collect_video_stats.sh",
         "collect_retry.py", "sph_stats_api.py", "preflight_sph.py", "platform_keepalive.py", "relogin_sph.py")
+
+
+LOCK = os.path.join(ROOT, "state", "locks", "sph-login-owner.lock")
+LOGIN_SPACE = "sph-login-qr"
+
+
+def login_recovery_active():
+    """sph-login-owner.lock 里的 expires= 还没过期 → 正在等扫码，登录页不能关。"""
+    try:
+        txt = open(LOCK, encoding="utf-8").read()
+    except Exception:
+        return False
+    import re
+    m = re.search(r"expires=([0-9T:+\-]+)", txt)
+    if not m:
+        return False
+    try:
+        exp = datetime.datetime.fromisoformat(m.group(1))
+    except Exception:
+        return False
+    if exp.tzinfo is None:
+        exp = exp.replace(tzinfo=datetime.timezone.utc)
+    return datetime.datetime.now(datetime.timezone.utc) < exp
 
 
 def busy():
@@ -35,13 +60,17 @@ def main():
         with open(LOG, "a", encoding="utf-8") as f:
             f.write(f"{now} SKIP_BUSY {','.join(b)}\n")
         return 0
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--close"],
-                       capture_output=True, text=True, timeout=240)
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--close"]
+    keep_note = ""
+    if login_recovery_active():
+        cmd += ["--keep", LOGIN_SPACE]
+        keep_note = f" KEEP={LOGIN_SPACE}"
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
     out = (r.stdout or "") + (r.stderr or "")
     line = next((l for l in out.splitlines() if l.startswith("CLOSED")), out.strip()[-120:])
-    print(line)
+    print(line + keep_note)
     with open(LOG, "a", encoding="utf-8") as f:
-        f.write(f"{now} {line}\n")
+        f.write(f"{now} {line}{keep_note}\n")
     return 0
 
 

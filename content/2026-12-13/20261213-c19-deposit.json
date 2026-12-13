@@ -1,0 +1,76 @@
+{
+ "slug": "20261213-c19-deposit",
+ "title": "先交押金",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "先交押金",
+ "hook_line": "赊账？先交押金。",
+ "reveal_line": "这袋鸡蛋，押金。",
+ "end_hook": "这袋鸡蛋，押金。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "一整塑料袋鸡蛋（十几个）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "他把袋子往柜台上一墩"
+ },
+ "note": "赊账要押金，村民直接掏出整袋鸡蛋当押金，荒诞又合理。｜2026-12-13 18:16 搞笑组补台词到 5 句（pro 原稿每镜只有 1 句，占比过不了闸），并按 D5 教训加了「say each line exactly once」与末句后无台词。｜18:26 资产改名走 D6 系列命名（N1 不在 LEAD_CHARS/D 系列正则内，改 D6 即第 6 条新资产实验）。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "村民：老板，先赊袋米，月底给钱。／老板：赊账？先交押金。／村民：押金？我身上没钱啊。",
+   "action": "老板站在柜台后开口；村民想了想，从外套内侧口袋掏出一整塑料袋鸡蛋，放到柜台上。",
+   "camera": "中全景锁定机位，两人全身在画内，无切镜无特写。",
+   "compose": {
+    "scene": "assets/scenes/comedy-shop-counter-D6.png",
+    "char": "assets/characters/comedy-shopowner-D6-front.png",
+    "prop": "assets/characters/comedy-debtor-D6-front.png",
+    "prompt": "Wide medium-full locked shot of a village shop counter, glass display counter, cement floor, shelves in background, plastic door curtain at side. A 45-year-old male shop owner in blue cloth apron with sleeve protectors stands behind the counter, a wooden abacus and a scale on the countertop. A 38-year-old male villager in old camouflage coat and cloth shoes stands in front of the counter, facing the owner, empty hands, neutral expression. Natural daylight from front, no readable text, no brand, no close-up.",
+    "neg": "close-up, insert shot, macro shot, cut, readable text, watermark, third person, animal, brand, logo, handheld, dutch angle, over-the-shoulder"
+   },
+   "end_prompt": "Same wide locked camera, same medium-full body framing. A large clear plastic bag containing about a dozen eggs is now placed on the glass counter between the two men, occupying a prominent central position. The shop owner looks down at the bag, slightly surprised. The villager stands with one hand still resting on the bag. No readable text, no close-up.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both men fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — A village corner shop: glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip curtain at the left door, an old scale on the counter, concrete floor, warm afternoon light. S1 is the 45-year-old shopkeeper in a faded blue apron, standing behind the counter. S2 is the 38-year-old villager in an old camouflage jacket, cloth shoes, standing in front of the counter holding a plastic shopping bag. The villager walks two steps to the counter and leans on it. The shopkeeper puts one hand on the counter and looks at him. At 00:00.500 (S2): <d>[Chinese] 老板，先赊袋米，月底给钱。</d> At 00:03.000 (S1): <d>[Chinese] 赊账？先交押金。</d> At 00:05.400 (S2): <d>[Chinese] 押金？我身上没钱啊。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. No on-screen text, no subtitles, no third person.\noverall_soundscape: small shop ambience, footsteps on concrete, a plastic curtain rustle, a scale ticking.\nnon_diegetic_music: none.",
+   "seed": 20261213,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "老板：没钱就别赊。／村民：等等——这袋鸡蛋，押金。",
+   "action": "村民后退半步，摊开手，说完这句，老板盯着柜台上的鸡蛋。",
+   "camera": "中全景锁定机位，两人全身在画内，无切镜无特写。",
+   "compose": {
+    "scene": "assets/scenes/comedy-shop-counter-D6.png",
+    "char": "assets/characters/comedy-shopowner-D6-front.png",
+    "prop": "assets/characters/comedy-debtor-D6-front.png",
+    "prompt": "Same wide locked camera, same medium-full body framing as end of previous shot. The large clear plastic bag of eggs is on the glass counter, central and visible. The shop owner behind the counter stares at the bag with a blank expression. The villager stands in front of the counter, one hand still near the bag, looking at the owner. No readable text, no close-up.",
+    "neg": "close-up, insert shot, macro shot, cut, readable text, watermark, third person, animal, brand, logo, handheld, dutch angle, over-the-shoulder"
+   },
+   "end_prompt": "Same wide locked camera, same medium-full body framing. The villager has stepped back half a step and opened his palms outward, mouth slightly open after finishing the line. The shop owner continues staring at the bag of eggs on the counter with disbelief. No readable text, no close-up.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both men fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — A village corner shop: glass display counter across the middle of the frame, shelves of unreadable goods behind, a plastic strip curtain at the left door, an old scale on the counter, concrete floor, warm afternoon light. S1 is the 45-year-old shopkeeper in a faded blue apron, standing behind the counter. S2 is the 38-year-old villager in an old camouflage jacket, cloth shoes, standing in front of the counter holding a plastic shopping bag. The shopkeeper folds his arms and shakes his head. The villager reaches into his jacket, PULLS OUT a full plastic bag of a dozen eggs with both hands, and SLAMS it down on the counter between them. The shopkeeper stares down at the bag. At 00:00.500 (S1): <d>[Chinese] 没钱就别赊。</d> At 00:03.200 (S2): <d>[Chinese] 等等——这袋鸡蛋，押金。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: small shop ambience, a plastic bag being set down heavily on a counter, eggs knocking together, the shopkeeper's breath.\nnon_diegetic_music: none.",
+   "seed": 20261214,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky comedy, village shop, light tension, playful suspense",
+  "bgm_stop": true,
+  "punchline_at": 12.0,
+  "punchline_text": "这袋鸡蛋，押金。",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  },
+  "punchline_text_alt": null
+ }
+}
