@@ -2339,5 +2339,32 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-13T22:37:17",
+  "images": 1,
+  "wallet_before": 65.401662,
+  "wallet_after": 65.357216,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-13T22:37:36",
+  "images": 1,
+  "wallet_before": 65.401662,
+  "wallet_after": 65.31277,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-13T22:38:12",
+  "images": 1,
+  "wallet_before": 65.357216,
+  "wallet_after": 65.223878,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.133338
  }
 ]
