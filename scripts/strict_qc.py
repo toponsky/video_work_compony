@@ -321,6 +321,22 @@ def main():
         else:
             import time as _t
             info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS}
+    # 2026-12-12 修复：重跑机检会把 qc.json 整体覆盖 → 之前的人眼签核被抹掉（kettle 16:17 就这么丢的）
+    # 规则：本次没 --sign 时，若成片没换过（final 不比旧 qc 新），保留原有 human_checked；换过则丢弃并告警
+    if not a.sign:
+        try:
+            _old = json.load(open(a.out, encoding="utf-8")) if os.path.exists(a.out) else {}
+        except Exception:
+            _old = {}
+        _oldh = _old.get("human_checked")
+        if _oldh:
+            _video = os.path.abspath(a.video)
+            if os.path.exists(_video) and os.path.getmtime(_video) <= os.path.getmtime(a.out):
+                info["human_checked"] = _oldh
+                print(f"KEEP_SIGNATURE 保留 {__import__('json').dumps(_oldh, ensure_ascii=False)[:80]}（成片未变）", flush=True)
+            else:
+                print("DROP_SIGNATURE 成片比旧 qc 新，旧签核作废、需重签", flush=True)
+
     info["fails"] = fails
     json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

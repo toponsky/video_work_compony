@@ -1,9 +1,19 @@
 {
- "scanned_at": "2026-12-12T16:22:15",
- "approved_total": 29,
- "buffer_items": 3,
+ "scanned_at": "2026-12-13T01:54:16",
+ "approved_total": 34,
+ "buffer_items": 4,
  "backup_items": 1,
  "items": [
+  {
+   "slug": "20261213-c17-proof",
+   "duration": 16.33,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-13T01:29:29",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
   {
    "slug": "20261210-dance-rabbit-mei-b3",
    "duration": 14.38,
@@ -25,10 +35,10 @@
    ]
   },
   {
-   "slug": "20261212-insight-ricepot",
-   "duration": 16.25,
+   "slug": "20261213-insight-egg",
+   "duration": 15.46,
    "signed_by": "生活真相组",
-   "signed_at": "2026-12-12T16:17:19",
+   "signed_at": "2026-12-13T01:50:50",
    "published": false,
    "final": [
     "final.mp4"

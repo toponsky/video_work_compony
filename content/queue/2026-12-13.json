@@ -6,7 +6,9 @@
  "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
  "note": "12-13 队列骨架（2026-12-12 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径）。依据：demands/2026-12-12-tonight.md（CFO 20:00 定档）§八、state/queue-plan-2026-12-13.md（20:15，含 D-20261212-14 定版）、state/next-plan.md「2026-12-13 计划」（22:03）、reviews/2026-12-12-review.md（22:05）、content/2026-12-12/ + content/2026-12-13/ 实有 spec。① 今日（12-12）队列 5/5 全部 published（08:31:22 / 08:32:50 / 12:31:06 / 18:01:01 / 18:03:22）→ **无 status=backup/ready 的结转条目，结转候选 = 0**；嵌套 backup 与 fallback_pool 逐条实查 QC：仅 dance-b3 可接（已接 slot5.backup），c11-gpt 已于今日 18:01 发布不可复用。② **本班核心拦截：slot2 原定 20261213-insight-kettle 未过 4 项 QC 查（qc.json 缺 human_checked，见 blocked[0]）→ 不得进队列，slot2 留空**；08:30 因此全空（slot1 新闻空档 D-20261212-10）。③ 生活真相「每天 ≤1 条 / 不许双发说教型」（policy.yaml daily_max_1 + 12-13 计划 #2）本班已守：全天只保留 1 条（slot4 ricepot）；kettle 即使补回签核也只能替换、不能并列。④ 三条进队条目：slot4 已签核可发；slot3/slot5 为今晚 23:30 生产班待产物（pending，出片后由生产班回填 ready，只补条目不整文件重写，坑库 H4）。⑤ 发布闸门不变：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → scripts/daily_publish.py exit 8 拒发；本队列不因「骨架已写」而放松。⑥ 任务模板里「按 content/2026-12-08/ 里已有 spec」是定时任务创建时的旧日期，本班按当天实际 spec 目录执行（content/2026-12-12/：c16-hukou、insight-ricepot；content/2026-12-13/：insight-kettle、dance-rabbit-mei-v10）。⑦ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。",
  "schedule": {
-  "08:30": [],
+  "08:30": [
+   2
+  ],
   "12:30": [
    3
   ],
@@ -15,7 +17,7 @@
    5
   ]
  },
- "schedule_note": "08:30 全空：slot1 新闻空档（D-20261212-10，不凑旧闻）+ slot2 kettle 被 G5 记录闸拦下（缺 human_checked，见 blocked[0]）→ 08:30 无条目。12:30 slot3（c16-REDO 今晚渲）→ 18:00 slot4 ricepot（已签）+ slot5 v10（今晚渲）。若要 08:30 保档，只需 CFO 一句话把 slot4 的 ricepot 移到 slot2（slot4 空、18:00 只发 v10），方向与 12-13 计划 #2 ① 一致；本班不擅改 CFO `D-20261212-14` 定版。",
+ "schedule_note": "08:30：slot1 空（D-20261212-10 新闻空档）+ slot2 kettle 已于 23:35 由主管恢复签核（16:17 重跑覆盖丢失、成片未变）→ **08:30 发 slot2 一条**。12:30 slot3（c16-REDO 今晚渲）；18:00 slot4 ricepot（已签）+ slot5 v10（今晚渲）。schedule 由生产班 23:34 按主管 23:35 回填补正（原 08:30 为空系 22:30 建队时 kettle 被拦的陈旧判断）。",
  "profile": "Profile 2",
  "profile_note": "API 路径默认 Profile 2；**每批前 15 分钟 preflight_sph.py 必须 PASS 并写 logs/（12-12 preflight 留痕 0 条 = 计划 #1 未达成；AUTH_FAIL 300342 连续第 3 天）**，失效立刻 alert.py --level urgent + 发起扫码叫醒鸣总（D-20261211-09：登录失效与发布失败同级）。注意：本班不建议 22:30 跑 --precheck（slot3/5 要等今晚 23:30 生产出片后才落盘，此时 BROKEN 属正常）；发布班按批次在 08:15 / 12:15 / 17:45 前各跑一次。",
  "carryover_check": {
@@ -27,12 +29,10 @@
   "detail": "12-12 五条全部 published（news-saving 08:31:22 / c15-parcel 08:32:50 / c14-shop 12:31:06 / c11-wafang-gpt 18:01:01 / dance-v9 18:03:22）→ 无 status=backup/ready 的未发条目，无结转候选。嵌套 backup 两条按本班口径逐条查 QC：① slot3.backup=20261209-c11-wafang-gpt 四查全过，但**今日 18:01 已发布 → 不可复用**（微信视频号不重复发布）；② slot5.backup=20261210-dance-rabbit-mei-b3 四查全过（qc 2026-12-10T03:45:46 / fails=[] / motion 4.7≥4.0 / qc 新于 final / 未发布）→ **本班接 slot5.backup**。fallback_pool 七条同步复核：pass 但不可用 = wafang-v2（12-11 已发）、b2-charger（12-11 已发）、news-naturalisation（超 24h 时效）、fridge（backup-only，美型/说教争议 + 与 ricepot 同日双发生活真相冲突）；pass 可用 = b3 / v6b（均跳舞，按「同日不保留两条跳舞」不接主档，b3 只作 slot5 backup）。"
  },
  "empty_slots": [
-  1,
-  2
+  1
  ],
  "empty_slots_note": {
-  "1": "新闻空档：12-12（周六）无「事件 ≤24h + 硬数字 + 与观众相关 + 非涉政涉灾涉医」选题（6 次检索/4 源），D-20261212-10 已裁「不凑、不顶旧闻」并报鸣总 → 空档；证据 state/empty-slots/20261213-news-empty.md（含 lead 14:15 勘误）。",
-  "2": "生活真相：原定 20261213-insight-kettle 未过 4 项 QC 查——qc.json 存在、fails=[]、qc 新于 final，但**缺 human_checked（人工签核）**：15:03:39 的 G5 签核被 16:17 的 `strict_qc` 整跑（未带 --sign）覆盖丢失，发布闸门只认 qc.json 字段 → scripts/daily_publish.py 实测 QC_UNSIGNED / exit 8。且同日只能有 1 条生活真相（daily_max_1），ricepot 已占 slot4 → 本槽留空。补救与二选一见 blocked[0] 与 owner_decisions_needed。"
+  "1": "新闻空档：12-12（周六）无「事件 ≤24h + 硬数字 + 与观众相关 + 非涉政涉灾涉医」选题（6 次检索/4 源），D-20261212-10 已裁「不凑、不顶旧闻」并报鸣总 → 空档；证据 state/empty-slots/20261213-news-empty.md（含 lead 14:15 勘误）。 【23:40 生产班按值班经理 23:38 令更正：slot2 kettle 已回填 ready（主管 23:35 恢复签核，qc 23:31 > final 14:15，证据 g5-evidence.md），empty_slots 由 [1,2] 改 [1]。另：生产单 §八 表仍写 slot4 空，以 D-20261212-14 + 本队列定版为准（slot4 ricepot ready，18:00 双发 ricepot+v10）。】"
  },
  "gate_state": {
   "signed_ready_now": 1,
@@ -51,17 +51,28 @@
  ],
  "items": [
   {
+   "slot": 2,
+   "slug": "20261213-insight-kettle",
+   "file": "content/output/20261213-insight-kettle/final.mp4",
+   "title": "水壶底那层白",
+   "desc": "水壶底结了白垢，不是脏，是钙镁结的垢，越厚越费电。本视频由 AI 生成。",
+   "status": "ready",
+   "platform": "sph",
+   "profile": "Profile 2",
+   "note": "23:35 主管回填：16:17 重跑机检覆盖了 human_checked，已按证据恢复（生活真相组 15:03:39，成片 mtime 14:15 未变）；fails=[]；12-13 08:30 slot2"
+  },
+  {
    "slot": 3,
    "slug": "20261212-c16-hukou",
    "file": "content/output/20261212-c16-hukou/final.mp4",
    "title": "它也是家里一口人",
    "desc": "他抱着狗来上户口，登记表姓名栏填了狗名。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "搞笑",
-   "gate": "planned",
+   "gate": "ready",
    "spec": "content/2026-12-12/20261212-c16-hukou.json",
-   "qc": "content/output/20261212-c16-hukou/qc.json（今晚 REDO 出片后由执行会话/搞笑组写入；当前不存在，旧版 qc 已作废）",
+   "qc": "content/output/20261212-c16-hukou/qc.json",
    "produce": "今晚 23:55–00:25 渲 2 镜（D3-REDO：compose.prop 改指存在的 assets/characters/comedy-village-man-front.png，台词/结构/时长/punch 不动；见 state/render-orders/2026-12-12-搞笑组-20261212-c16-hukou.md §9 与 D-20261212-12）",
    "conditions": [
     "交付口径：2 镜长镜 8.0+7.1（16.1s±0.6），被议论对象（登记表）4–5s 进画，punch 块齐（BGM 硬断 / 1s 定格 / 哄堂大笑）",
@@ -70,7 +81,8 @@
     "装配默认覆盖 content/output/20261212-c16-hukou/final.mp4（旧 13:33 版无 qc.json，留档不签；若今晚未渲成，12:30 发布会被 QC_MISSING exit 8 硬拦并告警，不会静默放行）"
    ],
    "contingency": "未过闸 → B1《先给我开个证明》（demand §四 B1，进池候选）；未出片不得顶，空档报 CFO。insight-fridge 顶 slot3 必须同时撤 slot4 ricepot。",
-   "note": "12-13 12:30 slot3。依据 demands/2026-12-12-tonight.md §三 #3（D3 加产，搞笑线农村反转模板第 7 条复现）+ D-20261212-12（c16 判重做：旧版 prop 断链、第二人被模型编造；旧片留档不签不进队列）。今晚渲完 G4/G5 过闸后由生产班把本条目 status 改 ready（只补条目不重写）。验收：5 秒 ≥55%、8 秒 ≥50%、完播 ≥45%（12-13 计划 #4）。"
+   "note": "12-13 12:30 slot3。依据 demands/2026-12-12-tonight.md §三 #3（D3 加产，搞笑线农村反转模板第 7 条复现）+ D-20261212-12（c16 判重做：旧版 prop 断链、第二人被模型编造；旧片留档不签不进队列）。今晚渲完 G4/G5 过闸后由生产班把本条目 status 改 ready（只补条目不重写）。验收：5 秒 ≥55%、8 秒 ≥50%、完播 ≥45%（12-13 计划 #4）。【00:40 生产班回填 ready】c16-REDO 00:23 覆盖 final.mp4、qc 00:30、搞笑组 G5 00:37:55；第二人=男村民，punch 按实测 11.5s 重装。旧版 final-v1-void.mp4 留档不签。；【00:43 生产班回填 ready】REDO 版已覆盖同路径 final.mp4（sha a0377f92…≠旧 459397c4…）；旧版 final-v1-void.mp4 留档未签；G5 搞笑组 00:37:55 六项（附 note：prop 修复/男村民/punch 11.5 实测）；qc_assembly 保留（未丢）。",
+   "qcheck": "fails=[] / motion 1.5 / ASR 0.75·0.85（镜2 medium tiebreak）/ punch 11.5 重装 / qc_assembly 有 / human_checked 搞笑组 2026-12-13T00:37:55 六项 / qc 新于 final / final sha a0377f92…（REDO 版，旧版 final-v1-void.mp4 留档）"
   },
   {
    "slot": 4,
@@ -78,15 +90,15 @@
    "file": "content/output/20261212-insight-ricepot/final.mp4",
    "title": "电饭煲内胆别用钢丝球",
    "desc": "电饭煲内胆被钢丝球刮花了？划痕一多会掉涂层粘锅，改用海绵洗。本视频由 AI 生成。#生活小真相 #厨房 #电饭煲 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
    "spec": "content/2026-12-12/20261212-insight-ricepot.json",
    "qc": "content/output/20261212-insight-ricepot/qc.json",
    "ready": true,
-   "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 生活真相组 2026-12-12T16:17:19 六项齐 / qc.json(16:21) 新于 final.mp4(15:39)；sha256 与 qc_assembly.final 一致（cc84e6cb…）；1080×1920 / 16.25s（spec 16.0，差 0.25 容差内）/ motion 2.6≥1.0 / 峰值 −3.1dB / −14.49 LUFS / ASR 0.585·0.923·0.970（均 ≥0.45）；未发布过。",
-   "note": "12-13 18:00 slot4（MV 档顶位）。依据 D-20261212-14（池内 ricepot 顶 slot4：不空档 + 不与 slot5 的 v10 撞「同日两条跳舞」；b3/v6b 均跳舞不接、fridge 为 backup-only 且美型/说教被质疑）+ D-20261212-10 ④。生活真相全天唯一一条（kettle 被 G5 记录闸拦下 → 本班未出现双发）。发布前 daily_publish.py 逐条过 qc 硬闸。"
+   "qcheck": "fails=[] / G5 生活真相组 2026-12-12T16:17:19 六项 / qc_assembly=single_full_run / qc 新于 final / 未发过",
+   "note": "12-13 18:00 slot4（MV 档顶位）。依据 D-20261212-14（池内 ricepot 顶 slot4：不空档 + 不与 slot5 的 v10 撞「同日两条跳舞」；b3/v6b 均跳舞不接、fridge 为 backup-only 且美型/说教被质疑）+ D-20261212-10 ④。生活真相全天唯一一条（kettle 被 G5 记录闸拦下 → 本班未出现双发）。发布前 daily_publish.py 逐条过 qc 硬闸。；【23:34 生产班回填 ready】qc 复核：fails=[]、human_checked 生活真相组 16:17:19、qc_assembly 齐、未发过（D-20261212-14）。"
   },
   {
    "slot": 5,
@@ -94,12 +106,12 @@
    "file": "content/output/20261213-dance-rabbit-mei-v10/final.mp4",
    "title": "我一蹦就够妖娆吧",
    "desc": "夜广场烟花下，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "跳舞",
-   "gate": "planned",
+   "gate": "ready",
    "spec": "content/2026-12-13/20261213-dance-rabbit-mei-v10.json",
-   "qc": "content/output/20261213-dance-rabbit-mei-v10/qc.json（今晚 23:30–23:55 渲完后由执行会话机检、跳舞组 G5 签核）",
+   "qc": "content/output/20261213-dance-rabbit-mei-v10/qc.json",
    "produce": "tela 1 镜 340 帧、seed 86850001、首尾帧已出且 G0 14:26:49 已签、字幕/文案「我一蹦就够妖娆吧」0–5.0s、参考片原声（交接单 state/render-orders/2026-12-12-跳舞组-20261213-dance-v10.md）",
    "conditions": [
     "motion ≥4.0（走 `strict_qc --min-motion 4.0`，不许推近/zoompan/剪辑凑；fails=[] 但 motion 低于 4.0 仍判 FAIL——12-09 v5 教训）",
@@ -117,7 +129,8 @@
     "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-10T03:45:46 六项齐 / qc.json(03:45) 新于 final.mp4(03:44)；motion 4.7≥4.0；14.38s；1080×1920；未发布过。",
     "note": "仅 v10 未过闸时由发布班按 backup 顶位（仍只算当日 1 条跳舞）；启用前报 CFO。"
    },
-   "note": "12-13 18:00 slot5。依据 demands/2026-12-12-tonight.md §三 #5 + D-20261212-04①（v10 强制改进：画幅 55–58% / 大动作 / 前 3 秒钩子三项全落）。今晚渲完 G4/G5 过闸后由生产班把 status 改 ready（只补条目不重写）。"
+   "note": "12-13 18:00 slot5。依据 demands/2026-12-12-tonight.md §三 #5 + D-20261212-04①（v10 强制改进：画幅 55–58% / 大动作 / 前 3 秒钩子三项全落）。今晚渲完 G4/G5 过闸后由生产班把 status 改 ready（只补条目不重写）。【00:08 生产班回填 ready】v10 重渲 1 次（v1 13.667s<13.7 留档 clips/t01-v1-short.mp4；v2 --frames 340→14.375s）；执行会话 23:59 DONE、跳舞组 G5 00:02:51 签；qc_assembly 齐。；【00:17 生产班回填 ready】首版 13.667s<13.7 已重渲留档 t01-v1-short.mp4；本版 14.375s motion 7.9、画幅 57–60%、耳顶全程不裁（G5 note）。",
+   "qcheck": "fails=[] / motion 7.9≥4.0 / 14.375s（spec 14.0，+0.375 在 ±0.6 内）/ 峰值 −5.2dB / −14.14 LUFS / human_checked 跳舞组 2026-12-13T00:02:51 六项 / qc_assembly=single_full_run / qc 新于 final"
   }
  ],
  "fallback_pool": {

@@ -19,7 +19,7 @@
   "prop_visible_at_s": 4.5,
   "reveal": "她把纸推回窗台，纸停在两人之间"
  },
- "note": "用循环证明把身份逼成哲学提问。｜2026-12-12 16:35 D4 正式 spec（deepseek-pro 写，按骨架 §6：末句「那我到底是谁？」之后无台词）；资产待 00:30 后出，asset 不存在前 check_spec 会 ASSET_MISSING（预期）。",
+ "note": "用循环证明把身份逼成哲学提问。｜2026-12-12 16:35 D4 正式 spec（deepseek-pro 写，按骨架 §6：末句「那我到底是谁？」之后无台词）；资产待 00:30 后出，asset 不存在前 check_spec 会 ASSET_MISSING（预期）。｜2026-12-12 20:06 修正：prop 由「申请人自己」改为**第二人办事员卡** comedy-clerk-D4-front.png（A7 类：prop 与 char 同图 = 模型自编第二人）。两张单卡由合卡本地裁切，0 新增图。｜2026-12-13 01:07 按 motion FAIL 改两镜动作层：镜1 他从画面右端横穿五步到窗口、把纸拍在台面；镜2 她起身把纸推回、他后退一整步摊手。台词/锚/镜数/时长/punch 未动，末句后仍无台词。",
  "shots": [
   {
    "dur": 8.0,
@@ -29,13 +29,13 @@
    "compose": {
     "scene": "assets/scenes/comedy-committee-window-D4.png",
     "char": "assets/characters/comedy-applicant-D4-front.png",
-    "prop": "assets/characters/comedy-applicant-D4-front.png",
+    "prop": "assets/characters/comedy-clerk-D4-front.png",
     "prompt": "Medium wide shot, locked camera, level angle. Village committee service window with glass partition, counter with intercom hole, row of plain number plates on wall (unreadable), concrete floor. Male villager, 40s, old dark jacket, cloth shoes, stands right of frame facing window, holding folded A4 paper (unreadable) in right hand near waist. Female clerk, 35s, dark uniform jacket, ponytail, seated behind glass on left, hands on counter. Both in frame. Overcast daylight, soft shadows, flat lighting, realistic.",
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo"
    },
    "end_prompt": "Same camera and framing. Male has placed folded A4 paper on counter near intercom hole, right hand still resting on paper; female leans slightly forward, one hand near paper, both looking at each other through glass.",
-   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Medium wide shot, level angle. Male villager walks two steps to window, holds folded A4 paper in right hand, then places it on counter near intercom hole at 4.5s. Female clerk sits behind glass, leans forward then back. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 开证明行吗？</d>\nAt 00:02.000 (S2): <d>[Chinese] 什么证明？</d>\nAt 00:03.000 (S1): <d>[Chinese] 证明我是我。</d>\nAt 00:04.500 (S2): <d>[Chinese] 先让村委开证明，证明你是你。</d> Body-scale actions only, no close-ups on paper, no reading of text.",
-   "seed": 29481736,
+   "h3_prompt": "single continuous take, locked camera, medium wide shot, level angle, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — A village committee service window: a glass service window with a small speaking hole, a grey counter, tiled floor, white wall, a plastic chair. Male villager — 40-year-old Chinese villager, old dark zip jacket, black trousers, cloth shoes — enters from the RIGHT EDGE of the frame and WALKS FIVE HEAVY STEPS across the frame to the window, leans on the counter, and SLAPS the folded A4 paper down on the counter top, then straightens up. Female clerk — 35-year-old Chinese clerk in a dark navy uniform jacket, hair tied back — sits behind the glass, leans forward over the counter, then sits back. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 开证明行吗？</d>\nAt 00:02.000 (S2): <d>[Chinese] 什么证明？</d>\nAt 00:03.000 (S1): <d>[Chinese] 证明我是我。</d>\nAt 00:04.500 (S2): <d>[Chinese] 先让村委开证明，证明你是你。</d>\nThe villager's body crosses the whole frame during the shot; the camera never cuts. No on-screen text, no subtitles, no third person.\noverall_soundscape: village office ambience, five footsteps on tile, a paper slapped on the counter, a chair creaking.\nnon_diegetic_music: none.",
+   "seed": 11111111,
    "native": true
   },
   {
@@ -46,20 +46,20 @@
    "compose": {
     "scene": "assets/scenes/comedy-committee-window-D4.png",
     "char": "assets/characters/comedy-applicant-D4-front.png",
-    "prop": "assets/characters/comedy-applicant-D4-front.png",
+    "prop": "assets/characters/comedy-clerk-D4-front.png",
     "prompt": "Medium wide shot, locked camera, level angle. Same framing as previous shot. Male villager stands at window, folded A4 paper on counter between him and female clerk. Female clerk seated behind glass, one hand on counter near paper. Male has one hand raised in questioning gesture. Overcast daylight, soft shadows, flat lighting.",
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo"
    },
    "end_prompt": "Same camera and framing. Male has stepped back half a pace, both hands spread, looking at clerk; female clerk holds paper in one hand slightly pushed toward male; frozen moment.",
-   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Medium wide shot, level angle. Male villager stands at window, folded A4 paper on counter. Female clerk pushes paper slightly toward male. Male steps back half a pace, spreads hands, points to own chest. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 村委说让来这儿开。</d>\nAt 00:02.500 (S2): <d>[Chinese] 这儿得先有村委的证明。</d>\nAt 00:05.500 (S1): <d>[Chinese] 那我到底是谁？</d> No more dialog after last line.",
-   "seed": 58294017,
+   "h3_prompt": "single continuous take, locked camera, medium wide shot, level angle, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — A village committee service window: a glass service window with a small speaking hole, a grey counter, tiled floor, white wall, a plastic chair. Male villager — old dark zip jacket, black trousers, cloth shoes — stands at the window with the folded A4 paper on the counter in front of him. Female clerk — dark navy uniform jacket, hair tied back — STANDS UP behind the glass, leans through the speaking hole and PUSHES the paper back across the counter toward him, then sits down again. The villager TAKES A FULL STEP BACKWARDS, spreads both hands out palms up, then points at his own chest. Dialog:\nAt 00:00.500 (S1): <d>[Chinese] 村委说让来这儿开。</d>\nAt 00:02.500 (S2): <d>[Chinese] 这儿得先有村委的证明。</d>\nAt 00:05.500 (S1): <d>[Chinese] 那我到底是谁？</d>\nNothing is said after that last line; the shot ends there. The camera never cuts, no close-ups. No on-screen text, no subtitles, no third person.\noverall_soundscape: village office ambience, a chair scraping back, paper sliding on the counter, one footstep backwards.\nnon_diegetic_music: none.",
+   "seed": 11111111,
    "native": true
   }
  ],
  "punch": {
   "bgm_tags": "quirky, comedic, tension, loop, plucky strings, awkward pause",
   "bgm_stop": true,
-  "punchline_at": 13.5,
+  "punchline_at": 11.5,
   "punchline_text": "那我到底是谁？",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,

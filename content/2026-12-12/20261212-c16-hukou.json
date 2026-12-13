@@ -59,7 +59,7 @@
  "punch": {
   "bgm_tags": "upbeat playful chinese folk comedy, whimsical, light percussion",
   "bgm_stop": true,
-  "punchline_at": 13.5,
+  "punchline_at": 11.5,
   "punchline_text": "它也是家里一口人",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,

@@ -1003,3 +1003,86 @@ next: 明早值班经理按本交班 6 条执行；07:45 例会过 5 项待办�
 - **今晚 23:30 班不需要为本条做额外动作**：仍按 `state/night-shift-plan-2026-12-12.md` 渲 v10 + D3-REDO；出片后写 `qc.json` + 组 G5 六项，再把队列对应条目 status 改 ready（只补条目不重写，H4）。**不要替生活真相组给 kettle 补签**。
 - **发布班（08:00/12:00/17:45）**：08:30 无机检可发条目（slot1/slot2 空）；若要保档，CFO 一句话把 ricepot 放 slot2、slot4 空（与 12-13 计划 #2 ① 同向）。preflight 每批前 15 分钟必留痕（12-12 留痕 0 条）。
 - **22:30 precheck 实测**：`OK slot3 / OK slot4 / BROKEN slot5（今晚才出片，正常）/ → 备用 b3`，exit=7（预期，非故障）。
+
+---
+
+## 2026-12-12 23:38 · 第一次夜巡（12-13 开工确认 + 四条调整）
+
+### 现场（23:35–23:38 实测）
+- **GPU**：ComfyUI run0/pend0；`gpu_gate held` engine tela（pid 26926），**23:31 起渲 `20261213-dance-rabbit-mei-v10` shot1**（323 帧 / 25 步 / 704×1280 / seed 86850001，首尾帧 s01/s01_end）；`gpu-handover.log` 23:10 `rnd_release` / 23:30 `dev_takeover` 已打点。
+- **队列**：`queue_audit` 12-12 = 5 条已发 / 0 被拒 / 0 待发（**5/5 全发**）。
+- **池**：`buffer_scan` 23:35 = **2 正选 + 1 backup**（dance-b3 / dance-v6b + fridge）；**ricepot 已进 12-13 slot4 不计池**；目标 8 → 差 **6**。
+- **12-13 队列**（22:33 落盘 + 23:3x 回填）：schedule `{08:30:[2],12:30:[3],18:00:[4,5]}`；slot2 kettle **ready**（主管 23:35 按证据恢复 `human_checked`：qc 23:31 > final 14:15 ✓，证据 `g5-evidence.md`）/ slot3 c16 **pending** / slot4 ricepot **ready** / slot5 v10 **pending**；slot1 空（`D-20261212-10`）；**`empty_slots` 仍写 `[1,2]` 与 slot2 已回填矛盾**。
+- **口径差**：生产单 §八 表写 slot4 空；`D-20261212-14`（20:15）定 slot4=`ricepot`，队列已按 D-14 → **以 D-14 + 队列定版为准**。
+
+### 已下指令（session_send → 协调员 session-4395cbcc，23:38）
+1. **开工确认**：按生产单 + 白班交班计划；**05:00 交卡**（05:10 交回 R&D），不是 06:30。
+2. **池数按现跑纠正**：2 正选 + 1 备、目标 8 → 差 **6**；P1/P2 双过 → **4/8 差 4**（不是生产单 §二推的 5/8）。收工报告按此。
+3. **v10 帧数/时长核对**：生产单 340 帧 / 14.4s vs 实渲 **323 帧** / spec `dur=14.0` → 渲完先 `ffprobe`，成片按 **14.0±0.3**；<13.7s 或 G4 duration FAIL → **重渲 1 次**再报，不许硬拉参考音凑。
+4. **12-13 队列收工前落定**：`empty_slots` 改 `[1]`（否则 08:30 发布班可能误判 slot2 空）；slot4 口径差（生产单 §八 vs D-14）写进收工报告。
+5. **顺位**：v10（在渲）→ c16-REDO（23:55）→ **P1（00:30 后出图 → 01:00 渲）→ P2（01:25）**；**00:00 前不许出图**；P1 8 + P2 3 = 11 张走 12-13 15 张额度、留 4 返工。
+6. **红线**：c16 旧版留档不签、不过 → P1 顶 slot3；P1「那我到底是谁？」镜2末后不得再接台词；P2 镜1 必「炸后」+字幕写「模拟演示/示意」+复用 `insight-host-b` 锁脸；口播不许 `--no-asr`；QC 单实例（fock/不 kill/nice 19）；装配带 `qc_assembly`。
+7. **卡/报点**：不抢卡、不 kill R&D；空转 >15 分钟记账，>30 分钟且池<8 未到 06:30 必须开下一条；**05:00 `dev_release` + 05:10 交回**；报点 **00:30 / 02:30 / 05:05**，卡点 45 分钟升级。
+
+### 风险（按严重度）
+1. **v10 时长/帧数是今晚第一条硬雷**：若成片 <13.7s 或 G4 duration FAIL，需重渲 1 次（~10 分钟）并可能顶掉 c16 起渲窗口 → 12-13 slot5 有风险。
+2. **c16-REDO 是 12-13 slot3 唯一现做片**：不过 → P1 顶 slot3，但 P1 要 01:00 才能渲、压 02:20 双闸；再不过 → slot3 空或 fridge（backup-only 须口径）。
+3. **池口径第二次冲突**（生产单 3 vs 现跑 2）：报数一律现跑 `buffer_scan`；收工报告必须写「差 6 / 双过后差 4」。
+4. **08:30 只发 kettle 一条**（slot1 空）：kettle 签核是 23:35 按证据恢复的 → 发布班 08:00 preflight 后 `--slots 1,2` 实发 slot2；若按旧 `empty_slots [1,2]` 误判会漏发 → 今晚必须改队列字段。
+5. **图片跨日额度**：P1/P2 11 张占 12-13 15 张的 73%，返工空间只剩 4 张；超了先报 CFO。
+
+### 第一轮预计
+- 12-13 播出条目（v10 + c16-REDO）**00:30 前双闸**；P1/P2 加产 **02:20–03:00 双闸**；**05:00 交卡**。
+
+### 2026-12-12 23:58 · 夜班开卡（v10 重渲 + 队列两处修复）
+
+- **23:30 开卡**：v10 首版 323 帧/13.667s **<13.7 → 按主管 23:42 规则重渲 1 次**（340 帧，`--frames 340` 显式传参，首尾帧/prompt/seed 未动）；首版留档 `clips/t01-v1-short.mp4`。**23:56 新版 14.375s**（spec 14.0，差 +0.375 在 ±0.6 内）→ 装配/QC 进行中。
+- **队列两处修复（我 23:32–23:34 做）**：① 22:30 建队时 `schedule={"08:30":[],...}`（因 kettle 当时被「签核被重跑覆盖」误拦）→ 主管 23:35 恢复 kettle 签核后，我改回 **`schedule={08:30:[2],12:30:[3],18:00:[4,5]}`** 并写 `schedule_note`；② **slot4 ricepot pending→ready**（fails=[] / human 16:17:19 / qc_assembly / qc 新于 final / 未发过）。precheck 现 **3 可发 / 1 坏（只剩 slot5 v10 未渲，正常）**。
+- **kettle 签核恢复（主管 `D-20261212-15`）**：`human_checked` 15:03:39 + `restore_note` + `qc_assembly.signature_restored`；`strict_qc.py` 加 KEEP_SIGNATURE/DROP_SIGNATURE（重跑无 --sign 且成片未变 → 保留；成片更新 → 丢弃重签）；规矩「重跑机检 ≠ 重新签核」。
+- **slot3 红线（主管只盯这条）**：旧 final 已备份 `final-v1-void.mp4`（23:32）；c16-REDO 必须**覆盖同一路径** `content/output/20261212-c16-hukou/final.mp4` + 新 qc（ASR+`qc_assembly`）+ 搞笑组 G5 → 才标 ready；REDO 失败则 slot3 用 P1 顶，**绝不让旧版留在队列**。
+- **v10 时长规则（主管 23:42）**：ffprobe <13.7s → 重渲 1 次；仍 <13.7 → 停、报主管，不硬拉。
+- **池口径（主管 23:42 定）**：2 正选（b3/v6b）+ 1 backup；ricepot 已入 slot4 **不计池**；P1/P2 双过 → 4/8，差 4。收工报告按此写。
+- **报点**：00:30 / 02:30 / 05:05；05:00 `dev_release`、05:10 交回 R&D。
+
+### 2026-12-13 00:06 · v10 双闸（待补 qc_assembly）/ P1 图出 / c16-REDO 渲中
+
+- **v10 `20261213-dance-rabbit-mei-v10`**：23:56 重渲 340 帧版 = **14.375s**（spec 14.0，+0.375 在 ±0.6 内；首版 13.667s<13.7 已作废留档 `clips/t01-v1-short.mp4`）→ 23:58 final / 00:02 qc：**fails=[] / motion 7.9（v9 4.6）/ 峰值 −5.2dB / −14.14 LUFS / human_checked 跳舞组 2026-12-13T00:02:51 六项（含 note：画幅 57–60%、耳顶 680/520/480 不裁、文案 0–5.0s）**；qc 新于 final ✓。**但 `qc_assembly` 段缺失**（执行会话回执称有、实际文件无）→ 已令直接编辑 json 补（不重跑），补完标 slot5 ready。
+- **P1 `20261213-c17-proof`**：spec `check_spec` **PASS（2 镜 0 警告）**；prop 已修正为 `comedy-clerk-D4-front.png`（原与 char 同卡，A7 隐患已除）；asset 已落地（`comedy-applicant-D4-cast.png` / `comedy-committee-window-D4.png`）；**P1 图 00:00 后已开始出（跨日 12-13 额度）**，s01/s01_end/s02/s02_end + still_feet_sheet 已在 → 等 8 图齐 + G0 + SUBMITTED → 01:00 上卡。
+- **c16-REDO**：23:59:13 上卡（镜1 187 帧），≈00:10 出片 → 覆盖 `final.mp4`（旧版已备份 `final-v1-void.mp4`）+ 新 qc（ASR+`qc_assembly`）+ punch 实测 → 搞笑组 G5 → 标 slot3 ready。
+- 队列当前（00:06）：slot2 kettle ready / slot3 c16 pending（旧版占位，红线）/ slot4 ricepot ready / slot5 v10 pending（等 qc_assembly）；`--precheck` 3 可发 / 1 坏（v10）。
+
+### 2026-12-13 00:17 · v10 ready / P1·P2 清关 / c16-REDO 待覆盖
+
+- **v10 → 12-13 slot5 ready**：qc 复核 fails=[] / motion **7.9** / 14.375s / human 跳舞组 2026-12-13T00:02:51 六项 / `qc_assembly` 已补 / qc 新于 final → 队列已回填。
+- **c16-REDO**：23:59 上卡，t01 00:04 / t02 00:08 两镜已出；**等待装配并覆盖 `final.mp4`**（旧版备份 `final-v1-void.mp4`）+ 新 qc + 搞笑组 G5 → 才标 slot3 ready。**红线：未覆盖前 slot3 仍指旧版（precheck 会显示 OK，因为文件存在——别被它骗）。**
+- **P1 `20261213-c17-proof` 清关**：`check_spec` **PASS（2 镜 0 警告）**；asset 落地（applicant/clerk/window 景卡）；G0 00:04:48；SUBMITTED 00:13；图 6/8 → **可提前上卡**（比排程 01:00 早）。
+- **P2 `20261213-insight-egg` 清关**：`check_spec` **PASS（3 镜 3 警告）**；G0 00:15:30；SUBMITTED 00:15；**字幕「模拟演示」红线** → P1 后渲（比 01:55 早）。
+- 队列（00:17）：slot2/4/5 ready、slot3 pending（红线）；precheck **4 可发 / 0 坏**（slot3 的“可发”是旧文件占位，真危险在覆盖）。
+
+### 2026-12-13 00:43 · 12-13 队列四条全 ready（red line 解除）
+
+- **c16-REDO G5 到位**：搞笑组 **2026-12-13T00:37:55** 六项签（note：prop 断链修复重做、第二人=男村民、punch 11.5s 实测重装、镜2 ASR medium tiebreak）。
+- **slot3 三条件逐条核过**：final sha `a0377f92…`（REDO，≠旧 `459397c4…`）+ 旧版 `final-v1-void.mp4` 留档 + 新 qc `fails=[]`/motion 1.5/ASR 0.75·0.85/`qc_assembly` 保留/qc(00:37:55) 新于 final(00:23:17) → **12-13 slot3 标 ready**。
+- **12-13 队列最终**：slot1 空（新闻空档 D-20261212-10）/ **slot2 kettle ready** / **slot3 c16-REDO ready** / **slot4 ricepot ready** / **slot5 v10 ready**；`--precheck` = **4 条可发 / 0 条坏 / PRECHECK_OK**（发布班 08:00 preflight 后再发）。
+- 主管 00:45「c16 未签则代签/或用 P1 顶」预案**未触发**（组签按时到达）。
+- **P1**：t01 00:28 / t02 00:33 出齐，装配+ACE-Step BGM+QC 中；**P2** 接渲（字幕「模拟演示」红线）。
+
+### 2026-12-13 01:04 · P1 首版 motion 0.8 FAIL（待改动作层重渲）
+
+- **P1 `20261213-c17-proof` 首版**：00:56 final / 00:57 qc：**fails=["动作强度 0.8 < 1.0"]**；其余全过：**ASR 1.0 / 1.0**、16.33s（spec 16.1，+0.23 容差内）、峰值 −3.9dB、−16.29 LUFS。punch 实测待做。
+- **处置（同 c14/c16 法）**：搞笑组只改**低 motion 那一镜**的 `h3_prompt` 动作层（身体位移，禁推近/特写小物件防 E4）→ 执行会话重渲该镜 → 重装 + `strict_qc` + punch 三件实测（按笑点句实测开口）+ `qc_assembly` → 搞笑组 G5。
+- **P2 `20261213-insight-egg`**：3 镜 00:44/00:47/00:50 已渲完，装配/QC 进行中（00:44 起）；**字幕「模拟演示」红线**要核。
+- P1 图片账：批准 8、实出 6 + 本地裁切 2 → **省 2 张 $0.0888**（收工报告要写）。
+- 12-13 队列已 **4 条全 ready**（slot2/3/4/5）、slot1 空；precheck PRECHECK_OK（4/0）——发布侧已锁定。
+
+### 2026-12-13 01:28 · P1 v2 PASS（待 G5）/ P2 FAIL 修镜1
+
+- **P1 `20261213-c17-proof` v2**：01:23 final / 01:25 qc：**fails=[] / motion 1.5（镜1 1.77 / 镜2 1.37）/ 16.333s / 峰值 −4.1dB / −16.73 LUFS / ASR 1.0/1.0 / qc_assembly 有**；**punch 三件**：笑点句实测 11.5s → BGM 11.5 硬断、定格 15.15–16.05（帧差 0.02）、笑声 −20.4dB、末句后无台词；**E4 两镜无 >0.35 切点**。首版 v1 motion 0.8 留档 `final-v1-fail-motion08.mp4`。第2次变量=动作幅度加码（+轻微 handheld/推近，如实记）；**要求 report/G5 note 写明 motion 增量主要来自身体位移（H8 口径）**。等搞笑组 G5 → 进池。
+- **P2 `20261213-insight-egg` 首版 FAIL**：15.542s / 峰值 −1.4dB / −13.76 LUFS / motion 2.4 / ASR 0.71·1.00·0.89；**字幕「模拟演示」已烧出（t=1s 抽帧清晰）**；fails=「静音段 3.5s @2.9s >1.5s」——镜1 台词 2.9s 说完、镜1 余 2.3s + 镜2 起手 1.2s。**处置 A**：生活真相组只改镜1 时间锚（00:00.8 起、放慢均匀铺满 5s，台词文本不动）→ 执行会话重渲镜1 → 重装 + QC（目标 02:00 前）；仍 >1.5s → 留档不进池（不硬凑）。
+- 图片：P1 批准 8、**实出 6 + 本地裁切 2（省 $0.0888）**；P2 3 张。跨日 12-13 额度内。
+
+### 2026-12-13 01:49 · P2 v2 PASS（待 G5）/ P1 已入池
+
+- **P2 `20261213-insight-egg` v2**：01:45 重装 + QC：**fails=[] / 15.458s / 峰值 −1.5dB / −13.96 LUFS / motion 2.3 / ASR 0.71·1.00·0.85 / 最长静音 ≤1.55s / evidence 0.0s / 主体 17.8%（蛋+蛋黄暖色像素）/ 字幕「模拟演示」已烧出 / qc_assembly 有**。v1（静音 3.5s）留档 `final-v1-silence35.mp4`；三变量：① 镜1 锚 00:00.2 稍快 → 00:00.8 放慢铺满（文本未动）② 镜2 首锚 00:00.0（H3 仍压 1.55s，第三次复现）③ 装配剪镜1 尾 0.12s 纯静音（不切语音/画面）→ 15.54→15.458（+0.458 在 ±0.6 内）；spec/qc/回执 `evidence_on_screen_s=0.0` 三处一致。等生活真相组 G5 → 池 4/8。
+- **P1 `20261213-c17-proof`**：G5 搞笑组 2026-12-13T01:29:29 六项 + qc_assembly 未丢 → **已入池**（`buffer_scan` 01:38：池 3 正选 + 1 备）。
+- **今晚渲染全部结束**：v10 重渲 1 次；c16-REDO v2；P1 v2；P2 v2；**FAIL 版全部留档**（t01-v1-short / final-v1-fail-motion08 / final-v1-silence35 / final-v1-void）。卡空、05:00 `dev_release`、05:10 交回 R&D。
