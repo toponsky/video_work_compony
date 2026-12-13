@@ -56,10 +56,11 @@
    "file": "content/output/20261213-insight-kettle/final.mp4",
    "title": "水壶底那层白",
    "desc": "水壶底结了白垢，不是脏，是钙镁结的垢，越厚越费电。本视频由 AI 生成。",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "profile": "Profile 2",
-   "note": "23:35 主管回填：16:17 重跑机检覆盖了 human_checked，已按证据恢复（生活真相组 15:03:39，成片 mtime 14:15 未变）；fails=[]；12-13 08:30 slot2"
+   "note": "23:35 主管回填：16:17 重跑机检覆盖了 human_checked，已按证据恢复（生活真相组 15:03:39，成片 mtime 14:15 未变）；fails=[]；12-13 08:30 slot2｜08:34 主管手动发布（08:30 档无定时任务，已报 IT）；三平台 sph+dy+xhs｜08:36 核：本片在视频号**重复 2 条**（同 md5 8a00ba89…，objectId export/UzFfBgAAxMeTZFsmSQv-kszT4DCaSu9X9up8Ok1qIBosC1zNuw@08:34:49 与 export/UzFfBgAAxMeTbD85Sgv-kszT4DCaRVfv23ufNThsw3snfZde1A@08:34:53）。成因：schedule-ed0254cb（08:30）今日正常投递并由本会话执行（API SESSION_FAIL→浏览器回退成功），同时主管 08:34 手动发布一次 → 双执行。待删 1 条，需鸣总/IT 授权；建议发布前先查队列 status/中台是否已 published",
+   "published_at": "2026-12-13T08:34:00+00:00"
   },
   {
    "slot": 3,
