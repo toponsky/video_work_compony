@@ -1,12 +1,12 @@
 {
- "version": "2026-12-12T09:44",
+ "version": "2026-12-13T23:02",
  "disabled_lines": [
+  "MV",
   "60秒连载",
   "婆媳"
  ],
  "active_lines": [
   "搞笑",
-  "MV",
   "生活真相",
   "新闻",
   "3D漫剧"
@@ -40,7 +40,15 @@
   "confirmed_by_owner": "2026-12-08",
   "approved_overspend_cny": 57,
   "effective_cap_cny": 1057,
-  "note": "鸣总 2026-12-11 批准 12 月超支 57 元，实际按 1057 执行"
+  "note": "鸣总 2026-12-11 批准 12 月超支 57 元，实际按 1057 执行",
+  "vacation_mode": {
+   "enabled": true,
+   "from": "2026-12-14",
+   "to": "2027-01-04",
+   "monthly_cap_suspended": true,
+   "hard_cap": "只用各平台现有余额，**不许超**（余额用尽即停）",
+   "note": "鸣总 2026-12-13 定：休假期间不受本月预算限制；现有平台充值可全部用尽，但不能超"
+  }
  },
  "production": {
   "windows_start": "23:30",
@@ -58,6 +66,8 @@
    "18:00"
   ],
   "min_gap_hours": 2,
-  "note": "08:30 同批 slot1+2（新闻+生活真相）；12:30 slot3（搞笑）；18:00 同批 slot4+5（MV+跳舞）"
+  "note": "08:30 同批 slot1+2（新闻+生活真相）；12:30 slot3（搞笑）；18:00 同批 slot4+5（MV+跳舞）",
+  "degrade_on_sph_fail": true,
+  "degrade_note": "假期模式（2026-12-14→2027-01-04）：视频号 AUTH_FAIL 时自动降级发 dy+xhs，但必须响亮标记（队列 note + SPH_MISSING + 飞书 + 日报「缺视频号」清单），不许静默"
  }
 }

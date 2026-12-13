@@ -1,14 +1,16 @@
-version: 2026-12-13T22:29
+version: 2026-12-13T23:02
 updated_by: CFO
 lines:
   搞笑:
     status: active
     note: 视频号主方向 30–90 秒
   MV:
-    status: active
-    cadence: daily
-    note: 每天 1 条，先做一个月再评估（鸣总 2026-12-11）；完播 0.7% 继续盯但不停线
+    status: disabled
+    cadence: none
+    note: 不再排产、不再发布、不再渲 MV；已发内容留档，资产归档 assets/_legacy/mv/
     mv_missing_ok: 缺档可接受，但不许放水降闸；缺档当天报 CFO
+    disabled_at: 2026-12-14T00:20
+    reason: 鸣总 2026-12-14 决定放弃：7 条已发，均播放 187、均完播 1.9%，需求证据为零，占夜间 3.5–4 小时卡时
   生活真相:
     status: active
     cadence: daily_max_1
