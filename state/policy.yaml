@@ -1,4 +1,4 @@
-version: 2026-12-12T09:44
+version: 2026-12-13T08:28
 updated_by: CFO
 lines:
   搞笑:
@@ -142,9 +142,29 @@ publish_platforms:
   - youtube
   account_profile: ego lite Profile 2（三个平台都已登录）
   volume: 全量同步：每天 5 条内容全部三平台同步
-  adaptation: 同一条视频、同标题、同简介直接发；只在平台硬性要求不同时做必要适配（时长/比例/标签格式），不改内容
+  adaptation: '**按平台适配**（鸣总 2026-12-13 授权）：不必三平台同片；可按平台做适合该平台的内容/形式/时长/标题。此条覆盖 D-20261210-11/13
+    的「同一条视频同标题同简介」。'
   note: 鸣总 2026-12-10 23:15：所有视频发视频号/抖音/小红书，不发 YouTube
   rhythm: 同批同时发：08:30 / 12:30 / 18:00 三个批次，三平台同时
   sph_owner: 视频号由 daily_publish.py 发；抖音+小红书由 xhs-flow 发（dy.py / runner.py），两套不交叉，防重复
   news_platforms: 新闻片三平台都发
   tags: 尽量多加话题标签（#），标题主体不变；各平台按其推荐补足话题
+  per_platform:
+    sph:
+      focus: 生活真相 / 搞笑 / 追更系列
+      form: 竖屏 15-90s
+      note: 主战场，粉丝目标 500
+    xiaohongshu:
+      focus: 生活技巧图文 / 实测 / 清单
+      form: 图文笔记优先，视频次之
+      note: 粉丝目标 426（213→2x）
+    douyin:
+      focus: 拟人动物短剧 / 搞笑快剪
+      form: 竖屏 15-30s 强钩子
+      note: 粉丝目标 32（16→2x）
+  holiday_goal:
+    sph: 500
+    xiaohongshu: 426
+    douyin: 32
+    deadline: '2027-01-04'
+    checkpoint: 2026-12-22（第 7 天）硬判：视频号<120 或 小红书<280 → 换打法
