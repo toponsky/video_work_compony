@@ -21,6 +21,7 @@ CFO 2026-12-12 12:08 令：假期里没有「12:35 手动补」这种动作，�
 """
 import argparse
 import datetime
+import time
 import json
 import os
 import subprocess
@@ -28,6 +29,20 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAT_NAMES = {"sph": "视频号", "dy": "抖音", "xhs": "小红书", "yt": "YouTube"}
+
+
+def detect_reason(out):
+    """失败原因码：便于统计与告警分诊（D-20261213-40）"""
+    t = out or ""
+    if "page label not found" in t:
+        return "EGO_SPACE"
+    if "AUTH_FAIL" in t or "300342" in t or "NO_LOGIN" in t:
+        return "AUTH"
+    if "timeout" in t.lower():
+        return "TIMEOUT"
+    if "标题" in t or "title" in t.lower():
+        return "TITLE"
+    return "UNKNOWN"
 
 
 def log(path, msg):
@@ -107,6 +122,9 @@ def judge(rc, out):
 
 
 def alert(title, body):
+    if os.environ.get("PUBLISH_TEST_NO_ALERT") == "1":
+        print("ALERT_SUPPRESSED(test)", title, flush=True)
+        return
     try:
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                         "--level", "urgent", "--title", title, "--body", body],
@@ -169,7 +187,7 @@ def main():
 
     results = {}
     for p in plats:
-        if not a.dry and ledger_ok(item["slug"], day, p):
+        if not a.dry and os.environ.get("PUBLISH_TEST_SKIP_LEDGER") != "1" and ledger_ok(item["slug"], day, p):
             results[p] = {"ok": True, "rc": 0, "tail": "SKIP_DUP 台账已 success"}
             log(logf, f"SKIP {p} ({PLAT_NAMES[p]})：台账已 success，不重复发")
             continue
@@ -181,18 +199,43 @@ def main():
             cmd += ["--profile", a.profile]
         if a.dry:
             cmd.append("--dry")
-        log(logf, f"RUN {p} ({PLAT_NAMES[p]})")
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-            out = (r.stdout or "") + (r.stderr or "")
-            good = judge(r.returncode, out)
-            results[p] = {"ok": good, "rc": r.returncode, "tail": out[-300:]}
-            log(logf, f"RESULT {p} rc={r.returncode} {'OK' if good else 'FAIL'}")
-            if not good:
-                log(logf, f"TAIL {p}: {out[-200:]}")
-        except subprocess.TimeoutExpired:
-            results[p] = {"ok": False, "rc": -1, "tail": "timeout 1800s"}
-            log(logf, f"RESULT {p} TIMEOUT")
+        # 2026-12-13 CFO D-40：重试必须进代码，不许依赖人手动重试（假期没人会重试）
+        MAX_RETRY = 2
+        attempt = 0
+        while True:
+            log(logf, f"RUN {p} ({PLAT_NAMES[p]}) attempt={attempt+1}")
+            _ff = int(os.environ.get("PUBLISH_FORCE_FAIL", "0"))
+            if _ff > attempt:
+                log(logf, f"FORCE_FAIL attempt={attempt+1}/{_ff}（测试钩子 PUBLISH_FORCE_FAIL）")
+                r = None; out = "forced failure for retry-path test"; good = False
+            else:
+                try:
+                    r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+                    out = (r.stdout or "") + (r.stderr or "")
+                    good = judge(r.returncode, out)
+                except subprocess.TimeoutExpired:
+                    r = None; out = "timeout 1800s"; good = False
+            if good:
+                results[p] = {"ok": True, "rc": (r.returncode if r else 0), "tail": out[-300:]}
+                log(logf, f"RESULT {p} OK")
+                break
+            reason = "TIMEOUT" if r is None else detect_reason(out)
+            log(logf, f"RESULT {p} FAIL reason={reason} rc={r.returncode if r else -1}")
+            if attempt >= MAX_RETRY:
+                results[p] = {"ok": False, "rc": (r.returncode if r else -1), "tail": out[-300:], "reason": reason}
+                log(logf, f"GIVE_UP {p} after {attempt+1} attempts reason={reason}")
+                break
+            attempt += 1
+            # 释放被占的浏览器 space（ego_sweep 关掉 agent 创建的 space），再等 60s 重试
+            try:
+                sp = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_sweep.py")],
+                                    capture_output=True, text=True, timeout=120)
+                log(logf, f"RETRY_SWEEP {p}: {(sp.stdout or '').strip()[:80]}")
+            except Exception as e:
+                log(logf, f"RETRY_SWEEP_FAIL {p}: {e}")
+            wait_s = int(os.environ.get("PUBLISH_RETRY_WAIT", "60"))
+            log(logf, f"RETRY_WAIT {p} {wait_s}s（第 {attempt}/{MAX_RETRY} 次重试）reason={reason}")
+            time.sleep(wait_s)
 
     failed = [p for p, v in results.items() if not v["ok"]]
     log(logf, f"SUMMARY ok={[p for p in results if results[p]['ok']]} failed={failed}")

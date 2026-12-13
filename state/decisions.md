@@ -3262,3 +3262,31 @@ python3 scripts/publish_all.py --slot N
   2. **「自愈」不再是一个数字**：心跳按 (slug, 平台, 小时) 去重并打印明细，**每次自愈必须留原因码**
   3. **重试必须进代码**：这次是执行会话手动重试才成功的。**假期无人守 → 必须有代码级自动重试（2 次、间隔 ≥60 秒、带 space 释放）**
 - 原则：**「自愈」这个词会骗人**——它让人以为系统能自己好；真相是"有人重试了一次"。无人的时候，就没有那一次
+
+## D-20261213-41 · 发布失败自动重试进代码（CFO D-40 落地，2026-12-13 23:12；原误写 -24，-24 已被 3D EP2 占用，按 decision_id.sh 改 41）
+
+- **原则**：「自愈」会骗人——真相是「有人重试了一次」；**假期没人会重试**，所以重试必须进代码
+- **实现**（`scripts/publish_all.py`）
+  1. 单平台失败 → **自动重试 2 次**（`PUBLISH_RETRY_WAIT` 默认 60 秒）
+  2. 每次重试前跑 `ego_sweep.py` **释放被占的浏览器 space**（本次事故根因 `page label not found: p1`）
+  3. **每次重试写日志 + 原因码**：`RESULT ... reason=EGO_SPACE/AUTH/TIMEOUT/TITLE/UNKNOWN`、`RETRY_WAIT`、`GIVE_UP`
+  4. 两次都失败 → `alert.py urgent` 飞书（带平台 + 原因码 + 重跑命令）
+- **配套**：`platform_keepalive.py` 在发布窗口（08:25–08:45 / 12:25–12:45 / 17:55–18:20）让路（CFO 已改）
+- **心跳去重**：按 (slug, 平台, 小时) 去重并打明细（今晚 22:03:52 的 v10 是同一事件被记两行）
+
+## D-20261213-42 · 容错验证用「测试钩子」，不制造线上故障（CFO 建议被驳回，采纳开发部方案）
+- 时间：2026-12-13 23:24
+- 类型：运维 / 方法
+- 事件：CFO 建议「12:30 后故意制造 space 占用，验证降级路径」；开发部反对，理由是**风险大于收益**（一次没清干净会把 08:30 那批拖成失败），改用 **env 测试钩子**强制失败
+- 开发部实测（23:12:56–23:13:01，一次跑完三条分支）：
+  ```
+  attempt=1 FAIL reason=TIMEOUT → RETRY_SWEEP → RETRY_WAIT 2s
+  attempt=2 FAIL → RETRY_SWEEP → RETRY_WAIT
+  attempt=3 → GIVE_UP after 3 attempts reason=TIMEOUT（含 alert）
+  ```
+  开关：`PUBLISH_FORCE_FAIL` / `PUBLISH_TEST_SKIP_LEDGER` / `PUBLISH_RETRY_WAIT` / `PUBLISH_TEST_NO_ALERT`（默认关闭）
+- 顺手发现：`RETRY_SWEEP` 输出 `CLOSED 0: KEEP=sph-login-qr` → **ego_sweep 的 keep 规则有效，重试不会清掉登录态**（若此规则失效，重试会自毁登录）
+- 裁定：
+  1. **CFO 建议驳回**，采纳开发部方案
+  2. **立规则：容错路径用测试钩子验证，不许为了验证而制造线上故障**
+  3. 编号：本条 = `D-20261213-41`（自动重试进代码）；`-24` 是 YouTube 解禁
