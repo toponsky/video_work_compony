@@ -128,6 +128,37 @@ def main():
         for e in _DEMAND_ERR:
             print("  - " + e)
         sys.exit(88)
+    # 2026-12-13 解释型常青（content_class=explainer）：不套 24h/72h，改查复核期
+    # 依据：D-20261213 裁定 B'（政策未生效期间长期有效；过期风险靠 review_due 管）
+    _cc = str(spec.get("content_class") or "").lower()
+    if _cc == "explainer":
+        import datetime as _dt
+        _due = (spec.get("review_due") or "").strip()
+        if not _due:
+            # 没写 review_due 但有 review_cycle_days + source_cutoff → 自动推算（更好用，不容易漏）
+            _cyc = spec.get("review_cycle_days")
+            _cut = str(spec.get("source_cutoff") or "").strip()
+            try:
+                if _cyc and _cut:
+                    _due = (_dt.date.fromisoformat(_cut) + _dt.timedelta(days=int(_cyc))).isoformat()
+                    print(f"NOTE review_due 未写，按 source_cutoff+周期推算为 {_due}", flush=True)
+            except Exception:
+                pass
+        if not _due:
+            print("EXPLAINER_FAIL 缺 review_due（explainer 类必须写复核到期日）")
+            sys.exit(88)
+        try:
+            _d = _dt.date.fromisoformat(_due)
+            if _d < _dt.date.today():
+                print(f"EXPLAINER_STALE review_due={_due} 已过期 → 重做或下架")
+                sys.exit(88)
+        except Exception:
+            print(f"EXPLAINER_FAIL review_due 格式不合法：{_due}")
+            sys.exit(88)
+        if spec.get("source_cutoff") in (None, ""):
+            print("EXPLAINER_FAIL 缺 source_cutoff（信息截止日）")
+            sys.exit(88)
+
     _, voices, chars = load_manifest()
     errors, warns = [], []
     _is_music = (spec.get("type") or "") == "music"

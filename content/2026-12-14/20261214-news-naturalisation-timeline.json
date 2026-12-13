@@ -79,22 +79,11 @@
       "published": "2026-12-10"
     }
   ],
-  "policy_exception": {
-    "authorized_by": "值班（主管）",
-    "decision": "D-20261211-02",
-    "window_hours": 72,
-    "reason": "政策类；首次公开日 2026-12-09",
-    "must_show_event_date": true
-  },
   "timeliness_check": {
-    "publish_at": "2026-12-15T08:30:00+00:00",
-    "event_at": "2026-12-09T10:52:00+00:00",
-    "hours_before_publish": 117.6,
-    "rule": "72h 政策例外 —— **超了**，见 warning"
+    "rule": "不适用（explainer 类）；复核期 90 天",
+    "review_due": "2026-03-14",
+    "review_trigger": "法案生效/修改/废止/委员会结论变化 → 重做或下架"
   },
-  "warnings": [
-    "本片若 12-15 08:30 发布，距 2026-12-09 首次公开 117.6h > 72h；需在片内补『最新进展日期』或改发布日；交值班裁定"
-  ],
   "status_on_screen": "法案拟 · 未生效 · 官方未明确项已标注",
   "shots": [
     {
@@ -157,5 +146,41 @@
   "charts": [
     "c1-timeline",
     "c2-three-groups"
-  ]
+  ],
+  "content_class": "explainer",
+  "content_class_note": "解释型常青，不是新闻快讯：不套 24h/72h 时效；长期搜索命中（下游词：入籍时间线/5改8）",
+  "source_cutoff": "2026-12-09",
+  "source_cutoff_note": "截至 2026-12-09 司法部公告；法案拟、未生效",
+  "on_screen_disclosures": [
+    {
+      "type": "字幕（非角标）",
+      "timecode": "00:03.5-00:09.0",
+      "text": "截至 2026-12-09 司法部公告｜法案拟，未生效"
+    },
+    {
+      "type": "字幕（非角标）",
+      "timecode": "00:39.3-00:44.0",
+      "text": "截至 2026-12-09：法案拟、未生效；官方未公布生效日"
+    },
+    {
+      "type": "片尾来源条",
+      "timecode": "00:53.1-00:58.1",
+      "text": "来源：司法部公告 2026-12-09 · 法案草案 2026-09-21 · 委员会报告 2026-12-10"
+    }
+  ],
+  "title_rules": {
+    "ban": [
+      "最新",
+      "今天",
+      "刚刚",
+      "突发"
+    ],
+    "title": "入籍 5 改 8：什么时候算、你在不在里面"
+  },
+  "distribution": {
+    "primary": "xiaohongshu",
+    "sph": "test_only ≤2 条/周"
+  },
+  "review_cycle_days": 90,
+  "review_due": "2027-03-09"
 }
