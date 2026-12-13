@@ -39,7 +39,11 @@ def main():
         except Exception:
             continue
         try:
-            plats = [ALIAS.get(x, x) for x in json.loads(item.get("platforms") or "[]")]
+            raw_plats = item.get("platforms") or []
+            # /api/company 现在返回 JSON 数组（list）；旧行可能是 JSON 字符串，两种都吃
+            if isinstance(raw_plats, str):
+                raw_plats = json.loads(raw_plats)
+            plats = [ALIAS.get(x, x) for x in raw_plats]
         except Exception:
             plats = []
         best = None
@@ -63,7 +67,9 @@ def main():
                 # 标题相似度门禁：至少 3 个字重合，防止时间相近就乱配
                 ct = (item.get("title") or "")[:8]; pt = (title or "")[:12]
                 same = len({ch for ch in ct if ch in pt})
-                if d <= 900 and same >= 3 and (best is None or d < best[0]):
+                # 视频号会晚几小时补发（12-13 的 18:00 批 22:03/22:05 才补回）：sph 行窗口 6h，其它平台仍 15 分钟
+                win = 21600 if pid == "channels" else 900
+                if d <= win and same >= 3 and (best is None or d < best[0]):
                     best = (d, views, likes, shares, comments, title, vid, comp_r, avg, recs, fols)
         if not best: continue
         if best[6]: used.add(best[6])
