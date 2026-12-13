@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old kitchen; a worn wooden counter with a large basin of hot water, steam rising.\nFIRST FRAME: medium shot from head to waist; the woman stands at the counter holding the greasy filter by its rim, about to dip it into the hot water; steam rises around the basin.\nACTION: she lowers the filter into the hot water, swishes it once, the oil starts to loosen and float on the water; she looks down at it, then looks into the lens and nods once.\nCamera: static medium shot, slight slow push-in to her face at the end.\nWarm overhead light, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): <d>[Chinese] 油网定期拆下热水泡，转给那个等油滴了才洗的</d>",
    "seed": 86120550
   }
- ]
+ ],
+ "demand": {
+  "signal": "厨房清洁类常识（油网厚油滴落）回应「看得见但没人教」的家务盲区需求",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无「清洁/厨房/油污」相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 以 test_only 生产",
+  "test_only": true
+ }
 }

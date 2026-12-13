@@ -42,3 +42,9 @@ D-20261213-16 指令覆盖规则（[覆盖 原令时间] 前缀）/ D-20261213-1
 ## 8. 长口播（trial）——成本口径修正（执行会话 22:35 实测）
 - tela 原生口播 ≈ **1.65s/帧**（不是我 §5 的 3.79，那是 ComfyUI VRGDG 音频驱动价）：60s≈25min / 3min≈69min / 5min≈114min。
 - `content/2026-12-14/trial-talkhead-60s.json` spec PASS（5 镜 6 警告）/ G0 已签 / 2 张图表卡（matplotlib）/ 首帧 `host-a.png`（白名单内、零新增图）→ **明早 09:00 开渲 900 帧 ≈25 分钟，11:00 前交片**；换脸需 08:30 前说。
+
+## 9. 新规：需求优先闸（鸣总 2026-12-13，`company/32-demand-first.md`）
+- **spec 必须带 `demand: {signal, evidence, test_only}`**；缺 → `check_spec` **DEMAND_FAIL**；无证据 → 只能 `test_only=true`（每周 ≤2 条）。
+- 已实测：trial-talkhead-60s 补 demand 后 PASS；c20-quitsmoke / insight-grease / dance-v13 三条**均已带 demand**（c20、v13 有站内榜证据；grease 无证据→test_only=true，属本周额度内）。
+- 开发部边界（执行会话 22:58）：**日更片的 demand 证据归组里，执行会话不代填**（代填=把惯性洗成需求）；自身两类（池不断档/能力可验证）写证据；缺证据一律 test_only ≤2/周；说不清用途不跑。
+- `state/demand-basis-dev.md`（需求依据一页）明早 10:00 前交。

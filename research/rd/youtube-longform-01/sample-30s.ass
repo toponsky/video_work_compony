@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Songti SC,54,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2.4,0,2,120,120,72,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.20,Default,,0,0,0,,我花了十一块钱，做了两集 AI 漫剧。
+Dialogue: 0,0:00:04.55,0:00:08.43,Default,,0,0,0,,对，十一块，不是十一万。
+Dialogue: 0,0:00:08.68,0:00:14.16,Default,,0,0,0,,做完我把它发上网，然后去查了一份行业报告。
+Dialogue: 0,0:00:14.41,0:00:20.05,Default,,0,0,0,,报告说，这个市场今年有两百四十三亿。
+Dialogue: 0,0:00:20.40,0:00:23.96,Default,,0,0,0,,我盯着这两个数字看了很久。
+Dialogue: 0,0:00:24.21,0:00:27.77,Default,,0,0,0,,十一块，和两百四十三亿。
+Dialogue: 0,0:00:28.17,0:00:29.81,Default,,0,0,0,,账，对不上。
