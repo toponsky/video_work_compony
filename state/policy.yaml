@@ -1,4 +1,4 @@
-version: 2026-12-13T08:28
+version: 2026-12-13T08:56
 updated_by: CFO
 lines:
   搞笑:
@@ -57,6 +57,13 @@ budget:
   approved_overspend_cny: 57
   effective_cap_cny: 1057
   note: 鸣总 2026-12-11 批准 12 月超支 57 元，实际按 1057 执行
+  vacation_mode:
+    enabled: true
+    from: '2026-12-14'
+    to: '2027-01-04'
+    monthly_cap_suspended: true
+    hard_cap: 只用各平台现有余额，**不许超**（余额用尽即停）
+    note: 鸣总 2026-12-13 定：休假期间不受本月预算限制；现有平台充值可全部用尽，但不能超
 providers:
   volc:
     enabled: false
