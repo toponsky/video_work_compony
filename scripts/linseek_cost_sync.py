@@ -13,15 +13,27 @@ API = "http://192.168.178.132:8080/api/cost"
 SRC = "linseek_image"
 
 def today_spend(day):
-    """取当天最后一条（watch 写的是「今日累计」，同一天会重复追加多行，求和会翻倍）。"""
-    if not os.path.exists(CSV): return 0.0, 0
-    last = None; n = 0
-    for r in csv.DictReader(open(CSV, encoding="utf-8")):
-        if r.get("date") == day:
-            n += 1
-            try: last = float(r.get("spent_usd") or 0)
-            except Exception: pass
-    return (last or 0.0), n
+    """2026-12-13 改口径：唯一真相 = state/linseek-cost.json 的逐条 spent_usd 求和。
+
+    旧实现读 linseek-daily.csv 的「当天最后一行」，两个 bug：
+      ① CSV 只有 12-10 之后的数据 → 12-09 整段丢
+      ② 同一天多次出图只在第一次同步，后续永不入账（配合 already() 的 skip）
+    """
+    p = os.path.join(ROOT, "state", "linseek-cost.json")
+    if not os.path.exists(p):
+        return 0.0, 0
+    recs = json.load(open(p, encoding="utf-8"))
+    if isinstance(recs, dict):
+        recs = recs.get("records") or []
+    usd = 0.0; n = 0
+    for r in recs:
+        if str(r.get("at") or "")[:10] != day:
+            continue
+        try:
+            usd += float(r.get("spent_usd") or 0); n += 1
+        except Exception:
+            pass
+    return round(usd, 6), n
 
 def already(day):
     try:
