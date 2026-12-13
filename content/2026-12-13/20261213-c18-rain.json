@@ -23,14 +23,14 @@
  "shots": [
   {
    "dur": 8.0,
-   "line": "先生，给挑个办喜事的日子呗？",
+   "line": "女：先生，给挑个办喜事的日子呗？／男：初八、十三、十九，这仨都好。／女：那你说哪个最合适？",
    "action": "她扛着半人高的玉米麻袋从左侧横穿晒粮场走到矮桌旁，把袋子往地上一墩，直起腰擦汗；先生坐在桌后抬头应话。",
    "camera": "中全景锁定机位，两人全身在画内",
    "compose": {
     "scene": "assets/scenes/comedy-grain-yard-D5.png",
     "char": "assets/characters/comedy-sister-D5-front.png",
     "prop": "assets/characters/comedy-fortune-D5-front.png",
-    "prompt": "Wide medium full shot, locked camera, rural grain-drying yard, concrete floor with scattered corn and a plastic sheet, low wooden table, two stools, distant single-story houses. A 38-year-old rural woman in floral shirt with sleeves rolled up and dark pants carries a bulging half-height burlap sack of corn over her right shoulder, walking from left toward the table. A 63-year-old bald fortune-teller in long gray robe and reading glasses sits behind the low table, looking up. Overcast daylight, soft shadows, no readable text or brand. Sack is prominent on her shoulder.",
+    "prompt": "Wide medium full shot, locked camera, rural grain-drying yard, concrete floor with scattered corn and a plastic sheet, low wooden table, two stools, distant single-story houses. A 38-year-old rural woman in floral shirt with sleeves rolled up and dark pants carries a bulging half-height burlap sack of corn over her right shoulder, standing from left toward the table. A 63-year-old bald fortune-teller in long gray robe and reading glasses sits behind the low table, looking up. Overcast daylight, soft shadows, no readable text or brand. Sack is prominent on her shoulder.",
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, extra hands, deformed hands, extra props"
    },
    "end_prompt": "Same locked camera and framing; woman has lowered the same bulging sack to the concrete beside the table, she is straightening up and wiping her brow with the back of her hand; the fortune-teller leans forward slightly, one hand raised as if listing dates; the sack rests on the ground beside the table, intact.",
@@ -40,7 +40,7 @@
   },
   {
    "dur": 7.1,
-   "line": "全下雨？那这粮泡了谁管？",
+   "line": "男：初八有雨，十三有雨，十九还有雨。／女：全下雨？那这粮泡了谁管？／男：雨天才留得住人。",
    "action": "她一把拎起麻袋口，闷哼着甩上矮桌，麻袋砸得桌板一震；先生吓得往后一缩，随后抬手说点题的话。",
    "camera": "中全景锁定机位，两人全身在画内",
    "compose": {
@@ -51,7 +51,7 @@
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, extra hands, deformed hands, extra props"
    },
    "end_prompt": "Same locked camera and framing; the bulging corn sack now lies across the low table, the woman stands beside it with hands on hips, facing the fortune-teller; the fortune-teller leans back and raises one palm as he delivers the final line. No new objects.",
-   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. S1 bends, grips sack neck with both hands, swings bulging sack up and slams it onto low table at 00:01.200; S2 flinches backward.\nAt 00:01.500 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>.\nAt 00:04.800 (S2): <d>[Chinese] 雨天才留得住人</d>. S1 holds sack on table with both hands; S2 leans back and raises one palm. No further dialogue after final line. End at 00:07.100.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. S1 bends, grips sack neck with both hands, swings bulging sack up and slams it onto low table at 00:01.200; S2 flinches backward.\nAt 00:01.500 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>.\nAt 00:04.800 (S2): <d>[Chinese] 雨天才留得住人</d>. S1 holds sack on table with both hands; S2 leans back and raises one palm. No further dialogue after final line. End at 00:07.100.\nAt 00:00.400 (S2): <d>[Chinese] 初八有雨，十三有雨，十九还有雨。</d>\nAt 00:02.800 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>\nAt 00:04.900 (S2): <d>[Chinese] 雨天才留得住人。</d>",
    "seed": 20261214,
    "native": true
   }
@@ -59,7 +59,7 @@
  "punch": {
   "bgm_tags": "light rural comedy, dry guzheng and woodblock, mischievous",
   "bgm_stop": true,
-  "punchline_at": 13.0,
+  "punchline_at": 12.9,
   "punchline_text": "雨天才留得住人",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,
