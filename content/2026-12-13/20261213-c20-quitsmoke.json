@@ -1,0 +1,75 @@
+{
+ "slug": "20261213-c20-quitsmoke",
+ "title": "这次真戒了",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "两包烟打脸",
+ "hook_line": "站住，说好戒烟，让我翻翻口袋？",
+ "reveal_line": "这次真戒了",
+ "end_hook": "这次真戒了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "一包烟（白盒、字不可读）",
+  "count": 2,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 3.6,
+  "reveal": "他从另一个口袋又掏出一包递过去"
+ },
+ "note": "他嘴上说戒了，手里却掏出第二包，直接打脸。｜2026-12-13 20:20 搞笑组重写两镜台词与锚（pro 原稿无 <d> 锚、且是连写无说话人）；烟第 3.6s 被搜出即进画，两包都可见；末句「这次真戒了」后无台词。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "妻：站住，说好戒烟的，口袋我翻翻。／司机：真没带，就车钥匙。／妻：这是什么？／司机：这包烟……这次真戒了，全给你。／妻：真的？",
+   "action": "妻子堵在楼道口，伸手翻司机左夹克内袋，掏出一包白盒烟拿在手里；司机拎车钥匙，后退半步，摊手。",
+   "camera": "中全景锁定机位，两人全身在画内",
+   "compose": {
+    "scene": "assets/scenes/comedy-stairwell-D7.png",
+    "char": "assets/characters/comedy-taxidriver-D7-front.png",
+    "prop": "assets/characters/comedy-wife-D7-front.png",
+    "prompt": "Medium full shot, locked camera, old stairwell entrance with concrete stairs, peeling wall, a security door, a pair of slippers at door. A 40-year-old male taxi driver in dark jacket, old pants, cloth shoes, holding car keys, standing. A 35-year-old wife in home coat, hair tied messy, slippers, blocking his way, reaching into his left jacket pocket. No cigarette visible yet. Both full body in frame. No readable text, no brand, no third person, no smoking.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, smoking, cigarette in mouth, brand logo, text on wall, deformed, extra fingers"
+   },
+   "end_prompt": "Medium full shot, same locked camera, same framing. Wife now holds a white cigarette pack (palm-sized, unreadable text) in her hand, visible in foreground. Driver holds car keys, steps back slightly, spreads hands with a helpless expression. Both full body in frame. No close-up, no insert, no readable text.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — Old apartment stairwell landing: bare concrete stairs, peeling painted wall, a steel security door with a doormat and a pair of slippers, dim afternoon light from a small window. S1 is the 35-year-old wife in a house cardigan, hair loosely tied, slippers. S2 is the 40-year-old taxi driver in a dark jacket, old trousers, cloth shoes, car keys in one hand. The wife stands in front of him blocking the stairs, both hands patting his jacket pockets. He backs half a step and lifts his hands. At 00:00.500 (S1): <d>[Chinese] 站住，说好戒烟的，口袋我翻翻。</d> At 00:02.200 (S2): <d>[Chinese] 真没带，就车钥匙。</d> At 00:03.600 (S1): <d>[Chinese] 这是什么？</d> She pulls a white pack of cigarettes out of his inner pocket and holds it up at chest height. At 00:05.200 (S2): <d>[Chinese] 这包烟……这次真戒了，全给你。</d> At 00:07.000 (S1): <d>[Chinese] 真的？</d> Say each line exactly once, in this exact order; no line repeats, no reordering. The cigarette pack stays in her hand, visible in frame. No on-screen text, no subtitles, no third person, nobody smokes.\noverall_soundscape: stairwell echo, fabric rustling as pockets are patted, a pack of cigarettes crinkling, a distant door.\nnon_diegetic_music: none.",
+   "seed": 12345678,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "妻：等等，另一只口袋呢？／司机：没了，真没了。／妻：那你自己掏。／司机：这……这包也给你。／妻：你到底几包？／司机：这次真戒了。",
+   "action": "妻子一手拿着第一包烟，另一只手指着司机另一侧口袋；司机从右夹克内袋又掏出一包白盒烟，递过去，手里拿着第二包烟说末句。",
+   "camera": "中全景锁定机位，两人全身在画内",
+   "compose": {
+    "scene": "assets/scenes/comedy-stairwell-D7.png",
+    "char": "assets/characters/comedy-taxidriver-D7-front.png",
+    "prop": "assets/characters/comedy-wife-D7-front.png",
+    "prompt": "Medium full shot, same stairwell entrance, locked camera. Wife holds a white cigarette pack in her left hand, visible in foreground. She points at driver's right jacket pocket with her right hand. Driver holds car keys in one hand, other hand reaching toward his right pocket. Both full body in frame. No readable text, no brand, no third person, no smoking.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, smoking, cigarette in mouth, brand logo, text on wall, deformed, extra fingers"
+   },
+   "end_prompt": "Medium full shot, same locked camera, same framing. Driver now holds a second white cigarette pack in his right hand, extending it toward wife. Wife still holds first pack in left hand, looking at second pack. Both packs visible in foreground. Both full body in frame. No close-up, no insert, no readable text.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — Old apartment stairwell landing: bare concrete stairs, peeling painted wall, a steel security door with a doormat and a pair of slippers, dim afternoon light from a small window. S1 is the 35-year-old wife in a house cardigan, hair loosely tied, slippers. S2 is the 40-year-old taxi driver in a dark jacket, old trousers, cloth shoes, car keys in one hand. The wife holds the first white pack up in one hand. The husband opens another jacket pocket and pulls out a SECOND white pack. At 00:00.500 (S1): <d>[Chinese] 等等，另一只口袋呢？</d> At 00:01.800 (S2): <d>[Chinese] 没了，真没了。</d> At 00:03.000 (S1): <d>[Chinese] 那你自己掏。</d> At 00:04.200 (S2): <d>[Chinese] 这……这包也给你。</d> He holds out the second pack toward her, both packs now visible. At 00:05.400 (S1): <d>[Chinese] 你到底几包？</d> At 00:06.200 (S2): <d>[Chinese] 这次真戒了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. Both cigarette packs stay visible in frame. No on-screen text, no subtitles, no third person, nobody smokes.\noverall_soundscape: stairwell echo, a pack crinkling, footsteps shifting on concrete.\nnon_diegetic_music: none.",
+   "seed": 23456789,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "comedy, quirky, fast, funny, slapstick, sitcom, sneaky, upbeat",
+  "bgm_stop": true,
+  "punchline_at": 13.2,
+  "punchline_text": "这次真戒了",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

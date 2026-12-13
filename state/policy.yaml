@@ -21,8 +21,10 @@ lines:
     note: 禁止恢复：有播放无互动（15k 播放 / 0 赞 0 转），Owner 2026-12-08
   新闻:
     status: active
-    cadence: daily_max_1
+    cadence: weekdays_only
     note: 鸣总 2026-12-10 22:50：新闻进 08:30 正式档（原为样片不排期）
+    schedule_note: 只在周一至五发；周六周日 slot1 空档（≤24h 规则 + 周末无官方发布 = 结构性空档）。空档当天提前 18:00 前报备，不补旧闻。
+    decided_by: CFO（鸣总休假期间授权改发布档期，D-20261213-02 ④）
   3D漫剧:
     status: active
     cadence: weekly_max_1

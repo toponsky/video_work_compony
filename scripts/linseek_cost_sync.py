@@ -13,15 +13,28 @@ API = "http://192.168.178.132:8080/api/cost"
 SRC = "linseek_image"
 
 def today_spend(day):
-    """2026-12-13 改口径：唯一真相 = state/linseek-cost.json 的逐条 spent_usd 求和。
+    """口径（CFO 2026-12-13 固化）：**钱包差额为准**。
 
-    旧实现读 linseek-daily.csv 的「当天最后一行」，两个 bug：
-      ① CSV 只有 12-10 之后的数据 → 12-09 整段丢
-      ② 同一天多次出图只在第一次同步，后续永不入账（配合 already() 的 skip）
+    来源优先级：
+      1. state/linseek-daily.csv 当天行（linseek_watch 写入的「钱包前后差」，已按 topup 修正）
+      2. 没有 CSV 行时才退回 state/linseek-cost.json 的逐条求和（并标注 fallback）
+    cost.json 的逐条 spent 是并发下的近似值，只能交叉核对，不能当账。
     """
+    # 1) CSV
+    if os.path.exists(CSV):
+        try:
+            row = None
+            for r in csv.DictReader(open(CSV, encoding="utf-8")):
+                if r.get("date") == day:
+                    row = r
+            if row and row.get("spent_usd") not in (None, ""):
+                return round(float(row["spent_usd"]), 6), 1, "wallet_diff"
+        except Exception:
+            pass
+    # 2) fallback
     p = os.path.join(ROOT, "state", "linseek-cost.json")
     if not os.path.exists(p):
-        return 0.0, 0
+        return 0.0, 0, "none"
     recs = json.load(open(p, encoding="utf-8"))
     if isinstance(recs, dict):
         recs = recs.get("records") or []
@@ -30,10 +43,12 @@ def today_spend(day):
         if str(r.get("at") or "")[:10] != day:
             continue
         try:
-            usd += float(r.get("spent_usd") or 0); n += 1
+            v = float(r.get("spent_usd") or 0)
+            if v > 0:
+                usd += v; n += 1
         except Exception:
             pass
-    return round(usd, 6), n
+    return round(usd, 6), n, "cost_json_fallback"
 
 def already(day):
     try:
@@ -42,25 +57,38 @@ def already(day):
     except Exception:
         return False
 
+def existing_cny(day):
+    try:
+        d = json.load(urllib.request.urlopen(f"{API}?from={day}&to={day}", timeout=15))
+        return round(sum(float(i.get("amount_cny") or 0) for i in d.get("items", [])
+                         if i.get("source") == SRC and not i.get("voided")), 2)
+    except Exception:
+        return 0.0
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--fx", type=float, default=7.2)
     ap.add_argument("--day", default=datetime.date.today().isoformat())
     ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
-    usd, n = today_spend(a.day)
+    usd, n, src = today_spend(a.day)
     cny = round(usd * a.fx, 2)
+    have = existing_cny(a.day)
+    delta = round(cny - have, 2)
+    print(f"{a.day} 钱包差额 USD {usd:.4f}（来源 {src}）→ 应记 ¥{cny}；已记 ¥{have}；差额 ¥{delta}")
     if usd <= 0:
-        print(f"{a.day} 无 LinSeek 花费（USD 0），不写台账"); return
-    if already(a.day):
-        print(f"{a.day} 已有 {SRC} 记录，跳过"); return
-    body = {"day": a.day, "category": "linseek_image", "item": "GPT Image 2.6 出图",
-            "amount_cny": cny, "detail": f"USD {usd:.4f} × {a.fx}（{n} 次记录，余额差法）",
+        print("无花费，不写台账"); return
+    if delta < 0.01:
+        print("台账已足额，无需补记"); return
+    body = {"day": a.day, "category": "linseek_image",
+            "item": "GPT Image 2.6 出图" + ("（补记差额）" if have else ""),
+            "amount_cny": delta,
+            "detail": f"钱包差额 USD {usd:.4f} × {a.fx}（{src}）；已记 ¥{have}，本次补 ¥{delta}",
             "source": SRC}
     if a.dry:
         print("[DRY]", json.dumps(body, ensure_ascii=False)); return
     req = urllib.request.Request(API, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     r = urllib.request.urlopen(req, timeout=20).read().decode()
-    print(f"已记：{a.day} LinSeek ¥{cny}（USD {usd:.4f}）→ {r[:120]}")
+    print(f"已记：{a.day} LinSeek +¥{delta} → {r[:120]}")
 
 if __name__ == "__main__":
     main()

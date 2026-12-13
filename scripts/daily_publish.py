@@ -545,7 +545,20 @@ def main():
         item["status"] = "published"
         item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        r1 = patch_pi(item["slug"], {"status": "published", "platforms": [q["platform"]],
+        # 2026-12-13：platforms 必须 GET-merge 再 PATCH，直接写 [sph] 会把已发的 dy/xhs 抹掉
+        _plats = []
+        try:
+            _cur = json.load(urllib.request.urlopen(f"{PI}", timeout=10))
+            _row = next((x for x in _cur.get("items", []) if x.get("slug") == item["slug"]), None)
+            if _row:
+                _plats = _row.get("platforms") or []
+                if isinstance(_plats, str):
+                    _plats = json.loads(_plats)
+        except Exception:
+            _plats = []
+        if q["platform"] not in _plats:
+            _plats.append(q["platform"])
+        r1 = patch_pi(item["slug"], {"status": "published", "platforms": _plats,
                                      "published_at": item["published_at"]})
         if r1 != "ok":
             ok2 = register_pi(q["day"], q["platform"], item, item["published_at"])

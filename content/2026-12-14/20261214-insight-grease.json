@@ -1,0 +1,82 @@
+{
+ "slug": "20261214-insight-grease",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "油网滴油别等洗",
+ "hook_line": "油网挂满厚油，油正一颗一颗往下滴，看着就黏",
+ "reveal_line": "油网糊住吸力变小",
+ "end_hook": "转给那个等油滴了才洗的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": null,
+ "evidence_plan": "证据＝**整片油网大件特写**：金属滤网上挂满厚油、油珠正往下滴。**镜1 首帧即「油在滴」、0s 上屏**（不是拆洗教学）；官方 `scripts/subject_ratio.py` 成片原值 **≥10%**（需求单 CFO 线，比常规 8% 严）；240px 可辨。按 D-20261212-05：未实测写 **null**，成片实测回填三处。",
+ "source_structure": "需求单 `demands/2026-12-13-tonight.md` 第 2 条（CFO 20:00 定档）：12-14 08:30 slot2。三节拍：镜1（证据镜：油网厚油滴落，只描述现象）→ 镜2（抬头看油网、纸巾接油滴，讲后果：吸力小/噪音大）→ 镜3（拆下热水泡洗做法 + 末句转给谁）。",
+ "note": "《生活里的小真相》· 《油烟机油网，别等到滴油再洗》15.0s（5.0/5.0/5.0）/ 3 镜。红线：**只说吸力/噪音/油滴**，**绝不碰油烟与健康**（不说油烟致癌/伤肺/健康后果）。**不拍成「拆下来洗」的过程教学**：证据镜是「油在滴」的静帧后果，不是清洁教程。台词 21/21/21 字（≥19 字硬线；占比 ~80%，check_spec 台词占比告警须清零）；疑问句尾巴不许单挂（本片无「对吧/是不是」尾巴）。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡）；图片走今晚生产单额度（3 张）。口播带 `<d>` 锚：`<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "PENDING-2026-12-13 20:0x：3 张静帧待出（LinSeek，今晚生产单 3 张额度），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536",
+   "role": "镜1首帧（证据镜：油网厚油滴落特写）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜2首帧（抬头看油网、纸巾接油）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜3首帧（热水泡油网）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, extreme close-up of a greasy metal range hood grease filter filling the entire frame, front view. The aluminium mesh is coated with thick amber-brown oil; several oil drops hang on the mesh and one thick drop is falling from the bottom edge; the mesh grid pattern is clearly visible through the oil. Dim warm kitchen light from above, old home kitchen, realistic texture, no text, no watermark, no subtitles.",
+    "neg": "cartoon, illustration, human, hand, face, blood, fire, smoke, clean filter, shiny new, brand logo, readable digits, printed labels, text, watermark, subtitles, dark, blue cast"
+   },
+   "native": true,
+   "line": "油网挂满厚油，油正一颗一颗往下滴，看着就黏",
+   "dur": 5.0,
+   "action": "The falling drop stretches and drops out of frame, another bead forms at the bottom edge and swells, the thick oil glistens as the warm light shifts.",
+   "camera": "static extreme close-up, very slight slow push-in on the mesh",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn old home kitchen: an aluminium range hood grease filter coated with thick amber-brown oil, filling the frame.\nFIRST FRAME: extreme close-up front view; the mesh is coated with thick sticky oil, several drops hanging on the mesh and one thick drop falling from the bottom edge.\nACTION: the falling drop stretches and drops out of frame, another bead forms at the bottom edge and swells, the thick oil glistens as the warm light shifts.\nCamera: static extreme close-up, very slight slow push-in on the mesh.\nDim warm kitchen light from above, photorealistic, real home kitchen, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.5 and fills the shot): <d>[Chinese] 油网挂满厚油，油正一颗一颗往下滴，看着就黏</d>",
+   "seed": 86120530
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up, slightly low angle. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair tied back in a low bun, wearing a plain faded grey cotton T-shirt and a beige linen apron, stands at the old kitchen stove in an old white-tiled kitchen, looking up at the greasy range hood filter above her, holding a white paper towel up to catch a falling oil drop. Her concerned face is in the upper third; the oil-bearing filter is visible above her. Warm window light from the left. Photorealistic, no text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, brand logo, readable digits, printed labels, deformed hands, extra fingers, blood, smoke, fire, clean filter, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "抬头看油网，油网糊住吸力变小，噪音越来越大",
+   "dur": 5.0,
+   "action": "A drop falls onto her paper towel; she lowers the towel and looks at the oil stain, then looks up at the filter, then into the lens with a resigned expression.",
+   "camera": "static medium close-up, slight slow push-in from the filter down to her eyes",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old kitchen, the stove and the range hood above it.\nFIRST FRAME: medium close-up from chest up, slightly low angle; the woman stands at the stove looking up at the greasy filter above her, holding a white paper towel up to catch a falling oil drop; her concerned face in the upper third.\nACTION: a drop falls onto her paper towel; she lowers the towel and looks at the oil stain, then looks up at the filter, then into the lens with a resigned expression.\nCamera: static medium close-up, slight slow push-in from the filter down to her eyes.\nWarm window light from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.4 and fills the shot): <d>[Chinese] 抬头看油网，油网糊住吸力变小，噪音越来越大</d>",
+   "seed": 86120540
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair in a low bun, plain faded grey cotton T-shirt and beige linen apron, stands at a worn kitchen counter dipping a greasy metal range hood filter into a large basin of hot water, steam rising; her hands hold the filter's rim, sleeves slightly pushed up. She looks down at the basin with a calm, matter-of-fact face. Old white-tiled kitchen, warm overhead light. Photorealistic, no text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, brand logo, readable digits, printed labels, deformed hands, extra fingers, blood, smoke, fire, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "油网定期拆下热水泡，转给那个等油滴了才洗的",
+   "dur": 5.0,
+   "action": "She lowers the filter into the hot water, swishes it once, the oil starts to loosen and float on the water; she looks down at it, then looks into the lens and nods once.",
+   "camera": "static medium shot, slight slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old kitchen; a worn wooden counter with a large basin of hot water, steam rising.\nFIRST FRAME: medium shot from head to waist; the woman stands at the counter holding the greasy filter by its rim, about to dip it into the hot water; steam rises around the basin.\nACTION: she lowers the filter into the hot water, swishes it once, the oil starts to loosen and float on the water; she looks down at it, then looks into the lens and nods once.\nCamera: static medium shot, slight slow push-in to her face at the end.\nWarm overhead light, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): <d>[Chinese] 油网定期拆下热水泡，转给那个等油滴了才洗的</d>",
+   "seed": 86120550
+  }
+ ]
+}
