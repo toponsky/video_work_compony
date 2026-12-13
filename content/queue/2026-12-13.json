@@ -4,7 +4,7 @@
  "platform": "sph",
  "built_at": "2026-12-12T22:30:00+00:00",
  "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
- "note": "12-13 队列骨架（2026-12-12 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径）。依据：demands/2026-12-12-tonight.md（CFO 20:00 定档）§八、state/queue-plan-2026-12-13.md（20:15，含 D-20261212-14 定版）、state/next-plan.md「2026-12-13 计划」（22:03）、reviews/2026-12-12-review.md（22:05）、content/2026-12-12/ + content/2026-12-13/ 实有 spec。① 今日（12-12）队列 5/5 全部 published（08:31:22 / 08:32:50 / 12:31:06 / 18:01:01 / 18:03:22）→ **无 status=backup/ready 的结转条目，结转候选 = 0**；嵌套 backup 与 fallback_pool 逐条实查 QC：仅 dance-b3 可接（已接 slot5.backup），c11-gpt 已于今日 18:01 发布不可复用。② **本班核心拦截：slot2 原定 20261213-insight-kettle 未过 4 项 QC 查（qc.json 缺 human_checked，见 blocked[0]）→ 不得进队列，slot2 留空**；08:30 因此全空（slot1 新闻空档 D-20261212-10）。③ 生活真相「每天 ≤1 条 / 不许双发说教型」（policy.yaml daily_max_1 + 12-13 计划 #2）本班已守：全天只保留 1 条（slot4 ricepot）；kettle 即使补回签核也只能替换、不能并列。④ 三条进队条目：slot4 已签核可发；slot3/slot5 为今晚 23:30 生产班待产物（pending，出片后由生产班回填 ready，只补条目不整文件重写，坑库 H4）。⑤ 发布闸门不变：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → scripts/daily_publish.py exit 8 拒发；本队列不因「骨架已写」而放松。⑥ 任务模板里「按 content/2026-12-08/ 里已有 spec」是定时任务创建时的旧日期，本班按当天实际 spec 目录执行（content/2026-12-12/：c16-hukou、insight-ricepot；content/2026-12-13/：insight-kettle、dance-rabbit-mei-v10）。⑦ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。",
+ "note": "12-13 队列骨架（2026-12-12 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径）。依据：demands/2026-12-12-tonight.md（CFO 20:00 定档）§八、state/queue-plan-2026-12-13.md（20:15，含 D-20261212-14 定版）、state/next-plan.md「2026-12-13 计划」（22:03）、reviews/2026-12-12-review.md（22:05）、content/2026-12-12/ + content/2026-12-13/ 实有 spec。① 今日（12-12）队列 5/5 全部 published（08:31:22 / 08:32:50 / 12:31:06 / 18:01:01 / 18:03:22）→ **无 status=backup/ready 的结转条目，结转候选 = 0**；嵌套 backup 与 fallback_pool 逐条实查 QC：仅 dance-b3 可接（已接 slot5.backup），c11-gpt 已于今日 18:01 发布不可复用。② **本班核心拦截：slot2 原定 20261213-insight-kettle 未过 4 项 QC 查（qc.json 缺 human_checked，见 blocked[0]）→ 不得进队列，slot2 留空**；08:30 因此全空（slot1 新闻空档 D-20261212-10）。③ 生活真相「每天 ≤1 条 / 不许双发说教型」（policy.yaml daily_max_1 + 12-13 计划 #2）本班已守：全天只保留 1 条（slot4 ricepot）；kettle 即使补回签核也只能替换、不能并列。④ 三条进队条目：slot4 已签核可发；slot3/slot5 为今晚 23:30 生产班待产物（pending，出片后由生产班回填 ready，只补条目不整文件重写，坑库 H4）。⑤ 发布闸门不变：qc.json 缺失 / fails 非空 / 无 human_checked / qc 旧于 final.mp4，任一 → scripts/daily_publish.py exit 8 拒发；本队列不因「骨架已写」而放松。⑥ 任务模板里「按 content/2026-12-08/ 里已有 spec」是定时任务创建时的旧日期，本班按当天实际 spec 目录执行（content/2026-12-12/：c16-hukou、insight-ricepot；content/2026-12-13/：insight-kettle、dance-rabbit-mei-v10）。⑦ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。 【2026-12-13 02:18 生产班按 CFO 01:57 `D-20261213-01` 回填：slot4 = `20261213-c17-proof`（ricepot 退回池）；同日生活真相仅 kettle 1 条，满足 next-plan #2。】",
  "schedule": {
   "08:30": [
    2
@@ -82,23 +82,25 @@
    ],
    "contingency": "未过闸 → B1《先给我开个证明》（demand §四 B1，进池候选）；未出片不得顶，空档报 CFO。insight-fridge 顶 slot3 必须同时撤 slot4 ricepot。",
    "note": "12-13 12:30 slot3。依据 demands/2026-12-12-tonight.md §三 #3（D3 加产，搞笑线农村反转模板第 7 条复现）+ D-20261212-12（c16 判重做：旧版 prop 断链、第二人被模型编造；旧片留档不签不进队列）。今晚渲完 G4/G5 过闸后由生产班把本条目 status 改 ready（只补条目不重写）。验收：5 秒 ≥55%、8 秒 ≥50%、完播 ≥45%（12-13 计划 #4）。【00:40 生产班回填 ready】c16-REDO 00:23 覆盖 final.mp4、qc 00:30、搞笑组 G5 00:37:55；第二人=男村民，punch 按实测 11.5s 重装。旧版 final-v1-void.mp4 留档不签。；【00:43 生产班回填 ready】REDO 版已覆盖同路径 final.mp4（sha a0377f92…≠旧 459397c4…）；旧版 final-v1-void.mp4 留档未签；G5 搞笑组 00:37:55 六项（附 note：prop 修复/男村民/punch 11.5 实测）；qc_assembly 保留（未丢）。",
-   "qcheck": "fails=[] / motion 1.5 / ASR 0.75·0.85（镜2 medium tiebreak）/ punch 11.5 重装 / qc_assembly 有 / human_checked 搞笑组 2026-12-13T00:37:55 六项 / qc 新于 final / final sha a0377f92…（REDO 版，旧版 final-v1-void.mp4 留档）"
+   "qcheck": "fails=[] / motion 1.5 / ASR 0.75·0.85（镜2 medium tiebreak）/ punch 11.5 重装 / qc_assembly 有 / human_checked 搞笑组 2026-12-13T00:37:55 六项 / qc 新于 final / final sha a0377f92…（REDO 版，旧版 final-v1-void.mp4 留档）",
+   "profile": "Profile 2"
   },
   {
    "slot": 4,
-   "slug": "20261212-insight-ricepot",
-   "file": "content/output/20261212-insight-ricepot/final.mp4",
-   "title": "电饭煲内胆别用钢丝球",
-   "desc": "电饭煲内胆被钢丝球刮花了？划痕一多会掉涂层粘锅，改用海绵洗。本视频由 AI 生成。#生活小真相 #厨房 #电饭煲 #AI生成",
+   "slug": "20261213-c17-proof",
+   "file": "content/output/20261213-c17-proof/final.mp4",
+   "title": "先给我开个证明",
+   "desc": "他来窗口开一张「证明我是我」的证明，窗口说要村委先开证明。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成",
    "status": "ready",
    "platform": "sph",
-   "line": "生活真相",
+   "line": "搞笑",
    "gate": "ready",
-   "spec": "content/2026-12-12/20261212-insight-ricepot.json",
-   "qc": "content/output/20261212-insight-ricepot/qc.json",
+   "spec": "content/2026-12-13/20261213-c17-proof.json",
+   "qc": "content/output/20261213-c17-proof/qc.json",
    "ready": true,
-   "qcheck": "fails=[] / G5 生活真相组 2026-12-12T16:17:19 六项 / qc_assembly=single_full_run / qc 新于 final / 未发过",
-   "note": "12-13 18:00 slot4（MV 档顶位）。依据 D-20261212-14（池内 ricepot 顶 slot4：不空档 + 不与 slot5 的 v10 撞「同日两条跳舞」；b3/v6b 均跳舞不接、fridge 为 backup-only 且美型/说教被质疑）+ D-20261212-10 ④。生活真相全天唯一一条（kettle 被 G5 记录闸拦下 → 本班未出现双发）。发布前 daily_publish.py 逐条过 qc 硬闸。；【23:34 生产班回填 ready】qc 复核：fails=[]、human_checked 生活真相组 16:17:19、qc_assembly 齐、未发过（D-20261212-14）。"
+   "qcheck": "四查全过：qc.json 存在(01:26) / fails=[] / human_checked 搞笑组 2026-12-13T01:29:29 六项齐 / qc.json(01:26) 新于 final.mp4(01:23)；16.333s / 1080×1920 / motion 1.5≥1.0 / 峰值 −4.1dB / −16.73 LUFS / ASR 1.0·1.0 / qc_assembly=single_full_run；未发布过。",
+   "note": "12-13 18:00 slot4（MV 档顶位）。依据 CFO 2026-12-13 01:57 `D-20261213-01`：原 `D-20261212-14` 的 slot4 ricepot 由本条替代（避免同日两条生活真相说教型），ricepot 留池。12-13 组合 = 08:30 生活真相(kettle) / 12:30 搞笑(c16) / 18:00 搞笑(c17)+跳舞(v10)。c17 v1 motion 0.8 FAIL 留档 final-v1-fail-motion08.mp4，v2 motion 1.5 过。",
+   "profile": "Profile 2"
   },
   {
    "slot": 5,
@@ -130,7 +132,8 @@
     "note": "仅 v10 未过闸时由发布班按 backup 顶位（仍只算当日 1 条跳舞）；启用前报 CFO。"
    },
    "note": "12-13 18:00 slot5。依据 demands/2026-12-12-tonight.md §三 #5 + D-20261212-04①（v10 强制改进：画幅 55–58% / 大动作 / 前 3 秒钩子三项全落）。今晚渲完 G4/G5 过闸后由生产班把 status 改 ready（只补条目不重写）。【00:08 生产班回填 ready】v10 重渲 1 次（v1 13.667s<13.7 留档 clips/t01-v1-short.mp4；v2 --frames 340→14.375s）；执行会话 23:59 DONE、跳舞组 G5 00:02:51 签；qc_assembly 齐。；【00:17 生产班回填 ready】首版 13.667s<13.7 已重渲留档 t01-v1-short.mp4；本版 14.375s motion 7.9、画幅 57–60%、耳顶全程不裁（G5 note）。",
-   "qcheck": "fails=[] / motion 7.9≥4.0 / 14.375s（spec 14.0，+0.375 在 ±0.6 内）/ 峰值 −5.2dB / −14.14 LUFS / human_checked 跳舞组 2026-12-13T00:02:51 六项 / qc_assembly=single_full_run / qc 新于 final"
+   "qcheck": "fails=[] / motion 7.9≥4.0 / 14.375s（spec 14.0，+0.375 在 ±0.6 内）/ 峰值 −5.2dB / −14.14 LUFS / human_checked 跳舞组 2026-12-13T00:02:51 六项 / qc_assembly=single_full_run / qc 新于 final",
+   "profile": "Profile 2"
   }
  ],
  "fallback_pool": {

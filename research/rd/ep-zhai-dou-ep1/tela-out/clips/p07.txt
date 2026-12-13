@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, close shot on the soup bowl: the maid's hands slide a silver needle into the soup; the needle is lifted out, its tip blackened, the hands trembling as she whispers (S3): <d>[Chinese] 小姐，银针……黑了！</d> Camera holds. No on-screen text.
+overall_soundscape: a hush, a thin metallic ring, a gasp.
+non_diegetic_music: none.

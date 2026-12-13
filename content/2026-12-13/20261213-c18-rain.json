@@ -1,0 +1,75 @@
+{
+ "slug": "20261213-c18-rain",
+ "title": "雨天才留得住人",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "喜事挑吉日",
+ "hook_line": "先生，给挑个办喜事的日子呗？",
+ "reveal_line": "雨天才留得住人",
+ "end_hook": "雨天才留得住人",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "一麻袋玉米（半人高、鼓鼓的）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "她把麻袋往矮桌上一墩"
+ },
+ "note": "嫂子扛来一袋玉米，先生却挑的全是雨天吉日，她一墩粮袋问泡了谁管，先生用“雨天才留得住人”双关点题。｜2026-12-13 08:05 D5：结构同 D4（2 镜长镜 8.0+7.1），大件道具=半人高玉米麻袋参与动作；新卡新景不复用 D1–D4。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "先生，给挑个办喜事的日子呗？",
+   "action": "她扛着半人高的玉米麻袋从左侧横穿晒粮场走到矮桌旁，把袋子往地上一墩，直起腰擦汗；先生坐在桌后抬头应话。",
+   "camera": "中全景锁定机位，两人全身在画内",
+   "compose": {
+    "scene": "assets/scenes/comedy-grain-yard-D5.png",
+    "char": "assets/characters/comedy-sister-D5-front.png",
+    "prop": "assets/characters/comedy-fortune-D5-front.png",
+    "prompt": "Wide medium full shot, locked camera, rural grain-drying yard, concrete floor with scattered corn and a plastic sheet, low wooden table, two stools, distant single-story houses. A 38-year-old rural woman in floral shirt with sleeves rolled up and dark pants carries a bulging half-height burlap sack of corn over her right shoulder, walking from left toward the table. A 63-year-old bald fortune-teller in long gray robe and reading glasses sits behind the low table, looking up. Overcast daylight, soft shadows, no readable text or brand. Sack is prominent on her shoulder.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, extra hands, deformed hands, extra props"
+   },
+   "end_prompt": "Same locked camera and framing; woman has lowered the same bulging sack to the concrete beside the table, she is straightening up and wiping her brow with the back of her hand; the fortune-teller leans forward slightly, one hand raised as if listing dates; the sack rests on the ground beside the table, intact.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. S1 enters frame left carrying bulging sack on right shoulder, walks right across concrete yard to low table, lowers sack to ground with a heavy thud at 00:04.200, then straightens.\nAt 00:00.500 (S1): <d>[Chinese] 先生，给挑个办喜事的日子呗？</d>.\nAt 00:04.500 (S2): <d>[Chinese] 初八、十三、十九，都有雨。</d>. S2 behind table gestures with raised hand enumerating dates; no reading or close work. Sack visible on ground beside table from 00:04.200 to 00:08.000.",
+   "seed": 20261213,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "全下雨？那这粮泡了谁管？",
+   "action": "她一把拎起麻袋口，闷哼着甩上矮桌，麻袋砸得桌板一震；先生吓得往后一缩，随后抬手说点题的话。",
+   "camera": "中全景锁定机位，两人全身在画内",
+   "compose": {
+    "scene": "assets/scenes/comedy-grain-yard-D5.png",
+    "char": "assets/characters/comedy-sister-D5-front.png",
+    "prop": "assets/characters/comedy-fortune-D5-front.png",
+    "prompt": "Same locked camera and framing; the woman has stepped to the burlap sack, grabs its neck with both hands, and is mid-swing lifting it off the ground toward the low table; the fortune-teller leans back, hands raised in alarm. The same bulging half-height sack of corn is in motion. No readable text, no extra hands.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, extra hands, deformed hands, extra props"
+   },
+   "end_prompt": "Same locked camera and framing; the bulging corn sack now lies across the low table, the woman stands beside it with hands on hips, facing the fortune-teller; the fortune-teller leans back and raises one palm as he delivers the final line. No new objects.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. S1 bends, grips sack neck with both hands, swings bulging sack up and slams it onto low table at 00:01.200; S2 flinches backward.\nAt 00:01.500 (S1): <d>[Chinese] 全下雨？那这粮泡了谁管？</d>.\nAt 00:04.800 (S2): <d>[Chinese] 雨天才留得住人</d>. S1 holds sack on table with both hands; S2 leans back and raises one palm. No further dialogue after final line. End at 00:07.100.",
+   "seed": 20261214,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light rural comedy, dry guzheng and woodblock, mischievous",
+  "bgm_stop": true,
+  "punchline_at": 13.0,
+  "punchline_text": "雨天才留得住人",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ }
+}

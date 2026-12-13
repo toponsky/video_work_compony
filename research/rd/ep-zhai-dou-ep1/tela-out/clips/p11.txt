@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, medium shot: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu stands in the banquet hall with the key ring in her hand, guests bowing or looking down; she turns her head slowly across them and says quietly (S1): <d>[Chinese] 谁还想喝这碗汤？</d> No one meets her eyes. Camera holds. No on-screen text.
+overall_soundscape: silence, a chair creak, wind in the lanterns.
+non_diegetic_music: none.

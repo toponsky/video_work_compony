@@ -199,6 +199,20 @@ def main():
     want = sum(float(s.get("dur") or 0) for s in spec.get("shots", []))
     # 2026-12-09 Owner 硬要求：搞笑片结尾定格 1 秒，这段时长算进 spec
     want += float((spec.get("punch") or {}).get("freeze_sec") or 0)
+    # 2026-12-13 修复：qc.json 每次重跑/签核都会整体重写 → 追加的元数据（qc_assembly / 占比实测 / evidence 等）会被抹掉
+    # 做法：开跑前先把旧 qc.json 里的「非机检字段」读进来，值相同的机检字段不影响，额外字段原样保留
+    _prev = {}
+    try:
+        if os.path.exists(a.out):
+            _prev = json.load(open(a.out, encoding="utf-8"))
+    except Exception:
+        _prev = {}
+    _MACHINE_KEYS = {"resolution", "duration", "spec_duration", "has_audio", "peak_db", "mean_db",
+                     "lufs", "motion", "asr", "frames_sheet_auto", "frames_sheet", "fails", "human_checked"}
+    for _k, _v in _prev.items():
+        if _k not in _MACHINE_KEYS:
+            info[_k] = _v
+
     info.update(resolution=f"{v.get('width')}x{v.get('height')}", duration=round(dur, 2),
                 spec_duration=round(want, 2), has_audio=has_audio)
 

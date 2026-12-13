@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, low bedside angle in a 3D boudoir at dawn: gauze curtains, warm light through paper lattice. the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu lies on her side, eyes closed, then her eyes snap open and she sits bolt upright, one hand pressed to her chest, breathing hard, whispering (S1): <d>[Chinese] 又是这一天。</d> Camera slowly pushes in. No on-screen text.
+overall_soundscape: birdsong outside, silk rustle, a sharp breath.
+non_diegetic_music: none.

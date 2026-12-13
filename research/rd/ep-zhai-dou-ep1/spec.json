@@ -7,12 +7,12 @@
  "shots": [
   {
    "dur": 8.5,
-   "h3_prompt": "",
+   "h3_prompt": "integrated_multimodal_description: One continuous take, low bedside angle in a 3D boudoir at dawn: gauze curtains, warm light through paper lattice. the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu lies on her side, eyes closed, then her eyes snap open and she sits bolt upright, one hand pressed to her chest, breathing hard, whispering (S1): <d>[Chinese] 又是这一天。</d> Camera slowly pushes in. No on-screen text.\noverall_soundscape: birdsong outside, silk rustle, a sharp breath.\nnon_diegetic_music: none.",
    "seed": 20261601
   },
   {
    "dur": 5.667,
-   "h3_prompt": "",
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close side shot at an ornate 3D bronze mirror in a boudoir at dawn: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu stands before it, then lifts her eyes and meets her own reflection, her lips curling into a cold thin smile, and she says quietly (S1): <d>[Chinese] 上一世，我就是喝了那碗汤。</d> Camera pushes in on her reflection. No on-screen text.\noverall_soundscape: birdsong, a soft bronze ring, her steady breathing.\nnon_diegetic_music: none.",
    "seed": 20261602
   },
   {

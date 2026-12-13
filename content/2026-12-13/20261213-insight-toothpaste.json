@@ -1,0 +1,82 @@
+{
+ "slug": "20261213-insight-toothpaste",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "牙膏别沾水刷",
+ "hook_line": "你猜这两把牙刷哪把沾了水？",
+ "reveal_line": "不等于刷得干净",
+ "end_hook": "转给那个刷牙前先沾水的人",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "evidence_on_screen_s": 0.0,
+ "evidence_plan": "证据＝**同屏对比**：左牙刷沾水后泡沫多、右牙刷干刷泡沫少，两把并排在同一画面（镜1 首帧即同框，0s 上屏）；**不靠口播说明，价值在看得见的泡沫差**；240px 好刷头泡沫量可辨；主体（两把牙刷+泡沫）目标 ≥8%。按 D-20261212-05：未实测写 **null**，成片实测回填三处。",
+ "source_structure": "主管 2026-12-13 02:00 加派 P3。三节拍：镜1（证据镜：两把牙刷同屏对比泡沫多/少，台词只问不解释）→ 镜2（举近看泡沫，反常识：泡沫多≠刷得干净）→ 镜3（牙膏挤到干牙刷上，做法 + 末句转给谁）。",
+ "note": "《生活里的小真相》P3 · 《牙膏别沾水刷》12.4s（2.8/3.6/6.0（03:32 主管令：v3 装配剪静音 2.80–6.40s，不重渲（镜2 03:0x 预置 B 案备用：5.0→3.5，待实测触发；镜1 2026-12-13 02:55 按主管 B 案缩到 3.5s，治静音闸）/ 3 镜。**证据不靠口播**：镜1 只有问句「你猜这两把牙刷哪把沾了水？」，泡沫多/少由画面给出。**不做健康断言**（不说牙病/牙釉质/健康后果）；末句原样「转给那个刷牙前先沾水的人」，不念关注 CTA。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡），普通/素颜/家居服/真实老卫生间。图片：3 张 LinSeek（12-13 剩 6 张额度内：P3 3 张，留 P4 2 张 + 1 张返工余量）。口播带 `<d>` 锚：`<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外。台词时长：镜1 13 字≈3.9s/5.0、镜2 12 字≈3.6s/5.0、镜3 19 字≈5.7s/6.0（≥70%，留尾量）。镜1 首帧为 s01-wide 的**收紧裁切**（不新增出图；主体像素≈9.1%）。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "PENDING-2026-12-13 02:1x：3 张静帧待出（LinSeek，--ref insight-host-b），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜1首帧（证据镜：两把牙刷同框 泡沫多/少）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜2首帧（举近看泡沫）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜3首帧（牙膏挤到干牙刷）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair tied back in a low bun, standing at the sink of an old white-tiled bathroom, wearing a plain grey cotton T-shirt. Both her hands hold two toothbrushes side by side toward the camera, the heads clearly visible and separated: the toothbrush on the LEFT is covered with a large amount of thick white foam; the toothbrush on the RIGHT has only a small thin amount of foam. Her face is in the upper third of the frame, looking at the camera with a curious, questioning expression. Warm bathroom light from above and a small window, real home bathroom, no beautification. No text, no watermark, no subtitles. 注：本片实际首帧为「s01-wide」的收紧裁切（两把牙刷占满画面、下巴入画、眼睛不在画内），用于把证据主体放大到 ≥8%。",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, gums, teeth close-up, brand logo, readable digits, printed labels, deformed hands, extra fingers, three toothbrushes, clean bristles, dry foam, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "你猜这两把牙刷哪把沾了水？",
+   "dur": 2.8,
+   "action": "She tilts the two toothbrushes slightly left and right so the foam catches the light, brings the foamy one half a hand closer to the camera, then looks from the brushes to the lens with a raised eyebrow.",
+   "camera": "static medium close-up, very slight slow push-in toward the two toothbrushes",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 2.8 seconds, no cuts.\nA real old Chinese bathroom sink area, white tiles and a small mirror.\nFIRST FRAME: medium close-up from chest up; the woman holds two toothbrushes side by side toward the camera, the left one covered with thick white foam, the right one with only a little foam; both brush heads clearly visible and separated; her face in the upper third looking at the lens with a curious questioning expression.\nACTION: she tilts the two toothbrushes slightly left and right so the foam catches the light, brings the foamy one half a hand closer to the camera, then looks from the brushes to the lens with a raised eyebrow.\nCamera: static medium close-up, very slight slow push-in toward the two toothbrushes.\nWarm bathroom light from above and a small window, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 你猜这两把牙刷哪把沾了水？</d>",
+   "seed": 86120440
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair in a low bun, plain grey cotton T-shirt, standing at the old white-tiled bathroom sink. She holds the two toothbrushes up side by side near her chin and looks from one to the other: the left toothbrush has thick white lather, the right one only a little foam. Her expression is doubtful, one eyebrow slightly raised. Warm bathroom light, real home bathroom, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, gums, brand logo, readable digits, printed labels, deformed hands, extra fingers, three toothbrushes, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "泡沫多，不等于刷得干净，真的。",
+   "dur": 3.6,
+   "action": "She turns the foamy toothbrush slowly to show how much lather it carries, then holds both still, shakes her head slightly, and looks into the lens.",
+   "camera": "static medium close-up, very slight slow push-in on the two brush heads then to her eyes",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 3.6 seconds, no cuts.\nSame old white-tiled bathroom, same sink.\nFIRST FRAME: medium close-up from chest up; the woman holds the two toothbrushes up side by side near her chin, the left one with thick white lather and the right one with little foam; her doubtful face in the upper third, looking from one brush to the other.\nACTION: she turns the foamy toothbrush slowly to show how much lather it carries, then holds both still, shakes her head slightly, and looks into the lens.\nCamera: static medium close-up, very slight slow push-in on the two brush heads then to her eyes.\nWarm bathroom light, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slow and even, spoken only once, starts immediately at 00:00.0 and stretched to fill the whole shot): <d>[Chinese] 泡沫多，不等于刷得干净，真的。</d>",
+   "seed": 86120450
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair in a low bun, plain grey cotton T-shirt, stands at the old white-tiled bathroom sink, squeezing white toothpaste from a plain tube onto the dry bristles of a toothbrush held in her other hand; the sink and a small mirror behind her. She looks down at the toothbrush with a calm, matter-of-fact expression. Warm bathroom light, real home bathroom, no beautification. No text, no watermark, no subtitles.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, blood, gums, brand logo, readable digits, printed labels, foam on brush, wet bristles, deformed hands, extra fingers, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast"
+   },
+   "native": true,
+   "line": "挤上牙膏干刷。转给那个刷牙前先沾水的人",
+   "dur": 6.0,
+   "action": "She squeezes a short strip of toothpaste onto the dry bristles, sets the tube down on the sink edge, turns the toothbrush to show the dry paste-covered head, then looks into the lens and nods once.",
+   "camera": "static medium shot, slightly slow push-in to her face at the end",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 6 seconds, no cuts.\nSame old white-tiled bathroom, same sink.\nFIRST FRAME: medium shot from head to waist; the woman stands at the sink squeezing white toothpaste from a plain tube onto the dry bristles of a toothbrush held in her other hand; she looks down at the brush with a calm expression.\nACTION: she squeezes a short strip of toothpaste onto the dry bristles, sets the tube down on the sink edge, turns the toothbrush to show the dry paste-covered head, then looks into the lens and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nWarm bathroom light, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): <d>[Chinese] 挤上牙膏干刷。转给那个刷牙前先沾水的人</d>",
+   "seed": 86120460
+  }
+ ]
+}

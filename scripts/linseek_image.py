@@ -41,17 +41,31 @@ def wallet_usd(key):
     except Exception:
         return None
 
+UNIT_USD = 0.0444   # 1024×1536 实测单价（2026-12-09）；并发时钱包差会被别的调用干扰，按张数折算更稳
+
 def log_cost(n, before, after):
+    import fcntl
     rec = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "images": n,
-           "wallet_before": before, "wallet_after": after}
+           "wallet_before": before, "wallet_after": after,
+           "unit_usd": UNIT_USD, "spent_fixed_usd": round(UNIT_USD * int(n or 1), 6)}
     if before is not None and after is not None:
         rec["spent_usd"] = round(before - after, 6)
-    hist = []
-    if os.path.exists(COST):
-        try: hist = json.load(open(COST, encoding="utf-8"))
-        except Exception: hist = []
-    hist.append(rec)
-    json.dump(hist[-500:], open(COST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 并发写保护（2026-12-13 财务要求）：读-改-写全程持文件锁，避免多进程丢记录
+    os.makedirs(os.path.dirname(COST), exist_ok=True)
+    lock_path = COST + ".lock"
+    with open(lock_path, "w") as lockf:
+        try: fcntl.flock(lockf, fcntl.LOCK_EX)
+        except Exception: pass
+        hist = []
+        if os.path.exists(COST):
+            try: hist = json.load(open(COST, encoding="utf-8"))
+            except Exception: hist = []
+        hist.append(rec)
+        tmp = COST + ".tmp"
+        json.dump(hist[-500:], open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        os.replace(tmp, COST)
+        try: fcntl.flock(lockf, fcntl.LOCK_UN)
+        except Exception: pass
     if rec.get("spent_usd") is not None:
         print(f"成本：{n} 张 ${rec['spent_usd']:.4f}（余额 {before:.4f} → {after:.4f}）")
 

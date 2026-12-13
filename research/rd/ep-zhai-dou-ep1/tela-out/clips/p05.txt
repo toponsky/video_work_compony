@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, medium close shot: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu looks down at the steaming soup bowl on the table, calm; then she lifts her eyes slowly to the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, ornate high bun with gold pins, gold-and-crimson 3D hanfu with peony embroidery and says quietly (S1): <d>[Chinese] 母亲这碗汤，熬了三年了吧？</d> Camera holds on her eyes. No on-screen text.
+overall_soundscape: banquet murmur fading, steam hiss, a distant bell.
+non_diegetic_music: none.

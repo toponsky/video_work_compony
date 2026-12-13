@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, close side shot at an ornate 3D bronze mirror in a boudoir at dawn: the heroine SHEN ZHAO, 18-year-old Chinese noble girl in pale blue-and-white silk hanfu stands before it, then lifts her eyes and meets her own reflection, her lips curling into a cold thin smile, and she says quietly (S1): <d>[Chinese] 上一世，我就是喝了那碗汤。</d> Camera pushes in on her reflection. No on-screen text.
+overall_soundscape: birdsong, a soft bronze ring, her steady breathing.
+non_diegetic_music: none.

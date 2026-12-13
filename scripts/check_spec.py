@@ -377,6 +377,18 @@ def main():
             if not os.path.exists(ap):
                 errors.append(f"s{i}: {key} 指向不存在的资产 {v}（ASSET_MISSING）——模型会自己编人/编景")
 
+    # 5.95 台词时长占比（2026-12-13 新增，告警不阻塞）：生活真相线反复栽在「台词说完太早 → 大段静音」
+    _type = str(spec.get("type") or "").lower()
+    for i, s_ in enumerate(shots, 1):
+        _line = (s_.get("line") or "").strip()
+        _d = float(s_.get("dur") or 0)
+        if _line and _d >= 3:
+            # 普通话 ≈0.19 s/字（VoxCPM 实测中位 0.194；IndexTTS ≈0.45）
+            _est = len(_line) * 0.19
+            if _est < _d * 0.6:
+                warns.append(f"s{i}: 台词占比偏低（约 {_est:.1f}s / 镜长 {_d:.1f}s = {_est/_d*100:.0f}%）"
+                             f"——台词说完太早会留大段静音（静音闸会拦）；改台词长度或缩短镜长，别只调时间锚")
+
     # 6. 碎片镜闸（2026-12-07 Owner 第 N 次强调，写进闸门）：
     #    本地 H3 单镜能出 15 秒（10-h3-prompt §9.6），30 秒的片子切成 6×5 秒是旧写法：
     #    每镜独立生成 → 脸/光/衣漂移，接缝明显。总时长 ≥25 秒却平均镜长 <8 秒 → 直接阻塞。
