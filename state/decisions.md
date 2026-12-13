@@ -2729,3 +2729,14 @@ python3 scripts/publish_all.py --slot N
   2. **补齐 12-09 起的缺口**，补完对账：API 合计 = 台账合计（±¥0.5）
   3. 顺带确认 API 侧 8 条 linseek 记录 `amount` 读出为 0 的字段名问题
 - 另确认：**12-13 slot5 = v10**（motion 7.9 > v11 的 7.5）；v11 留池作 12-14 第 5 集样本
+
+## D-20261213-05 · 发布并发锁 + 幂等闸（防重复发布）
+- 时间：2026-12-13 09:00
+- 类型：发布链路
+- 事实：今早 08:30 任务与开发部手动进程同时起跑，`API_FAIL→回退浏览器` 路径被两边各踩一次，日志出现 `ui ×2`/`douyin ×2`；视频号只登记 1 条属运气
+- 修复（开发部已实测）：
+  1. **文件锁** `state/locks/publish-<day>-slot<N>.lock`（flock 非阻塞）；第二个进程 `PUBLISH_LOCKED` 退出
+  2. **幂等闸**：当天该 slug 已有 `ui`/`api`/`douyin success`/`xhs success` 记录 → `ALREADY_PUBLISHED` 退出（`--force` 可覆盖）
+  3. `--precheck`/`--dry`/`--slots` 批不加锁，避免批跑自锁
+- 实测：对已发 slot2 重跑 → `ALREADY_PUBLISHED 20261213-insight-kettle`，不重复发
+- 另：08:30 任务实为**投递成功、执行成功但没写总结**（末轮空回复），不是卡住

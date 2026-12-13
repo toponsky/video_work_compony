@@ -311,6 +311,44 @@ def main():
     ap.add_argument("--force", action="store_true", help="绕过 2 小时发布间隔硬闸")
     a = ap.parse_args()
     today = datetime.date.today().isoformat()
+
+    # 2026-12-13 并发锁（CFO 08:42 令）：同一 slot 同一天只允许一个进程发，防「定时任务 + 人工补发」双发
+    # 只对真正发布的调用加锁；--precheck / --dry / --slots 批（它会自己起子进程）不加
+    if not a.precheck and not a.dry and a.slot is not None and not a.slots:
+        import fcntl
+        lockdir = os.path.join(ROOT, "state", "locks")
+        os.makedirs(lockdir, exist_ok=True)
+        lockpath = os.path.join(lockdir, f"publish-{today}-slot{a.slot}.lock")
+        _lf = open(lockpath, "w")
+        try:
+            fcntl.flock(_lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"PUBLISH_LOCKED slot={a.slot} 另一个进程正在发这一条（{lockpath}）——已放弃，不重复发布", flush=True)
+            sys.exit(12)
+        _lf.write(f"{os.getpid()} {datetime.datetime.now().isoformat()}\n"); _lf.flush()
+
+        # 幂等闸：今天已经成功发过这个 slug 就不许再发（防双发）
+        _slug_guess = None
+        try:
+            _q = json.load(open(a.queue or os.path.join(ROOT, "content", "queue", f"{today}.json"), encoding="utf-8"))
+            for _it in _q.get("items", []):
+                if int(_it.get("slot", -1)) == int(a.slot):
+                    _slug_guess = _it.get("slug")
+        except Exception:
+            pass
+        if _slug_guess:
+            _logp = os.path.join(ROOT, "state", "publish-channels.log")
+            if os.path.exists(_logp):
+                with open(_logp, encoding="utf-8") as _fh:
+                    for _line in _fh:
+                        if not _line.startswith(today) or _slug_guess not in _line:
+                            continue
+                        if any(k in _line for k in (" ui", " api", "douyin success", "xhs success")):
+                            print(f"ALREADY_PUBLISHED {_slug_guess}（今天已有发布记录）——不重复发，退出。若确需重发请 --force", flush=True)
+                            if not a.force:
+                                sys.exit(13)
+                            break
+
     qpath = a.queue or os.path.join(ROOT, "content", "queue", f"{today}.json")
     if not os.path.exists(qpath):
         print(f"NO_QUEUE {qpath}")
