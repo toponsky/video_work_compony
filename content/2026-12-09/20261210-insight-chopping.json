@@ -76,5 +76,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same old kitchen sink with white tiled backsplash and worn wooden cabinets.\nFIRST FRAME: medium shot from head to waist; she holds the wooden board upright on its edge on the sink drainboard, its top edge against the tiled wall, a small dry cloth in her other hand, looking at the lens with a small nod.\nACTION: she wipes the board dry with the cloth, sets it upright and steady against the wall, pats the top edge once, then turns her head to the camera and nods.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nWarm natural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, slightly fast, spoken only once, starts at 00:00.6 and fills the shot): 擦干立起来。下次带你看别的。",
    "seed": 86120260
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（砧板）的「看得见但没人教」需求",
+  "evidence": "本站视频号数据：20261210-insight-chopping 播放 374、完播率 19.79%、平均观看 10.61s、平台 1 个（来源：Pi 中台 /api/company，拉取 2026-12-13 23:08）",
+  "test_only": false
+ }
 }

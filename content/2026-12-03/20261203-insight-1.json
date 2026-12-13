@@ -69,5 +69,10 @@
    "camera": "Camera arcs right",
    "seed": 81000104
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }

@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5.5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same old white-tiled kitchen; a small magnetic knife strip on the tiled wall, the stainless sink on the left.\nFIRST FRAME: medium shot from head to knees; she stands at the wall holding the clean bright knife up against the magnetic strip, a dry cloth in her other hand; the rusty knife lies on the counter to her right.\nACTION: she slides the bright knife onto the magnetic strip, wipes the strip once with the cloth, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): 擦干挂起来。转给那个总把刀泡水槽的人",
    "seed": 86120320
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }

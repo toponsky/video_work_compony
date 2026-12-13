@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5.5 seconds, no cuts.\nSame ordinary Chinese woman, same outfit, same kitchen; a small metal wall hook on the white-tiled wall, the closed stainless-steel refrigerator on the right in the background.\nFIRST FRAME: medium shot from head to knees; she stands beside the tiled wall holding the bright golden bunch of bananas up by its stem next to the wall hook, looking into the lens with a small calm nod.\nACTION: she hangs the bunch on the wall hook, gives it one gentle pat, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): 常温挂着。转给那个总把香蕉塞冰箱的人",
    "seed": 86120290
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（香蕉）的「看得见但没人教」需求",
+  "evidence": "本站视频号数据：20261211-insight-banana 播放 489、完播率 29.65%、平均观看 9.7s、平台 3 个（来源：Pi 中台 /api/company，拉取 2026-12-13 23:08）",
+  "test_only": false
+ }
 }

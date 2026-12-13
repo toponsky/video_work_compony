@@ -1,8 +1,11 @@
 {
- "duration": 28.694646,
- "lufs": "-16.26",
+ "duration": 22.32,
+ "lufs": "-16.23",
  "tp": "-1.49",
- "silence_ratio_pct": 24.0,
- "silence_segs": 7,
- "chars": 83
+ "lra": "3.10",
+ "silence_d0.5_pct": 17.9,
+ "silence_d0.25_pct": 21.0,
+ "chars": 83,
+ "speech_sec_per_char": 0.24,
+ "atempo": 1.0059
 }

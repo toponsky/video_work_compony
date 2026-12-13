@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 6 seconds, no cuts.\nSame old white-tiled kitchen; the same counter; a plain glass bottle of white vinegar.\nFIRST FRAME: medium shot from head to waist; the woman stands at the counter holding the plain glass bottle, about to pour into the heavily scaled kettle; the clean bright kettle bottom lies beside it; she looks into the lens with a calm face.\nACTION: she pours a short stream of white vinegar into the scaled kettle, sets the bottle down, points once at the scaled bottom and once at the clean one, then turns her head to the camera and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): 白醋泡一晚。转给那个天天烧水不洗壶的",
    "seed": 86120350
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（水壶）的「看得见但没人教」需求",
+  "evidence": "本站视频号数据：20261213-insight-kettle 播放 247、完播率 15.79%、平均观看 6.31s、平台 3 个（来源：Pi 中台 /api/company，拉取 2026-12-13 23:08）",
+  "test_only": false
+ }
 }

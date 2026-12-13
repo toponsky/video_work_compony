@@ -62,5 +62,10 @@
    "seed": 86120230
   }
  ],
- "asset_status": "首帧 3 张已有并 G0 签核（2026-12-09 18:56，生活真相组）：content/output/20261210-insight-fridge/stills/{s01,s02,s03}.png（原 CFO 出资的 s01b/s02b/s03c，已按 tela 管线改名；被否版本在 stills/_alt/）。场景卡 assets/scenes/insight-kitchen.png、人物卡 assets/characters/host-a.png（本片造型见 note，未回写卡）。仅首帧驱动，无尾帧。"
+ "asset_status": "首帧 3 张已有并 G0 签核（2026-12-09 18:56，生活真相组）：content/output/20261210-insight-fridge/stills/{s01,s02,s03}.png（原 CFO 出资的 s01b/s02b/s03c，已按 tela 管线改名；被否版本在 stills/_alt/）。场景卡 assets/scenes/insight-kitchen.png、人物卡 assets/characters/host-a.png（本片造型见 note，未回写卡）。仅首帧驱动，无尾帧。",
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }

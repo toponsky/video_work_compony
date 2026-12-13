@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old white-tiled kitchen, same sink.\nFIRST FRAME: medium shot from head to waist; the woman holds leafy greens under a running tap, water splashing, foam being rinsed away; she looks down at the greens with a calm face.\nACTION: she rubs the leaves under the running water, turns them over once, then lifts the rinsed greens toward the camera and nods.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 用流水冲洗。转给那个用洗洁精泡菜的</d>",
    "seed": 86120490
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }

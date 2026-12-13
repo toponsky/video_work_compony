@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 6 seconds, no cuts.\nSame old white-tiled bathroom, same sink.\nFIRST FRAME: medium shot from head to waist; the woman stands at the sink squeezing white toothpaste from a plain tube onto the dry bristles of a toothbrush held in her other hand; she looks down at the brush with a calm expression.\nACTION: she squeezes a short strip of toothpaste onto the dry bristles, sets the tube down on the sink edge, turns the toothbrush to show the dry paste-covered head, then looks into the lens and nods once.\nCamera: static medium shot, slightly slow push-in to her face at the end.\nWarm bathroom light, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.3 and fills the shot): <d>[Chinese] 挤上牙膏干刷。转给那个刷牙前先沾水的人</d>",
    "seed": 86120460
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }

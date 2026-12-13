@@ -78,5 +78,10 @@
    "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old white-tiled kitchen; a worn wooden counter with a small glass bowl.\nFIRST FRAME: medium close-up from chest up; the woman holds a raw chicken egg in one hand and a wooden toothpick in the other, about to prick small holes in the top of the egg; her face in the upper third, looking down at the egg.\nACTION: she pricks the top of the egg three or four times with the toothpick, turns the egg slightly, then holds it up toward the camera and nods once.\nCamera: static medium close-up, very slight slow push-in on her hands and the egg.\nNatural window daylight from the left, photorealistic, realistic skin texture, no text, no watermark, no subtitles.\nSpoken line (Chinese, female, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 转给那个拿鸡蛋直接进微波炉的人</d>",
    "seed": 86120430
   }
- ]
+ ],
+ "demand": {
+  "signal": "家务盲区常识（同线延伸）——本条无单题材需求证据",
+  "evidence": "查不到——站内爆款榜 2026-12-13 无该题材相关词条（/api/pulse 22:57）；按 company/32-demand-first.md 追溯标注 test_only（本条为已产/已交，不占本周新产 test_only 名额，报主管确认口径）",
+  "test_only": true
+ }
 }
