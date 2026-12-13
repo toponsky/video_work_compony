@@ -1979,5 +1979,14 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.088892
+ },
+ {
+  "at": "2026-12-13T20:06:40",
+  "images": 1,
+  "wallet_before": 67.401732,
+  "wallet_after": 67.31284,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.088892
  }
 ]
