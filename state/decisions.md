@@ -2942,3 +2942,23 @@ python3 scripts/publish_all.py --slot N
   2. 空卡优先给 **R&D 3D 漫剧**（真内容，单集≈$1），其次新内容补产，再其次备用镜/超分（≤2 条/天）
   3. 要回到 80%：需再充图预算约 **$165**（鸣总回来再议），或降质检门槛（**不做**）
 - 原则：**「不出废片」优先于「曲线好看」**——开发部这次选对了
+
+## D-20261213-19 · 12-13 18:00 批视频号补发完成（2026-12-13 22:06）
+
+- **补发**：`20261213-c17-proof` sph 22:03:20｜`20261213-dance-rabbit-mei-v10` sph 22:05:10（首次 22:03:52 ego 报 `page label not found: p1` 异常，重试一次成功）
+- **结果**：中台 `platforms` 两条均 **sph + douyin + xhs** 三平台齐；队列 slot4/5 → `published`
+- **未重发 dy/xhs**（用 `--platforms sph` 限死）
+- **`state/sph-missing.md` 待补清零**，两条移入「已补」并留时间戳
+- **备注**：首次跑 `publish_all --slot 4 --platforms sph` 时台账已有 `channels success 22:03:20` → 脚本按去重跳过，未重复发
+
+## D-20261213-19 · 视频号缺档清零（补发 2 条，三平台齐）
+- 时间：2026-12-13 22:08
+- 结果：`sph-missing.md` **待补 0 条**
+  - c17-proof《先给我开个证明》sph 22:03:20 → `[sph,douyin,xhs]` ✅
+  - dance-v10《我一蹦就够妖娆吧》sph 22:05:10 → `[sph,douyin,xhs]` ✅
+- 过程如实记录：
+  1. slot5 首次 22:03:52 失败（`ego: page label not found: p1`，页面空间被占），重试 22:05:10 成功
+  2. slot4 的 sph 由另一路径在 22:03:20 先发（台账去重生效，未重发）
+  3. UI 路径无 API clipKey，明早从视频号后台补采
+- 今天 4 条全部三平台齐；补发未挤占 23:30 开卡
+- 教训：`ego page label not found` = 并发抢 space。已有发布锁（slot 级），但**保活心跳与发布同时开浏览器仍会撞**，需在 publish 前检查 keepalive 是否在跑

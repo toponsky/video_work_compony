@@ -13,8 +13,8 @@
  "evidence_on_screen_s": null,
  "evidence_plan": "证据＝**整片油网大件特写**：金属滤网上挂满厚油、油珠正往下滴。**镜1 首帧即「油在滴」、0s 上屏**（不是拆洗教学）；官方 `scripts/subject_ratio.py` 成片原值 **≥10%**（需求单 CFO 线，比常规 8% 严）；240px 可辨。按 D-20261212-05：未实测写 **null**，成片实测回填三处。",
  "source_structure": "需求单 `demands/2026-12-13-tonight.md` 第 2 条（CFO 20:00 定档）：12-14 08:30 slot2。三节拍：镜1（证据镜：油网厚油滴落，只描述现象）→ 镜2（抬头看油网、纸巾接油滴，讲后果：吸力小/噪音大）→ 镜3（拆下热水泡洗做法 + 末句转给谁）。",
- "note": "《生活里的小真相》· 《油烟机油网，别等到滴油再洗》15.0s（5.0/5.0/5.0）/ 3 镜。红线：**只说吸力/噪音/油滴**，**绝不碰油烟与健康**（不说油烟致癌/伤肺/健康后果）。**不拍成「拆下来洗」的过程教学**：证据镜是「油在滴」的静帧后果，不是清洁教程。台词 21/21/21 字（≥19 字硬线；占比 ~80%，check_spec 台词占比告警须清零）；疑问句尾巴不许单挂（本片无「对吧/是不是」尾巴）。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡）；图片走今晚生产单额度（3 张）。口播带 `<d>` 锚：`<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",
- "asset_status": "PENDING-2026-12-13 20:0x：3 张静帧待出（LinSeek，今晚生产单 3 张额度），G0 待签",
+ "note": "《生活里的小真相》· 《油烟机油网，别等到滴油再洗》15.0s（5.0/5.0/5.0）/ 3 镜。红线：**只说吸力/噪音/油滴**，**绝不碰油烟与健康**（不说油烟致癌/伤肺/健康后果）。**不拍成「拆下来洗」的过程教学**：证据镜是「油在滴」的静帧后果，不是清洁教程。台词 21/21/21 字（≥19 字硬线；占比 ~80%，check_spec 台词占比告警须清零）；疑问句尾巴不许单挂（本片无「对吧/是不是」尾巴）。人物用 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡）；图片走今晚生产单额度（3 张）。口播带 `<d>` 锚：`<d>[Chinese] 台词</d>`，声线描述在 `<d>` 外。镜1 首帧最终用 s01b（百叶挡板式油网特写，与 s02/s03 的挡板滤网同型；原网格滤网版留 `_alt/s01-mesh.png`）。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "READY-2026-12-13 20:08：3 张定稿（+1 张返工：s01b 与 s02/s03 滤网同型；用 12-14 日额度「留返工 4 张」中的 1 张）+G0 已签",
  "stills_plan": [
   {
    "file": "stills/s01.png",
@@ -37,7 +37,7 @@
    "compose": {
     "scene": "assets/scenes/insight-kitchen.png",
     "char": "assets/characters/insight-host-b.png",
-    "prompt": "Vertical 9:16 photorealistic film still, extreme close-up of a greasy metal range hood grease filter filling the entire frame, front view. The aluminium mesh is coated with thick amber-brown oil; several oil drops hang on the mesh and one thick drop is falling from the bottom edge; the mesh grid pattern is clearly visible through the oil. Dim warm kitchen light from above, old home kitchen, realistic texture, no text, no watermark, no subtitles.",
+    "prompt": "Vertical 9:16 photorealistic film still, extreme close-up of a greasy stainless-steel range hood baffle filter (louvre-type grease baffle with slanted metal slats) filling the entire frame, front view. Thick amber-brown oil coats the slats and drips from their lower edges; several oil drops hang on the slats and one thick drop falls from the bottom edge; the slanted louvre structure is clearly visible under the oil. Dim warm kitchen light from above, old home kitchen, realistic texture, no text, no watermark, no subtitles.",
     "neg": "cartoon, illustration, human, hand, face, blood, fire, smoke, clean filter, shiny new, brand logo, readable digits, printed labels, text, watermark, subtitles, dark, blue cast"
    },
    "native": true,

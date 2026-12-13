@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, wide high angle over a 3D courtyard banquet at dusk: the stepmother PEI YU in gold-and-crimson hanfu rises from the raised seat and waves her sleeve dismissively at the guests, saying coldly (S2): <d>[Chinese] 都散了吧。</d> Guests bow and begin to leave. No on-screen text.
+overall_soundscape: banquet murmur, chairs scraping, silk rustle.
+non_diegetic_music: none.

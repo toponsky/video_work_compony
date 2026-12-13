@@ -1,0 +1,14 @@
+[
+ {"shot":1,"speaker":"S1","text":"账本，一定还在府里。","offset":1.4},
+ {"shot":2,"speaker":"S1","text":"母亲，这一回，换我来算账。","offset":1.2},
+ {"shot":3,"speaker":"S2","text":"都散了吧。","offset":2.2},
+ {"shot":4,"speaker":"S3","text":"小姐，夫人带人往账房去了。","offset":1.2},
+ {"shot":5,"speaker":"S4","text":"听说昨夜，府里丢了要紧东西。","offset":1.6},
+ {"shot":6,"speaker":"S1","text":"账房，我去看看。","offset":2.4},
+ {"shot":7,"speaker":"S1","text":"这是……三年的流水。","offset":2.2},
+ {"shot":8,"speaker":"S2","text":"账房重地，谁许你进来的？","offset":1.2},
+ {"shot":9,"speaker":"S2","text":"你算什么东西，也配看账？","offset":1.4},
+ {"shot":10,"speaker":"S1","text":"你看清楚，这是副本。","offset":1.4},
+ {"shot":11,"speaker":"S2","text":"你……你什么时候……","offset":1.2},
+ {"shot":12,"speaker":"S1","text":"撕吧。原账，已经在官府了。","offset":2.2}
+]

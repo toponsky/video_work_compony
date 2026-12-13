@@ -5,8 +5,8 @@
  "badge": "搞笑",
  "hook": "两包烟打脸",
  "hook_line": "站住，说好戒烟，让我翻翻口袋？",
- "reveal_line": "这次真戒了",
- "end_hook": "这次真戒了",
+ "reveal_line": "这次我真戒了",
+ "end_hook": "这次我真戒了",
  "last_shot_type": "揭底",
  "cta_line": "",
  "props": {
@@ -19,7 +19,7 @@
   "prop_visible_at_s": 3.6,
   "reveal": "他从另一个口袋又掏出一包递过去"
  },
- "note": "他嘴上说戒了，手里却掏出第二包，直接打脸。｜2026-12-13 20:20 搞笑组重写两镜台词与锚（pro 原稿无 <d> 锚、且是连写无说话人）；烟第 3.6s 被搜出即进画，两包都可见；末句「这次真戒了」后无台词。",
+ "note": "他嘴上说戒了，手里却掏出第二包，直接打脸。｜2026-12-13 20:20 搞笑组重写两镜台词与锚（pro 原稿无 <d> 锚、且是连写无说话人）；烟第 3.6s 被搜出即进画，两包都可见；末句「这次真戒了」后无台词。｜20:34 末句加一字为「这次我真戒了」（6 字，过 reveal_line ≥6 字闸）；标题仍《这次真戒了》。",
  "shots": [
   {
    "dur": 8.0,
@@ -40,7 +40,7 @@
   },
   {
    "dur": 7.1,
-   "line": "妻：等等，另一只口袋呢？／司机：没了，真没了。／妻：那你自己掏。／司机：这……这包也给你。／妻：你到底几包？／司机：这次真戒了。",
+   "line": "妻：等等，另一只口袋呢？／司机：没了，真没了。／妻：那你自己掏。／司机：这……这包也给你。／妻：你到底几包？／司机：这次我真戒了。",
    "action": "妻子一手拿着第一包烟，另一只手指着司机另一侧口袋；司机从右夹克内袋又掏出一包白盒烟，递过去，手里拿着第二包烟说末句。",
    "camera": "中全景锁定机位，两人全身在画内",
    "compose": {
@@ -51,7 +51,7 @@
     "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, smoking, cigarette in mouth, brand logo, text on wall, deformed, extra fingers"
    },
    "end_prompt": "Medium full shot, same locked camera, same framing. Driver now holds a second white cigarette pack in his right hand, extending it toward wife. Wife still holds first pack in left hand, looking at second pack. Both packs visible in foreground. Both full body in frame. No close-up, no insert, no readable text.",
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — Old apartment stairwell landing: bare concrete stairs, peeling painted wall, a steel security door with a doormat and a pair of slippers, dim afternoon light from a small window. S1 is the 35-year-old wife in a house cardigan, hair loosely tied, slippers. S2 is the 40-year-old taxi driver in a dark jacket, old trousers, cloth shoes, car keys in one hand. The wife holds the first white pack up in one hand. The husband opens another jacket pocket and pulls out a SECOND white pack. At 00:00.500 (S1): <d>[Chinese] 等等，另一只口袋呢？</d> At 00:01.800 (S2): <d>[Chinese] 没了，真没了。</d> At 00:03.000 (S1): <d>[Chinese] 那你自己掏。</d> At 00:04.200 (S2): <d>[Chinese] 这……这包也给你。</d> He holds out the second pack toward her, both packs now visible. At 00:05.400 (S1): <d>[Chinese] 你到底几包？</d> At 00:06.200 (S2): <d>[Chinese] 这次真戒了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. Both cigarette packs stay visible in frame. No on-screen text, no subtitles, no third person, nobody smokes.\noverall_soundscape: stairwell echo, a pack crinkling, footsteps shifting on concrete.\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — Old apartment stairwell landing: bare concrete stairs, peeling painted wall, a steel security door with a doormat and a pair of slippers, dim afternoon light from a small window. S1 is the 35-year-old wife in a house cardigan, hair loosely tied, slippers. S2 is the 40-year-old taxi driver in a dark jacket, old trousers, cloth shoes, car keys in one hand. The wife holds the first white pack up in one hand. The husband opens another jacket pocket and pulls out a SECOND white pack. At 00:00.500 (S1): <d>[Chinese] 等等，另一只口袋呢？</d> At 00:01.800 (S2): <d>[Chinese] 没了，真没了。</d> At 00:03.000 (S1): <d>[Chinese] 那你自己掏。</d> At 00:04.200 (S2): <d>[Chinese] 这……这包也给你。</d> He holds out the second pack toward her, both packs now visible. At 00:05.400 (S1): <d>[Chinese] 你到底几包？</d> At 00:06.200 (S2): <d>[Chinese] 这次我真戒了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. Both cigarette packs stay visible in frame. No on-screen text, no subtitles, no third person, nobody smokes.\noverall_soundscape: stairwell echo, a pack crinkling, footsteps shifting on concrete.\nnon_diegetic_music: none.",
    "seed": 23456789,
    "native": true
   }
@@ -60,7 +60,7 @@
   "bgm_tags": "comedy, quirky, fast, funny, slapstick, sitcom, sneaky, upbeat",
   "bgm_stop": true,
   "punchline_at": 13.2,
-  "punchline_text": "这次真戒了",
+  "punchline_text": "这次我真戒了",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,
   "laugh": {

@@ -7,3 +7,9 @@ rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看
 page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码，可直接扫屏幕）
 snap=python3 scripts/sph_login_recover.py --snap --deliver   # 现截活动码到 content/sph-qr.png 并复制到 ~/.dsh/im/
 note=ego_sweep 在 lock 有效期间保留 sph-login-qr，不再每 2 小时把登录页关掉
+takeover_at=2026-12-13T21:42:46+00:00
+takeover_session=session-a1802029-81b6-43df-8618-7a760b9a192a
+takeover_note=21:40 告警轮由该 IM 会话接手；21:42:46 重开登录页出码并投递 sph-qr-214246.png；看守 pid16764 不变，扫完自动补发 slot4/slot5 的 sph
+
+closed_at=2026-12-13T22:04:08+00:00
+expires=2026-12-13T22:04:08+00:00

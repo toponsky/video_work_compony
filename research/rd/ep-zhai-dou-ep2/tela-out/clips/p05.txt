@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, wide shot of the 3D banquet hall: guests lingering in small groups, whispering and glancing toward the inner courtyard; one guest murmurs off-screen (S4): <d>[Chinese] 听说昨夜，府里丢了要紧东西。</d> No on-screen text.
+overall_soundscape: low murmurs, cups set down, a distant bell.
+non_diegetic_music: none.

@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, close side shot at an ornate 3D bronze mirror at dawn: the heroine SHEN ZHAO in pale blue-and-white silk hanfu looks at her reflection, then her lips curve into a cold, thin smile as she says quietly (S1): <d>[Chinese] 母亲，这一回，换我来算账。</d> No on-screen text.
+overall_soundscape: birdsong, a soft bronze ring.
+non_diegetic_music: none.

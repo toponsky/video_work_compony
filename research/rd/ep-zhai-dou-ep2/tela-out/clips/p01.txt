@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, low bedside angle in a 3D boudoir at dawn: the heroine SHEN ZHAO in pale blue-and-white silk hanfu sits on the edge of the bed, eyes open, then lifts the white jade hairpin and pins up her hair with steady hands, saying quietly (S1): <d>[Chinese] 账本，一定还在府里。</d> No on-screen text.
+overall_soundscape: birdsong, silk rustle, a small ceramic clink.
+non_diegetic_music: none.

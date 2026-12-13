@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, side over-the-shoulder angle on a 3D veranda at dusk: the stepmother PEI YU in gold-and-crimson hanfu blocks the way, two guards behind her, as the maid A LUAN hurries to the heroine SHEN ZHAO in pale blue-and-white silk hanfu and whispers (S3): <d>[Chinese] 小姐，夫人带人往账房去了。</d> the heroine SHEN ZHAO in pale blue-and-white silk hanfu's expression does not change. No on-screen text.
+overall_soundscape: hurried footsteps, wind chimes, silk swish.
+non_diegetic_music: none.

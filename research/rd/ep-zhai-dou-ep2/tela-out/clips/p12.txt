@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take, close-up: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu holds the second ledger against her chest, chin lifted, cold determined gaze into the camera as she says quietly (S1): <d>[Chinese] 撕吧。原账，已经在官府了。</d> Camera holds, slowly pushing in. No on-screen text.
+overall_soundscape: a hush, a lantern flame guttering, a distant night bell.
+non_diegetic_music: none.

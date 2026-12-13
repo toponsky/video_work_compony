@@ -1,0 +1,3 @@
+integrated_multimodal_description: One continuous take in a dim 3D accounting room lined with ledgers, candlelight. the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu sits at a desk reading an open ledger, then looks up toward the doorway, eyes sharp, and closes the book. No speech, no on-screen text.
+overall_soundscape: paper turning, candle sputter, distant footsteps.
+non_diegetic_music: none.

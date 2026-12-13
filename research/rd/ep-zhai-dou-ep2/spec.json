@@ -1,0 +1,69 @@
+{
+ "slug": "20261213-ep-zhai-dou-ep2",
+ "title": "宅斗 · 第二集《撕吧，原账在官府》",
+ "type": "manju",
+ "native_audio": false,
+ "note": "A 案第 2 集试片：对白驱动无动作；12 镜；复用 ep1 六镜端点帧，新出 6 镜 12 张。",
+ "shots": [
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, low bedside angle in a 3D boudoir at dawn: the heroine SHEN ZHAO in pale blue-and-white silk hanfu sits on the edge of the bed, eyes open, then lifts the white jade hairpin and pins up her hair with steady hands, saying quietly (S1): <d>[Chinese] 账本，一定还在府里。</d> No on-screen text.\noverall_soundscape: birdsong, silk rustle, a small ceramic clink.\nnon_diegetic_music: none.",
+   "seed": 20261701
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close side shot at an ornate 3D bronze mirror at dawn: the heroine SHEN ZHAO in pale blue-and-white silk hanfu looks at her reflection, then her lips curve into a cold, thin smile as she says quietly (S1): <d>[Chinese] 母亲，这一回，换我来算账。</d> No on-screen text.\noverall_soundscape: birdsong, a soft bronze ring.\nnon_diegetic_music: none.",
+   "seed": 20261702
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide high angle over a 3D courtyard banquet at dusk: the stepmother PEI YU in gold-and-crimson hanfu rises from the raised seat and waves her sleeve dismissively at the guests, saying coldly (S2): <d>[Chinese] 都散了吧。</d> Guests bow and begin to leave. No on-screen text.\noverall_soundscape: banquet murmur, chairs scraping, silk rustle.\nnon_diegetic_music: none.",
+   "seed": 20261703
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, side over-the-shoulder angle on a 3D veranda at dusk: the stepmother PEI YU in gold-and-crimson hanfu blocks the way, two guards behind her, as the maid A LUAN hurries to the heroine SHEN ZHAO in pale blue-and-white silk hanfu and whispers (S3): <d>[Chinese] 小姐，夫人带人往账房去了。</d> the heroine SHEN ZHAO in pale blue-and-white silk hanfu's expression does not change. No on-screen text.\noverall_soundscape: hurried footsteps, wind chimes, silk swish.\nnon_diegetic_music: none.",
+   "seed": 20261704
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, wide shot of the 3D banquet hall: guests lingering in small groups, whispering and glancing toward the inner courtyard; one guest murmurs off-screen (S4): <d>[Chinese] 听说昨夜，府里丢了要紧东西。</d> No on-screen text.\noverall_soundscape: low murmurs, cups set down, a distant bell.\nnon_diegetic_music: none.",
+   "seed": 20261705
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot in the banquet hall: the heroine SHEN ZHAO in pale blue-and-white silk hanfu stands with the household key ring in her hand, then turns and walks toward the inner courtyard, saying quietly (S1): <d>[Chinese] 账房，我去看看。</d> Guests part for her. No on-screen text.\noverall_soundscape: footsteps on stone, a hush, wind in the lanterns.\nnon_diegetic_music: none.",
+   "seed": 20261706
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take in a dim 3D accounting room lined with ledgers, candlelight. the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu sits at a desk reading an open ledger, then looks up toward the doorway, eyes sharp, and closes the book. No speech, no on-screen text.\noverall_soundscape: paper turning, candle sputter, distant footsteps.\nnon_diegetic_music: none.",
+   "seed": 20261707
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take at the doorway: the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, high ornate bun with gold pins, gold-and-crimson 3D hanfu stands with two lantern-bearing guards behind her, then steps forward into the room, one hand raised. No speech, no on-screen text.\noverall_soundscape: lantern creak, footsteps, silk rustle.\nnon_diegetic_music: none.",
+   "seed": 20261708
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium two-shot across a desk. the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, high ornate bun with gold pins, gold-and-crimson 3D hanfu slams her hand on the ledger, then snatches it and tears a page; the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu watches calmly with a faint cold smile. No speech, no on-screen text.\noverall_soundscape: a thud, paper tearing, candle sputter.\nnon_diegetic_music: none.",
+   "seed": 20261709
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu lifts a second ledger from under the desk into the candlelight, its pages covered in red seals, and holds it open toward the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, high ornate bun with gold pins, gold-and-crimson 3D hanfu, expression cold. No speech, no on-screen text.\noverall_soundscape: a heavy book laid down, a small bell.\nnon_diegetic_music: none.",
+   "seed": 20261710
+  },
+  {
+   "dur": 5.667,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, medium shot: the stepmother PEI YU: 38-year-old noblewoman, cold sharp face, phoenix eyes, high ornate bun with gold pins, gold-and-crimson 3D hanfu recognizes the seals, her rage collapsing into fear; she steps back, one hand at her throat, while the guards behind her lower their lanterns. No speech, no on-screen text.\noverall_soundscape: a sharp breath, lantern creak, a hush.\nnon_diegetic_music: none.",
+   "seed": 20261711
+  },
+  {
+   "dur": 8.5,
+   "h3_prompt": "integrated_multimodal_description: One continuous take, close-up: the heroine SHEN ZHAO: 18-year-old Chinese noble girl, delicate oval face, small beauty mark at the outer corner of her left eye, long black hair half-tied with a white jade hairpin, pale blue-and-white silk hanfu holds the second ledger against her chest, chin lifted, cold determined gaze into the camera as she says quietly (S1): <d>[Chinese] 撕吧。原账，已经在官府了。</d> Camera holds, slowly pushing in. No on-screen text.\noverall_soundscape: a hush, a lantern flame guttering, a distant night bell.\nnon_diegetic_music: none.",
+   "seed": 20261712
+  }
+ ]
+}
