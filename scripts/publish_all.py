@@ -110,6 +110,10 @@ def evidence_gate(item):
 PLAT_LEDGER = {"sph": "channels", "dy": "douyin", "xhs": "xhs", "yt": "youtube"}
 
 
+def _norm_title(t):
+    return "".join(ch for ch in (t or "") if ch.isalnum())[:10]
+
+
 def ledger_ok(slug, day, p):
     """台账（state/publish-ledger.json）里同 slug+day+平台 已经 success 就不再发。
 
@@ -270,6 +274,19 @@ def main():
         log(logf, "CHECK_ONLY done（未打开浏览器）")
         return 0
 
+    # 2026-12-14 CFO P0：发前先对后台，后台已有同标题当天条目 → 跳过 sph（防「补发变重复」）
+    backend_titles = set()
+    if "sph" in plats and not a.dry:
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "audit_backend_count.py"),
+                            "--day", day, "--no-email"], capture_output=True, text=True, timeout=600)
+            _rep = json.load(open(os.path.join(ROOT, "state", "audits", f"{day}-backend-count.json"), encoding="utf-8"))
+            backend_titles = {_t for _t in (_norm_title(x.get("short_title") or x.get("desc"))
+                                            for x in (_rep.get("backend") or [])) if _t}
+            log(logf, f"BACKEND_PRECHECK {len(backend_titles)} 条当天后台标题")
+        except Exception as e:
+            log(logf, f"BACKEND_PRECHECK_FAIL {str(e)[:120]}")
+
     results = {}
     for p in plats:
         if not a.dry and os.environ.get("PUBLISH_TEST_SKIP_LEDGER") != "1" and ledger_ok(item["slug"], day, p):
@@ -277,6 +294,11 @@ def main():
             log(logf, f"SKIP {p} ({PLAT_NAMES[p]})：台账已 success，不重复发")
             continue
         if p == "sph":
+            _key = _norm_title(item.get("title"))
+            if _key and _key in backend_titles:
+                results[p] = {"ok": True, "rc": 0, "tail": "SKIP_BACKEND_EXISTS 后台已有同标题"}
+                log(logf, f"SKIP sph：后台已有同标题「{item.get('title')}」，不重复发")
+                continue
             # 视频号 API 优先（2026-12-14 slot1 事故后加固）：浏览器路径只兜底
             log(logf, f"RUN sph (视频号) API{' --dry' if a.dry else ''}")
             aok, aout = sph_api_publish(item, day, queue_path, logf, dry=a.dry)

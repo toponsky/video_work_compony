@@ -359,6 +359,54 @@
    "status": "success",
    "error": "",
    "at": "2026-12-14T12:39:43"
+  },
+  "20261213-c18-rain|2026-12-14|channels": {
+   "slug": "20261213-c18-rain",
+   "day": "2026-12-14",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:00:58"
+  },
+  "20261213-c18-rain|2026-12-14|douyin": {
+   "slug": "20261213-c18-rain",
+   "day": "2026-12-14",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:01:28"
+  },
+  "20261213-c18-rain|2026-12-14|xhs": {
+   "slug": "20261213-c18-rain",
+   "day": "2026-12-14",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:01:49"
+  },
+  "20261214-dance-rabbit-mei-v13|2026-12-14|channels": {
+   "slug": "20261214-dance-rabbit-mei-v13",
+   "day": "2026-12-14",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:03:09"
+  },
+  "20261214-dance-rabbit-mei-v13|2026-12-14|douyin": {
+   "slug": "20261214-dance-rabbit-mei-v13",
+   "day": "2026-12-14",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:03:40"
+  },
+  "20261214-dance-rabbit-mei-v13|2026-12-14|xhs": {
+   "slug": "20261214-dance-rabbit-mei-v13",
+   "day": "2026-12-14",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T18:04:03"
   }
  }
 }

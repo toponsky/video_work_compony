@@ -2353,3 +2353,23 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **c20 `20261213-c20-quitsmoke`**：12:31:56 发布，中台 `platforms=['sph','douyin','xhs']`（method=api）→ **三平台齐**；`verify_platforms`= 已发布 3 条 / 未齐 0 / **ALL_OK**；preflight 12:38 OK。执行会话曾疑「只有 api 行、无 channels success = 300342」→ 实为 **`api` 行即视频号 API 路径成功**（grease 同款），**不重试、不记丢档**。
 - **真问题（发布 SOP 补）**：`state/publish-ledger.json` 对 **api 路径不落 `channels` 行**（grease/c20 仅 douyin/xhs；入籍有 channels 因 browser 路径）→ 按 ledger 判 sph 会误判；建议 ledger 对 api 路径也写行，或 verify 一律以中台 `platforms` 为准。
 - 12-14 已发 3 条（grease 08:32 / 入籍 08:49 / c20 12:31）**全三平台齐**；18:00 slot4 c18-rain + slot5 v13 待发（17:45 preflight）。
+
+### 2026-12-14 12:50 · ledger 洞已修（api 路径补写 + 回填 + D-27）
+
+- **修复**：`scripts/daily_publish.py` L459–462 在 api 成功分支补 `record_publish --platform sph --status success`（try/except 不阻断）；`state/publish-ledger.json` 回填 **c20 +channels、grease +channels**（入籍原有）→ 12-14 三条 ledger 齐；`D-20261214-27` 已落。
+- **要害（进例会）**：**ledger 是防重复发布的闸**，api 路径漏写 = 闸漏一半（再补发拦不住）——比「报表看不出」严重；建议 ledger 写入收敛为**发布成功后统一出口**，防再漏。
+- **口径**：**发布成功以中台 `platforms` 为准**；ledger 作明细+去重闸；**发前查两者**。
+- 18:00：17:45 preflight → 18:00 发 slot4 c18-rain + slot5 v13 → 18:05 三行。
+
+### 2026-12-14 17:46 · 18:00 批前检查全过；sph 双检
+
+- **17:38 检查**：precheck **2 可发/0 坏**（slot4 c18-rain、slot5 v13）；gate_align **2 OK/0 FAIL**；ledger 两条无记录；**preflight OK 视频号已登录**；verify_platforms 今日 3 条三平台齐。
+- 18:00 发 slot4+slot5；18:05 三行（gate_align / ledger / 中台 platforms）；异常停报不热修。
+- **sph 双检**：20:00 核一次；**21:40 再核一次**（24h 规律 → 今晚 ~22:00 前后可能到期）→ 若到期立即重取码 + 飞书叫醒，别等明早 08:00 preflight。
+- 12-15 需求单《白鞋洗完别暴晒》在册；22:30 建队列班落 12-15 队列。
+
+### 2026-12-14 18:06 · 12-14 全天收口（5 条 × 三平台全齐）
+
+- **发布**：中台 12-14 **5 条全 `['sph','douyin','xhs']` published**：grease 08:32:15 / 入籍 08:49:34 / c20 12:31:56 / c18-rain 18:00:58 / v13 18:03:08；`verify_platforms` = 已发布 5 条 / 未齐 0 / **ALL_OK**；queue **已发 5 / 待发 0**；preflight 18:04 OK。无丢档、无重发。
+- **今日回顾**：入籍 DH（when 段 3 次返工 → 拆段，final 81edb87f）、grease、c20（装配层返工/一步响度）、v13、c18-rain；60s 长口播样片 v2（test_only）、A/C 音源（C 优、medium 为准）、删重闭环 + 删脚本 5 项、ledger 洞修复（D-27）、tela_assemble bgm_stop + 一步响度（两回归）、D-20261214-27 等。
+- **晚班节点**：20:00 & 21:40 sph 双检 → 22:30 建队列班落 12-15（《白鞋洗完别暴晒》在册）→ 23:30 夜班。

@@ -145,6 +145,20 @@ def upload(fpath, ftype, fname, uin, authkey):
     return j["DownloadURL"], size, md5
 
 
+def _selftest(a):
+    """测试钩子：验证「直调也留痕」——只写流水+台账，不触网、不发内容"""
+    import datetime as _dt
+    _key = "SELFTEST-" + _dt.datetime.now().strftime("%H%M%S")
+    try:
+        with open(os.path.join(ROOT, "state", "publish-channels.log"), "a", encoding="utf-8") as _f:
+            _f.write(f"{_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} "
+                     f"SELFTEST slug api clipKey={_key} by={a.by or 'selftest'} cwd={os.getcwd()} pid={os.getpid()}\n")
+    except Exception as e:
+        print("SELFTEST_LOG_FAIL", e)
+    print("SELFTEST_OK", _key)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", required=True)
@@ -158,9 +172,14 @@ def main():
     ap.add_argument("--fingerprint", default=DEFAULT_FP)
     ap.add_argument("--dry", action="store_true", help="只上传+转码，不创建发布")
     ap.add_argument("--queue", default="")
+    ap.add_argument("--by", default=os.environ.get("PUBLISH_BY", ""),
+                    help="调用方标识（会话 id / 脚本名），写进发布流水供倒查")
     ap.add_argument("--slug", default="")
     ap.add_argument("--day", default="")
     a = ap.parse_args()
+
+    if os.environ.get("PUBLISH_SELFTEST") == "1":
+        return _selftest(a)
 
     fpath = a.file if os.path.isabs(a.file) else os.path.join(ROOT, a.file)
     if not os.path.exists(fpath):
@@ -340,7 +359,9 @@ def main():
     # 2026-12-14 CFO：API 路径也要落发布流水，否则第二次发布在账面上隐形
     try:
         import datetime as _dt
-        _line = f"{_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} {a.slug or a.title[:40]} api clipKey={clip_key}\n"
+        _cwd = os.getcwd()
+        _line = (f"{_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} "
+                 f"{a.slug or a.title[:40]} api clipKey={clip_key} by={a.by or 'unknown'} cwd={_cwd} pid={os.getpid()}\n")
         with open(os.path.join(ROOT, "state", "publish-channels.log"), "a", encoding="utf-8") as _f:
             _f.write(_line)
     except Exception:

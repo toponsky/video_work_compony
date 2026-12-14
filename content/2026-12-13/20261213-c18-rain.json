@@ -76,6 +76,7 @@
   "signal": "算命挑吉日挑出全雨天",
   "evidence": "L2 类目级+自家数据：① /api/pulse brief.keywords_rank「搞笑」n=40 倍率 1.24（查询日 2026-12-14，快照日 2026-12-14T08:00）；② 本线近 7 天 8 条 均播放 2,116（≥1,000）、完播中位 50.8%（≥40%）（/api/company 2026-12-14 11:15 取数；明细 state/comedy-d1d7-review.md） ｜ 原证据（保留）：查不到（无同题材数据；pulse 搞笑类目 n=15 中位倍率 2.79，只到类目不到题材）",
   "test_only": false,
-  "evidence_level": "L2"
+  "evidence_level": "L2",
+  "note": "改判留痕：2026-12-14 11:15 by 开发部主管（CFO 11:12 令，需求证据分两级 L1/L2）｜改前 test_only=true（证据停在类目级「搞笑」n=40/1.24）｜改后 test_only=false、evidence_level=L2（类目 n=40 倍率1.24 + 本线近7天 8 条 均播放2,116/完播中位50.8%）"
  }
 }

@@ -1,0 +1,65 @@
+{
+ "day": "2026-12-14",
+ "checked_at": "2026-12-14T12:44:32+00:00",
+ "backend_count": 3,
+ "central_count": 3,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 3,
+ "central": [
+  {
+   "slug": "20261213-c20-quitsmoke",
+   "title": "这次真戒了",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-14T12:31:56+00:00"
+  },
+  {
+   "slug": "20261214-news-naturalisation-timeline",
+   "title": "入籍 5 改 8：什么时候算、你在不在里面",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-14T08:49:34+00:00"
+  },
+  {
+   "slug": "20261214-insight-grease",
+   "title": "油烟机油网，别等到滴油再洗",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-14T08:32:15+00:00"
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15076438329020780544",
+   "short_title": "这次真戒了",
+   "create_time": 1797251502,
+   "_iso": "2026-12-14T12:31:42+00:00",
+   "desc": "他嘴上说戒烟，手里却掏出第二包，直接打脸。本视频由 AI 生成。#搞笑 #反转 #AI生成"
+  },
+  {
+   "object_id": "15076326407874613266",
+   "short_title": "入籍5改8：什么时候算",
+   "create_time": 1797238160,
+   "_iso": "2026-12-14T08:49:20+00:00",
+   "desc": "爱尔兰政府已批准发布《国籍与公民身份（修订）法案》草案：入籍居住要求拟从 5 年提高到 8 年，公民配偶拟从 3 年提高到 5 年。法案尚未生效，官方未公布生效日期。本视频由 AI 生成。"
+  },
+  {
+   "object_id": "15076317686053343263",
+   "short_title": "油烟机油网，别等到滴油再洗",
+   "create_time": 1797237120,
+   "_iso": "2026-12-14T08:32:00+00:00",
+   "desc": "油网挂满厚油，油正一颗一颗往下滴；油网糊住吸力变小，噪音越来越大。本视频由 AI 生成。#生活小妙招 #油烟机 #AI生成"
+  }
+ ]
+}
