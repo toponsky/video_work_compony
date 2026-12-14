@@ -38,6 +38,24 @@ def main():
         missing = [p for p in NEED if p not in plats]
         if missing:
             gaps.append((r["slug"], missing))
+    # 2026-12-14 新增：重复发布检测（同 slug 当天后台 object_id >1 → 告警）
+    # 背景：12-13 08:30 视频号被并发发了两条（object_id …491859/…185171，差 4 秒），中台只登 1 条，日报看不见
+    dup = []
+    for r in rows:
+        oid = r.get("object_id") or r.get("object_ids")
+        if isinstance(oid, (list, tuple)) and len(oid) > 1:
+            dup.append((r["slug"], len(oid)))
+        cnt = r.get("post_count") or r.get("publish_count")
+        try:
+            if cnt and int(cnt) > 1:
+                dup.append((r["slug"], int(cnt)))
+        except Exception:
+            pass
+    if dup:
+        print(f"DUP_PUBLISH {len(dup)} 条存在同日多条发布：")
+        for s_, n_ in dup:
+            print(f"  DUP {s_}: 后台 {n_} 条（需下架多余条目并合并口径）")
+
     print(f"{a.day} 已发布 {len(rows)} 条，三平台未齐 {len(gaps)} 条")
     for slug, missing in gaps:
         print(f"  GAP {slug}: 缺 {'/'.join(NAME[m] for m in missing)}")
