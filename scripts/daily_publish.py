@@ -242,6 +242,7 @@ def precheck(qpath):
     """17:50 只读预检：不发布、不改队列，只回答「今晚的队列能不能发出去」。"""
     q = json.load(open(qpath, encoding="utf-8"))
     good, bad = [], []
+    pending_only = []   # 2026-12-14 CFO：预期内「待渲」不当"坏"，分开报，别让日志看起来像事故
     for it in q["items"]:
         # rejected = Owner/质检判死，不占槽也不许算「可发」（2026-12-07：12-08 三条判死后
         # precheck 仍报 3 条可发，09:00/12:30/21:00 实际无条目，属于静默空档）
@@ -252,17 +253,50 @@ def precheck(qpath):
         if ok:
             good.append(it)
         else:
-            bad.append(it["slug"])
+            # 待渲 = 条目 status=pending 且成片/qc 尚未产出（今晚要渲的片）
+            if str(it.get("status") or "") == "pending" and not os.path.exists(
+                    os.path.join(ROOT, "content", "output", it["slug"], "final.mp4")):
+                pending_only.append(it["slug"])
+            else:
+                bad.append(it["slug"])
             repl, _ = pick_fallback(q, it, ROOT)
             print(f"  → 备用：{repl['slug'] if repl else '无'}")
+    # 2026-12-15 CFO：exit 0 ≠ 今天能发。按时间到期检查（待渲在 08:15 可接受，08:30 就是事故）
+    _now = datetime.datetime.now()
+    _hm = _now.strftime("%H:%M")
+    _due_slots = []
+    _qday = str(q.get("day") or "")
+    _tday = _now.date().isoformat()
+    if _qday and _qday > _tday:
+        _hm = "00:00"   # 队列是明天的：尚未到任何到期点
+    if _hm >= "08:15":
+        _due_slots += [1, 2]
+    if _hm >= "12:30":
+        _due_slots += [3]
+    if _hm >= "17:50":
+        _due_slots += [4, 5]
+    _good_slots = {it.get("slot") for it in good}
+    _due_unready = [sl for sl in _due_slots if sl not in _good_slots]
+    if _due_unready:
+        print("PRECHECK_DUE_UNREADY 到期未 ready：slot" + ",slot".join(map(str, _due_unready)) + f"（当前 {_hm}）")
+    else:
+        print(f"PRECHECK_DUE 到期检查 OK（当前 {_hm}；到期槽 {_due_slots or '无'}）")
+
     slotted = {it.get("slot") for it in good}
     empty = [s for s in (1, 2, 3, 4) if s not in slotted]
     if empty:
         print("PRECHECK_EMPTY 空槽 " + ",".join(f"slot{s}" for s in empty))
-    print(f"PRECHECK {len(good)} 条可发 / {len(bad)} 条坏")
+    if pending_only:
+        print(f"PRECHECK {len(good)} 条可发 / {len(bad)} 条坏 / {len(pending_only)} 条待渲（PENDING，非故障）")
+        print("PRECHECK_PENDING " + ",".join(pending_only))
+    else:
+        print(f"PRECHECK {len(good)} 条可发 / {len(bad)} 条坏")
     if bad:
         print("PRECHECK_FAIL " + ",".join(bad))
         sys.exit(7)
+    if _due_unready:
+        # 到期未 ready = 真问题（不再只是"待渲"）
+        sys.exit(8)
     # 21:00 档已取消（Owner 2026-12-08 18:00 D-20261208-04）：队列里再出现 slot 4 就是排错了
     if any(x.get("slot") == 4 for x in q["items"]):
         print("WARN_SLOT4 队列里有 slot 4；2026-12-09 起 slot4 = MV，18:00 发（旧文案「21:00 档已取消」已作废）")
