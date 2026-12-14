@@ -2340,3 +2340,16 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **结论**：C 在字间嘶声/ASR 上更优；**「每 5→美武」不在音源上救**（改措辞或 ASR medium 复核）；「小幅→小福」同为同音非内容错；A/C 交鸣总选（C 优先）。
 - **样片响度 −16.7 超 ±0.5**：不重渲画面；A 重混至 −16.0 供 A/C 对照（单变量）。
 - **12:30 发布**：只发 slot3 `c20-quitsmoke`；c18-rain + v13 是 18:00（slot4/5）；发布班 12:15 复跑 gate_align+ledger、发完核「后台=中台」。
+
+### 2026-12-14 11:06 · A/C 复核更正：medium 一跑，small 三处「错」全是误听
+
+- **medium 复核**：段1「每5欧元」A/C **都对**；段4「小幅」A/C **都对**；段5「初值」A/C **都对**；片尾幻觉 A 在 medium 下**消失** → 均为 small 伪影。**唯一真实差异：段2「储蓄率是 19.6%」，A「是白时9.6%」错 / C「是19.6%」对**。
+- **C 版 TP 修正**：`final-C-lim2.mp4` −15.6 LUFS / −1.7 dBTP / vo_qc PASS / `-c:v copy` 只动音轨；A −16.0 vs C −15.6 同目标单变量。
+- **结论**：A/C 真实差异=数字 1 处（C 对）+ ratio 2.08dB（C 优）→ 建议鸣总选 C；不再调 EQ（CFO 已定）；若 C 仍不满意 → 换引擎（IndexTTS/Seed Audio）。**口径规则**：数字/量词/专名 → **medium 复核**（`D-20261214-19`）；small 表保留标注「伪影、仅供对照」。两个 ratio 口径都留、CFO 定。
+- 发布：12:15 gate_align+ledger、12:30 只发 c20、12:40 三行。
+
+### 2026-12-14 12:40 · 12:30 批核完：c20 三平台齐（虚惊）+ ledger 漏洞
+
+- **c20 `20261213-c20-quitsmoke`**：12:31:56 发布，中台 `platforms=['sph','douyin','xhs']`（method=api）→ **三平台齐**；`verify_platforms`= 已发布 3 条 / 未齐 0 / **ALL_OK**；preflight 12:38 OK。执行会话曾疑「只有 api 行、无 channels success = 300342」→ 实为 **`api` 行即视频号 API 路径成功**（grease 同款），**不重试、不记丢档**。
+- **真问题（发布 SOP 补）**：`state/publish-ledger.json` 对 **api 路径不落 `channels` 行**（grease/c20 仅 douyin/xhs；入籍有 channels 因 browser 路径）→ 按 ledger 判 sph 会误判；建议 ledger 对 api 路径也写行，或 verify 一律以中台 `platforms` 为准。
+- 12-14 已发 3 条（grease 08:32 / 入籍 08:49 / c20 12:31）**全三平台齐**；18:00 slot4 c18-rain + slot5 v13 待发（17:45 preflight）。

@@ -138,6 +138,13 @@ python3 scripts/strict_qc.py --spec <spec> --video <final.mp4> \
 
 发布脚本只认这三个字段：`fails` 为空、`human_checked` 存在、`qc.json` 不旧于 `final.mp4`。
 
+### 8.0b ASR 判据分层（2026-12-14，`D-20261214-19`）
+
+- **small 只做粗筛；判据一律用 medium**（数字 / 量词 / 专名必须 medium 复核）
+- 依据：2026-12-14 60s 长口播样片，「每5欧元」被 small 听成「美武」，**A/C 两版皆然**；
+  medium 复跑两版**都正确** → 那是**模型同音先验**，不是音源缺陷
+- **教训**：把模型先验误判成音源缺陷 → 会去换音源（换了也修不好），并误伤好版本
+
 ### 8.1 G5 签核单必填行（2026-12-14 起，`D-20261214-12` / CFO 10:45）
 
 **签核记录（`qc.json.human_checked` 旁的 note、或 `g5-evidence.md`）必须有一行 `gate_align`：**

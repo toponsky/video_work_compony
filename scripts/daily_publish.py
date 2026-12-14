@@ -456,6 +456,15 @@ def main():
             if rc.returncode == 0 and '"ok": true' in aout:
                 print("OK_API", item["slug"]); print(aout[-400:])
                 _log_channel(ROOT, item["slug"], "api")
+                # 2026-12-14 修（值班 12:40 报）：api 路径只写 publish-channels.log，不写 ledger
+                # → 按 ledger 判「sph 发没发」会误判（grease / c20 都缺 channels 行）；补一次幂等写入
+                try:
+                    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "record_publish.py"),
+                                    "--slug", item["slug"], "--platform", "sph", "--status", "success",
+                                    "--title", item.get("title", ""), "--day", q.get("day", "")],
+                                   capture_output=True, text=True, timeout=120)
+                except Exception as e:
+                    print(f"LEDGER_RECORD_WARN {e}", flush=True)
                 try:
                     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "upload_assets.py"),
                                     "--day", q.get("day", "")], timeout=300)
