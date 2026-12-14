@@ -6,6 +6,8 @@
 import argparse, json, os, subprocess, sys, time
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from login_expected import in_expected_down as _in_login_expected_down  # D-20261214-43 计划内登录失效窗口
 PREFIX="【视频翻拍公司】"
 
 def run(cmd, timeout=1800):
@@ -86,10 +88,15 @@ def main():
     print(f"COLLECT_FAILED kind={kind} after retries")
     if not a.no_email:
         if kind=="login":
-            send_mail("视频号登录失效，采集停止",
-                      "自动采集重试 3 次均失败（原因：登录态失效）。\n\n最后一次输出：\n"+last+
-                      "\n\n处理：打开 ego lite（Profile 2 视频翻拍公司）扫码登录，然后重跑：\n"
-                      "python3 scripts/collect_retry.py")
+            # D-20261214-43：计划内登录失效窗口内不重复告警（页面已关、无码可扫；07:00 再出码+飞书）
+            _quiet, _why = _in_login_expected_down("sph")
+            if _quiet:
+                print("QUIET_WINDOW 计划内登录失效窗口 → 不发告警：" + _why)
+            else:
+                send_mail("视频号登录失效，采集停止",
+                          "自动采集重试 3 次均失败（原因：登录态失效）。\n\n最后一次输出：\n"+last+
+                          "\n\n处理：打开 ego lite（Profile 2 视频翻拍公司）扫码登录，然后重跑：\n"
+                          "python3 scripts/collect_retry.py")
         elif kind=="prompt":
             send_mail("视频号采集被权限弹窗挡住，采集停止",
                       "自动采集重试 3 次均失败（原因：ego lite 里有浏览器权限弹窗，不是登录失效，不用扫码）。\n\n"

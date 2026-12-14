@@ -87,6 +87,14 @@ def reopen_login():
         log("REOPEN 登录页已重开并出码 " + url[:90])
     else:
         log("REOPEN 打开后不是登录页（可能刚恢复）：" + url[:90])
+    # D-20261214-43：页面重开 = 可以扫码了 → 结束「计划内登录失效窗口」静默，告警恢复正常
+    try:
+        exp = os.path.join(PROJ, "state", "login-expected-down.yaml")
+        if os.path.exists(exp):
+            os.remove(exp)
+            log("EXPECTED_DOWN cleared（登录页已重开 → 恢复登录失效告警）")
+    except Exception as e:
+        log("EXPECTED_DOWN clear fail " + str(e)[:80])
     return url
 
 

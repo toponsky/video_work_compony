@@ -1,0 +1,79 @@
+{
+ "slug": "20261216-c25-orange",
+ "title": "我妈寄了十斤橘子",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈寄了十斤橘子",
+ "hook_line": "家里的橘子熟了？",
+ "reveal_line": "她说怕你嫌土，就说家里的",
+ "end_hook": "橘子皮都擦过了。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "十斤橘子（一袋）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 2.0,
+  "reveal": "倒出橘子，袋底还有一张手写纸条"
+ },
+ "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。",
+ "shots": [
+  {
+   "dur": 13.0,
+   "line": "家里的橘子熟了？ 我妈说家里的橘子熟了，给我寄了十斤。我说太好了，今年能吃到自家的。她说可不是。取出来，一个个擦干净了才装箱。",
+   "action": "S1 拎着一个鼓鼓的塑料袋放进茶几，蹲下把橘子倒出来，橘子滚满桌面；她拿一个对着镜头看，脸上有笑。",
+   "camera": "中全景锁定机位，客厅沙发茶几门口入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie puts a full plastic bag of oranges on the coffee table, pours them out, oranges roll across the table; she picks one up and smiles at camera. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, pouring a bag of oranges onto the coffee table. She speaks to camera in Mandarin with a tired, deadpan delivery. Oranges roll across the table, she picks one up. No other person in frame; no text on screen; no insert shots.",
+   "native": true,
+   "seed": 88300031,
+   "end_prompt": "medium full shot, locked camera — living room, oranges spread over the coffee table, woman holding one orange, smiling."
+  },
+  {
+   "dur": 12.0,
+   "line": "袋底有张纸条，我妈的字。她说今年咱家那棵树没结，这是村口买的。她说怕你嫌土，就说家里的。橘子皮都擦过了。",
+   "action": "S1 从袋底抽出一张对折的纸条，展开看了看，抬头看镜头，眼睛有点湿，笑了一下，把纸条放回桌上。",
+   "camera": "中全景锁定机位，同上一镜，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Same living room, woman takes a folded handwritten note from the bottom of the bag, unfolds it, reads, looks at camera with wet eyes, smiles and puts the note on the table. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, taking a folded note from the bag and unfolding it. She speaks to camera in Mandarin with a tired, deadpan delivery. She reads the note, looks up at camera, smiles. No other person in frame; no text on screen; no insert shots.",
+   "native": true,
+   "seed": 88300032,
+   "end_prompt": "medium full shot, locked camera — living room, woman holding a small handwritten note, smiling at camera, oranges on the table."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 22.2,
+  "punchline_text": "她说怕你嫌土，就说家里的",
+  "freeze_start": 25.0,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 25.05,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的东西永远超出想象（本线数据验证过的母题）",
+  "evidence": "L2：pulse「搞笑」n=40 倍率 1.24（取数 2026-12-14 11:15，brief.keywords_rank）；本线近 7 天 8 条 均播放 2,116 / 完播中位 50.8%（/api/company 2026-12-14 11:15）；同母题 D2《我妈寄了一箱土》3,060 播 / 61.6% 完播（本线第 1 名）",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

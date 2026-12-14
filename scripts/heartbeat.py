@@ -16,6 +16,8 @@ import argparse, datetime, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from login_expected import split_bad as _split_login_expected  # D-20261214-43 计划内登录失效窗口
 LOG = os.path.join(STATE, "heartbeat.log")
 DEDUP = os.path.join(STATE, "heartbeat-dedup.json")
 DEDUP_TTL = 3600
@@ -128,16 +130,36 @@ def _in_expected_window(now_dt):
             return f"交接期 {a}-{b}"
     p = os.path.join(STATE, "gpu-idle-expected.yaml")
     if os.path.exists(p):
+        # 2026-12-14 CFO 令：豁免文件必须「带日期时刻 + owner」，24h 自动失效；
+        # 过期/无日期/无 owner → 不静默跳过（告警 + 忽略），防止把告警关死
         try:
             txt = open(p, encoding="utf-8").read()
-            until = None
+            until = owner = None
             for line in txt.splitlines():
                 if line.strip().startswith("until:"):
                     until = line.split(":", 1)[1].strip().strip('"\'')
-            if until:
-                cur = now_dt.strftime("%H:%M")
-                if cur <= until:
-                    return f"计划性空闲（state/gpu-idle-expected.yaml until {until}）"
+                if line.strip().startswith("owner:"):
+                    owner = line.split(":", 1)[1].strip().strip('"\'')
+            if not until or not owner:
+                return None   # 缺 until/owner → 不豁免（调用方会告警一次）
+            has_date = any(ch.isdigit() for ch in until[:4]) and len(until) >= 10
+            if not has_date:
+                say(f"gpu-window: 豁免文件 until={until!r} 无日期 → 忽略（CFO 令：必须带日期时刻）", True)
+                return None
+            try:
+                until_dt = datetime.datetime.fromisoformat(until.replace(" ", "T"))
+            except Exception:
+                return None
+            if now_dt > until_dt:
+                say(f"gpu-window: 豁免文件已过期（until={until}, owner={owner}）→ 忽略并告警", True)
+                alert("gpu-exempt-expired", "【豁免文件过期】gpu-idle-expected.yaml 未清理",
+                      f"until={until} owner={owner} 已过期；告警不再静默跳过。\n"
+                      "处置：确认卡是否真空转；如需豁免请重写带日期时刻的新文件。", True, ttl=6 * 3600)
+                return None
+            if (until_dt - now_dt).total_seconds() > 24 * 3600:
+                say(f"gpu-window: 豁免文件有效期 >24h（until={until}）→ 忽略", True)
+                return None
+            return f"计划性空闲（until {until}, owner {owner}）"
         except Exception:
             pass
     return None
@@ -189,9 +211,30 @@ def check_gpu_window(quiet):
             except Exception:
                 lock_owner = "?"
         last_busy = f"{last_busy_hm}" if (last_busy_hm := _last_busy_hm(vals)) else "n/a"
+
+        # 2026-12-14 CFO 令③：白天窗 GPU <20% 持续 20 分钟 → **自动派 backlog**（不只告警）
+        if avg < 20 and 9 <= now_dt.hour < 20:
+            try:
+                cand = _pick_backlog()
+                dp = os.path.join(STATE, "gpu-dispatch.json")
+                payload = {"at": now_dt.isoformat(timespec="seconds"), "avg": round(avg, 1),
+                           "candidates": cand, "note": "heartbeat 自动派单：白天窗空转 ≥20 分钟"}
+                json.dump(payload, open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                if cand:
+                    alert("gpu-dispatch", "【空转派单】白天窗 GPU 空转 → 请执行方接 backlog",
+                          f"近 30 分钟均值 {avg:.0f}%（<20%）｜候选：{', '.join(cand[:3])}\n"
+                          "执行方：按 state/gpu-dispatch.json 取一条上卡（spec/素材须已就绪）；"
+                          "若不可用请回一条原因。\n"
+                          "规则：D-20261214（CFO 23:02）——空转不许只告警，必须派得出手。",
+                          quiet, ttl=1800)
+                else:
+                    say("gpu-dispatch: 无 backlog 候选（需补 ≥3 条可渲任务）", quiet)
+            except Exception as e:
+                say(f"gpu-dispatch FAIL {str(e)[:80]}", quiet)
+
         alert("gpu-window-idle", "白天窗口 GPU 利用率低（带判据）",
-              f"近 30 分钟均值 {avg:.0f}%（目标 ≥80%）｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
-              f"若这是计划性停渲：写 state/gpu-idle-expected.yaml（until: HH:MM + reason）即可停止告警。\n"
+              f"近 30 分钟均值 {avg:.0f}%（口径：09–23 ≥40% / 全天 ≥30%，D-20261213-18b）｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
+              f"若这是计划性停渲：写 state/gpu-idle-expected.yaml（until: 必须带日期时刻 ISO + owner 必填，>24h 无效，D-20261214-42）才停止告警。\n"
               f"否则按 D-20261213-07：立刻喂 backlog（变体/超分/备用镜）。",
               quiet, ttl=1200)  # 20 分钟，不再 1 小时
     else:
@@ -203,6 +246,52 @@ def check_gpu_window(quiet):
         except Exception:
             pass
 
+def _pick_backlog():
+    """挑「可立刻上卡」的 backlog（2026-12-14 修：旧版 glob backlog-* 会把已完成成品当待跑任务）。
+
+    可上卡 = spec 存在 + 静帧齐（stills 或 G0 已签）+ 未在队列/未发布 + 不在已判死清单。
+    来源：state/backlog/README-*.md 里声明的 spec 路径；无声明则退化为扫描 content/*/*.json 中
+    带 demand 且未被队列引用、且输出目录存在 stills/ 的 spec。
+    """
+    import glob as _g
+    out = []
+    q_slugs = set()
+    for qp in _g.glob(os.path.join(ROOT, "content", "queue", "*.json")):
+        try:
+            for it in (json.load(open(qp, encoding="utf-8")).get("items") or []):
+                q_slugs.add(it.get("slug"))
+        except Exception:
+            pass
+    # 1) README 声明的 spec 路径
+    for md in _g.glob(os.path.join(ROOT, "state", "backlog", "README-*.md")):
+        try:
+            for m in re.finditer(r"(content/[\w\-/]+\.json)", open(md, encoding="utf-8").read()):
+                sp = os.path.join(ROOT, m.group(1))
+                if os.path.exists(sp):
+                    slug = os.path.splitext(os.path.basename(sp))[0]
+                    if slug in q_slugs or slug in out:
+                        continue
+                    od = os.path.join(ROOT, "content", "output", slug)
+                    if os.path.isdir(os.path.join(od, "stills")) or os.path.exists(os.path.join(od, "final.mp4")):
+                        out.append(slug)
+        except Exception:
+            pass
+    # 2) 兜底：扫 spec（有 demand、未进队列、stills 存在）
+    if not out:
+        for sp in _g.glob(os.path.join(ROOT, "content", "*", "*.json")):
+            try:
+                d = json.load(open(sp, encoding="utf-8"))
+            except Exception:
+                continue
+            slug = os.path.splitext(os.path.basename(sp))[0]
+            if slug in q_slugs or not d.get("demand"):
+                continue
+            od = os.path.join(ROOT, "content", "output", slug)
+            if os.path.isdir(os.path.join(od, "stills")) and not os.path.exists(os.path.join(od, "qc.json")):
+                out.append(slug)
+    return out[:3]
+
+
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
     if not os.path.exists(p):
@@ -213,9 +302,15 @@ def check_login(quiet):
             if f" {plat} " in line:
                 last[plat] = line
     bad = [p_ for p_, l in last.items() if "AUTH_FAIL" in l]
-    say(f"login: {len(last)} 平台有记录, 失效 {len(bad)}", quiet)
-    if bad:
-        alert("login-fail", f"平台登录失效：{','.join(bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
+    # D-20261214-43：计划内登录失效窗口（state/login-expected-down.yaml，到 until 自动失效）内不重复告警；
+    # 窗口内登录页已关、无码可扫，重复「需扫码」无意义且会整夜叫醒休假的鸣总。窗口外/缺字段/过期照旧告警。
+    quiet_bad, real_bad, notes = _split_login_expected(bad)
+    tail = f"（计划内窗口静默 {len(quiet_bad)}：{','.join(quiet_bad)}）" if quiet_bad else ""
+    say(f"login: {len(last)} 平台有记录, 失效 {len(bad)}{tail}", quiet)
+    for p_ in quiet_bad:
+        say(f"login: {p_} 处于计划内登录失效窗口 → 不告警（{notes.get(p_, '')}）", quiet)
+    if real_bad:
+        alert("login-fail", f"平台登录失效：{','.join(real_bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
 def check_publish_fail(quiet):
     """最近 2 小时有 failed 才告警；同 slug+平台之后已 success 的不算（自愈闭环）。

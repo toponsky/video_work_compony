@@ -17,6 +17,8 @@ import argparse, urllib.request, datetime, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "state", "platform-keepalive.log")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from login_expected import split_bad as _split_login_expected  # D-20261214-43 计划内登录失效窗口
 PROFILE = "Profile 2"
 
 PLATFORMS = {
@@ -160,10 +162,22 @@ def main():
         log(f"{now} KEEPALIVE_PUSH_FAIL {str(e)[:80]}")
 
     if need_scan:
-        body = "以下平台登录失效，需要扫码：" + "、".join(need_scan) + "\n" + json.dumps(results, ensure_ascii=False, indent=1)
-        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
-                        "--subject", "【视频翻拍公司】平台登录失效：" + "、".join(need_scan),
-                        "--body", body], timeout=120)
+        # D-20261214-43：计划内登录失效窗口（state/login-expected-down.yaml，到 until 自动失效）内只记日志、
+        # 发飞书；窗口内登录页已关/无码可扫，重复告警无意义。窗口外/缺字段/过期照旧告警。退出码仍为 2。
+        bad_keys = [r["platform"] for r in results if r["status"] == "AUTH_FAIL"]
+        quiet_keys, real_keys, notes = _split_login_expected(bad_keys)
+        for k in quiet_keys:
+            msg = f"QUIET_WINDOW 计划内登录失效窗口（{notes.get(k, '')}）→ 不告警：{PLATFORMS[k]['name']}"
+            log(f"{now} QUIET_WINDOW {k} {notes.get(k, '')}")
+            if not a.quiet:
+                print(msg)
+        if real_keys:
+            real_results = [r for r in results if r["platform"] in real_keys]
+            real_names = [PLATFORMS[k]["name"] for k in real_keys]
+            body = "以下平台登录失效，需要扫码：" + "、".join(real_names) + "\n" + json.dumps(real_results, ensure_ascii=False, indent=1)
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                            "--subject", "【视频翻拍公司】平台登录失效：" + "、".join(real_names),
+                            "--body", body], timeout=120)
         sys.exit(2)
     sys.exit(3 if err else 0)
 
