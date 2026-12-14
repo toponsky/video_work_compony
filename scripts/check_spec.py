@@ -123,6 +123,50 @@ def main():
             _DEMAND_ERR.append("demand.signal 为空：一句话说清这条片回应什么需求")
         if not _test and not _evi:
             _DEMAND_ERR.append("demand.evidence 为空且 test_only=false：无证据必须标 test_only=true（每周 ≤2 条）")
+    # 2026-12-14 CFO 裁：test_only 全公司滚动 7 天 ≤2 条（不是每线各 2）
+    if _test and not _DEMAND_ERR:
+        import datetime as _dt2, glob as _glob, re as _re, os as _os
+        def _day_of(sp):
+            base = _os.path.basename(sp)
+            m = _re.match(r"^(\d{8})-", base) or _re.search(r"(\d{8})", base)
+            if not m:
+                return None
+            try:
+                return _dt2.date(int(m.group(1)[:4]), int(m.group(1)[4:6]), int(m.group(1)[6:8]))
+            except Exception:
+                return None
+        _me = _day_of(spec_path)
+        if _me:
+            _others = []
+            for _sp in _glob.glob(_os.path.join(ROOT, "content", "*", "*.json")):
+                if _os.path.abspath(_sp) == _os.path.abspath(spec_path):
+                    continue
+                try:
+                    _d = json.load(open(_sp, encoding="utf-8"))
+                except Exception:
+                    continue
+                _dm2 = _d.get("demand") or {}
+                if not _dm2.get("test_only"):
+                    continue
+                # 注：已产的 test_only 同样**计入** 7 天窗口（它确实占用了当周额度）
+                # 只有「正在检查的这一条本身已产」才不回溯判 FAIL（见下方 _mydone）
+                # 追溯标注（已产未发的历史片）不占本周额度（主管 2026-12-13 裁定）
+                if _dm2.get("retroactive") or "追溯标注" in str(_dm2.get("evidence") or "") or "追溯标注" in str(_dm2.get("signal") or ""):
+                    continue
+                _dd = _day_of(_sp)
+                if _dd and abs((_me - _dd).days) <= 6:
+                    _others.append((_dd.isoformat(), _os.path.basename(_sp)))
+            _myslug = _os.path.splitext(_os.path.basename(spec_path))[0]
+            _mydone = _os.path.exists(_os.path.join(ROOT, "content", "output", _myslug, "qc.json"))
+            if _mydone:
+                print("NOTE test_only 周限：本条已产（qc.json 存在），不按新规回溯判 FAIL")
+            elif len(_others) >= 2:
+                print("TESTONLY_WEEKLY_CAP 全公司滚动 7 天 test_only 已满 2 条：")
+                for _d, _n in sorted(_others):
+                    print(f"  - {_d} {_n}")
+                print("  → 本条 test_only 需补真实证据，或报 CFO 特批（CFO 2026-12-14 11:02 裁）")
+                sys.exit(88)
+
     if _DEMAND_ERR:
         print("DEMAND_FAIL " + spec_path.split("/")[-1])
         for e in _DEMAND_ERR:
