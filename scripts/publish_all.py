@@ -20,7 +20,7 @@ CFO 2026-12-12 12:08 令：假期里没有「12:35 手动补」这种动作，�
   6. 全过程写 logs/publish-all-<day>-slot<N>.log
 退出码：0 全成功 / 3 部分失败 / 4 前置校验不通过 / 5 队列里没有该 slot
 """
-import argparse
+import argparse, glob
 import datetime
 import time
 import json
@@ -77,6 +77,33 @@ def gate(item):
         return False, "QC_UNSIGNED（人眼六项未签）"
     if os.path.getmtime(qc) < os.path.getmtime(video):
         return False, "QC_STALE（qc.json 比成片旧）"
+    # 2026-12-14 产品部要求：evidence=查不到 且不是 test_only 的条目不许发
+    ok_ev, why_ev = evidence_gate(item)
+    if not ok_ev:
+        return False, why_ev
+    return True, "OK"
+
+
+def evidence_gate(item):
+    """evidence 为「查不到」时，只有 test_only=true 才允许发布（需求先证后产）。"""
+    slug = item.get("slug") or ""
+    day = item.get("_day") or ""
+    cands = []
+    if day:
+        cands.append(os.path.join(ROOT, "content", day, f"{slug}.json"))
+    cands += glob.glob(os.path.join(ROOT, "content", "day*", f"{slug}.json"))
+    cands += glob.glob(os.path.join(ROOT, "content", "*", f"{slug}.json"))
+    for c in cands:
+        if not os.path.exists(c):
+            continue
+        try:
+            d = json.load(open(c, encoding="utf-8"))
+        except Exception:
+            continue
+        ev = str(d.get("evidence") or "")
+        if ev.strip().startswith("查不到") and d.get("test_only") is not True:
+            return False, f"EVIDENCE_MISSING（{os.path.basename(c)} evidence=查不到 且 test_only≠true）"
+        return True, "OK"
     return True, "OK"
 
 
@@ -212,6 +239,8 @@ def main():
         log(logf, f"QUEUE_MISSING {queue_path}")
         return 5
     _, item = load_item(queue_path, a.slot)
+    if item is not None:
+        item["_day"] = day   # evidence_gate 用得到
     if not item:
         log(logf, f"SLOT_NOT_FOUND slot={a.slot} queue={queue_path}")
         return 5
