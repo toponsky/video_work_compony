@@ -3334,3 +3334,14 @@ python3 scripts/publish_all.py --slot N
   4. **引用前回查原文**：二手转述（如电话会纪要）未经原文核实不许写进任何产出
 - 工具边界：`x_search`（grok-cli）仍不可用（登录墙），ego 是人工级替代——能搜能读、不能批量
 - 交付：R&D 出 `research/rd/x-radar/README.md` 一页 SOP（关键词清单/频次/落盘格式/禁用事项）
+
+## D-20261214-01 · 心跳「队列缺成片文件」误报治理：pending_production 在建队夜窗口内不告警
+- 时间：2026-12-14 00:13（脚本生成）
+- 类型：运维 / 告警（心跳误报治理）
+- 现象：2026-12-14 00:08 心跳发 urgent「队列有条目缺成片文件」——`20261213-c20-quitsmoke`、`20261214-dance-rabbit-mei-v13`。
+- 根因：12-14 队列 22:30 建队时按闸门把当晚 23:30–02:30 才生产的条目标 `status=pending / gate=pending_production`，文件本来就不存在；`heartbeat.check_queue` 旧判据把「pending + 无文件」一律当缺片 → 生产刚起渲就误报，且同 key 1h 去重后 01:08 会再报一次。
+- 实测（00:08–00:13，非故障）：grease 00:01:29 已出片；c20 t01/t02 00:01/00:06 已渲完；v13 00:11 起渲 340 帧（tela 锁 pid=55567）；均早于生产单窗口（c20 00:30–01:20 / v13 01:20–02:00）。
+- 修法（`scripts/heartbeat.py`）：新增 `_in_production_window`（22:30 建队 → 次日 03:00 收尾）+ `_queue_missing_split`。`gate=pending_production` 且在生产夜窗口内 → 只记「生产中 N 条（不告警）」；`ready` 却缺文件、或 03:00 收尾后仍缺 → 照旧 urgent。发布前另有 08:15/12:15/17:45 precheck 兜底（exit 7），不会静默空发。
+- 验证：① 单测（伪造队列 4 时点）00:12/23:40 只报真正缺的 ready 条目、pending_production 归「生产中」；03:05/12:00 两条 pending 转为真异常。② 实跑 00:12:53 `python3 scripts/heartbeat.py`：`queue: 4 条 / 已发 0 / 待发 4 / 缺文件 0 / 生产中 2（生产夜窗口内，不告警）`，ALERT 0 条，exit 0。
+- 影响：今晚 01:08 第二次误报不会再来；不改 03:00 后的真异常告警，不改发布闸门。
+- 同源：D-20261213-17（gpu-window 误报治理）、D-20261213-40（心跳让路发布窗口）——同一原则：先判「该不该有」，再判「有没有」。

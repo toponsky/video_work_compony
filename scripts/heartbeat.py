@@ -60,6 +60,37 @@ def check_gpu(quiet):
     say("GPU idle（无渲染进程）", quiet)
     return True
 
+# ── 2026-12-14 00:08 误报治理：建队班 22:30 写队列时，把当晚 23:30–02:30 才出片的条目写成
+# status=pending / gate=pending_production，文件本来就不存在。旧判据把「pending + 无文件」
+# 一律当「缺成片文件」，于是 12-14 队列 00:00 落盘、生产刚起渲就发 urgent，把休假的 Owner
+# 半夜叫醒（01:08 还会再报一次）。按公司「两段判据」改：先看该不该有（pending_production
+# 且在生产夜窗口内 → 不该有），再看有没有；只有「ready 却缺」或「过了 03:00 收尾仍未出片」
+# 才是真异常。发布前另有 08:15/12:15/17:45 precheck 兜底，不会静默空发。
+PRODUCTION_WINDOW_START = "22:30"   # 22:30 建队 → 23:30 起渲
+PRODUCTION_DEADLINE = "03:00"       # 02:30 收尾，03:00 后仍缺 = 真异常
+
+
+def _in_production_window(now):
+    """22:30（建队）→ 次日 03:00（收尾）之间，pending_production 条目缺文件属正常态。"""
+    hm = now.strftime("%H:%M")
+    return hm >= PRODUCTION_WINDOW_START or hm < PRODUCTION_DEADLINE
+
+
+def _queue_missing_split(items, now):
+    """把「待发但缺文件」的条目分成 (真异常, 生产窗口内正常)。"""
+    real, in_prod = [], []
+    for it in items:
+        if it.get("status") not in ("ready", "pending"):
+            continue
+        if os.path.exists(os.path.join(ROOT, it.get("file") or "")):
+            continue
+        if it.get("gate") == "pending_production" and _in_production_window(now):
+            in_prod.append(it.get("slug"))
+        else:
+            real.append(it.get("slug"))
+    return real, in_prod
+
+
 def check_queue(quiet):
     today = datetime.date.today().isoformat()
     p = os.path.join(ROOT, "content", "queue", f"{today}.json")
@@ -68,13 +99,13 @@ def check_queue(quiet):
         return
     q = json.load(open(p, encoding="utf-8"))
     items = q.get("items") or []
-    miss = [i.get("slug") for i in items if i.get("status") in ("ready", "pending")
-            and not os.path.exists(os.path.join(ROOT, i.get("file") or ""))]
+    real_miss, in_prod = _queue_missing_split(items, datetime.datetime.now())
     pub = [i for i in items if i.get("status") == "published"]
     wait = [i for i in items if i.get("status") in ("ready", "pending")]
-    say(f"queue: {len(items)} 条 / 已发 {len(pub)} / 待发 {len(wait)} / 缺文件 {len(miss)}", quiet)
-    if miss:
-        alert("queue-missing-file", "队列有条目缺成片文件", f"缺文件：{', '.join(miss)}", quiet)
+    tail = f" / 生产中 {len(in_prod)}（生产夜窗口内，不告警）" if in_prod else ""
+    say(f"queue: {len(items)} 条 / 已发 {len(pub)} / 待发 {len(wait)} / 缺文件 {len(real_miss)}{tail}", quiet)
+    if real_miss:
+        alert("queue-missing-file", "队列有条目缺成片文件", f"缺文件：{', '.join(real_miss)}", quiet)
 
 def check_pool(quiet):
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "buffer_scan.py")],
