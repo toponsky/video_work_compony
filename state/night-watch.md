@@ -2133,3 +2133,25 @@ done: 入籍片 G5+slot1 ready（queue 5/5, precheck 5/0）、卡 rnd_resume 04:
 open: 07:00 sph 复检 / 08:15 precheck / 08:30+12:30+18:00 三批发布（发布班）；DELIVERY.md 日期更正（新闻组）；例会 9 项
 next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降级+飞书；07:45 例会过待办
 ```
+
+---
+
+## 2026-12-14 04:10 · 第九次夜巡（谷值时段巡检：收工核验 + 交接风险）
+
+### 现场（04:08–04:12 实测）
+- **12-14 五条全 ready**（我逐条核 `qc.json`）：slot1 入籍 explainer **58.083s**（G5 新闻组 04:07:02 / qc 04:07:25 新于成片）/ slot2 `insight-grease` 15.54s（G5 00:01:24）/ slot3 `c20-quitsmoke` 16.33s（G5 01:03:33）/ slot4 `c18-rain` 16.33s（G5 12-13 10:41，池内 0 生产）/ slot5 `dance-v13` 14.38s（G5 00:52:16）；**`--precheck` = 5 可发 / 0 坏**（04:11 实跑）。
+- **GPU**：`run0/pend0`、`gpu_gate held:false`、无 tela/strict_qc/realesrgan 进程；卡链 `dev_takeover 23:30:41 → dev_release 01:06:23 → rnd_resume 04:07:54`（入籍片 DH+装配+QC 04:07 交付后交回 R&D）。
+- **池**：`buffer_scan` = **11 正选 + 1 备 / 目标 8** → `stop_condition ①` 成立；生产班 01:06 已收工、不硬凑（`D-20261213-07`）。
+- **近 4h 产出**：入籍 final 04:07 / c20 final 00:55 / v13 00:48；夜间最后一条渲 = v13 00:24。
+
+### 判断
+按 `production.yaml` night 段：池 ≥ 目标、卡已交回 R&D、队列 5/5 ready → **收工成立，不开新条**（无授权新题、卡非我方）。本班只做交接核验。
+
+### 发现（3 条，供 05:40 例会 / 发布班）
+1. **07:00 复检任务 prompt 的期望值过时**（`schedule-47a5f171`，03:15 建）：写「应为 4 可发 / 0 坏」「slot1 空、slot1_note 应在」——实际入籍片 04:07 已过 G5、slot1 ready、**precheck 5/0**；请主管按实测判，别按旧 prompt 报「异常」。
+2. **queue slot1 `slug` 与目录不一致**：slug=`20261214-news-naturalisation-timeline`、文件在 `content/output/20261214-news-naturalisation/`；precheck/发布闸按 `file` 路径解析（现 5/0 通过），但台账/成片页按 slug 归位会错位 → 建议发布班或开发部统一（不阻塞发布）。
+3. **05:40 例会任务标题与正文时间不一致**（标题「05:40 谷值时段」、正文仍写「现在是 07:45」）→ 主持按实际时间，别拿 07:45 当 now。
+
+### 预计 / 交接
+- 06:30 前新增 **0 条**（收工）；发布链在册：07:00 sph 复检 + 12-13 缺 sph 补发、08:00 preflight、08:05 成片页、08:30 `[1,2]`、12:30 `[3]`、18:00 `[4,5]`。
+- **不需叫醒 鸣总**；04:40 keepalive 待跑（03:40 三平台 OK）；DELIVERY.md 日期笔误已改（现为 12-14 08:30 slot1）✓。
