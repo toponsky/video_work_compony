@@ -3991,3 +3991,36 @@ python3 scripts/publish_all.py --slot N
   - 钩子：前 3 秒「你家一年烧多少气？中位数 7,438 度，十年最低。」
 - 账目提醒（开发部实算）：12-15 滚动 7 天窗口 test_only 已计入 3 条（12-11 news-saving / 12-14 grease / 12-15 whiteshoes 特批）> 周限 2
   → **本周内不再新增 test_only，除 CFO 特批；22:30 建队列时再核一次**
+
+## D-20261214-35 · heartbeat 加 ComfyUI 存活探测（连续2次不可达→飞书，1h 去重）+ 首次触发（2026-12-14 20:17）
+- **背景**：12-14 20:13 发现 `192.168.178.104:8188` 返回 000（ping 通、卡空）→ 新闻 12-15 slot1 数字人/VoxCPM 无法渲染；**此前无服务存活巡检**
+- **落地**：`scripts/heartbeat.py` `check_comfy()` — 每 15 分钟探 `/queue`；**连续 2 次失败 → alert（key=`comfy-down`，ttl 1h 去重）**；状态记 `state/comfy-liveness.json`
+- **实测**：写入后立即第 2 次失败 → alert 触发，dedup 键已落
+- **「为什么之前没有」**：不是因为没坏过，是**数字人以往都在白天做，坏了有人看见**；今晚是第一个依赖 ComfyUI 的夜班
+- **CFO 批 20:19**：探测频次 15 分钟、连续 2 次告警、带去重
+
+## D-20261214-36 · ComfyUI 故障根因=控制台窗口被关；WMI 拉起；运维手册落盘（2026-12-14 20:23）
+- **根因**：`comfy_restart_out.log` 尾部 `forrtl: error (200): program aborting due to window-CLOSE event` → **控制台窗口被关（约 11:30）**，进程 abort；非崩溃、非 kill
+- **盲区**：从 11:30 到 20:13 **9 小时无人发现**（此前心跳无 8188 探测）
+- **拉起**：❌ Start-Process（随 SSH 会话回收）；✅ **Invoke-WmiMethod Win32_Process Create**（Services 会话）→ PID 3724 常驻，8188=200，VoxCPM2 已加载
+- **取消 B**：21:15 的 tela 兜底裁定不执行，**走原链路 VoxCPM**（已令跑 8 句）
+- **落盘**：`infra/COMFYUI-RUNBOOK.md`（根因/唯一拉起姿势/三条纪律/依赖清单/处置记录）
+- **纪律**：① 不关控制台窗口（或改服务常驻）② 拉起只用 WMI/schtasks ③ 8188 进心跳 ④ **恢复判定 = /queue 有 run/pend + 能跑通一次小编码**
+
+## D-20261214-37 · 新闻用气片被 vo_qc 拦（LUFS −15.43，超 −15.5 上限 0.07）→ 重混+重签，不许放行（2026-12-14 21:19）
+- **实测**：`content/output/20261215-news-gas/final.mp4` 52.833s / fails=[] / 新闻组 21:16:00 / sources.md 2,191B ✓
+- **闸拦**：`gate_align --slug 20261215-news-gas` → `VO_QC_FAIL LUFS_OUT -15.43`（目标 −16.0±0.5 → 上限 −15.5）
+- **处置**：单次 loudnorm 到 −16.0（画面/字幕/时间轴不动）→ 重跑 strict_qc（不重渲）→ **新闻组重签 G5**（qc 必须新于 final，否则 QC_STALE）
+- **时间**：21:45 前给 `gate_align 0 FAIL`；否则 slot1 记「未达成」不硬塞
+- **今天这次是 vo_qc 进闸后第一次实际拦截**——差 0.07 LUFS 也照拦，验证「要么达标要么不过」
+
+## D-20261214-38 · 平台-中台条数对账改「同窗口逐条」（修 SPH_GAP 误报）；实测 4 例（2026-12-14 21:49）
+- 类型：运维 / 告警口径（修 SPH_GAP 误报）
+- 事实：12-14 05:10 告警「平台 28 / 中台 64 / 差 -36」= **口径错**——平台侧是近 7 天 post_list，中台侧是全量 published（11-25 起）。同窗口逐条：**平台 28 = 中台 25 + 平台重复 3，中台漏 0**（state/audit/2026-12-14-sph-gap-36.md；重复 = 水壶 08:34:53 / c17 23:08:56 / v10 23:10:06）。
+- 修法：新增 `scripts/sph_gap_check.py`；`collect_retry.py` 的 SPH_GAP 段改调它。
+  1) 两侧同窗口（--days 的 start..end，首尾日按 published_at 裁边）；中台取 published/published_partial 且 platforms 含 sph。
+  2) 匹配 export_id↔video_id 优先；兜底 标题归一（前 10 字）+ 同日或 6h 内最近（因中台 video_id 已有脏值/空值）。
+  3) 分三类：DUP（平台重复，保留较早/中台登记条）、MISSING（中台有平台无）、UNKNOWN（平台多出且非重复）。仅命中三类或平台快照≥50（post_list 单页上限，可能截断）才告警；对账脚本自身失败也告警（「未核」）。
+- 实测（21:50）：① 05:10 快照 → 平台 28/中台 25、DUP 3、漏 0，exit 2；② 21:44 现况 → 平台 31/中台 28、DUP 3、漏 0，exit 2；③ 去掉 3 条重复 → 28/28 OK，exit 0；④ 再少 1 条 → MISSING 1，exit 2。旧文案「差 -36」不再出现。
+- 附带发现（未改，交 IT/开发部）：中台 video_id 混三套 ID——12-14 四条为 None、水壶被写成 dy-ae792b4b9a、12-14 grease 为 export id、publish_sph_api 写十进制 objectId；sync_company 会按时间跨平台选行并覆盖 video_id（水壶 views 被写成 2）。对账已不依赖 video_id 单一路径；指标同步需另修。
+- 未动：不下架任何内容（3 条重复仍按 D-20261214-20 C 案、待鸣总人工）；不动 audit_backend_count.py / dup_scan.py。改动：scripts/collect_retry.py（改）+ scripts/sph_gap_check.py（新）。

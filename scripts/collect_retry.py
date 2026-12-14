@@ -52,21 +52,27 @@ def main():
                         [sys.executable, os.path.join(ROOT,"scripts","sync_company.py")],
                         [sys.executable, os.path.join(ROOT,"scripts","daily_cost.py")]):
                 r2,o2=run(cmd); print(o2[-200:], flush=True)
-            # 2026-12-14 新增：平台条数 vs 中台条数 对账（只告警，不改数）
-            # 背景：12-13 视频号重复发 2 条、中台只登 1 条 —— 报表看起来正常，最危险
+            # 2026-12-14 复查修正：平台条数 vs 中台条数 对账（只告警，不改数）
+            # 旧版拿「近 N 天平台条数」减「中台全量 published」，每天必然差出窗口外老片
+            # （12-14 05:10「平台 28 / 中台 64 / 差 -36」即此，见 state/audit/2026-12-14-sph-gap-36.md）。
+            # 现改为同窗口逐条（scripts/sph_gap_check.py）：只在 重复发布 / 中台漏登 / 平台多出未登记 时告警。
             try:
-                import urllib.request as _u
-                _api = json.load(open("/tmp/sph_stats.json", encoding="utf-8")) if os.path.exists("/tmp/sph_stats.json") else {}
-                _plat = len((_api.get("items") or []))
-                _d = json.load(_u.urlopen("http://192.168.178.132:8080/api/company", timeout=15))
-                _mid = len([i for i in _d.get("items") or [] if i.get("status") == "published"])
-                if _plat and _mid and _plat != _mid:
-                    _msg = f"平台条数 {_plat} / 中台条数 {_mid} / 差 {_plat - _mid} 条（近 {a.days} 天窗口）"
-                    print(f"SPH_GAP {_msg}", flush=True)
+                _gap = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sph_gap_check.py"),
+                                       "--stats", "/tmp/sph_stats.json"],
+                                      capture_output=True, text=True, timeout=180)
+                _gout = ((_gap.stdout or "") + (_gap.stderr or "")).strip()
+                print(_gout[-1200:], flush=True)
+                if _gap.returncode == 2:
                     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                                     "--level", "normal", "--title", "视频号与中台条数不一致",
-                                    "--body", _msg + "\n可能原因：重复发布（后台多 1 条）或采集漏登（中台少 1 条）。\n"
-                                              "查：python3 scripts/sph_stats_api.py --days 3；对账 scripts/verify_platforms.py"],
+                                    "--body", _gout + "\n\n说明：两侧已按同一窗口逐条对账。DUP=平台重复发布（中台无登记）；"
+                                              "MISSING=中台有、平台无（真漏登/被删）；UNKNOWN=平台多出且非重复（先确认是否本账号内容）。\n"
+                                              "明细可重跑：python3 scripts/sph_gap_check.py --stats /tmp/sph_stats.json"],
+                                   capture_output=True, text=True, timeout=120)
+                elif _gap.returncode != 0:
+                    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                                    "--level", "normal", "--title", "视频号与中台条数对账失败（未核）",
+                                    "--body", _gout[-1000:] + "\n对账脚本没跑通 = 今天条数口径「未核」，不等于一致。"],
                                    capture_output=True, text=True, timeout=120)
             except Exception as e:
                 print(f"SPH_GAP_CHECK_FAIL {str(e)[:80]}", flush=True)
