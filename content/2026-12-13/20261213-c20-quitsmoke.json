@@ -19,7 +19,7 @@
   "prop_visible_at_s": 3.6,
   "reveal": "他从另一个口袋又掏出一包递过去"
  },
- "note": "他嘴上说戒了，手里却掏出第二包，直接打脸。｜2026-12-13 20:20 搞笑组重写两镜台词与锚（pro 原稿无 <d> 锚、且是连写无说话人）；烟第 3.6s 被搜出即进画，两包都可见；末句「这次真戒了」后无台词。｜20:34 末句加一字为「这次我真戒了」（6 字，过 reveal_line ≥6 字闸）；标题仍《这次真戒了》。",
+ "note": "他嘴上说戒了，手里却掏出第二包，直接打脸。｜2026-12-13 20:20 搞笑组重写两镜台词与锚（pro 原稿无 <d> 锚、且是连写无说话人）；烟第 3.6s 被搜出即进画，两包都可见；末句「这次真戒了」后无台词。｜20:34 末句加一字为「这次我真戒了」（6 字，过 reveal_line ≥6 字闸）；标题仍《这次真戒了》。｜2026-12-14 00:49 按成片实测改 punch：punchline_at 13.2→14.16、freeze_start 15.10→15.45、laugh.at→15.50（whisper 实测末句 14.16–15.36）。台词/画面/结构未动，只重装。",
  "shots": [
   {
    "dur": 8.0,
@@ -59,12 +59,12 @@
  "punch": {
   "bgm_tags": "comedy, quirky, fast, funny, slapstick, sitcom, sneaky, upbeat",
   "bgm_stop": true,
-  "punchline_at": 13.2,
+  "punchline_at": 14.16,
   "punchline_text": "这次我真戒了",
-  "freeze_start": 15.1,
+  "freeze_start": 15.45,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 15.15,
+   "at": 15.5,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,

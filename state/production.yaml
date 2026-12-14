@@ -65,6 +65,8 @@ night:
   fallback_required: 3
   fallback_source: demands/<日期>-tonight.md 的「备选题」段（20:00 生产单必写 3 条）
   escalate_if_stuck_min: 45
+  gpu_serial_rule: 同一时刻只跑一个 GPU 任务（渲 / 装配超分 / 超分变体）；装配与超分优先于下一条渲；排程按「渲 A → 装 A（含超分、机检）→ 渲 B → 装 B」；纯 CPU（ffmpeg/whisper）可并行，但 QC 单实例、CPU 紧时 nice -n 19
+  gpu_serial_note: 值班经理 2026-12-14 00:28 现场定、07:45 例会追认；起因 c20 装配等锁 12.5 分钟、GPU 空 00:24–00:46
   order_rule: 按「最早上线时间」排，不按组排：生活真相→跳舞→搞笑→MV；同一档两条（生活真相+跳舞）先做完
   min_deliverable: 09:00 两条（生活真相+跳舞）必须先出；12:30 搞笑次之；18:00 MV 最后
 backlog_priority:

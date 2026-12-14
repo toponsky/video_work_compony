@@ -89,10 +89,10 @@
    "file": "content/output/20261213-c20-quitsmoke/final.mp4",
    "title": "这次真戒了",
    "desc": "他嘴上说戒烟，手里却掏出第二包，直接打脸。本视频由 AI 生成。#搞笑 #反转 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "搞笑",
-   "gate": "pending_production",
+   "gate": "ready",
    "spec": "content/2026-12-13/20261213-c20-quitsmoke.json",
    "qc": "content/output/20261213-c20-quitsmoke/qc.json",
    "produce": "今晚 00:30–01:20 渲 2 镜（8.0+7.1）+ punch 装配；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-13-搞笑组-20261213-c20-quitsmoke.md（6 图额度用满 / G0 自签 20:11 / spec PASS 20:34 / SUBMITTED 20:11）。",
@@ -111,7 +111,9 @@
     "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项齐 / qc.json(19:51) 新于 final.mp4(19:36)；16.33s / 1080×1920 / motion 1.1≥1.0 / 峰值 −1.4dB / −15.92 LUFS / qc_assembly sha 一致；未发布过。",
     "note": "需求单 §四 B2：slot3 不过时顶上；若 slot4 出问题也可顶 slot4。"
    },
-   "note": "12-14 12:30 slot3。依据 CFO 20:00 生产单 §三 #3：D7 新片《这次真戒了》，2 镜长镜 8.0+7.1（切法不动），「只改一处」= 题材换成戒烟打脸 + 末镜可见新状态（第二包递出）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。spec 落在 content/2026-12-13/（今晚按 12-13 编号生产、去向 12-14）。"
+   "note": "12-14 12:30 slot3。依据 CFO 20:00 生产单 §三 #3：D7 新片《这次真戒了》，2 镜长镜 8.0+7.1（切法不动），「只改一处」= 题材换成戒烟打脸 + 末镜可见新状态（第二包递出）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。spec 落在 content/2026-12-13/（今晚按 12-13 编号生产、去向 12-14）。 【12-13 夜班 01:05 回填】G4 fails=[] + G5 搞笑组 01:03:33 六项；第 1 次判 B 原因=punch 时点错位（BGM 早断 1.16s、0.26s 压尾），只重装配未重渲；两处遗留写进收工报告：① tela_assemble 未实现 bgm_stop（硬断靠手工 ffmpeg atrim）② 响度两步法致 −15.65→−18.51。按值班经理 23:40 令「只补条目不重写」仅改本条。",
+   "qcheck": "四查全过：qc.json 2026-12-14T01:03（G5 搞笑组 01:03:33 六项齐）/ fails=[]（第 2 版装配层返工，未重渲）/ qc 新于 final / 实测 sha256 27f08bbe3725…（qc_assembly 已写）｜16.333s / 1080×1920 / motion 1.2 / ASR 0.810·0.821 / peak −3.2dB / −18.51 LUFS（≥−20 合规，比目标 −15 低 3dB，压峰代价）｜punch 四项组实测：BGM 硬断 14.16s（−77.5dB，落差≈54dB）/ 定格 15.45s（PSNR 65.98）/ 笑声 15.50s（−21.4dB）/ 末句 15.36→冻结 15.45 间隔 0.09s｜烟 3.9s 进画、两包同框、E4 无切点｜未发布过。",
+   "produce_done": "2026-12-14T01:03:33 · 执行会话 dc0f1373：渲 2 镜（23:56–00:06）+ ACE-Step BGM（00:06）+ 装配 v1（00:34）→ 搞笑组 00:48 判 B（punch 早断 1.16s）→ 装配 v2（00:55，punch 三数 13.2→14.16 / 15.10→15.45 / 15.15→15.50，压峰 −0.5→−3.2）→ strict_qc 00:58 fails=[] → 搞笑组 G5 01:03:33；协调员四查回填。c20 共 2 次返工（上限 3）。"
   },
   {
    "slot": 4,
@@ -144,10 +146,10 @@
    "file": "content/output/20261214-dance-rabbit-mei-v13/final.mp4",
    "title": "我一蹦就够妖娆吧",
    "desc": "夜广场烟花下，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "跳舞",
-   "gate": "pending_production",
+   "gate": "ready",
    "spec": "content/2026-12-14/20261214-dance-rabbit-mei-v13.json",
    "qc": "content/output/20261214-dance-rabbit-mei-v13/qc.json",
    "produce": "今晚 01:20–02:00 渲 1 镜 340 帧（14s）+ RealESRGAN 超分 + 补参考片原声；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-13-跳舞组-20261214-dance-v13.md（G0 已签 20:07 / SUBMITTED 20:08）。",
@@ -166,7 +168,9 @@
     "qcheck": "四查全过：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-13T10:30:18 六项齐 / qc.json(10:30) 新于 final.mp4(10:24)；14.38s / 1080×1920 / motion 8.2≥4.0 / 峰值 −5.2dB / −14.14 LUFS / qc_assembly sha 一致；未发布过。",
     "note": "需求单 §四 B3：v13 不过时顶上；再备 v11 / b3（同日跳舞只留 1 条）。"
    },
-   "note": "12-14 18:00 slot5。依据 CFO 20:00 生产单 §三 #5（v13：慢摇两拍→突然下蹲弹起指镜头，慢-快对比钩子 + 8 字胯/双臂画圈/单脚两周转/深波浪/小跳/半转身）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。"
+   "note": "12-14 18:00 slot5。依据 CFO 20:00 生产单 §三 #5（v13：慢摇两拍→突然下蹲弹起指镜头，慢-快对比钩子 + 8 字胯/双臂画圈/单脚两周转/深波浪/小跳/半转身）。**本条目是今晚生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。 【12-13 夜班 00:54 回填】G4 fails=[] + G5 跳舞组 00:52:16 六项；345 帧口径已注明（未改 spec 凑数）；按值班经理 23:40 令「只补条目不重写」仅改本条。",
+   "qcheck": "四查全过：qc.json 2026-12-14T00:52（G5 跳舞组 00:52:16 六项齐，含 345 帧口径说明）/ fails=[] / qc 新于 final / 实测 sha256 771012bf6384…（本单无 qc_assembly 块：dance 单镜装配，QC 单跑）｜14.375s / 1080×1920 / 345 帧（要求 340，tela 实出多 5 帧，未改 spec；+0.375 在 ±0.6 内）/ motion 7.9（≥4.0）/ peak −5.2dB / −14.14 LUFS / 有音轨（参考音兜底）/ 耳顶全程不裁 / 画幅 55–60% / 文案 0–5.0s 零压 / 未发布过。",
+   "produce_done": "2026-12-14T00:52:16 · 执行会话 dc0f1373 渲 340 帧（00:11:48–00:24:37，实出 345 帧/14.375s）+ 超分装配补参考音（00:46–00:48 final）+ strict_qc（00:48）；跳舞组 G5 00:52:16 六项；协调员四查回填。"
   }
  ],
  "fallback_pool": {
@@ -361,5 +365,6 @@
   },
   "empty": "PRECHECK_EMPTY slot1,slot2,slot3（slot1 设计空档；slot2/3 成片未生成）",
   "note": "precheck 只读、不改队列；exit 7 不代表建队列失败。发布前必须重跑，届时 4 条应全部 OK（或按 backup 顶）。"
- }
+ },
+ "slot1_note": "入籍 explainer《入籍 5 改 8：什么时候算、你在不在里面》未过 G5，**slot1 空**：when 段数字人两次失败（v1 签字手+幻觉中文；v2 站立记者/场景跳），按「单条连续 2 次 FAIL → 停手」不试 v3。内容侧 spec/图表/字幕/源俱全（check_spec PASS），**非内容问题**；**顺延 12-15**；事实截止 2026-12-09 不改口径；不拿旧闻顶位。记录：state/render-orders/2026-12-14-新闻组-20261214-news-naturalisation-timeline-P0.md"
 }
