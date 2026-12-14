@@ -140,7 +140,7 @@ def sph_api_publish(item, day, queue_path, logf, dry=False):
     2026-12-14 slot1 事故：publish_all 原先只走 ego 浏览器（sph_publish.js），
     页面被重置成 chrome://new-tab-page、连试 3 次全挂；几乎同一分钟
     publish_sph_api.py 一次就发成功（08:49:20 后台可见）。与 daily_publish
-    口径对齐：视频号 API 优先，浏览器只做兜底（D-20261214-11）。
+    口径对齐：视频号 API 优先，浏览器只做兜底（D-20261214-14；发布时误编号 11，与并发 P1 撞号，见 decisions.md 08:59 更正条）。
     """
     f = item.get("file") or ""
     src = f if os.path.isabs(f) else os.path.join(ROOT, f)

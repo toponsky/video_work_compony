@@ -3643,3 +3643,10 @@ python3 scripts/publish_all.py --slot N
   2. **B 处理后**（上面这条链）
   3. **C 换音源**：换 VoxCPM 参考音色 / 或换 IndexTTS-2.5 试同段
 - 判据：**「清爽」= 字头干净、齿音不刺、无嘶声、低中频不浑**；三版并排，鸣总选一个再做 60 秒
+
+## D-20261214-14 · 视频号重复条删除回填 +「publish_all API 优先」编号更正（原误编号 11）
+- 时间：2026-12-14 08:59（脚本生成）
+- **① 重复条已删（回填 incident / audit §4）**：2026-12-14T08:58Z 调后台同款接口 `POST /micro/content/cgi-bin/mmfinderassistant-bin/post/post_delete`，body `{"objectId":"export/UzFfBgAAxNaTQHsnZCL5kszT4DCaytY_xvrdvhaJ6seGzvffkA"}`（= 08:52:07 / 短标题带「、」那条）→ `errCode 0 "request successful"`；删后新开 space 拉 post_list：同片**只剩 1 条**（08:49:20 canonical，objectId `export/UzFfBgAAxMaTJGdHMy35kszT4DCaE28ohrRNwDEJG6WyrxHe_g`，58s），后台今日 2 条 = 中台 2 条 → **相等**
+- **② 工具**：新写 `scripts/sph_delete_post.py`——按 `createTime` 定位（不用手抄 id）+ 描述前缀校验 + **默认 dry-run**，`--yes` 才删，删前删后各拉一次 post_list 落审计；接口路径来自后台前端 bundle 的 `deletePost(e){data:{objectId:e}}`，不是猜的
+- **③ 证据**：`state/audit/2026-12-14-sph-duplicate.md` §4、`state/audit/2026-12-14-sph-duplicate-after.json`
+- **④ 编号更正**：本会话 08:53 写的「publish_all 视频号改 API 优先（>5MB 自动压 720p / API 成功落台账 / 浏览器兜底，commit e147288）」当时被 decide.sh 分配 **D-20261214-11**，与 08:57 并发 P1 决策撞号 → **该条正式编号 = D-20261214-14**；凡引用「publish_all 改 API 优先」以此为准（P1 三条硬规仍是 D-20261214-11）

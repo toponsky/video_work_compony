@@ -1,0 +1,42 @@
+{
+ "captured_at": "2026-12-14T08:58:59Z",
+ "operator": "lead (IM session-3591f33f)",
+ "action": "sph post_delete",
+ "target": {
+  "createTime": 1797238327,
+  "iso": "2026-12-14T08:52:07Z",
+  "objectId": "export/UzFfBgAAxNaTQHsnZCL5kszT4DCaytY_xvrdvhaJ6seGzvffkA",
+  "short": "入籍 5 改 8：什么时候算、你"
+ },
+ "result": {
+  "http": 201,
+  "errCode": 0,
+  "errMsg": "request successful",
+  "afterHasTarget": false,
+  "afterTop": [
+   {
+    "ct": 1797238160,
+    "short": "入籍5改8：什么时候算"
+   },
+   {
+    "ct": 1797237120,
+    "short": "油烟机油网，别等到滴油再洗"
+   },
+   {
+    "ct": 1797203406,
+    "short": "我一蹦就够妖娆吧"
+   }
+  ]
+ },
+ "kept_canonical": {
+  "createTime": 1797238160,
+  "iso": "2026-12-14T08:49:20Z",
+  "objectId": "export/UzFfBgAAxMaTJGdHMy35kszT4DCaE28ohrRNwDEJG6WyrxHe_g"
+ },
+ "post_check": {
+  "n_list": 20,
+  "today_hits": 1,
+  "same_desc_hits_all_dates": 2,
+  "note": "第二条同前缀是 2026-12-11T17:01:49Z 的旧片（爱尔兰入籍门槛拟上调），非今日重复"
+ }
+}

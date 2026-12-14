@@ -32,7 +32,7 @@
 ## 3. 处置与待办
 - [x] 三平台齐：douyin 08:47:49 / xhs 08:48:13 / sph 08:49:20（canonical）；中台 platforms=['sph','douyin','xhs']；`verify_platforms ALL_OK`；队列 slot1=published；ledger 无重复记录。
 - [x] 重复条识别：**删除对象 = object_id 15076327807991418882（08:52:07）**；保留 object_id 15076326407874613266（08:49:20）。
-- [ ] **删重复条**（告警会话 session-3591f33f 处置；脚本无 delete 接口）
+- [x] **删重复条**：2026-12-14T08:58Z 已删 object_id 15076327807991418882（08:52:07，`export/UzFfBgAAxNaTQHsn…`）→ `post_delete errCode 0`；保留 15076326407874613266（08:49:20）。复核：后台同片 1 条 = 中台 1 条。工具 `scripts/sph_delete_post.py`（新写，带 createTime/描述前缀/默认 dry-run 护栏），审计 `state/audit/2026-12-14-sph-duplicate.md` §4
 - [ ] 开发部：`publish_sph_api.py` 默认分片（补丁 `state/patches/2026-12-14-publish_sph_api-chunked.diff`）；`publish_platform.py` short_title 清洗（去 、/空格 等不可用字符）；`publish_all.detect_reason` 去掉 title 假阳性
 - [ ] 流程：`slots_locked_at`（值班经理 08:44 令）+ **补发单锁**（同一 slug+平台，发前查 ledger pending/success，发中写 `state/locks/publish-<slug>-<plat>.lock`）
 - [ ] 队列 note 标记重复条对象 id，防发布班二次处理
