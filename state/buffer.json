@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-14T03:08:45",
- "approved_total": 44,
- "buffer_items": 10,
+ "scanned_at": "2026-12-14T04:10:26",
+ "approved_total": 45,
+ "buffer_items": 11,
  "backup_items": 1,
  "items": [
   {
@@ -79,6 +79,16 @@
    "duration": 15.42,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T19:58:11",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261214-news-naturalisation",
+   "duration": 58.08,
+   "signed_by": "新闻组",
+   "signed_at": "2026-12-14T04:07:02",
    "published": false,
    "final": [
     "final.mp4"

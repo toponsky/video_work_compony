@@ -29,11 +29,10 @@
   "backup_or_ready_with_file": 1,
   "detail": "12-13 队列 4 条全部 published（slot2 kettle 08:34｜slot3 c16 12:31:04｜slot4 c17 18:01:08 + sph 22:03:20 补发｜slot5 v10 18:03:02 + sph 22:05:10 补发；D-20261213-19）→ 无未发的结转条目。递归扫描 status∈(backup/ready/pending) 且 file 存在：仅 1 条 = slot5.backup `20261210-dance-rabbit-mei-b3`（final 2026-12-10T03:44，14.38s）。四查：qc.json 存在 / fails=[] / human_checked 跳舞组 2026-12-10T03:45:46 六项 / qc(03:45) 新于 final(03:44)，另 motion 4.7≥4.0 —— **全过 → QC 硬拦 0 条**。但 12-14 不需接它：slot5 用今晚生产的 v13，备位按需求单 §四 B3 用 v12（motion 8.2 > b3 4.7）；b3 仍留 state/buffer.json 正选。"
  },
- "empty_slots": [
-  1
- ],
+ "empty_slots": [],
  "empty_slots_note": {
-  "1": "新闻空档：按 CFO 2026-12-13 20:00 生产单 §三 #1 / §八 定档「12-14 08:30 slot1 空，无合规当天题材就不凑、不顶旧闻（D-20261212-10 口径延续）；08:30 只发 slot2 一条」。12-14 是周一，policy lines.新闻.cadence=weekdays_only 允许发，本次空档属「无合规当天题材」而非周末结构空档。证据 state/empty-slots/20261214-news-empty.md（本班不重扫题材，只记录判定来源）。池内 news-naturalisation（12-09 事件）已超 24h，D-20261211-09 不许顶。"
+  "1": "新闻空档：按 CFO 2026-12-13 20:00 生产单 §三 #1 / §八 定档「12-14 08:30 slot1 空，无合规当天题材就不凑、不顶旧闻（D-20261212-10 口径延续）；08:30 只发 slot2 一条」。12-14 是周一，policy lines.新闻.cadence=weekdays_only 允许发，本次空档属「无合规当天题材」而非周末结构空档。证据 state/empty-slots/20261214-news-empty.md（本班不重扫题材，只记录判定来源）。池内 news-naturalisation（12-09 事件）已超 24h，D-20261211-09 不许顶。",
+  "1_filled": "2026-12-14T04:10 由夜班协调员回填：slot1 = 20261214-news-naturalisation-timeline（新闻组 G5 04:07:02 + strict_qc fails=[]），依据值班经理 00:33 裁定 / 01:05 P0；原「新闻空档」作废。"
  },
  "gate_state": {
   "signed_ready_now": 1,
@@ -51,6 +50,17 @@
   "**今夜 3 条生产任一条 G4/G5 FAIL**：按需求单 §四 备选顶（B1 wrapfilm→slot2 / B2 c19-deposit→slot3 或 slot4 / B3 v12→slot5），顶上也要过闸；备选尽则空档并报 CFO，**不许拿未签核片顶**。"
  ],
  "items": [
+  {
+   "slot": 1,
+   "slug": "20261214-news-naturalisation-timeline",
+   "file": "content/output/20261214-news-naturalisation/final.mp4",
+   "title": "入籍 5 改 8：什么时候算、你在不在里面",
+   "desc": "爱尔兰政府已批准发布《国籍与公民身份（修订）法案》草案：入籍居住要求拟从 5 年提高到 8 年，公民配偶拟从 3 年提高到 5 年。法案尚未生效，官方未公布生效日期。本视频由 AI 生成。",
+   "status": "ready",
+   "platform": "sph",
+   "profile": "Profile 2",
+   "note": "12-14 08:30 slot1｜58.083s / 1080×1920｜新闻组 G5 2026-12-14T04:07:02 六项｜explainer 类（不套 24h/72h，source_cutoff 2026-12-09 / review_due 2027-03-09）｜构成变更：when 12s 拆 s3a+s3b 重渲（连续 2 次幻觉后拆段解决）｜静音闸 PASS / 锚点 5/5 / HOOK ASR 含「八年」「排第几」"
+  },
   {
    "slot": 2,
    "slug": "20261214-insight-grease",
@@ -365,6 +375,5 @@
   },
   "empty": "PRECHECK_EMPTY slot1,slot2,slot3（slot1 设计空档；slot2/3 成片未生成）",
   "note": "precheck 只读、不改队列；exit 7 不代表建队列失败。发布前必须重跑，届时 4 条应全部 OK（或按 backup 顶）。"
- },
- "slot1_note": "入籍 explainer《入籍 5 改 8：什么时候算、你在不在里面》未过 G5，**slot1 空**：when 段数字人两次失败（v1 签字手+幻觉中文；v2 站立记者/场景跳），按「单条连续 2 次 FAIL → 停手」不试 v3。内容侧 spec/图表/字幕/源俱全（check_spec PASS），**非内容问题**；**顺延 12-15**；事实截止 2026-12-09 不改口径；不拿旧闻顶位。记录：state/render-orders/2026-12-14-新闻组-20261214-news-naturalisation-timeline-P0.md"
+ }
 }
