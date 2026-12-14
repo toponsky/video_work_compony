@@ -1,89 +1,35 @@
-# 补发单模板 · TEMPLATE-publish-order
+# 补发令模板（D-20261214-11 / -12）
 
-> 依据：`D-20261214-11`（值班经理 2026-12-14 08:57 令，12-14 slot1 视频号双发事故后立）。
-> 用途：**任何补发令**（08:30 批漏发、单平台失败重发、撤片重发）照本模板下令，避免"只说动作、没定 owner/前置检查"再次撞车。
-> 使用方式：复制本文件 → `state/render-orders/<YYYY-MM-DD>-publish-order-<slug>-<平台>.md` → 填全 7 项 → 发令。
+> 背景：2026-12-14 08:38 主管「立即补发」未写 owner、未要求查 ledger → 两会话并发 → 视频号重复 2 条。
+> **从今天起，补发令必须按本模板写；缺任一项，执行方有权拒绝并要求补齐。**
 
----
-
-## 0. 头部（必填）
-
-| 项 | 值 |
-|---|---|
-| 单号 | `<YYYY-MM-DD>-publish-order-<slug>-<平台>` |
-| 下令时间 | `<YYYY-MM-DDTHH:MM:SS>` |
-| 下令人 | `<值班经理 / CFO / 主管>` |
-| **唯一 owner** | `<会话名 + session id>` —— **一次补发只有一个执行者** |
-| 其它会话处置 | 收到同一补发令的其它会话**必须回「我不执行，由 X 执行」**并停手（不得"顺手也发一下"） |
-| 依据 | `<事故记录 / 队列 note / 发布闸报错>` |
-| 死线 | `<YYYY-MM-DDTHH:MM>`（超时未完成 → 回报 + 升值班） |
-
-## 1. 目标（必填）
-
-| 项 | 值 |
-|---|---|
-| day | `<YYYY-MM-DD>` |
-| slot | `<N>` |
-| slug | `<slug>` |
-| **平台** | `<sph / douyin / xhs / 多平台>`（写明"只发 X，不要碰 Y"） |
-| 文件 | `content/output/<slug>/final.mp4`（或实际路径） |
-| 标题 | `<发布用 title>` |
-| 描述 | `<发布用 desc>` |
-| 短标题（仅 sph） | `<≤16 字、无「、」等表单不支持字符；不填则自动取前 16 字，风险自负>` |
-
-## 2. 发前 ledger 检查（必填，写结果不写"已查"）
-
-```bash
-python3 - <<'EOF'
-import json
-d=json.load(open('state/publish-ledger.json')).get('items',{})
-for p in ['channels','douyin','xhs']:
-    k=f"{SLUG}|{DAY}|{p}"
-    print(k, '=>', d.get(k,{}).get('status','<无记录>'))
-EOF
-```
-
-- 结果：`<sph=无记录 / douyin=success 08:47:49 / xhs=success 08:48:13>`
-- 判定：`同平台已 success → 拒发（D-20261214-11 ②）；确需重发必须 --force + 写理由`
-- 中台当前 platforms：`<['sph','douyin','xhs'] 或 [...]>`
-- 唯一性锁：`state/locks/publish-<slug>-<plat>.lock` —— **发前写、发后删**；锁存在 → 停手报 owner
-
-## 3. 预期回填位置（必填）
-
-| 位置 | 内容 |
-|---|---|
-| `state/publish-ledger.json` | `<slug>|<day>|<platform>` = success + 时间戳 |
-| `state/publish-channels.log` | `<slug> <platform> success` + api/ui 标记 |
-| 中台 `/api/publish` + 条目 `platforms` | 平台列 +1、`verify_platforms` 该 day ALL_OK |
-| 队列 `content/queue/<day>.json` | slot `status=published` + `note` 补发时间戳 |
-| **预期 clipKey / object_id 回填位置** | `<回报消息 + 队列 note + state/audit/<day>-<平台>-<slug>.md>` |
-
-## 4. 完成回报格式（必填，缺项不退）
+## 一、补发令必填
 
 ```
-平台：sph｜时间戳：HH:MM:SS｜clipKey/object_id：<...>
-中台 platforms：<[...]>｜verify_platforms：ALL_OK / 缺失项
-视频号后台条数：本片 <N> 条（重复条？无/有→object_id）
-其它平台未被触碰：是/否（否 → 说明）
-执行者：<会话名>｜完成时间：<...>
+补发令 · <日期> <时段> <slug>
+① 唯一 owner：<哪个会话>（其它会话收到本令一律回「我不执行，由 X 执行」）
+② 目标：slug=<slug>｜slot=<N>｜platforms=<sph,dy,xhs 或单选>
+③ 闸为什么拦了：<原文摘录，如 QC_MISSING / SHORT_TITLE_BAD_CHARS / 漏发>
+④ 前置校验（执行方勾选，缺一不许发）：
+   [ ] state/publish-ledger.json 查重（同 slug+day+platform 已 success → 除非 --force 并写理由）
+   [ ] python3 scripts/gate_align.py --slug <slug> → SUMMARY 0 FAIL
+   [ ] 授权：主管/CFO 口头批准（值班不自判）
+⑤ 完成回报格式：三平台时间戳 + 中台 platforms + 视频号后台条数 + ledger 行
 ```
 
-## 5. 禁止（红线）
+## 二、纪律
 
-1. 同片重复发（D-20261214-11 ②③）；多会话并发补发（本模板 §0）
-2. 未查 ledger 直接发；`--force` 不写理由
-3. 替其它会话发/接力发（GIVE_UP 后由 owner 统一重试）
-4. 发完不在队列 note / 审计文件留痕
-5. 碰不该碰的平台（单平台补发时）
+- **一次补发只有一个会话动**；并发 = 事故（12-13 水壶、12-14 入籍各一次）
+- **不许「先发了再说」**；前置三条缺一 → 拒绝执行并回报
+- **不许用 shim 软链「先补后发」**（12-14 08:39 做法）——应把目录改名到与 slug 一致
+- **补发后必须核「视频号后台条数 = 中台条数」**，不做就在回报里写「未核」
+- **删除只由有后台权限的会话执行**；脚本无 delete 接口，**禁止擅调后台删除**
 
-## 6. 失败处置
-
-- 单平台 3 次失败 → **owner 统一回执 + 升级值班经理**，不得换人接力重试
-- 视频号 UI 路径失败（`NOT_SUBMITTED`/`EXCEPTION`）→ 先查短标题非法字符 / 视频 >20MB 单分片问题，再决定走 API 分片
-- 任何"后台条数 ≠ 中台条数" → 停发 + 报值班 + 写 `state/audit/`
+## 三、本次（12-14 入籍片）执行记录
 
 ```
-done: 本模板（D-20261214-11 §⑥）
-open: 下一次补发令按本模板签发
-next: 下令人复制本文件 → state/render-orders/<日期>-publish-order-<slug>-<平台>.md → 填全 7 项
+owner：告警会话（有后台权限）
+为何拦：① QC_MISSING（slug 与目录不一致）② MISSING_SOURCES ③ SHORT_TITLE_BAD_CHARS（含「、」）
+结果：sph clipKey 15076326173269429443（08:49:20）
+并发：08:52:07 另一会话再建 object_id 15076327807991418882 → **重复**，待后台删除后回填
 ```

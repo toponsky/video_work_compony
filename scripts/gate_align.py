@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""G5 签核前 / 发布前一致性闸（D-20261214-12）。
+
+背景：2026-12-14 08:30 slot1 入籍片「G5 已签但发不出去」——G5 六项与发布闸不是同一套要求。
+本脚本把发布闸的硬性要求前置到签核时，缺一即 FAIL，**不许先签后补**。
+
+用法：
+  python3 scripts/gate_align.py --slug 20261214-news-naturalisation-timeline
+  python3 scripts/gate_align.py --queue content/queue/2026-12-14.json   # 批量核当天队列
+
+退出码：0 全过 / 1 有 FAIL / 2 参数错
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# 视频号表单只支持：书名号《》 引号 冒号 加号 问号 百分号 摄氏度；逗号可用空格代替
+_BAD_UI_CHARS = "、" + "，,。；;！!（）()【】[]～~—…·\"'“”‘’"
+
+
+def check_one(slug, item=None):
+    """返回 (fails, warns)。fails 为空才算可签/可发。"""
+    fails, warns = [], []
+    out_dir = os.path.join(ROOT, "content", "output", slug)
+    final = os.path.join(out_dir, "final.mp4")
+    qc = os.path.join(out_dir, "qc.json")
+
+    # 1. slug 与输出目录必须一致（08:30 事故直接原因）
+    if not os.path.isdir(out_dir):
+        # 容忍：queue 里写了 file 路径时，按 file 的目录判定并提示改名
+        f = (item or {}).get("file")
+        if f:
+            alt = os.path.join(ROOT, f)
+            d = os.path.dirname(alt)
+            if os.path.exists(alt):
+                fails.append(f"SLUG_DIR_MISMATCH slug={slug} 但成片在 {os.path.relpath(d, ROOT)}/"
+                             f" → 必须把目录改名为 content/output/{slug}/（发布闸按 slug 取 qc.json）")
+            else:
+                fails.append(f"NO_OUT_DIR 目录不存在：content/output/{slug}/")
+        else:
+            fails.append(f"NO_OUT_DIR 目录不存在：content/output/{slug}/")
+    if not os.path.exists(final):
+        fails.append(f"MISSING_FINAL {os.path.relpath(final, ROOT)}")
+
+    # 2. qc.json 存在 + 新于成片 + human_checked 非空
+    if not os.path.exists(qc):
+        fails.append(f"QC_MISSING {os.path.relpath(qc, ROOT)}")
+    else:
+        try:
+            d = json.load(open(qc, encoding="utf-8"))
+        except Exception as e:
+            d = {}
+            fails.append(f"QC_UNREADABLE {e}")
+        if d:
+            if os.path.exists(final) and os.path.getmtime(qc) < os.path.getmtime(final):
+                fails.append("QC_STALE qc.json 旧于 final.mp4（重跑 strict_qc）")
+            hc = d.get("human_checked") or {}
+            if not (hc.get("by") and hc.get("at")):
+                fails.append("QC_UNSIGNED human_checked 为空（六项没签）")
+            if d.get("fails"):
+                fails.append(f"QC_FAIL fails={d.get('fails')}")
+
+    # 3. 新闻/explainer 必须有 sources.md（G5 清单第 1 项，08:30 缺的就是它）
+    typ = str((item or {}).get("type") or "")
+    if typ in ("news", "explainer") or "news" in slug:
+        cands = [os.path.join(out_dir, "sources.md"),
+                 os.path.join(ROOT, "content", "2026-12-14", "sources.md")]
+        if not any(os.path.exists(c) for c in cands):
+            fails.append("MISSING_SOURCES 新闻/explainer 必须有 sources.md（一手源清单，落 content/output/<slug>/sources.md）")
+
+    # 4. 视频号短标题字符（UI 表单校验，08:39 三次 FAIL 的原因）
+    title = (item or {}).get("title") or ""
+    if title:
+        short = (item or {}).get("short") or title[:16]
+        bad = sorted({c for c in short if c in _BAD_UI_CHARS})
+        if bad:
+            fails.append(f"SHORT_TITLE_BAD_CHARS 短标题含 {''.join(bad)} → 加 queue.short 字段（只留汉字/数字/《》：+?%）")
+        if len(short) > 16:
+            warns.append(f"SHORT_TITLE_LONG 短标题 {len(short)} 字（视频号建议 ≤16）")
+
+    return fails, warns
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug")
+    ap.add_argument("--queue")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+
+    targets = []
+    if a.slug:
+        targets.append((a.slug, None))
+    elif a.queue:
+        q = json.load(open(a.queue, encoding="utf-8"))
+        for it in q.get("items", []):
+            if it.get("status") in ("published", "rejected"):
+                continue
+            targets.append((it["slug"], it))
+    else:
+        print("用法：--slug <slug> 或 --queue <path>")
+        return 2
+
+    bad = 0
+    res = {}
+    for slug, item in targets:
+        fails, warns = check_one(slug, item)
+        res[slug] = {"fails": fails, "warns": warns}
+        if fails:
+            bad += 1
+            print(f"GATE_ALIGN_FAIL {slug}")
+            for f in fails:
+                print("  - " + f)
+        else:
+            print(f"GATE_ALIGN_OK {slug}" + (f"（{len(warns)} warn）" if warns else ""))
+        for w in warns:
+            print("  ~ " + w)
+
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+    print(f"SUMMARY {len(targets) - bad} OK / {bad} FAIL")
+    return 0 if bad == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -3607,3 +3607,39 @@ python3 scripts/publish_all.py --slot N
   4. 三个脚本缺陷已立项（>20MB 分片失败 / short_title 未清洗「、」/ detect_reason 误判 TITLE）
 - 责任分担：**开发部指令缺 owner 与 ledger 校验（主责）**；**CFO 批准 C 案时未察觉"签了发不出"的结构问题（次责）**
 - 教训：**「签核」如果不能保证发布，签核就只是仪式**
+
+## D-20261214-12 · G5 签核 = 发布闸要求（CFO 裁定落地，2026-12-14 09:10）
+
+- **根因（CFO 拆链）**：08:30 slot1 发不出去不是并发问题，是 **G5 六项 ≠ 发布闸要求**；并发只是第三环
+- **落地**：新建 `scripts/gate_align.py`，把发布闸硬性要求前置到签核
+  | 检查 | 判据 |
+  |---|---|
+  | SLUG_DIR_MISMATCH | `content/output/<slug>/` 必须存在（成片在别的目录 = FAIL） |
+  | MISSING_FINAL | `final.mp4` 存在 |
+  | QC_MISSING / QC_STALE / QC_UNSIGNED / QC_FAIL | qc.json 存在 / 新于成片 / human_checked 非空 / fails 空 |
+  | MISSING_SOURCES | 新闻/explainer 必须有 `sources.md`（一手源清单） |
+  | SHORT_TITLE_BAD_CHARS | 短标题不得含「、，。；！（）【】」等表单不支持字符 → 加 `queue.short` |
+- **用法**：`python3 scripts/gate_align.py --slug <slug>` 或 `--queue <path>`（批量，跳过 published/rejected）
+- **纪律**：**G5 签核前必须跑一次且 SUMMARY 0 FAIL**；发布班开跑前再跑一次
+- **实测**：12-14 队列 3 条待发 → 3 OK / 0 FAIL；入籍片（目录已正名）→ OK
+
+## D-20261214-13 · 口播音色「不够清爽」：先做频谱诊断，再上「降噪+EQ+压缩」链，并 A/B 三种音源
+- 时间：2026-12-14 09:20（脚本生成）
+- 类型：音频 / 质量
+- 触发：鸣总「声音本身也不行，不够清爽」
+- CFO 频谱实测（`sample-fast-vo.wav`，48kHz 单声道 16bit）：
+  - **不是带宽不足**（能量到 19–20kHz 都有）
+  - **而是宽频底噪/嘶声**：整条时间轴上 4–19kHz 一直有能量，**字与字之间也没停** → 听感"毛、不干净"
+  - 另有 **200–600Hz 低中频堆积** → 听感"浑"
+- 处置（顺序不能乱）：**降噪 → 高通 → 低中频减 → 亮度提 → 高切 → 压缩 → de-ess → 响度归一**
+  ```
+  highpass=f=90, afftdn=nr=10, equalizer=f=300:t=q:w=1:g=-2,
+  equalizer=f=3500:t=q:w=1.2:g=1.5, lowpass=f=13000,
+  acompressor=threshold=-18dB:ratio=2.5:attack=5:release=80, deesser,
+  loudnorm=I=-16:TP=-1.5:LRA=9
+  ```
+- A/B 三版（同一 17.5 秒文本，让鸣总听）：
+  1. **A 原音**（现状）
+  2. **B 处理后**（上面这条链）
+  3. **C 换音源**：换 VoxCPM 参考音色 / 或换 IndexTTS-2.5 试同段
+- 判据：**「清爽」= 字头干净、齿音不刺、无嘶声、低中频不浑**；三版并排，鸣总选一个再做 60 秒

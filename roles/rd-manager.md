@@ -96,3 +96,18 @@ python3 $P ask --file /tmp/prompt.txt --out /tmp/spec.json --max-tokens 16000
 **今日反例（12-12）**：
 - 12:00 我说「三平台自动化没通」→ 只查了 `scripts/` 有没有现成脚本，**没查调度侧**，实际 18:00 自动发了
 - 18:03 我说「要手动补三平台」→ **没核日志**就去准备，实际自动化已发完
+
+## 补发与签核的硬规矩（2026-12-14 起，CFO 批 D-20261214-11 / -12）
+
+**补发（re-publish）不是"再发一次"，是有前置条件的受控动作。**
+
+1. **补发必须主管或 CFO 口头批准**；值班/发布班**不许自判**
+2. **一次补发只有一个 owner**；其它会话收到补发令一律回「我不执行，由 X 执行」
+3. **发前必查** `state/publish-ledger.json`（同 slug+day+platform 已 success → 拒发，`--force` 须写理由）
+4. **发前必跑** `python3 scripts/gate_align.py --slug <slug>` → **SUMMARY 0 FAIL**
+5. **补发令必须按 `state/render-orders/TEMPLATE-publish-order.md` 写**，含「为什么闸拦了」
+6. **G5 签核前必须跑 gate_align 且 0 FAIL**；**签核记录里写 `GATE_ALIGN SUMMARY x OK / 0 FAIL`**
+7. 禁止用 shim 软链「先补后发」；正确做法是把目录改名到与 slug 一致
+8. 补发后核「视频号后台条数 = 中台条数」，未核就写「未核」，不许写「正常」
+
+**两次事故（12-13 水壶、12-14 入籍）都是"并发补发"**。若第三次，**收回补发权限，只允许排进下一档**。

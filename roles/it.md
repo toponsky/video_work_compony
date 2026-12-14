@@ -46,3 +46,11 @@
 发布：应发 A / 实发 B（差异原因）
 账号：正常 N / 预警 M（哪个号、什么信号）
 ```
+
+## 发布补发纪律（2026-12-14 起，CFO 批）
+
+- **补发需主管或 CFO 批准**，值班不得自判
+- **一次补发只有一个会话执行**；并发 = 事故（12-13 / 12-14 各一次）
+- 发前：查 `state/publish-ledger.json` + 跑 `scripts/gate_align.py`（0 FAIL）
+- 补发令按 `state/render-orders/TEMPLATE-publish-order.md`
+- **脚本无 delete 接口：禁止擅调后台删除**；删重复只由有后台权限的会话执行并回填审计
