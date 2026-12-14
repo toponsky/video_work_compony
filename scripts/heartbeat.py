@@ -289,6 +289,7 @@ def _pick_backlog():
             od = os.path.join(ROOT, "content", "output", slug)
             if os.path.isdir(os.path.join(od, "stills")) and not os.path.exists(os.path.join(od, "qc.json")):
                 out.append(slug)
+    # 日期标签：不筛日期（未来 backlog 也可用于 20:00 预备段备货），但派单时带 day 便于值班判断
     return out[:3]
 
 
