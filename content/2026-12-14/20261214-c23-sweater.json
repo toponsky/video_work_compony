@@ -1,0 +1,80 @@
+{
+ "slug": "20261214-c23-sweater",
+ "title": "毛衣里掉出钱",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "旧毛衣掉出一沓钱",
+ "hook_line": "老公，我妈又寄来一件旧毛衣，你说土不土？",
+ "reveal_line": "我妈说，这钱是压箱底的，不是给你花的",
+ "end_hook": "我妈说，这钱是压箱底的，不是给你花的",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "旧纸箱 + 旧毛衣 + 一沓现金",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "抖开毛衣掉出一沓现金"
+ },
+ "note": "她嫌妈妈寄来的旧毛衣土气要扔，结果抖出一沓私房钱，她说是妈妈给她买羽绒服的，老公想拿钱被她一句'压箱底的不是给你花的'怼回。｜2026-12-14 23:45 D10（补池）：母题复刻 D2；pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」约束；demand 走 L2。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "妻：老公，我妈又寄来一件旧毛衣，你说土不土？／夫：又寄？这颜色，确实够土。／妻：我正打算扔呢，你帮我拿一下箱子。／夫：别扔啊，说不定里面有惊喜。／妻：就这毛衣能有什么惊喜？哎呀！／妻：看！掉出来一沓钱！／夫：别动，我数数。",
+   "action": "妻子从门口抱起旧纸箱走到沙发旁放下，拿出旧毛衣，双手抖开，一沓现金从毛衣里掉到地板上，丈夫凑近看。",
+   "camera": "中全景锁定机位，两人全身在画内，客厅沙发、茶几、落地窗、地砖、门口快递纸箱可见。",
+   "compose": {
+    "scene": "assets/scenes/comedy-livingroom-D10.png",
+    "char": "assets/characters/comedy-husband-D10-front.png",
+    "prop": "assets/characters/comedy-wife-D10-front.png",
+    "prompt": "Medium full shot, locked camera, living room with sofa, coffee table, floor-to-ceiling window, floor tiles, cardboard box near entrance. Wife (34, hair tied back, home sweater) stands beside sofa holding an old-fashioned sweater just taken from the cardboard box; husband (37, home hoodie, slippers) stands nearby. Both full body in frame, natural daylight from window. Cardboard box on floor at left, wife holding sweater in both hands, cash not yet visible. No text, no brands.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo, readable cash value"
+   },
+   "end_prompt": "Same medium full shot, locked camera, same living room. Wife has just shaken the old sweater open; a stack of cash lies scattered on the floor near the cardboard box. Wife looks surprised, husband leans forward. Cardboard box on floor left, sweater still in wife's hands, cash fully visible on floor. No text, no brands.",
+   "h3_prompt": "Action: single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Wife moves from doorway to sofa carrying cardboard box, puts it down, takes out old sweater, shakes it open with both hands. At 00:04.500 a stack of cash falls from the sweater to the floor. Husband steps closer, surprised. \nCamera: medium full shot, fixed, both characters full body in frame, no pan, no zoom. \nDialogue: At 00:00.300 (S1): <d>[Chinese] 老公，我妈又寄来一件旧毛衣，你说土不土？</d> At 00:01.200 (S2): <d>[Chinese] 又寄？这颜色，确实够土。</d> At 00:02.000 (S1): <d>[Chinese] 我正打算扔呢，你帮我拿一下箱子。</d> At 00:02.800 (S2): <d>[Chinese] 别扔啊，说不定里面有惊喜。</d> At 00:03.500 (S1): <d>[Chinese] 就这毛衣能有什么惊喜？哎呀！</d> At 00:04.500 (S1): <d>[Chinese] 看！掉出来一沓钱！</d> At 00:05.500 (S1): <d>[Chinese] 别动，我数数。</d> \nSay each line exactly once, in this exact order; no line repeats, no reordering. The cardboard box, the old sweater and the fallen cash stay visible in frame. No on-screen text, no subtitles, no third person.\n",
+   "seed": 12345678,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "妻：我妈说，让我买羽绒服，怕我舍不得。／夫：那正好，我陪你去买。／妻：不用你陪，我自己去。／夫：钱放我这，我帮你保管。／妻：想得美，这是我的。／夫：哎呀，给我看看呗。／妻：我妈说，这钱是压箱底的，不是给你花的。",
+   "action": "妻子弯腰捡起地上的现金，丈夫伸手要拿，妻子把钱收到身后，后退半步，说完末句后把钱放回纸箱。",
+   "camera": "中全景锁定机位，两人全身在画内，客厅沙发、茶几、落地窗、地砖、门口快递纸箱可见。",
+   "compose": {
+    "scene": "assets/scenes/comedy-livingroom-D10.png",
+    "char": "assets/characters/comedy-husband-D10-front.png",
+    "prop": "assets/characters/comedy-wife-D10-front.png",
+    "prompt": "Medium full shot, locked camera, same living room. Wife (34, hair tied back) stands near sofa, holding a stack of cash in her hands, husband (37) reaches out with one hand. Cardboard box on floor at left, old sweater on sofa or floor, cash visible in wife's hands. Both full body in frame, natural daylight. No text, no brands.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, brand logo, readable cash value"
+   },
+   "end_prompt": "Same medium full shot, locked camera. Wife has pulled the cash back behind her, husband's hand still extended, wife leans slightly away, looking at husband with a teasing smile. Cash partially hidden behind wife's back, cardboard box and sweater still visible in frame. No text, no brands.",
+   "h3_prompt": "Action: single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Wife picks up the stack of cash from floor, husband reaches out to take it; wife pulls cash back behind her back and takes a half step backward. She keeps holding the cash behind her until the end. \nCamera: medium full shot, fixed, both characters full body in frame, no pan, no zoom. \nDialogue: At 00:00.300 (S1): <d>[Chinese] 我妈说，让我买羽绒服，怕我舍不得。</d> At 00:01.200 (S2): <d>[Chinese] 那正好，我陪你去买。</d> At 00:01.900 (S1): <d>[Chinese] 不用你陪，我自己去。</d> At 00:02.700 (S2): <d>[Chinese] 钱放我这，我帮你保管。</d> At 00:03.500 (S1): <d>[Chinese] 想得美，这是我的。</d> At 00:04.300 (S2): <d>[Chinese] 哎呀，给我看看呗。</d> At 00:05.000 (S1): <d>[Chinese] 我妈说，这钱是压箱底的，不是给你花的。</d> \nSay each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The cash stays visible in frame. No on-screen text, no subtitles, no third person.\n",
+   "seed": 87654321,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "quirky sitcom, comedic suspense, lighthearted cash reveal, funny family",
+  "bgm_stop": true,
+  "punchline_at": 13.2,
+  "punchline_text": "我妈说，这钱是压箱底的，不是给你花的",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的旧毛衣里藏着钱——亲情的笨拙表达（本线验证过的母题：妈寄东西）",
+  "evidence": "① 搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；② 本线近 7 天：均播放 2,116 / 完播中位 50.8%（生产单 L2 口径，2026-12-14）；③ 同母题 D2《我妈寄了一箱土》3,060 播 / 61.6%（本线第 1）",
+  "test_only": false
+ }
+}

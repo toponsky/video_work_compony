@@ -289,7 +289,13 @@ def _pick_backlog():
             od = os.path.join(ROOT, "content", "output", slug)
             if os.path.isdir(os.path.join(od, "stills")) and not os.path.exists(os.path.join(od, "qc.json")):
                 out.append(slug)
-    # 日期标签：不筛日期（未来 backlog 也可用于 20:00 预备段备货），但派单时带 day 便于值班判断
+    # 2026-12-14 CFO 23:26 裁：**只派「目标日 ≤ 明天」**（备货可以，但不能把下周的活拉进今晚）
+    import datetime as _dt
+    tomorrow = (_dt.date.today() + _dt.timedelta(days=1)).strftime("%Y%m%d")
+    def _day_of(slug_):
+        m = re.match(r"^(\d{8})", slug_ or "")
+        return m.group(1) if m else ""
+    out = [x for x in out if _day_of(x) and _day_of(x) <= tomorrow]
     return out[:3]
 
 
