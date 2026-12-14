@@ -30,7 +30,7 @@
               也是顶层 apiKey；出片默认走这家）；.ai 那把在 accounts.ai.apiKey，仅 --with-ai 用
   tikhub      Pi 上 /home/pi5/.config/tikhub.env（ssh 读，本机不落盘）
 """
-import argparse, json, os, subprocess, sys, time, urllib.parse
+import argparse, os, json, os, subprocess, sys, time, urllib.parse
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -298,7 +298,20 @@ def check_runninghub_cn():
 
 # 2026-12-04 Owner 决定：`.ai` 个人号退出日常监控（0 点且无调用方），只保留 .cn 企业号。
 # 要临时看 .ai 就 `--with-ai`，它只出现在输出里，不进默认告警路径。
-CHECKS = [check_rnote, check_tikhub, check_deepseek, check_volc, check_runninghub_cn]
+def check_linseek():
+    """LinSeek 出图钱包（2026-12-14 财务要求接入 /api/balances）。读本地快照，不打 API。"""
+    try:
+        d = json.load(open(os.path.join(ROOT, "state", "linseek-wallet.json"), encoding="utf-8"))
+        w = float(d.get("wallet"))
+    except Exception as e:
+        return {"name": "linseek", "state": "error", "detail": f"无钱包快照：{str(e)[:80]}"}
+    low = 3.0
+    state = "alarm" if w < low else "ok"
+    return {"name": "linseek", "balance": round(w, 2), "currency": "USD", "state": state,
+            "detail": f"阈值 ${low:.1f}；出图钱包（GPT Image 2.6）"}
+
+
+CHECKS = [check_rnote, check_tikhub, check_deepseek, check_volc, check_runninghub_cn, check_linseek]
 
 
 def push_balances(res):
