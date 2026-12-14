@@ -337,6 +337,25 @@ def main():
         except Exception as e:
             print("COST_SKIP", str(e)[:80], flush=True)
 
+    # 2026-12-14 CFO：API 路径也要落发布流水，否则第二次发布在账面上隐形
+    try:
+        import datetime as _dt
+        _line = f"{_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} {a.slug or a.title[:40]} api clipKey={clip_key}\n"
+        with open(os.path.join(ROOT, "state", "publish-channels.log"), "a", encoding="utf-8") as _f:
+            _f.write(_line)
+    except Exception:
+        pass
+
+    # 2026-12-14：直调本脚本也要写台账（否则 ledger 去重对直调路径失效 → 可被再次补发）
+    try:
+        if a.slug:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "record_publish.py"),
+                            "--slug", a.slug, "--platform", "sph", "--status", "success",
+                            "--title", a.title[:60], "--day", a.day or (q.get("day", "") if 'q' in dir() else "")],
+                           capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        print(f"LEDGER_WRITE_WARN {str(e)[:80]}", flush=True)
+
     print(json.dumps({"ok": True, "slug": a.slug or "", "clipKey": clip_key,
                       "postUrl": final["url"][:60]}, ensure_ascii=False))
 

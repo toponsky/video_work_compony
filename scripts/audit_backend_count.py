@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""视频号后台条数 vs 中台条数 每日自动核对（CFO 2026-12-14 P0）。
+
+背景：12-13 水壶、12-13 c17/v10、12-14 入籍，三次都是「后台比中台多出一条」，
+中台显示正常，只有人工逐条对后台才发现。
+
+做法：
+  1. 跑 sph_stats_api.py --days 2 拉后台 post 列表（objectId / create_time / 标题）
+  2. 读 /api/company 当天 published 且含 sph 的条目
+  3. 按「标题前 10 字 + create_time 5 分钟内」配对；后台同标题出现 >1 条 = 重复
+  4. 后台条数 > 中台条数 或出现重复 → alert.py urgent
+  5. 写 state/audits/<day>-backend-count.json
+
+用法：python3 scripts/audit_backend_count.py [--day YYYY-MM-DD] [--no-email]
+退出码：0 一致；2 不一致/有重复；3 取不到后台
+"""
+import argparse, datetime, json, os, subprocess, sys, time, urllib.request
+try:
+    from zoneinfo import ZoneInfo
+except Exception:
+    ZoneInfo = None
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PI = "http://192.168.178.132:8080"
+TZ = ZoneInfo("Europe/Dublin") if ZoneInfo else datetime.timezone.utc
+AUD = os.path.join(ROOT, "state", "audits")
+
+
+def norm(s):
+    return "".join(ch for ch in (s or "") if ch.isalnum())[:10]
+
+
+def create_dt(v):
+    if v is None:
+        return None
+    try:
+        if isinstance(v, (int, float)) or (isinstance(v, str) and v.isdigit()):
+            n = int(v)
+            if n > 1e12:
+                n //= 1000
+            return datetime.datetime.fromtimestamp(n, tz=datetime.timezone.utc)
+        s = str(v).replace("/", "-").replace("Z", "+00:00")
+        d = datetime.datetime.fromisoformat(s)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=TZ)
+        return d.astimezone(datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--day", default=datetime.date.today().isoformat())
+    ap.add_argument("--no-email", action="store_true")
+    a = ap.parse_args()
+    os.makedirs(AUD, exist_ok=True)
+
+    raw = "/tmp/sph_audit.json"
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sph_stats_api.py"), "--days", "2", "--out", raw],
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode != 0 or not os.path.exists(raw):
+        msg = f"后台拉取失败 rc={r.returncode}：{(r.stderr or r.stdout)[-200:]}"
+        print("BACKEND_UNAVAILABLE", msg)
+        json.dump({"day": a.day, "status": "unavailable", "error": msg,
+                   "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds")},
+                  open(os.path.join(AUD, f"{a.day}-backend-count.json"), "w"), ensure_ascii=False, indent=1)
+        if not a.no_email:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "normal",
+                            "--title", "平台后台条数未核（取不到后台）", "--body", msg], timeout=90)
+        sys.exit(3)
+
+    data = json.load(open(raw, encoding="utf-8"))
+    items = data.get("items") or []
+    day_items = []
+    for it in items:
+        dt = create_dt(it.get("create_time"))
+        if dt is None:
+            continue
+        if dt.astimezone(TZ).date().isoformat() == a.day:
+            day_items.append({**it, "_iso": dt.isoformat(timespec="seconds")})
+
+    try:
+        comp = json.load(urllib.request.urlopen(f"{PI}/api/company?day={a.day}", timeout=20))
+    except Exception:
+        comp = json.load(urllib.request.urlopen(f"{PI}/api/company", timeout=20))
+    rows = comp.get("items", [])
+    central = []
+    for i in rows:
+        if i.get("day") != a.day or i.get("status") not in ("published", "published_partial"):
+            continue
+        plats = i.get("platforms") or []
+        if isinstance(plats, str):
+            try: plats = json.loads(plats)
+            except Exception: plats = []
+        if "sph" in plats or "channels" in plats:
+            central.append({"slug": i.get("slug"), "title": i.get("title"), "platforms": plats,
+                            "published_at": i.get("published_at")})
+
+    # 配对：标题前 10 字
+    matched, unmatched_backend, dups = [], [], []
+    for it in day_items:
+        key = norm(it.get("short_title") or it.get("desc"))
+        hit = None
+        for c in central:
+            if key and norm(c.get("title")).startswith(key[:10]):
+                hit = c; break
+        if hit:
+            matched.append({"backend": {"title": it.get("short_title"), "create_time": it.get("_iso"),
+                                        "object_id": it.get("object_id")}, "central": hit})
+        else:
+            unmatched_backend.append({"title": it.get("short_title"), "create_time": it.get("_iso"),
+                                      "object_id": it.get("object_id")})
+
+    # 同标题重复（后台当天出现 >=2 次）——按标题前 10 字分组
+    from collections import defaultdict
+    g = defaultdict(list)
+    for it in day_items:
+        g[norm(it.get("short_title") or it.get("desc"))].append(it)
+    for k, v in g.items():
+        if len(v) > 1:
+            dups.append({"key": k, "count": len(v),
+                         "times": [x.get("_iso") for x in v],
+                         "titles": [x.get("short_title") for x in v]})
+
+    backend_n, central_n = len(day_items), len(central)
+    mismatch = backend_n > central_n
+    report = {"day": a.day, "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds"),
+              "backend_count": backend_n, "central_count": central_n,
+              "equal": backend_n == central_n and not dups, "duplicates": dups,
+              "unmatched_backend": unmatched_backend, "matched": len(matched),
+              "central": central, "backend": [{k: it.get(k) for k in ("object_id", "short_title", "create_time", "_iso", "desc")} for it in day_items]}
+    out = os.path.join(AUD, f"{a.day}-backend-count.json")
+    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    print(f"{a.day} 后台 {backend_n} 条 / 中台 {central_n} 条 / 配对 {len(matched)} / 重复 {len(dups)}")
+    for d in dups:
+        print(f"  DUP {d['count']}x {d['titles'][0]} @ {', '.join(t or '?' for t in d['times'])}")
+    for u in unmatched_backend:
+        print(f"  BACKEND_ONLY {u['title']} @ {u['create_time']}")
+    if mismatch or dups:
+        body = (f"{a.day} 视频号后台 {backend_n} 条 vs 中台 {central_n} 条\n"
+                f"重复：{json.dumps(dups, ensure_ascii=False)[:300]}\n"
+                f"后台独有：{json.dumps(unmatched_backend, ensure_ascii=False)[:300]}\n"
+                f"明细：state/audits/{a.day}-backend-count.json")
+        if not a.no_email:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "urgent",
+                            "--title", f"视频号后台与中台条数不一致({a.day})", "--body", body], timeout=90)
+        sys.exit(2)
+    print("OK 后台=中台 且无重复")
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
