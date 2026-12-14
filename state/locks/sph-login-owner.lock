@@ -1,15 +1,13 @@
-session-d11ce89f-3be4-4a53-948e-15377fb8ff13
-since=2026-12-13T18:47:00+00:00
-expires=2026-12-14T09:00:00+00:00
-owner=lead (IM 会话：视频号登录失效需扫码 18:40)
-scope=视频号登录页 sph-login-qr + 缺视频号补发（2026-12-13 slot4 c17-proof / slot5 v10）
-rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）
+session-61a82c1c-6a60-4a52-9af7-2a754f486412
+since=2026-12-14T22:46:30+00:00
+expires=2026-12-15T09:05:00+00:00
+owner=lead (IM 会话：视频号平台登录失效需扫码，22:40 告警)
+scope=视频号登录页 sph-login-qr + 扫码恢复（2026-12-14 22:40 300342）
+rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）；其他会话只读核验
 page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码，可直接扫屏幕）
 snap=python3 scripts/sph_login_recover.py --snap --deliver   # 现截活动码到 content/sph-qr.png 并复制到 ~/.dsh/im/
-note=ego_sweep 在 lock 有效期间保留 sph-login-qr，不再每 2 小时把登录页关掉
-takeover_at=2026-12-13T21:42:46+00:00
-takeover_session=session-a1802029-81b6-43df-8618-7a760b9a192a
-takeover_note=21:40 告警轮由该 IM 会话接手；21:42:46 重开登录页出码并投递 sph-qr-214246.png；看守 pid16764 不变，扫完自动补发 slot4/slot5 的 sph
-
-closed_at=2026-12-13T22:04:08+00:00
-expires=2026-12-13T22:04:08+00:00
+note=ego_sweep 在 lock 有效期间保留 sph-login-qr；12-15 08:30 批 [1,2] 视频号受影响，扫后 preflight 复核按 runbook 走
+previous_owner=session-a1802029 (closed 2026-12-13T22:04:08+00:00)
+qr_served_at=2026-12-14T22:48:56+00:00
+qr_served_file=~/.dsh/im/sph-qr-224845.png
+qr_served_note=22:48:45 现截活码；登录页保持打开（sph-login-qr id 780）；码过期回『重发』再 --snap

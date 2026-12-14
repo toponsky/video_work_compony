@@ -4024,3 +4024,42 @@ python3 scripts/publish_all.py --slot N
 - 实测（21:50）：① 05:10 快照 → 平台 28/中台 25、DUP 3、漏 0，exit 2；② 21:44 现况 → 平台 31/中台 28、DUP 3、漏 0，exit 2；③ 去掉 3 条重复 → 28/28 OK，exit 0；④ 再少 1 条 → MISSING 1，exit 2。旧文案「差 -36」不再出现。
 - 附带发现（未改，交 IT/开发部）：中台 video_id 混三套 ID——12-14 四条为 None、水壶被写成 dy-ae792b4b9a、12-14 grease 为 export id、publish_sph_api 写十进制 objectId；sync_company 会按时间跨平台选行并覆盖 video_id（水壶 views 被写成 2）。对账已不依赖 video_id 单一路径；指标同步需另修。
 - 未动：不下架任何内容（3 条重复仍按 D-20261214-20 C 案、待鸣总人工）；不动 audit_backend_count.py / dup_scan.py。改动：scripts/collect_retry.py（改）+ scripts/sph_gap_check.py（新）。
+
+## D-20261214-39 · 新闻用气片 ASR 复核：medium 判「你家」正确 → 段首 0 错字 PASS（非豁免）；B 变体更差（2026-12-14 21:59）
+- **small 初筛**：段首「你家」→「你加」（1 处同音）；整段 WER 4.17%（7/168 字）≤5%
+- **medium 复核（主管 21:50 亲跑，成品 0–4.4s）**：`你家一年烧多少气,7,438度,十年最低。` → **正确**
+- **按 D-20261214-19（small 粗筛、判据 medium）→ 段首 0 错字 PASS**（不是「容忍 1 处错」）
+- **B 变体实测更差**：加逗号后「十年→10年」新增 1 错；B2 家仍错。**结论：改停顿不解决同音先验，不要为让 ASR 认对而改语速/停顿**
+- **qc.json note 措辞**：写 medium 原文 + 依据 D-19，不写「同音误识接受」
+- **收口**：新签 21:34:28 / gate_align OK / vo_qc fails=[] / 顶层 final −16.1 LUFS
+
+## D-20261214-40 · ASR「0 错字」判据 medium（small 仅初筛）；签核顺序：final→qc→签核；whisper 并发 1（2026-12-14 22:02）
+- **值班 22:00 提 A（接受同音误识）→ 主管补正**：主管 21:50 亲跑 **medium → 「你家一年烧多少气,7,438度,十年最低」正确**；按 `D-20261214-19` **判 PASS，不是豁免**
+- **口径**：ASR「0 错字」判据一律 medium；small 同音在 medium 下正确 → PASS；medium 仍错且属数字/漏字/语义变 → 硬 FAIL；medium 不可用时才用「非数字/非漏字/非语义变」兜底
+- **流程**：`final 覆写完成（记 sha）→ qc.json 写入（mtime 新于 final）→ 签核行（含 gate_align SUMMARY）`；今天入籍（04:07:18）与用气（21:34:37）都是「先签后落盘」，**要改流程不只改一次**
+- **whisper 并发上限 1**（今晚两个并发把 load 拖到 23）
+
+## D-20261214-41 · P0 短标题接线两处（publish_all 22:42 / daily_publish 22:47）——queue.short 传到 API（2026-12-14 22:46）
+- **问题**：`queue.short` 有值但未传 `--short` → 短标题退化 `title[:16]`（含全角「，」+ 截断数字；UI 回退还会被 `_BAD_UI_CHARS` 拒）——与 12-14 08:39 同因
+- **修复两处**：① `scripts/publish_all.py` sph_api_publish（22:42，日志 `SPH_API_SHORT` / `SPH_API_SHORT_EMPTY`；`PUBLISH_SHORT_CHECK=1` 打印 short vs title16）② `scripts/daily_publish.py` API argv 加 `--short str(item.short or q.short)`（22:47）
+- **实测**：dry 调 publish_all.sph_api_publish → `SPH_API_SHORT '你家一年烧多少气7438度'`；daily_publish 静态校验 argv 含 --short；`publish_sph_api --help` 支持 --short
+- **阻塞**：API 返回 AUTH_FAIL 300342（视频号未登录）→ 08:00 自检前需扫码；否则 08:15 自动降级 dy+xhs
+
+## D-20261214-25 · GPU 空转根因：只排夜班 + 豁免文件不带日期，把白天告警静默关掉了
+- 时间：2026-12-14 23:00（脚本生成）
+- 类型：产能 / 事故
+- 鸣总质问：「我不理解，为什么让 GPU 空着」
+- 实测（CFO，12-14）：
+  - 全天均值 **19.3%**；白天窗 09:00–23:00 **9.9%**；空转 **16.8 小时**，其中 10:10–20:20 连续 **10.2 小时**
+  - 夜间 00:00–03:20 高（44/80/84/88%），03:20 做完 5 条后停到 09:00（空 5.7 小时）
+- 根因（三条，按责任大小）：
+  1. **排产只排夜班**：所有片都是"当晚做新一天的五条"，做完就停；**白天没有任何班**
+  2. **豁免文件不带日期**：`state/gpu-idle-expected.yaml` 写 `until: 23:30`（无日期，12-13 20:36 建，原意是给 R&D 试片让卡）→ **此后每天 00:00–23:30 都被判「计划性空闲」，告警被静默跳过**：12-13 跳 21 次、12-14 跳 **60 次**
+     → **规则写了（<30% 告警）、机制在，但被一张过期豁免文件关掉了，没人发现**
+  3. **没有"空转就补产"的执行回路**：backlog 规则（空转 >10 分钟 → 补）在 `production.yaml` 里，但白天没有人喂任务、没有自动触发
+- 处置（即刻）：
+  1. **已删** `state/gpu-idle-expected.yaml`（备份 `state/archive-gpu-idle-expected-20261213.yaml`）
+  2. **豁免文件规则改写**：必须带 `until` 具体日期时刻 + `owner`，**24 小时内自动失效**；心跳读到过期文件要**告警并忽略**，不能静默跳过
+  3. **设立白天班（09:00–20:00）**：排 backlog（长口播全片 3.4h / 3D 试片 / 备用镜 / 试验线），要求 12-15 09:00 前给出排表
+  4. **自动补产**：白天窗 GPU <20% 持续 20 分钟 → 心跳直接向执行会话派一个 backlog 任务（不是只告警）
+- 责任：CFO 未检查"告警为什么没响"（只看到 19.3% 这个数），且未在 12-13 删豁免文件 → 主责在 CFO

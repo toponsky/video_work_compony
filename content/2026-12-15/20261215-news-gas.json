@@ -1,0 +1,210 @@
+{
+  "type": "news",
+  "slug": "20261215-news-gas",
+  "title": "你家一年烧多少气？中位数 7,438 度，十年最低",
+  "version": "v1",
+  "content_class": "news",
+  "duration_target": 52.833,
+  "demand": {
+    "signal": "冬季收到燃气账单前的当期查询需求（官方统计发布）",
+    "evidence": "线级规则 L1 第二支「官方当天发布+公共性强」：CSO 2026-12-14 11:00《Networked Gas Consumption 2025》；事件日 2026-12-14；平台需求数据查不到（rnote 12-14 六词均无数据）",
+    "test_only": false,
+    "level": "L1-line"
+  },
+  "event_date": "2026-12-14",
+  "event_date_note": "CSO statistical release, 14 December 2026, 11am",
+  "event_date_on_screen": [
+    {
+      "timecode": "00:04.3-00:12.1",
+      "kind": "旁白/字幕",
+      "text": "12 月 14 日，中央统计局公布…"
+    },
+    {
+      "timecode": "00:00:47.83-00:00:52.83",
+      "kind": "片尾来源条",
+      "text": "来源：CSO《Networked Gas Consumption 2025》2026-12-14 发布"
+    }
+  ],
+  "hook_in_first_3s": {
+    "text": "你家一年烧多少气？7,438 度，十年最低。",
+    "audio_window": [
+      0.0,
+      4.9
+    ],
+    "on_screen": "大字『7,438 度』+『十年最低』",
+    "verify": [
+      {
+        "method": "ASR",
+        "window": [
+          0.0,
+          4.4
+        ],
+        "expect_any": [
+          [
+            "7,438",
+            "7438",
+            "七千四百三十八"
+          ],
+          [
+            "十年最低",
+            "10 年最低",
+            "十年最低"
+          ]
+        ]
+      },
+      {
+        "method": "抽帧",
+        "frames": [
+          "0.5",
+          "1.5",
+          "2.5",
+          "3.5"
+        ],
+        "expect": "字幕/大字含『7,438』或『烧多少气』"
+      },
+      {
+        "method": "时长",
+        "rule": "hook 段 4.292s ≤4.5s（渲染 119 帧、装配裁尾 16 帧；前 5 秒结论前置）"
+      }
+    ]
+  },
+  "sources_first_hand": [
+    {
+      "id": "F1",
+      "what": "CSO 发布《Networked Gas Consumption 2025》（2026-12-14 11:00）",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-ngc/networkedgasconsumption2025/",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "F2",
+      "what": "Key Findings：总量 52,798GWh -2%；65/24/11；家庭 5,914GWh -4%；中位数 7,438kWh（-23% vs 2016；十年最低）；697,512 表（+6%）；43%/15%/12%；季节 47/20/7/26",
+      "url": "同上 Key Findings + Statistician's Comment",
+      "published": "2026-12-14"
+    }
+  ],
+  "status_on_screen": "已发布统计（2026-12-14）",
+  "warnings_none": true,
+  "shots": [
+    {
+      "i": 1,
+      "name": "hook",
+      "frames": 103,
+      "dur": 4.2917,
+      "start": 0.0,
+      "end": 4.2917,
+      "seg": "hook-m",
+      "line": "你家一年烧多少气？7,438 度，十年最低。"
+    },
+    {
+      "i": 2,
+      "name": "s2",
+      "frames": 187,
+      "dur": 7.7917,
+      "start": 4.2917,
+      "end": 12.0834,
+      "seg": "m-total",
+      "line": "12 月 14 日，中央统计局公布全国管道气用量：52,798 吉瓦时，少了 2%。"
+    },
+    {
+      "i": 3,
+      "name": "s3",
+      "frames": 136,
+      "dur": 5.6667,
+      "start": 12.0834,
+      "end": 17.7501,
+      "seg": "f-share",
+      "line": "65% 用来发电，24% 商业，家庭只占 11%。"
+    },
+    {
+      "i": 4,
+      "name": "s4",
+      "frames": 187,
+      "dur": 7.7917,
+      "start": 17.7501,
+      "end": 25.5418,
+      "seg": "f-res",
+      "line": "家庭用气 5,914 吉瓦时，比去年少 4%，2016 年来最低。"
+    },
+    {
+      "i": 5,
+      "name": "c1",
+      "frames": 144,
+      "dur": 6.0,
+      "start": 25.5418,
+      "end": 31.5418,
+      "seg": "p1",
+      "line": "家庭中位数 7,438 度，比 2016 年少了 23%。"
+    },
+    {
+      "i": 6,
+      "name": "c2",
+      "frames": 119,
+      "dur": 4.9583,
+      "start": 31.5418,
+      "end": 36.5001,
+      "seg": "p2",
+      "line": "47% 在 1 到 3 月；7 到 9 月只占 7%。"
+    },
+    {
+      "i": 7,
+      "name": "c3",
+      "frames": 119,
+      "dur": 4.9583,
+      "start": 36.5001,
+      "end": 41.4584,
+      "seg": "p3",
+      "line": "43% 的燃气表都在都柏林邮区。"
+    },
+    {
+      "i": 8,
+      "name": "m2",
+      "frames": 153,
+      "dur": 6.375,
+      "start": 41.4584,
+      "end": 47.8334,
+      "seg": "m-region",
+      "line": "都柏林郡 15%、科克 12%；最低是沃特福德 5,930 度。"
+    },
+    {
+      "i": 9,
+      "name": "end",
+      "frames": 120,
+      "dur": 5.0,
+      "start": 47.8334,
+      "end": 52.8334,
+      "seg": "end2shot",
+      "line": ""
+    }
+  ],
+  "charts": [
+    "c1-median",
+    "c2-season",
+    "c3-meters"
+  ],
+  "sources_md": "content/output/20261215-news-gas/v1/sources.md",
+  "publish": {
+    "slot": 1,
+    "date": "2026-12-15",
+    "time": "08:30",
+    "platforms": [
+      "sph",
+      "xhs"
+    ]
+  },
+  "vo_note": "VoxCPM2 实测语速 ~0.21s/字（比 0.19 慢），初稿 6 句超槽位 → 已改写短句并重排时间轴（50.542→53.500s）；无 atempo",
+  "timeline_v2": {
+    "anchors": {
+      "hook": 0.0,
+      "s2": 4.2917,
+      "s3": 12.0834,
+      "s4": 17.7501,
+      "c1": 25.5418,
+      "c2": 31.5418,
+      "c3": 36.5001,
+      "m2": 41.4584,
+      "end": 47.8334
+    },
+    "total": 52.833,
+    "note": "hook 渲染 119 帧 → 装配裁 103 帧(4.292s)（VO 4.28s，不留 0.68s 静音）；后续锚点相应前移 0.666s"
+  }
+}

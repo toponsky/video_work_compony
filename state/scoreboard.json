@@ -1,62 +1,59 @@
 {
- "label": "2026-12-13",
+ "label": "2026-12-14",
  "days": [
-  "2026-12-13"
+  "2026-12-14"
  ],
- "generated_at": "2026-12-13T22:40:00+00:00",
+ "generated_at": "2026-12-14T22:40:00+00:00",
  "rule": "产出25/过闸25/发布20/完播20/违规-10；奖励=资源，惩罚上限=停自选题+降卡时",
  "rows": [
   {
-   "line": "CFO",
-   "score": 95.0,
-   "produced": null,
-   "passed": null,
-   "checked": null,
-   "published": null,
-   "platform_full": null,
-   "avg_completion": null,
-   "penalties": [
-    "推卸责任：把 GPU 利用率低归因于预算不足，而预算已足额给到；不陈述事实、先找外部原因"
-   ],
-   "rank": 1,
-   "reward": "下周优先卡时 + 图片额度+30% + 可自选题",
-   "penalty": "；违规：推卸责任：把 GPU 利用率低归因于预算不足，而预算已足额给到；不陈述事实、先找外部原因"
-  },
-  {
    "line": "搞笑",
-   "score": 85.4,
+   "score": 90.0,
    "produced": 2,
    "passed": 2,
    "checked": 2,
    "published": 2,
    "platform_full": 2,
-   "avg_completion": 0.386,
+   "avg_completion": 0.575,
+   "penalties": [],
+   "rank": 1,
+   "reward": "下周优先卡时 + 图片额度+30% + 可自选题"
+  },
+  {
+   "line": "生活真相",
+   "score": 67.1,
+   "produced": 1,
+   "passed": 1,
+   "checked": 1,
+   "published": 1,
+   "platform_full": 1,
+   "avg_completion": 0.239,
    "penalties": [],
    "rank": 2,
    "reward": "卡时次优先 + 额度+15%"
   },
   {
-   "line": "生活真相",
-   "score": 63.8,
+   "line": "跳舞",
+   "score": 62.6,
    "produced": 1,
    "passed": 1,
    "checked": 1,
    "published": 1,
    "platform_full": 1,
-   "avg_completion": 0.158,
+   "avg_completion": 0.129,
    "penalties": [],
    "rank": 3,
    "reward": "—"
   },
   {
-   "line": "跳舞",
-   "score": 57.5,
+   "line": "新闻",
+   "score": 58.9,
    "produced": 1,
    "passed": 1,
    "checked": 1,
    "published": 1,
    "platform_full": 1,
-   "avg_completion": 0,
+   "avg_completion": 0.034,
    "penalties": [],
    "rank": 4,
    "reward": "—",

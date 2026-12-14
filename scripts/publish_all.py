@@ -200,6 +200,18 @@ def sph_api_publish(item, day, queue_path, logf, dry=False):
            "--file", fpath, "--title", item.get("title", ""), "--desc", item.get("desc", ""),
            "--queue", queue_path, "--slug", item["slug"], "--day", day,
            "--space", "sph-publish-" + str(prof).replace(" ", ""), "--profile", str(prof)]
+    # 2026-12-14 值班 P0：queue.short 没传到 API → 短标题退化成 title[:16]（含 ？， 且截断）
+    # 修法：把 queue.short / item.short 显式传下去；没有就交给脚本 fallback（不破旧行为）
+    _short = (item.get("short") or "").strip()
+    if _short:
+        cmd += ["--short", _short]
+        log(logf, f"SPH_API_SHORT {_short!r}（来源 queue.short）")
+    else:
+        log(logf, f"SPH_API_SHORT_EMPTY 未给 short → 脚本将用 title[:16]={item.get('title','')[:16]!r}")
+    if os.environ.get("PUBLISH_SHORT_CHECK") == "1":
+        print(f"SHORT_CHECK short={_short!r} title16={(item.get('title') or '')[:16]!r}")
+        if _short and _short != (item.get("short") or ""):
+            raise SystemExit("SHORT_MISMATCH")
     if dry:
         cmd.append("--dry")
     try:

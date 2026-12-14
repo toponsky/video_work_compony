@@ -450,7 +450,10 @@ def main():
                                  "--space", space,
                                  "--profile", str(prof0),
                                  "--queue", qpath, "--slug", item["slug"],
-                                 "--day", q.get("day", "")],
+                                 "--day", q.get("day", ""),
+                                 # 2026-12-14 值班 P0：queue.short 没传到 API → 短标题退化成 title[:16]
+                                 # （含全角标点、截断数字；UI 回退路径还会被 _BAD_UI_CHARS 拒）
+                                 "--short", str(item.get("short") or q.get("short") or "")],
                                 capture_output=True, text=True, timeout=1200)
             aout = (rc.stdout or "") + (rc.stderr or "")
             if rc.returncode == 0 and '"ok": true' in aout:

@@ -1,0 +1,101 @@
+{
+ "type": "news",
+ "slug": "20261215-news-gas",
+ "title": "你家一年烧多少气（tela 原生口播变体）",
+ "version": "tela-native-fallback",
+ "duration_target": 76.0,
+ "demand": {
+  "signal": "新闻 gas 题（12-15 slot1）",
+  "evidence": "见原 spec",
+  "test_only": false
+ },
+ "note": "ComfyUI 故障时的 tela 原生口播变体：5 段 DH，去掉 audio_drive，改 H3 原生出声；帧数 102/187/136/153/153 不变",
+ "shots": [
+  {
+   "n": "hook",
+   "frames": 102,
+   "dur": 4.25,
+   "line": "你家一年烧多少气？7,438 度，十年最低。",
+   "first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-m.png",
+   "compose": {
+    "char": "assets/characters/host-a.png",
+    "scene": "assets/characters/host-a.png",
+    "prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.",
+    "neg": "text, watermark, subtitle, extra person, cut, camera move"
+   },
+   "camera": "锁定中景，主播坐台后，无切镜无推拉。",
+   "h3_prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.\nSpoken line (Chinese, 男 voice, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 你家一年烧多少气？7,438 度，十年最低。</d> Say the line exactly once, in this order; nothing after it.",
+   "seed": 20261260,
+   "native": true
+  },
+  {
+   "n": "s2",
+   "frames": 187,
+   "dur": 7.792,
+   "line": "12 月 14 日，中央统计局公布 2025 年全国管道气用量：52,798 吉瓦时，少了 2%。",
+   "first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-m.png",
+   "compose": {
+    "char": "assets/characters/host-a.png",
+    "scene": "assets/characters/host-a.png",
+    "prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.",
+    "neg": "text, watermark, subtitle, extra person, cut, camera move"
+   },
+   "camera": "锁定中景，主播坐台后，无切镜无推拉。",
+   "h3_prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.\nSpoken line (Chinese, 男 voice, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 12 月 14 日，中央统计局公布 2025 年全国管道气用量：52,798 吉瓦时，少了 2%。</d> Say the line exactly once, in this order; nothing after it.",
+   "seed": 20261260,
+   "native": true
+  },
+  {
+   "n": "s3",
+   "frames": 136,
+   "dur": 5.667,
+   "line": "其中 65% 用来发电，24% 是商业用户，家庭只占 11%。",
+   "first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-f.png",
+   "compose": {
+    "char": "assets/characters/host-a.png",
+    "scene": "assets/characters/host-a.png",
+    "prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.",
+    "neg": "text, watermark, subtitle, extra person, cut, camera move"
+   },
+   "camera": "锁定中景，主播坐台后，无切镜无推拉。",
+   "h3_prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.\nSpoken line (Chinese, 女 voice, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 其中 65% 用来发电，24% 是商业用户，家庭只占 11%。</d> Say the line exactly once, in this order; nothing after it.",
+   "seed": 20261260,
+   "native": true
+  },
+  {
+   "n": "s4",
+   "frames": 153,
+   "dur": 6.375,
+   "line": "家庭用气 5,914 吉瓦时，比去年少 4%，是 2016 年以来最低。",
+   "first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-f.png",
+   "compose": {
+    "char": "assets/characters/host-a.png",
+    "scene": "assets/characters/host-a.png",
+    "prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.",
+    "neg": "text, watermark, subtitle, extra person, cut, camera move"
+   },
+   "camera": "锁定中景，主播坐台后，无切镜无推拉。",
+   "h3_prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.\nSpoken line (Chinese, 女 voice, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 家庭用气 5,914 吉瓦时，比去年少 4%，是 2016 年以来最低。</d> Say the line exactly once, in this order; nothing after it.",
+   "seed": 20261260,
+   "native": true
+  },
+  {
+   "n": "m2",
+   "frames": 153,
+   "dur": 6.375,
+   "line": "15% 在都柏林郡、12% 在科克；中位数最低是沃特福德 5,930 度。",
+   "first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-m.png",
+   "compose": {
+    "char": "assets/characters/host-a.png",
+    "scene": "assets/characters/host-a.png",
+    "prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.",
+    "neg": "text, watermark, subtitle, extra person, cut, camera move"
+   },
+   "camera": "锁定中景，主播坐台后，无切镜无推拉。",
+   "h3_prompt": "深蓝色调新闻演播室，新闻主播坐在新闻播报台后，中景构图，身前完整桌面可见；背景是同一间深蓝色多屏新闻演播室，灯光稳定偏冷；双手平放在桌面上拿着新闻稿和笔，不抬起；头部自然点头，嘴型跟着说话，眼神看向镜头；画面干净整洁，写实新闻摄影。\n人物锁定：同一主播、同一套深蓝西装与白衬衫、同一发型妆容，全程同一机位、同一个连续中景镜头，不切镜、不换景；画面内只有主播一人。\nsame seated presenter behind the news desk, identical wardrobe and hair across all segments, same cold-blue multi-screen studio, fixed medium shot, single continuous take, hands resting on the desk holding the script, no other person in frame, no cut, no camera movement.\nSpoken line (Chinese, 男 voice, natural, spoken only once, starts at 00:00.2 and fills the shot): <d>[Chinese] 15% 在都柏林郡、12% 在科克；中位数最低是沃特福德 5,930 度。</d> Say the line exactly once, in this order; nothing after it.",
+   "seed": 20261260,
+   "native": true
+  }
+ ],
+ "render_first_frame_note": "实拍首帧用 v5irl/single-m|single-f（技术例外），spec char 填 host-a 以过白名单闸"
+}

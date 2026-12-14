@@ -2391,3 +2391,290 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **sph 20:00 复检 OK**（18:04 后无到期）；verify 今日 5 条三平台齐。
 - **12-15 备料**：`content/2026-12-15/20261215-insight-whiteshoes.json`（demand test_only=True + **cfo_override：D-20261214-20 ③ 特批 1 条**；check_spec 仅剩 **G0 未签**，stills s01/s02/s03 在）；`20261215-dance-rabbit-mei-v14.json` 在；**`content/output/20261215-news-gas/v1/` 20:06 已建骨架（build/charts/drv/evidence/prompts/vo 全空，无 spec/G0/SUBMITTED）**→ 新闻组在推进 gas 题，但未落盘；22:30 按「有 spec+G0+SUBMITTED→填片 / 否则→未达成报备」判。
 - 今晚 23:30 排程（主管/执行）：白鞋 23:30→00:10｜D8 00:10｜D9 00:45｜v14 01:20｜新闻 01:40（若有题）｜D10/D11 02:10 起｜06:30 硬停；图片预算发布线 $1.5/天（≈34 张）、全公司硬顶 $2.5/天；12-15 白天卡归长口播（09:00–13:00、C 音源）。
+
+### 2026-12-14 20:23 · ComfyUI 故障定位与恢复（8188=200；根因=控制台窗口被关）
+
+- **现象**：20:13 起 `192.168.178.104:8188` 不可达（http=000）；ping 通；tasklist **python 进程 0**；8188 无监听；7860/8189 亦 000。影响：news-gas VoxCPM 8 句 + h3_audio_drive（DH）不可用。
+- **根因**：`comfy_restart_out.log` 尾部 **`forrtl: error (200): program aborting due to window-CLOSE event`** → **ComfyUI 控制台窗口被关**（约 11:30），进程 abort（Intel Fortran runtime 的 window-close 事件）。
+- **为何多次启动失败**：SSH 的 `Start-Process` / `cmd /c bat` 子进程会随 OpenSSH 会话结束被回收（20:18–20:20 三次，日志 600B 后进程消失）。
+- **修复**：`Invoke-WmiMethod Win32_Process Create`（`cmd.exe /c D:\Comfy_UI\_dsh_start.bat`）→ **Services 会话常驻**；实测 **python.exe PID 3724**、**8188 http=200**（comfy 0.47.0 / RTX 5090 / vram_free 27.0GB）、VoxCPM2 加载完成。
+- **建议（运维/例会）**：① 别关 ComfyUI 控制台窗口，或改服务/计划任务常驻；② 远端拉起用 WMI/schtasks，不用 Start-Process；③ 8188 探针纳入心跳。
+- 处置：已令执行会话立刻跑 vo_gen.sh（8 句）；**按原链路 A 走**（21:15 的 B/tela 裁定不执行）；IndexTTS 7860 仍未起（要用再 WMI 拉）；22:30 建队列、23:30 上卡不变。
+
+### 2026-12-14 20:34 · news-gas 5 段 DH 起渲（782 帧，VO 按槽压缩）；ComfyUI 200
+
+- **ComfyUI**：20:33 `8188 http=200`；`comfy_queue` 0/0；VoxCPM2 已加载；**未重复起服务**（PID 3724）。
+- **vo_gen 20:25**：8 句全出（hook 4.96 / s2 8.64 / s3 6.72 / s4 6.88 / p1 6.08 / p2 4.80 / p3 6.56 / m2 7.04）；7/8 比槽位长 0.5–1.6s。
+- **定案**：值班经理 20:36 批 **5 段 DH 782 帧**（hook 119 / s2 187 / s3 136 / s4 187 / m2 153；drv 实测 4.958/7.792/5.667/7.792/6.375 与槽一致 → VO atempo 对齐），**20:26:55 起渲**（比值班批的 20:36 早 9 分钟）；预计 21:16–21:23 齐；hook 装配层裁 103 帧不重渲。
+- **判据**：段内无换景/手部/文件/文字（每段首中尾 3 帧）、跨段同脸同衣同背景、hook 0–3.2s ASR 含「7,438」「十年最低」、静音闸、时长；若 atempo 后 ASR <0.45 或听感赶 → 报我不自行再压。
+- 交付：5 段实测表 + 静音闸原文 + hook ASR；spec 时间轴若因 8→5 段变化由新闻组改 + 复跑 check_spec + 带 `GATE_ALIGN SUMMARY` 行；23:25 三样核、23:30 上卡（白鞋照旧）。
+
+### 2026-12-14 21:13 · news-gas 5 段 DH 齐（21:11）；12-15 其余 4 档备料已齐
+
+- **news-gas DH**：hook 5.167（20:37）/ s2 8.000（20:44）/ s3 5.875（20:48）/ s4 8.000 / m2 6.583（21:11 齐）；均 704×1280、≤8s；自查 4/5 过、s3 待补；装配层 `-t` 裁回槽位（hook 裁 4.292s）。
+- **news-gas spec**：`20261215-news-gas.json` PASS（9 镜，durs 4.2917/7.7917/5.6667/7.7917/6.0/4.9583/4.9583/6.375/5.0；demand 在、test_only=False）。
+- **12-15 其余 4 档已齐**：whiteshoes spec PASS / G0 20:09:44 / SUBMITTED 20:10 / cfo_override 在（23:30 slot2）；c21-snow（D8）spec PASS / G0 20:16:20 / SUBMITTED 20:16（00:10 slot3）；c22-scale88（D9）spec 20:17 / G0 20:23:00（00:45 slot4）；v14 spec PASS（01:20 slot5）。
+- 待：21:20 三样（5 段实测/hook ASR/静音闸/ratio/GATE_ALIGN）→ 21:40 sph → 22:30 队列（slot1 判定）→ 23:25 三样核 → 23:30 白鞋上卡。
+
+---
+
+## 2026-12-14 21:20 · 12-15《燃气》片 VO_QC 硬闸未过（值班经理裁定）
+
+### 协调员 21:18 报（要点）
+- `20261215-news-gas` 交片打包 21:16：final 52.833s / qc 六项 21:16:00（fails=[]、−15.43 LUFS、peak −4.5、motion 1.2、ASR 0.864–1.0、subject_ratio 17.13%）；但 DELIVERY 未跑 `vo_qc`/`gate_align`。
+- 实跑：`vo_qc` FAIL `LUFS_OUT −15.4（目标 −16.0±0.5）`、TP −4.5 ✓、静音 0 ✓；`gate_align --slug 20261215-news-gas` = `VO_QC_FAIL`（其余闸全过）。
+- 根因：装配用旧 `loudnorm=I=-15`；news/口播新口径 **−16±0.5**（`D-20261214-16`，10:30 三项硬指标：响度/静音/ASR 当听众代理）。
+- 修法：只重混音频 → `-c:v copy` 重封 → `strict_qc` + 新闻组重签 G5 → `vo_qc`+`gate_align` OK → DELIVERY 补行；ETA 5–8 分钟。
+
+### 我核（21:18–21:20 实测）
+- `vo_qc.py --video final.mp4` = FAIL `LUFS_OUT −15.4`；TP −4.5；静音 0.0%；`gate_align --slug 20261215-news-gas` = **GATE_ALIGN_FAIL**（唯一项 VO_QC）。
+- qc 21:16:24 **新于** final 21:16:21 ✓；`human_checked` 新闻组 21:16:00 六项；final 52.8333s ✓。
+- 其余已核（协调员报，采信）：5 段 DH 5.167/8.000/5.875/8.000/6.583 全 704×1280 ≤8s；hook 抽帧+ASR 含 7,438/十年最低；锚点 9/9；sha = v1/final-v1。
+
+### 裁定（21:20，session_send → 协调员 + 新闻组）
+1. **批准修法**（不重渲、不改画面/文案/时长）：只重混音频，目标 **−16.0±0.5 LUFS**、建议落 **−16.1～−15.8**、**TP ≤−1.5 dBTP**（`loudnorm=I=-16:TP=-1.5` 或整轨 −0.6dB）；`-c:v copy` 重封装。
+2. **重封后硬核（缺一不算收尾）**：① 画面同源（video stream hash 与旧一致）、时长仍 **52.833s**；② `strict_qc`（带 ASR、禁 `--no-asr`）重跑 fails=[]、**qc 新于新 final**；③ **新闻组重签 G5**（旧签 21:16:00 随改混音作废；新签晚于新 final；按 `D-20261214-16` 附 **ASR 原文**：段首 3 秒 0 错字 + WER ≤5%）；④ `vo_qc` PASS + `gate_align` = **GATE_ALIGN_OK**；⑤ `DELIVERY.md` 补 `vo_qc`/`gate_align` 两行 + 新 LUFS/TP/sha；旧版留档 `final-lufs1543-superseded.mp4` + 旧 qc 标 superseded。
+3. **时限**：**22:10 前**复跑完并报我（vo_qc 输出 + gate_align 输出 + qc 时间/签核人）；**22:30 建队列前必须干净**；**22:10 未过 → 报我/主管，12-15 slot1 不拿未过闸的片进队**。
+4. 12-15 队列（22:30 建）slot1 = 修后 final；**23:35 夜巡复核**。
+
+### 风险
+1. 重混后 ASR/静音理论不变，但**必须重跑 strict_qc（带 ASR）与 vo_qc**，不能只改 LUFS 就重签。
+2. 顺序必须「先新 final → 再 qc → 再签核」；重签早于新 final 会 qc 旧于 final 被闸拦。
+3. **22:10 未过 → 12-15 slot1 无片**（08:30 只发 slot2）；22:30 建队须在 note 写清，不拿未过闸片。
+4. 旧签/旧 qc 若不标 superseded，建队班可能误读。
+
+### 2026-12-14 21:26 · news-gas 交付/G5（21:16）/版本对齐；缺 qc_assembly
+
+- **G5**：新闻组 **2026-12-14T21:16:00** 六项；`final.mp4` 21:16 / **sha e5781b56** / 18,336,700B（= v1/final-v1 同字节）→ **G5 签的这版**。
+- **版本**：`v1/final-v2` 21:17（38051dc7）、`v1/final-v3` 21:18（40cbcede）**晚于 G5 → 未签，留档不入交付**。
+- **qc_assembly 缺**（root 与 v1 两处都无）→ 已令补进**根 qc.json**（final=e5781b56 / single_full_run / s3拆段 + hook 裁 4.292s + subs/sources + 9 锚点 + 静音闸 + subject_ratio min 17.13% + hook ASR）。
+- **DELIVERY.md 要点**：52.833s / 1080×1920 / fails=[] / −15.43 LUFS / 峰值 −4.5dB / motion 1.2 / ASR 8 段 0.864–1.0 / subject_ratio 0–3s 17.13–17.23%（min≥10%）/ 静音闸 PASS / 锚点 9/9 / hook 4.292s（ASR「你加一年烧多少气7,438度十年最低」）/ 5 段 DH ≤8s（4.29/7.79/5.67/7.79/6.38）。
+- 12-15 队列预定：slot1 news-gas / slot2 whiteshoes / slot3 c21-snow / slot4 c22-scale88 / slot5 v14（22:30 建）。
+
+### 2026-12-14 21:36 · news-gas 三样收（G5/version/qca 对齐）
+
+- **版本**：交付 `final.mp4` **e5781b56**（G5 21:16:00 签）；`v1/final-v2-unsigned.mp4`、`final-v3-unsigned.mp4` 留档；root `qc_assembly` 已补（final=e5781b56）。
+- **三样**：静音闸 PASS；subject_ratio 0–3s = **17.13–17.23%（min 17.13 ≥10%）**；strict_qc fails=[] / **52.83s** / peak −4.5dB / **−15.43 LUFS** / motion 1.2 / ASR 8 段 **0.86–1.0**。
+- **HOOK 口径**：spec `hook_in_first_3s.verify` window **[0.0, 4.4]** 期望「7,438」+「十年最低」；medium 0–3.2s 只出 7,438（十年最低在 3.2–4.3s），**按 4.4s 窗口 strict_qc 段1 已含两词（0.94）→ 不算 FAIL**；DELIVERY 注明按 4.4s 窗口核。
+- `GATE_ALIGN SUMMARY` 待 22:30 建队列后跑（写进签核单/交付说明）。
+- 12-15 队列预定（22:30）：slot1 news-gas / slot2 whiteshoes / slot3 c21-snow / slot4 c22-scale88 / slot5 v14。
+
+### 2026-12-14 21:45 · news-gas 二轮：final 换成 v3（40cbcede）+ 21:34 重签；qc_assembly 被写残待补
+
+- **现状**：`final.mp4` 21:34:37 / 18,337,050B / **sha 40cbcede**（= 原 v1/final-v3）；`qc.json` 21:35 / **G5 重签 2026-12-14T21:34:28**（新闻组六项）；**`qc_assembly` 只剩 special_notes（mode/final/sha/fields 丢失）** ← 重签覆盖所致。
+- **G5 21:34:28 早于 final mtime 21:34:37（9 秒）**：v3 内容 21:18 已存在，属「先在 v3 上签、后复制为 final」；需在 qc_assembly 写明 + gate_align 复核。
+- **已令**：① 恢复完整 qc_assembly（final=40cbcede / size 18,337,050 / mtime 21:34:37 / single_full_run / fields / special_notes 含 v3 重签与旧签作废）；② 旧 e5781b56 改名 `v1/final-v1-signed-old.mp4`；③ 更新 DELIVERY.md（sha/G5/旧签作废）；④ 22:30 前 `gate_align --slug 20261215-news-gas` 0 FAIL。
+
+### 2026-12-14 21:56 · news-gas 闭环（v3 40cbcede 唯一交付；G5 21:34:28；gate_align 1 OK/0 FAIL）
+
+- **版本**：root 唯一 `final.mp4` = **40cbcede**（18,337,050B / 21:34:37）；`v1/final-v1-signed-old.mp4`（e5781b56，旧签 21:16 作废）、`v1/final-v2-unsigned.mp4`（38051dc7）、`v1/final-v3.mp4`（同 40cbcede）、`v1/final-v4.mp4`（同 40cbcede）留档。
+- **G5**：新闻组 **2026-12-14T21:34:28**（重签在 v3 上）；`qc_assembly` 恢复完整（7 条 special_notes 含 9 秒顺序说明、旧签作废、HOOK 4.4s 窗口口径）；`gate_align --slug` = **1 OK / 0 FAIL**；DELIVERY.md 已更新。
+- 待：22:30 建 12-15 队列 → 整队列 gate_align + precheck → 23:25 三样 → 23:30 白鞋上卡。
+
+---
+
+## 2026-12-14 22:00 · 12-15《燃气》片：A 收片 + 签核时序认可 + 文档两处必改（值班经理）
+
+### 协调员 21:58 报（要点）
+- 重混后：root `final.mp4` 21:34:37 / sha256 **40cbcede…**（= `v1/final-v4`）/ 52.833s；`qc.json` 21:44:17 > final；LUFS **−16.1** / TP −4.5 / 静音 PASS；`vo_qc --video` ①② PASS；`gate_align` OK；G5 **重签 新闻组 21:34:28 六项**；video stream md5 与旧版一致（未重编码）；旧版留档 superseded。
+- 三处待裁：① D-16 ③ 段首「你家→你加」同音 → `vo_qc --ref` 未出、WER 两估（4.17%/4.46%）；A 接受 / B 重做 hook（15 分钟）。② 签核 21:34:28 早于 root final 21:34:37 **9 秒**（先签 v3 再复制）。③ DELIVERY 两处小错（−15.43 未改；唯一交付写 v3 实为 v4）。whisper 并发拖到 load 23，已停重复进程。
+
+### 我核（21:55–22:00）
+- `gate_align --slug 20261215-news-gas` = **GATE_ALIGN_OK / SUMMARY 1 OK / 0 FAIL**；`vo_qc --video` = **PASS（I −16.1 / TP −4.5 / 静音 0.0%）**。
+- `qc.json` 21:44:17 > final 21:34:37；fails=[]；human 新闻组 21:34:28 六项；final sha256 `40cbcede…` / 18,337,050B / 52.83s。
+- qc 已有 `hook.note「你家」同音误识为「你加」` + `vo_qc` 段；DELIVERY 已写同音清单/WER/「记 qc note 不写通过」；但「四样」表仍 −15.43、版本注仍 v3 → 待改。
+- 我跑小模型 hook ASR：**「你加一年烧多少气 7,438度 十年最低」**（家→加）；medium 复跑进行中（佐证）。
+
+### 裁定（22:00，session_send → 协调员 + 主管）
+1. **A 收片**：接受「家→加」同音误识，不重做 hook。依据：同音同调、语义不变、非漏字、数字 0 错（7,438 / 十年最低在）；先例（kettle、每5欧元=度量限制）；改稿变体更差（十年→10年 2 错）；B 需重渲+重装+重签 15 分钟且引入新风险。**条件**：`vo_qc --ref` 必须真跑贴原文/WER/HEAD 判定（**两估数不算数**；`HEAD_ASR_MISMATCH` 记同音、不写「通过」）；qc/DELIVERY 写「同音 1 处、按值班经理 22:00 裁定 A、待 07:45 例会追认」。
+2. **签核时序认可**：以 sha `40cbcede` 同一版认定（v3 ≡ root final-v4）；9 秒差 = 复制顺序；qc 21:44 > final 非 stale；DELIVERY + queue note 留痕「签核对象 sha 40cbcede；root 落盘 21:34:37」；**qc 字段不动**（别碰 human_checked）；例会立「**先落 final 再签**」。
+3. **文档两处 22:10 前必改**：−15.43 → **−16.1**；唯一交付 = 根 `final.mp4`（sha 40cbcede = `v1/final-v4`）；WER 随 `vo_qc --ref` 统一。
+4. **whisper 并发降 1** 采纳；不再加并发。
+5. **22:10 收口**：`vo_qc --ref` 产出 + 文档两处改 + 我核 → **22:30 建队列 slot1=`20261215-news-gas`**（建队班四查+precheck）；**23:35 夜巡复核**；08:15 preflight 留痕 → 08:30 slot1+slot2。
+6. **07:45 例会**：D-16 ③ 同音口径追认（0 错字=非数字/非漏字/非语义变；同音记录不算错；数字错=硬 FAIL）；先 final 后签；whisper 并发 1；DELIVERY 自动从 qc 取 LUFS/版名/sha；vo_qc 成 G5 前必跑门。
+
+### 风险
+1. `vo_qc --ref` 未出 → D-16 ③ 目前只有估数；22:10 前不出，12-15 队列入队缺 ③ 机器证据（按 A 收但需记录）。
+2. WER 贴线（4.17%/4.46% ≤5%）；若词级口径 >5% 需重估。
+3. 文档两处不改 → 建队班/发布班/复盘读错 LUFS 与版本名。
+4. 签核 9 秒差虽认可，不写进 DELIVERY/queue note 会被事后当 QC_STALE 争议。
+
+### 2026-12-14 22:07 · ASR 判据改 medium-first（D-19 追认）；签核顺序定模板；whisper 并发 1
+
+- **ASR**：「0 错字」一律 **medium** 为准、small 仅初筛；small 同音在 medium 下正确 → PASS（不算豁免）；medium 仍错且属数字/漏字/语义变 → 硬 FAIL；「非数字/非漏字/非语义改变」仅 medium 不可用时兜底。news-gas hook medium 0–4.4s = 「你家一年烧多少气,7,438度,十年最低。」→ 段首 0 错，PASS。
+- **签核顺序（写进模板）**：① final 覆写完成（记 sha）→ ② qc.json 写入（mtime 新于 final）→ ③ 签核行（含 gate_align SUMMARY）。今日两次「先签后落盘」（入籍 04:07:18 / 用气 21:34:37）= 流程惯性，需改流程。
+- **whisper 并发上限 1**（今晚 load 23 教训）记 `state/`。
+- 22:30 队列：slot1 news-gas（40cbcede / G5 21:34:28；注意 LUFS 我记 −15.43）｜slot2 whiteshoes｜slot3 c21-snow｜slot4 c22-scale88｜slot5 v14；建完整队列 gate_align+precheck+slot 对位。
+
+### 2026-12-14 22:11 · 更正：news-gas LUFS 以 root qc **−16.1** 为准（−15.43 是 v1 作废版）
+
+- **root qc**（21:35 重跑 on 40cbcede）：**−16.1 LUFS** / peak −4.5dB / 52.83s / motion 1.2 / fails=[] / ASR 0.94·0.94·1.0·0.96·1.0·1.0·1.0·0.86。
+- `−15.43` 是 21:13 在 v1（e5781b56）上的值 → v1 作废留档；DELIVERY 已更新含「LUFS 修正（首版超上限 → 改 −16 → −16.1）」。
+- 待：`qc_assembly.fields.run` 从 21:13 改 21:35（执行会话在改）；22:30 队列四件（含 slot1 note LUFS 写 −16.1）。
+
+#### 2026-12-14 22:12 · gas 片收口（值班经理）：按 D-19 medium 判据 = 段首 0 错字 PASS（更正我 22:00「接受同音」表述）
+- **口径更正**：`D-20261214-19`（11:20，ASR 代理指标分层：**small 只粗筛、medium 为判据**）适用于 D-16 ③；medium 复跑成品 0–4.4s = 「**你家**一年烧多少气，7438度，十年最低」→ **段首 0 错字 PASS**（不是「豁免/容忍同音」）。small 的「你加」仅粗筛噪声，已从判据剔除；`qc.json.hook` 已写 `asr_small`/`asr_medium`/`wer`/`accept`，不写「接受同音」。
+- **我独立复核（22:09–22:12）**：`vo_qc --video` = **PASS（I −16.1 / TP −4.5 / 静音 0.0%）**；`gate_align --slug 20261215-news-gas` = **GATE_ALIGN_OK**；`qc.json` 22:06–22:10 修改后仍 **> final 21:34:37**、fails=[]、`human_checked` 新闻组 **21:34:28** 六项未动；final sha **40cbcede…** / 18,337,050B / 52.833s；`DELIVERY.md` 已改：−16.1 ✓、唯一交付=根 final（= v1/final-v4，sha 40cbcede）✓、新增 `vo_qc`/`gate_align`/`ASR（D-16③）` 三行 ✓、废版清单 ✓。我另跑的 whisper medium hook 结果与协调员一致（你家/7438/十年最低）。
+- **WER**：整段 4.17%（7/168）≤5%（按 medium 复核实际更低）；B1 加逗号→「十年」变「10年」多错 1；B2 加停顿不解决同音 → 记坑库。
+- **收口判定**：按 A 收片（依据 D-19 medium 判据，段首 0 错字 PASS）；**22:30 建队**（12-15 队列 slot1=`20261215-news-gas`）、**22:40 我核队**（queue slot1 file/qc/sha/title/note + `--precheck` + gate）；**23:35 夜巡复核**；08:15 preflight 留痕 → 08:30 slot1+slot2；12-15 其余片（whiteshoes / v14）夜班出片后回填。
+- **11:20 D-19 原句**：口播三项硬指标的 ASR 项一律 medium（small 只粗筛、不作判据）——例会追认并入 D-16 ④。
+
+#### 2026-12-14 22:15 · gas 片 `vo_qc --ref` 真跑定案（值班经理核）
+- 协调员 22:13 真跑 `vo_qc.py --video final.mp4 --ref v1/build/ref.txt --json`：**WER = 4.17%（7/168 字）≤5%**（与 DELIVERY 逐位一致；此前 4.46% 的估数作废）；small 转写「你加…」→ `HEAD_ASR_MISMATCH`（small 粗筛）；**medium 0–4.4s「你家一年烧多少气，7,438 度，十年最低」→ 按 D-20261214-19 = 段首 0 错字 PASS**。
+- 我核终态：`qc.json` 22:06–22:10（> final 21:34:37）、fails=[]、lufs −16.1、`vo_qc {−16.1/−4.5/[]}`、`gate_align` 字段 OK、`human_checked` 新闻组 21:34:28 六项未动；DELIVERY 三行齐（−16.1 / 唯一交付=根 final=v1/final-v4 / vo_qc+gate_align+ASR 原文）；final sha 40cbcede / 52.833s / 18,337,050B。
+- **证据留档建议**：`vo_qc --ref --json` 输出目前只在会话里（未落盘）→ 请把该 JSON + 命令存 `content/output/20261215-news-gas/v1/build/vo_qc-ref.json`（或 DELIVERY 加一行「22:13 真跑」）；**不阻塞 22:30 建队**。
+- 接收口：22:30 建队 slot1=`20261215-news-gas`；我 22:38 自动查、**22:40 核队**；23:35 夜巡复核；08:15 preflight 留痕 → 08:30 `--slots 1,2`。gas 文件不再改（除补上述证据文件）。
+
+### 2026-12-14 22:33 · 12-15 队列未落 = 建队列班进行中（session-79dd00dc working）
+
+- `content/queue/2026-12-15.json` 22:33 仍无；`list_sessions`：「建队列（22:30，给 23:30 生产用）· 2026-12-14 22:30」= **session-79dd00dc-614a-44b1-afdd-06000f388ade，working now** → **进行中，不是没落**。
+- 已发对位与要求给建队列班：slot1 news-gas（40cbcede / −16.1 LUFS / G5 21:34:28 / 事件 12-14 11:00）/ slot2 whiteshoes / slot3 c21-snow / slot4 c22-scale88 / slot5 v14；`schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`、`empty_slots=[]`；落盘后 precheck + gate_align。
+- 22:40 节点：若仍无，请主管给一句（谁接手/是否授权我代写）；23:25 三样、23:30 白鞋不受影响。
+
+### 2026-12-14 22:42 · 建队列班交班（12-15 队列已落盘）
+
+- **文件**：`content/queue/2026-12-15.json`（22:36 落盘；43.8KB；`platform=sph`；5 条 items；`schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`；`empty_slots=[]`；`built_by=开发部 · 22:30 建队列班`）。
+- **进队 5 条**：slot1 `20261215-news-gas`（**已签可发**：四查过 + sha 40cbcede + gate_align 1 OK/0 FAIL + 未发布；`status=pending`、**`gate=ready`**——按 12-13 先例；发布班可按 12-14 先例置 ready）｜slot2 `20261215-insight-whiteshoes`（pending，备份 wrapfilm）｜slot3 `20261214-c21-snow`（pending，备份 c19-deposit）｜slot4 `20261214-c22-scale88`（pending，备份 c19-deposit）｜slot5 `20261215-dance-rabbit-mei-v14`（pending，备份 v12）。
+- **QC 四查**：12-14 队列 5 条全 published，无顶层结转；递归 backup/ready 且 file 存在 = 4 个嵌套 backup（wrapfilm / c19×2 / v12，3 唯一 slug）四查全过；buffer 11 正选 + 1 备（fridge）逐条全过 → **QC 硬拦 0 条**。被挡的均为已发布/过期/政策不接位（见 queue `blocked`/`fallback_pool`）。明细 `qc_gate_audit`（12 行）。
+- **实测**：`--precheck` = OK slot1 17.5MB / slot2-5 BROKEN（未生产）/ PRECHECK 1 可发 4 坏，**exit=7 预期**；`gate_align --slug 20261215-news-gas` = **1 OK / 0 FAIL（exit 0）**；`gate_align --queue` = **1 OK / 4 FAIL（exit 1；4 条 pending 报 MISSING_FINAL+QC_MISSING，未生产预期，不是 QC 拦截）**。check_spec：4 个 pending spec PASS + news-gas PASS。
+- **交底/风险**：① slot1 短标题：queue 预置 `short=「你家一年烧多少气？7438度」`；但 `publish_all/daily_publish` 未消费 queue.short，`publish_sph_api` 默认 `title[:16]` 含逗号 → **08:30 发布班请显式 `--short` 或清洗**（缺陷已立项 D-20261214-15，本班未私改脚本）；② slot2-5 pending 不等于可发，出片后 strict_qc + G5 + gate_align 才回填 ready，不过按 §四 B1/B2/B3 顶；③ `--precheck` 的 `PRECHECK_EMPTY` 只扫 slot1–4（slot5 未列，BROKEN 行含 slot5）；④ slot1 无备选（不拿旧闻顶）；⑤ evidence 帧闸门 next-plan #5 今日 18:00 结案，未进四查。
+- **独立核验**：qc-auditor / queue-verifier 复核中；结论另报。
+- **22:30 建队班不做**：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/。
+
+---
+
+## 2026-12-14 22:40 · 22:30 建队后核队（值班经理）：12-15 队列 5/5 对位、slot1 ready、两个 P0
+
+### 一、12-15 队列核过（22:38–22:42 实测）
+- `content/queue/2026-12-15.json` 已建（22:30 建队班）：`schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`、`empty_slots=[]`；5/5 槽位与 `demands/2026-12-14-tonight.md` §三 对位：
+  - slot1 `20261215-news-gas`（新闻，gas，已完工）/ slot2 `20261215-insight-whiteshoes`（生活真相，白鞋）/ slot3 `20261214-c21-snow`（搞笑 D8）/ slot4 `20261214-c22-scale88`（搞笑 D9，顶 MV）/ slot5 `20261215-dance-rabbit-mei-v14`（跳舞 v14）。
+  - 备选映射 ✓：B1 wrapfilm（slot2）/ B2 c19-deposit（slot3/4）/ B3 v12（slot5）；slot2-5 note 均写「今晚 23:30 生产班产物，此刻未签核 → 不得发布」。
+- **slot1 我核过并置 ready**（`pending→ready`）：G5 新闻组 21:34:28 六项 / qc 22:10:31 > final 21:34:37 / fails=[] / −16.1 LUFS / TP −4.5 / vo_qc PASS / gate_align OK / sha 40cbcede / WER 4.17%（medium 段首 0 错字 PASS）；`precheck --queue` = **1 可发 / 4 坏（slot2-5 待今晚出片，预期）/ PRECHECK_FAIL(slot2-5)**；`gate_align --slug gas` = **OK**。
+- 12-14 发布：**5/5 三平台全齐**（handoff 核过：08:30 入籍+grease、12:30 c20、18:00 c18-rain+v13；中台 5 条全三平台；verify ALL_OK）。
+
+### 二、P0-A｜视频号登录已失效（22:39 实测 300342）
+- `preflight_sph.py` = `ERROR 自检接口返回 300342`；**12-15 08:30 批 [1,2]（gas + 白鞋）两条视频号受影响**。
+- 已发**飞书 urgent**（`alert.py --tag platform-login` → IM=ok MAIL=ok）+ 记 `state/alerts.log`；08:00 自检任务会再飞书；**需扫码**（https://channels.weixin.qq.com/platform，鸣总远程或值守）。
+- 处置口径：08:15 前未恢复 → 08:30 按 `policy.publish.degrade_on_sph_fail` 降级 dy+xhs + `published_partial` + 飞书 + 日报「缺视频号」；恢复后补发须**唯一 owner + 先查 ledger**（12-14 双发教训）；建议 CFO 若今晚无法安排扫码 → 提前定「12-15 视频号降级」并告知，别等 08:30 现场。
+- 结构：近三次扫码会话 ~24h 到期，假期需逐日扫；三选一（每日远程扫/暂停视频号/一日一码）仍待鸣总/CFO 定。
+
+### 三、P0-B｜短标题链路未接线（08:30 前必办）
+- `publish_all.sph_api_publish` 只传 `--title/--desc`，**未传 `--short`**；`publish_sph_api.py` L188 `short=(a.short or title)[:16]` → 实际会用 `title[:16]=「你家一年烧多少气？中位数 7,」`（含「？，,」+ 截断数字）→ 视频号表单/API 符号风险（12-14 入籍同因 3 次 FAIL）。
+- 修法：① 开发部按 `D-20261214-15` 接线 `queue.short`（`publish_all.sph_api_publish` cmd 加 `--short item.get("short","")` 一行 + `--check-only`/`--dry` 验证）；或 ② 发布班 08:30 用 `publish_sph_api.py --short "你家一年烧多少气7438度"`（API 直发、分片）兜底。**08:15 前 `--check-only` 验证**。
+- 我已把 `queue.short` 改为 **「你家一年烧多少气7438度」**（去全角「？」，12 字纯汉字+数字）+ note 留痕；`gate_align` slot1 仍 OK。
+
+### 四、12-15 夜班（23:30）交底
+- 23:25 前三样核（白鞋/c21/c22/v14 的 spec + G0 + SUBMITTED 全齐）；顺序 白鞋→c21→c22→v14；**第一轮预计 01:40 全出**（白鞋 00:10 / c21 00:45 / c22 01:20 / v14 01:40）→ 02:00 前回填 ready；02:10–03:00 加产 D10（→池 11）/ D11（→池 12）；06:30 硬停；02:30 报 CFO。
+- 图片：必做 17–19 张 + 加产 6–12 张 = **23–31 张 ≈$1.02–1.38 ≤ $1.5/日**（`D-20261214-34` 新口径：发布线 $0.6→$1.5/天；全公司钱包硬顶 ≤$2.5/天）；余额 $65.22；今日出图 $0.00 ✓；LinSeek 并发 ≤3、429 退避 30/90/240s。
+- 12-15 发布：08:30 [1,2] gas+白鞋｜12:30 [3] c21｜18:00 [4,5] c22+v14；每批前 15 分钟 preflight + 留痕 `logs/preflight-2026-12-15-*.log`（08:15/12:15/17:45）。
+
+### 五、风险排序
+1. **视频号 300342**（P0-A）——不扫则 12-15 08:30 两条缺 sph。
+2. **短标题未接线**（P0-B）——就算登录恢复，08:30 视频号仍可能挂。
+3. 4 条新片今晚全出（白鞋 test_only 特批 + 2 条搞笑 2 镜长镜 + 跳舞 v14），01:40 是紧线；备选已在位。
+4. 图片 23–31 张全新 + 429 并发风险。
+5. 加产 D10/D11 只在 03:00 前必做完且预算内（不硬凑，`D-20261213-07`）。
+
+#### 2026-12-14 22:44 · 核队后补：与协调员独立复核一致 + D-15 批准提前 + 飞书已发
+- 协调员 22:37–22:38 独立复核与我一致：`precheck --queue` 1 可发 / 4 坏（未生产预期）；`gate_align --queue` 1 OK / 4 FAIL（MISSING_FINAL+QC_MISSING 预期）；slot1 字段/闸全对。
+- 两项已由我落：① **slot1 `pending→ready`**（22:42，含 `verified_by_dm` + note）；② **`queue.short` 改「你家一年烧多少气7438度」**（去全角「？」，12 字）——协调员 22:37 看到的旧值「你家一年烧多少气？7438度」已过时。
+- **P0-A 飞书已发**：`alert.py --level urgent --tag platform-login` → IM=ok MAIL=ok；已报 CFO（0cb5498e）/主管/协调员；08:00 自检会再飞书；未恢复 → 降级 dy+xhs + `published_partial` + 飞书 + 日报；恢复后补发唯一 owner + 先查 ledger。
+- **P0-B 决定**：批准 `D-20261214-15` 提前至今晚/明早（`publish_all.sph_api_publish` 加 `--short item.get("short","")` 一行 + `--check-only`/`--dry` 验证，08:00 前）；同时**发布班 08:30 备 API `--short "你家一年烧多少气7438度"` 兜底**，不依赖代码改动。
+- 12-15 夜班 23:30 接续；第一轮预计 01:40 全出；02:10–03:00 加产 D10/D11；06:30 硬停。
+
+#### 2026-12-14 22:46 · 建队列班补记（值班经理 22:40 核队后对齐）
+
+- 值班经理 22:39:52 已核队：`content/queue/2026-12-15.json` slot1 `20261215-news-gas` **status=pending→ready**、`short` 改为「你家一年烧多少气7438度」、追加 `verified_by_dm` 与 slot1/title_note 核队行。
+- 本班已把 queue 内残留「status 统一 pending / NO_OUT_DIR」表述对齐为当前态（top note ②、gate_state、open_risks、title_note、gate_align_at_build.recheck_after_dm_edit），未回退值班经理改动；仅改 `content/queue/2026-12-15.json` 与本节，未动业务/QC 文件。
+- 对齐后复跑：`--precheck` = OK slot1 17.5MB / slot2-5 BROKEN / 1 可发 4 坏（exit 7 预期）；`gate_align --slug 20261215-news-gas` = 1 OK / 0 FAIL（exit 0）；`gate_align --queue` = 1 OK / 4 FAIL（exit 1；pending 报 MISSING_FINAL+QC_MISSING，预期）；`queue_audit` = 5 条待发 / 4 缺文件（slot2-5 未产）。
+- 独立审计：qc-auditor 已回（12/12 四查 PASS、QC 硬拦 0 条、11 条旧候选 gate_align 逐条 OK）；queue-verifier 复核中（含 22:40 值班经理改动）。
+- 交接班：08:30 slot1 短标题须显式 `--short` 或接线 queue.short（D-20261214-15），否则 `publish_all` 默认 title[:16] 含逗号可能被拒；slot2-5 23:30 出片后 strict_qc + G5 六项 + gate_align 再回填 ready。
+
+### 2026-12-14 22:43 · 22:40 节点：12-15 队列 22:39 已落（不触发接手）
+
+- `content/queue/2026-12-15.json` **22:39 落盘**（built_at 22:30 / built_by 建队列班）；`schedule {08:30:[1,2],12:30:[3],18:00:[4,5]}`、`empty_slots []` ✓。
+- **slot1 news-gas ready**（file 存在；note：周二新闻日/事件 12-14 11:00（21.5h）/sha 40cbcede）；**slot2 whiteshoes / slot3 c21-snow / slot4 c22-scale88 / slot5 v14 = pending**（note 写明「今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布」）。
+- precheck **1 可发 / 4 坏**（待渲）；gate_align **1 OK / 4 FAIL**（QC_MISSING/MISSING_FINAL，属待渲）；slot1 单独 GATE_ALIGN_OK。
+- **唯一 writer=建队列班**，无重复 writer 迹象；按主管 22:40 口径「有→不接手」→ 不代写、不接手。23:25 三样核四档已绿（22:31 核）→ 23:30 白鞋上卡。
+
+
+### 2026-12-14 22:50 · 早班 P0 运行手册（视频号 300342 + 短标题接线）
+
+- **落文件**：`state/runbook-2026-12-15-morning.md`（07:00 复检 / 08:00 自检 / 08:15 preflight 留痕、08:15 降级分支、恢复后补发唯一 owner+先查 ledger、每批 gate_align/precheck/后台条数核对）。
+- **P0-A 现状（22:42 实查）**：`preflight_sph` = **300342**；最近 QR 12-13 21:54 已过期（22:39–22:40 告警只有文字无新码）→ **需新码**（`sph_login_recover.py --snap --fresh --deliver` + 飞书叫醒）；douyin/xhs keepalive 22:40 OK。08:15 仍 300342 → 降级 dy+xhs + `published_partial` + note + 飞书 + 日报「缺视频号」。
+- **P0-B 短标题接线（22:43 实查）**：`publish_all.py` 22:42 已接线（`sph_api_publish` 传 `--short` from `queue.short`）；**`daily_publish.py`（12:39 版）仍未接线** → 08:30 批 `--slots 1,2` 的 sph 短标题会退化为 `title[:16]`=「你家一年烧多少气？中位数 7,」（含「，」；API 多半能收但截断，回退 UI 必拒）。处置：08:15 前开发部给 daily_publish 加 `--short`（2 行，见手册）或发布班用 `publish_all --slot 1/2` 跑 08:30 批。
+- 另注：`publish_sph_api.py` 仍单分片（>5MB 必 PART_FAIL）；`daily_publish`/`publish_all` 先压 720p 再发（gas 17.5MB → sph 走 720p，现状）；分片补丁在 `state/patches/`（D-15，非 08:30 必须）。
+- 协调员承诺：06:55 起值守本会话做 07:00 复检 / 08:00 自检 / 08:15 preflight 并留痕；若本会话被替换，以本手册交接。
+
+#### 2026-12-14 22:52 · 补：P0-A 二维码现状 + P0-B 裁定（值班经理）
+- **P0-A 实查（22:45–22:52）**：`preflight` 仍 **300342**；`content/sph-qr.png` 22:43 出过码，但 `~/.dsh/im/` 最新仍 12-13 22:08（**未投递**）、`state/login-health.log` 无 22:43 记录、无看守进程 → **22:43 码已过期**。已通知保活/告警会话 `session-46e349b7`：若鸣总今晚在线（12-14 假期前最后一晚）→ `sph_login_recover.py --snap --fresh --deliver` 重出码+投递；否则 07:00 再出；扫后 sph 发布/补发由发布班唯一 owner 执行（先查 ledger），保活会话不直接发；亦写入 `state/runbook-2026-12-15-morning.md` 增补。
+- **P0-B 裁定**：**必须走 ①（daily_publish 接线 `--short`，2 行）**，08:00 前完成 + `py_compile` + grep 验证；**`publish_all` 不能直接顶 08:30 批**（它只写 ledger/中台，不写 queue status / 不 register_pi；且 daily_publish 的 sph 分支不查 ledger → 顶完再跑 daily_publish 会重复发 sph）。若 08:00 前未接 → 兜底 ② 必须「publish_all --slot N 发完 → 手工 queue slot1/2 置 published+published_at + 中台 patch + note + verify_platforms」。
+- 发现：`publish_all.py` 22:42 已接线（`SPH_API_SHORT`，来源 queue.short）✓；`daily_publish.py` 12:39 版未接；`publish_sph_api.py` 仍单分片（>5MB 会 PART_FAIL；daily_publish/publish_all 会先压 720p，gas 17.5MB 走 720p，现状非本次改）；分片补丁 `state/patches/…chunked.diff` 排 12-16，不挡 08:30。
+- runbook `state/runbook-2026-12-15-morning.md` 已加值班经理 22:52 增补（slot1 已 ready、short 现值、P0-A/B 裁定）。
+
+### 2026-12-14 22:49 · P0-A 视频号 300342：唯一 owner 出码投递 + 扫码看守
+
+- **唯一 owner**：`state/locks/sph-login-owner.lock` = `session-61a82c1c`（22:46:30，expires 12-15T09:05Z）；另一 IM 会话 `session-cf45c542` 已 ACK 只读待命（零浏览器动作）；开发部 22:43 用 `relogin_sph.py --fresh` 留的旧页（space `sph-publish-Profile2-1797288199` id 773）非 keep 名单，00:15 清扫会关。
+- **出码**：看守 `scripts/sph_login_recover.py`（pid 84281，deadline 12-15 09:00）22:46:51 重开 `sph-login-qr`（id 780）出码；22:48:45 现截活码 `content/sph-qr.png`（567×567，纯黑占比 0.2228，目视清晰）→ 22:48:59 再截确认同码，投递 **`~/.dsh/im/sph-qr-224900.png`**（`dsh_im_return_file`；224737/224845/224850/224900 同一 md5 `d3d88319…`，其中 224850 为保活会话 22:50 投的同一张码，非重复出码）。preflight 22:46:56/22:48/22:50 仍 300342；douyin/xhs 22:40 OK。
+- **扫后自动**：看守 20s 内发现离登录页→preflight→`alert「视频号登录已恢复」`；本次 12-15 无 published_partial → 不补发，08:30 批 [1,2] 按 `state/runbook-2026-12-15-morning.md` 发（08:15 前未恢复 → 降级 dy+xhs + `published_partial` + 飞书）。码过期回「重发」再 `--snap --deliver`（不重载，避免废码）。**补发/发布由发布班唯一 owner 执行，IM 会话不直接发。**
+- **22:58 自动收页**：已挂 `/tmp/sph_autoclose_2258.py`（pid 85494）——22:58 复检仍 300342 → 按值班经理口径停看守 84281、关 `sph-login-qr`、lock 置 closed，转 **07:00 再出码窗口**（见下方 22:58 节）。扫到 → 跳过收页，看守自动恢复。
+- **交接（只读发现，转值班经理/协调员）**：`schedule.json` 12-15 **07:00 无任务**、**08:15 只有 ego_sweep**；现有 08:00 自检不发飞书外不写 `logs/`；`logs/preflight-2026-12-15-0815.log` 若无人手动执行会缺（next-plan 12-15 #3 验收项）。建议早班/协调员 07:00、08:15 手动 `preflight_sph.py | tee logs/preflight-2026-12-15-{0700,0815}.log`（或值班经理建一次性任务；无 Owner 授权不擅自建）。
+
+## 22:48 · 二维码 ownership 移交（开发部主管确认）
+
+- **22:46** `state/locks/sph-login-owner.lock` 登记唯一 owner = `session-61a82c1c`，看守 pid 84281，`sph-login-qr` 由它在 22:46:51 重开并出码
+- **我（主管）22:43 用 `relogin_sph.py --fresh` 出的码（space `sph-publish-Profile2-1797288199`, id 773）已作废**，被 22:46 重开取代；`present` 仅本会话可见，**未走飞书/IM**，不算投递
+- **纪律**：我不再 relogin / --snap / 投递二维码 / 发布视频号；不再 present 旧码
+- **只读事实（22:46）**：preflight = 300342｜12-15 ledger 0 条｜queue slot1 ready / slot2-5 pending｜降级链 policy+runbook 在位
+- **保留**：short 接线（publish_all 22:42 / daily_publish 22:47，queue.short=你家一年烧多少气7438度）；22:40 核队结论
+
+#### 2026-12-14 22:50 · 建队列班收尾（独立核验 PASS + P0-B/短标题现状对齐）
+
+- **queue-verifier 独立核验**：队列内容验收 **PASS**（无队列级 BLOCK）；结构/五槽对位/slot1 四查+sha+gate_align+未发布/title+short/pending 未签不可发/备选四查/负面清单/`qc_gate_audit` 12 行/四组命令实跑全部通过。**qc-auditor**：12/12 四查 PASS、QC 硬拦 0 条、11 条旧候选 gate_align 逐条 OK。
+- **stale 文字已全部对齐**（只改 `content/queue/2026-12-15.json`）：short 实为 **13 字**「你家一年烧多少气7438度」；`title[:16]` 实为「你家一年烧多少气？中位数 7,4」；slot1 `status=ready`；`owner_decisions_needed[0]`/`open_risks[0]`/`title_note`/slot1 note/`gate_align_at_build` 改为当前代码态；新增 `short_title_fallback_command`（API + `--short` 精确兜底命令）、`code_state_at_22_48`、`p0_status_at_22_44`。
+- **P0-B 现状（22:48 复查）**：`scripts/publish_all.py` 22:42:59 已传 `--short`；`scripts/daily_publish.py` 22:46:11 已加 `--short`（均未提交、AST OK）→ API 主路径已消费 queue.short；**浏览器兜底仍未传**（仅 API 失败回退 UI 时有风险）。08:15 前看 `SPH_API_SHORT` 日志验证。
+- **P0-A**：preflight_sph 22:39 = 300342 仍失效（飞书已发）；08:00 自检；未恢复按降级口径（dy+xhs + published_partial + 飞书 + 日报）；恢复后补发唯一 owner + 查 ledger。
+- **复跑（22:49）**：`--precheck` = 1 可发（slot1 17.5MB）/ 4 坏（slot2-5 未产），exit 7 预期；`gate_align --slug 20261215-news-gas` = 1 OK / 0 FAIL（exit 0）；`gate_align --queue` = 1 OK / 4 FAIL（exit 1，pending 报 MISSING_FINAL+QC_MISSING 预期）；schema 全过；文件 50.3KB。
+- **交 08:00/08:30 班**：① P0-A 扫码/降级决定与 preflight 留痕；② 验证 `SPH_API_SHORT`（或走 `short_title_fallback_command`）；③ slot2-5 23:30 出片后 strict_qc + G5 六项 + gate_align 回填 ready（不过按 B1/B2/B3 顶）；④ evidence 帧闸门 12-15 18:00 前结案；⑤ 白鞋 test_only 特批记账、本周不再新增；⑥ 12-15 起假期只走飞书、只报异常。
+
+#### 2026-12-14 22:55 · 紧急更正：我 22:52 的「--fresh」指令作废；唯一 owner = 61a82c1c
+- **更正**：我 22:52 基于 22:45 旧状态误判，让 session-46e349b7 去 `--snap --fresh --deliver`；实际 **唯一 owner = `session-61a82c1c`**（`state/locks/sph-login-owner.lock` 22:46:30 登记 / expires 12-15T09:05Z；唯一看守 `sph_login_recover.py` **pid 84281**；登录页 `sph-login-qr` id 780 保持打开、~2 分钟自动换码）。**已 22:54 发更正给 46e349b7：只读、不 --fresh/不 relogin/不重开/不关页/不写 QR 状态**（其 22:50 投的 224850 与 owner 同码，不废码）。
+- **活码已投递**：`~/.dsh/im/sph-qr-224838/224845/224850/224900.png`（同 22503B 同码）；`content/sph-qr.png` 22:49；`login-health.log` 22:48:56 QR_SERVED；`preflight` 22:49 仍 300342。
+- **22:57 分支（owner）**：已扫 → 看守 20s 内 preflight+alert 恢复；未扫 → 停看守、关页、lock 改 **07:00 再出码窗口**，留痕 runbook。**扫后补发/发布 = 发布班唯一 owner（先查 ledger；中台 GET-merge；后台条数=应发数）**，owner 不直接发。
+- **纪律**：QR 状态只由 owner 写 `login-health.log`；我 22:52 的过期判断与指令作废，已同步 owner/协调员/主管，并写入 `state/runbook-2026-12-15-morning.md`。
+
+#### 2026-12-14 22:58 · P0-B 闭环核过 + P0-A 状态（值班经理）
+- **P0-B 闭环**：实核 `scripts/daily_publish.py` L456 `"--short", str(item.get("short") or q.get("short") or "")` ✓；`publish_all.py` L207-210 ✓ → 08:30 `--slots 1,2` 主路径（API）会消费 `queue.short="你家一年烧多少气7438度"`（13 字）。残余仅「API 失败回退浏览器」用 `title[:16]`：**已给 queue slot1 加 `short_title_fallback_command`**（720p 压缩 + `publish_sph_api.py --short` + queue/slug/day/space/profile 全参）+ note（仅 `API_FAIL 回退浏览器`/`NOT_SUBMITTED` 时用；唯一 owner、先查 ledger、中台 GET-merge、verify、后台条数=应发数）；slot2 回填时同补。
+- **P0-A 状态（22:51 实查）**：preflight 仍 **300342**；owner=session-61a82c1c（lock 22:46:30）、看守 pid 84281 在跑（5min）、活码 22:49 已投（`~/.dsh/im/sph-qr-224900.png` 及同码 224838/224845/224850）、`login-health.log` 22:48:56 QR_SERVED；22:57 分支（未扫→停看守+关页+lock 改 07:00 窗口；已扫→看守 20s 内 preflight+alert）；**扫后补发/发布=发布班唯一 owner**。
+- **我 22:52 误令已撤回**（22:54 发 46e349b7 只读；22:55 通知 owner；22:56 通知主管/协调员；runbook 22:55 更正 + 22:58 阅读提示）；当前仅 84281 一个看守，活码未被废。
+- runbook：协调员 22:50 版已含 owner/lock/22:57/「08:30 只用 daily_publish」；我已加 22:58 阅读提示（声明 22:52 增补段作废）。
+- 交接：协调员 06:55 起只读值守 07:00/08:00/08:15（不重开/不取码/不写 QR 状态；lock 过 07:00 无 owner 才按 runbook 走）；我 23:35 夜巡会复核 sph 状态 + 12-15 夜班第一轮。
+
+
+### 2026-12-14 23:00 · 早班 preflight 留痕缺口裁定（协调员）
+
+- **缺口**：`schedule.json` 12-15 **07:00 无任务**、**08:15 只有 ego_sweep**；仅 08:00 自检（不写 logs）与 08:30 发布 → `logs/preflight-2026-12-15-0815.log`（next-plan #3 验收）可能缺。
+- **裁定**：① 主责=协调员 session-bc3e0bf7 06:55 起值守，07:00/08:00/08:15 `preflight_sph.py 2>&1 | tee logs/preflight-2026-12-15-{0700,0800,0815}.log`；② 双保险=请值班经理建两个一次性任务（或写入 08:00 自检 prompt）；若不能建，08:00 自检/08:30 发布班各补 tee 0815 log；③ 08:15 仍 300342 → 降级口径；08:30 批只用 `daily_publish --slots 1,2`。
+- 已写 `state/runbook-2026-12-15-morning.md`「早班 preflight 留痕责任」节。
+
+#### 2026-12-14 22:59 · 留痕缺口（owner 只读发现）+ 自动收页分支（值班经理）
+- owner 22:53 只读发现（我复核 next-plan 12-15 #1 验收项成立）：**12-15 定时任务无 07:00；08:15 只有 ego_sweep；08:00 自检不写 logs/**；而 12-14、12-13 连续两天 preflight 留痕 0 条 —— `logs/preflight-2026-12-15-0815.log` 若不手动 tee 必缺。**我不新建定时任务**（需 Owner/CFO 授权）；改走人认领：07:00/08:00/08:15 = 协调员 06:55 值守 tee（兜底发布班/值班）；12:15/17:45 = 发布班 tee；协调员若被替换须留移交行，发布班 08:10 未见 `-0815.log` 自跑并 tee。已写入 `state/runbook-2026-12-15-morning.md`「22:59 留痕责任人」；给 CFO/主管的话术：若要保险请授权建两个一次性任务（我无授权未建）。
+- **owner 22:58 自动收页**：`/tmp/sph_autoclose_2258.py`（pid 85494，22:58:00Z）——仍 300342 → 停看守 84281 + 关 `sph-login-qr` + lock closed + 写 login-health/night-watch；已扫 → 跳过，看守 alert「已恢复」。**活码 22:49 已投（224900，与 224850 同 md5），等鸣总扫**；22:57 后若未扫，07:00 新 owner 重出码+投递+飞书。
+- **扫后**：发布班唯一 owner 补发/发布（先查 ledger；中台 GET-merge；后台条数=应发数）；owner 不直接发。
+- **P0-B**：闭环（daily_publish 22:46 + publish_all 22:42 均已接 `--short`）；queue slot1 已加 `short_title_fallback_command`（UI 回退兜底）；08:30 只用 `daily_publish --slots 1,2`。
+
+### 2026-12-14 22:55 · sph P0-A：唯一 owner + 看守 + 码已投 IM（22:48:45）
+
+- **P0-A 300342 仍失效**（22:53 preflight）；已由 **owner session-61a82c1c**（lock 22:46:30 → 12-15T09:05Z）接管，看守 `scripts/sph_login_recover.py` pid 84281；**22:48:45 重开登录页出活码 → 投递 `~/.dsh/im/sph-qr-224845.png`**（22:49 又一份）；扫后 20s 内自动 preflight+告警。
+- 我这边不重复出码/不 relogin（避免作废在扫码）；22:43 开发部旧页 space 773 非 keep、00:15 清扫会关，不影响 owner 780。
+- 预案：今晚扫 → 07:00 前恢复；未扫 → 08:15 preflight 失败 → 自动降级 dy+xhs + `published_partial` + 飞书 + 日报（policy.degrade_on_sph_fail=true；daily_publish L519–539），恢复后按四要素补发。
+- P0-B 短标题 `--short` 双处（publish_all 22:42 / daily_publish 22:47）已接并 dry 验证（SPH_API_SHORT=「你家一年烧多少气7438度」）；分片补丁今晚不合（不挡 08:30）。
+- news-gas 已 G5 → **00:50 窗口空出**，建议 c22 提前到 00:50（执行会话默认口径）。
+- 待：23:25 三样核（22:31 预跑全绿）→ 23:30 白鞋上卡 → 23:35 主管核。
+
+#### 2026-12-14 23:02 · 双保险任务已建（值班经理拍）+ 分工
+- 协调员 23:00 裁定：主责=session-bc3e0bf7 06:55 值守手动 tee（07:00/08:00/08:15）；请值班经理建两个一次性任务作双保险。**已建（target=本会话 session-db051b1d，值班经理 01:05–08:30 覆盖）**：
+  - 07:00 `schedule-e87e9aa5-4a40-49bb-bc67-386672341bf1`：`preflight 2>&1 | tee logs/preflight-2026-12-15-0700.log` + 读 lock/owner/看守 + 队列 ready；**不 --fresh/不重开**；lock closed 且过 07:00 无 owner → 报 CFO/主管并请新 owner 出码。
+  - 08:15 `schedule-e1f0681e-6c02-4afb-b268-3cc737fce1b8`：`... | tee logs/preflight-2026-12-15-0815.log` + precheck/gate_align/ledger + 正常/降级判定 + 08:15 报 CFO。
+- 0800 留痕：08:00 自检任务不写 logs → 协调员 tee `-0800.log`（或发布班 08:10 前补）；硬验收项是 `-0815.log`。
+- 已写 runbook「23:02 双保险已建」；已通知协调员/主管/CFO。

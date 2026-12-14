@@ -1,0 +1,777 @@
+{
+  "day": "2026-12-15",
+  "date": "2026-12-15",
+  "platform": "sph",
+  "built_at": "2026-12-14T22:30:00+00:00",
+  "built_by": "开发部 · 22:30 建队列班（只建队列：不出片、不渲染、不发布、不注册中台）",
+  "built_actual_at": "2026-12-14T22:37:32Z",
+  "note": "12-15 队列骨架（2026-12-14 22:30 建，按 company/23-quality-gate.md 建队时逐条过 G5 签核口径）。依据：demands/2026-12-14-tonight.md（CFO 20:00 定档）§三/§四/§八、demands/2026-12-15-insight-spec.md、state/next-plan.md「2026-12-15 计划」、state/handoff-2026-12-14-night.md、state/night-watch.md（22:15 收口）、state/buffer.json（22:24 扫）、content/2026-12-15/ + content/2026-12-14/ 实有 spec（排期模板写的 content/2026-12-08/ 是旧日期目录，已按实际目录取 spec）。① 今日（12-14）队列 5 条**全部 published**（news 08:49:34 / grease 08:32:15 / c20 12:31:56 / c18 18:00:58 / v13 18:03:08）→ 无顶层 backup/ready 未发条目；递归扫描 status∈(backup/ready/pending) 且 file 存在 = 4 个嵌套 backup（3 个唯一 slug：wrapfilm / c19-deposit / v12），四查全过 → **QC 硬拦 0 条**。② **已签可发 1 条**：slot1 `20261215-news-gas`（四查：qc 22:10:31 > final 21:34:37 / fails=[] / human_checked 新闻组 21:34:28 六项 / qc_assembly sha 40cbcede 一致；gate_align 1 OK / 0 FAIL；52.833s / 1080×1920 / −16.1 LUFS / peak −4.5dB / motion 1.2 / ASR 0.864–1.0；事件 12-14 11:00 → 08:30 = 21.5h ≤24h；未发布）→ 进队，**status=ready、gate=ready**（22:40 值班经理核队后置 ready；见 `verified_by_dm`；本队 22:30 落盘时为 pending/gate=ready，与 12-13 先例一致）。③ slot2/3/4/5 是**今晚 23:30 生产班产物**（此刻文件不存在、未签核，status 统一 pending、gate=pending_production）；出片后必须 strict_qc（G4）+ 组 G5 六项（含 gate_align 行）+ 回填 ready 才能发；**pending 不等于可发**，发布闸仍按 qc.json / fails / human_checked / 新旧硬检（exit 8）。④ 备选：slot2→wrapfilm / slot3+slot4→c19-deposit / slot5→v12（均池内已签、四查过、0 新图）；**slot1 无备选**（新闻不拿旧闻/超 24h 顶，失败则 slot1 空并报备）。⑤ **empty_slots=[]**：五档全有片/待产；12-15 周二新闻日 slot1 已有片（news-gas）。⑥ 12-15 起假期模式：只走飞书、只报异常；sph 失效按 policy degrade_on_sph_fail 自动降级 dy+xhs，但必须响亮标记（D-20261213-16），不许静默。⑦ 生活真相 ≤1/天（policy daily_max_1）：全天仅 whiteshoes 1 条（test_only，CFO 特批 D-20261214-20 ③）。⑧ MV 停线（D-20261213-37）：无 MV 槽。⑨ 本班不做：不出片、不渲染、不发布、不注册中台、不放宽 QC、不改 company/、不私改脚本。⑩ 实跑：precheck = 1 OK / 4 BROKEN（pending 未产，exit 7 预期）；gate_align --slug news-gas = 1 OK / 0 FAIL；`gate_align --queue` = 1 OK / 4 FAIL（4 条 pending 报 MISSING_FINAL + QC_MISSING：目录已存在、成片/签核未产，属未生产正常态，不是 QC 拦截）→ 详见 precheck_at_build / gate_align_at_build / qc_gate_audit。",
+  "schedule": {
+    "08:30": [
+      1,
+      2
+    ],
+    "12:30": [
+      3
+    ],
+    "18:00": [
+      4,
+      5
+    ]
+  },
+  "schedule_note": "08:30：slot1 news-gas（已签，52.833s）+ slot2 whiteshoes；12:30：slot3 c21-snow；18:00：slot4 c22-scale88 + slot5 v14。与 demands/2026-12-14-tonight.md §八、state/policy.yaml publish.runs / daily_mix.slot_map 一致（08:30 slot1+2 / 12:30 slot3 / 18:00 slot4+5）。",
+  "profile": "Profile 2",
+  "profile_note": "API 路径默认 Profile 2；每批前 15 分钟 preflight_sph.py 必须 PASS 并在 logs/ 留时间戳（08:15 / 12:15 / 17:45）；07:00 先验证视频号登录。假期模式 12-15 起：sph 失效（300342 等）按 D-20261213-16 / degrade_on_sph_fail 自动降级 dy+xhs，但必须响亮标记（队列 note 写「缺视频号+原因码」、状态 published_partial、飞书告警、日报「缺视频号」清单），不许静默；12-15 起只走飞书、只报异常（D-20261213-14）。 【22:44 值班经理更新】preflight_sph 22:39 实测 300342（登录失效，P0-A）：飞书已发 CFO/主管/协调员；08:00 自检再告警；08:30 前未恢复 → 按 degrade_on_sph_fail 自动降级 dy+xhs + published_partial + 飞书 + 日报清单；恢复后补发须唯一 owner + 先查 ledger。",
+  "carryover_check": {
+    "source": "content/queue/2026-12-14.json",
+    "checked_at": "2026-12-14T22:37:32Z",
+    "items_total": 5,
+    "published": 5,
+    "top_level_backup_or_ready_unpublished": 0,
+    "backup_entries_with_file": 4,
+    "unique_backup_slugs": 3,
+    "buffer_items": 11,
+    "buffer_backups": 1,
+    "qc_blocked": 0,
+    "detail": "12-14 队列 5 条全部 published（slot1 news 08:49:34｜slot2 grease 08:32:15｜slot3 c20 12:31:56｜slot4 c18 18:00:58｜slot5 v13 18:03:08）→ 无未发顶层条目。递归扫描 status∈(backup/ready/pending) 且 file 存在：4 个嵌套 backup（slot2 wrapfilm；slot3/4 c19-deposit；slot5 v12），3 个唯一 slug；四查全过：qc.json 存在 / fails=[] / human_checked 六项 / qc 新于 final（wrapfilm 19:58:11>19:45:20；c19 19:51:34>19:36:57；v12 10:30:18>10:24:22）→ **QC 硬拦 0 条**。另 state/buffer.json（22:24 扫）11 正选 + 1 备（fridge）逐条四查全过（见 qc_gate_audit）；其中 `20261215-news-gas` 已签并取为 slot1 → 22:39 buffer_scan 已排除已入队 news-gas：10 正选 + 1 备（与队后口径一致；不含今晚新产 D10/D11）。除 4 个 backup 外，池内其余未接位条目均为「政策不接位」（同日跳舞 1 条 / 生活真相 ≤1/天 / backup-only），非 QC 拦截，见 fallback_pool/blocked。"
+  },
+  "empty_slots": [],
+  "empty_slots_note": "无空槽：五档全有片/待产（slot1 已签可发；slot2-5 今晚 23:30 生产）。12-15 周二=新闻日，slot1 必须有片已满足（news-gas，21.5h≤24h）。若今夜某条 G4/G5 FAIL 且备选尽 → 该槽按需求单 §四 空档并报 CFO，不许拿未签核片顶。",
+  "gate_state": {
+    "signed_ready_now": 1,
+    "signed_ready_now_note": "slot1 `20261215-news-gas` 四查全过（qc.json 22:10:31 / fails=[] / human_checked 新闻组 2026-12-14T21:34:28 六项齐 / qc 新于 final 21:34:37）+ sha256 40cbcede… 与 qc_assembly 一致 + gate_align 1 OK/0 FAIL + 52.833s / 1080×1920 / −16.1 LUFS / peak −4.5dB / motion 1.2 / ASR 0.864–1.0 / sources.md 2,191B + 未发布。status=ready、gate=ready（22:40 值班经理核队后置 ready，verified_by_dm；本队 22:30 落盘时为 pending/gate=ready）。",
+    "pending_production": "slot2 `20261215-insight-whiteshoes`（今晚 23:30–00:10，3 镜 15.0s，test_only 特批）、slot3 `20261214-c21-snow`（00:10–00:45，2 镜 8.0+7.1）、slot4 `20261214-c22-scale88`（00:45–01:20，2 镜 8.0+7.1）、slot5 `20261215-dance-rabbit-mei-v14`（01:20–02:00，340 帧）。四条 G0 均已签（20:09:44 / 20:16:20 / 20:23:00 / 20:08:38）、spec 已过 G2、交接单已 SUBMITTED（20:10 / 20:16 / 20:23 / 20:10），由执行会话 session-dc0f1373 独占渲染；**出片后必须 strict_qc + 组 G5 六项 + gate_align 才回填 ready**；壳子里 pending 不等于可发；任一不过按需求单 §四 备选顶（B1 wrapfilm / B2 c19-deposit / B3 v12）。",
+    "qc_blocked": "0 条（今日队列 4 个 backup 条目 + buffer 11 正选 + 1 备，四查全过；无「qc.json 缺 / fails 非空 / 无 human_checked / qc 旧于成片」的条目；被政策挡下的见 blocked）。",
+    "spec_g2": "22:30 后实跑 check_spec：`20261215-news-gas` PASS（9 镜，10 警告，已交付）；`20261215-insight-whiteshoes` PASS（3 镜，3 条 no-end 警告 + TESTONLY_OVERRIDE 已按特批放行）；`20261214-c21-snow` PASS（2 镜，0 警告）；`20261214-c22-scale88` PASS（2 镜，0 警告）；`20261215-dance-rabbit-mei-v14` PASS（1 镜，dance 线）。",
+    "preflight": "每批前 15 分钟 preflight_sph.py 必须 PASS 并在 logs/ 留时间戳（08:15 / 12:15 / 17:45）；07:00 先复检视频号；12-15 起假期模式只走飞书、只报异常（D-20261213-14）。sph 失效 → 自动降级 dy+xhs + 响亮标记（D-20261213-16），不许静默。【22:44 值班经理】preflight_sph 22:39 实测 300342（登录失效，P0-A）；飞书已发；08:00 自检再告警；08:30 前未恢复按降级口径执行。"
+  },
+  "qc_gate_audit": {
+    "checked_at": "2026-12-14T22:37:32Z",
+    "standard": "company/23-quality-gate.md §7 / §1 发布环节；口径=scripts/daily_publish.py::_qc_gate()：qc.json 存在（按 slug 目录）、fails 为空、human_checked 非空（六项）、qc.json mtime >= final.mp4 mtime；附加核未发布 + gate_align + qc_assembly sha。",
+    "criteria": [
+      "qc.json 存在",
+      "fails 为空",
+      "human_checked 存在且六项齐",
+      "qc.json 不旧于 final.mp4",
+      "未发布过（ledger/queue/log）",
+      "slot1 另核 gate_align 与 sha256（qc_assembly）"
+    ],
+    "rows": [
+      {
+        "slug": "20261210-dance-rabbit-mei-b3",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "跳舞组",
+        "human_checked_at": "2026-12-10T03:45:46",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-10T03:44:55",
+        "qc_mtime": "2026-12-10T03:45:46",
+        "qc_minus_final_s": 51.5,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": null,
+        "duration": 14.38,
+        "resolution": "1080x1920",
+        "motion": 4.7,
+        "peak_db": -5.2,
+        "lufs": -14.14,
+        "verdict": "PASS",
+        "note": "单镜 dance：无 qc_assembly 块（签核时未要求）；四查全过；gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-insight-washveg",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-13T09:38:17",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T09:28:19",
+        "qc_mtime": "2026-12-13T09:38:17",
+        "qc_minus_final_s": 597.4,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "da6a259a2127",
+        "duration": 14.42,
+        "resolution": "1080x1920",
+        "motion": 3.0,
+        "peak_db": -2.8,
+        "lufs": -15.13,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261215-news-gas",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "新闻组",
+        "human_checked_at": "2026-12-14T21:34:28",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-14T21:34:37",
+        "qc_mtime": "2026-12-14T22:10:31",
+        "qc_minus_final_s": 2153.9,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "40cbcede8b99",
+        "duration": 52.83,
+        "resolution": "1080x1920",
+        "motion": 1.2,
+        "peak_db": -4.5,
+        "lufs": -16.1,
+        "gate_align": "GATE_ALIGN_OK 20261215-news-gas｜1 OK / 0 FAIL",
+        "verdict": "PASS",
+        "note": "已签可发（slot1）；gate_align 1 OK/0 FAIL；sha256 40cbcede… 与 qc_assembly 一致；未发布"
+      },
+      {
+        "slug": "20261213-insight-toothpaste",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-13T08:00:50",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T03:35:24",
+        "qc_mtime": "2026-12-13T08:01:05",
+        "qc_minus_final_s": 15941.1,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "b5e647908487",
+        "duration": 11.93,
+        "resolution": "1080x1920",
+        "motion": 3.0,
+        "peak_db": -1.6,
+        "lufs": -13.5,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-dance-rabbit-mei-v12",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "跳舞组",
+        "human_checked_at": "2026-12-13T10:30:18",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T10:24:22",
+        "qc_mtime": "2026-12-13T10:30:18",
+        "qc_minus_final_s": 355.4,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "13a31f920d5b",
+        "duration": 14.38,
+        "resolution": "1080x1920",
+        "motion": 8.2,
+        "peak_db": -5.2,
+        "lufs": -14.14,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261209-dance-rabbit-mei-v6b",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "Owner",
+        "human_checked_at": "2026-12-09T09:09:55",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-09T01:01:37",
+        "qc_mtime": "2026-12-09T09:09:55",
+        "qc_minus_final_s": 29298.1,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": null,
+        "duration": 14.38,
+        "resolution": "1080x1920",
+        "motion": 5.5,
+        "peak_db": -5.2,
+        "lufs": -14.14,
+        "verdict": "PASS",
+        "note": "human_checked.by=Owner（鸣总亲自验收=有效 G5，2026-12-09 09:15 变更记录）；四查全过；gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261212-insight-ricepot",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-12T16:17:19",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-12T15:39:33",
+        "qc_mtime": "2026-12-12T16:21:53",
+        "qc_minus_final_s": 2540.3,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "cc84e6cbdaba",
+        "duration": 16.25,
+        "resolution": "1080x1920",
+        "motion": 2.6,
+        "peak_db": -3.1,
+        "lufs": -14.49,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-insight-egg",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-13T01:50:50",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T01:44:00",
+        "qc_mtime": "2026-12-13T01:50:56",
+        "qc_minus_final_s": 415.5,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "bc51f11a3790",
+        "duration": 15.46,
+        "resolution": "1080x1920",
+        "motion": 2.3,
+        "peak_db": -1.5,
+        "lufs": -13.96,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-insight-wrapfilm",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-13T19:58:11",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T19:45:20",
+        "qc_mtime": "2026-12-13T19:58:11",
+        "qc_minus_final_s": 770.8,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "2a33d7365522",
+        "duration": 15.42,
+        "resolution": "1080x1920",
+        "motion": 3.2,
+        "peak_db": -2.3,
+        "lufs": -15.02,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-dance-rabbit-mei-v11",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "跳舞组",
+        "human_checked_at": "2026-12-13T02:57:50",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T02:55:22",
+        "qc_mtime": "2026-12-13T03:04:33",
+        "qc_minus_final_s": 551.0,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "a1e1b44d4597",
+        "duration": 14.38,
+        "resolution": "1080x1920",
+        "motion": 7.5,
+        "peak_db": -5.2,
+        "lufs": -14.14,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261213-c19-deposit",
+        "pool": "buffer.json 正选",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "搞笑组",
+        "human_checked_at": "2026-12-13T19:51:34",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-13T19:36:57",
+        "qc_mtime": "2026-12-13T19:51:34",
+        "qc_minus_final_s": 877.4,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": true,
+        "sha256_prefix": "7a59cb969d35",
+        "duration": 16.33,
+        "resolution": "1080x1920",
+        "motion": 1.1,
+        "peak_db": -1.4,
+        "lufs": -15.92,
+        "verdict": "PASS",
+        "note": "gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      },
+      {
+        "slug": "20261210-insight-fridge",
+        "pool": "buffer.json backup-only",
+        "qc_exists": true,
+        "fails": [],
+        "human_checked_by": "生活真相组",
+        "human_checked_at": "2026-12-09T19:17:37",
+        "human_items_all_six": true,
+        "final_mtime": "2026-12-09T19:12:44",
+        "qc_mtime": "2026-12-09T19:17:37",
+        "qc_minus_final_s": 293.2,
+        "qc_newer_or_equal_final": true,
+        "published": false,
+        "qc_assembly_sha_match": null,
+        "duration": 15.54,
+        "resolution": "1080x1920",
+        "motion": 3.1,
+        "peak_db": -3.7,
+        "lufs": -14.34,
+        "verdict": "PASS",
+        "note": "backup-only（美型/说教争议，启用须 CFO/鸣总口径）；四查全过；gate_align 字段无（12-14 12:30 前签核，按 D-20261214-12 不追溯）"
+      }
+    ],
+    "blocked_by_qc": [],
+    "blocked_note": "无任何 slug 因四查不过被 QC 拦下（0 条）。被挡在队列之外的均为已发布/过期/政策不接位（见 blocked），不是 QC 失败。"
+  },
+  "owner_decisions_needed": [
+    "**视频号短标题（slot1，08:30 前验证）**：queue.short=「你家一年烧多少气7438度」（13 字=8 汉字+4 数字+「度」，无符号）。**22:42:59 `scripts/publish_all.py` 已传 `--short`；22:46:11 `scripts/daily_publish.py` 已加 `--short`（均未提交、AST OK）→ 08:30 API 主路径已消费 queue.short**；**残余**：两脚本的浏览器兜底（回退 `publish_platform.py`）仍未传 `--short`，仅当 API 失败回退 UI 时会用 `title[:16]`=「你家一年烧多少气？中位数 7,4」（含「？」「，」，UI 必拒）；若 08:00 前脚本被回滚则复现。**待办**：08:15 前按 runbook 验证（看 08:30 日志 `SPH_API_SHORT`，或 `publish_all --dry`）；未生效时走 `short_title_fallback_command` 兜底；把 runbook/night-watch 的「未接线」旧表述同步。",
+    "**evidence 帧闸门（next-plan 12-15 #5，18:00 结案）**：12-15 进队片 `human_checked.evidence` 覆盖未达 5/5；按 next-plan 须在今天 18:00 前二选一（开发部落地 QC_NO_EVIDENCE 闸 或 CFO 书面放弃）。本队列未把它当四查/发布闸（23-quality-gate 未列），不拦建队；但发布班/复盘须按最新裁定执行。",
+    "**今夜 4 条生产任一条 G4/G5 FAIL**：按需求单 §四 备选顶（B1 wrapfilm→slot2 / B2 c19-deposit→slot3 或 slot4 / B3 v12→slot5）；顶上也要过闸；备选尽则空档并报 CFO，**不许拿未签核片顶**。",
+    "**slot1 无备选**：若 news-gas 发布前被 QC/版本/来源问题拦下 → slot1 不拿旧闻/超 24h 片顶，空档并报备（周二不许静默空）。",
+    "**视频号登录 300342**：07:00/08:00 复检；08:30 前未恢复 → 按 D-20261213-16 降级 dy+xhs + published_partial + 飞书 + 日报清单，不许静默（12-15 起只走飞书）。"
+  ],
+  "open_risks": [
+    "短标题链路（P0-B，22:48 校正）：queue.short=「你家一年烧多少气7438度」；`publish_all.py` 22:42:59、`daily_publish.py` 22:46:11 已接 `--short`（未提交、AST OK）→ **API 主路径已消费**；**残余**：浏览器兜底（API 失败回退 `publish_platform.py`）仍未传 `--short` → 会用 `title[:16]`=「你家一年烧多少气？中位数 7,4」（含「？」「，」），UI 必拒；若脚本被回滚则复现。08:15 前验证（`SPH_API_SHORT` 日志 / `publish_all --dry`）；兜底命令见 `short_title_fallback_command`；注意直发后仍要补 dy/xhs（查 ledger 防重）。",
+    "slot2-5 今晚才出片：此刻无 final/qc，precheck 报 BROKEN 是正常态；出片后必须 G4+G5+gate_align 完成并回填 ready 才能发；若未回填，发布闸会 exit 8 拒发（不是丢档，是保护）。",
+    "gate_align --queue 会把 pending 4 条判 FAIL（实际只报 MISSING_FINAL + QC_MISSING；目录已由 stills/prompts 存在、成片/签核未产）→ 这是「尚未生产」的预期，不是 QC 拦截；发布前复跑应达 5/5 OK（或按 backup 顶后 5 槽齐）。",
+    "evidence 帧闸门（D-20261214-12/next-plan #5）12-15 18:00 前须结案；当前 12-15 进队片未见 evidence 字段（news-gas/backups 部分无），若 CFO 选择落地闸、发布班须按新口径补；不改变本队列四查结论。",
+    "备选片 gate_align 字段：wrapfilm/c19/v12 签于 12-13（早于 D-20261214-12 生效边界「12-14 12:30 前已签不追溯」）→ 无 gate_align 行不判无效；但若顶上发布，按 D-20261214-15 发布班开跑前仍跑一次 `gate_align --slug`（其 final/qc/human_checked 齐 → 0 FAIL）。",
+    "12-15 起假期模式只走飞书、只报异常；sph 登录约 24h 到期，08:00 前 preflight 失效须立刻飞书叫醒鸣总/值班经理，并按规定降级/标记。",
+    "daily_publish.py --precheck 的 `PRECHECK_EMPTY` 行只遍历 slot1–4（硬编码），本次 slot5 未打印；以 BROKEN 列表与 `PRECHECK 1 可发 / 4 坏` 为准。属预检脚本小缺陷，不阻断发布；建议开发部顺手修。",
+    "【P0-A 实时 22:44】preflight_sph 22:39 实测 300342（视频号登录失效）：12-15 08:30 批 [1,2]（news-gas + whiteshoes）视频号受影响；飞书已发 CFO/主管/协调员；08:00 自检再告警；未恢复 → 自动降级 dy+xhs + published_partial + 飞书 + 日报「缺视频号」清单；恢复后补发（唯一 owner + 查 ledger + gate_align）。"
+  ],
+  "items": [
+    {
+      "slot": 1,
+      "slug": "20261215-news-gas",
+      "file": "content/output/20261215-news-gas/final.mp4",
+      "title": "你家一年烧多少气？中位数 7,438 度，十年最低",
+      "short": "你家一年烧多少气7438度",
+      "desc": "爱尔兰中央统计局 12 月 14 日公布：全国管道气用量 52,798 吉瓦时，少了 2%；家庭用气 5,914 吉瓦时，比去年少 4%，为 2016 年以来最低。家庭中位数 7,438 度，比 2016 年少了 23%。本视频由 AI 生成。#爱尔兰 #燃气 #能源数据 #AI生成",
+      "status": "ready",
+      "platform": "sph",
+      "line": "新闻",
+      "gate": "ready",
+      "spec": "content/2026-12-15/20261215-news-gas.json",
+      "qc": "content/output/20261215-news-gas/qc.json",
+      "sources": "content/output/20261215-news-gas/sources.md",
+      "sha256": "40cbcede8b99df60632230080b56ca63334e215477e452b7a1fb8e33ee79e7ce",
+      "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在（22:10:31）/ fails=[] / human_checked 新闻组 2026-12-14T21:34:28 六项齐 / qc(22:10:31) 新于 final(21:34:37) +2153.9s；sha256 40cbcede… 与 qc_assembly.final.sha256 一致；52.833s / 1080×1920 / −16.1 LUFS（口播新口径 −16.0±0.5）/ 峰值 −4.5dB / motion 1.2 / ASR 8 段 0.864–1.0 / WER 4.17% / subject_ratio 0–3s 17.13–17.23%（min 17.13% ≥10%）/ 静音闸 PASS / 锚点 9/9 / sources.md 2,191B；gate_align 1 OK / 0 FAIL；未发布（ledger/queue/log 无记录）。",
+      "title_note": "title 取 spec.title；视频号短标题不支持中文逗号/顿号 → queue.short=「你家一年烧多少气7438度」（13 字：8 汉字+4 数字+「度」；22:40 值班经理核队由 14 字旧值（带全角「？」）去掉「？」改定，免符号风险），gate_align 以 short 判过。22:42:59 `publish_all.py` / 22:46:11 `daily_publish.py` 已接 `--short`（未提交、AST OK；API 主路径消费 queue.short）；浏览器兜底仍未传 short。详见 open_risks[0] / short_title_fallback_command / code_state_at_22_48。",
+      "note": "12-15 08:30 slot1（周二=新闻日，必需有片）。事件 2026-12-14 11:00 CSO《Networked Gas Consumption 2025》→ 12-15 08:30 = 21.5h ≤24h（D-20261214-24：L1 第二支，非 test_only）。交付：root final v4（sha 40cbcede / 18,337,050B / mtime 21:34:37）；G5 重签 2026-12-14T21:34:28（旧签 21:16 / e5781b56 作废留档）；gate_align 22:09:38 = 1 OK / 0 FAIL。**status=ready、gate=ready（22:40 值班经理核队后置 ready，见 verified_by_dm；22:30 建队落盘时为 pending/gate=ready）。** 发布前仍须过 daily_publish QC 闸（exit 8 硬检）。无备选（新闻不拿旧闻/超 24h 片顶；失败则 slot1 空并报备）｜【22:40 核队·值班经理】核过：G5 新闻组 21:34:28 六项 / qc 22:10:31>final 21:34:37 / fails=[] / −16.1 LUFS / peak −4.5 / vo_qc PASS / gate_align OK / sha256 40cbcede… / WER 4.17%（7/168）medium 段首 0 错字 PASS → 置 ready。｜【22:40 核队·短标题】publish_all.sph_api_publish 当时未传 --short → 默认会用 title[:16]=「你家一年烧多少气？中位数 7,4」（含「？」「，」）；【22:48 开发部校对】`publish_all` 22:42:59 / `daily_publish` 22:46:11 已接 `--short`（未提交、AST OK）；浏览器兜底仍未接 → 见 open_risks[0] / short_title_fallback_command。",
+      "short_title_fallback_command": "ffmpeg -y -i content/output/20261215-news-gas/final.mp4 -vf scale=720:1280 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k content/output/pub/20261215-news-gas.mp4 -loglevel error && python3 scripts/publish_sph_api.py --file content/output/pub/20261215-news-gas.mp4 --title \"你家一年烧多少气？中位数 7,438 度，十年最低\" --desc \"爱尔兰中央统计局 12 月 14 日公布：全国管道气用量 52,798 吉瓦时，少了 2%；家庭用气 5,914 吉瓦时，比去年少 4%，为 2016 年以来最低。家庭中位数 7,438 度，比 2016 年少了 23%。本视频由 AI 生成。#爱尔兰 #燃气 #能源数据 #AI生成\" --short \"你家一年烧多少气7438度\" --queue content/queue/2026-12-15.json --slug 20261215-news-gas --day 2026-12-15 --space sph-publish-Profile2 --profile \"Profile 2\"",
+      "short_title_fallback_note": "仅当 08:30 日志出现 API_FAIL 回退浏览器 / NOT_SUBMITTED 时用；先压 720p（>5MB 单分片会 PART_FAIL）；唯一 owner、发前查 ledger、发后中台 GET-merge + verify_platforms + 后台条数=应发数（D-20261214-11）"
+    },
+    {
+      "slot": 2,
+      "slug": "20261215-insight-whiteshoes",
+      "file": "content/output/20261215-insight-whiteshoes/final.mp4",
+      "title": "白鞋洗完别暴晒",
+      "desc": "两双同款白鞋同框：左边鞋边发暗、右边雪白。白鞋不是晒白的，是晒黄的，一黄就白不回来；冲净包层纸巾阴干。本视频由 AI 生成。#生活小妙招 #白鞋 #AI生成",
+      "status": "pending",
+      "platform": "sph",
+      "line": "生活真相",
+      "gate": "pending_production",
+      "spec": "content/2026-12-15/20261215-insight-whiteshoes.json",
+      "qc": "content/output/20261215-insight-whiteshoes/qc.json",
+      "produce": "今晚 23:30–00:10 渲 3 镜（5.0/5.0/5.0 = 15.0s，--allow-no-end）+ 装配 + strict_qc（禁 --no-asr）；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-14-生活真相组-20261215-insight-whiteshoes.md（G0 已签 2026-12-14T20:09:44 / SUBMITTED 20:10；4 图含 1 张返工 s03 去围裙）。",
+      "conditions": [
+        "G4：strict_qc（禁 --no-asr）fails=[]；motion ≥1.0（生活真相/对白线）；峰值 ≤−1.0dB；LUFS ≥−20；1080×1920；时长 15.0±0.6s",
+        "证据 0s 上屏、240px 可辨、官方 scripts/subject_ratio.py 成片 0/1/2/3s 四点最低 ≥10%；台词占比告警清零；只说泛黄不涉健康",
+        "G5：生活真相组六项签核 + gate_align 行写进 qc.json.human_checked/note；evidence_on_screen_s 成片实测后回填（未实测保持 null，D-20261212-05）",
+        "test_only 特批：D-20261214-20 ③ / D-20261214-34 ②（本周 test_only 名额已记账；不再连续特批）"
+      ],
+      "backup": {
+        "slug": "20261213-insight-wrapfilm",
+        "file": "content/output/20261213-insight-wrapfilm/final.mp4",
+        "title": "保鲜膜别直接盖热菜",
+        "desc": "热菜别直接盖保鲜膜，闷着的水汽和油会让膜贴到菜上。本视频由 AI 生成。#生活小妙招 #AI生成",
+        "status": "ready",
+        "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在 19:58:11 / fails=[] / human_checked 生活真相组 2026-12-13T19:58:11 六项齐 / qc(19:58:11) 新于 final(19:45:20) +770.8s；15.42s / 1080×1920 / motion 3.2≥1.0 / 峰值 −2.3dB / −15.02 LUFS / ASR 0.688·0.938·0.97 / qc_assembly sha 2a33d7365522 一致；未发布。",
+        "note": "需求单 §四 B1：白鞋 G4/G5 不过 → 顶 12-15 08:30 slot2（池内已签、0 生产 0 新图）；顶上后仍须走发布闸门。"
+      },
+      "note": "12-15 08:30 slot2（与新闻同批）。依据 demands/2026-12-14-tonight.md §三 #2 / demands/2026-12-15-insight-spec.md。**本条目是今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；出片后 strict_qc + G5 六项 + gate_align 才回填 ready。备选 wrapfilm（§四 B1）。"
+    },
+    {
+      "slot": 3,
+      "slug": "20261214-c21-snow",
+      "file": "content/output/20261214-c21-snow/final.mp4",
+      "title": "一箱雪",
+      "desc": "妻子收到妈妈寄来的一箱雪，丈夫吐槽快递坐了三天车、雪都半化了，她却认真说：这是咱家头一场雪。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+      "status": "pending",
+      "platform": "sph",
+      "line": "搞笑",
+      "gate": "pending_production",
+      "spec": "content/2026-12-14/20261214-c21-snow.json",
+      "qc": "content/output/20261214-c21-snow/qc.json",
+      "produce": "今晚 00:10–00:45 渲 2 镜（8.0+7.1）+ punch 装配 + ACE-Step BGM；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-14-搞笑组-20261214-c21-snow.md（G0 已签 2026-12-14T20:16:20 / SUBMITTED 20:16；6 图用满）。",
+      "conditions": [
+        "G4：strict_qc（禁 --no-asr）fails=[]；motion ≥1.0（搞笑/对白线）；峰值 ≤−1.0dB；LUFS ≥−20；1080×1920；时长 16.1±0.6（2 镜 15.1 + 1.0s 定格，以装配实测为准）",
+        "2 镜长镜、镜内无 >0.35 硬切点（E4）；对象（大泡沫箱）4–5s 进画；末镜有看得见的新状态（雪/半化水/捧雪给丈夫看）",
+        "punch 三件齐：BGM 硬断 / 1s 定格 / 真人哄堂大笑；末句「我妈说，这是咱家头一场雪」后无台词",
+        "口播逐镜 ASR ≥0.45（不许 --no-asr）；G5 搞笑组六项签核 + gate_align 写进 qc.json"
+      ],
+      "backup": {
+        "slug": "20261213-c19-deposit",
+        "file": "content/output/20261213-c19-deposit/final.mp4",
+        "title": "先交押金",
+        "desc": "她来退鸡蛋，老板说先交押金。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+        "status": "ready",
+        "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在 19:51:34 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项齐 / qc(19:51:34) 新于 final(19:36:57) +877.4s；16.33s / 1080×1920 / motion 1.1≥1.0 / 峰值 −1.4dB / −15.92 LUFS / ASR 0.741·0.733 / qc_assembly sha 7a59cb969d35 一致；未发布。",
+        "note": "需求单 §四 B2：D8 不过 → 顶 slot3；若 slot4 出问题也可顶 slot4。"
+      },
+      "note": "12-15 12:30 slot3。依据 demands/2026-12-14-tonight.md §三 #3：D8 新一条《一箱雪》（2 镜长镜 8.0+7.1；母题复刻 D2「妈寄来的意外之物」；末镜可见雪/半化水）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。"
+    },
+    {
+      "slot": 4,
+      "slug": "20261214-c22-scale88",
+      "file": "content/output/20261214-c22-scale88/final.mp4",
+      "title": "永远是八十八",
+      "desc": "妻子减肥一个月站上秤，显示八十八；丈夫坦白：秤被他调过，谁站都是八十八。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+      "status": "pending",
+      "platform": "sph",
+      "line": "搞笑",
+      "gate": "pending_production",
+      "spec": "content/2026-12-14/20261214-c22-scale88.json",
+      "qc": "content/output/20261214-c22-scale88/qc.json",
+      "produce": "今晚 00:45–01:20 渲 2 镜（8.0+7.1）+ punch 装配 + ACE-Step BGM；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-14-搞笑组-20261214-c22-scale88.md（G0 已签 2026-12-14T20:23:00 / SUBMITTED 20:23；6 图用满）。",
+      "conditions": [
+        "G4：strict_qc（禁 --no-asr）fails=[]；motion ≥1.0（搞笑/对白线）；峰值 ≤−1.0dB；LUFS ≥−20；1080×1920；时长 16.1±0.6（2 镜 15.1 + 1.0s 定格，以装配实测为准）",
+        "2 镜长镜、镜内无 >0.35 硬切点（E4）；对象（家用电子秤）4–5s 进画；末镜有看得见的新状态（翻秤/调秤动作或计数变化）",
+        "punch 三件齐：BGM 硬断 / 1s 定格 / 真人哄堂大笑；末句「我把秤调了，谁站都是八十八」后无台词",
+        "口播逐镜 ASR ≥0.45（不许 --no-asr）；G5 搞笑组六项签核 + gate_align 写进 qc.json"
+      ],
+      "backup": {
+        "slug": "20261213-c19-deposit",
+        "file": "content/output/20261213-c19-deposit/final.mp4",
+        "title": "先交押金",
+        "desc": "她来退鸡蛋，老板说先交押金。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+        "status": "ready",
+        "qcheck": "四查全过（同上 slot3.backup；qc 19:51:34 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项 / qc 新于 final(19:36:57) +877.4s；motion 1.1≥1.0；未发布）。",
+        "note": "需求单 §四 B2：D9 不过 → 顶 slot4；顶上后仍须走发布闸门。"
+      },
+      "note": "12-15 18:00 slot4（搞笑第二档，顶 MV 停线；D-20261213-37）。依据 demands/2026-12-14-tonight.md §三 #4：D9 新一条《永远是八十八》（2 镜长镜 8.0+7.1；日常共鸣 + 末镜翻秤可见新状态）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。"
+    },
+    {
+      "slot": 5,
+      "slug": "20261215-dance-rabbit-mei-v14",
+      "file": "content/output/20261215-dance-rabbit-mei-v14/final.mp4",
+      "title": "我一转身就够妖娆吧",
+      "desc": "夜广场烟花下，一只小白兔一转身就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+      "status": "pending",
+      "platform": "sph",
+      "line": "跳舞",
+      "gate": "pending_production",
+      "spec": "content/2026-12-15/20261215-dance-rabbit-mei-v14.json",
+      "qc": "content/output/20261215-dance-rabbit-mei-v14/qc.json",
+      "produce": "今晚 01:20–02:00 渲 1 镜 340 帧（实出 345 帧/14.375s）+ RealESRGAN 超分 + 补参考片原声；执行会话 session-dc0f1373 独占；交接单 state/render-orders/2026-12-14-跳舞组-20261215-dance-v14.md（G0 已签 2026-12-14T20:08:38 / SUBMITTED 20:10；2 图）。",
+      "conditions": [
+        "motion ≥4.0（strict_qc --min-motion 4.0；不许推近/zoompan/剪辑凑，12-09 v5 教训）；fails=[]",
+        "时长 13.7–15.0s（目标 14.4s；<13.7 必须重渲 1 次，不许拿参考音硬拉）；1080×1920；有音轨（dance 线 tela_assemble 固定静音 → 补参考音兜底）",
+        "主体画幅 58–62%、耳顶全程不裁、文案 0–5.0s 不压主体、6.0s 后无文案；背对起势→转身回眸飞吻钩子在 0–3s 内成立",
+        "G5 跳舞组六项签核 + gate_align；title 与屏上文案一致（「我一转身就够妖娆吧」，内部版本号不进 title）"
+      ],
+      "backup": {
+        "slug": "20261213-dance-rabbit-mei-v12",
+        "file": "content/output/20261213-dance-rabbit-mei-v12/final.mp4",
+        "title": "我一跺就够妖娆吧",
+        "desc": "夜广场烟花下，一只小白兔一跺脚就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+        "status": "ready",
+        "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在 10:30:18 / fails=[] / human_checked 跳舞组 2026-12-13T10:30:18 六项齐 / qc(10:30:18) 新于 final(10:24:22) +355.4s；14.38s / 1080×1920 / motion 8.2≥4.0 / 峰值 −5.2dB / −14.14 LUFS / qc_assembly sha 13a31f920d5b 一致；未发布。",
+        "note": "需求单 §四 B3：v14 不过 → 顶 12-15 18:00 slot5（motion 8.2 最高）；再备 v11 / b3（同日跳舞只留 1 条）。"
+      },
+      "note": "12-15 18:00 slot5（周二档）。依据 demands/2026-12-14-tonight.md §三 #5：v14 新编排（背对起势→转身回眸+飞吻；交叉步/抬膝/绕胯/深波浪/小跳/半转身；画幅 58–62%、机位锁定）；周二/周五档。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。"
+    }
+  ],
+  "fallback_pool": {
+    "note": "池口径＝state/buffer.json（22:24 扫 11 正选 + 1 备；22:39 复扫已排除入队的 news-gas → 10 正选 + 1 备）+ state/voided.json；`20261215-news-gas` 已由本队列取为 slot1 → 队后余 10 正选 + 1 备（不含今晚新产 D10/D11）。22:30 逐条实查 qc.json（存在 / fails=[] / human_checked / qc 不旧于成片 + 线级 motion 阈值）→ 全部 PASS；可用但未接主档的条目列在这里，不得因「已签核」就绕过线级/同日/时效闸。",
+    "items": [
+      {
+        "slug": "20261213-c19-deposit",
+        "line": "搞笑",
+        "dur": 16.33,
+        "signed_by": "搞笑组",
+        "signed_at": "2026-12-13T19:51:34",
+        "qc_check": "pass",
+        "wired_as": "slot3.backup + slot4.backup"
+      },
+      {
+        "slug": "20261213-dance-rabbit-mei-v12",
+        "line": "跳舞",
+        "dur": 14.38,
+        "signed_by": "跳舞组",
+        "signed_at": "2026-12-13T10:30:18",
+        "qc_check": "pass",
+        "wired_as": "slot5.backup"
+      },
+      {
+        "slug": "20261213-insight-wrapfilm",
+        "line": "生活真相",
+        "dur": 15.42,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-13T19:58:11",
+        "qc_check": "pass",
+        "wired_as": "slot2.backup"
+      },
+      {
+        "slug": "20261209-dance-rabbit-mei-v6b",
+        "line": "跳舞",
+        "dur": 14.38,
+        "signed_by": "Owner",
+        "signed_at": "2026-12-09T09:09:55",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "同日跳舞只留 1 条；旧版低 motion（5.5）不作首选"
+      },
+      {
+        "slug": "20261210-dance-rabbit-mei-b3",
+        "line": "跳舞",
+        "dur": 14.38,
+        "signed_by": "跳舞组",
+        "signed_at": "2026-12-10T03:45:46",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "同日跳舞只留 1 条：slot5=v14、备位=v12（motion 8.2 > b3 4.7）；b3 留池"
+      },
+      {
+        "slug": "20261210-insight-fridge",
+        "line": "生活真相",
+        "dur": 15.54,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-09T19:17:37",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "backup-only（美型/说教争议，启用须 CFO/鸣总口径）；且与 daily_max_1 冲突（slot2=whiteshoes）"
+      },
+      {
+        "slug": "20261212-insight-ricepot",
+        "line": "生活真相",
+        "dur": 16.25,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-12T16:17:19",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "生活真相 ≤1/天；slot2 已排 whiteshoes"
+      },
+      {
+        "slug": "20261213-dance-rabbit-mei-v11",
+        "line": "跳舞",
+        "dur": 14.38,
+        "signed_by": "跳舞组",
+        "signed_at": "2026-12-13T02:57:50",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "同日跳舞只留 1 条；备位 v12 优先（motion 8.2 > 7.5）"
+      },
+      {
+        "slug": "20261213-insight-egg",
+        "line": "生活真相",
+        "dur": 15.46,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-13T01:50:50",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "生活真相 ≤1/天；slot2 已排 whiteshoes"
+      },
+      {
+        "slug": "20261213-insight-toothpaste",
+        "line": "生活真相",
+        "dur": 11.93,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-13T08:00:50",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "生活真相 ≤1/天；slot2 已排 whiteshoes"
+      },
+      {
+        "slug": "20261213-insight-washveg",
+        "line": "生活真相",
+        "dur": 14.42,
+        "signed_by": "生活真相组",
+        "signed_at": "2026-12-13T09:38:17",
+        "qc_check": "pass",
+        "wired_as": null,
+        "blocked": "生活真相 ≤1/天（policy daily_max_1）；slot2 已排 whiteshoes（test_only 特批，不换题）"
+      }
+    ]
+  },
+  "blocked": [
+    {
+      "slug": "20261214-news-naturalisation-timeline",
+      "type": "already_published",
+      "reason": "12-14 08:49:34 已发布（视频号 / 抖音 / 小红书），不可复用。"
+    },
+    {
+      "slug": "20261214-insight-grease",
+      "type": "already_published",
+      "reason": "12-14 08:32:15 已发布，不可复用。"
+    },
+    {
+      "slug": "20261213-c20-quitsmoke",
+      "type": "already_published",
+      "reason": "12-14 12:31:56 已发布，不可复用。"
+    },
+    {
+      "slug": "20261213-c18-rain",
+      "type": "already_published",
+      "reason": "12-14 18:00:58 已发布，不可复用。"
+    },
+    {
+      "slug": "20261214-dance-rabbit-mei-v13",
+      "type": "already_published",
+      "reason": "12-14 18:03:08 已发布，不可复用。"
+    },
+    {
+      "slug": "20261213-insight-kettle",
+      "type": "already_published",
+      "reason": "12-13 已发布，不可复用。"
+    },
+    {
+      "slug": "20261212-c16-hukou",
+      "type": "already_published",
+      "reason": "12-13 12:31:04 已发布，不可复用。"
+    },
+    {
+      "slug": "20261213-c17-proof",
+      "type": "already_published",
+      "reason": "12-13 18:01:08 已发布（sph 22:03:20 补发），不可复用。"
+    },
+    {
+      "slug": "20261213-dance-rabbit-mei-v10",
+      "type": "already_published",
+      "reason": "12-13 18:03:02 已发布（sph 22:05:10 补发），不可复用。"
+    },
+    {
+      "slug": "20261209-c11-wafang-gpt",
+      "type": "already_published",
+      "reason": "12-12 18:01 已发布，不可复用。"
+    },
+    {
+      "slug": "20261209-c11-wafang-v2",
+      "type": "already_published",
+      "reason": "12-11 13:06 已发布，不可复用。"
+    },
+    {
+      "slug": "20261210-c-b2-charger",
+      "type": "already_published",
+      "reason": "12-11 18:01 已发布，不可复用。"
+    },
+    {
+      "slug": "20261211-news-naturalisation",
+      "type": "expired",
+      "reason": "事件 12-09，已超 24h 时效；D-20261211-09 明令不许顶新闻档。"
+    },
+    {
+      "slug": "20261210-dance-rabbit-mei-b3",
+      "type": "policy_not_wired",
+      "reason": "QC 四查全过（qc 2026-12-10T03:45:46 / fails=[] / qc 新于 final / motion 4.7≥4.0 / 未发布），但同日跳舞只留 1 条（slot5=v14、备位=v12）→ 不接位，留池；非 QC 拦截。"
+    },
+    {
+      "slug": "20261213-dance-rabbit-mei-v11",
+      "type": "policy_not_wired",
+      "reason": "QC 四查全过，但同日跳舞只留 1 条（slot5=v14、备位=v12 motion 8.2 优先）→ 不接位，留池。"
+    },
+    {
+      "slug": "20261209-dance-rabbit-mei-v6b",
+      "type": "policy_not_wired",
+      "reason": "QC 四查全过（Owner 等效 G5），但同日跳舞只留 1 条且旧版 motion 5.5 较低 → 不接位，留池。"
+    },
+    {
+      "slug": "20261210-insight-fridge",
+      "type": "backup_only",
+      "reason": "QC 四查全过，但 backup-only（美型/说教争议，启用须 CFO/鸣总口径）；生活真相 ≤1/天，slot2 已排 whiteshoes。"
+    }
+  ],
+  "sources": [
+    "company/23-quality-gate.md",
+    "demands/2026-12-14-tonight.md（CFO 20:00 定档；12-15 档期）",
+    "demands/2026-12-15-insight-spec.md",
+    "state/next-plan.md「2026-12-15 计划」",
+    "state/policy.yaml（2026-12-13T23:02，CFO）",
+    "state/handoff-2026-12-14-night.md",
+    "state/night-watch.md（2026-12-14 22:15 收口）",
+    "state/buffer.json（2026-12-14 22:24 扫）+ state/voided.json + state/buffer-pool.md",
+    "state/decisions.md（D-20261214-12/15/19/20/24/34/37/40 等）",
+    "state/render-orders/2026-12-14-生活真相组-20261215-insight-whiteshoes.md、2026-12-14-搞笑组-20261214-c21-snow.md、2026-12-14-搞笑组-20261214-c22-scale88.md、2026-12-14-跳舞组-20261215-dance-v14.md、2026-12-15-新闻组-20261215-news-gas.md",
+    "state/render-orders/_inbox/执行会话.md、新闻组.md、搞笑组.md、生活真相组.md、跳舞组.md（SUBMITTED/G5 行）",
+    "content/2026-12-15/20261215-news-gas.json、20261215-insight-whiteshoes.json、20261215-dance-rabbit-mei-v14.json",
+    "content/2026-12-14/20261214-c21-snow.json、20261214-c22-scale88.json",
+    "content/output/20261215-news-gas/{final.mp4,qc.json,sources.md,DELIVERY.md}",
+    "content/output/20261213-insight-wrapfilm/qc.json、20261213-c19-deposit/qc.json、20261213-dance-rabbit-mei-v12/qc.json",
+    "content/queue/2026-12-14.json"
+  ],
+  "precheck_at_build": {
+    "at": "2026-12-14T22:37:54Z",
+    "cmd": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-15.json",
+    "exit": 7,
+    "result": "1 条可发 / 4 条坏（预期：slot2/3/4/5 成片今晚 23:30 后才落盘）",
+    "per_slot": {
+      "1": "OK 20261215-news-gas 17.5MB",
+      "2": "BROKEN 20261215-insight-whiteshoes（文件不存在）→ 备用 20261213-insight-wrapfilm",
+      "3": "BROKEN 20261214-c21-snow（文件不存在）→ 备用 20261213-c19-deposit",
+      "4": "BROKEN 20261214-c22-scale88（文件不存在）→ 备用 20261213-c19-deposit",
+      "5": "BROKEN 20261215-dance-rabbit-mei-v14（文件不存在）→ 备用 20261213-dance-rabbit-mei-v12"
+    },
+    "empty": "预检打印 PRECHECK_EMPTY 空槽 slot2,slot3,slot4（daily_publish.py 的空槽判定只遍历 1..4，slot5 未列入该行；实际 BROKEN 含 slot5，见上）",
+    "note": "precheck 只读、不改队列；exit 7 不代表建队列失败。发布前必须重跑，届时 5 条应全部 OK（或按 backup 顶）。"
+  },
+  "gate_align_at_build": {
+    "at": "2026-12-14T22:37:54Z",
+    "cmd_queue": "python3 scripts/gate_align.py --queue content/queue/2026-12-15.json",
+    "queue_exit": 1,
+    "queue_summary": "SUMMARY 1 OK / 4 FAIL",
+    "queue_result": "GATE_ALIGN_OK 20261215-news-gas；4 条 pending（whiteshoes/c21-snow/c22-scale88/v14）报 MISSING_FINAL + QC_MISSING —— 尚未生产，预期态，不是 QC 拦截；出片+签核后复跑目标 5 OK / 0 FAIL。",
+    "cmd_slug": "python3 scripts/gate_align.py --slug 20261215-news-gas",
+    "slug_exit": 0,
+    "slug_summary": "SUMMARY 1 OK / 0 FAIL",
+    "slug_result": "GATE_ALIGN_OK 20261215-news-gas（qc 22:10:31 > final 21:34:37；fails=[]；human_checked 新闻组 21:34:28 六项；sources.md 2,191B；short=「你家一年烧多少气7438度」过短标题字符检查；VO_QC 过）",
+    "note": "D-20261214-15：G5 签核前/发布前必跑 gate_align；本班在 22:30 建队后实跑：已签片 0 FAIL、pending 4 条为 MISSING_FINAL+QC_MISSING 预期（目录已存在、成片/签核未产）。",
+    "recheck_after_dm_edit": {
+      "at": "2026-12-14T22:43:01Z",
+      "why": "值班经理 22:39:52 核队：slot1 status=pending→ready、short 改为「你家一年烧多少气7438度」、追加 verified_by_dm",
+      "precheck": "OK slot1 17.5MB / slot2-5 BROKEN；PRECHECK 1 可发 4 坏；exit=7（预期）",
+      "gate_align_queue": "SUMMARY 1 OK / 4 FAIL；exit=1（4 条 pending 报 MISSING_FINAL+QC_MISSING，预期）",
+      "gate_align_slug": "GATE_ALIGN_OK 20261215-news-gas / SUMMARY 1 OK / 0 FAIL；exit=0",
+      "note": "改后复跑与改前一致，slot1 仍 0 FAIL；22:42:59/22:46:11 两发布脚本已接 --short（未提交），随后复跑（22:48）仍 precheck 1 OK/4 坏、gate_align 1 OK/4 FAIL（pending 预期）、--slug 0 FAIL。"
+    }
+  },
+  "verified_by_dm": {
+    "at": "2026-12-14T22:40:00+00:00",
+    "by": "值班经理（夜巡）",
+    "slot1": "ready",
+    "note": "四查+vo_qc+gate_align 复核通过；slot2-5 pending 属今晚 23:30 生产班产物（预期），备选 B1/B2/B3 已写明"
+  },
+  "p0_status_at_22_44": {
+    "source": "state/night-watch.md 2026-12-14 22:40/22:44 值班经理节",
+    "P0_A": "preflight_sph 22:39 = ERROR 300342（登录失效）；飞书已发（IM=ok MAIL=ok）；08:00 自检再告警；未恢复 → 降级 dy+xhs + published_partial + 飞书 + 日报；恢复后补发唯一 owner + 先查 ledger",
+    "P0_B": "值班经理批准 D-20261214-15 提前至今晚/明早 08:00 前；22:42:59 `publish_all.py`、22:46:11 `daily_publish.py` 已接 `--short`（未提交、AST OK）→ API 主路径已消费 queue.short；浏览器兜底仍未接（仅 API 失败回退 UI 时有风险）；08:15 前验证；API --short 兜底见 short_title_fallback_command",
+    "queue_impact": "slot1 ready 结论不变；若 08:30 sph 未恢复，slot1 降级发 dy+xhs 并标 published_partial（sph 恢复后补发）；slot2-5 pending 不变"
+  },
+  "short_title_fallback_command": {
+    "when": "仅当 08:30 publish_all/daily_publish 的 API 主路径未消费 queue.short（脚本被回滚/异常）时使用；正常路径勿绕过（避免双发）",
+    "cmd": "python3 scripts/publish_sph_api.py --file content/output/20261215-news-gas/final.mp4 --title \"你家一年烧多少气？中位数 7,438 度，十年最低\" --desc \"爱尔兰中央统计局 12 月 14 日公布：全国管道气用量 52,798 吉瓦时，少了 2%；家庭用气 5,914 吉瓦时，比去年少 4%，为 2016 年以来最低。家庭中位数 7,438 度，比 2016 年少了 23%。本视频由 AI 生成。#爱尔兰 #燃气 #能源数据 #AI生成\" --short \"你家一年烧多少气7438度\" --queue content/queue/2026-12-15.json --slug 20261215-news-gas --day 2026-12-15 --profile \"Profile 2\"",
+    "after": "API 直发成功后仍须补 dy/xhs（`publish_all.py --slot 1 --platforms dy,xhs`，先查 ledger）；并确认队列/台账已回写；若已由 publish_all 发出则不重复",
+    "checked_at": "2026-12-14T22:48:59Z"
+  },
+  "code_state_at_22_48": {
+    "at": "2026-12-14T22:48:59Z",
+    "source": "queue-verifier 独立核验 + lead 复查 git diff/脚本 mtime",
+    "publish_all.py": "mtime 2026-12-14T22:42:59Z：sph_api_publish 已传 --short item.get('short')（未提交）；--check-only 不经该路径；--dry/PUBLISH_SHORT_CHECK=1 可验",
+    "daily_publish.py": "mtime 2026-12-14T22:46:11Z：API 调用已加 --short str(item.get('short') or q.get('short') or '')（未提交）",
+    "residual": "两脚本浏览器兜底（publish_platform.py）仍未传 --short；仅 API 失败回退 UI 时短标题为 title[:16] 含「？」「，」",
+    "verify_0815": "看 logs/publish-*-2026-12-15-*.log 的 SPH_API_SHORT；或 publish_all --dry 验证；若回滚走 short_title_fallback_command",
+    "note": "脚本改动非本建队列班所改（本班只写 queue/night-watch 记录）；当前未提交，请发布班/开发部确认不覆盖"
+  }
+}

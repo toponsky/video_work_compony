@@ -274,13 +274,61 @@ def check_schedules(quiet):
             alert(f"schedule-{key}", f"{key} 发布任务不见了", "schedule.json 里找不到该任务，今天这档可能空发", quiet)
     say("schedule: 三档发布任务均在", quiet)
 
+COMFY_STATE = os.path.join(STATE, "comfy-liveness.json")
+
+
+def check_comfy(quiet):
+    """ComfyUI 存活探测（D-20261214 20:19 CFO 批）：每 15 分钟 /queue；连续 2 次 000 → 飞书"""
+    import json as _json
+    import urllib.request as _u
+    url = "http://192.168.178.104:8188/queue"
+    ok = False
+    try:
+        with _u.urlopen(url, timeout=5) as r:
+            ok = (r.status == 200)
+    except Exception:
+        ok = False
+    st = {"fail": 0, "last": ""}
+    try:
+        st.update(_json.load(open(COMFY_STATE, encoding="utf-8")))
+    except Exception:
+        pass
+    if ok:
+        if st.get("fail"):
+            say("comfy: 已恢复", quiet)
+        st["fail"] = 0
+    else:
+        st["fail"] = int(st.get("fail") or 0) + 1
+        say(f"comfy: /queue 不可达（第 {st['fail']} 次）", quiet)
+        if st["fail"] >= 2:
+            # 带一次 ping 结果（CFO 20:20：告警正文带主机+影响+处置+ping）
+            _ping = "未测"
+            try:
+                _p = subprocess.run(["ping", "-c", "1", "-W", "1000", "192.168.178.104"],
+                                    capture_output=True, text=True, timeout=10)
+                _ping = "ping 通" if _p.returncode == 0 else "ping 不通"
+            except Exception:
+                pass
+            alert("comfy-down", "【ComfyUI 不可达】8188 连续 2 次无响应", quiet,
+                  "主机 192.168.178.104:8188；数字人/VoxCPM 依赖它。\n"
+                  f"连通性：{_ping}（{'主机在线，是服务没起' if _ping == 'ping 通' else '主机不可达'}）\n"
+                  "影响：新闻/长口播 数字人段无法渲染（tela 原生口播可兜底）。\n"
+                  "处置：IT 重启 ComfyUI（无 ssh 权限者不得自试）。\n"
+                  "注意：服务起来后先确认 /queue 返回 run/pend + 跑通一次小编码，再切回 VoxCPM。")
+    st["last"] = now().isoformat(timespec="seconds")
+    try:
+        _json.dump(st, open(COMFY_STATE, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     try:
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_schedules(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
