@@ -1,0 +1,86 @@
+{
+ "slug": "20261214-c21-snow",
+ "title": "一箱雪",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "开箱收到一箱雪",
+ "hook_line": "你妈又寄啥了？",
+ "reveal_line": "我妈说这是咱家头一场雪",
+ "end_hook": "我妈说这是咱家头一场雪",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "大泡沫箱（里面半化的雪）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "掀开盖子，里面半箱雪半箱水"
+ },
+ "note": "妻子感动于母亲寄来的雪，丈夫吐槽快递与半化的水，情绪反差落在她认真的“这是咱家头一场雪”｜2026-12-14 20:20 D8：母题复刻 D2（妈寄来的意外之物）；pro 未给 h3_prompt，已按锚+「exactly once」规则补齐；demand 按 L2 口径填。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "你妈又寄啥了？ 快来！我妈寄的！ 这么大泡沫箱？ 说是惊喜。 可别是冻梨。 我妈才没这么俗。 雪？！",
+   "action": "妻子从画面左侧门口双手抱着一个白色泡沫箱（半臂长）走进客厅，走到茶几前，把箱子放到茶几上；丈夫从沙发起身，手里拿着手机朝茶几迎过去；妻子直起身，撕开箱盖上的胶带，掀开盖子，后退半步；丈夫探头看向箱内。",
+   "camera": "中全景锁定机位，客厅沙发茶几和门口全在画内，两人全身，泡沫箱放茶几后仍完整可见，不推近。",
+   "compose": {
+    "scene": "assets/scenes/comedy-livingroom-D8.png",
+    "char": "assets/characters/comedy-husband-D8-front.png",
+    "prop": "assets/characters/comedy-wife-D8-front.png",
+    "prompt": "Medium wide locked shot, city living room with sofa, coffee table, floor-to-ceiling window, pile of delivery boxes near entrance. Wife (32, homey sweater, hair casually tied, slippers) carries a large white foam box half-arm length into the room, approaching coffee table, face slightly excited. Husband (35, T-shirt, sweatpants, holding phone) sits on sofa, looking up with curiosity. Foam box with tape seal is held in wife's arms, clearly visible. Natural indoor daylight, warm tone, no readable text.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, child, brand, logo",
+    "end_prompt": "Same medium wide locked shot, same camera position. Wife has placed the white foam box on the coffee table, lid open, half-melted snow and water visible inside; she stands back a half step, surprised. Husband stands beside coffee table, leaning slightly forward, looking into the box, phone in hand. Both full bodies in frame, box center-front on coffee table.",
+    "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot; medium wide shot, full bodies of wife (S1) and husband (S2) visible, large white foam box with taped lid on coffee table. Body-scale action: wife carries foam box from front door to coffee table and places it down, then tears tape and lifts lid; husband steps closer from sofa, holding phone. Dialogue timecodes: At 00:00.500 (S2): <d>[Chinese] 你妈又寄啥了？</d>; At 00:01.500 (S1): <d>[Chinese] 快来！我妈寄的！</d>; At 00:02.300 (S2): <d>[Chinese] 这么大泡沫箱？</d>; At 00:03.100 (S1): <d>[Chinese] 说是惊喜。</d>; At 00:04.000 (S2): <d>[Chinese] 可别是冻梨。</d>; At 00:04.900 (S1): <d>[Chinese] 我妈才没这么俗。</d>; At 00:06.200 (S1): <d>[Chinese] 雪？！</d>",
+    "seed": 91827364
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — City apartment living room: a sofa, a coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels stacked by the door. S1 is the 32-year-old wife at home, house cardigan, hair loosely tied, slippers. S2 is the 35-year-old husband in a T-shirt and sweatpants, phone in one hand. The wife walks in carrying a big white foam box with both hands and SLAMS it down on the coffee table, then leans over it, hands on the lid. The husband sits on the sofa and leans forward. At 00:00.500 (S2): <d>[Chinese] 你妈又寄啥了？</d> At 00:01.600 (S1): <d>[Chinese] 快来！我妈寄的！</d> At 00:02.700 (S2): <d>[Chinese] 这么大泡沫箱？</d> At 00:03.600 (S1): <d>[Chinese] 说是惊喜。</d> At 00:04.600 (S2): <d>[Chinese] 可别是冻梨。</d> At 00:05.800 (S1): <d>[Chinese] 我妈才没这么俗。</d> At 00:06.900 (S1): <d>[Chinese] 雪？！</d> She lifts the lid and looks inside, mouth open. Say each line exactly once, in this exact order; no line repeats, no reordering. The foam box stays on the coffee table, visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a heavy box set on a table, packing tape tearing, a faint fridge hum.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300001,
+   "end_prompt": "medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot — City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. The 32-year-old wife in a beige house cardigan stands at the coffee table, both hands holding the lid of a big white foam box, looking down into the open box with her mouth open. The 35-year-old husband in a T-shirt stands beside the sofa, leaning toward the box, phone in one hand. Snow half melted inside the box. Both fully in frame head to feet. Exactly two people, one box, no text."
+  },
+  {
+   "dur": 7.1,
+   "line": "这保温不行啊。 坐了三天车呢。 寄雪过来，图啥？ 让我看看。 视频不也能看？ 我妈说，这是咱家头一场雪",
+   "action": "丈夫把手机塞进裤兜，凑近箱子，伸手在箱口上方扇了扇，摇头退开；妻子伸手进箱，捧起一点半化的雪和水，看着水从指缝滴回箱里，抬头看丈夫，微笑说末句。",
+   "camera": "中全景锁定机位，同机位，两人弯腰看茶几上的泡沫箱，箱子在画内居中，两人全身在画内，不推近。",
+   "compose": {
+    "scene": "assets/scenes/comedy-livingroom-D8.png",
+    "char": "assets/characters/comedy-husband-D8-front.png",
+    "prop": "assets/characters/comedy-wife-D8-front.png",
+    "prompt": "Medium wide locked shot, same city living room, daytime. Wife (32, sweater, hair tied, slippers) and husband (35, T-shirt, sweatpants) stand near coffee table, looking into an open large white foam box placed on the coffee table; half-melted snow and water inside. Husband holds phone, wife's hands slightly raised. Both full bodies in frame, box clearly visible on coffee table center. Warm indoor lighting.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal, child, brand, logo",
+    "end_prompt": "Same shot, same camera. Wife holds a handful of melting snow and water over the box, looking at it; husband has phone pocketed, shaking head with a wry smile. Wife looks up at husband as she speaks final line. Box remains open on coffee table, half snow half water.",
+    "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot; medium wide shot, full bodies of wife (S1) and husband (S2) visible, foam box open on coffee table, half-melted snow and water inside. Body-scale action: husband pockets phone, steps closer, dips hand near box then steps back; wife reaches into box, scoops a little slush, watches water drip, looks up at husband. Dialogue timecodes: At 00:00.500 (S2): <d>[Chinese] 这保温不行啊。</d>; At 00:01.400 (S1): <d>[Chinese] 坐了三天车呢。</d>; At 00:02.300 (S2): <d>[Chinese] 寄雪过来，图啥？</d>; At 00:03.200 (S1): <d>[Chinese] 让我看看。</d>; At 00:04.100 (S2): <d>[Chinese] 视频不也能看？</d>; At 00:05.100 (S1): <d>[Chinese] 我妈说，这是咱家头一场雪</d>",
+    "seed": 56473829
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot — City apartment living room: a sofa, a coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels stacked by the door. S1 is the 32-year-old wife at home, house cardigan, hair loosely tied, slippers. S2 is the 35-year-old husband in a T-shirt and sweatpants, phone in one hand. The wife holds the lid up with one hand, looking down into the open foam box, then turns to her husband. The husband stands up, leans over the box, and reaches one hand into it. At 00:00.500 (S2): <d>[Chinese] 这保温不行啊。</d> At 00:01.700 (S1): <d>[Chinese] 坐了三天车呢。</d> At 00:02.800 (S2): <d>[Chinese] 寄雪过来，图啥？</d> At 00:03.900 (S1): <d>[Chinese] 让我看看。</d> At 00:04.900 (S2): <d>[Chinese] 视频不也能看？</d> At 00:05.900 (S1): <d>[Chinese] 我妈说，这是咱家头一场雪。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The open foam box with half-melted snow stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a box lid set down, slush shifting inside the box, water dripping.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300002,
+   "end_prompt": "medium full shot, locked camera, single continuous take, no cuts, no close-ups, no insert shot — City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. The 32-year-old wife in a beige house cardigan holds a handful of snow up in one hand toward the man, smiling. The 35-year-old husband in a T-shirt leans over the open white foam box, both hands on the table edge, looking down at the melting snow and water inside. Both fully in frame head to feet. Exactly two people, one box, no text."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 13.2,
+  "punchline_text": "我妈说，这是咱家头一场雪",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的东西永远超出想象（本线唯一被数据验证的母题）",
+  "evidence": "① 类目：搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；② 本线近 7 天：均播放 2,116 / 完播中位 50.8%（生产单 L2 口径，2026-12-14）；③ 同母题 D2《我妈寄了一箱土》3,060 播 / 61.6% 完播（/api/company 2026-12-14 05:55）——本线第 1 名",
+  "test_only": false
+ }
+}

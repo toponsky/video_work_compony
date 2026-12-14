@@ -1,13 +1,33 @@
 {
  "day": "2026-12-14",
- "checked_at": "2026-12-14T12:44:32+00:00",
- "backend_count": 3,
- "central_count": 3,
+ "checked_at": "2026-12-14T20:03:42+00:00",
+ "backend_count": 5,
+ "central_count": 5,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 3,
+ "matched": 5,
  "central": [
+  {
+   "slug": "20261214-dance-rabbit-mei-v13",
+   "title": "我一蹦就够妖娆吧",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-14T18:03:08+00:00"
+  },
+  {
+   "slug": "20261213-c18-rain",
+   "title": "喜事挑吉日",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-14T18:00:58+00:00"
+  },
   {
    "slug": "20261213-c20-quitsmoke",
    "title": "这次真戒了",
@@ -40,6 +60,20 @@
   }
  ],
  "backend": [
+  {
+   "object_id": "15076605024588992519",
+   "short_title": "我一蹦就够妖娆吧",
+   "create_time": 1797271373,
+   "_iso": "2026-12-14T18:02:53+00:00",
+   "desc": "夜广场烟花下，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成"
+  },
+  {
+   "object_id": "15076603930088312838",
+   "short_title": "喜事挑吉日",
+   "create_time": 1797271243,
+   "_iso": "2026-12-14T18:00:43+00:00",
+   "desc": "嫂子扛来一袋玉米找先生挑办喜事的日子，先生挑的全是雨天吉日。本视频由 AI 生成。#搞笑 #反转 #农村 #AI生成"
+  },
   {
    "object_id": "15076438329020780544",
    "short_title": "这次真戒了",

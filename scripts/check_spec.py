@@ -158,7 +158,9 @@ def main():
                     _others.append((_dd.isoformat(), _os.path.basename(_sp)))
             _myslug = _os.path.splitext(_os.path.basename(spec_path))[0]
             _mydone = _os.path.exists(_os.path.join(ROOT, "content", "output", _myslug, "qc.json"))
-            if _mydone:
+            if _dm.get("cfo_override") or _dm.get("override"):
+                print(f"TESTONLY_OVERRIDE 已按特批放行：{_dm.get('cfo_override') or _dm.get('override')}")
+            elif _mydone:
                 print("NOTE test_only 周限：本条已产（qc.json 存在），不按新规回溯判 FAIL")
             elif len(_others) >= 2:
                 print("TESTONLY_WEEKLY_CAP 全公司滚动 7 天 test_only 已满 2 条：")

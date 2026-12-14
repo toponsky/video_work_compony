@@ -111,11 +111,19 @@ def main():
             unmatched_backend.append({"title": it.get("short_title"), "create_time": it.get("_iso"),
                                       "object_id": it.get("object_id")})
 
-    # 同标题重复（后台当天出现 >=2 次）——按标题前 10 字分组
+    # 重复判定改用内容指纹式（CFO 2026-12-14 D-20261214-31）：day + 标题前 24 字 + 时长；
+    # 若后台给了 sha256/md5/etag 则优先用（同指纹=重复，不分时间）。不再按 desc 分组。
     from collections import defaultdict
+
+    def fp(it):
+        for k in ("sha256", "md5", "etag", "content_hash"):
+            if it.get(k):
+                return f"{k}:{it[k]}"
+        return f"day={a.day}|title={str(it.get('short_title') or '')[:24]}|dur={it.get('duration')}"
+
     g = defaultdict(list)
     for it in day_items:
-        g[norm(it.get("short_title") or it.get("desc"))].append(it)
+        g[fp(it)].append(it)
     for k, v in g.items():
         if len(v) > 1:
             dups.append({"key": k, "count": len(v),
