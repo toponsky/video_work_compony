@@ -3543,3 +3543,23 @@ python3 scripts/publish_all.py --slot N
   2. **n < 30 一律标「弱证据」**，不得单独作为 `demand.evidence`（与 D-20261212 的 n≥30 口径一致）
   3. 市场部的 n=15 / 2.79 **必须说明来源与筛选条件**，否则作废
   4. 任何人引用 pulse，**必须写成「关键词(n=X, 倍率=Y, 取数日=Z)」**，缺一视为无效引用
+
+## D-20261214-10 · pulse 引用新口径：必须写「查询日 + 快照日」（2026-12-14 05:55）
+
+- **发现**：`/api/pulse?date=2026-12-13` 的 `summary.scanned_at` 实为 **2026-12-07T23:21:36** → **底层快照是 7 天前的**；只写「取数日 12-13」会让人以为是 12-13 的数据
+- **裁定（即刻生效）**
+  1. 唯一真相 = `/api/pulse` 的 `brief.keywords_rank`（`n` + `median_ratio`），**不是自己从 `platforms[].items` 数**
+  2. 引用格式：**`关键词(n=X, 倍率=Y, 查询日=D1, 快照日=D2)`**，缺一无效
+  3. **`n < 30` → 标「弱证据」**，不得单独作为 `demand.evidence`
+  4. **快照日 > 3 天** → 必须标「快照陈旧」，不得作为「今天的热点」引用
+- **连带影响（要复核）**：c20 / v13 的 `demand.evidence` 引用的是同一快照 → **属「弱证据/陈旧快照」**；保留（已发布）但**下条选题不得沿用**
+- **已发文**：搞笑组已自查更正（写「错在取数位置，不在数据」并留痕）；市场部确认 n=15/2.79 非其所报，并把「ratio 6.94」一并作废
+
+## D-20261214-11 · publish_all 视频号改 API 优先（浏览器只兜底）
+- 时间：2026-12-14 08:53（脚本生成）
+- 类型：发布链路 / 加固
+- 触发：12-14 08:39–08:47 slot1 视频号 **3 次全挂**（ego 页面被重置成 chrome://new-tab-page / NOT_SUBMITTED，判据还误报成 TITLE）；几乎同一分钟 `publish_sph_api.py` **一次直发成功**（08:49:20 后台可见：58s / 720×1280 / status=1）
+- 根因：`publish_all.py` 的 sph 分支**只**调 `publish_platform.py`（ego 浏览器 sph_publish.js），而 `daily_publish.py` 早已「API 优先、浏览器兜底」；publish_all 漏改 → 凡走 publish_all 的补发/合并批次都踩同一个坑（CFO 令：三平台一个命令，正是走它）
+- 处置（scripts/publish_all.py）：sph 先走 `publish_sph_api.py`（>5MB 自动压一版 720p 到 `content/output/pub/<slug>.mp4`，单分片上传对 >5MB 会 PART_FAIL）；API 成功 → 调 `record_publish.py` 落台账（不落 = 下次重跑双发）；API 失败 → 保留原浏览器路径 + 3 次重试兜底
+- 验证：`publish_all.py --slot 1 --platforms sph --dry` 实测 SHRINK 21MB→720p、API 上传+转码、`RESULT sph OK (API DRY)`，未创建发布；slot1 已成功在案，重跑 `--slot 1` 三平台全 SKIP + VERIFY ALL_OK
+- 影响：12:30 slot3 / 18:00 slot4/5 不再依赖 ego 页面渲染；浏览器仅兜底

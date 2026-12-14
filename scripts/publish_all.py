@@ -12,7 +12,8 @@ CFO 2026-12-12 12:08 令：假期里没有「12:35 手动补」这种动作，�
 行为：
   1. 读队列 content/queue/<day>.json，取该 slot 的 slug/file/title/desc
   2. 校验：文件存在、qc.json 存在且新于成片、human_checked 非空（复用发布闸门口径）
-  3. 逐平台调用 scripts/publish_platform.py（--slug 让他回写中台 platforms）
+  3. 逐平台发：视频号先走 HTTP API（publish_sph_api.py，不点页面），失败才回退
+     browser（publish_platform.py）；dy/xhs 走 publish_platform.py（--slug 回写中台 platforms）
      3.5 台账里已 success 的平台直接 SKIP（防「重跑一条命令」变成双发）
   4. 任一平台失败 → scripts/alert.py --level urgent 飞书，写清平台+错误
   5. 收尾：跑 scripts/verify_platforms.py --day <day> 打印三平台核验
@@ -133,6 +134,61 @@ def alert(title, body):
         print("ALERT_FAIL", e, flush=True)
 
 
+def sph_api_publish(item, day, queue_path, logf, dry=False):
+    """视频号优先走 HTTP API 直发（不点页面），返回 (ok, output)。
+
+    2026-12-14 slot1 事故：publish_all 原先只走 ego 浏览器（sph_publish.js），
+    页面被重置成 chrome://new-tab-page、连试 3 次全挂；几乎同一分钟
+    publish_sph_api.py 一次就发成功（08:49:20 后台可见）。与 daily_publish
+    口径对齐：视频号 API 优先，浏览器只做兜底（D-20261214-11）。
+    """
+    f = item.get("file") or ""
+    src = f if os.path.isabs(f) else os.path.join(ROOT, f)
+    if not os.path.exists(src):
+        return False, f"FILE_MISSING {src}"
+    fpath = src
+    # 单分片上传对 >5MB 的文件会 PART_FAIL（12-14 实测）：先压一版 720p 再发
+    if os.path.getsize(src) > 5 * 1024 * 1024:
+        small = os.path.join(ROOT, "content", "output", "pub", f"{item['slug']}.mp4")
+        os.makedirs(os.path.dirname(small), exist_ok=True)
+        log(logf, f"SPH_API_SHRINK {os.path.getsize(src)//1024//1024}MB -> {small}")
+        try:
+            subprocess.run(["ffmpeg", "-y", "-i", src, "-vf", "scale=720:1280",
+                            "-c:v", "libx264", "-crf", "26", "-preset", "veryfast",
+                            "-c:a", "aac", "-b:a", "128k", small, "-loglevel", "error"],
+                           capture_output=True, text=True, timeout=900)
+        except Exception as e:
+            log(logf, f"SPH_API_SHRINK_FAIL {e}")
+        if os.path.exists(small) and os.path.getsize(small) > 1024:
+            fpath = small
+        else:
+            log(logf, "SPH_API_SHRINK_FAIL 压片没出来，用原片继续")
+
+    prof = item.get("profile") or "Profile 2"
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_sph_api.py"),
+           "--file", fpath, "--title", item.get("title", ""), "--desc", item.get("desc", ""),
+           "--queue", queue_path, "--slug", item["slug"], "--day", day,
+           "--space", "sph-publish-" + str(prof).replace(" ", ""), "--profile", str(prof)]
+    if dry:
+        cmd.append("--dry")
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=1500)
+    except subprocess.TimeoutExpired:
+        return False, "SPH_API_TIMEOUT 1500s"
+    out = (r.stdout or "") + "\n" + (r.stderr or "")
+    ok = judge(r.returncode, out)
+    if ok and not dry:
+        # 台账必须落，否则下次重跑会当成没发过 → 双发
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "record_publish.py"),
+                            "--slug", item["slug"], "--platform", "sph", "--status", "success",
+                            "--title", item.get("title", ""), "--day", day],
+                           capture_output=True, text=True, timeout=120)
+        except Exception as e:
+            log(logf, f"SPH_API_LEDGER_WARN {e}")
+    return ok, out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", type=int, required=True)
@@ -191,6 +247,15 @@ def main():
             results[p] = {"ok": True, "rc": 0, "tail": "SKIP_DUP 台账已 success"}
             log(logf, f"SKIP {p} ({PLAT_NAMES[p]})：台账已 success，不重复发")
             continue
+        if p == "sph":
+            # 视频号 API 优先（2026-12-14 slot1 事故后加固）：浏览器路径只兜底
+            log(logf, f"RUN sph (视频号) API{' --dry' if a.dry else ''}")
+            aok, aout = sph_api_publish(item, day, queue_path, logf, dry=a.dry)
+            if aok:
+                results[p] = {"ok": True, "rc": 0, "tail": aout[-300:]}
+                log(logf, "RESULT sph OK (API" + (" DRY)" if a.dry else ")"))
+                continue
+            log(logf, f"RESULT sph API FAIL 回退浏览器：{(aout or '').strip()[-200:]}")
         cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_platform.py"), p,
                "--file", os.path.join(ROOT, item["file"]) if not os.path.isabs(item["file"]) else item["file"],
                "--title", item.get("title", ""), "--desc", item.get("desc", ""),
