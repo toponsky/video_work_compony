@@ -196,7 +196,21 @@ def check_gpu_window(quiet):
     busy = subprocess.run(["pgrep", "-fl", "tela_shot|tela_run|strict_qc"],
                           capture_output=True, text=True).stdout.strip()
     say(f"gpu-window(09-23): 近30分钟均值 {avg:.0f}% | 渲染进程 {'有' if busy else '无'}", quiet)
-    if avg < 30 and not busy:
+
+    # 2026-12-14 23:47 CFO：目标 80%；告警要带「计划性」判断（别刷屏）
+    # 读 state/gpu-plan-<day>.json 的 hourly expected：expected=0 视为计划性空窗（不告警）
+    _exp = None
+    try:
+        _pp = os.path.join(STATE, f"gpu-plan-{datetime.date.today().isoformat()}.json")
+        _pd = json.load(open(_pp, encoding="utf-8"))
+        _exp = _pd["expected_pct_by_hour"][now_dt.hour]
+    except Exception:
+        _exp = None
+    _thr = 80 if _exp is None else min(80, max(0, _exp - 15))
+    if _exp is not None and _exp == 0:
+        say(f"gpu-window: 计划性空窗（{now_dt.hour:02d}时 expected=0，D-20261214 排表）→ 不告警", quiet)
+        return
+    if avg < _thr and not busy:
         # 证据：功率/占用/lock/最近忙时点，让值班 1 秒判断「真空转 vs 计划性停」
         try:
             nv = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,power.draw", "--format=csv,noheader"],
@@ -233,7 +247,7 @@ def check_gpu_window(quiet):
                 say(f"gpu-dispatch FAIL {str(e)[:80]}", quiet)
 
         alert("gpu-window-idle", "白天窗口 GPU 利用率低（带判据）",
-              f"近 30 分钟均值 {avg:.0f}%（口径：09–23 ≥40% / 全天 ≥30%，D-20261213-18b）｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
+              f"近 30 分钟均值 {avg:.0f}%｜目标 80%（鸣总 2026-12-14 定），本时段计划 {_exp}%，告警线 {_thr}%｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
               f"若这是计划性停渲：写 state/gpu-idle-expected.yaml（until: 必须带日期时刻 ISO + owner 必填，>24h 无效，D-20261214-42）才停止告警。\n"
               f"否则按 D-20261213-07：立刻喂 backlog（变体/超分/备用镜）。",
               quiet, ttl=1200)  # 20 分钟，不再 1 小时
