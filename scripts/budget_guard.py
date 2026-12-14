@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """月度预算闸。
 
-口径来源：state/policy.yaml 的 budget.monthly_cap_cny / budget.exclude
-（Owner 2026-12-04 定 500，2026-12-07 调回章程默认 1000；不要再写死在脚本里）。
+口径来源：state/policy.yaml 的 budget 段
+- 生效上限 = budget.effective_cap_cny（缺省 = monthly_cap_cny + approved_overspend_cny）
+  （Owner 2026-12-04 定 500，2026-12-07 调回章程默认 1000；2026-12-11 批准 12 月超支 57 → 实际 1057。
+   2026-12-12 standup 已指出「budget_guard 只读 1000」是缺口，本条修为读生效上限。）
+- budget.exclude 里的分类（power / network）不计
+- 假期模式（D-20261213-09，2026-12-14 → 2027-01-04）：
+  budget.vacation_mode.enabled 且今天在 from~to 内时，**月度上限暂停**，硬顶=各平台现有余额。
+  此时本脚本不再报「超月度上限」，改报「各平台余额跑道」（D-20261213-09 §5 / D-20261213-10）；
+  余额 <20% 发提醒、<5% 发 urgent，绝不透支。
 
 预测口径（2026-12-07 修正）：
 起因 —— 12-04 用「4 天线性外推」报出 2030 元，其中 164.34 元是 12-02 的一次性
@@ -21,16 +28,19 @@
 - 不因「已经超了」每天重复发同一封信
 
 用法：
-  python3 scripts/budget_guard.py              # 正常检查，可能发邮件
-  python3 scripts/budget_guard.py --dry-run    # 只算不发、不写状态
-  python3 scripts/budget_guard.py --cap 300 --dry-run   # 临时换上限做推演
+  python3 scripts/budget_guard.py                     # 正常检查，可能发通知
+  python3 scripts/budget_guard.py --dry-run           # 只算不发、不写状态
+  python3 scripts/budget_guard.py --cap 300 --dry-run # 临时换上限做推演
+  python3 scripts/budget_guard.py --today 2026-12-13 --dry-run  # 用指定日期推演（只配合 dry-run）
+  python3 scripts/budget_guard.py --dry-run --no-balance        # 推演时不查平台余额（快）
 """
-import argparse, calendar, datetime, json, os, statistics, subprocess, sys, urllib.request
+import argparse, calendar, datetime, importlib.util, json, os, statistics, subprocess, sys, urllib.request
 
 API = "http://192.168.178.132:8080"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POLICY = os.path.join(ROOT, "state", "policy.yaml")
 STATE = os.environ.get("BUDGET_STATE_PATH") or os.path.join(ROOT, "state", "budget_guard.json")
+VACATION_SCRIPT = os.path.join(ROOT, "scripts", "budget_vacation.py")
 DEFAULT_CAP, DEFAULT_EXCLUDE = 1000.0, {"power", "network"}
 ONE_OFF_CNY = 50.0     # 单笔 ≥ 这个数视为一次性支出
 LOOKBACK_DAYS = 14
@@ -42,16 +52,35 @@ def get(path):
 
 
 def load_policy():
-    """返回 (cap, exclude)。读不到就用章程默认值，并大声提示。"""
+    """返回 (cap, exclude, vacation)。cap 优先用 effective_cap_cny（含已批超支）。读不到就用默认值并大声提示。"""
     try:
         import yaml
         d = (yaml.safe_load(open(POLICY, encoding="utf-8")) or {}).get("budget") or {}
-        cap = float(d.get("monthly_cap_cny", DEFAULT_CAP))
+        base = float(d.get("monthly_cap_cny", DEFAULT_CAP))
+        extra = float(d.get("approved_overspend_cny") or 0)
+        cap = float(d.get("effective_cap_cny", base + extra))
         excl = set(d.get("exclude") or DEFAULT_EXCLUDE)
-        return cap, excl
+        vac = d.get("vacation_mode") or {}
+        return cap, excl, vac
     except Exception as e:
         print(f"[warn] 读 {POLICY} 失败（{e}），用默认上限 {DEFAULT_CAP:.0f} 元")
-        return DEFAULT_CAP, set(DEFAULT_EXCLUDE)
+        return DEFAULT_CAP, set(DEFAULT_EXCLUDE), {}
+
+
+def _as_date(v):
+    try:
+        return datetime.date.fromisoformat(str(v)[:10])
+    except Exception:
+        return None
+
+
+def vacation_state(vac, today):
+    """返回 (whether active, from, to, note)。enabled 且 today 在 [from, to] 内才算假期模式。"""
+    if not vac or not vac.get("enabled"):
+        return False, None, None, ""
+    frm, to = _as_date(vac.get("from")), _as_date(vac.get("to"))
+    active = bool(frm and to and frm <= today <= to)
+    return active, frm, to, str(vac.get("note") or "")
 
 
 def load_state():
@@ -66,22 +95,83 @@ def save_state(s):
     json.dump(s, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def send_email(subject, body):
+def notify(level, title, body):
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
-                    "--subject", subject, "--body", body], timeout=120)
+                    "--level", level, "--title", title, "--body", body], timeout=300)
+
+
+def _vacation_module():
+    """复用 budget_vacation.py 的余额/日耗读取（同一口径，不重复实现）。"""
+    spec = importlib.util.spec_from_file_location("budget_vacation", VACATION_SCRIPT)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def vacation_report(vac_from, vac_to, today, spent, rate, todays, one_offs, fetch_balance=True):
+    """假期口径：月度上限暂停，报平台余额跑道。返回 (lines, level)，level 0/2/3。"""
+    days_left = (vac_to - today).days
+    lines = [f"假期模式 {vac_from}→{vac_to}（月度上限已暂停，硬顶=平台余额；D-20261213-09）",
+             f"本月已花 {spent:.2f} 元（假期期间不按月度上限报警）",
+             f"今日 {todays:.2f} 元，日耗中位数 {rate:.1f} 元/天",
+             f"假期剩余 {days_left} 天（到 {vac_to}）"]
+    for d, cat, item, amt in one_offs:
+        lines.append(f"一次性（不计入日耗）：{d} {amt:.2f} 元 {cat} · {item}")
+    level = 0
+    if not fetch_balance:
+        lines.append("平台余额：本次未查（--no-balance）")
+        return lines, level
+    try:
+        bv = _vacation_module()
+        ds = bv.deepseek_balance()
+        ls = bv.linseek_balance()
+        burn = bv.daily_burn()
+    except Exception as e:
+        lines.append(f"[warn] 平台余额读取失败（{e}）→ 请人工核 DeepSeek / LinSeek / RunningHub / rnote")
+        return lines, level
+    if burn:
+        lines.append(f"近 7 天现金日均 ¥{burn}（不含单日 ≥50 的一次性）")
+    checks = []
+    if ds is not None:
+        checks.append(("DeepSeek", ds, 963.72, "CNY"))
+    if ls is not None:
+        checks.append(("LinSeek", ls, 68.20, "USD"))
+    if not checks:
+        lines.append("[warn] 两家余额都没读到 → 请人工核")
+        return lines, level
+    for name, bal, start, unit in checks:
+        pct = bal / start * 100 if start else 0
+        if unit == "CNY" and burn:
+            runway = f"，约还能撑 {bal / burn:.0f} 天"
+        else:
+            runway = ""
+        lines.append(f"{name}: {bal:.2f} {unit}（假期起点 {start} 的 {pct:.0f}%{runway}）")
+        if pct < 5:
+            level = 3
+        elif pct < 20 and level < 3:
+            level = 2
+    lines.append("余额正常（均 ≥20%）" if level == 0 else
+                 ("CRITICAL：有平台 <5%，停新线试产、只保现有 5 条线" if level == 3 else
+                  "提醒：有平台 <20%，该充值了"))
+    return lines, level
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="只算不发、不写状态")
     ap.add_argument("--cap", type=float, help="临时覆盖上限（推演用）")
+    ap.add_argument("--today", help="用指定日期推演（YYYY-MM-DD，仅配合 --dry-run）")
+    ap.add_argument("--no-balance", action="store_true", help="假期模式下不查平台余额（快）")
     a = ap.parse_args()
+    if a.today and not a.dry_run:
+        ap.error("--today 只用于 --dry-run")
 
-    cap, exclude = load_policy()
+    today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
+    cap, exclude, vac = load_policy()
     if a.cap:
         cap = a.cap
+    vac_active, vac_from, vac_to, _vac_note = vacation_state(vac, today)
 
-    today = datetime.date.today()
     first = today.replace(day=1)
     days_in_month = calendar.monthrange(today.year, today.month)[1]
 
@@ -116,9 +206,29 @@ def main():
                  for i in range((today - first).days)][-LOOKBACK_DAYS:]
     rates = [by_day.get(d.isoformat(), 0.0) for d in done_days]
     rate = statistics.median(rates) if rates else by_day.get(today.isoformat(), 0.0)
-    left = days_in_month - today.day          # 今天之后还剩几天
-    proj = round(spent + rate * left, 2)
     todays = round(by_day.get(today.isoformat(), 0.0), 2)
+
+    # ---- 假期模式：月度上限暂停，改报余额跑道 ----
+    if vac_active:
+        lines, level = vacation_report(vac_from, vac_to, today, spent, rate, todays, one_offs,
+                                       fetch_balance=not a.no_balance)
+        print("\n".join(lines))
+        if not a.dry_run:
+            st = load_state()
+            month = today.strftime("%Y-%m")
+            if st.get("month") != month:
+                st = {"month": month}
+            st.update({"level": "vacation", "last_checked": today.isoformat(),
+                       "reason": "假期模式：月度上限暂停，改报余额跑道（D-20261213-09）"})
+            save_state(st)
+            if level == 3:
+                notify("urgent", "假期余额告警（<5%）", "\n".join(lines))
+            elif level == 2:
+                notify("normal", "假期余额偏低（<20%）", "\n".join(lines))
+        return
+
+    # ---- 正常口径：月度上限 ----
+    proj = round(spent + rate * (days_in_month - today.day), 2)
     daily_cap = cap / days_in_month
 
     issues = []
@@ -137,7 +247,7 @@ def main():
     if not issues:
         if not a.dry_run:
             st = load_state()
-            if st.get("level") == "alert":
+            if st.get("level") in ("alert", "vacation"):
                 st["level"] = "ok"
                 save_state(st)
         print("预算正常")
@@ -169,19 +279,19 @@ def main():
     if one_offs:
         body += "\n\n一次性支出（已计入已花，未外推）：\n" + \
             "\n".join(f"  {d}: {amt:.2f} 元 {cat} · {item}" for d, cat, item, amt in one_offs)
-    body += f"\n\n口径：日耗取已过完整日中位数（{rate:.1f} 元/天），剩余 {left} 天；" \
-            f"上限来自 state/policy.yaml。"
+    body += f"\n\n口径：日耗取已过完整日中位数（{rate:.1f} 元/天），剩余 {days_in_month - today.day} 天；" \
+            f"上限 {cap:.0f} 元 = 月上限 + 已批超支，来自 state/policy.yaml。"
 
     subject = f"【视频翻拍公司】日预算报警：本月已花 {spent:.0f}/{cap:.0f} 元，预测月底 {proj:.0f} 元"
     if a.dry_run:
-        print(f"[dry-run] 会发邮件（{reason}）：{subject}")
+        print(f"[dry-run] 会发通知（{reason}）：{subject}")
         return
 
-    send_email(subject, body)
+    notify("urgent" if "成本" in subject else "normal", subject, body)
     st.update({"level": "alert", "last_sent": today.isoformat(),
                "last_proj": proj, "reason": reason})
     save_state(st)
-    print(f"已发预算告警邮件（{reason}）")
+    print(f"已发预算告警（{reason}）")
 
 
 if __name__ == "__main__":
