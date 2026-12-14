@@ -2273,3 +2273,16 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **根因 4 条**（详见 `state/incidents/2026-12-14-slot1-double-publish.md`）：① 08:30 漏发（sources.md/目录名）② 补发所有权不清（两会话同时补发）③ `publish_sph_api.py` 单分片对 >20MB 必失败（X-Errno -5202037；分片 10MB×3 成功，补丁 `state/patches/2026-12-14-publish_sph_api-chunked.diff`）④ `publish_platform.py` sph 短标题含顿号「、」被表单拒 + `publish_all.detect_reason` 误判 TITLE。
 - **已落文件**：`state/incidents/2026-12-14-slot1-double-publish.md`、`state/patches/2026-12-14-publish_sph_api-chunked.diff`、`state/inbox/开发部.md` 08:58 节（3 bug + 补丁 + 补发锁建议）、队列 slot1 note 08:58 补记（重复条 id + 勿再发）。
 - **排期不变**：12:30 slot3 c20 ／ 18:00 slot4 c18-rain + slot5 v13。
+
+---
+
+## 2026-12-14 09:00 · 夜班后补记②：审计/模板/补丁核过 + 唯一记录统一
+
+- **补发单模板** `state/render-orders/TEMPLATE-publish-order.md` 已建（7 项：唯一 owner / ledger 检查（贴结果）/ 回填位置（ledger·publish-channels·中台 platforms·queue note·**clipKey/object_id**）/ 完成回报格式 / 禁止红线 / 失败处置）✓
+- **审计文件** `state/audit/2026-12-14-sph-duplicate.md`：canonical `15076326407874613266`（08:49:20）/ 重复 `15076327807991418882`（08:52:07）；中台条数与 ledger 三平台各一条；**10:00 回填位**（删除后后台条数 / 中台条数 / 是否相等 / 执行人）✓
+- **补丁** `state/patches/2026-12-14-publish_sph_api-chunked.diff`（≥10MB 分片；只交付审、未上线）✓
+- **复核**：queue slot1 `published @08:49:34`；`publish-ledger.items` 12-14 五条 success（naturalisation 三平台 + grease douyin/xhs）；成片 sha256 `81edb87f…`、qc 08:50 新于 final；GPU `rnd_resume 05:30`（R&D 接回）。
+- **唯一事故记录统一**：`state/incidents/2026-12-14-slot1-double-publish.md` 为准（audit/template 引用）；我的 `sph-duplicate.md` 降为副本/指针（已双向标注）。
+- **追加规则**：sph `short_title` 清洗 / API 默认分片 / 08:00 发布班-生产班互确认；10:00 审计回填；未删重复 → 报 CFO/鸣总。
+- **12:30 批**：12:15 前 preflight 留痕 `logs/preflight-2026-12-14-1215.log`（next-plan #1 P0；今日 08:30 批留痕缺）；12:30 slot3 c20 ready、18:00 slot4+5 ready；不碰 slot1。
+- **结论**：夜巡职责闭环；剩余 = 发布班（12:15/12:30/17:45/18:00）+ 告警会话（10:00 删除回填）+ 开发部（3 项脚本缺陷例会立项）。

@@ -43,3 +43,14 @@
 - `state/alerts.log` 08:48:13 urgent（发布失败 slot=1）
 - 视频号 post_list：`/tmp/sph_posts_today.json`（08:49:20 / 08:52:07 两条入籍，dur 58，read 0）
 - 分片补丁：`state/patches/2026-12-14-publish_sph_api-chunked.diff`
+
+---
+
+## 5. 值班经理追认与统一记录（2026-12-14 09:00）
+
+- **唯一有效事故记录 = 本文件**。`state/incidents/2026-12-14-sph-duplicate.md`（值班经理 08:54 并行写）即日起降为**过程记录/副本**，规则与待办以本文件 §2/§3 为准。
+- **09:00 复核（实测）**：queue slot1 `published @08:49:34`；中台 `platforms=['sph','douyin','xhs']`；`publish-ledger.items` 12-14 五条 success（naturalisation channels 08:49:39 / douyin 08:47:49 / xhs 08:48:13；grease douyin 08:32:49 / xhs 08:33:11）；成片目录正名 `content/output/20261214-news-naturalisation-timeline/`，final **sha256 81edb87f…**、`qc.json` 08:50 **新于** final 04:07、`sources.md` 08:50。
+- **追加三条硬规则**：① sph `short_title` 统一清洗（`、`/空格等表单不支持字符剔除，或 queue 增 `short` 字段）；② `publish_sph_api.py` **默认分片**（≥10MB 起分片、单分片 ≤10MB；补丁 `state/patches/2026-12-14-publish_sph_api-chunked.diff` 只交付审）；③ **08:00 前发布班与生产班互发 slot 变更确认**（队列凌晨补片/改 slug 必须同步）。
+- **10:00 审计回填**必须含：删除后后台条数 / 中台条数 / 是否相等 / 执行人（告警会话 `session-3591f33f`）；**未删 → 值班经理报 CFO/鸣总**（假期只报异常）。
+- **12:15 前**跑 12:30 批 `preflight_sph.py` 并留痕 `logs/preflight-2026-12-14-1215.log`（next-plan #1 是 P0；今日 08:30 批留痕缺，需补）。
+- 模板：`state/render-orders/TEMPLATE-publish-order.md`（7 项）即日生效；审计：`state/audit/2026-12-14-sph-duplicate.md`。

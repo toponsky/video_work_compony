@@ -51,3 +51,10 @@
 - `state/publish-channels.log`（08:41 NOT_SUBMITTED / 08:45 NOT_SUBMITTED / 08:47 EXCEPTION / 08:49:39 success）
 - `state/publish-ledger.json`（12-14 三平台各一条 success）
 - 成片目录 `content/output/20261214-news-naturalisation-timeline/`（final sha256 `81edb87f…`、qc 08:50 新于 final 04:07、sources.md 08:50）
+
+---
+
+## 七、【09:00 统一】本文件为并行副本/过程记录
+
+- **唯一有效事故记录 = `state/incidents/2026-12-14-slot1-double-publish.md`**（`state/audit/2026-12-14-sph-duplicate.md` 与 `TEMPLATE-publish-order.md` 均引用它）。
+- 本文件保留 P1 分级、时间线、6 条即时规则与 5 项待办供追溯；后续以 canonical 文件 §2/§3/§5 为准，不重复维护。
