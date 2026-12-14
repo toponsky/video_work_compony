@@ -4088,3 +4088,16 @@ python3 scripts/publish_all.py --slot N
   3. **告警文案立即改**：目标写「09–23 ≥40% / 全天 ≥30%」（D-20261213-18b）；豁免指引写「until 日期时刻 + owner」（D-42）
   4. 今日目标：**不再可避免空转**（40% 已不可达）——认
 - 未叫醒鸣总：正确（非登录/发布类异常，留到 10:15 汇报）
+
+## D-20261214-43 · 22:58 未扫码收页→07:00 再出码：计划内登录失效窗口静默（心跳/保活/采集）+ 07:00 owner 登记（2026-12-14 23:09）
+- 类型：运维 / 告警（登录失效计划窗口）
+- 背景：22:40 视频号 300342；22:48:45 投活码未扫；22:58:07 preflight 仍 300342，按值班口径停看守 pid 84281 / 关 sph-login-qr / lock closed，转 07:00 再出码（autoclose 22:58:09 完成）。
+- 问题：22:58–07:00 登录页已关、无码可扫，但心跳 login-fail（TTL 1h）、平台保活（每小时 :40）、05:10 collect_retry 仍会每小时发飞书「需扫码」→ 整夜约 14 次无意义告警，与假期模式 D-20261211-03b-b「只在异常时发」冲突；且 22:40/22:54 已通知过。
+- 处置（可逆，删文件即恢复告警）：
+  1) 新增 `state/login-expected-down.yaml`（platform=sph / until=2026-12-15T07:00:00+00:00 / owner=session-a0fd5e39）+ `scripts/login_expected.py`：缺字段/无日期/>24h/过期一律不豁免；只抑制登录失效类。
+  2) 接入 `heartbeat.check_login`（login-fail）、`platform_keepalive`（need_scan 飞书）、`collect_retry`（05:10 登录失效告警）→ 窗口内只记日志不飞书；退出码不变；其它平台/其它告警不受影响。
+  3) `sph_login_recover.reopen_login()` 重开登录页即删该文件（页面开了=可扫码→告警恢复）；到 07:00 自动失效。
+  4) 不抑制：发布失败 AUTH_FAIL、08:00 自检 alert.py、EGO_ERR/对账；08:00 自检是窗口外兜底，07:00 起恢复常规告警。
+- 07:00 再出码 owner：lock 写 next_window_owner=session-a0fd5e39；07:00 值班经理/协调员 preflight 仍 300342 → 直接 session_send 唤醒该 owner 出码（--snap --fresh --deliver + 投递 + 飞书）；3 分钟无响应则唤醒方自行出码并重写 lock（runbook 23:10 交接节）。
+- 验证：单测 16/16（判据边界/心跳/保活/采集/reopen 清理）；真实状态模拟 check_login=0 告警（sph 计划内静默 1）；文件 07:00:01 自动失效。
+- 影响：夜间不再每小时催扫码；07:00 出码+飞书叫醒；08:00 自检仍提醒；08:15 前未恢复 → 08:30 降级 dy+xhs + published_partial（不静默）。回滚：删 state/login-expected-down.yaml。

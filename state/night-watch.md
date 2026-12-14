@@ -2699,3 +2699,15 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **窗口账**：全天 19.1% / 09–23 9.9% / 09–20 7.3%；空转 03:50–09:00 ~5h + 10:10–20:20 10.2h + 21:00–23:05 2h05m。今日目标=不再可避免空转（班前空窗截掉 25 分钟）。
 - **待修（已报主管 9bed8730，转 CFO）**：① 20:00–23:30 三不管（告警 09–23 / 派单 09–20 / 班次 09–20+23:30）→ 明晚仍会响，需 CFO 定；② `_pick_backlog` 返回 c16/c17/c18 已完成成品 → 明日 09:00 自动派单会派成品，应读 backlog README 可上卡清单；③ 告警文案 80% 与 `until: HH:MM` 指引过期；④ backlog 20 张静帧待出。
 - 详 `state/gpu-window-20261214.md`；23:30 新班与 23:35 夜巡按 flag + 本文件接续。未叫醒鸣总。
+
+#### 2026-12-14 23:10 · 22:54 login-fail 告警收口：只读核验 + 07:00 owner 登记 + 计划内窗口静默（D-20261214-43）
+- **22:54 告警轮（session-a0fd5e39）只读**：22:58:07 preflight 仍 300342 → autoclose 22:58:09 停看守 84281/关 `sph-login-qr`/lock closed；22:49 活码未扫；现无看守/无页/无活码；本会话 23:09:38 preflight 仍 300342，未碰浏览器/未取码/未发布。
+- **07:00 再出码 owner = session-a0fd5e39**（lock `next_window_owner`；runbook 顶部已标 22:49–22:56 状态过时 + 文末「23:10 交接」）：07:00 若仍 300342 → 值班经理/协调员直接 `session_send` 唤醒出码（`--snap --fresh --deliver`+投递+飞书）；3 分钟无响应 → 唤醒方自行出码并重写 lock（不许空过 07:00–08:15）。
+- **夜间不再每小时催扫码**：`state/login-expected-down.yaml`（sph，until 07:00，owner=本会话）→ 心跳 login-fail / 平台保活 / 05:10 采集登录失效只记日志不飞书（原约 14 次）；重开登录页自动删、07:00 自动失效；**不抑制**发布失败/08:00 自检/EGO_ERR（08:00 兜底照常飞书）。单测 16/16 + 真实 check_login 0 告警。
+- 已通知：值班经理 session-db051b1d、协调员 session-bc3e0bf7；D-20261214-43。open：07:00 出码；鸣总今晚是否回「重发」。next：07:00 按 runbook 23:10 节。
+
+#### 2026-12-14 23:12 · 收到 22:58 收页→07:00 再出码口径；07:00 任务已更新（值班经理）
+- 实查：lock **closed**（closed_at 22:58:09、expires 22:58:09、`next_window=12-15T07:00Z`、`next_window_owner=session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180`）；`state/login-expected-down.yaml`（sph，until 07:00Z，owner=a0fd5e39）在；无看守、无登录页、无活码；`preflight` 仍 300342；runbook 23:10 交接节在。
+- **07:00 任务 `schedule-e87e9aa5…` 已改 prompt**：仍 300342 → 直接 `session_send` 给 `session-a0fd5e39…`「07:00 出码」（含命令/投递/飞书/看护/写 login-health/重写 lock）；**3 分钟无响应 → 值班经理/协调员自行成为 owner**（`--snap --fresh --deliver` + 投码 + 写 login-health + 重写 lock expires=09:05 + 启看守 `--deadline 09:00 --publish-start 08:30`）；不许空过 07:00–08:15。08:15 任务 `schedule-e1f0681e…` 不变（tee -0815.log + precheck/gate/ledger + 降级判定 + 报 CFO）。
+- 夜间静默（D-20261214-43）：心跳/保活/05:10 采集在窗口内只记日志不飞书；**不抑制**发布失败/08:00 自检/EGO_ERR；08:00 自检是 07:00 窗口失败兜底；`-0800.log` 由协调员/发布班 tee。
+- 05:00/05:10 采集视频号会失败属计划内；扫码后补采 `collect_retry.py --days 7` + `sph_gap_check.py`。

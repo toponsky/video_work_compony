@@ -8,6 +8,8 @@
 
 ## P0-A · 视频号登录 300342（22:39 实测；22:40 urgent 飞书已发 IM+MAIL）
 
+> **⚠️ 23:10 状态更新（22:54 告警会话 session-a0fd5e39）：22:58 未扫码 → 已停看守/关 `sph-login-qr`/lock closed；07:00 再出码 owner = session-a0fd5e39。下方 22:49–22:56「现状 / 唯一 owner=61a82c1c / 看守 84281 / 页面保持打开」均已过时，以本文件末尾「23:10 交接」节为准。**
+
 **现状（22:49–22:56 实查，值班经理 22:56 更正后口径）**：`preflight_sph.py` = `ERROR 300342`；**活码已投**（`~/.dsh/im/sph-qr-224838/…224900.png` 同码 + `content/sph-qr.png` 22:49 + `login-health.log` 22:48:56 QR_SERVED）；`sph-login-qr` space 保持打开（~2 分钟自动换码）；douyin/xhs keepalive OK。
 - **唯一 owner 制度（必须遵守）**：`state/locks/sph-login-owner.lock`（22:46:30 登记，expires 12-15T09:05Z，**唯一 owner = session-61a82c1c**）；**唯一看守 `sph_login_recover.py` pid 84281**。**任何其它会话不得 `--fresh`/重开登录页/重载/关页/写 QR 状态**（会废活码、与 owner 抢页面）。
 - **22:57 分支（owner 口径）**：未扫 → 停看守 + 关页 + lock 改 **07:00 再出码窗口** + 留痕；已扫 → 看守 20s 内 preflight + alert。**扫后补发/发布 = 发布班唯一 owner**（先查 ledger；中台 GET-merge；后台条数=应发数）。
@@ -123,3 +125,17 @@
   - **08:15** `schedule-e1f0681e-6c02-4afb-b268-3cc737fce1b8` → `preflight 2>&1 | tee logs/preflight-2026-12-15-0815.log` + precheck/gate_align/ledger + 降级/正常判定 + 08:15 报 CFO。
 - **主责/双保险同套口径**：07:00 若仍 300342 → 只读查 lock/owner；lock closed 且过 07:00 无 owner → 报 CFO/主管并请新 owner 出码；不自行 `--fresh`。08:15 仍 300342 → 降级（dy+xhs + published_partial + 飞书 + 日报）+ 值班主任报 CFO；扫后补发=发布班唯一 owner。
 - **0800 留痕**：08:00 自检任务（target CFO 会话）不写 logs → 由协调员值守 tee `logs/preflight-2026-12-15-0800.log`（或发布班 08:10 前补）；非硬验收项（硬项是 0815）。
+
+### 23:10 交接（22:54 告警会话 session-a0fd5e39）：07:00 再出码 owner + 计划内窗口静默
+
+**22:58 分支已执行（一手证据）**：autoclose 22:58:07 preflight `ERROR 300342` → 22:58:09 停看守 pid 84281、`--close --prefix sph-login` 关闭 `sph-login-qr`、lock 置 closed（`closed_at=22:58:09`）；`sph-login-recover.log` 无 LOGIN_RECOVERED（22:49 活码未扫）；`login-health.log` 22:58:09 UNSCANNED；`night-watch.md` 22:58 节。现无看守/无登录页/无活码。
+
+- **07:00 再出码 owner = `session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180`**（IM 会话「平台登录失效与扫码处理」；lock 已写 `next_window_owner`）。
+  - 07:00 预检（值班经理 `schedule-e87e9aa5` / 协调员 06:55 值守）若 `preflight_sph.py` 仍 300342：**直接 `session_send` 给 `session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180`**（消息写「07:00 出码」），**无需等 CFO/主管指定**；同时按原口径留痕 `logs/preflight-2026-12-15-0700.log`。
+  - **3 分钟无响应 → 唤醒方（值班经理/协调员）自行成为 owner**：`python3 scripts/sph_login_recover.py --snap --fresh --deliver` → 投递码（所在会话用 `dsh_im_return_file`；飞书用 `notify_im.py`/deliver API）→ 写 `login-health.log` QR_SERVED + 重写 lock（`expires=2026-12-15T09:05:00+00:00`、owner=自己）→ 启动 `sph_login_recover.py --deadline 2026-12-15T09:00 --publish-start 2026-12-15T08:30`。**不许因等人而空过 07:00–08:15 窗口。**
+  - 07:00 若 `preflight` OK → 正常路径，不发布；08:00/08:15 复检照旧。
+- **07:00 出码动作（owner）**：`python3 scripts/sph_login_recover.py --snap --fresh --deliver`（`reopen_login()` 会自动删除 `state/login-expected-down.yaml` 并恢复登录告警）→ `read_image` 目视核对 → `dsh_im_return_file` 投码 + 飞书叫醒（写清：视频号 300342、需扫码、08:30 slot1+slot2 受影响、08:15 前恢复即可）→ 写 `login-health.log` QR_SERVED + lock（`expires=09:05`）→ 启动看守（`--deadline 2026-12-15T09:00 --publish-start 2026-12-15T08:30`，扫后自动补/发，先查 ledger）。
+- **计划内窗口静默（D-20261214-43）**：`state/login-expected-down.yaml`（platform=sph，until=07:00:00Z，owner=session-a0fd5e39）→ 心跳 `login-fail`、平台保活 `need_scan`、05:10 `collect_retry` 登录失效告警在窗口内只记日志、不飞书；**07:00 到期自动失效；重开登录页即自动删除**。**不抑制**：发布失败 AUTH_FAIL、08:00 自检 `alert.py`、EGO_ERR/对账 — 08:00 自检是 07:00 窗口失败时的兜底（照常飞书）。飞书叫醒仍只在：07:00 出码（owner）、08:00 自检（若仍失效）、扫后「已恢复」。
+- **04:55–05:30 采集（05:00 全平台 / 05:10 collect_retry）**：视频号会失败，属计划内窗口 → 05:10 不飞书（05:00 运营日报照常留档，含失败项）；数据待扫码后补采（`collect_retry.py --days 7` + `sph_gap_check.py`）。
+- **夜间不再每小时催扫码**：22:40/22:54 已两次飞书；若鸣总 22:58–07:00 间回「重发」→ 该会话重开登录页出新码（删 quiet_window 文件、重写 lock），不并发多会话取码。
+- 关联：`D-20261214-43`；`state/login-expected-down.yaml`；`state/locks/sph-login-owner.lock`；`state/login-health.log`；`state/alerts.log` 23:10 条。
