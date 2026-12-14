@@ -2155,3 +2155,44 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 ### 预计 / 交接
 - 06:30 前新增 **0 条**（收工）；发布链在册：07:00 sph 复检 + 12-13 缺 sph 补发、08:00 preflight、08:05 成片页、08:30 `[1,2]`、12:30 `[3]`、18:00 `[4,5]`。
 - **不需叫醒 鸣总**；04:40 keepalive 待跑（03:40 三平台 OK）；DELIVERY.md 日期笔误已改（现为 12-14 08:30 slot1）✓。
+
+### 2026-12-14 04:16 · 入籍 G5 过、12-14 队列 5/5 ready；待补 qc_assembly
+
+- **入籍 `20261214-news-naturalisation-timeline`**：`final.mp4` **58.083s / qc fails=[] / 峰值 −4.5dB / −15.52 LUFS / motion 1.4 / ASR 0.73·0.88·0.95·1.00·0.97 / 新闻组 G5 2026-12-14T04:07:02 六项**；qc.json 已有 `when_split`/`hook`/`silence_gate`/`composition_change` 分项，**但缺 `qc_assembly` 段**（已令执行会话直接编辑补：single_full_run + s3_split + sha + special_notes：s3 拆两段/bass bed −26dB/HOOK 归一化/改台词）。
+- **12-14 队列**：5 条全 ready（slot1 入籍 / slot2 grease / slot3 c20 / slot4 c18-rain / slot5 v13），`--precheck` = **5 可发 / 0 坏 / PRECHECK_OK**；schedule 08:30:[1,2] / 12:30:[3] / 18:00:[4,5]。
+- 入籍正式回填 slot1（note 写全：s3 拆段/ bass bed/ HOOK 归一化/ 改台词语义等价）。
+
+### 2026-12-14 04:26 · 入籍 final 版本对齐（按 G5 时间线定：final.mp4 = 81edb87f）
+
+- **三版并存**：`final.mp4` 04:07 / 22,858,265B / sha **81edb87f**（与 `v1/final-v4.mp4` 同字节）；`v1/final-v3.mp4` 04:10 / 22,926,452B / sha **2d80bf9e**（晚于 G5）；`v1/final-v1.mp4` 23.375s 残缺。
+- **判定**：qc.json 的 `when_split`（s3a 136f/5.667 + s3b 119f/4.958 + pad_tail 1.417）与 final.mp4 一致，**新闻组 G5 04:07:02 签的是 final.mp4（81edb87f）**；v3 04:10 出、G5 之后 → **未签，不得交付**。
+- **处置**：交付名统一 `final.mp4`（队列 slot1 已指向）；`v1/final-v3.mp4`→`final-v3-unsigned.mp4` 留档；`final-v1.mp4`→`final-v1broken.mp4`；**`qc_assembly` 补写**（final.mp4 / sha 81edb87f / size 22,858,265 / s3_split 136+119+pad1.417 / special_notes：长段换景拆段、bass bed **−18dB 实装**、HOOK 归一化、改台词语义等价）。
+- **教训（例会）**：今晚第三次「文件名/版本对不上」→ 定硬步骤：**交付前 `ls` 三个版本 + sha 对齐 + 与 G5 时间线比对**。
+
+### 2026-12-14 04:36 · 入籍收口（根 qc.json = 签名 + qc_assembly，final.mp4 81edb87f）；12-14 5/5
+
+- **根因**：执行会话把 `qc_assembly` 补在 `v1/qc.json`（工作副本），但**发布闸读根目录 `qc.json`**（04:07 版只有签名、无 assembly）→ 我直接合并：**根 qc.json = 新闻组 G5 签名（04:07:02）+ qc_assembly（final.mp4 / sha 81edb87f / size 22,858,265 / s3_split 136+119+pad1.417）**，未重跑、未改字段。
+- **入籍交付**：`content/output/20261214-news-naturalisation/final.mp4`（**81edb87f**，58.083s，fails=[]，ASR 0.73·0.88·0.95·1.00·0.97）；`v1/final-v3-unsigned.mp4` 留档未签；`final-v1broken.mp4` 作废；special_notes：长段换景拆段 / bass bed **−18dB 实装** / HOOK 归一化 / 改台词语义等价。
+- **12-14 队列 5/5 ready**，precheck **5 可发 / 0 坏 / PRECHECK_OK**；08:30:[1,2] / 12:30:[3] / 18:00:[4,5]。
+- **今晚第 5 次「文件名/版本对不上」**（英文 prompt 回填、qc 两处、final 三版）→ 例会提**交付三步硬规则**：`ls` 三列（mtime/size/sha）→ 取 mtime≤G5 版本 → `qc_assembly.final` 与该版 sha 一致。
+- 后续：05:00 dev_release / 05:30 rnd_resume；07:00 视频号复检；08:15 precheck；08:30 发 slot1+slot2。
+
+### 2026-12-14 05:15 · 夜间收尾（12-14 全 5/5 ready，卡已交回）
+
+- **交付/队列**：12-14 五档 **全 ready**（slot1 入籍 / slot2 grease / slot3 c20-quitsmoke / slot4 c18-rain / slot5 v13），`--precheck` = **5 可发 / 0 坏 / PRECHECK_OK**；08:30 发 slot1+slot2。
+- **入籍 `20261214-news-naturalisation-timeline`**：final.mp4 sha **81edb87f**（58.083s / fails=[] / ASR 0.73·0.88·0.95·1.00·0.97 / 新闻组 G5 04:07:02 / qc_assembly 已合并进根 qc.json）；v3-unsigned 留档、v1broken 作废。
+- **卡**：04:07:54 rnd_resume（入籍交卡）→ 05:00:02 / 05:10:06 dev_release 打点；nvidia 0% / 26,248MiB / 无僵尸 / ComfyUI run0-pend0。
+- **视频号**：05:15 preflight **OK**；07:00 挂任务复检；08:15 precheck；08:30 发布。
+- **夜间教训（进 07:45 例会）**：
+  1. **交付三步硬规则 + 「一目录一 final」**（今晚 5 次文件名/版本对不上：英文 prompt 回填、qc 根/副本、final 三版）——值班经理批准并加第④条。
+  2. **幻觉三序**：先改台词 → 再改 prompt → 最后换 seed（今晚 37 分钟学费）。
+  3. **数字人段 >9s 拆段**（when 12s 两次失败 → 拆 5.667+4.958 一次过）；音频驱动单段 ≤8s。
+  4. **渲完必须回收校验**（scp→ffprobe→落盘→回执），缺一 = 渲完未回收。
+  5. **旧 run 占队要 5 分钟内报**（「不 kill」≠「不清队列」）；**改台词必须重出 VoxCPM 音色**（否则口型错）。
+  6. **改台词保事实**：口播可简化，图上原文保留（c1「部长以命令指定」在图上）。
+
+### 2026-12-14 05:44 · 两件批复（会话 05:40 七问）
+
+- **① 渲染单 session_send**：已是 `D-20261213-45 ③`（值班经理 23:34 落档：文件=凭据、消息=触发器）→ 引用既有决策，不重复立规；建议主管把「SUBMITTED 必须同时 session_send，缺一视为未下单」写进 SOP；执行会话已改回执首行写「接收时间/派单人」。
+- **② `bgm_stop` + 响度一步法：有条件批**——11:00 前改完 + **c20 回归**（旧两步 vs 新一步 peak/LUFS/阈值不变）、**不改 QC 阈值**（−1.0dB/−20 LUFS）、写 `qc_assembly`/变更记录；通过前搞笑组用 `bgm_gap_at/bgm_gap_sec`。
+- **早班就绪**：视频号 05:41 preflight **OK**；12-14 precheck **5 可发/0 坏**；卡 0%/无僵尸（05:30 rnd_resume 打点）；07:00 复检 → 08:15 precheck → 08:30 发 slot1（入籍 81edb87f）+ slot2（grease）。

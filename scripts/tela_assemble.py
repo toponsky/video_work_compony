@@ -256,7 +256,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         _gap0 = float(punch.get("bgm_gap_at") or 0)
         _gaplen = float(punch.get("bgm_gap_sec") or 0)
         _after = punch.get("bgm_after_gain") or a.bgm_gain
-        chain = f"[{idx}:a]aresample=48000,apad,atrim=0:{total},volume={a.bgm_gain}"
+        _cut = float(punch.get("punchline_at") or 0) if punch.get("bgm_stop") else 0.0
+        if _cut > 0:
+            # 2026-12-14 主管批：bgm_stop=true → BGM 在笑点句开口处**硬切**（此前该字段被忽略，
+            # 导致 c18/c19/c20 三片都要手工用 ffmpeg atrim 兜，且"先响后压峰"两步法把 LUFS 压到 −18.5）
+            chain = (f"[{idx}:a]aresample=48000,atrim=0:{_cut:.3f},volume={a.bgm_gain},"
+                     f"afade=t=out:st={max(0.0, _cut - 0.05):.3f}:d=0.05")
+            print(f"[punch] BGM 硬断 @ {_cut:.2f}s（bgm_stop=true，不循环、不恢复）", flush=True)
+        else:
+            chain = f"[{idx}:a]aresample=48000,apad,atrim=0:{total},volume={a.bgm_gain}"
         if _gaplen > 0:
             # 笑点处只开一个小洞（默认 0.8s），洞后换一个电平回来，整段不断
             _gap1 = _gap0 + _gaplen
@@ -300,14 +308,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                    ["-filter_complex", ";".join(flt), "-map", "[aout]",
                     "-c:a", "aac", "-b:a", "192k", mixed], check=True)
 
-    normalized = os.path.join(a.clips, "_mixed_norm.m4a")
-    _af = "loudnorm=I=-15:TP=-1.5:LRA=11"
+    normalized = os.path.join(a.clips, "_mixed_norm.wav")
+    # 2026-12-14 主管批：一次到位（loudnorm 目标 + alimiter 保峰），不再"先做响再压峰"两步法
+    # 阈值不变：QC 仍是 peak ≤ −1.0dB / LUFS ≥ −20；此处目标 −15 LUFS / TP −1.5
+    _af = "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled"
     if punch.get("freeze_sec"):
         # 定格结尾别把笑声硬切掉：最后 0.25s 淡出
         _af += f",afade=t=out:st={max(0.0, total - 0.25):.2f}:d=0.25"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mixed,
-                    "-af", _af,
-                    "-c:a", "aac", "-b:a", "192k", normalized], check=True)
+                    "-af", _af, "-c:a", "pcm_s16le", normalized], check=True)
     mixed = normalized
 
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", mixed,
