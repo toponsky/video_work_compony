@@ -2286,3 +2286,41 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **追加规则**：sph `short_title` 清洗 / API 默认分片 / 08:00 发布班-生产班互确认；10:00 审计回填；未删重复 → 报 CFO/鸣总。
 - **12:30 批**：12:15 前 preflight 留痕 `logs/preflight-2026-12-14-1215.log`（next-plan #1 P0；今日 08:30 批留痕缺）；12:30 slot3 c20 ready、18:00 slot4+5 ready；不碰 slot1。
 - **结论**：夜巡职责闭环；剩余 = 发布班（12:15/12:30/17:45/18:00）+ 告警会话（10:00 删除回填）+ 开发部（3 项脚本缺陷例会立项）。
+
+### 2026-12-14 09:13 · 音频 A/B 已裁（B 作废、C 优先）；17.5s 源定位；决策重号第 2 次
+
+- **17.5s A 版源**：`research/rd/youtube-longform-01/sample-fast-vo.wav`（17.537s）——CFO 频谱诊断同源；B=降噪+EQ+压缩链；C=VoxCPM voice-design「clean bright broadcast narrator」/IndexTTS。
+- **D-20261214-14（09:30，CFO 复核 R&D）**：4–20kHz 字间/字中差 **A 9.9 / B 8.2 / C 10.5 dB** → **B 作废**（压缩抬残噪、顺序错），**A vs C 让鸣总听、C 优先**；C 实测 −16.1 LUFS / −1.5 dBTP / 17.76s。已令执行会话**不再重做 B**，与 CFO 对齐 C；60s 样片用 A 原音跑链路。
+- **决策重号第 2 次**：`D-20261214-13` ×2（3626 音频 A/B / 3654 补发口径）、`D-20261214-14` ×2（3647 重复条回填+编号更正 / 3661 音频链失败）→ 已报主管；建议「单一登记器 + 写前 grep 最大号」硬规则。
+- 60s 样片：t01 09:06 出、ETA 09:26 齐 → 装配 → 10:00 前交。
+
+
+#### 2026-12-14 09:21 · 重复条已删（审计闭环，早于 10:00 死线）
+
+- 删除：`2026-12-14T08:58Z` 由 lead/告警会话（session-3591f33f）执行，`POST .../post/post_delete`（objectId `export/UzFfBgAAxNaTQHsnZCL5kszT4DCaytY_xvrdvhaJ6seGzvffkA`）→ errCode 0；工具 `scripts/sph_delete_post.py`（护栏：createTime 定位 + 描述前缀校验 + 默认 dry-run + 删前后拉列表）。
+- 复核（协调员 09:20–09:21 独立拉 post_list）：**入籍同片后台 1 条**（08:49:20 / object_id 15076326407874613266，canonical）；今日视频号后台 2 条（grease 08:32 + 入籍 08:49:20）＝ **中台 12-14 2 条**，**条数相等 ✅**。
+- 三平台时间戳不变：douyin 08:47:49 / xhs 08:48:13 / sph 08:49:20；中台 item platforms=['sph','douyin','xhs']、status=published；ledger 三平台 success（08:49:39/08:47:49/08:48:13）。
+- 留痕：`state/audit/2026-12-14-sph-duplicate.md`（含删除前/后台条数与删后复核、证据 `state/audit/2026-12-14-sph-duplicate-after.json`）/ 事故 `state/incidents/2026-12-14-slot1-double-publish.md`（[x] 删除）/ queue slot1 note 已更新为「已删」。
+- **结束**：slot1 双发事故闭环；12:30 slot3 c20 / 18:00 slot4+5 排期不变。
+
+#### 2026-12-14 09:25 · 值班经理确认：P1 闭环 + 新增待办（删除脚本审查）
+- **核过（09:22 实测）**：`state/audit/2026-12-14-sph-duplicate-after.json` = 08:58:59Z 删 `objectId export/UzFfBgAAxNaTQHsn…`（08:52:07 重复条）`post_delete errCode 0`、`afterHasTarget false`；保留 canonical 08:49:20（object 15076326407874613266）。审计 §4 已回填「后台 1 / 中台 1 / 相等 / 执行人 lead session-3591f33f / 证据路径」；incident `[x] 删重复条`；queue slot1 note 标「已删、勿再发」。
+- **判定**：P1 事故**闭环**（删除 08:58Z、复核 09:20、后台条数=中台条数=2 今日视频号条数）；slot1 不再动。
+- **新增待办（需开发部/IT）**：`scripts/sph_delete_post.py`（新写，能力=删线上内容）必须**代码审查 + 登记 + 限定用途**（仅发布后重复清理）、默认 dry-run 保留、执行需双确认与审计留痕；不得成为任意删除旁路。本次使用合规（护栏：createTime/desc 前缀/dry-run/删前后列表）。
+- **发布侧**：12:15 preflight 留痕（`logs/preflight-2026-12-14-1215.log`，P0）→ 12:30 slot3 c20 → 17:45 preflight → 18:00 slot4+5；发布班执行，唯一 owner+ledger+`slots_locked_at`。
+- **开发部**：3 项脚本缺陷例会立项（API 默认分片 / short_title 清洗 / detect_reason 精确化）；13:00 前配合提审分片补丁。
+
+### 2026-12-14 09:23 · 删脚本审查有条件通过；样片进度；发布盯点
+
+- **删重复脚本审查**：`state/reviews/2026-12-14-sph-delete-post-review.md` 有条件通过，**5 项补齐前不得再用**：① `--reason` 必填 ② 审计落 `state/audit/sph-delete-YYYYMMDD.log`（含 dry-run）③ **重复性前置校验（同前缀本批次 ≥2 条，目标唯一→NOT_A_DUPLICATE 拒绝）** ④ 单次单条 + 同前缀 24h ≤2 条 ⑤ `--confirm-object-id` 二次确认；**只用于删重复副本、不进自动化、人工单次+理由+批准人**。CFO 加的第③条最关键（防「删对但本来不该删」）。
+- **立项**：3 缺陷（API 分片补丁待审 / short_title 清洗 / detect_reason 精确化）+ 2 链规则（slots_locked_at / 补发单锁）→ `D-20261214-18`（12-16 18:00）。
+- **发布盯点**：12:35 / 18:05 各报三行（gate_align / ledger / 后台 vs 中台条数）；生产侧不动 slot1。
+- **60s 样片**：t01 09:06 / t02 09:11 / t03 09:16 / t04 09:21 → t05 ≈09:26 → 装配 → 10:00 前交（15 帧联络表、首帧基准 single-f、段内换景检查、ASR/静音闸）。
+
+### 2026-12-14 09:54 · 60s 长口播样片 v1 FAIL（段内首帧→稳态造型跳变）→ v2 重渲
+
+- **v1（09:35 装配完）**：`final.mp4` 61.500s / 1080×1920 / 音轨在 / 静音闸 PASS / **−16.8 LUFS / −1.5 dBFS 真峰**；5 段 ASR 目测相似度 0.75–1.0（段3≈1.0）均 ≥0.45。
+- **FAIL 点**：每段**开头 ~1 秒**是 single-f 首帧造型（深蓝西装/深蓝演播墙），2s 起跳成稳态（米色西装/浅灰背景）→ **段内造型突变**（判据 a 不达成）；跨段 2s 后基本同脸同衣同背景，但 **s2/s3 背景带图表墙**（跨段不一致）。
+- **处置**：从 t01 3s 抽帧作 5 段共用首帧 `first-frame-v2.png`（首帧=稳态造型），同 seed/同 prompt/同 180f 重渲（25 分钟 → ~10:15 → 装配 → **10:40 前交**，早于 11:00 死线）。
+- **v2 判据**：段内 0.3/2/4/5.5/7.5s 无跳变；跨段 2s 后同脸同衣同背景（s2/s3 monitor wall 能修则修，修不了 note 写明）；ASR 逐段 + 静音闸 + 时长。**最多重渲 1 次**，仍失败则交 v1 + note。
+- 旧版留档 `final-v1-firstframejump.mp4`；证据三张（15帧/跨段/段内）随交付。
