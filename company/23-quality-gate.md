@@ -131,11 +131,32 @@ python3 scripts/strict_qc.py --spec <spec> --video <final.mp4> \
   "motion": 3.3,
   "fails": [],
   "human_checked": {"by": "开发部", "at": "2026-12-08T06:20:00", "items": ["same_person","background","props","joke","subs","badge"]},
-  "frames_sheet": "content/output/<slug>/final-frames.png"
+  "frames_sheet": "content/output/<slug>/final-frames.png",
+  "gate_align": "GATE_ALIGN SUMMARY 3 OK / 0 FAIL"
 }
 ```
 
 发布脚本只认这三个字段：`fails` 为空、`human_checked` 存在、`qc.json` 不旧于 `final.mp4`。
+
+### 8.1 G5 签核单必填行（2026-12-14 起，`D-20261214-12` / CFO 10:45）
+
+**签核记录（`qc.json.human_checked` 旁的 note、或 `g5-evidence.md`）必须有一行 `gate_align`：**
+
+```
+gate_align: GATE_ALIGN SUMMARY <N> OK / 0 FAIL        ← 照抄脚本输出
+（未跑则写：未跑 → 签核无效）
+```
+
+- **没有这一行 = 签核无效**（发布闸会拒）
+- 签核前跑：`python3 scripts/gate_align.py --slug <slug>`
+- **给占位行，不留空白**：签核单模板里预置上面那两行，填完即用（防止「缺字段」本身变成返工理由）
+
+**为什么**：2026-12-14 08:30 slot1「G5 已签却发不出去」——G5 六项与发布闸不是同一套要求。这一行是把两套要求焊在一起的最小成本方式。
+
+**生效边界（2026-12-14 定，写死）**：本条**从下一张签核单起生效**；
+**2026-12-14 12:30 之前已签的片子不追溯、不因少这一行被退回**。
+理由：改格式是为了防错，不是为了制造新的返工；**若把已签的全部退回，各组会想办法绕过这行，那比没有这行更糟**。
+（与本文件 §8 的 LEGACY 口径一致：**标准往前执行，不往回改**。）
 
 ---
 

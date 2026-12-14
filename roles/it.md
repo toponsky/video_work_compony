@@ -54,3 +54,17 @@
 - 发前：查 `state/publish-ledger.json` + 跑 `scripts/gate_align.py`（0 FAIL）
 - 补发令按 `state/render-orders/TEMPLATE-publish-order.md`
 - **脚本无 delete 接口：禁止擅调后台删除**；删重复只由有后台权限的会话执行并回填审计
+
+## 校验脚本读外部工具输出：必须用「汇总块」，不许抓第一个匹配（2026-12-14，CFO 批）
+
+**案例**：`ebur128` 每帧都打印一行 `I:`，`re.search(r"I:\s*(-?\d+\.\d+)")` 抓到的是**瞬时值 −70 LUFS**，
+而真实积分响度是 `Integrated loudness:` 之后的 `I: -16.7 LUFS`。
+
+**后果不是漏检，是误判** —— 闸会给出与事实相反的结论（响度明明达标却判 FAIL，或反之）。
+
+**规则**：
+1. 任何解析 `ffmpeg`/`whisper`/`nvidia-smi`/HTTP 接口输出的脚本，**先定位工具的「汇总区段」再取值**
+   （如 `Integrated loudness:` / `Summary:` / `SUMMARY` / 最后一个完整块）
+2. 关键指标**至少两种取法交叉验证一次**（正则 + 结构化字段，或两次运行比对）
+3. 校验脚本上线前，**用一条已知结论的样本跑一遍**，确认它给出的是预期值
+4. 出现「数值离谱但与事实不符」时，**先怀疑解析，不要先怀疑被测对象**

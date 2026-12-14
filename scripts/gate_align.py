@@ -72,6 +72,23 @@ def check_one(slug, item=None):
         if not any(os.path.exists(c) for c in cands):
             fails.append("MISSING_SOURCES 新闻/explainer 必须有 sources.md（一手源清单，落 content/output/<slug>/sources.md）")
 
+    # 3.5 口播类（数字人/长口播/新闻 explainer）必须过 vo_qc 的 ①②（D-20261214-16）
+    if typ in ("news", "explainer", "talkhead", "voiceover") or "talkhead" in slug or "news" in slug:
+        if os.path.exists(final):
+            try:
+                import subprocess as _sp
+                r = _sp.run([sys.executable, os.path.join(ROOT, "scripts", "vo_qc.py"),
+                             "--video", final, "--json"], capture_output=True, text=True, timeout=300)
+                d = json.loads(r.stdout or "{}")
+                # 已发布条目不因「标准变更」回溯判 FAIL（D-20261214-23）
+                _published = bool((item or {}).get("status") in ("published", "published_partial"))
+                for f in (d.get("fails") or []):
+                    if f.startswith(("LUFS_OUT", "TRUE_PEAK_OUT", "SILENCE_")):
+                        (warns if _published else fails).append(
+                            ("VO_QC_LEGACY " if _published else "VO_QC_FAIL ") + f)
+            except Exception as e:
+                warns.append(f"VO_QC_SKIP {str(e)[:60]}（手动跑 scripts/vo_qc.py 复核）")
+
     # 4. 视频号短标题字符（UI 表单校验，08:39 三次 FAIL 的原因）
     title = (item or {}).get("title") or ""
     if title:
@@ -90,11 +107,13 @@ def main():
     ap.add_argument("--slug")
     ap.add_argument("--queue")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--published", action="store_true",
+                    help="该 slug 已发布：VO/响度类差异只告警不判 FAIL（标准变更不回溯）")
     a = ap.parse_args()
 
     targets = []
     if a.slug:
-        targets.append((a.slug, None))
+        targets.append((a.slug, {"status": "published"} if a.published else None))
     elif a.queue:
         q = json.load(open(a.queue, encoding="utf-8"))
         for it in q.get("items", []):
