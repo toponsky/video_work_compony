@@ -1,0 +1,20 @@
+08:39:30 === slot=1 slug=20261214-news-naturalisation-timeline title=入籍 5 改 8：什么时候算、你在不在里面
+08:39:30 GATE PASS OK
+08:39:30 RUN sph (视频号) attempt=1
+08:41:51 RESULT sph FAIL reason=TITLE rc=0
+08:41:52 RETRY_SWEEP sph: CLOSED 0:  KEEP=sph-login-qr
+08:41:52 RETRY_WAIT sph 60s（第 1/2 次重试）reason=TITLE
+08:42:52 RUN sph (视频号) attempt=2
+08:45:10 RESULT sph FAIL reason=TITLE rc=0
+08:45:10 RETRY_SWEEP sph: CLOSED 0:  KEEP=sph-login-qr
+08:45:10 RETRY_WAIT sph 60s（第 2/2 次重试）reason=TITLE
+08:46:10 RUN sph (视频号) attempt=3
+08:47:11 RESULT sph FAIL reason=UNKNOWN rc=0
+08:47:11 GIVE_UP sph after 3 attempts reason=UNKNOWN
+08:47:11 RUN dy (抖音) attempt=1
+08:47:49 RESULT dy OK
+08:47:49 RUN xhs (小红书) attempt=1
+08:48:13 RESULT xhs OK
+08:48:13 SUMMARY ok=['dy', 'xhs'] failed=['sph']
+08:48:20 VERIFY 2026-12-14 已发布 1 条，三平台未齐 0 条
+08:48:20 VERIFY ALL_OK 三平台齐

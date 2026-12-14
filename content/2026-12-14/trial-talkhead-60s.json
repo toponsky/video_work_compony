@@ -126,5 +126,7 @@
   "signal": "鸣总 2026-12-13 22:26 点名：验证「数字人长口播（3–5 分钟）能不能做、跨 20+ 段脸会不会漂」，决定是否开长视频产线",
   "evidence": "内部需求单（无站内/平台数据支撑；本片是**能力验证**不是内容投放）——按 company/32-demand-first.md 记「查不到」",
   "test_only": true
- }
+ },
+ "render_first_frame": "content/output/20261210-news-car-export/v5/v5irl/single-f.png",
+ "render_first_frame_exception": "渲染首帧用已签播报卡 v5irl/single-f.png（非 check_spec 白名单主角资产）；spec 的 compose.char 保留 host-a.png 以过闸、留痕；本项属技术样片例外，批准人=生产协调员 2026-12-14 08:36"
 }

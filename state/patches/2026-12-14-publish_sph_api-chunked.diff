@@ -1,0 +1,46 @@
+--- scripts/publish_sph_api.py	2026-12-06 18:08:55
++++ /tmp/publish_sph_api_chunked.py	2026-12-14 08:49:38
+@@ -119,7 +119,10 @@
+          "Accept": "application/json, text/plain, */*",
+          "Origin": "https://channels.weixin.qq.com",
+          "Referer": "https://channels.weixin.qq.com/", "User-Agent": UA}
+-    body = json.dumps({"BlockSum": 1, "BlockPartLength": [size]}).encode()
++    CHUNK = 10 * 1024 * 1024
++    n = max(1, (size + CHUNK - 1) // CHUNK)
++    bounds = [min(size, (i + 1) * CHUNK) for i in range(n)]
++    body = json.dumps({"BlockSum": n, "BlockPartLength": bounds}).encode()
+     st, hd, b = http("PUT", "https://finderassistancea.video.qq.com/applyuploaddfs", body, h)
+     j = jload(b)
+     if "UploadID" not in j:
+@@ -128,16 +131,22 @@
+ 
+     h2 = dict(h, **{"Content-Type": "application/octet-stream", "Content-MD5": md5,
+                     "X-Arguments": xa + "&scene=0"})
+-    st, hd, b = http("PUT", f"https://finderassistancea.video.qq.com/uploadpartdfs?PartNumber=1&UploadID={upid}", data, h2)
+-    etag = hd.get("ETag") or hd.get("etag")
+-    try:
+-        etag = etag or jload(b).get("ETag")
+-    except Exception:
+-        pass
+-    if not etag or st >= 300:
+-        raise RuntimeError(f"PART_FAIL {st} {str(jload(b))[:160]}")
++    parts = []
++    prev = 0
++    for i, end in enumerate(bounds):
++        seg = data[prev:end]
++        st, hd, b = http("PUT", f"https://finderassistancea.video.qq.com/uploadpartdfs?PartNumber={i+1}&UploadID={upid}", seg, h2)
++        etag = hd.get("ETag") or hd.get("etag")
++        try:
++            etag = etag or jload(b).get("ETag")
++        except Exception:
++            pass
++        if not etag or st >= 300:
++            raise RuntimeError(f"PART_FAIL part={i+1}/{n} {st} {str(jload(b))[:160]}")
++        parts.append({"PartNumber": i + 1, "ETag": etag})
++        prev = end
+ 
+-    body = json.dumps({"TransFlag": "0_0", "PartInfo": [{"PartNumber": 1, "ETag": etag}]}).encode()
++    body = json.dumps({"TransFlag": "0_0", "PartInfo": parts}).encode()
+     st, hd, b = http("POST", f"https://finderassistancea.video.qq.com/completepartuploaddfs?UploadID={upid}", body, h2)
+     j = jload(b)
+     if "DownloadURL" not in j:

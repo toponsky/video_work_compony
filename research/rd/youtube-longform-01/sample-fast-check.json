@@ -1,0 +1,11 @@
+{
+ "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/sample-fast-vo.wav",
+ "duration": 17.54,
+ "lufs": "-16.14",
+ "tp": "-1.59",
+ "silence_d0.25_pct": 10.0,
+ "silence_d0.5_pct": 2.9,
+ "chars": 83,
+ "sec_per_char": 0.19,
+ "atempo": 1.0261
+}

@@ -287,6 +287,46 @@
    "status": "success",
    "error": "",
    "at": "2026-12-13T22:05:10"
+  },
+  "20261214-insight-grease|2026-12-14|douyin": {
+   "slug": "20261214-insight-grease",
+   "day": "2026-12-14",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T08:32:49"
+  },
+  "20261214-insight-grease|2026-12-14|xhs": {
+   "slug": "20261214-insight-grease",
+   "day": "2026-12-14",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T08:33:11"
+  },
+  "20261214-news-naturalisation-timeline|2026-12-14|channels": {
+   "slug": "20261214-news-naturalisation-timeline",
+   "day": "2026-12-14",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T08:49:39"
+  },
+  "20261214-news-naturalisation-timeline|2026-12-14|douyin": {
+   "slug": "20261214-news-naturalisation-timeline",
+   "day": "2026-12-14",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T08:47:49"
+  },
+  "20261214-news-naturalisation-timeline|2026-12-14|xhs": {
+   "slug": "20261214-news-naturalisation-timeline",
+   "day": "2026-12-14",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-14T08:48:13"
   }
  }
 }

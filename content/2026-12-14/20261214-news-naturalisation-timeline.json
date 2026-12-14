@@ -184,6 +184,6 @@
   },
   "review_cycle_days": 90,
   "review_due": "2027-03-09",
-  "when_prompt": "content/output/20261214-news-naturalisation/v1/prompts/dh-lock-when-v3.txt",
+  "when_prompt": "content/output/20261214-news-naturalisation-timeline/v1/prompts/dh-lock-when-v3.txt",
   "rework_note": "when 段 v1/v2 两次 FAIL（签字手/站立记者）→ v3 用正向锁定 prompt + 改写台词，只重渲 when；其余 4 段复用"
 }
