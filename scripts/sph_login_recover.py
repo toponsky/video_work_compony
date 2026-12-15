@@ -166,6 +166,36 @@ def preflight():
         return 1, "EXC " + str(e)[:80]
 
 
+KEEPALIVE_LOG = os.path.join(PROJ, "state", "platform-keepalive.log")
+
+
+def mark_keepalive_ok():
+    """登录态已确认 OK 时，立刻把 sph OK 写进保活日志（D-20261215-14）。
+
+    2026-12-15 19:00 扫码恢复后 platform-keepalive.log 最后一条 sph 仍是 18:40 的
+    AUTH_FAIL（:40 保活才刷新）→ 19:32 心跳读旧记录误报「平台登录失效：sph 需扫码」。
+    格式与 platform_keepalive.py 一致（`<UTC ISO> sph OK finder=True`）；
+    只在最后一条 sph 记录不是 OK 时追加，避免与下一轮 :40 保活重复。
+    """
+    try:
+        last = ""
+        if os.path.exists(KEEPALIVE_LOG):
+            for line in open(KEEPALIVE_LOG, encoding="utf-8", errors="ignore").read().splitlines()[-80:]:
+                parts = line.split()
+                if len(parts) >= 2 and parts[1] == "sph":
+                    last = parts[2] if len(parts) >= 3 else ""
+        if last == "OK":
+            return False
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        with open(KEEPALIVE_LOG, "a", encoding="utf-8") as f:
+            f.write(f"{now} sph OK finder=True (login-recovered)\n")
+        log(f"KEEPALIVE_OK {now} sph（恢复后刷新保活日志，防心跳读旧 AUTH_FAIL 误报）")
+        return True
+    except Exception as e:
+        log("KEEPALIVE_OK_FAIL " + str(e)[:80])
+        return False
+
+
 def load_day():
     """优先看守的补发日：环境变量 > 最近一个 published_partial 的日子。"""
     env = os.environ.get("SPH_RECOVER_DAY")
@@ -394,6 +424,7 @@ def main():
         if rc != 0:
             print("NOT_LOGGED_IN " + out[:120])
             return 2
+        mark_keepalive_ok()  # 已确认登录 → 立刻刷新保活日志，不等 :40
         print("REPUBLISH " + republish()[0])
         return 0
 
@@ -407,6 +438,7 @@ def main():
     log(f"===== recover watch start deadline={datetime.datetime.fromtimestamp(deadline)} =====")
     if check_loop(deadline, publish_start):
         log("LOGIN_RECOVERED 进入补发")
+        mark_keepalive_ok()  # 抢在下一轮 :40 保活前写回 OK，防心跳读旧 AUTH_FAIL 误报
         time.sleep(3)
         summary, done = republish(start=publish_start)
         expire_lock()
