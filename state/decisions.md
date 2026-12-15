@@ -4305,3 +4305,22 @@ python3 scripts/publish_all.py --slot N
 - **验证（不发布新笔记）**：dry-run 长题 → `XHS_TITLE_FIT 22/20 -> 20/20`、ready 16s、`title_units:20`、未提交；直接喂长题给 JS → `TITLE_TOO_LONG` 14s、无点击；`py_compile`/`node --check` 通过；08:40 manager 1 条无重复。详见 `state/audit/2026-12-15-xhs-title-limit.md`。
 - **边界/未做**：未改队列结构（未加 `xhs_title` 字段，自动适配已覆盖）；视频号 300342 仍待扫码（另线）；新笔记审核中。
 - **顺带修**：`scripts/decision_id.sh` 在当日最大号为 08/09 时被 bash 当八进制（`08: value too great`）→ 误出 `D-20261215-00`；改 `10#${LAST:-0}`，本条编号由 00 更正为 **09**。
+
+## D-20261215-10 · GPU 09:10 误报闭环：心跳忙判据纳入 ComfyUI/h3_、30分钟窗计划对齐；backlog 选择器排除成品（2026-12-15 09:24）
+- **时间**：2026-12-15 09:24（告警 09:10:18；处置会话 lead / session-ad5f1d08；独立核验子代理 gpu-verifier + 只读审计 alert-auditor）
+- **告警**：心跳 `gpu-window-idle`「近30分钟均值 47%｜目标 80%｜本时段计划 90%｜告警线 75%｜nvidia-smi: n/a｜渲染进程: 无｜gpu.lock: comfy pid 79634｜最近一次 >30%: 1 段前」。
+- **判定=误报（起渲边界 + 判据缺口），不是空转**：
+  - 09:05:01 长口播 DH 起渲（`build/dh_render.sh` pid 79632；09:00 未自动起、晚 5min，执行会话自报/值班 09:24 已认账「缺 09:00 到点触发器」）；09:10:10 同一轮 `check_gpu` =「GPU busy: 1 个进程」（h3_audio_drive pid 79634→81966）；ComfyUI queue running=1；Pi 桶 09:00=40%、09:10=100%、09:20=100%。
+  - 47% = 最后 3 个非空桶 `[08:50=0, 09:00=40, 09:10=100(进行中)]` 均值；08:00–09:00 是计划 0 发布窗（`gpu-plan[8]=0`）。
+  - 告警自带证据已矛盾：`gpu.lock` 有 comfy pid、`最近一次 >30%: 1 段前`（=当前段 100%），却写「渲染进程: 无」——`check_gpu_window` 的 pgrep 仅 `tela_shot|tela_run|strict_qc`，漏 `h3_audio_drive`/ComfyUI 驱动。
+  - 09:00–09:05:01 真实空窗 5 分钟（<10 分钟红线）；无 `gpu-dispatch` 触发（avg 47≥20；`state/gpu-dispatch.json` 不存在）。
+- **处置**：**未写** `state/gpu-idle-expected.yaml`（09:00–12:40 是计划 90% 长口播、非计划性停渲；写=假豁免，D-20261214-25 教训；无该文件）；**未喂 backlog**（卡已被 P0 长口播占满，不抢卡；红线 D-20261213-07b 不许为刷利用率渲无意义片）；未动长口播/未叫醒鸣总（假期只报异常，10:15 汇报带一句）。
+- **已修** `scripts/heartbeat.py`（commit **fe7e733**，4 处）：
+  1. 统一 `_gpu_busy()`：渲染进程（`tela_shot|tela_run|strict_qc|tela_assemble|h3_|comfy_gen|qwen_compose|upscale_video|faceswap_reactor`）或 活 `gpu.lock`（`gpu_gate.status()` held+alive+not stale）；`check_gpu` 与 `check_gpu_window` 共用；
+  2. 计划感知改「窗口对齐」：`_window_last3()` + `_window_plan_avg()` 按被平均 3 桶各自小时 expected 加权（09:10 窗=(0+90+90)/3=60→告警线 45；旧版用当前小时 90→线 75，09:00 准点满速 avg≈33/66.7 也必误报；真空转 0%<45 照告警/派单）；
+  3. `_last_busy_hm` 当前段写「当前段（进行中）>30%」；告警文案写实忙态 + 本30分钟窗计划/本小时 + nvidia-smi 本机无卡说明；
+  4. `_pick_backlog` 排除 `final.mp4`/`qc.json`/`buffer.json` 成品并要求 `stills/.feet-checked`（G0）；旧实测返回 `c23/c24`（已完成、在 buffer）+`c25`，修后返回 `c25/c26/c27`（合 D-20261214-26）。
+- **验证**：`py_compile` PASS；固定桶单测 **20/20 PASS**（09:10 实况/准点满速/09:20 真空转→`gpu-window-idle`+`gpu-dispatch`/10:00 掉 50% 告警/08:50 计划窗跳过/豁免窗口/恢复清 dedup/`_last_busy_hm`/`_pick_backlog`/`_gpu_busy`）；**09:25 线上心跳实跑 =「近30分钟均值 80% | 渲染进程 有（1 个进程）」无告警**，dedup 键已清。
+- **进度**：长口播 DH 4/18 完成（09:27），按实测 ~2.49s/帧 → DH ~10:45–10:50 齐（保守 11:26–11:35，早于 13:00 G5）。
+- **遗留/交办**：① 09:00 到点触发器（owner+回执；值班已认账，入交班模板）；② 窗口口径取舍（本轮加权；备选「只平均 expected>0 桶」→ 09:10 计划内均值 70/线 75，对迟起更敏感；两口径对真空转/10:00 掉 50/准点满速结论一致）；③ 残留：`strict_qc`（CPU）仍计忙、未接 ComfyUI `/queue` 兜底、豁免缺字段只忽略不告警、dedup 提前 return 不清；④ `_pick_backlog` 仍未校 SUBMITTED/12-16 备货白天空窗派排程口径；⑤ 旁注：dh02 5.875s<音频 6.240s（`--exact` 截尾）交执行方 QC 留意；⑥ 上午结构缺口 04:30–08:00 空 + 08:00–09:00 发布窗 → 今日 80% 仍不可达（排表/CFO 议题）。
+- **详**：`state/gpu-window-20261215.md`、`state/alerts.log` 09:27 条、`state/heartbeat.log` 09:10/09:25 条。
