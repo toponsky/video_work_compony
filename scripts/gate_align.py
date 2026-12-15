@@ -61,6 +61,31 @@ def check_one(slug, item=None):
             hc = d.get("human_checked") or {}
             if not (hc.get("by") and hc.get("at")):
                 fails.append("QC_UNSIGNED human_checked 为空（六项没签）")
+            else:
+                # 2026-12-15 值班/主管：**签核必须绑到当前成片**——「签 v1 换 v2」曾过闸（SPPI 17:42 vs final 17:53）
+                try:
+                    import hashlib as _hl
+                    _sha = _hl.sha256(open(final, "rb").read()).hexdigest()[:12] if os.path.exists(final) else ""
+                    _h12 = str(hc.get("sha256_12") or "")[:12]
+                    _qa = ((d.get("qc_assembly") or {}).get("final") or {})
+                    _q12 = str(_qa.get("sha") or _qa.get("sha256") or "")[:12]
+                    if not _h12:
+                        fails.append("QC_SIG_UNBOUND human_checked 无 sha256_12（签核未绑定成片；签的是哪版说不清）")
+                    elif _sha and _h12 != _sha:
+                        fails.append(f"QC_SIG_STALE human_checked.sha256_12={_h12} ≠ final sha={_sha}（签的是旧版）")
+                    if _q12 and _sha and _q12 != _sha:
+                        fails.append(f"QC_ASM_STALE qc_assembly.sha={_q12} ≠ final sha={_sha}")
+                    _at = str(hc.get("at") or "")
+                    try:
+                        import datetime as _dt, time as _t
+                        _att = _t.mktime(_dt.datetime.fromisoformat(_at).timetuple())
+                        if os.path.exists(final) and _att + 2 < os.path.getmtime(final):
+                            fails.append(f"QC_SIG_BEFORE_FINAL human.at={_at} 早于 final mtime"
+                                         f"（{_t.strftime('%H:%M:%S', _t.localtime(os.path.getmtime(final)))}）")
+                    except Exception:
+                        pass
+                except Exception:
+                    pass
             if d.get("fails"):
                 fails.append(f"QC_FAIL fails={d.get('fails')}")
 

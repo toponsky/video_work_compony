@@ -472,7 +472,11 @@ def main():
             fails.append(f"人工签核缺项：{','.join(missing)}（六项必须全部确认才能签）")
         else:
             import time as _t
-            info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS}
+            # 2026-12-15 值班/主管：签核必须绑到当前成片（SPPI 曾「签 v1 换 v2」过闸）
+            import hashlib as _hl
+            _sha12 = _hl.sha256(open(a.video, "rb").read()).hexdigest()[:12] if os.path.exists(a.video) else ""
+            info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS,
+                                     "sha256_12": _sha12}
     # 2026-12-12 修复：重跑机检会把 qc.json 整体覆盖 → 之前的人眼签核被抹掉（kettle 16:17 就这么丢的）
     # 规则：本次没 --sign 时，若成片没换过（final 不比旧 qc 新），保留原有 human_checked；换过则丢弃并告警
     if not a.sign:
