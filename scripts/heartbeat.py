@@ -471,6 +471,23 @@ def check_login(quiet):
     if real_bad:
         alert("login-fail", f"平台登录失效：{','.join(real_bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
+def check_backlog_stock(quiet):
+    """2026-12-15 CFO 令（D-20261214-42）：backlog 可上卡库存——22:30 建队列时播报；<3 条飞书告警。"""
+    if not (22 <= datetime.datetime.now().hour <= 23):
+        return
+    try:
+        n = len(_pick_backlog())
+    except Exception as e:
+        say(f"backlog-stock: 取不到 {str(e)[:60]}", quiet)
+        return
+    say(f"backlog-stock: 可上卡 {n} 条（目标 ≥3）", quiet)
+    if n < 3:
+        alert("backlog-low", "backlog 可上卡 <3（库存缺口）",
+              f"当前可上卡 {n} 条（要求 ≥3；D-20261214-42）。\n"
+              "处置：产品/开发今晚补「0 新图可上卡」候选（c24 3shot / 长口播续集 / 池内已签备片），"
+              "或写清为什么补不出。", quiet, ttl=12 * 3600)
+
+
 def check_send_fail(quiet):
     """2026-12-15：session_send 失败必须「可见」——发送方写 state/send-fail.log（ts 目标 错误）。
     近 60 分钟有记录 → 告警（key=send-fail），提示：改用 inbox 双写 / 重试 / 查通信开关。
@@ -614,7 +631,7 @@ def main():
     a = ap.parse_args()
     try:
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
