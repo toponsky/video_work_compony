@@ -80,6 +80,20 @@
 2. **双保险（值班经理）**：建议值班经理建两个一次性任务（07:00 复检 / 08:15 preflight+降级判定）或把 08:15 preflight 写进 08:00 自检 prompt；若不能建，**08:00 自检会话与 08:30 发布班请各自补 tee 0815 log**（一行命令，无害可重复）。
 3. **判定**：08:15 仍 300342 → 按 runbook P0-A 降级口径执行（dy+xhs + `published_partial` + note + 飞书 + 日报「缺视频号」）；**08:30 批只用 `daily_publish.py --slots 1,2`**。
 
+
+## 12-15 午间/午后：v14 判定线（值班经理 01:15 令；早班交接用）
+
+- **现状（01:40 更新）**：v14 维持 **C**（slot5 pending；不代签）；c28 qc 01:29 落（fails=[] / 16.33s / −15.05 LUFS / ASR 0.81·0.93 → 搞笑组 G5）｜c29 装配中；**sph 01:18 仍 300342 → 07:00 owner = session `a0fd5e39` 出码**（其它会话勿抢/勿 --fresh）；whisper 并发已全局锁（`346c768`，`/tmp/whisper.lock` flock）。
+- **队列（01:19）**：**slot1–4 ready / slot5 pending**（v14 已出片但 G5 未签 → **C，不代签**）；gate_align 4 OK / 1 FAIL。
+- **判定 owner = 值班经理本人（session-db051b1d-3fc0-48bc-af81-b05f728e57a5）**（值班经理 01:36 自认：15:00 查 human_checked / gate_align / 四查 → 未签改 queue slot5 = v12 + note + 回执；签成换回 v14 + note；留痕 `state/audit/2026-12-15-v14-decision.md` 或 runbook 15:00 段）。**发布班/协调员只"读结论"**，不执行、不改 queue slot5。
+- **判定线 = 15:00（不是 18:00）**：
+  - 07:50 例会后 ~ **15:00**：跳舞组补签成功 + 四查过 → **换回 v14**（插回 slot5 ready）；
+  - **15:00 仍未签** → **切 B3 `20261213-dance-rabbit-mei-v12` 顶 18:00 slot5**；v14 留 12-16 备选；
+  - **17:45 precheck 以 15:00 结论为准**（不临门才切）；v14 若 15:00 前补签成功 → 立刻同步值班经理改 queue note。
+- **加产**：c28 final 01:00（medium ASR/strict_qc 中）｜c29 01:15 起渲 → 目标 02:00 池 12/12。
+- **v14 00:44 FAIL 留痕**：临时 spec 误写 `shots[0].line` → FAIL → 改回 `''` → 重跑 PASS；**整改：`tela_assemble` 装配前校验 spec 路径（只读 `content/*/*.json` 真 spec，`/tmp/*_spec.json` 拒绝或需显式 flag）**——"用错文件"第 3 次（v11b 回收 / c28 改名 / v14 临时 spec）。
+- **图账**：12-14 $2.0001（45 张）／12-15 $0.3111（7 笔）；缺账 2 笔各 $0.044446 已查根因修（HTTPError/无图分支不记账）。
+
 ## 责任与留痕
 - 07:00/08:00/08:15：早班发布班/值班执行（本手册由夜班协调员留；数据来自 22:39–22:45 实查）。
 - 队列变更：08:00 前 `slots_locked_at` 写锁（`D-20261214-11` ③）；之后改 slot 必须改队列 + 通知发布班。
@@ -139,3 +153,26 @@
 - **04:55–05:30 采集（05:00 全平台 / 05:10 collect_retry）**：视频号会失败，属计划内窗口 → 05:10 不飞书（05:00 运营日报照常留档，含失败项）；数据待扫码后补采（`collect_retry.py --days 7` + `sph_gap_check.py`）。
 - **夜间不再每小时催扫码**：22:40/22:54 已两次飞书；若鸣总 22:58–07:00 间回「重发」→ 该会话重开登录页出新码（删 quiet_window 文件、重写 lock），不并发多会话取码。
 - 关联：`D-20261214-43`；`state/login-expected-down.yaml`；`state/locks/sph-login-owner.lock`；`state/login-health.log`；`state/alerts.log` 23:10 条。
+
+## 15:00 · v14（slot5）判定线 — owner = 值班经理（主管 01:40 定）
+
+- **owner = 值班经理（session-db051b1d）**；发布班/协调员只读结论，不判定。
+  （原写 session-3f5b4323 是 12-11 生产班旧会话 → 2026-12-15 01:45 值班经理更正）
+- 15:00 动作：
+  1. 查 `content/output/20261215-dance-rabbit-mei-v14/qc.json` 的 `human_checked`、`gate_align --queue`、四查；
+  2. 未签 → `content/queue/2026-12-15.json` slot5 改 `20261213-dance-rabbit-mei-v12`（B3），写 note 与回执；
+  3. 已签 → 保持/换回 v14，写 note；
+  4. 留痕 `state/audit/2026-12-15-v14-decision.md`（含判定人/时间/证据/动作）。
+- 17:45 precheck 只读此结论，不重新判定。
+- 背景：`state/incidents/2026-12-15-dance-g5-unresponsive.md`（跳舞组 4 次催签无响应；主任裁定 C：不代签）。
+
+## 00:05 · linseek_recon 任务 prompt（已改 · 01:36:01Z 同步）
+
+- **已闭环（2026-12-15 01:36:01Z，session-32d93466 改）**：`schedule-40a38b0b` prompt 已同步为**同时点口径** d 00:02（或 d-1 23:58）→ d+1 00:02（缺则回退 d 23:58），与脚本 `b2b84b0` 一致；旧「23:58 与次日 00:02 之差」文案已删。任务 active、next `2026-12-16T00:05Z`（`updatedAt=2026-12-15T01:36:01.972Z`）。
+- ~~原待办：现 prompt 写「当天 23:58 与次日 00:02 之差」——脚本已改 d 00:02 → d+1 00:02（同时点，`b2b84b0`），请 CFO/任务 owner 同步 prompt。~~（已被 01:36:01Z 更新覆盖，作废）
+
+### 01:45 值班经理更正：15:00 判定 owner 的 session id 写错 + 已补触发
+- **更正**：本文件「15:00 · v14（slot5）判定线」写 `owner = 值班经理（session-3f5b4323）` —— **3f5b4323 是 12-11 23:30 生产班旧会话，不是值班经理**；**值班经理本会话 = `session-db051b1d-3fc0-48bc-af81-b05f728e57a5`**。请按此改（或引用本更正）。
+- **已补触发（有名→有触发+有owner）**：15:00 一次性任务 **`schedule-dd9b1ae6-1587-46f3-8dd5-4bbb1a377c00`**（target=值班经理 db051b1d）：① 查 v14 `human_checked`/`gate_align`/四查；② 已签 → slot5 保持/换回 v14（ready+gate+note）；③ 未签 → 切 B3 **`20261213-dance-rabbit-mei-v12`**（file/qc/sha `13a31f920d5b4e65…`/title「我一跺就够妖娆吧」/desc 模板/short/ready/gate + 四查 + gate_align + note）；④ 写 `state/audit/2026-12-15-v14-decision.md`、追加 night-watch、通知发布班/协调员/主管（17:45 precheck 只读结论）；只动 slot5、不发布。
+- **07:00 任务已更新去重**（`schedule-e87e9aa5…` prompt）：先读 lock/login-health/QR；若协调员 06:55 已唤醒或 owner a0fd5e39 已出码 → 只读不重复；无人 → 唤醒 a0fd5e39；3 分钟无响应且协调员未接管 → 自任 owner。
+- 状态（01:44–01:45 实测）：c29 装配中（`tela_assemble` pid 14408 + `upscale_video` pid 14547；bgm 01:39/01:40）；c28 qc 01:29（human None、无 qc_assembly/punch；strict_qc 复跑中）；c28 → 池 11、c29 → 池 12；v14 C 生效。

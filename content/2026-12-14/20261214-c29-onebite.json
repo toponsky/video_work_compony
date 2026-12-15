@@ -19,7 +19,7 @@
   "prop_visible_at_s": 4.5,
   "reveal": "盆里堆得冒尖，最后盆是空的"
  },
- "note": "妻子减肥嘴硬，一只小龙虾吞下整盆，丈夫用空盆揭穿。｜2026-12-15 00:05 D11（补池）：pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」；demand 走 L2。｜00:08 末句改「你这只可真不小」（7 字，过 reveal_line≥6 字闸）；标题《就尝一只》不变。｜2026-12-15 00:23 改名 c24→c29（与 12-16 backlog c24-quilt 撞号；spec/目录/交接单同步，原 c24 留档）。",
+ "note": "妻子减肥嘴硬，一只小龙虾吞下整盆，丈夫用空盆揭穿。｜2026-12-15 00:05 D11（补池）：pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」；demand 走 L2。｜00:08 末句改「你这只可真不小」（7 字，过 reveal_line≥6 字闸）；标题《就尝一只》不变。｜2026-12-15 00:23 改名 c24→c29（与 12-16 backlog c24-quilt 撞号；spec/目录/交接单同步，原 c24 留档）。｜2026-12-15 02:05 按成片实测改 punch：punchline_at 13.2→14.24、freeze_start→15.32、laugh.at→15.37（whisper 末句 14.24–15.36；定格实测 15.35 起）。只重装。 ｜2026-12-15 02:12 值班经理裁定 B：统一口径 punchline_at 14.24 / freeze_start 15.42 / laugh.at 15.47（BGM 断=末句开口），只重装不重渲",
  "shots": [
   {
    "dur": 8.0,
@@ -59,12 +59,12 @@
  "punch": {
   "bgm_tags": "comedy, light, playful, sitcom, quirky",
   "bgm_stop": true,
-  "punchline_at": 13.2,
+  "punchline_at": 14.24,
   "punchline_text": "你这只可真不小",
-  "freeze_start": 15.1,
+  "freeze_start": 15.42,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 15.15,
+   "at": 15.47,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,

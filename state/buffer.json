@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-15T00:49:46",
- "approved_total": 49,
- "buffer_items": 10,
+ "scanned_at": "2026-12-15T02:25:06",
+ "approved_total": 50,
+ "buffer_items": 11,
  "backup_items": 1,
  "items": [
   {
@@ -29,6 +29,16 @@
    "duration": 11.93,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T08:00:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261214-c29-onebite",
+   "duration": 16.33,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T02:23:46",
    "published": false,
    "final": [
     "final.mp4"
