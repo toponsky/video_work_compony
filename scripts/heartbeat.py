@@ -339,6 +339,38 @@ def check_login(quiet):
     if real_bad:
         alert("login-fail", f"平台登录失效：{','.join(real_bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
+def check_send_fail(quiet):
+    """2026-12-15：session_send 失败必须「可见」——发送方写 state/send-fail.log（ts 目标 错误）。
+    近 60 分钟有记录 → 告警（key=send-fail），提示：改用 inbox 双写 / 重试 / 查通信开关。
+    """
+    p_ = os.path.join(STATE, "send-fail.log")
+    if not os.path.exists(p_):
+        return
+    try:
+        lines = [l.strip() for l in open(p_, encoding="utf-8", errors="ignore").read().splitlines() if l.strip()]
+    except Exception:
+        return
+    import datetime as _dt
+    now = _dt.datetime.now()
+    recent = []
+    for l in lines[-40:]:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", l)
+        if not m:
+            continue
+        try:
+            t = _dt.datetime.fromisoformat(m.group(1))
+        except Exception:
+            continue
+        if (now - t).total_seconds() <= 3600:
+            recent.append(l)
+    say(f"send-fail: 近 60 分钟 {len(recent)} 条 session_send 失败记录", quiet)
+    if recent:
+        alert("send-fail", "session_send 有失败（消息未送达）",
+              "最近记录：\n" + "\n".join(recent[-3:]) +
+              "\n处置：① 改 inbox 双写（render-orders/_inbox/）② 重试或换通道 ③ 催方 2 次无回先查 inbox/通信开关",
+              quiet, ttl=3600)
+
+
 def check_publish_fail(quiet):
     """最近 2 小时有 failed 才告警；同 slug+平台之后已 success 的不算（自愈闭环）。
 
@@ -450,7 +482,7 @@ def main():
     a = ap.parse_args()
     try:
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
