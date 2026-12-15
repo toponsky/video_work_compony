@@ -97,16 +97,30 @@ def day_bounds(d, snaps, rows):
     day_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == d]
     prev_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] < d]
     nxt = [x for x in snaps if str(x.get("ts") or "")[:10] > d]
+
+    def _early(lst):
+        return [x for x in lst if str(x.get("ts") or "")[11:19] <= "06:00"]
+
+    def _late(lst):
+        return [x for x in lst if str(x.get("ts") or "")[11:19] >= "21:00"]
+
     start = end = None
-    if day_snaps:
-        early = [x for x in day_snaps if str(x.get("ts") or "")[11:19] <= "06:00"]
-        late = [x for x in day_snaps if str(x.get("ts") or "")[11:19] >= "21:00"]
-        if early:
-            start = (float(early[0]["wallet"]), early[0]["ts"])
-        if late:
-            end = (float(late[-1]["wallet"]), late[-1]["ts"])
-    if start is None and prev_snaps:
-        start = (float(prev_snaps[-1]["wallet"]), prev_snaps[-1]["ts"])
+    # 2026-12-15 32d93466：**同时点边界**（d 00:02 → d+1 00:02），
+    # 避免 23:58–00:02 这 4 分钟被漏掉；23:58 只作容错。
+    e_d = _early(day_snaps)
+    if e_d:
+        start = (float(e_d[0]["wallet"]), e_d[0]["ts"])
+    if start is None:
+        p_late = _late(prev_snaps)
+        if p_late:
+            start = (float(p_late[-1]["wallet"]), p_late[-1]["ts"])
+    e_next = _early(nxt)
+    if e_next:
+        end = (float(e_next[0]["wallet"]), e_next[0]["ts"])
+    if end is None:
+        l_d = _late(day_snaps)
+        if l_d:
+            end = (float(l_d[-1]["wallet"]), l_d[-1]["ts"])
     if end is None and nxt:
         end = (float(nxt[0]["wallet"]), nxt[0]["ts"])
     if start and end:
