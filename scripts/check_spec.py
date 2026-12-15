@@ -505,6 +505,37 @@ def main():
             "把多句台词用「……」串成一条口播写进 action 的 0-5/5-10/10-15 时间轴"
         )
 
+    # 2026-12-15 值班（c23 v1 根因翻案）：**h3_prompt 漏 <d> 台词锚 + prompt 过短** →
+    # tela native 口播读成乱码（ASR 0.14/0.13）。通过件 c21/c22/c28/c29 每镜 6–7 锚、964–1457 字。
+    # 校验：① 有 line 的镜必须含 <d> 锚（否则 ERROR）② 锚数 < max(2, ceil(句数×0.5)) → warn
+    #       ③ 长度 < 950 字 → warn ④ 字/秒 超出 4–8.5 → info warn
+    for _i, _s in enumerate(_shots, 1):
+        try:
+            _hp = _s.get("h3_prompt") or ""
+            _ln = (_s.get("line") or "").strip()
+            if not _ln:
+                continue
+            _n = len(re.findall(r"<d>", _hp))
+            _parts = [x for x in re.split(r"[。？！?!…／/\n]+", _ln) if x.strip()]
+            if _n == 0:
+                errors.append(
+                    f"s{_i}: h3_prompt **没有任何 <d> 台词锚**（c23 v1 因此 ASR 0.14）——"
+                    "每句台词都要写 `<d>…</d>` 锚（参考 c21/c22：每镜 6–7 锚、prompt ≥950 字）")
+            else:
+                _need = max(2, -(-len(_parts) // 2))
+                if _n < _need:
+                    warns.append(f"s{_i}: <d> 锚 {_n} 条 < 句数 {len(_parts)} 的一半（{_need}）→ 口播可能漂")
+                if len(_hp) < 950:
+                    warns.append(f"s{_i}: h3_prompt 仅 {len(_hp)} 字（通过件 ≥950）→ 画面/口播细节不足")
+                try:
+                    _cps = len(_ln) / float(_s.get("dur") or 0)
+                    if _cps > 8.5 or _cps < 4.0:
+                        warns.append(f"s{_i}: 字速 {_cps:.1f} 字/s（参考 4–8.5）")
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
     # 2026-12-15 值班：punch 时点要与「末句结束」自洽（c22 freeze_start 15.1 而末句 15.28 → 实装后移 0.19s）
     _punch = spec.get("punch") or {}
     if _punch and _shots:
