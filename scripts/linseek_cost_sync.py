@@ -78,17 +78,32 @@ def main():
         print("无花费，不写台账"); return
     if delta < 0.01:
         print("台账已足额，无需补记"); return
+    # 2026-12-15 CFO：脚本侧加 (day, category, item) 幂等键——
+    # 同一天同一 (category,item) 同一金额只写一次（12-13 08:34 同批写过两次）
+    item = "GPT Image 2.6 出图"
+    idem_key = f"{a.day}|linseek_image|{item}|{delta:.2f}"
+    led_path = os.path.join(ROOT, "state", "cost-sync-ledger.json")
+    try:
+        led = json.load(open(led_path, encoding="utf-8"))
+    except Exception:
+        led = {}
+    if idem_key in led and not a.dry:
+        print(f"IDEM_SKIP 已写过：{idem_key}（{led[idem_key].get('at')}）")
+        return
     body = {"day": a.day, "category": "linseek_image",
-            "item": "GPT Image 2.6 出图" + ("（补记差额）" if have else ""),
+            "item": item,
             "amount_cny": delta,
             "detail": f"钱包差额 USD {usd:.4f} × {a.fx}（{src}）；已记 ¥{have}，本次补 ¥{delta}",
-            "source": SRC}
+            "source": SRC,
+            "idem_key": idem_key}
     if a.dry:
         print("[DRY]", json.dumps(body, ensure_ascii=False)); return
     req = urllib.request.Request(API, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     r = urllib.request.urlopen(req, timeout=20).read().decode()
-    print(f"已记：{a.day} LinSeek +¥{delta} → {r[:120]}")
+    led[idem_key] = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "amount_cny": delta}
+    json.dump(led, open(led_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"已记：{a.day} LinSeek +¥{delta}（idem_key={idem_key}）→ {r[:120]}")
 
 if __name__ == "__main__":
     main()
