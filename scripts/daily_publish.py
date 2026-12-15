@@ -133,6 +133,68 @@ def _sync_queue_item(q, item):
     return False
 
 
+def ensure_company_partial(q, item, platforms):
+    """降级分支：确保中台有该条行，扫后 finalize_pi 才有行可 PATCH。
+
+    2026-12-15 补缺口：degrade 分支原不建中台行 → 12:30/18:00 若仍 300342 降级，
+    新 slug 在 /api/company 无行；publish_platform/record_publish 只 WARN 不 INSERT，
+    扫后 publish_all + finalize_pi 会 FINALIZE_NO_ROW → verify/audit/21:30 汇报漏条。
+    无行 → POST upsert（status=published_partial，platforms=实际成功的 dy/xhs）；
+    已有行 → GET-merge 后 PATCH platforms/status（不覆盖其它字段）。
+    """
+    day = q.get("day") or datetime.date.today().isoformat()
+    try:
+        cur = json.load(urllib.request.urlopen(PI, timeout=15))
+    except Exception as e:
+        print(f"COMPANY_ROW_GET_FAIL {item['slug']} {e}", flush=True)
+        cur = None
+    row = None
+    for x in (cur or {}).get("items", []):
+        if x.get("slug") == item["slug"] and x.get("day") == day:
+            row = x
+            break
+    if row:
+        plats = row.get("platforms") or []
+        if isinstance(plats, str):
+            try:
+                plats = json.loads(plats)
+            except Exception:
+                plats = []
+        body = {}
+        miss = [p for p in platforms if p not in plats]
+        if miss:
+            body["platforms"] = plats + miss
+        if row.get("status") != "published_partial":
+            body["status"] = "published_partial"
+        if body:
+            r = patch_pi(item["slug"], body)
+            print(f"COMPANY_ROW_PATCH {item['slug']} {body} -> {r}", flush=True)
+        else:
+            print(f"COMPANY_ROW_OK {item['slug']} platforms={plats}", flush=True)
+        return True
+    # 无行：upsert（字段口径同 08:30 手工补行：pub 版 video_path、note 记 300342 降级）
+    parts = item["slug"].split("-")
+    vtype = parts[1] if len(parts) > 1 else "unknown"
+    vpath = item.get("file") or ""
+    try:
+        if vpath and not os.path.isabs(vpath):
+            vpath = os.path.relpath(os.path.join(ROOT, vpath), ROOT)
+    except Exception:
+        pass
+    body = {"slug": item["slug"], "day": day, "type": vtype, "title": item.get("title", ""),
+            "platforms": list(platforms), "status": "published_partial",
+            "published_at": item.get("published_at"), "video_path": vpath,
+            "made_by": "volc" if "volc" in vpath else "local",
+            "note": item.get("note", "")}
+    try:
+        _req("POST", PI, body)
+        print(f"COMPANY_ROW_INSERT {item['slug']} platforms={platforms}", flush=True)
+        return True
+    except Exception as e:
+        print(f"COMPANY_ROW_INSERT_FAIL {item['slug']} {e}", flush=True)
+        return False
+
+
 def mv_stopped(root):
     """MV 线停线硬闸（2026-12-05 Owner 定，next-plan 第 2 条）。
 
@@ -613,6 +675,11 @@ def main():
             item["status"] = "published_partial"
             item["note"] = ((item.get("note") or "") + f"｜缺视频号(300342)，{_fan_txt}{_miss_txt}，待扫码后补 sph").strip("｜")
             item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            # 2026-12-15 补缺口：降级也要有中台行，扫后 finalize_pi 才能 PATCH（否则 FINALIZE_NO_ROW）
+            try:
+                ensure_company_partial(q, item, [p for p in ("douyin", "xhs") if _fan.get(p) is True])
+            except Exception as e:
+                print(f"COMPANY_ROW_ENSURE_FAIL {item['slug']} {e}", flush=True)
             _sync_queue_item(q, item)   # 浅拷贝状态回写原队列项（2026-12-15 事故）
             json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             try:
