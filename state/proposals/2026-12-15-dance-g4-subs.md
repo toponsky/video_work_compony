@@ -75,3 +75,11 @@
 - **校准**：23 条 dance 成片巡航（2026-12-15 02:50）：仅 old-withsubs 命中，其余全 0。
 - **依赖**：`tesseract` + `chi_sim.traineddata`（本机 02:46 安装；无 OCR 时本检查仍按边缘密度判决，OCR 文本仅作证据）。
 - **边界**：G5 人眼 subs 实测仍保留（提案 ⑤ 照写）；本检查只管「底部有字」，不管「顶部贴字是否压主体」。
+
+## 值班追认（03:01，附 5 条件）— 主管认：②③④ 已照办
+
+1. 05:40 例会报备：新 FAIL 类（字幕残留）、阈值（y∈[1600,1900]、t=6/8/10/12/13.5、≥2 点 FAIL/1 点 warn）、校准 23 条、依赖 tesseract+chi_sim
+2. **不回溯已签**：v14 qc 02:35:29 有效
+3. `--no-subs-check` 仅限值班/主管批并留痕
+4. **scope 收紧**：`_apply` 已改为 **`type=="dance"` 或「全片所有镜都无口播」**（news chart 镜不再被扫；实测 20261215-news-gas / 入籍 news → checked=False）
+5. commit 可回滚；tesseract+chi_sim 依赖已记（02:46 装 /usr/local/share/tessdata，2.4MB）

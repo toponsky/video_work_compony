@@ -374,7 +374,9 @@ def main():
     subs_info = {"checked": False, "samples": [], "detected": [], "pass": True}
     if not a.no_subs_check:
         _shots = spec.get("shots") or []
-        _apply = (str(spec.get("type") or "").lower() == "dance") or any(
+        # 2026-12-15 值班条件④（scope 收紧）：news 有 chart 镜 line 为空 → 会被误检；
+        # 改为：**type=="dance"** 或 **全片所有镜都无口播**（纯无字片），新闻/对白片跳过。
+        _apply = (str(spec.get("type") or "").lower() == "dance") or bool(_shots) and all(
             not (x.get("line") or "").strip() for x in _shots)
         if _apply and dur > 6.5:
             subs_info["checked"] = True
