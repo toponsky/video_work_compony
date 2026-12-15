@@ -25,6 +25,15 @@ PI = "http://192.168.178.132:8080"
 TZ = ZoneInfo("Europe/Dublin") if ZoneInfo else datetime.timezone.utc
 AUD = os.path.join(ROOT, "state", "audits")
 
+# D-20261214-43：计划内登录失效窗口（如 22:58–07:00 收页等 07:00 再出码）内，
+# 登录失效导致的「取不到后台」不重复催扫码；文件不存在/过期/字段不全时不静默。
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+try:
+    from login_expected import in_expected_down as _in_login_expected_down
+except Exception:
+    def _in_login_expected_down(platform):
+        return False, ""
+
 
 def norm(s):
     return "".join(ch for ch in (s or "") if ch.isalnum())[:10]
@@ -60,10 +69,20 @@ def main():
                        capture_output=True, text=True, timeout=600)
     if r.returncode != 0 or not os.path.exists(raw):
         msg = f"后台拉取失败 rc={r.returncode}：{(r.stderr or r.stdout)[-200:]}"
+        out = (r.stderr or "") + (r.stdout or "")
+        login_fail = any(x in out for x in ("NO_SESSION", "AUTH_FAIL", "300342"))
+        quiet, why = _in_login_expected_down("sph") if login_fail else (False, "")
+        rec = {"day": a.day, "status": "unavailable", "error": msg,
+               "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds")}
+        if quiet:
+            rec["expected_down"] = True
+            rec["note"] = ("计划内登录失效窗口（D-20261214-43）：未发飞书；登录恢复后重跑 "
+                           f"python3 scripts/audit_backend_count.py --day {a.day}（21:55 例行核对照常覆盖当天）")
+        json.dump(rec, open(os.path.join(AUD, f"{a.day}-backend-count.json"), "w"), ensure_ascii=False, indent=1)
+        if quiet:
+            print("BACKEND_UNAVAILABLE QUIET_WINDOW", msg, "|", why)
+            sys.exit(3)
         print("BACKEND_UNAVAILABLE", msg)
-        json.dump({"day": a.day, "status": "unavailable", "error": msg,
-                   "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds")},
-                  open(os.path.join(AUD, f"{a.day}-backend-count.json"), "w"), ensure_ascii=False, indent=1)
         if not a.no_email:
             subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "normal",
                             "--title", "平台后台条数未核（取不到后台）", "--body", msg], timeout=90)

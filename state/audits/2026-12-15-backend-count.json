@@ -1,0 +1,8 @@
+{
+ "day": "2026-12-15",
+ "status": "unavailable",
+ "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
+ "checked_at": "2026-12-15T05:28:37+00:00",
+ "expected_down": true,
+ "note": "计划内登录失效窗口（D-20261214-43）：未发飞书；登录恢复后重跑 python3 scripts/audit_backend_count.py --day 2026-12-15（21:55 例行核对照常覆盖当天）"
+}
