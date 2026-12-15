@@ -78,9 +78,11 @@ def fanout_platforms(item, q):
     except Exception:
         pass
     pmap = {"dy": "douyin", "xhs": "xhs"}
+    results = {}
     for plat in ("dy", "xhs"):
         if led.get(f"{item['slug']}|{day}|{pmap[plat]}", {}).get("status") == "success":
             print(f"FANOUT_SKIP_DUP {plat} {item['slug']}", flush=True)
+            results[pmap[plat]] = True
             continue
         cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_platform.py"), plat,
                "--file", os.path.join(ROOT, item["file"]), "--title", item["title"],
@@ -92,6 +94,7 @@ def fanout_platforms(item, q):
         except Exception as e:
             out = f"EXCEPTION {e}"
         ok = '"ok": true' in out or '"found_in_manager": true' in out
+        results[pmap[plat]] = bool(ok)
         print(("FANOUT_OK " if ok else "FANOUT_FAIL ") + f"{plat} {item['slug']}", flush=True)
         if not ok:
             print(out[-500:], flush=True)
@@ -102,12 +105,32 @@ def fanout_platforms(item, q):
                                 "--body", f"{item['slug']} 在 {plat} 失败：\n{out[-400:]}"], timeout=90)
             except Exception as e:
                 print("ALERT_FAIL", str(e)[:80], flush=True)
-        # 每次发布后清理 ego space，防累积
+        # 每次发布后清理 ego space，防累积；必须保留扫码登录页
+        # （2026-12-15 事故：08:30 批 fanout 三次关掉 sph-login-qr → 废码 + 原看守 57008 重开时崩溃）
         try:
-            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--close"],
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"),
+                            "--close", "--keep", "sph-login-qr"],
                            capture_output=True, text=True, timeout=180)
         except Exception:
             pass
+    return results
+
+
+def _sync_queue_item(q, item):
+    """回写队列前，把发布用副本的状态同步回 q["items"] 原条目。
+
+    2026-12-15 事故：>5MB 成片 AUTO_SHRINK 后 item 被换成浅拷贝，后续
+    status/published_at/note 写在副本上，json.dump(q) 落盘仍是旧值（ready）
+    → 降级后队列不落 published_partial、补发找不到条目。
+    注意：只同步状态字段，不把 file 写回队列（队列保留原成片，QC 新旧校验依赖它）。
+    """
+    for x in q.get("items", []):
+        if x.get("slug") == item.get("slug"):
+            for k in ("status", "published_at", "note", "last_error"):
+                if k in item:
+                    x[k] = item[k]
+            return True
+    return False
 
 
 def mv_stopped(root):
@@ -489,7 +512,9 @@ def main():
         print(f"AUTO_SHRINK {os.path.getsize(fpath)//1024//1024}MB -> {small}", flush=True)
         subprocess.run(["ffmpeg","-y","-i",fpath,"-vf","scale=720:1280","-c:v","libx264","-crf","26",
                         "-preset","veryfast","-c:a","aac","-b:a","128k",small,"-loglevel","error"])
-        if os.path.exists(small): item = {**item, "file": os.path.relpath(small, ROOT)}
+        if os.path.exists(small):
+            # 浅拷贝：后续 status/note/published_at 写在这里，落盘队列前必须 _sync_queue_item(q, item)
+            item = {**item, "file": os.path.relpath(small, ROOT)}
 
     if q["platform"] == "sph" and not a.dry:
         prof0 = q.get("profile") or item.get("profile") or "Profile 2"
@@ -579,22 +604,28 @@ def main():
             _deg = False
         if _deg:
             print("SPH_SKIPPED AUTH_FAIL 降级发 dy+xhs", flush=True)
-            fanout_platforms(item, q)   # 内部有 DUP 检查，不会重复发
+            _fan = fanout_platforms(item, q) or {}   # 内部有 DUP 检查，不会重复发
+            # 2026-12-15 修：告警/队列 note 按实际结果写（slot1 曾 xhs 失败但文案写「已发抖音+小红书」）
+            _got = [n for p, n in (("douyin", "抖音"), ("xhs", "小红书")) if _fan.get(p) is True]
+            _miss = [n for p, n in (("douyin", "抖音"), ("xhs", "小红书")) if _fan.get(p) is False]
+            _fan_txt = ("已降级发" + "+".join(_got)) if _got else "降级发布未成功"
+            _miss_txt = ("；" + "+".join(_miss) + "失败") if _miss else ""
             item["status"] = "published_partial"
-            item["note"] = ((item.get("note") or "") + "｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph").strip("｜")
+            item["note"] = ((item.get("note") or "") + f"｜缺视频号(300342)，{_fan_txt}{_miss_txt}，待扫码后补 sph").strip("｜")
             item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            _sync_queue_item(q, item)   # 浅拷贝状态回写原队列项（2026-12-15 事故）
             json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             try:
                 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                                 "--level", "urgent",
-                                "--subject", f"【缺视频号】{item['slug']} 已降级发 dy+xhs",
+                                "--subject", f"【缺视频号】{item['slug']} 已降级发布",
                                 "--body", (f"slot={a.slot} {item['slug']}\n"
-                                           f"视频号 300342 失效，已发抖音+小红书，队列标 published_partial\n"
+                                           f"视频号 300342 失效，{_fan_txt}{_miss_txt}，队列标 published_partial\n"
                                            f"扫码后请补：python3 scripts/publish_all.py --slot {a.slot} --platforms sph")],
                                timeout=120)
             except Exception:
                 pass
-            print(f"PARTIAL {item['slug']}（dy+xhs 已发，sph 待补）", flush=True)
+            print(f"PARTIAL {item['slug']}（{_fan_txt}{_miss_txt}，sph 待补）", flush=True)
         return
     cmd += ["--profile", chosen]
     print(f"USING_PROFILE {chosen}", flush=True)
@@ -609,6 +640,7 @@ def main():
     if ok:
         item["status"] = "published"
         item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        _sync_queue_item(q, item)   # 浅拷贝状态回写原队列项（2026-12-15 事故）
         json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         # 2026-12-13：platforms 必须 GET-merge 再 PATCH，直接写 [sph] 会把已发的 dy/xhs 抹掉
         _plats = []
@@ -648,6 +680,7 @@ def main():
                        capture_output=True, text=True, timeout=180)
     else:
         item["status"] = "failed"; item["last_error"] = out[-400:]
+        _sync_queue_item(q, item)   # 浅拷贝状态回写原队列项（2026-12-15 事故）
         json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("FAIL", item["slug"]); print(out[-600:])
 
