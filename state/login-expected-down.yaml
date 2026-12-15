@@ -1,7 +1,0 @@
-# 计划内「登录失效等待窗口」——到 until 自动失效；重开登录页（sph_login_recover.reopen_login）会自动删除本文件
-# 规则见 scripts/login_expected.py；依据：D-20261214-43（22:58 未扫码→收页转 07:00 再出码）
-platform: sph
-since: 2026-12-14T22:58:09+00:00
-until: 2026-12-15T07:00:00+00:00
-owner: session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180
-reason: 22:58 未扫码 → 停看守/关 sph-login-qr；07:00 由 owner 重开登录页出码+飞书；08:15 未恢复则 08:30 降级 dy+xhs

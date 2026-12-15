@@ -1,14 +1,19 @@
-session-61a82c1c-6a60-4a52-9af7-2a754f486412
-since=2026-12-14T22:46:30+00:00
-expires=2026-12-14T22:58:09+00:00
-closed_at=2026-12-14T22:58:09+00:00
-owner=lead (IM 会话：视频号平台登录失效需扫码，22:40 告警)
-scope=视频号登录页 sph-login-qr + 扫码恢复（2026-12-14 22:40 300342）
-rule=其他会话勿刷新登录页、勿取码、勿发布视频号；本 lock 已关闭
-note=22:58 未扫码→按值班经理口径停看守+关 sph-login-qr；07:00 按 runbook-2026-12-15-morning.md 重新出码（--snap --fresh --deliver）并重写本 lock；08:15 前恢复即可，未恢复则 08:30 降级 dy+xhs
-next_window=2026-12-15T07:00:00+00:00
-next_window_owner=session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180
-next_window_owner_label=IM 会话「平台登录失效与扫码处理」(22:54 告警)
-next_window_rule=07:00 若 preflight 仍 300342 → 值班经理/协调员直接 session_send 唤醒 next_window_owner 出码（sph_login_recover.py --snap --fresh --deliver + dsh_im_return_file 投递归档 + 飞书，写 login-health QR_SERVED + 重写本 lock expires=09:05）；3 分钟无响应 → 唤醒方自行出码并重写本 lock
-quiet_window=state/login-expected-down.yaml（sph；until=07:00；心跳/保活/05:10 采集不重复告警；重开登录页自动删除；D-20261214-43）
-closed_note=22:58–07:00 无登录页（不占浏览器）；鸣总回「重发」→ 任一告警会话重开登录页出新码（先删 quiet_window 文件）
+session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180
+since=2026-12-15T06:59:18+00:00
+expires=2026-12-15T09:05:00+00:00
+owner=lead (IM 会话「平台登录失效与扫码处理」，07:00 出码 owner)
+scope=视频号登录页 sph-login-qr + 扫码恢复（2026-12-15 07:00 再出码；300342）
+rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）；其他会话只读核验
+page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码，可直接扫屏幕）
+snap=python3 scripts/sph_login_recover.py --snap --deliver   # 现截活动码到 content/sph-qr.png 并复制到 ~/.dsh/im/
+note=07:00 再出码（preflight 300342）；12-15 08:30 slot1 news-gas + slot2 whiteshoes 受影响；08:15 前恢复即可，未恢复 08:30 降级 dy+xhs + published_partial；扫后看守自动 preflight+补发（先查 ledger）
+previous_owner=session-61a82c1c (closed 2026-12-14T22:58:09+00:00)
+claim_note=07:00 由协调员 session-bc3e0bf7 唤醒接任（lock next_window_owner）
+qr_served_at=2026-12-15T07:01:29+00:00
+qr_served_file=~/.dsh/im/sph-qr-065944.png
+watch_pid=57008
+qr_served_note=06:59:43 重开登录页出码；登录页保持打开（sph-login-qr）；码 ~2 分钟刷新，过期回『重发』再 --snap
+qr_delivered_at=2026-12-15T07:06:14+00:00
+qr_delivered_file=~/.dsh/im/sph-qr-070545.png
+qr_delivered_feishu=img om_x100b7d3a23b034acc4f7404830 / text om_x100b7d3a235a38b4c4b9efd28f
+qr_note=07:05:26 发现 06:59 码过期→重载取 07:05:45 活码；码约 2 分钟刷新，过期回『重发』再 --snap；登录页保持打开
