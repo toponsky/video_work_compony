@@ -4,5 +4,7 @@
  "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
  "checked_at": "2026-12-15T05:28:37+00:00",
  "expected_down": true,
- "note": "计划内登录失效窗口（D-20261214-43）：未发飞书；登录恢复后重跑 python3 scripts/audit_backend_count.py --day 2026-12-15（21:55 例行核对照常覆盖当天）"
+ "note": "计划内登录失效窗口（D-20261214-43）：未发飞书；登录恢复后重跑 python3 scripts/audit_backend_count.py --day 2026-12-15（21:55 例行核对照常覆盖当天）",
+ "equal": null,
+ "postscript": "05:25 首跑按旧默认核了「今天」12-15（当时 0 条已发），早班本应核前一日 12-14；D-20261215-07 已改默认：08:30 前无 --day 核昨天。12-14 已有 21:55 核对 equal=true（后台5=中台5）、18:04 后无 12-14 发布；12-15 由 21:55 例行核对（或 18:00 发完后先跑 --day 2026-12-15 供 21:30 汇报）。"
 }

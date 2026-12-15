@@ -1,0 +1,9 @@
+{
+ "day": "2026-12-14",
+ "status": "unavailable",
+ "equal": null,
+ "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
+ "checked_at": "2026-12-15T05:33:19+00:00",
+ "expected_down": true,
+ "note": "计划内登录失效窗口（D-20261214-43/D-20261215-07）：未告警；登录恢复后重跑 python3 scripts/audit_backend_count.py --day 2026-12-14 补核（当日 2026-12-15 由 21:55 例行核对照常覆盖）；保留既有核对结果（2026-12-14T21:55:21+00:00，equal=True），未覆盖 /Users/yimingliu/视频翻拍公司/state/audits/2026-12-14-backend-count.json"
+}

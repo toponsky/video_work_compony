@@ -12,6 +12,11 @@
   5. 写 state/audits/<day>-backend-count.json
 
 用法：python3 scripts/audit_backend_count.py [--day YYYY-MM-DD] [--no-email]
+  --day 缺省：08:30（首档发布）前核「昨天」，其余时间核「今天」。
+  —— 05:25 早班任务是复核前一日最终状态（含 21:55 之后 23:xx 的深夜发布/补发）；
+     若 05:25 核「今天」= 0 条已发，必然 0=0「一致」，还会让 21:30 汇报读到假「是」。
+  取不到后台（登录失效）：计划内登录失效窗口（login_expected）内不告警，写
+  expected_down 留痕；窗口外照常告警。不覆盖该日已有的真实核对结果（另存 .unavailable.json）。
 退出码：0 一致；2 不一致/有重复；3 取不到后台
 """
 import argparse, datetime, json, os, subprocess, sys, time, urllib.request
@@ -33,6 +38,17 @@ try:
 except Exception:
     def _in_login_expected_down(platform):
         return False, ""
+
+
+FIRST_PUBLISH = datetime.time(8, 30)  # 日报第一档 08:30；之前跑默认复核昨天
+
+
+def default_day(now=None):
+    """缺省核对日：08:30 前 → 昨天（复核已封账的前一日）；08:30 起 → 今天。"""
+    now = now or datetime.datetime.now(TZ)
+    if now.timetz().replace(tzinfo=None) < FIRST_PUBLISH:
+        return (now.date() - datetime.timedelta(days=1)).isoformat()
+    return now.date().isoformat()
 
 
 def norm(s):
@@ -59,9 +75,12 @@ def create_dt(v):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--day", default=datetime.date.today().isoformat())
+    ap.add_argument("--day", default=None,
+                    help="核对哪一天（缺省：08:30 前=昨天，其余=今天）")
     ap.add_argument("--no-email", action="store_true")
     a = ap.parse_args()
+    if not a.day:
+        a.day = default_day()
     os.makedirs(AUD, exist_ok=True)
 
     raw = "/tmp/sph_audit.json"
@@ -72,15 +91,30 @@ def main():
         out = (r.stderr or "") + (r.stdout or "")
         login_fail = any(x in out for x in ("NO_SESSION", "AUTH_FAIL", "300342"))
         quiet, why = _in_login_expected_down("sph") if login_fail else (False, "")
-        rec = {"day": a.day, "status": "unavailable", "error": msg,
+        rec = {"day": a.day, "status": "unavailable", "equal": None, "error": msg,
                "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds")}
+        today = datetime.datetime.now(TZ).date().isoformat()
         if quiet:
             rec["expected_down"] = True
-            rec["note"] = ("计划内登录失效窗口（D-20261214-43）：未发飞书；登录恢复后重跑 "
-                           f"python3 scripts/audit_backend_count.py --day {a.day}（21:55 例行核对照常覆盖当天）")
-        json.dump(rec, open(os.path.join(AUD, f"{a.day}-backend-count.json"), "w"), ensure_ascii=False, indent=1)
+            rec["note"] = ("计划内登录失效窗口（D-20261214-43/D-20261215-07）：未告警；登录恢复后重跑 "
+                           f"python3 scripts/audit_backend_count.py --day {a.day} 补核"
+                           + (f"（当日 {today} 由 21:55 例行核对照常覆盖）" if a.day != today else ""))
+        target = os.path.join(AUD, f"{a.day}-backend-count.json")
+        existing = None
+        try:
+            existing = json.load(open(target, encoding="utf-8"))
+        except Exception:
+            pass
+        if isinstance(existing, dict) and isinstance(existing.get("equal"), bool):
+            # 该日已有真实核对结果（21:55 或发后核过）→ 未核另存，不覆盖
+            rec["note"] = ((rec.get("note", "") + "；").lstrip("；")
+                           + f"保留既有核对结果（{existing.get('checked_at', '?')}，equal={existing.get('equal')}），未覆盖 {target}")
+            out_path = os.path.join(AUD, f"{a.day}-backend-count.unavailable.json")
+        else:
+            out_path = target
+        json.dump(rec, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if quiet:
-            print("BACKEND_UNAVAILABLE QUIET_WINDOW", msg, "|", why)
+            print(f"BACKEND_UNAVAILABLE QUIET_WINDOW day={a.day}", msg, "|", why)
             sys.exit(3)
         print("BACKEND_UNAVAILABLE", msg)
         if not a.no_email:
