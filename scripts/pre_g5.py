@@ -44,7 +44,8 @@ def main():
         q = json.load(open(qc, encoding="utf-8"))
     except Exception as e:
         print("FAIL qc.json 读不到", e); return 1
-    qsha = ((q.get("qc_assembly") or {}).get("final") or {}).get("sha", "")
+    _fin = ((q.get("qc_assembly") or {}).get("final") or {})
+    qsha = _fin.get("sha") or _fin.get("sha256") or ""
     if qsha and not str(qsha).startswith(sha):
         probs.append(f"qc_assembly.sha={str(qsha)[:12]} ≠ final sha={sha}")
     if q.get("fails"):

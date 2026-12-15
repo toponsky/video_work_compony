@@ -79,7 +79,7 @@ def main():
         if not q.get("human_checked"):
             _problems.append("human_checked 为空（G5 未签）")
         _qca = (q.get("qc_assembly") or {}).get("final") or {}
-        _qsha = str(_qca.get("sha") or "")[:12]
+        _qsha = str(_qca.get("sha") or _qca.get("sha256") or "")[:12]
         try:
             _rsha = hashlib.sha256(open(a.file, "rb").read()).hexdigest()[:12]
         except Exception:
