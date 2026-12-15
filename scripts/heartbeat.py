@@ -418,10 +418,38 @@ def _pick_backlog():
     except Exception:
         pass
 
+    # 2026-12-15 值班/F4：**已经有渲单（in-flight）的 slug 不再派** —— 否则 backlog 会重复派同一单
+    try:
+        _orders = os.listdir(os.path.join(ROOT, "state", "render-orders"))
+    except Exception:
+        _orders = []
+    try:
+        _inbox = []
+        for _d in os.listdir(os.path.join(ROOT, "state", "render-orders", "_inbox")):
+            _pp = os.path.join(ROOT, "state", "render-orders", "_inbox", _d)
+            if os.path.isfile(_pp) and _d.endswith(".md"):
+                try:
+                    _inbox.append((_d, open(_pp, encoding="utf-8", errors="ignore").read()))
+                except Exception:
+                    pass
+    except Exception:
+        _inbox = []
+
+    def _has_order(slug):
+        for fn in _orders:
+            if slug and slug in fn and fn.endswith(".md"):
+                return True
+        for _fn, txt in _inbox:
+            if slug and slug in txt:
+                return True
+        return False
+
     def _ready(slug):
-        """spec 的素材是否真就绪：stills + G0 签核 + 无 final/qc。"""
+        """spec 的素材是否真就绪：stills + G0 签核 + 无 final/qc + 未在渲单里。"""
         od = os.path.join(ROOT, "content", "output", slug)
         if slug in q_slugs or slug in done_slugs:
+            return False
+        if _has_order(slug):
             return False
         if os.path.exists(os.path.join(od, "final.mp4")) or os.path.exists(os.path.join(od, "qc.json")):
             return False
