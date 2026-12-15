@@ -515,6 +515,11 @@ def main():
             _ln = (_s.get("line") or "").strip()
             if not _ln:
                 continue
+            if not _hp.strip():
+                # 2026-12-15 07:20 修（执行会话）：**音频驱动镜（ComfyUI h3_audio_drive）本来就没有 h3_prompt**——
+                # 台词由 drv 音频驱动口型（news 线 5 改 8 / 用气 / 长口播）。NO_D_ANCHOR 只适用于 tela 原生口播
+                # （有 h3_prompt 的镜）。不跳过会把所有音频驱动 spec 判 FAIL（12-14 入籍 timeline / 12-15 用气 / 长口播）。
+                continue
             _n = len(re.findall(r"<d>", _hp))
             _parts = [x for x in re.split(r"[。？！?!…／/\n]+", _ln) if x.strip()]
             if _n == 0:
