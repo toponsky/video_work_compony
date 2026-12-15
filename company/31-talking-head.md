@@ -122,3 +122,19 @@
 3. **QC 采样口径**（长口播整片 medium ASR ≈50 分钟 → 采样，不松判据）：
    - **DH 段全量 medium**（H3 口播唯一会变形）；任一 sim <0.45 → 重渲
    - **图表段（TTS，输入=输出）small 抽检 ≥6 段 + 数字逐项核对**；qc note 记「未跑整片 medium + 采样方法」
+
+---
+
+## 九、G5 前「先冻结、再签核」（2026-12-15 教训）
+
+**12-15 长口播 1 小时内 3 个 sha（8f32a1c2→78f41b87→ba709f2a）→ 产品部要连签 3 次。**
+
+1. **签核前必须 freeze**：`final` 静置 ≥10 分钟不变 + `qc_assembly.final.sha` = 当前 final sha + vo_qc PASS
+   + G0 戳 ≥ 最新 stills mtime → 才叫 G5 签。工具：`python3 scripts/pre_g5.py --slug <slug>`（`PRE_G5 OK（可签）`）。
+2. **freeze 之后任何改动**（卡片/字幕/混音/重装）→ **G0 与 G5 全部作废**，重新走。
+3. **字幕带高度要实测**：5 行字幕占 **y≈1265–1560**（1080×1920）；**卡片安全区 = y≤1250**（不是 1498）。
+   → 卡片模板：所有内容（柱/轴/图注）落在 y≤1250；y>1250 留给字幕。
+4. **`assemble.sh` 的 `loudnorm=I=-15` 是坑**：重装后 LUFS 会掉到 −17~−18 → **必须 `I=-16.0:TP=-1.6`**，
+   或复用已验证的 remix 路径（+XdB → alimiter），每次重装后跑 `vo_qc`（−16±0.5 / TP≤−1.5）。
+5. **YouTube 发布闸**：`publish_youtube.py` 2026-12-15 加 QC 闸（qc.json/fails/human_checked/sha 一致），
+   `--force` 仅主管/CFO 批。

@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--tags", default="")
     ap.add_argument("--visibility", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--qc", default="", help="qc.json 路径（给了就做发布闸；默认 <file 同目录>/qc.json）")
+    ap.add_argument("--force", action="store_true", help="跳过 QC 闸（需在 note 留痕；仅主管/CFO 批）")
     a = ap.parse_args()
 
     valid, st = login_state()
@@ -62,6 +64,32 @@ def main():
     if len(a.title) > 100:
         print(json.dumps({"ok": False, "error": "TITLE_TOO_LONG >100"}, ensure_ascii=False))
         return 1
+    # 2026-12-15 值班：YouTube 侧无发布闸 → 加：qc.json 存在 / fails 空 / human_checked 非空 / sha 对得上
+    if not a.force:
+        import hashlib
+        qp = a.qc or os.path.join(os.path.dirname(os.path.abspath(a.file)), "qc.json")
+        try:
+            q = json.load(open(qp, encoding="utf-8"))
+        except Exception as e:
+            print(json.dumps({"ok": False, "error": "YT_NO_QC", "detail": f"读不到 {qp}: {e}"}, ensure_ascii=False))
+            return 3
+        _problems = []
+        if q.get("fails"):
+            _problems.append(f"qc.fails={q['fails']}")
+        if not q.get("human_checked"):
+            _problems.append("human_checked 为空（G5 未签）")
+        _qca = (q.get("qc_assembly") or {}).get("final") or {}
+        _qsha = str(_qca.get("sha") or "")[:12]
+        try:
+            _rsha = hashlib.sha256(open(a.file, "rb").read()).hexdigest()[:12]
+        except Exception:
+            _rsha = ""
+        if _qsha and _rsha and _qsha != _rsha:
+            _problems.append(f"qc_assembly.sha={_qsha} ≠ file sha={_rsha}（签的是旧版）")
+        if _problems:
+            print(json.dumps({"ok": False, "error": "YT_QC_GATE", "detail": "；".join(_problems)}, ensure_ascii=False))
+            return 4
+        print(f"YT_QC_GATE ok（qc={qp}）", flush=True)
     args = ["youtube", "upload-video", "--account", ACCOUNT, "--file", a.file,
             "--title", a.title, "--desc", a.desc, "--visibility", a.visibility]
     if a.tags:
