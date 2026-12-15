@@ -2746,6 +2746,22 @@
   "spent_usd": 0.044446
  },
  {
+  "at": "2026-12-14T23:45:00",
+  "at_note": "区间近似：2026-12-14T23:42:19(after 63.357146) → 2026-12-14T23:48:29(before 63.312700)",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "",
+  "wallet_before": 63.357146,
+  "wallet_after": 63.3127,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446,
+  "source": "wallet_chain_recovered",
+  "note": "D10 第 7 笔缺条回补（无文件/无 prompt 记录；按钱包链差回补，金额=1×$0.044446；非坏账）"
+ },
+ {
   "at": "2026-12-14T23:48:29",
   "images": 1,
   "wallet_before": 63.3127,
@@ -2789,6 +2805,22 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-15T00:06:30",
+  "at_note": "区间近似：2026-12-15T00:03:30(after 63.090470) → 2026-12-15T00:09:54(before 63.046024)",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "",
+  "wallet_before": 63.09047,
+  "wallet_after": 63.046024,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446,
+  "source": "wallet_chain_recovered",
+  "note": "D11 第 7 笔缺条回补（无文件/无 prompt 记录；按钱包链差回补，金额=1×$0.044446；非坏账）"
  },
  {
   "at": "2026-12-15T00:09:54",

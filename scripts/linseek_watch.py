@@ -28,8 +28,20 @@ def wallet():
     return float(d.get("wallet", {}).get("available_usd") or 0)
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--quiet", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--quiet", action="store_true")
+    # 2026-12-15 CFO：日边界快照要 --snap-only——**只写 {ts, wallet} 到 jsonl**，
+    # 不写 day_sum、不覆盖 linseek-wallet.json 的 day/prev 语义（否则 00:02 跑会复现跨天覆盖 bug）
+    ap.add_argument("--snap-only", action="store_true", dest="snap_only")
+    a = ap.parse_args()
     w = wallet()
+    if a.snap_only:
+        import json as _j
+        pth = os.path.join(ROOT, "state", "linseek-wallet-snaps.jsonl")
+        rec = {"ts": datetime.datetime.now().isoformat(timespec="seconds"), "wallet": w}
+        with open(pth, "a", encoding="utf-8") as f:
+            f.write(_j.dumps(rec, ensure_ascii=False) + "\n")
+        print(f"SNAP_ONLY {rec['ts']} wallet ${w:.6f} -> {os.path.relpath(pth, ROOT)}")
+        return 0
     today = datetime.date.today().isoformat()
     prev = {}
     if os.path.exists(SNAP):
@@ -56,6 +68,39 @@ def main():
                 day_sum += float(r["spent_usd"])
         except Exception:
             pass
+    # 2026-12-15 IM 会话：10:05 看门狗跑正常模式时，wallet.json 是旧时点（12-14 23:24）→ 会把
+    # 跨天消费算进今天。改用 cost.json 钱包链首尾 + 充值；有日边界 jsonl 时优先用 jsonl。
+    chain_spend = None
+    topup_from_rows = 0.0
+    try:
+        _rows = [r for r in json.load(open(cost_json, encoding="utf-8"))
+                 if str(r.get("at", "")).startswith(today)] if os.path.exists(cost_json) else []
+        _buckets = {}
+        for r in _rows:
+            sp = r.get("spent_usd")
+            if sp is not None and float(sp) < 0:
+                wb = str(r.get("wallet_before"))
+                _buckets[wb] = max(_buckets.get(wb, 0.0), -float(sp))
+        topup_from_rows = round(sum(_buckets.values()), 6)
+        _non = [r for r in _rows if not (r.get("spent_usd") is not None and float(r.get("spent_usd")) < 0)
+                and r.get("wallet_before") is not None]
+        if _non:
+            _non.sort(key=lambda r: str(r.get("at") or ""))
+            chain_spend = round(float(_non[0]["wallet_before"]) + topup_from_rows - float(_non[-1]["wallet_after"]), 6)
+    except Exception:
+        chain_spend = None
+    # jsonl 日边界（若已有今天 00:02 与 23:58 成对）优先
+    try:
+        _sn = [json.loads(l) for l in open(os.path.join(ROOT, "state", "linseek-wallet-snaps.jsonl"),
+                                           encoding="utf-8") if l.strip()]
+        _sn.sort(key=lambda x: str(x.get("ts") or ""))
+        _early = [x for x in _sn if str(x.get("ts") or "")[:10] == today and str(x.get("ts") or "")[11:19] <= "06:00"]
+        _late = [x for x in _sn if str(x.get("ts") or "")[:10] == today and str(x.get("ts") or "")[11:19] >= "21:00"]
+        if _early and _late:
+            chain_spend = round(float(_early[0]["wallet"]) + topup_from_rows - float(_late[-1]["wallet"]), 6)
+    except Exception:
+        pass
+
     # 口径（2026-12-12 CFO 定）：**钱包差额为准**，逐次记账只做交叉核对。
     # 旧逻辑在 day_sum>0 时用 cost.json 求和覆盖钱包差，导致 12-12 记成 $4.71（真实 $1.7778）。
     topup = round(w - last_w, 4) if last_w is not None and w > last_w + 0.005 else 0.0
@@ -64,6 +109,9 @@ def main():
         spent = max(0.0, wallet_diff + topup)      # 充值日把充值额加回，避免把花费算成负数
     elif day_sum > 0:
         spent = day_sum                              # 没有可用快照时才退回逐次记账
+    if chain_spend is not None:
+        spent = chain_spend          # 2026-12-15：优先钱包链/日边界，不依赖旧 wallet.json 时点
+        topup = topup_from_rows or topup
     row_spent = spent if spent is not None and spent >= 0 else 0.0
     # CSV 一天一行（upsert）。旧版每次运行都追加一行，月度累计把当日花费重复累加（2026-12-10 修）。
     rows = []

@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""LinSeek 出图对账（2026-12-15 CFO P1）：逐笔明细 vs 钱包差，缺账/扣费失败要报出来。
+"""LinSeek 出图对账 v2（2026-12-15，按 IM 会话三方复核修正）。
 
-口径：**钱包差为准**（每笔 spent_usd = wallet_before − wallet_after）；张数×单价只是估算参考。
-检查三项（按天）：
-  ① 张数×$0.0444 与 钱包差合计 之差 > $0.05 → 告警
-  ② status=error 但 spent_usd > 0.005（扣了费没出图）→ 告警
-  ③ attempt 没有对应 success/error（请求发出但无结果 = 缺账）→ 告警
-用法：python3 scripts/linseek_recon.py [--day 2026-12-14] [--days 2]
+口径（唯一正确）：**钱包差为准**；逐笔 spent 只作明细（并发下 before−after 互相包含 → 不可求和）。
+
+日花费（按优先序）：
+  ① 成对日边界快照（state/linseek-wallet-snaps.jsonl：d 日 00:02 或 d-1 23:58 → d 日 23:58 或 d+1 00:02）
+  ② **钱包链首尾**：cost.json 当天首条 wallet_before → 末条 wallet_after（+ 当天充值）
+  ③ 旧 state/linseek-wallet.json（时点不固定，可能截断；仅大概，标注）
+
+充值/负行：spent_usd<0 或 wallet_after−wallet_before>0.5 视为 topup（可能重复行 → 去重），
+          **不计入 spent、不计入张数**。
+
+告警：|实际 − 张数×$0.044446| > $0.05（缺条/多记）；12-15 前仅记录不告警（无日边界快照，已知限制）。
+用法：python3 scripts/linseek_recon.py [--days 2] [--day D] [--dry|--no-alert]
 """
 import argparse
 import datetime
@@ -17,73 +23,164 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COST = os.path.join(ROOT, "state", "linseek-cost.json")
-UNIT = 0.0444
+SNAPS = os.path.join(ROOT, "state", "linseek-wallet-snaps.jsonl")
+WSNAP = os.path.join(ROOT, "state", "linseek-wallet.json")
+UNIT = 0.044446
+NO_ALERT_BEFORE = "2026-12-15"
 
 
-def day_of(rec):
-    return str(rec.get("at") or "")[:10]
+def load_cost(path=None):
+    path = path or COST
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+
+
+def is_topup(r):
+    sp = r.get("spent_usd")
+    wb, wa = r.get("wallet_before"), r.get("wallet_after")
+    if sp is not None and float(sp) < 0:
+        return True
+    if wb is not None and wa is not None and float(wa) - float(wb) > 0.5:
+        return True
+    return False
+
+
+def load_snaps():
+    out = []
+    if os.path.exists(SNAPS):
+        for l in open(SNAPS, encoding="utf-8"):
+            l = l.strip()
+            if not l:
+                continue
+            try:
+                out.append(json.loads(l))
+            except Exception:
+                pass
+    out.sort(key=lambda x: str(x.get("ts") or ""))
+    return out
+
+
+def day_bounds(d, snaps, rows):
+    """返回 (spend, source, topup) 或 (None, '', topup)"""
+    topup = 0.0
+    # 充值可能被写成两条（同一笔：同一 wallet_before，一条含 1 张扣费）
+    # → 按 wallet_before 归组，取「最大的一次性到账」= max(-spent)
+    buckets = {}
+    for r in rows:
+        if is_topup(r):
+            wb = str(r.get("wallet_before"))
+            buckets[wb] = max(buckets.get(wb, 0.0), -float(r.get("spent_usd") or 0))
+    topup = round(sum(buckets.values()), 6)
+    # ① jsonl 成对边界
+    day_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == d]
+    prev_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] < d]
+    nxt = [x for x in snaps if str(x.get("ts") or "")[:10] > d]
+    start = end = None
+    if day_snaps:
+        early = [x for x in day_snaps if str(x.get("ts") or "")[11:19] <= "06:00"]
+        late = [x for x in day_snaps if str(x.get("ts") or "")[11:19] >= "21:00"]
+        if early:
+            start = (float(early[0]["wallet"]), early[0]["ts"])
+        if late:
+            end = (float(late[-1]["wallet"]), late[-1]["ts"])
+    if start is None and prev_snaps:
+        start = (float(prev_snaps[-1]["wallet"]), prev_snaps[-1]["ts"])
+    if end is None and nxt:
+        end = (float(nxt[0]["wallet"]), nxt[0]["ts"])
+    if start and end:
+        sp = round(start[0] + topup - end[0], 6)
+        return sp, f"jsonl 日边界（{start[1][5:16]} → {end[1][5:16]}）", topup
+    # ② 钱包链首尾（cost.json 当天首 before → 末 after）
+    non_top = [r for r in rows if not is_topup(r) and r.get("wallet_before") is not None
+               and r.get("wallet_after") is not None]
+    if non_top:
+        non_top.sort(key=lambda r: str(r.get("at") or ""))
+        a = float(non_top[0]["wallet_before"])
+        b = float(non_top[-1]["wallet_after"])
+        sp = round(a + topup - b, 6)
+        return sp, f"钱包链首尾（{non_top[0]['at'][11:19]} → {non_top[-1]['at'][11:19]}）", topup
+    # ③ 旧 wallet.json
+    try:
+        w = json.load(open(WSNAP, encoding="utf-8"))
+        if w.get("day") == d and w.get("prev_day") == d:
+            return round(float(w.get("prev_wallet") or 0) - float(w.get("wallet") or 0), 6), \
+                "linseek-wallet.json（时点不固定，可能截断，仅大概）", topup
+    except Exception:
+        pass
+    return None, "", topup
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--day")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--cost", default=COST, help="成本 json 路径（测试用，默认 state/linseek-cost.json）")
+    ap.add_argument("--no-alert", action="store_true", dest="no_alert")
     a = ap.parse_args()
-    hist = json.load(open(COST, encoding="utf-8")) if os.path.exists(COST) else []
-    days = set(day_of(r) for r in hist[-500:])
-    if a.day:
-        days = {a.day}
-    else:
-        days = set(sorted(days)[-a.days:])
-
+    do_alert = not (a.dry or a.no_alert)
+    _cost_path = a.cost
+    rows_all = load_cost(_cost_path)
+    snaps = load_snaps()
+    days = {str(r.get("at"))[:10] for r in rows_all if r.get("at")}
+    days = {a.day} if a.day else set(sorted(days)[-a.days:])
+    today = datetime.date.today().isoformat()
     bad = 0
     for d in sorted(days):
-        rows = [r for r in hist if day_of(r) == d]
-        ok_rows = [r for r in rows if (r.get("status") or "success") == "success"]
+        rows = [r for r in rows_all if str(r.get("at"))[:10] == d]
+        ok_rows = [r for r in rows if (r.get("status") or "success") == "success" and not is_topup(r)]
         err_rows = [r for r in rows if r.get("status") == "error"]
         att_rows = [r for r in rows if r.get("status") == "attempt"]
-        n_img = sum(int(r.get("images") or 0) for r in ok_rows)
-        # 口径：**钱包差为准**。优先用日边界快照（state/linseek-wallet.json）；没有才退回逐笔 spent 合计
-        spent = sum(float(r.get("spent_usd") or 0) for r in ok_rows) + sum(float(r.get("spent_usd") or 0) for r in err_rows)
-        snap = None
-        try:
-            w = json.load(open(os.path.join(ROOT, "state", "linseek-wallet.json"), encoding="utf-8"))
-            if w.get("day") == d and w.get("prev_day") == d:
-                snap = round(float(w.get("prev_wallet") or 0) - float(w.get("wallet") or 0), 6)
-        except Exception:
-            pass
-        fixed = n_img * UNIT
-        diff = round((snap if snap is not None else spent) - fixed, 6)
-        if snap is not None:
-            print(f"  （钱包日边界差 ${snap:.6f}；逐笔合计 ${spent:.6f}——并发时逐笔会重复计，**以快照为准**）")
-        # attempt 无后续结果（同日同 hash 无 success/error）
+        # 2026-12-15 IM 会话核证：**不按 (at,images,spent) 去重**——12-14 23:17:20 两条同值行是
+        # 两个真实并发请求（段内行数=units=20）。去重会把缺账数报多 1 张。
+        uniq = ok_rows
+        n_img = sum(int(r.get("images") or 0) for r in uniq)
+        spend, src, topup = day_bounds(d, snaps, rows)
+        est = round(n_img * UNIT, 6)
+        diff = None if spend is None else round(spend - est, 6)
+        print(f"{d}: 记录 {len(ok_rows)} 笔/{n_img} 张｜失败 {len(err_rows)}｜attempt {len(att_rows)}"
+              + (f"｜充值 +${topup:.4f}" if topup else "")
+              + (f"｜钱包差 ${spend:.6f}（{src}）" if spend is not None else "｜无钱包差")
+              + (f"｜估算 ${est:.6f}｜差 ${diff:+.6f}" if diff is not None else ""))
+        probs = []
+        if spend is None:
+            probs.append("无可用日花费来源")
+        elif abs(diff) > 0.05:
+            probs.append(f"差 ${diff:+.4f}（≈{abs(diff)/UNIT:.1f} 张）")
+        charged_fail = [r for r in err_rows if float(r.get("spent_usd") or 0) > 0.005]
+        # ③ attempt 孤儿检查（2026-12-15 IM 会话：v2 丢回这条）
+        # 请求前写 status=attempt（wallet_after=null）；若进程被 kill/超时未落 error → 孤儿
         orphans = []
         for r in att_rows:
             h = r.get("prompt_hash")
+            if not h:
+                continue
             t = str(r.get("at") or "")
             later = [x for x in rows if x.get("prompt_hash") == h and str(x.get("at") or "") >= t
-                     and (x.get("status") not in ("attempt",))]
+                     and (x.get("status") or "success") in ("success", "error")]
             if not later:
                 orphans.append(t)
-        charged_fail = [r for r in err_rows if float(r.get("spent_usd") or 0) > 0.005]
-        line = f"{d}: 成功 {len(ok_rows)} 笔/{n_img} 张｜失败 {len(err_rows)}｜attempt {len(att_rows)}｜钱包差合计 ${spent:.6f}｜估算 ${fixed:.6f}｜差 ${diff:+.6f}"
-        print(line)
-        probs = []
-        if abs(diff) > 0.05:
-            probs.append(f"差额 ${diff:+.4f} > $0.05")
-        if charged_fail:
-            probs.append(f"{len(charged_fail)} 笔失败但扣费（合计 ${sum(float(r.get('spent_usd') or 0) for r in charged_fail):.4f}）")
         if orphans:
-            probs.append(f"{len(orphans)} 笔 attempt 无结果（{', '.join(o[11:19] for o in orphans[:5])}）")
+            probs.append(f"attempt 孤儿 {len(orphans)} 条（{', '.join(o[11:19] for o in orphans[:5])}）")
+        if charged_fail:
+            probs.append(f"失败但扣费 {len(charged_fail)} 笔")
+        if d < NO_ALERT_BEFORE:
+            print("  （历史日：仅记录不告警；快照时点不固定，已知限制）")
+            probs = []
+        elif d >= today:
+            print("  （当日未封账：等次日 00:02 快照再对）")
+            probs = [p for p in probs if "无可用日花费来源" not in p]
         if probs:
             bad += 1
             print("  ALERT " + "；".join(probs))
-            try:
-                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "normal",
-                                "--title", f"LinSeek 对账异常 {d}",
-                                "--body", "；".join(probs) + "\n明细见 state/linseek-cost.json"], timeout=90)
-            except Exception:
-                pass
+            if do_alert:
+                try:
+                    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "normal",
+                                    "--title", f"LinSeek 对账异常 {d}", "--body", "；".join(probs)
+                                    + "\n明细见 state/linseek-cost.json"], timeout=90)
+                except Exception:
+                    pass
+            else:
+                print("  ALERT_SUPPRESSED(--dry)")
     return 0 if bad == 0 else 1
 
 

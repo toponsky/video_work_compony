@@ -4211,3 +4211,10 @@ python3 scripts/publish_all.py --slot N
   2. **但必须做成 `--snap-only`**：只写 `{ts, wallet}` 到快照文件（如 `state/linseek-wallet-snaps.jsonl`），**不写 day_sum、不覆盖 `linseek-wallet.json` 的 day/prev 语义**
      - 理由：`linseek_watch` 现有逻辑会用「上次钱包−本次」算当天花费 → 在 00:02 跑会把跨午夜的消费记到新一天（就是之前那个「跨天覆盖」bug）
   3. 快照落地后，recon 以「23:58 与 00:02 两个快照之差」为日边界花费
+
+## D-20261215-03 · linseek 对账 v2：不去重/钱包链兜底/topup口径/watch 用钱包链；--dry 默认测试（2026-12-15 00:57）
+- **IM 会话（b6195fdb/05435715）核证**：① 12-14 23:17:20 两条同值行是**两个真实并发请求**（段内行数=units=20）→ **不得按 (at,images,spent) 去重** ② 12-14 缺 D10 第 7 笔、12-15 缺 D11 第 1 笔（各 $0.044446） ③ 12-13 充值两条是同一笔（净到账 49.9556 含 1 张扣费；现金 +$50） ④ 逐笔 spent 不可求和（并发重叠）
+- **已改**：`linseek_recon.py` **不做去重**（n_img=sum images）；日花费优先序 = ①jsonl 成对日边界 ②**cost.json 钱包链首尾+充值** ③旧 wallet.json（标注时点不固定）；topup 按 wallet_before 归组取 max(-spent)；`--dry/--no-alert` 测试不发信
+- **实测（--dry，12-15 01:15 数据）**：12-14 45 笔/45 张 差 $0.000000；12-15 7 笔/7 张 差 $0.000000；12-13 79 笔/80 张（a976 口径待定，历史日不告警）
+- **watch 同步改**：正常模式也按钱包链/日边界算今日花费（防 10:05 看门狗用 12-14 23:24 旧快照把跨天消费记到 12-15）
+- **分工**：我只改 scripts + snaps（已 backfill 4 条）；csv/cost.json 由会计侧补（05435715 / a9762b54），不撞写
