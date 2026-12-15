@@ -17,6 +17,10 @@ PARTIAL=0
 if [ "$#" -gt 0 ]; then export VIDEOSTATS_DIGEST=0; PARTIAL=1; else export VIDEOSTATS_DIGEST=1; fi
 if [ "$#" -gt 0 ]; then shift; fi
 export VIDEOSTATS_PLATFORMS="$SCOPE"
+# 计划内登录失效窗口（D-20261214-43）：让上游 collect.sh 用公司的 login_expected.py 判窗口；
+# 窗口内视频号登录失效不单独发失败告警，改为写进 05:00 日报【本次采集说明】（窗口到期自动恢复告警）。
+COMPANY_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export VIDEOSTATS_LOGIN_EXPECTED="${VIDEOSTATS_LOGIN_EXPECTED:-$COMPANY_ROOT/scripts/login_expected.py}"
 bash "$HOME/.agents/skills/video-stats-collect/scripts/collect.sh" "$@"
 RC=$?
 # 补采（只刷视频号）采完立刻把播放/完播同步进「公司发布」表（CFO 2026-12-10 批准）：

@@ -19,7 +19,7 @@
   "prop_visible_at_s": 4.5,
   "reveal": "抖开毛衣掉出一沓现金"
  },
- "note": "她嫌妈妈寄来的旧毛衣土气要扔，结果抖出一沓私房钱，她说是妈妈给她买羽绒服的，老公想拿钱被她一句'压箱底的不是给你花的'怼回。｜2026-12-14 23:45 D10（补池）：母题复刻 D2；pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」约束；demand 走 L2。 ｜2026-12-15 00:06 CFO 裁：D10 由 c23-sweater 改名 c28-sweater（避 12-16 backlog c23–c27 撞名）；原 c23 文件留档｜2026-12-15 02:07 **v2 修法**：镜1 首帧/动作矛盾修复——原 action 写「Wife moves from doorway carrying box」而首帧是两人同框举毛衣，H3 前 0.6s 自己换了机位（0.625s scdet 0.532）；现改为与首帧一致的稳态起手（两人站定、她举毛衣、抖开、现金落地），并把 single continuous take / NO CUT IN THE FIRST SECOND 前置。首帧静帧未换（已就是「两人同框举毛衣」稳态），0 新增图。",
+ "note": "她嫌妈妈寄来的旧毛衣土气要扔，结果抖出一沓私房钱，她说是妈妈给她买羽绒服的，老公想拿钱被她一句'压箱底的不是给你花的'怼回。｜2026-12-14 23:45 D10（补池）：母题复刻 D2；pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」约束；demand 走 L2。 ｜2026-12-15 00:06 CFO 裁：D10 由 c23-sweater 改名 c28-sweater（避 12-16 backlog c23–c27 撞名）；原 c23 文件留档｜2026-12-15 02:07 **v2 修法**：镜1 首帧/动作矛盾修复——原 action 写「Wife moves from doorway carrying box」而首帧是两人同框举毛衣，H3 前 0.6s 自己换了机位（0.625s scdet 0.532）；现改为与首帧一致的稳态起手（两人站定、她举毛衣、抖开、现金落地），并把 single continuous take / NO CUT IN THE FIRST SECOND 前置。首帧静帧未换（已就是「两人同框举毛衣」稳态），0 新增图。 ｜2026-12-15 02:50 值班裁定 B：punchline_at 13.76 / freeze_start 15.46 / laugh.at 15.51（BGM 断=末句开口）；只重装不重渲",
  "shots": [
   {
    "dur": 8.0,
@@ -59,12 +59,12 @@
  "punch": {
   "bgm_tags": "quirky sitcom, comedic suspense, lighthearted cash reveal, funny family",
   "bgm_stop": true,
-  "punchline_at": 13.2,
+  "punchline_at": 13.76,
   "punchline_text": "我妈说，这钱是压箱底的，不是给你花的",
-  "freeze_start": 15.1,
+  "freeze_start": 15.46,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 15.15,
+   "at": 15.51,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,

@@ -5,8 +5,8 @@
  "badge": "搞笑",
  "hook": "我妈寄了一床棉被",
  "hook_line": "这棉被是给谁盖的？",
- "reveal_line": "他一米八，被子得做大点",
- "end_hook": "他今年六岁。",
+ "reveal_line": "被子得做大点，他长得快",
+ "end_hook": "被子得做大点，他长得快",
  "last_shot_type": "揭底",
  "cta_line": "",
  "props": {
@@ -19,7 +19,7 @@
   "prop_visible_at_s": 2.5,
   "reveal": "抖开棉被，一床能盖两个人的大被子"
  },
- "note": "母题复刻 D2；红底大花手缝棉被，单人独白，L2 证据。",
+ "note": "母题复刻 D2；红底大花手缝棉被，单人独白，L2 证据。｜2026-12-15 04:10 v2：① 两镜 line 砍到 38/40 字；② 补 <d> 锚 4+4 条（覆盖 line 每句一次）；③ h3_prompt 扩到 1000+ 字（场景/人物/动作/镜头/soundscape 五段）。静帧不换、2 镜/时长/punch 结构未动。｜2026-12-15 04:14 v2（修正版）：**两镜原台词保留（60/48 字 = 4.6/4.0 字/s，在 4–8.5 区间内）**；改的是补 <d> 锚 5+4 条（覆盖 line 每句一次）+ h3_prompt 扩到 1000+ 字。**不砍字**：砍到 40 字会让字速掉到 3.1（check_spec 警告）。静帧/镜数/时长未动。｜2026-12-15 05:10 值班 04:58 令：**punchline_at 19.0→20.5**（末句「她说我知道，他一米八，被子得做大点，他长得快」词级开口 20.5–24.36，原 19.0 早断 1.5s）；freeze_start→24.58、laugh.at→24.63。",
  "shots": [
   {
    "dur": 13.0,
@@ -32,7 +32,7 @@
     "prop": "",
     "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie lifts a big red floral hand-sewn quilt from the sofa, shakes it open, it covers half the sofa; she holds the corners and looks at camera. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, holding a big red floral hand-sewn quilt, shaking it open from the sofa. She speaks to camera in Mandarin with a tired, deadpan delivery. She holds the quilt corners and speaks. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the sofa, speaking to camera in Mandarin with a tired deadpan delivery. She lifts a big red floral hand-sewn quilt off the sofa and shakes it open with both hands; the quilt covers half the sofa. Then she holds both top corners, looks down at the quilt, and looks at camera. At 00:00.500 (S1): <d>[Chinese] 这棉被是给谁盖的？</d> At 00:02.500 (S1): <d>[Chinese] 我妈给自己做了床棉被，说买的化纤不保暖。</d> At 00:06.500 (S1): <d>[Chinese] 我一看这尺寸，一床能盖俩人。</d> At 00:09.500 (S1): <d>[Chinese] 我说这给我一个人盖？</d> At 00:11.200 (S1): <d>[Chinese] 她说不是给你。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. The quilt stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a heavy quilt shaken open, fabric rustling, the sofa creaking.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300021,
    "end_prompt": "medium full shot, locked camera — living room, woman holding a big red floral quilt open in front of the sofa, looking at camera."
@@ -48,7 +48,7 @@
     "prop": "",
     "prompt": "Same living room, woman folds the big quilt in half against her chest, pauses, speaks to camera, laughs. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, folding the big quilt in half against her chest. She speaks to camera in Mandarin with a tired, deadpan delivery. She pauses, then speaks to camera and laughs. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the sofa, speaking to camera in Mandarin with a tired deadpan delivery. She folds the quilt over the sofa arm, then holds it up by the edge and points at its width, her eyebrows up, talking to camera. At 00:00.500 (S1): <d>[Chinese] 我说那是给谁的？</d> At 00:02.000 (S1): <d>[Chinese] 她说给你儿子。</d> At 00:04.000 (S1): <d>[Chinese] 我说妈，他今年六岁。</d> At 00:06.000 (S1): <d>[Chinese] 她说我知道，他一米八，被子得做大点，他长得快。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The quilt stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, quilt fabric rustling, a soft thud on the sofa.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300022,
    "end_prompt": "medium full shot, locked camera — living room, woman hugging the folded red floral quilt, laughing at camera."
@@ -57,12 +57,12 @@
  "punch": {
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
-  "punchline_at": 22.0,
-  "punchline_text": "他今年六岁",
-  "freeze_start": 25.0,
+  "punchline_at": 20.5,
+  "punchline_text": "她说我知道，他一米八，被子得做大点，他长得快",
+  "freeze_start": 24.58,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 25.05,
+   "at": 24.63,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,

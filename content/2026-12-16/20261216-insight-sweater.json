@@ -1,0 +1,91 @@
+{
+ "slug": "20261216-insight-sweater",
+ "type": "insight",
+ "native_audio": true,
+ "badge": "生活真相",
+ "hook": "毛衣别挂着晾",
+ "hook_line": "这件挂衣架晾的，肩部鼓包了，下摆被拉长。",
+ "reveal_line": "肩部鼓包、下摆就被拉长",
+ "end_hook": "转给那个洗完毛衣就挂衣架的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "毛衣是冬季高频衣物，洗后晾晒方式搞错的人自己会搜（挂着晾→拉长变形）",
+  "evidence": "小红书「毛衣」搜索指数 4,172,640、30 日 +5.8%；阅读 35.99 亿、30 日 +3.7%；笔记 731,562、30 日 +18.6%（rnote keyword，查询日 2026-12-14）",
+  "test_only": false
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "证据＝**两件同款毛衣同框**：左件挂衣架——肩部鼓包、下摆被拉长；右件平铺晾干——轮廓平整。（靠形状，不靠颜色；两件同色系。）**镜1 首帧即同框、0s 上屏**，占满画面（大件）；官方 `scripts/subject_ratio.py` 成片 **0/1/2/3s 四点取最低 ≥10%**；240px 可辨。按 D-20261212-05：未实测写 **null**，成片实测回填三处。",
+ "scene_note": "实景=老式阳台/洗衣区（晾衣架）；compose.scene 仅作资产存在性占位，首帧以 stills/s01–s03 为准",
+ "source_structure": "需求单 `demands/2026-12-16-insight-spec.md`（市场部/CFO 指定 12-16 选题，L1 证据合格，产品部 05:30 同意）→ 12-16 08:30 slot2。三节拍：镜1（证据镜：两件同框 挂变形 vs 平铺平整，只描述现象）→ 镜2（阳台举起挂变形的毛衣对照平整的，反常识：湿毛衣挂着晾、肩部鼓包下摆拉长）→ 镜3（挤干平铺晾做法 + 末句「转给那个洗完毛衣就挂衣架的」）。",
+ "note": "《生活里的小真相》· 《毛衣别挂着晾》15.0s（5.0/5.0/5.0）/ 3 镜。红线：只说「拉长、走形、肩部鼓包」；**不涉面料成分/健康**；不出现屏幕数字、价签、品牌 logo。**L1 需求证据**（rnote，查询 2026-12-14）→ `test_only:false` 不占配额、不需特批。证据 0s 上屏、两件同框、靠形状不靠颜色；官方 subject_ratio 成片四点最低 ≥10%；台词占比告警清零。台词 20/20/19 字（≥19；占比 76%/76%/72%）；无「对吧/是不是」弱尾巴。**新区块**：每镜 h3_prompt ≥950 字符（实测 2462/2139/1825）且 **每镜 2 个 `<d>[Chinese] …</d>` 锚**（逗号处拆两段，拼起来=line 原文）。场景=老式阳台/洗衣区（非厨房）；人物 `assets/characters/insight-host-b.png`（--ref 锁脸，0 新增人头卡）；图片 3 张。首帧/尾帧/动作分开写：首帧 prompts/s0N.firstframe.txt，动作 action，口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "PENDING-2026-12-15：3 张静帧待出（LinSeek；12-16 生产单 3 张额度），G0 待签",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "gen": "linseek_image.py --prompt-file prompts/s01.firstframe.txt --size 1024x1536",
+   "role": "镜1首帧（证据镜：两件同款毛衣同框 挂变形/平铺平整）"
+  },
+  {
+   "file": "stills/s02.png",
+   "gen": "linseek_image.py --prompt-file prompts/s02.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜2首帧（阳台举变形毛衣对照平整）"
+  },
+  {
+   "file": "stills/s03.png",
+   "gen": "linseek_image.py --prompt-file prompts/s03.firstframe.txt --size 1024x1536 --ref assets/characters/insight-host-b.png",
+   "role": "镜3首帧（挤干平铺晾）"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, high-angle close-up from the front. Two identical knitted sweaters in the same neutral oatmeal colour lie side by side on an old balcony drying rack, both filling the frame. The LEFT sweater is still on a wooden hanger: its shoulders are bulged up with hanger bumps and its hem is visibly stretched longer and skewed; the RIGHT sweater has been dried flat: smooth, even silhouette, straight hem. Natural diffused window light from the left, soft shadows highlighting the shape difference, old white-tiled balcony, drying rack, realistic knit texture. Photorealistic, no text, no watermark, no subtitles, no brand logo.",
+    "neg": "cartoon, illustration, human, hand, face, person, brand logo, readable digits, printed labels, price tag, two different colours, patterns, folded stack, text, watermark, letters, subtitles, dark, blue cast, glamour",
+    "scene_note": "实景=老式阳台/洗衣区；compose.scene 仅占位，首帧以 stills/s01 为准"
+   },
+   "native": true,
+   "line": "这件挂衣架晾的，肩部鼓包了，下摆被拉长。",
+   "dur": 5.0,
+   "action": "Static shot of two identical sweaters side by side, left on hanger deformed, right laid flat neat.",
+   "camera": "Slightly high angle close-up, direct front view, filling frame with both sweaters.",
+   "h3_prompt": "FIRST FRAME: Vertical 9:16 framing, a tightly composed close-up shot of two identical sweaters displayed side by side, both occupying the full width of the frame and taking up more than half the vertical height, creating a direct visual comparison. The left sweater is suspended on a plain plastic hanger, its shoulder area clearly distorted with visible bulges protruding outward, and the hem hangs significantly lower than the right sweater, appearing stretched, uneven, and slightly wavy. The right sweater is laid flat on a clean, smooth surface, its outline perfectly symmetrical, with no shoulder bumps and a straight, even hemline that lies flat without any ripples. Both sweaters share the same neutral tone, so the eye focuses entirely on the shape differences: the left one is deformed and elongated, the right one is neat and regular. The background is softly blurred, showing only vague hints of an old-style balcony wall, a corner of a washing machine, and a laundry basket, all out of focus to keep attention on the sweaters. Natural daylight streams in from the left side, creating gentle, soft shadows that emphasize the fabric wrinkles on the left shoulder bulge and the flat, smooth texture of the right sweater. The knit pattern is visible in both, but the color is muted and consistent, avoiding any distraction from the shape contrast. The overall composition is balanced, with equal horizontal space for each sweater, and the vertical framing leaves a slight margin at top and bottom, but the sweaters dominate the frame. ACTION: There is no human action in this shot; the two sweaters remain perfectly still, allowing direct visual comparison. The camera holds steady, with no movement, so the viewer can immediately register the contrast between the stretched hem on the left and the tidy hem on the right. Camera: A slightly elevated front close-up, lens focused at mid-chest level of the sweaters, with a very subtle top-down angle to reveal the length difference in the hems. Depth of field is shallow, keeping the sweaters razor-sharp while the background blurs softly. Lighting: Soft, diffused window light from the left, overcast daylight feel, no harsh highlights or deep shadows, illuminating the shoulder bulges and hem elongation clearly. Spoken line: <d>[Chinese] 这件挂衣架晾的，</d><d>[Chinese] 肩部鼓包了，下摆被拉长。</d> The voice is a calm, plain female voice, slightly puzzled and observational, as if stating what she sees in front of her.",
+   "seed": 86120590
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium close-up from chest up. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair tied back in a low bun, wearing a plain faded grey cotton T-shirt without apron, standing on an old white-tiled balcony in soft daylight; with her right hand she holds up a wooden hanger with a stretched oatmeal knitted sweater whose shoulders bulge and hem hangs long, and her left hand holds up the same sweater dried flat, neat and even. Her face is in the upper third, frowning slightly, eyes on the stretched hem. Old balcony, drying rack, plants, natural side light. Photorealistic, no text, no watermark, no subtitles, no brand logo.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, apron, brand logo, readable digits, printed labels, deformed hands, extra fingers, blood, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast",
+    "scene_note": "实景=老式阳台/洗衣区；compose.scene 仅占位，首帧以 stills/s02 为准"
+   },
+   "native": true,
+   "line": "湿毛衣一挂着晾，肩部鼓包、下摆就被拉长。",
+   "dur": 5.0,
+   "action": "She lifts the hanger with the stretched sweater, holding it at eye level, comparing to the flat sweater on the drying rack, then slightly shakes her head.",
+   "camera": "Medium close-up, slightly low angle, frontal, with both sweaters visible in frame.",
+   "h3_prompt": "FIRST FRAME: Vertical 9:16 medium shot of a woman standing on a realistic old-style balcony, wearing simple, plain home clothes with no distinctive color or pattern, her hair pulled back casually. She is holding a hanger with a wet-looking sweater, lifting it up with her right hand to chest height. The sweater on the hanger is visibly stretched, with shoulder bulges protruding and a long, drooping hem that hangs below the other sweater. Next to her, on a folding drying rack, lies an identical sweater laid flat and smooth, its shape perfect and symmetrical. In the background, the balcony railing, a few clothespins, and a small plastic stool are visible, suggesting a domestic laundry area. The woman's face shows a slight frown, her gaze directed at the stretched hem of the hanging sweater, then shifting to the flat sweater for comparison. Her expression is thoughtful, as if realizing the cause. The natural daylight from the left side illuminates her face softly, highlighting her plain features and the texture of the sweaters. ACTION: She raises the hanger higher, turning it slightly to show the deformed shoulder to the camera, then lowers it and points with her left hand to the flat sweater on the rack. Her head tilts slightly, and she shakes her head gently, as if confirming a suspicion. She then brings the hanging sweater closer to the flat one, aligning their hems to emphasize the length difference. Camera: Medium close-up, slightly low angle, positioned in front of her, with both sweaters in the frame—hanging sweater on the left, flat sweater on the right. The focus shifts from the hanging sweater to her face, then back to the sweaters, creating a dynamic but simple visual flow. Lighting: Natural daylight from a window on the left, soft and even, illuminating the texture of the wet knit and casting gentle shadows that accentuate the shoulder bulges. The background is slightly underexposed to keep focus on the subject and sweaters. Spoken line: <d>[Chinese] 湿毛衣一挂着晾，</d><d>[Chinese] 肩部鼓包、下摆就被拉长。</d> The voice is a plain female voice, explanatory and slightly regretful, as if sharing a discovered truth.",
+   "seed": 86120600
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prompt": "Vertical 9:16 photorealistic film still, medium shot from head to waist. The same ordinary Chinese woman in her thirties, no makeup, natural skin texture, hair in a low bun, wearing a plain faded grey cotton T-shirt without apron, standing at an old white-tiled balcony, leaning over a metal mesh drying rack; both hands press a damp oatmeal knitted sweater flat and smooth on the rack, the hem and shoulders laid straight. A second flat-dried sweater already lies beside it. She looks down at the sweater with a calm, matter-of-fact face. Soft daylight, shade, no direct sun. Photorealistic, no text, no watermark, no subtitles, no brand logo.",
+    "neg": "glamour, makeup, perfect skin, beauty filter, fashion model, young girl, different person, extra people, apron, brand logo, readable digits, printed labels, hanger, deformed hands, extra fingers, blood, text, watermark, letters, subtitles, cartoon, illustration, dark, blue cast",
+    "scene_note": "实景=老式阳台/洗衣区；compose.scene 仅占位，首帧以 stills/s03 为准"
+   },
+   "native": true,
+   "line": "挤干平铺晾。转给那个洗完毛衣就挂衣架的",
+   "dur": 5.0,
+   "action": "She folds the sweater once and lays it flat on the drying rack, smoothing it out with both hands.",
+   "camera": "Close-up, top-down slightly angled, focusing on hands and drying rack.",
+   "h3_prompt": "FIRST FRAME: Vertical 9:16 close-up shot of a woman's hands working over a plastic basin on a laundry area counter. Her hands are gently squeezing a wet sweater, twisting it lightly to remove excess water, then unfolding it and laying it flat on a white mesh drying rack placed nearby. The sweater is the same neutral tone as before. The background shows the edge of the balcony, a washing machine, and a clothesline, but all softly blurred. The woman's fingers press down on the sweater, smoothing out wrinkles, ensuring the shoulders lie flat and the hem is straight. She adjusts the sleeves so they lie symmetrically, and pats the neckline gently. Natural window light from the left creates soft highlights on the wet fabric and gentle shadows around the hands, emphasizing the careful handling of the sweater. ACTION: She squeezes the sweater once more, then carefully lifts it with both hands and places it flat on the drying rack, adjusting the sleeves and hem to lie perfectly straight. She pats the shoulders gently to remove any creases, then runs her palms over the entire surface to ensure it is smooth. She finally rests her hands on the edge of the rack, looking down at the neatly laid sweater with a satisfied nod. Camera: Top-down close-up, slightly angled to show the sweater lying flat on the rack, with the woman's hands in the frame. Focus is on the sweater and hands, background blurry. The shot slowly tilts up at the end to include her face and the surrounding laundry area, but remains close. Lighting: Soft, diffused daylight, even illumination, no harsh contrast, emphasizing the flatness and neatness of the laid sweater. Spoken line: <d>[Chinese] 挤干平铺晾。</d><d>[Chinese] 转给那个洗完毛衣就挂衣架的</d> The voice is a friendly, plain female voice, advising without being preachy, with a slight smile in the tone.",
+   "seed": 86120610
+  }
+ ]
+}

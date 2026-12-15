@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-15T02:25:06",
- "approved_total": 50,
- "buffer_items": 11,
+ "scanned_at": "2026-12-15T07:54:51",
+ "approved_total": 54,
+ "buffer_items": 14,
  "backup_items": 1,
  "items": [
   {
@@ -55,6 +55,16 @@
    ]
   },
   {
+   "slug": "20261216-c24-quilt",
+   "duration": 25.5,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T05:01:56",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261209-dance-rabbit-mei-v6b",
    "duration": 14.38,
    "signed_by": "Owner",
@@ -75,10 +85,30 @@
    ]
   },
   {
+   "slug": "20261214-c28-sweater",
+   "duration": 16.29,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T03:13:51",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261213-insight-egg",
    "duration": 15.46,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T01:50:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c23-sausage",
+   "duration": 25.5,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T05:01:56",
    "published": false,
    "final": [
     "final.mp4"

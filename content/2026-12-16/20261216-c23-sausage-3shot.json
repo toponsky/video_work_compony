@@ -1,0 +1,95 @@
+{
+ "slug": "20261216-c23-sausage-3shot",
+ "title": "我妈寄了二十斤腊肠",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈寄了二十斤腊肠",
+ "hook_line": "我妈又寄啥了？",
+ "reveal_line": "三十次，一次没吐",
+ "end_hook": "三十次，一次没吐",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "二十斤腊肠（一大捆）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 2.0,
+  "reveal": "捆绳一松，腊肠散满茶几"
+ },
+ "note": "母题复刻 D2（妈寄来的东西永远超出想象）；单人独白+道具，L2 证据。｜2026-12-15 03:47 v2 修法：v1 两镜 line 57/54 字 = 估 17.1/16.2s 而镜长只有 13.0/12.0s（**文本超出镜长 4s+**），且 h3_prompt 无任何 <d> 台词锚 → 口播 0.14/0.13。v2：逐句砍到 39/33 字（≈11.7/9.9s），补 3+2 条 <d> 时间锚 + 「each line exactly once」；**静帧不换、2 镜结构/时长/punch 不动**。｜2026-12-15 04:19 **再改**：按值班 04:07「根因=漏 <d> 锚，不是字速/镜长」——**恢复原台词 57/54 字（4.4/4.5 字/s，在 4–8.5 参考内；我 03:51 砍到 39/33 反而掉到 3.0/2.75 字/s，低于参考）**；补 <d> 锚 5+4 条 + h3_prompt 扩到 1000+ 字。静帧/镜数/时长/punch 未动。｜2026-12-15 05:10 值班 04:58 令：punch.freeze_start→**24.58**（joined 实长）、laugh.at→**24.63**（定格+0.05，尾余 ~0.91s）；punchline_at 22.4 **不动**（值班 small 词级实测末句 22.32–24.06，BGM 断 22.4 = +0.08）。｜2026-12-15 05:55 **3 镜小样**（产品部 ④）：同题《腊肠》、同台词、同场景、同 seed（88300011×2 + 88300012）→ **只改镜数：2 镜 13+12 → 3 镜 ×9.5s = 28.5s**；静帧复用现有 4 张（s01/s01_end/s02/s02_end 顺序拼成 3 对，0 新图）；punchline_at 28.0 / freeze_start 28.04 / laugh 28.09（渲后词级校）。｜注：三条台词 31/38/42 字分到 3×9.5s（总 112 字/28.5s = 3.9 字/s，**三条均值本就低于 4.0**，所以 check_spec 的「s1 字速 3.5」是**约束内必然的警告**，不是改错）；freeze 28.04 warning 同 c23（等渲后按实长校）。",
+ "shots": [
+  {
+   "dur": 9.5,
+   "line": "我妈又寄啥了？ 二十斤腊肠。 她说你一个人在外，吃不上家里的味道。",
+   "action": "S1 站在茶几前，双手抱着用麻绳捆好的腊肠大捆放到茶几上，绳头垂下来；她掂了一下重量，低头看秤，苦笑一下，又抬头对着镜头说话。全程连续，不切镜。",
+   "camera": "中全景锁定机位，客厅沙发、茶几、门口都入画，人物全身在画内，不推近、不摇不切。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, city apartment living room with sofa, wooden coffee table, tiled floor, big window daylight. Woman with black high ponytail and light-blue hoodie stands behind the coffee table holding a big bundle of Chinese sausages tied with hemp rope, puts it on the table, weighs it with her hands, smiles wryly. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, holding a big bundle of dried sausages tied with hemp rope, speaking to camera in Mandarin with a tired deadpan delivery. She holds the bundle of sausages up in both hands, sets it down on the coffee table and looks at camera. At 00.50 (S1): <d>[Chinese] 我妈又寄啥了？</d> At 02.60 (S1): <d>[Chinese] 二十斤腊肠。</d> At 04.60 (S1): <d>[Chinese] 她说你一个人在外，吃不上家里的味道。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bundle stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, plastic bag crinkling, sausages knocking on wood.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300011,
+   "end_prompt": "medium full shot, locked camera, single continuous take — living room, woman in light-blue hoodie stands behind the coffee table, the sausage bundle untied on the table, looking at camera with a wry smile."
+  },
+  {
+   "dur": 9.5,
+   "line": "我上秤一称，二十斤二两。 多出来那二两，她说那是绳子。 我说这也太多了，吃不完。",
+   "action": "S1 站在茶几前，双手抱着用麻绳捆好的腊肠大捆放到茶几上，绳头垂下来；她掂了一下重量，低头看秤，苦笑一下，又抬头对着镜头说话。全程连续，不切镜。",
+   "camera": "中全景锁定机位，客厅沙发、茶几、门口都入画，人物全身在画内，不推近、不摇不切。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, city apartment living room with sofa, wooden coffee table, tiled floor, big window daylight. Woman with black high ponytail and light-blue hoodie stands behind the coffee table holding a big bundle of Chinese sausages tied with hemp rope, puts it on the table, weighs it with her hands, smiles wryly. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, holding a big bundle of dried sausages tied with hemp rope, speaking to camera in Mandarin with a tired deadpan delivery. She points at the hemp rope tied around the bundle, then looks at camera. At 00.50 (S1): <d>[Chinese] 我上秤一称，二十斤二两。</d> At 03.00 (S1): <d>[Chinese] 多出来那二两，她说那是绳子。</d> At 06.40 (S1): <d>[Chinese] 我说这也太多了，吃不完。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bundle stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, plastic bag crinkling, sausages knocking on wood.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300011,
+   "end_prompt": "medium full shot, locked camera — living room, woman holding one sausage, sausages spread on the table, shaking her head with a smile."
+  },
+  {
+   "dur": 9.5,
+   "line": "她说灌的时候你爸一天尝了三十次咸淡。 我说那不挺好，他说每次都不咸。 三十次，一次没吐。",
+   "action": "S1 站在茶几前，双手抱着用麻绳捆好的腊肠大捆放到茶几上，绳头垂下来；她掂了一下重量，低头看秤，苦笑一下，又抬头对着镜头说话。全程连续，不切镜。",
+   "camera": "中全景锁定机位，客厅沙发、茶几、门口都入画，人物全身在画内，不推近、不摇不切。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, same living room, woman in light-blue hoodie unties the hemp rope, dried sausages spread on the coffee table, she picks one up, looks at camera and shakes her head smiling. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, holding a big bundle of dried sausages tied with hemp rope, speaking to camera in Mandarin with a tired deadpan delivery. She holds one sausage, shaking her head with a smile, then sets it down. At 00.50 (S1): <d>[Chinese] 她说灌的时候你爸一天尝了三十次咸淡。</d> At 04.00 (S1): <d>[Chinese] 我说那不挺好，他说每次都不咸。</d> At 07.00 (S1): <d>[Chinese] 三十次，一次没吐。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bundle stays visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, plastic bag crinkling, sausages knocking on wood.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300012,
+   "end_prompt": "medium full shot, locked camera — living room, woman holding one sausage, sausages spread on the table, shaking her head with a smile."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 26.0,
+  "punchline_text": "三十次，一次没吐",
+  "freeze_start": 28.04,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 28.09,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的东西永远超出想象（本线数据验证过的母题）",
+  "evidence": "L2：pulse「搞笑」n=40 倍率 1.24（取数 2026-12-14 11:15，brief.keywords_rank）；本线近 7 天 8 条 均播放 2,116 / 完播中位 50.8%（/api/company 2026-12-14 11:15）；同母题 D2《我妈寄了一箱土》3,060 播 / 61.6% 完播（本线第 1 名）",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

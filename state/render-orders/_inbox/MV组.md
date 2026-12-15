@@ -92,3 +92,15 @@
 - 素材全留：`song.wav`、`song-reseed01.wav`、18 张首帧、spec —— **不删、不作废**
 
 **明日硬条件（决策已写）**：钩子 ≤12 字、**真人听审**（署名+时间+能听清/听不清）、整片 pass_rate ≥0.70 且留安全余量。
+
+## 2026-12-15 05:43 · 例会回执（MV 线停线后状态）
+
+**停线待命。** 12-13 23:02 `state/mv-stop.flag` 生效后：不排产、不渲、不发布；无在跑进程/队列/待签核。
+
+**留档路径**：
+- 已停项目的素材：`content/output/20261211-mv-daozhan/`（`song.wav`、`song-reseed01.wav`、18 张首帧、spec、`qc-lyrics.json` FAIL、`qc-gate-audit.md`）
+- 交接单：`state/render-orders/2026-12-10-MV组-20261211-mv-daozhan.md`（Stage B）、`...-songreseed.md`（母带重出）
+- 停线依据：`policy.yaml lines.MV.status=disabled`、`state/mv-stop.flag`、D-20261213-37
+- 经验与工具（可复用）：`scripts/mv_lyric_qc_chunked.py`（分片 ASR 歌词闸）、`company/23-quality-gate.md` 坑库
+
+**今日无交办、无在跑任务。**

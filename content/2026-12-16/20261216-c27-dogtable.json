@@ -5,8 +5,8 @@
  "badge": "搞笑",
  "hook": "我妈寄了一只狗",
  "hook_line": "我妈给我寄了啥？",
- "reveal_line": "狗认生，得先喂熟，让它先吃",
- "end_hook": "它年纪比你大。",
+ "reveal_line": "它年纪比你大",
+ "end_hook": "它年纪比你大",
  "last_shot_type": "揭底",
  "cta_line": "",
  "props": {
@@ -19,7 +19,7 @@
   "prop_visible_at_s": 3.0,
   "reveal": "狗跃上茶几，比人先到饭点"
  },
- "note": "母题复刻 D2 + 宠物地位母题（c10/c11）；单人独白，L2 证据。",
+ "note": "母题复刻 D2 + 宠物地位母题（c10/c11）；单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。",
  "shots": [
   {
    "dur": 13.0,
@@ -32,7 +32,7 @@
     "prop": "",
     "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie carries a medium brown dog in from the door, the dog squirms, jumps down and runs to the coffee table; she reaches to stop it. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, carrying a brown dog in and the dog jumping to the coffee table. She speaks to camera in Mandarin with a tired, deadpan delivery. The dog jumps up onto the coffee table, she reaches for it. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, speaking to camera in Mandarin with a tired deadpan delivery. She stands behind the coffee table where a small brown dog sits on a chair, holding a phone and looking at the dog. At 00.50 (S1): <d>[Chinese] 我妈给我寄了啥？</d> At 03.25 (S1): <d>[Chinese] 我妈说给我寄了个伴儿。</d> At 06.00 (S1): <d>[Chinese] 我以为是啥，快递点打电话：姐，你这儿有只狗。</d> At 08.75 (S1): <d>[Chinese] 我抱回家，一进门它直奔饭桌。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, cardboard and plastic moving, a faint fridge hum.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300051,
    "end_prompt": "medium full shot, locked camera — living room, brown dog standing on the coffee table, woman leaning in trying to lift it down."
@@ -48,7 +48,7 @@
     "prop": "",
     "prompt": "Same living room, woman holds a phone to her ear with one hand, the other hand on the dog on the coffee table; at the last line she freezes and slowly camera. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, holding a phone to her ear while keeping the dog on the table. She speaks to camera in Mandarin with a tired, deadpan delivery. She freezes and slowly turns to the camera. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, speaking to camera in Mandarin with a tired deadpan delivery. She points at the dog and then at the dining table, talking to camera, the dog sitting still beside her. At 00.50 (S1): <d>[Chinese] 我打电话问我妈，这狗怎么比我上桌还快。</d> At 03.00 (S1): <d>[Chinese] 她说狗认生，得先喂熟，让它先吃。</d> At 05.50 (S1): <d>[Chinese] 我说那我呢。</d> At 08.00 (S1): <d>[Chinese] 她说你后吃，它年纪比你大。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, cardboard and plastic moving, a faint fridge hum.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300052,
    "end_prompt": "medium full shot, locked camera — living room, woman on phone, dog on the coffee table, she slowly turns toward camera with a stunned look."
@@ -59,10 +59,10 @@
   "bgm_stop": true,
   "punchline_at": 22.3,
   "punchline_text": "它年纪比你大",
-  "freeze_start": 25.0,
+  "freeze_start": 24.58,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 25.05,
+   "at": 24.63,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,

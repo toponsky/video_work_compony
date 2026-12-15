@@ -5,8 +5,8 @@
  "badge": "搞笑",
  "hook": "我妈寄了十斤橘子",
  "hook_line": "家里的橘子熟了？",
- "reveal_line": "她说怕你嫌土，就说家里的",
- "end_hook": "橘子皮都擦过了。",
+ "reveal_line": "橘子皮都擦过了",
+ "end_hook": "橘子皮都擦过了",
  "last_shot_type": "揭底",
  "cta_line": "",
  "props": {
@@ -19,7 +19,7 @@
   "prop_visible_at_s": 2.0,
   "reveal": "倒出橘子，袋底还有一张手写纸条"
  },
- "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。",
+ "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。",
  "shots": [
   {
    "dur": 13.0,
@@ -32,7 +32,7 @@
     "prop": "",
     "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie puts a full plastic bag of oranges on the coffee table, pours them out, oranges roll across the table; she picks one up and smiles at camera. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, pouring a bag of oranges onto the coffee table. She speaks to camera in Mandarin with a tired, deadpan delivery. Oranges roll across the table, she picks one up. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, speaking to camera in Mandarin with a tired deadpan delivery. She holds a cardboard box of oranges on the coffee table, lifts a big bag of oranges out of the box and sets it down, rubbing one orange with her sleeve. At 00.50 (S1): <d>[Chinese] 家里的橘子熟了？</d> At 02.70 (S1): <d>[Chinese] 我妈说家里的橘子熟了，给我寄了十斤。</d> At 04.90 (S1): <d>[Chinese] 我说太好了，今年能吃到自家的。</d> At 07.10 (S1): <d>[Chinese] 她说可不是。</d> At 09.30 (S1): <d>[Chinese] 取出来，一个个擦干净了才装箱。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, cardboard and plastic moving, a faint fridge hum.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300031,
    "end_prompt": "medium full shot, locked camera — living room, oranges spread over the coffee table, woman holding one orange, smiling."
@@ -48,7 +48,7 @@
     "prop": "",
     "prompt": "Same living room, woman takes a folded handwritten note from the bottom of the bag, unfolds it, reads, looks at camera with wet eyes, smiles and puts the note on the table. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: grey sofa, wooden coffee table, tiled floor, big window with daylight, cardboard parcels by the door. S1 is a 28-year-old woman with a black high ponytail and a light-blue hoodie, at the coffee table, taking a folded note from the bag and unfolding it. She speaks to camera in Mandarin with a tired, deadpan delivery. She reads the note, looks up at camera, smiles. No other person in frame; no text on screen; no insert shots.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, speaking to camera in Mandarin with a tired deadpan delivery. She turns the bag over, finds a folded note at the bottom, unfolds it and reads it, then looks at camera. At 00.50 (S1): <d>[Chinese] 袋底有张纸条，我妈的字。</d> At 03.00 (S1): <d>[Chinese] 她说今年咱家那棵树没结，这是村口买的。</d> At 05.50 (S1): <d>[Chinese] 她说怕你嫌土，就说家里的。</d> At 08.00 (S1): <d>[Chinese] 橘子皮都擦过了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, cardboard and plastic moving, a faint fridge hum.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300032,
    "end_prompt": "medium full shot, locked camera — living room, woman holding a small handwritten note, smiling at camera, oranges on the table."
@@ -58,11 +58,11 @@
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
   "punchline_at": 22.2,
-  "punchline_text": "她说怕你嫌土，就说家里的",
-  "freeze_start": 25.0,
+  "punchline_text": "橘子皮都擦过了",
+  "freeze_start": 24.58,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 25.05,
+   "at": 24.63,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,
