@@ -59,7 +59,18 @@ def alert(key, title, body, quiet, ttl=None):
             json.dump(d, open(DEDUP, "w", encoding="utf-8"))
         except Exception:
             pass
-        say(f"ALERT_SEND_FAIL {key}: {title}（{type(e).__name__}: {str(e)[:80]}）", quiet)
+        try:
+            _pq = os.path.join(STATE, "alerts-pending.json")
+            try:
+                _pl = json.load(open(_pq, encoding="utf-8"))
+            except Exception:
+                _pl = []
+            _pl.append({"key": key, "title": title, "body": body, "tries": 1,
+                        "at": now().isoformat(timespec="seconds")})
+            json.dump(_pl, open(_pq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+        say(f"ALERT_SEND_FAIL {key}: {title}（{type(e).__name__}: {str(e)[:80]}）→ 入 pending", quiet)
 
 # ── 2026-12-15 09:10 误报修复（D-20261215-10）────────────────────────────
 # 旧版 check_gpu 与 check_gpu_window 用了两套 pgrep：后者只认 tela_shot|tela_run|strict_qc，
@@ -481,6 +492,34 @@ def check_login(quiet):
     if real_bad:
         alert("login-fail", f"平台登录失效：{','.join(real_bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
+def retry_pending_alerts(quiet):
+    """2026-12-15：发送失败的告警入 state/alerts-pending.json，下一轮心跳重试（最多 3 次）。"""
+    _pq = os.path.join(STATE, "alerts-pending.json")
+    if not os.path.exists(_pq):
+        return
+    try:
+        pl = json.load(open(_pq, encoding="utf-8"))
+    except Exception:
+        return
+    keep = []
+    for it in pl:
+        try:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                            "--level", "urgent", "--title", it.get("title", ""), "--body", it.get("body", "")],
+                           capture_output=True, text=True, timeout=45)
+            say(f"ALERT_RETRY_OK {it.get('key')}", quiet)
+        except Exception:
+            it["tries"] = int(it.get("tries") or 1) + 1
+            if it["tries"] <= 3:
+                keep.append(it)
+            else:
+                say(f"ALERT_RETRY_DROP {it.get('key')}（3 次失败）", quiet)
+    try:
+        json.dump(keep, open(_pq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
 def check_backlog_stock(quiet):
     """2026-12-15 CFO 令（D-20261214-42）：backlog 可上卡库存——22:30 建队列时播报；<3 条飞书告警。"""
     if not (22 <= datetime.datetime.now().hour <= 23):
@@ -640,6 +679,7 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     try:
+        retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
         check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
