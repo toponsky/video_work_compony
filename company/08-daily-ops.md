@@ -57,6 +57,8 @@ python3 scripts/publish_douyin.py "<mp4 绝对路径>" "<标题>" "<描述 #话�
 
 - 抖音：`creator.douyin.com/creator-micro/content/upload`
 - 小红书：`creator.rednote.com/publish/publish`（上传 → 填标题正文 → 坐标点击「发布」）
+  - **标题上限 20**（中文/全角 1、英文/数字/空格 0.5、emoji 每码元 1，向上取整；20/20 可发，21/20 起计数变红）。超限点「发布」只弹 toast「标题最多输入20字哦~」**不提交** → 旧版误报 `PUBLISH_CLICK_FAILED`（2026-12-15 用气新闻，D-20261215-09）。
+  - `scripts/publish_platform.py xhs` 已自动适配（`scripts/xhs_title.py`：去空格/千分位 → 丢尾句 → 截断），原题/适配题记 `xhs-flow/state/xhs-title-adapt.log`，结果带 `XHS_TITLE_FIT`；发布器另有 `TITLE_TOO_LONG` 前置拦截与 toast 抓取。队列标题可写长题，xhs 自动缩短；关键标题建议直接 ≤20。
 - 视频号：**已打通**（ego lite，公司自持发布器 `scripts/vendor/sph_publish.js`；见 D-20261125-16）
   - `python3 scripts/publish_platform.py sph --file a.mp4 --title "..." --desc "..."`，`--dry` 只跑到「发表」按钮可用为止
   - 注意：封面生成完成前「发表」是 disabled；按钮常在视口外，必须先滚动再点
@@ -163,6 +165,7 @@ python3 scripts/daily_publish.py --slot N
 - **时长：10–15 秒**（台词 5 句以内，每句不超过 14 字）
 - **描述：60 字以上，话题 5–6 个**
 - **标题：前 16 字写在人设卡上，钩子句短而具体**
+- **小红书标题 ≤20 字**（2026-12-15 实测口径，详见 §2「小红书」条）：中文 1 / ASCII 0.5 / emoji 每码元 1（通常按 2 计），向上取整；超限不提交。三平台同题时 `publish_platform.py xhs` 自动适配并留痕，不用手改队列标题。
 - pulse 每天读一次作为参考，但**不为单日波动改方向**；连续 3 天同向才调整
 
 ## 12. 两条产线

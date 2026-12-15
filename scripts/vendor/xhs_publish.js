@@ -14,6 +14,14 @@ await fs.mkdir(SHOTS, { recursive: true });
 
 const out = { ok: false, stage: "init", at: new Date().toISOString() };
 const t0 = Date.now();
+// 2026-12-15 实测：小红书标题按 UTF-16 码元计 0.5（ASCII）/1（中文·全角·emoji 每码元），向上取整；
+// 上限 20（20/20 灰、21/20 红）。超限点「发布」只弹「标题最多输入20字哦~」不提交。
+const TITLE_LIMIT = 20;
+const titleUnits = (s) => {
+  let n = 0;
+  for (let i = 0; i < String(s || "").length; i++) n += String(s).charCodeAt(i) < 128 ? 0.5 : 1;
+  return Math.ceil(n);
+};
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0)}s]`, ...a);
 const finish = (patch = {}) => {
   Object.assign(out, patch, { elapsed_sec: Math.round((Date.now() - t0) / 1000) });
@@ -104,6 +112,17 @@ try {
   out.stage = "fill";
   const titleSel = 'input[placeholder*="标题"]';
   const editorSel = "div.tiptap.ProseMirror";
+  // 标题超上限时发布页会静默拒绝（只弹 toast）→ 先判并给可读错误，不再误报 PUBLISH_CLICK_FAILED
+  const titleCount = titleUnits(job.title);
+  out.title_units = titleCount;
+  if (titleCount > TITLE_LIMIT) {
+    out.error = "TITLE_TOO_LONG";
+    out.title = job.title;
+    out.title_limit = TITLE_LIMIT;
+    out.hint = `小红书标题上限 ${TITLE_LIMIT}（中文/全角 1、英文/数字/空格 0.5、emoji 每码元 1，向上取整），当前 ${titleCount}；请改用 ≤${TITLE_LIMIT} 的标题（publish_platform.py 会自动适配）。`;
+    log("TITLE_TOO_LONG", titleCount + "/" + TITLE_LIMIT, job.title);
+    await shot(page, "title-too-long"); finish(); return;
+  }
   for (let attempt = 0; attempt < 2; attempt++) {
     await page.fill(titleSel, job.title);
     await page.fill(editorSel, job.body);
@@ -147,6 +166,19 @@ try {
   });
   if (!geo) { out.error = "NO_BUTTON"; finish(); return; }
 
+  // 2026-12-15：点击后读取表单校验 toast（如「标题最多输入20字哦~」），
+  // 不再把「静默拒绝」误报成 PUBLISH_CLICK_FAILED（旧版盲等 15s ×3，日志里只有 click 坐标）。
+  const feedback = new Set();
+  const readFeedback = () => page.evaluate(() => {
+    const sel = '[class*="toast"],[class*="Toast"],[class*="message"],[class*="Message"],[class*="error"],[class*="Error"],[role="alert"],[class*="tip"],[class*="Tip"],[class*="notice"],[class*="Notice"]';
+    const cand = [...document.querySelectorAll(sel)].filter((e) => e.offsetParent !== null)
+      .map((e) => (e.innerText || "").trim()).filter(Boolean);
+    const lines = (document.body.innerText || "").split("\n").map((s) => s.trim()).filter(Boolean)
+      .filter((l) => /标题|最多|超过|超出|上限|不能|不可|限制|失败|错误|违规|敏感|请填写|请输入/.test(l));
+    return [...new Set([...cand, ...lines])].slice(0, 8);
+  }).catch(() => []);
+  let titleRejected = false;
+
   let clicked = false;
   for (const ratio of [0.59, 0.57, 0.61]) {
     const x = geo.x + geo.w * ratio;
@@ -165,9 +197,20 @@ try {
         log("left publish page unexpectedly:", url);
         out.error = "CLICK_MISSED"; await shot(page, "click-missed"); finish(); return;
       }
+      for (const t of await readFeedback()) feedback.add(t);
+      if ([...feedback].some((t) => /标题最多输入|最多输入\s*20\s*字/.test(t))) { titleRejected = true; break; }
     }
-    if (clicked) break;
+    if (clicked || titleRejected) break;
   }
+  if (!clicked && titleRejected) {
+    out.error = "TITLE_TOO_LONG";
+    out.title = job.title; out.title_units = titleCount; out.title_limit = TITLE_LIMIT;
+    out.feedback = [...feedback];
+    out.hint = `发布页以标题超限拒绝（${titleCount}/${TITLE_LIMIT}）；请用 ≤${TITLE_LIMIT} 的标题重发（publish_platform.py 会自动适配）。`;
+    log("TITLE_TOO_LONG (rejected at submit)", titleCount + "/" + TITLE_LIMIT, JSON.stringify(out.feedback));
+    await shot(page, "title-too-long"); finish(); return;
+  }
+  if (!clicked && feedback.size) { out.feedback = [...feedback]; log("feedback", JSON.stringify(out.feedback)); }
   if (!clicked) {
     // 兜底：用无障碍树里的「发布」按钮 ref
     try {
@@ -181,7 +224,12 @@ try {
       if (ref) { await page.click("@" + ref); clicked = true; log("fallback ref click", ref); }
     } catch (e) { log("ref fallback failed", e.message.slice(0, 80)); }
   }
-  if (!clicked) { out.error = "PUBLISH_CLICK_FAILED"; await shot(page, "no-click"); finish(); return; }
+  if (!clicked) {
+    out.error = "PUBLISH_CLICK_FAILED";
+    out.title = job.title; out.title_units = titleCount; out.title_limit = TITLE_LIMIT;
+    if (feedback.size) out.feedback = [...feedback];
+    await shot(page, "no-click"); finish(); return;
+  }
 
   out.stage = "confirm";
   let confirmed = false;

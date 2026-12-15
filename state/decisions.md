@@ -4295,3 +4295,13 @@ python3 scripts/publish_all.py --slot N
   4. 若脚本只能 2 篇/天 → 如实报 40-50%，不许凑
 - 其余 08:10 例会项：$0.50 已追认（D-31）；缺账根因已修；send-fail.log 采纳；$0.8889 多记交会计/IT
 - **跨线资产 host-a.png**：不批「用别线资产过 G0 闸」这种走法；若同一主播 → 建 canonical 共享资产（记来源/替换关系），并让 G0 校验 spec 资产与实际一致；08:30 前未解 → 走 B
+
+## D-20261215-09 · 小红书标题 20 字上限致 xhs 发布失败：自动适配 + 前置拦截（2026-12-15 用气新闻）
+- 时间：2026-12-15 08:45（脚本生成）
+- **触发**：08:33:00 urgent《xhs 发布失败（三平台齐发）》`20261215-news-gas` `PUBLISH_CLICK_FAILED`（告警写「已降级发 dy+xhs」与事实不符，daily_publish 文案已另修）。
+- **根因（实测）**：原标题「你家一年烧多少气？中位数 7,438 度，十年最低」= **22/20**（小红书计数：中文/全角 1、ASCII 0.5、emoji 每码元 1、向上取整；上限 20 含）。超限时点「发布」只弹 toast「标题最多输入20字哦~」不提交；旧发布器盲等 15s×3 后误报 `PUBLISH_CLICK_FAILED`，期间又用原题重试 1 次（08:37:15 失败）。
+- **已闭环**：8ae86b4b 08:37:35 换「你家一年烧多少气？中位数7,438度」（16/20）→ 08:37:58 success；note-manager 实查仅 1 条（审核中），08:31/08:36 失败点击无笔记 → **无重复**；未重发/未删。
+- **修复**：① 新增 `scripts/xhs_title.py`（计数 + 自动适配：去空格/千分位 → 丢尾句 → 截断不拆数字；内置自测 ALL PASS）；② `scripts/publish_platform.py xhs` 自动适配 + `XHS_TITLE_FIT` + `xhs-flow/state/xhs-title-adapt.log` 留痕，ledger/中台用适配题；③ `scripts/vendor/xhs_publish.js` 前置 `TITLE_TOO_LONG` + 点击后抓 toast（识别「标题最多输入…」→ `TITLE_TOO_LONG`）+ 失败结果带 `feedback`；④ `company/08-daily-ops.md` §2/§11 写明口径。
+- **验证（不发布新笔记）**：dry-run 长题 → `XHS_TITLE_FIT 22/20 -> 20/20`、ready 16s、`title_units:20`、未提交；直接喂长题给 JS → `TITLE_TOO_LONG` 14s、无点击；`py_compile`/`node --check` 通过；08:40 manager 1 条无重复。详见 `state/audit/2026-12-15-xhs-title-limit.md`。
+- **边界/未做**：未改队列结构（未加 `xhs_title` 字段，自动适配已覆盖）；视频号 300342 仍待扫码（另线）；新笔记审核中。
+- **顺带修**：`scripts/decision_id.sh` 在当日最大号为 08/09 时被 bash 当八进制（`08: value too great`）→ 误出 `D-20261215-00`；改 `10#${LAST:-0}`，本条编号由 00 更正为 **09**。

@@ -5,7 +5,10 @@
   python3 scripts/publish_platform.py dy  --file a.mp4 --title "标题" --desc "描述"
   python3 scripts/publish_platform.py yt  --file a.mp4 --title "标题" --desc "描述"
 """
-import argparse, json, os, subprocess, sys
+import argparse, datetime, json, os, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # 允许被 import / 从任意 cwd 调
+from xhs_title import fit_title, units as xhs_units
 
 FLOW = "/Users/yimingliu/Documents/deepseek-harness/default-workspace/xhs-flow"
 EGO = "/Users/yimingliu/.local/bin/ego-browser"
@@ -37,6 +40,21 @@ def main():
         job["short"] = (a.short or a.title)[:16]
         if a.profile: job["profile"] = a.profile
     if a.platform == "xhs":
+        # 2026-12-15：小红书标题上限 20（中文 1 / ASCII 0.5 / emoji 2，向上取整；实测口径见 xhs_title.py）。
+        # 超限时发布页只弹「标题最多输入20字哦~」不提交，旧脚本误报 PUBLISH_CLICK_FAILED。
+        # 这里统一自动适配（零信息损失优先：去空格/千分位 → 丢尾句 → 截断），原题与适配题留痕。
+        _orig = a.title
+        _fit = fit_title(a.title)
+        if _fit != _orig.strip():
+            print(f"XHS_TITLE_FIT {xhs_units(_orig)}/20 -> {xhs_units(_fit)}/20：{_orig!r} -> {_fit!r}", flush=True)
+            try:
+                os.makedirs(os.path.join(FLOW, "state"), exist_ok=True)
+                with open(os.path.join(FLOW, "state", "xhs-title-adapt.log"), "a", encoding="utf-8") as _f:
+                    _f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')}\t"
+                             f"{xhs_units(_orig)}->{xhs_units(_fit)}\t{_orig}\t{_fit}\n")
+            except Exception as _e:
+                print(f"XHS_TITLE_ADAPT_LOG_WARN {str(_e)[:80]}", flush=True)
+            a.title = _fit
         job = {"file": os.path.abspath(a.file), "title": a.title, "body": a.desc,
                "timeout_min": a.timeout, "dry_run": bool(a.dry)}
     os.makedirs(os.path.join(FLOW, "state"), exist_ok=True)
