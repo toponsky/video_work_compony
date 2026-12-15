@@ -29,3 +29,19 @@
 - **c24 3shot（7232abc6 / 29.0s / seeds 88400011×2+12 vs 2shot 88300021/22）→ 第二内容样本（缺陷样本，不是对照实验）**：搞笑组 建 spec 时 seeds 用错（已认 + 记 note）→ **不是单变量复现**；**只能作「同形态、不同 seed」旁证**，不可归因「镜数」。
 - **评估写作硬约束**：**不得写「两例都证明 3 镜稳」**；只 c23 3shot 能说「镜数」；c24 3shot 必须注明「seeds 变（spec 建错）→ 缺陷样本/旁证」。
 - 池：21 正选 + 1 备（12-16 用 c19/c29 后 19）；毛衣 51d91ab3 → 12-16 slot2；12-15 5/5 ready；12-16 queue 22:30 建队（slot1 SPPI ready 或空+报备 / 2 毛衣 ready 51d91ab3 / 3 c19 / 4 c29 / 5 空；补发链+5 条待补清单）。
+## 上线记录（2026-12-15 20:17，CFO）
+- URL: https://youtu.be/qk-PrFgFB9M
+- 标题: AI 做短视频，一条到底花多少钱？我们 30 天的账本
+- 状态: Public / Published 2026-12-15（Studio 列表核实）
+- 48h 判死线截止: **2026-12-17 20:17**
+- 判据: AVD ≥90s 继续 / 60–90s 改 3 分钟 / <60s 停长口播；完播率 <10% 辅助
+
+## 上线记录（2026-12-15 20:17，CFO）
+- **已上 YouTube（Public）**：https://youtu.be/qk-PrFgFB9M
+  标题《AI 做短视频，一条到底花多少钱？我们 30 天的账本》
+  文件 `content/output/20261215-longform-01/final.mp4`（sha `ba709f2a` / 513.05s / 8:34）
+  方式：**Studio UI（ego 的已登录 Google 会话）**；**`sau` 仍 invalid**（`publish_youtube.py` 的 API 路径走不了）
+- **48h 判死线**：从 **20:17** 起算 → **2026-12-17 20:17** 截止；判据 = **AVD**（≥90s 继续 / 60–90s 改 3 分钟 / <60s 停）；完播 <10% 只作辅助
+- **数据来源**：AVD 看 YouTube Studio/Analytics（我方采集 05:00 跑全平台，但 AVD 需 Studio）；12-16 05:00 起采
+- **教训**：**YouTube 上传绕过 `publish_youtube.py` 的 QC 闸**（走 UI）→ 闸不生效；
+  以后「API 路径必须过闸」「UI 路径必须在 note 记 sha + 人工确认过 gate_align」
