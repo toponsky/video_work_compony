@@ -64,14 +64,46 @@ GPU_PROC_PAT = ("tela_shot|tela_run|tela_assemble|h3_|"
 
 
 def _gpu_busy():
-    """本机 GPU 忙判据：渲染进程或活 gpu.lock。返回 (busy: bool, 证据: str)。"""
+    """本机 GPU 忙判据：渲染进程或活 gpu.lock。返回 (busy: bool, 证据: str)。
+
+    2026-12-15 15:45 主管：旧版 `pgrep -fl <pattern>` 会把**命令行里提到 h3_/tela_ 的
+    bash -c / grep / pgrep 包装进程**也算忙（实测 13:45=9 个、14:32=5 个「假忙」，
+    遮住 47 分钟空转告警）。改为 ps 逐行判：**排除 shell/grep 包装 + 排除本心跳**；
+    证据带 pid:cmd 便于复核。
+    """
+    pat = re.compile(GPU_PROC_PAT)
+    skip_exe = {"bash", "sh", "zsh", "grep", "rg", "pgrep", "awk", "sed", "tail", "head"}
+    procs = []
     try:
-        r = subprocess.run(["pgrep", "-fl", GPU_PROC_PAT], capture_output=True, text=True)
-        procs = [l for l in (r.stdout or "").splitlines() if l.strip()]
+        out = subprocess.run(["ps", "-axo", "pid=,command="], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            parts = line.strip().split(None, 1)
+            if len(parts) < 2:
+                continue
+            pid, cmd = parts
+            exe = os.path.basename(cmd.split()[0])
+            if exe in skip_exe or exe in ("-bash", "-zsh"):
+                continue
+            # 2026-12-15：**只认"可执行/脚本名"**，不认"参数里提到 h3_" ——
+            # 实测 deepseek-pro 的 pro.py 在 prompt 里写 h3_ 也被算忙（假忙 47min 的真凶之一）
+            toks = cmd.split()
+            names = []
+            for t in toks[:4]:
+                b = os.path.basename(t)
+                if b.endswith(".py"):
+                    names.append(b)
+            names.append(exe)
+            hit = next((n for n in names if pat.search(n)), "")
+            if not hit:
+                continue
+            if any(n in ("heartbeat.py", "gpu_gate.py", "alert.py") for n in names):
+                continue
+            procs.append((pid, cmd[:120], hit))
     except Exception:
         procs = []
     if procs:
-        return True, f"{len(procs)} 个进程"
+        ev = f"{len(procs)} 个:" + " | ".join(f"{p}:{n}" for p, _c, n in procs[:3])
+        return True, ev
     try:
         import gpu_gate  # 同目录；持锁且 pid 存活、未过期
         st = gpu_gate.status()
@@ -79,15 +111,12 @@ def _gpu_busy():
             return True, f"gpu.lock {st.get('engine')} pid={st.get('pid')}"
     except Exception:
         pass
-    # 2026-12-15：ComfyUI 队列兜底（本机 pgrep 看不到远端/容器内的驱动进程）
+    # 2026-12-15：ComfyUI 队列兜底（本机 ps 看不到远端/容器内的驱动进程）
     try:
         import gpu_gate
         cq = gpu_gate.comfy_queue() if hasattr(gpu_gate, "comfy_queue") else None
         if cq:
-            if isinstance(cq, dict):
-                run = cq.get("queue_running") or cq.get("run") or []
-            else:
-                run = cq[0] if isinstance(cq, (list, tuple)) else []
+            run = (cq.get("queue_running") or cq.get("run") or []) if isinstance(cq, dict) else (cq[0] if isinstance(cq, (list, tuple)) else [])
             if run:
                 return True, f"ComfyUI queue run={len(run)}"
     except Exception:
