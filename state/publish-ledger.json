@@ -407,6 +407,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-14T18:04:03"
+  },
+  "20261215-news-gas|2026-12-15|douyin": {
+   "slug": "20261215-news-gas",
+   "day": "2026-12-15",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T08:31:55"
+  },
+  "20261215-news-gas|2026-12-15|xhs": {
+   "slug": "20261215-news-gas",
+   "day": "2026-12-15",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T08:37:58"
+  },
+  "20261215-insight-whiteshoes|2026-12-15|douyin": {
+   "slug": "20261215-insight-whiteshoes",
+   "day": "2026-12-15",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T08:34:25"
+  },
+  "20261215-insight-whiteshoes|2026-12-15|xhs": {
+   "slug": "20261215-insight-whiteshoes",
+   "day": "2026-12-15",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T08:34:48"
   }
  }
 }

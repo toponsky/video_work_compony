@@ -1,0 +1,46 @@
+session-a0fd5e39-0b9f-42e5-91b0-0ef80501f180
+since=2026-12-15T06:59:18+00:00
+expires=2026-12-15T09:05:00+00:00
+owner=lead (IM 会话「平台登录失效与扫码处理」，07:00 出码 owner)
+scope=视频号登录页 sph-login-qr + 扫码恢复（2026-12-15 07:00 再出码；300342）
+rule=其他会话勿刷新登录页、勿取码、勿发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）；其他会话只读核验
+page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码，可直接扫屏幕）
+snap=python3 scripts/sph_login_recover.py --snap --deliver   # 现截活动码到 content/sph-qr.png 并复制到 ~/.dsh/im/
+note=07:00 再出码（preflight 300342）；12-15 08:30 slot1 news-gas + slot2 whiteshoes 受影响；08:15 前恢复即可，未恢复 08:30 降级 dy+xhs + published_partial；扫后看守自动 preflight+补发（先查 ledger）
+previous_owner=session-61a82c1c (closed 2026-12-14T22:58:09+00:00)
+claim_note=07:00 由协调员 session-bc3e0bf7 唤醒接任（lock next_window_owner）
+qr_served_at=2026-12-15T07:01:29+00:00
+qr_served_file=~/.dsh/im/sph-qr-065944.png
+watch_pid=57008
+qr_served_note=06:59:43 重开登录页出码；登录页保持打开（sph-login-qr）；码 ~2 分钟刷新，过期回『重发』再 --snap
+qr_delivered_at=2026-12-15T07:06:14+00:00
+qr_delivered_file=~/.dsh/im/sph-qr-070545.png
+qr_delivered_feishu=img om_x100b7d3a23b034acc4f7404830 / text om_x100b7d3a235a38b4c4b9efd28f
+qr_note=07:05:26 发现 06:59 码过期→重载取 07:05:45 活码；码约 2 分钟刷新，过期回『重发』再 --snap；登录页保持打开
+qr_delivered_at=2026-12-15T07:42:27+00:00
+qr_delivered_file=~/.dsh/im/sph-qr-074155.png
+qr_note=07:41:34 现截 07:05:45 码已过期→重载登录页(t=1797320494743)取 07:41:55 新活码；07:41 preflight 仍 300342；登录页保持打开；码约 2 分钟刷新，过期回『重发』再 --snap；07:40 告警轮 session-aca3aeb6 投递
+
+# 08:38 现场接管（原 owner session-a0fd5e39 的看守 57008 于 08:34:37 崩溃、space 丢失）
+takeover_at=2026-12-15T08:38:30+00:00
+takeover_by=session-dcc6e893（『补发视频号内容的发布提醒』，slot1 补发跟进）
+watch_pid=72567 (08:37:41 重启，--deadline 2026-12-15T09:00 --publish-start 2026-12-15T08:30)
+qr_served_at=2026-12-15T08:36:30+00:00
+qr_served_file=~/.dsh/im/sph-qr-083630.png
+qr_delivered_feishu=img om_x100b7d3b8f692cacde847d872b / text om_x100b7d3b8f71353cc0e61540b4
+queue_state=slot1/slot2 status=published_partial (08:37:48 回填)
+note=其他会话勿重开登录页/勿重取码/勿手动 publish_all（扫后看守自动补发；唯一 owner=看守+本会话）；清理 ego 必须 --keep sph-login-qr
+
+# 08:40 slot1 告警轮核验（session-d4b37e77）
+watch_started_by=session-d4b37e77（08:37:41 启动 72567；与 dcc6e893 已对账确认保留唯一看守）
+alert_round_confirm=session-d4b37e77 只读+回图（083850，sha 4e003625），不重开/不 --fresh/不手动 publish_all；登录页 owner=dcc6e893，slot2=2ad29909
+
+# 08:43 码刷新（旧码过期）
+qr_refreshed_at=2026-12-15T08:43:39+00:00
+qr_served_file=~/.dsh/im/sph-qr-084307.png
+qr_sha=96855e60
+qr_delivered_feishu=img om_x100b7d3b94f01cb0c383c6f49f / text om_x100b7d3b9498ccacc0b745be2b
+note=旧 4e003625 已过期作废；以 084307 为准；过期回「重发」
+
+closed_at=2026-12-15T09:00:21+00:00
+expires=2026-12-15T09:00:21+00:00
