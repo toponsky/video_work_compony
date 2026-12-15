@@ -303,13 +303,19 @@ def _pick_backlog():
             od = os.path.join(ROOT, "content", "output", slug)
             if os.path.isdir(os.path.join(od, "stills")) and not os.path.exists(os.path.join(od, "qc.json")):
                 out.append(slug)
-    # 2026-12-14 CFO 23:26 裁：**只派「目标日 ≤ 明天」**（备货可以，但不能把下周的活拉进今晚）
+    # 2026-12-15 CFO 00:02 裁：**日期过滤分层**
+    #   短片   → 目标日 ≤ 明天（证据衰减快）
+    #   长口播 → 目标日 ≤ **后天**（shelf-life 长；夜班 02:30–08:00 可预产）
     import datetime as _dt
-    tomorrow = (_dt.date.today() + _dt.timedelta(days=1)).strftime("%Y%m%d")
+    d1 = (_dt.date.today() + _dt.timedelta(days=1)).strftime("%Y%m%d")
+    d2 = (_dt.date.today() + _dt.timedelta(days=2)).strftime("%Y%m%d")
     def _day_of(slug_):
         m = re.match(r"^(\d{8})", slug_ or "")
         return m.group(1) if m else ""
-    out = [x for x in out if _day_of(x) and _day_of(x) <= tomorrow]
+    def _is_long(slug_):
+        s_ = (slug_ or "").lower()
+        return ("longform" in s_) or ("talkhead" in s_) or ("long-01" in s_)
+    out = [x for x in out if _day_of(x) and _day_of(x) <= (d2 if _is_long(x) else d1)]
     return out[:3]
 
 

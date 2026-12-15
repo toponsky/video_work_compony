@@ -1,0 +1,80 @@
+{
+ "slug": "20261214-c24-onebite",
+ "title": "就尝一只",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "你信吗？",
+ "hook_line": "今晚我一口不吃，你信吗？",
+ "reveal_line": "你这只可真不小",
+ "end_hook": "你这只可真不小",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "一大盆小龙虾",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 4.5,
+  "reveal": "盆里堆得冒尖，最后盆是空的"
+ },
+ "note": "妻子减肥嘴硬，一只小龙虾吞下整盆，丈夫用空盆揭穿。｜2026-12-15 00:05 D11（补池）：pro 台词无说话人前缀，已补「妻/夫」并加「exactly once」；demand 走 L2。｜00:08 末句改「你这只可真不小」（7 字，过 reveal_line≥6 字闸）；标题《就尝一只》不变。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "妻：今晚我一口不吃，你信吗？／夫：信，我太信了。／妻：你别耍花样啊。／夫：我给自己端一盆，没你的份。／妻：这么大一盆？你一个人？／夫：我一个人吃，爽。／妻：……就尝一只。",
+   "action": "妻子站在餐桌旁双臂抱胸，丈夫从厨房门走出，返回时端上一大盆带盖小龙虾，放在桌上，掀盖，妻子凑近看。",
+   "camera": "中全景锁定机位，两人全身在画内，餐桌居中，厨房门在左侧。",
+   "compose": {
+    "scene": "assets/scenes/comedy-dining-D11.png",
+    "char": "assets/characters/comedy-husband-D11-front.png",
+    "prop": "assets/characters/comedy-wife-D11-front.png",
+    "prompt": "Medium full shot, locked camera, both characters full body in frame, home dining room, table center, tiled floor, kitchen door on left, warm hanging lamp, water dispenser on right. Wife 31, home T-shirt, hair tied up, arms crossed, skeptical expression, standing beside table. Husband 34, hoodie and slippers, standing near kitchen door. No prop on table initially. Bright warm lighting, natural colors, no readable text, no brand logos.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
+   },
+   "end_prompt": "Same locked camera, same medium full framing, Husband has placed a large red crayfish pot (half-arm diameter, piled high) on the table, lid off. Wife leans forward staring at pot, eyes wide. Husband stands beside table, hands on hips. Pot is centered on table, visible. Both full body. No readable text.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Scene: home dining room, table center, tiled floor, kitchen door left, hanging lamp, water dispenser right. Wife (S1) stands by table in home T-shirt, hair tied up, arms crossed. Husband (S2) stands near kitchen door in hoodie and slippers. Body-scale movement only: Husband walks to kitchen door offscreen, then returns carrying a large covered pot (half-arm diameter), sets it on table, lifts lid at 4.5s. Pot becomes visible then. Wife leans forward staring. Dialogue time anchors:\nAt 00:00.200 (S1): <d>[Chinese] 今晚我一口不吃，你信吗？</d>\nAt 00:01.200 (S2): <d>[Chinese] 信，我太信了。</d>\nAt 00:02.100 (S1): <d>[Chinese] 你别耍花样啊。</d>\nAt 00:03.000 (S2): <d>[Chinese] 我给自己端一盆，没你的份。</d>\nAt 00:04.800 (S1): <d>[Chinese] 这么大一盆？你一个人？</d>\nAt 00:05.600 (S2): <d>[Chinese] 我一个人吃，爽。</d>\nAt 00:06.800 (S1): <d>[Chinese] ……就尝一只。</d>\nDialogue continuous, total spoken time ≥4.4s. \nSay each line exactly once, in this exact order; no line repeats, no reordering. The big basin of crayfish stays on the table, visible in frame. No on-screen text, no subtitles, no third person.\n",
+   "seed": 12345678,
+   "native": true
+  },
+  {
+   "dur": 7.1,
+   "line": "夫：你不是减肥吗？／妻：我就尝了一只。／夫：一只？这一盆都空了。／妻：壳不算。／夫：壳都堆成山了。／妻：我说了就一只。／夫：你这只可真不小。",
+   "action": "桌上空盆，妻子满手虾壳，丈夫拿起空盆，妻子摊手，丈夫举起空盆。",
+   "camera": "中全景锁定机位，两人全身在画内，餐桌居中，空盆在画面中央。",
+   "compose": {
+    "scene": "assets/scenes/comedy-dining-D11.png",
+    "char": "assets/characters/comedy-husband-D11-front.png",
+    "prop": "assets/characters/comedy-wife-D11-front.png",
+    "prompt": "Medium full shot, locked camera, both characters full body in frame, same dining room, table with empty large red pot (same size), scattered red shells on table, wife's hands covered in shell bits, husband holding empty pot. Wife looks guilty, husband looks at pot with raised eyebrows. Bright warm lighting, no readable text, no brand logos.",
+    "neg": "close-up, insert shot, macro, cut, readable text, watermark, third person, animal"
+   },
+   "end_prompt": "Same locked camera, same framing, husband raises the empty pot with both hands at chest level, wife holds a single empty shell with one hand, both looking at pot. Empty pot clearly visible. No readable text.",
+   "h3_prompt": "single continuous take, locked camera, no cuts, no close-ups, no insert shot, no macro shot. Scene: same dining room, table with empty large pot, red shells scattered on table, wife's hands covered in shell bits, husband holds empty pot. Body-scale movement: husband lifts the empty pot with both hands when saying last line. Dialogue time anchors:\nAt 00:00.200 (S2): <d>[Chinese] 你不是减肥吗？</d>\nAt 00:01.100 (S1): <d>[Chinese] 我就尝了一只。</d>\nAt 00:02.000 (S2): <d>[Chinese] 一只？这一盆都空了。</d>\nAt 00:03.000 (S1): <d>[Chinese] 壳不算。</d>\nAt 00:03.900 (S2): <d>[Chinese] 壳都堆成山了。</d>\nAt 00:04.800 (S1): <d>[Chinese] 我说了就一只。</d>\nAt 00:05.800 (S2): <d>[Chinese] 你这只可真不小。</d>\nNo further dialogue after last line. Dialogue continuous, total spoken time ≥3.9s. \nSay each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The empty basin and the pile of shells stay visible. No on-screen text, no subtitles, no third person.\n",
+   "seed": 87654321,
+   "native": true
+  }
+ ],
+ "punch": {
+  "bgm_tags": "comedy, light, playful, sitcom, quirky",
+  "bgm_stop": true,
+  "punchline_at": 13.2,
+  "punchline_text": "你这只可真不小",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "减肥宣言当场破产——全民自嘲（今晚不吃 / 就尝一只）",
+  "evidence": "① 搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；② 本线近 7 天：均播放 2,116 / 完播中位 50.8%（生产单 L2 口径，2026-12-14）；③ 同类自嘲题材 D9《永远是八十八》同族（体重/减肥），c12 日常共鸣 4,017 / 51.5%",
+  "test_only": false
+ }
+}

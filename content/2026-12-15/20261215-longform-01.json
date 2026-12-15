@@ -1,0 +1,16 @@
+{
+ "slug": "20261215-longform-01",
+ "title": "长口播 01（待选题）",
+ "type": "talkhead",
+ "badge": "长口播",
+ "placeholder": true,
+ "note": "占位：CFO 00:02 令「长口播 spec 必须真实存在，用于排表对齐」。**待确认字段**：选题、文案、图表、时长（目标 8:30）。由市场部出选题 + 产品部/R&D 出稿后替换本文件。",
+ "demand": {
+  "signal": "待确认（市场部 12-15 交 4 个带证据选题）",
+  "evidence": "待确认",
+  "test_only": false,
+  "evidence_level": "待确认"
+ },
+ "shots": [],
+ "status": "placeholder"
+}

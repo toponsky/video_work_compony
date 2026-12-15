@@ -1,0 +1,16 @@
+{
+ "slug": "20261215-c23-extra",
+ "title": "加产 1 条（待选题）",
+ "type": "comedy",
+ "badge": "搞笑",
+ "placeholder": true,
+ "note": "占位：12-15 加产 1 条（14:10–15:40 时段）。**待确认字段**：题材/镜头/图数。产品部出题后替换。",
+ "demand": {
+  "signal": "待确认",
+  "evidence": "待确认",
+  "test_only": false,
+  "evidence_level": "待确认"
+ },
+ "shots": [],
+ "status": "placeholder"
+}
