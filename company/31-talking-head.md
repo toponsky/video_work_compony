@@ -153,3 +153,12 @@
 1. `punchline_at` / `bgm_stop` / `laugh.at` / `freeze_start` 的实测**一律在成片（joined）上做**（`strict_qc` 的 `punch_check` 就是整片 whisper 词级）。
 2. 建单时若只有单条 clip 的测量 → 标「待成片校」，装配后再按成片实测改一次（重装不重渲）。
 3. `freeze_start` 的余量：末句结束 ≤ eff+0.10；若贴边（>0.08 余量不足）→ 调 freeze_start 到末句结束+0.02 重装。
+
+### §十 追加（2026-12-15 17:00，值班裁）
+
+**`punchline_at` 以 gate `punch_check.phrase` 的实测为终值**：不同 whisper 运行/参数可差 ~0.2s
+（c24 3shot：搞笑组成片测 **23.48** vs gate `punch_check` **23.68**）→
+**建单/复测用 `strict_qc` 同款**（small + word_timestamps + 同 initial_prompt），或直接取 `qc.json` 的 `punch_check.phrase[0]`。
+
+**c24 3shot 终值**：`punchline_at=23.65`（gate 23.68−0.03；±0.1 波动 −0.07..+0.13 ✓）；freeze 28.04 / laugh 28.09 不动
+（qc 末句结束 28.04 ≤ eff 28.042+0.10 → 余量 0.102 ≥0.08，不贴边 → 按 §十③ 不调）。
