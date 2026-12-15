@@ -75,6 +75,23 @@ def day_bounds(d, snaps, rows):
     for _v in buckets.values():
         _near = round(_v)
         _cash += _near if abs(_v - _near) <= 3 * UNIT else _v
+    # 2026-12-15 32d93466：**行间钱包跳升**也是充值（12-10/12-11 无负行）
+    # 排序后的非充值行：若 next.wallet_before − prev.wallet_after > 0.5 → gap topup
+    try:
+        # 只在「相邻两条**都在全部行里相邻**且都不是充值行」时计 gap——
+        # 否则 12-13 那种「负行 + 之后跳升」会被算两次（2026-12-15 P1）
+        _all = [r for r in rows if r.get("wallet_before") is not None
+                and r.get("wallet_after") is not None]
+        _all.sort(key=lambda r: str(r.get("at") or ""))
+        for _a, _b in zip(_all, _all[1:]):
+            if is_topup(_a) or is_topup(_b):
+                continue
+            _gap = float(_b["wallet_before"]) - float(_a["wallet_after"])
+            if _gap > 0.5:
+                _near = round(_gap)
+                _cash += _near if abs(_gap - _near) <= 3 * UNIT else _gap
+    except Exception:
+        pass
     topup = round(_cash, 6)
     # ① jsonl 成对边界
     day_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == d]

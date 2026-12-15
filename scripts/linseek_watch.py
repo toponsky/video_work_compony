@@ -71,6 +71,8 @@ def main():
     # 2026-12-15 IM 会话：10:05 看门狗跑正常模式时，wallet.json 是旧时点（12-14 23:24）→ 会把
     # 跨天消费算进今天。改用 cost.json 钱包链首尾 + 充值；有日边界 jsonl 时优先用 jsonl。
     chain_spend = None
+    chain_start = None
+    chain_end = None
     topup_from_rows = 0.0
     try:
         _rows = [r for r in json.load(open(cost_json, encoding="utf-8"))
@@ -81,12 +83,37 @@ def main():
             if sp is not None and float(sp) < 0:
                 wb = str(r.get("wallet_before"))
                 _buckets[wb] = max(_buckets.get(wb, 0.0), -float(sp))
-        topup_from_rows = round(sum(_buckets.values()), 6)
-        _non = [r for r in _rows if not (r.get("spent_usd") is not None and float(r.get("spent_usd")) < 0)
-                and r.get("wallet_before") is not None]
+        _cash = 0.0
+        for _v in _buckets.values():
+            _near = round(_v)
+            _cash += _near if abs(_v - _near) <= 3 * 0.044446 else _v
+        # 2026-12-15 32d93466：行间钱包跳升也是充值（12-10/12-11 无负行；同一套逻辑）
+        def _istop(r):
+            sp = r.get("spent_usd"); wb = r.get("wallet_before"); wa = r.get("wallet_after")
+            if sp is not None and float(sp) < 0:
+                return True
+            try:
+                return wb is not None and wa is not None and float(wa) - float(wb) > 0.5
+            except Exception:
+                return False
+        _non = [r for r in _rows if not _istop(r)
+                and r.get("wallet_before") is not None and r.get("wallet_after") is not None]
+        _non.sort(key=lambda r: str(r.get("at") or ""))
+        # gap 只在「全部行里相邻、且都不是充值行」时计（防 12-13 双算）
+        _allr = [r for r in _rows if r.get("wallet_before") is not None and r.get("wallet_after") is not None]
+        _allr.sort(key=lambda r: str(r.get("at") or ""))
+        for _a, _b in zip(_allr, _allr[1:]):
+            if _istop(_a) or _istop(_b):
+                continue
+            _gap = float(_b["wallet_before"]) - float(_a["wallet_after"])
+            if _gap > 0.5:
+                _near = round(_gap)
+                _cash += _near if abs(_gap - _near) <= 3 * 0.044446 else _gap
+        topup_from_rows = round(_cash, 6)
         if _non:
-            _non.sort(key=lambda r: str(r.get("at") or ""))
             chain_spend = round(float(_non[0]["wallet_before"]) + topup_from_rows - float(_non[-1]["wallet_after"]), 6)
+            chain_start = float(_non[0]["wallet_before"])
+            chain_end = float(_non[-1]["wallet_after"])
     except Exception:
         chain_spend = None
     # jsonl 日边界（若已有今天 00:02 与 23:58 成对）优先
@@ -128,11 +155,15 @@ def main():
             and float(prev_today.get("spent_usd") or 0) > 0):
         row_spent = float(prev_today.get("spent_usd") or 0)
         last_w_disp = prev_today.get("wallet_before") or ("" if last_w is None else f"{last_w:.6f}")
+    elif chain_start is not None:
+        last_w_disp = f"{chain_start:.6f}"
     else:
         last_w_disp = "" if last_w is None else f"{last_w:.6f}"
+    _after_disp = chain_end if chain_end is not None else w
     bydate[today] = {"date": today,
                      "wallet_before": last_w_disp,
-                     "wallet_after": f"{w:.6f}", "spent_usd": f"{row_spent:.4f}", "topup_usd": f"{topup:.4f}"}
+                     "wallet_after": f"{_after_disp:.6f}", "spent_usd": f"{row_spent:.4f}",
+                     "topup_usd": f"{topup:.4f}"}
     rows = [bydate[d] for d in sorted(bydate)]
     with open(CSV, "w", encoding="utf-8", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=["date", "wallet_before", "wallet_after", "spent_usd", "topup_usd"])
