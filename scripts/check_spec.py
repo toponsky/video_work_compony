@@ -511,6 +511,10 @@ def main():
         try:
             _tot = sum(float(x.get("dur") or 0) for x in _shots)
             _fs = float(_punch.get("freeze_start") or 0)
+            if _fs and _fs > _tot + 0.2:
+                warns.append(
+                    f"punch.freeze_start={_fs} > 镜头总长 {_tot:.2f} → **定格实际不生效**"
+                    "（tela_assemble 定格永远从 joined 末尾开始；建单需 Σshots ≥ 末句结束+0.05）")
             if _fs and _fs < _tot - 1e-6:
                 warns.append(
                     f"punch.freeze_start={_fs} < 镜头总长 {_tot:.2f} → 定格会压住末句尾；"

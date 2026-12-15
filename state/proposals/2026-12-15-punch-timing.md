@@ -30,3 +30,31 @@
 ## 回归（批后）
 - c22 / c29 / c28 重跑：punch 时点应落「实测值 ±0.05」；
 - 若某片无笑点句 → 不设 bgm_stop（保持现状）；**不自动生成 punch 时点**。
+
+
+---
+
+## 2026-12-15 03:42 · 追加（值班经理 03:18 裁定后定案）：**实际定格起点 = `_joined` 时长；`freeze_start` 字段不生效**
+
+- **实证（我核脚本 + 文件）**：`scripts/tela_assemble.py` L238–244 定格=`tpad=stop_mode=clone` 加在 `_joined` 末尾；`freeze_start` 仅作 `laugh.at` 默认 fallback（L135），**不移动定格起点**。
+- **c28 v3**：`_joined`=15.3333s、`_video`=16.2917s → 实际定格 **15.33 起**；末句 13.76–15.40 → 压 **0.067s ≈ 1.6 帧**（`punch_measured.freeze.start=15.46` 为 **nominal**，非实际）。
+- **对照**：c20/c22/c29 的 `_joined` 均为 **15.375** → 实际定格 15.375（c22 末句 15.28 未压；c29 末句 15.36 → +0.015 未压）；**c28 v3 是今晚唯一实际压帧（1.6 帧）**。
+- **裁定**：接受 c28 v3 收片（1.6 帧边缘、不因 1.6 帧废片；不重装/不重渲/不改已签 qc）；**留痕更正**：`punch_measured.freeze.start` 记 nominal，实际按 joined。
+- **建单/校验新规**：**Σshots（含引擎垫帧 → joined 实测）≥ 末句结束 + 0.05**；**punch 时点判据按 joined 实测复核**（c20/c22/c28/c29 复盘口径）；建议开发部**实现真实 freeze_start 或删除该字段**；`check_spec` 加提示。
+
+## 追加（2026-12-15 03:20，值班核出「定格起点模型」）
+
+**旧实现真相**：`tela_assemble.py` 只用 `freeze_sec`（tpad clone 加在 joined 末尾）；
+**`punch.freeze_start` 不生效**（仅作 laugh.at 缺省值）。所以「定格起点 = joined 时长」。
+- c28 v3：shots 8.0+7.1=15.1 → joined **15.333**；末句 15.40 → 实际压 0.067s（≈1.6 帧）
+- c22（末句 15.28）/c29（15.36）实际未压；c20 判 B 主因 BGM 早断 1.16s 仍成立
+
+**已修**（2026-12-15 03:25）：
+1. `tela_assemble.py`：**freeze_start 若 ≤ joined−0.02 → 先 trim 到该点再定格**（真正生效）；
+   freeze_start > joined → 打印 WARN，定格落片尾
+2. `check_spec.py`：`freeze_start > Σshots + 0.2` → warn「定格实际不生效」
+3. **建单校验新规（值班定）**：`Σshots（实际 joined，含引擎垫帧）≥ 末句结束 + 0.05`
+
+**测试**：c28 clips 重装（`--no-bgm --no-upscale`）：
+- freeze_start=15.46 > joined 15.333 → WARN、16.29s（与已签版一致，**未改已签 qc**）
+- 改 freeze_start=14.0 → trim 生效、15.0s ✓

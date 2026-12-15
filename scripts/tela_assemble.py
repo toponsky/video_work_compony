@@ -235,13 +235,31 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         vf += (f",drawtext=fontfile='{AI_FONT}':text='AI 生成':fontcolor=white@0.85:fontsize=32:"
                f"box=1:boxcolor=black@0.45:boxborderw=10:x=40:y=h-80")
     video = os.path.join(a.clips, "_video.mp4")
+    # 2026-12-15 值班核出（c28 v3）：旧实现只看 freeze_sec，**定格起点永远是 joined 末尾**，
+    # punch.freeze_start 不生效（仅 laugh 的 at 缺省值）。c28 shots 15.1 → joined 15.33，
+    # 末句 15.40 → 实际压 0.07s。现改为：freeze_start 若 ≤ joined−0.02 → 先 trim 到该点再定格。
+    _joined_dur = dur(joined)
+    _freeze_at = None
+    _fs = (spec.get("punch") or {}).get("freeze_start")
     if a.freeze_tail > 0:
+        try:
+            _fsf = float(_fs) if _fs not in (None, "") else 0.0
+        except Exception:
+            _fsf = 0.0
+        if 0.0 < _fsf <= _joined_dur - 0.02:
+            _freeze_at = _fsf
+            vf += f",trim=end={_freeze_at:.3f},setpts=PTS-STARTPTS"
+            print(f"[punch] freeze_start={_freeze_at:.3f} 生效（joined={_joined_dur:.3f}，先 trim 再定格 {a.freeze_tail}s）",
+                  flush=True)
+        elif _fsf > _joined_dur + 0.02:
+            print(f"[punch] WARN freeze_start={_fsf:.3f} > joined={_joined_dur:.3f} → "
+                  f"定格落在片尾（freeze_start 不生效；建单需 Σshots ≥ 末句结束+0.05）", flush=True)
         vf += f",tpad=stop_mode=clone:stop_duration={a.freeze_tail}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-vf", vf, "-an",
                     "-c:v", "libx264", "-crf", "19", "-preset", "medium", video], check=True)
 
     # ---- 音频：口播 + BGM（闪避）+ 音效 ----
-    total = dur(joined) + max(0.0, a.freeze_tail)
+    total = (_freeze_at if _freeze_at else _joined_dur) + max(0.0, a.freeze_tail)
     inputs = ["-i", joined]
     # 2026-12-09 修：没有 BGM 时不能 asplit（[sc] 无人消费 → ffmpeg 234）
     _need_duck = bool(a.bgm) and (punch.get("bgm_duck") is not False)
