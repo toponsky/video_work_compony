@@ -519,13 +519,17 @@ def main():
             _parts = [x for x in re.split(r"[。？！?!…／/\n]+", _ln) if x.strip()]
             if _n == 0:
                 errors.append(
-                    f"s{_i}: h3_prompt **没有任何 <d> 台词锚**（c23 v1 因此 ASR 0.14）——"
+                    f"NO_D_ANCHOR s{_i}: h3_prompt **没有任何 <d> 台词锚**（c23 v1 因此 ASR 0.14）——"
                     "每句台词都要写 `<d>…</d>` 锚（参考 c21/c22：每镜 6–7 锚、prompt ≥950 字）")
             else:
                 _need = max(2, -(-len(_parts) // 2))
                 if _n < _need:
                     warns.append(f"s{_i}: <d> 锚 {_n} 条 < 句数 {len(_parts)} 的一半（{_need}）→ 口播可能漂")
-                if len(_hp) < 950:
+                if len(_hp) < 600:
+                    errors.append(
+                        f"s{_i}: h3_prompt 仅 {len(_hp)} 字（**硬下限 600**；通过件 ≥950）→ "
+                        "细节不足会让 tela 口播跑偏（c24 v1 636 字→t02 近无声）")
+                elif len(_hp) < 950:
                     warns.append(f"s{_i}: h3_prompt 仅 {len(_hp)} 字（通过件 ≥950）→ 画面/口播细节不足")
                 try:
                     _cps = len(_ln) / float(_s.get("dur") or 0)
