@@ -169,15 +169,31 @@ def preflight():
 KEEPALIVE_LOG = os.path.join(PROJ, "state", "platform-keepalive.log")
 
 
+def _clear_login_dedup():
+    """登录已确认 OK → 清掉 heartbeat 的 login-fail dedup（误报留下的 60min TTL 会吞掉之后真失效）。"""
+    try:
+        p = os.path.join(PROJ, "state", "heartbeat-dedup.json")
+        if not os.path.exists(p):
+            return
+        d = json.load(open(p, encoding="utf-8"))
+        if "login-fail" in d:
+            d.pop("login-fail", None)
+            json.dump(d, open(p, "w", encoding="utf-8"))
+            log("DEDUP_CLEARED login-fail（登录已确认 OK）")
+    except Exception as e:
+        log("DEDUP_CLEAR_FAIL " + str(e)[:80])
+
+
 def mark_keepalive_ok():
-    """登录态已确认 OK 时，立刻把 sph OK 写进保活日志（D-20261215-14）。
+    """登录态已确认 OK 时，立刻把 sph OK 写进保活日志并清 login-fail dedup（D-20261215-14）。
 
     2026-12-15 19:00 扫码恢复后 platform-keepalive.log 最后一条 sph 仍是 18:40 的
     AUTH_FAIL（:40 保活才刷新）→ 19:32 心跳读旧记录误报「平台登录失效：sph 需扫码」。
     格式与 platform_keepalive.py 一致（`<UTC ISO> sph OK finder=True`）；
-    只在最后一条 sph 记录不是 OK 时追加，避免与下一轮 :40 保活重复。
+    只在最后一条 sph 记录不是 OK 时追加（下一轮 :40 保活仍会写一条 OK，无害）。
     """
     try:
+        _clear_login_dedup()
         last = ""
         if os.path.exists(KEEPALIVE_LOG):
             for line in open(KEEPALIVE_LOG, encoding="utf-8", errors="ignore").read().splitlines()[-80:]:

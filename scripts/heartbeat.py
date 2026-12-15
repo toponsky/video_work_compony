@@ -527,6 +527,21 @@ def check_machine(quiet):
               "｜处置：看 top/ps 内存大头；必要时停非关键任务（不碰发布/长口播渲）", quiet, ttl=1800)
 
 
+def _clear_dedup(key):
+    """登录已确认 OK → 清掉该 key 的 dedup。
+
+    2026-12-15 19:32 误报把 login-fail 的 TTL 设成 60min；若不清，之后 60 分钟内真失效
+    （即使实时 preflight 已判失败）会被 alert() 的 dedup 静默吞掉（独立核验 verifier 指出的遗留风险）。
+    """
+    try:
+        d = json.load(open(DEDUP, encoding="utf-8"))
+        if key in d:
+            d.pop(key, None)
+            json.dump(d, open(DEDUP, "w", encoding="utf-8"))
+    except Exception:
+        pass
+
+
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
     if not os.path.exists(p):
@@ -559,12 +574,16 @@ def check_login(quiet):
                     out = (r.stdout or "") + (r.stderr or "")
                     if "300342" not in out and ("OK" in out or "PASS" in out or r.returncode == 0):
                         say("login: sph keepalive 旧记录=AUTH_FAIL，但**实时 preflight OK** → 不告警（日志滞后）", quiet)
+                        _clear_dedup("login-fail")  # 已确认 OK → 不留误报的 dedup 吞掉下次真失效
                         continue
                 except Exception:
                     pass
             _still.append(p_)
         if _still:
             alert("login-fail", f"平台登录失效：{','.join(_still)}", "需扫码；见 state/platform-keepalive.log", quiet)
+    else:
+        # 登录正常（或仅计划内窗口）→ 清掉上次 login-fail 的 dedup（D-20261215-14 补：19:32 误报后遗留）
+        _clear_dedup("login-fail")
 
 def retry_pending_alerts(quiet):
     """2026-12-15：发送失败的告警入 state/alerts-pending.json，下一轮心跳重试（最多 3 次）。"""
