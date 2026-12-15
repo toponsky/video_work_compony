@@ -50,7 +50,19 @@ def main():
     last_w = prev.get("wallet")
     last_day = prev.get("day")
     spent = round(last_w - w, 4) if last_w is not None else None
-    json.dump({"day": today, "wallet": w, "prev_day": last_day, "prev_wallet": last_w},
+    _prev_wallet = last_w
+    _prev_day = last_day
+    try:
+        _y = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+        _yr = [r for r in json.load(open(os.path.join(ROOT, "state", "linseek-cost.json"), encoding="utf-8"))
+               if str(r.get("at", "")).startswith(_y) and r.get("wallet_after") is not None]
+        if _yr:
+            _yr.sort(key=lambda r: str(r.get("at") or ""))
+            _prev_wallet = float(_yr[-1]["wallet_after"])
+            _prev_day = _y
+    except Exception:
+        pass
+    json.dump({"day": today, "wallet": w, "prev_day": _prev_day, "prev_wallet": _prev_wallet},
               open(SNAP, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # 今日真实花费：优先取逐次记录的余额差之和（更准，不怕跨天快照）
     cost_json = os.path.join(ROOT, "state", "linseek-cost.json")
@@ -151,12 +163,16 @@ def main():
             bydate[r["date"]] = r  # 同一天只保留最后一行，清掉旧版重复行
     # 同一天重复跑（钱包没动）时不要用 0 覆盖已记录的花费
     prev_today = bydate.get(today)
-    if (wallet_diff is not None and abs(wallet_diff) < 0.005 and prev_today
+    # 2026-12-15 P1：chain_start/chain_end 优先于 prev_today 的旧 wallet_before
+    if chain_start is not None:
+        last_w_disp = f"{chain_start:.6f}"
+        if wallet_diff is not None and abs(wallet_diff) < 0.005 and prev_today \
+                and float(prev_today.get("spent_usd") or 0) > 0:
+            row_spent = float(prev_today.get("spent_usd") or 0)
+    elif (wallet_diff is not None and abs(wallet_diff) < 0.005 and prev_today
             and float(prev_today.get("spent_usd") or 0) > 0):
         row_spent = float(prev_today.get("spent_usd") or 0)
         last_w_disp = prev_today.get("wallet_before") or ("" if last_w is None else f"{last_w:.6f}")
-    elif chain_start is not None:
-        last_w_disp = f"{chain_start:.6f}"
     else:
         last_w_disp = "" if last_w is None else f"{last_w:.6f}"
     _after_disp = chain_end if chain_end is not None else w
