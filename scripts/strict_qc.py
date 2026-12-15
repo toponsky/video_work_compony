@@ -139,6 +139,83 @@ def asr_upgrade(path, tag):
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
 
 
+def _norm_cn(t):
+    return re.sub(r"[^\u4e00-\u9fff0-9A-Za-z]", "", t or "")
+
+
+def whisper_words(video, tag="_punch"):
+    """整片 whisper small + word_timestamps → [(start,end,word), ...]。
+    2026-12-15 值班定：G4 加 punch 实测（复用 ASR 思路；新增一次 small 词级 ~20–30s）。"""
+    import json as _json
+    wav = f"/tmp/_qc_{tag}.wav"
+    sh(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav])
+    outdir = "/tmp/_qc_punch"
+    os.makedirs(outdir, exist_ok=True)
+    sh(["whisper", wav, "--model", "small", "--language", "zh",
+        "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
+        "--word_timestamps", "True", "--output_format", "json", "--output_dir", outdir])
+    p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".json")
+    if not os.path.exists(p):
+        return []
+    try:
+        d = _json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return []
+    words = []
+    for seg in d.get("segments") or []:
+        for w in seg.get("words") or []:
+            words.append((float(w.get("start") or 0), float(w.get("end") or 0),
+                          str(w.get("word") or "")))
+    return words
+
+
+def _cn2num(t):
+    """中文数字 → 阿拉伯（三十→30、二十→20）——ASR 常把「三十次」写成「30次」，不统一会误判未覆盖。"""
+    d = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    def conv(m):
+        x = m.group(0)
+        if "十" in x:
+            a, _, b = x.partition("十")
+            return str((d.get(a, 1) if a else 1) * 10 + (d.get(b, 0) if b else 0))
+        return str(d.get(x, x)) if len(x) == 1 else x
+    return re.sub(r"[零一二两三四五六七八九十]+", conv, t)
+
+
+def _find_phrase(words, target, end_ref=None):
+    """在词序列里滑窗找 target → (start, end, ratio)。
+    2026-12-15：**优先「结束贴近末句结尾」的匹配**（c20 出现两次时取末句那次），
+    在候选中取相似度最高；避免"取最晚"把后缀词拉进来造成误判（c21 曾 0.62 误选）。"""
+    import difflib
+    tg = _cn2num(_norm_cn(target))
+    if not tg or not words:
+        return None
+    hits = []
+    for i in range(len(words)):
+        for j in range(i, min(i + max(3, len(tg)), len(words)) + 1):
+            txt = _cn2num(_norm_cn("".join(w[2] for w in words[i:j])))
+            if not txt:
+                continue
+            r = difflib.SequenceMatcher(None, tg, txt).ratio()
+            if r >= 0.60:
+                hits.append((words[i][0], words[j - 1][1], r))
+    if hits:
+        if end_ref is not None:
+            near = [h for h in hits if h[1] >= end_ref - 0.4]
+            if near:
+                near.sort(key=lambda x: -x[2])
+                return near[0]
+        hits.sort(key=lambda x: -x[2])
+        return hits[0]
+    best = (0.0, 0.0, 0.0)
+    for i in range(len(words)):
+        for j in range(i, min(i + max(3, len(tg)), len(words)) + 1):
+            txt = _cn2num(_norm_cn("".join(w[2] for w in words[i:j])))
+            r = difflib.SequenceMatcher(None, tg, txt).ratio() if txt else 0
+            if r > best[2]:
+                best = (words[i][0], words[j - 1][1], r)
+    return best
+
+
 def digits_ok(line, heard):
     """数字一致性：台词里的每个数字串必须原样出现在转写里（1103 不能变别的写法）。"""
     pat = re.compile(r"[0-9]+(?:\.[0-9]+)?")
@@ -430,6 +507,46 @@ def main():
             elif hits:
                 warns.append("字幕残留可疑（仅 1 个采样点命中，未判 FAIL）：t=" + str(hits[0]["t"]))
     info["subs_residual"] = subs_info
+
+    # 2026-12-15 值班定：G4「punch 实测闸」（提案 state/proposals/2026-12-15-punch-g4-check.md）
+    #   `punchline_at` ↔ 末句开口；末句结束 ≤ 定格实起+0.10；laugh.at ≥ 末句结束 且 尾余 ≥0.60；
+    #   末句覆盖 punchline_text。ASR 失败/无 punch → skip（不二次误判）。
+    punch_info = {"checked": False}
+    if (spec.get("punch") or {}) and not a.no_asr:
+        _pu = spec.get("punch") or {}
+        try:
+            _ws = whisper_words(a.video)
+            punch_info["words"] = len(_ws)
+            if _ws:
+                _last_end = max(w[1] for w in _ws)
+                _f = _find_phrase(_ws, _pu.get("punchline_text") or "", _last_end)
+                _eff = dur - float(_pu.get("freeze_sec") or 0)
+                punch_info.update({"checked": True, "last_end": round(_last_end, 3),
+                                   "eff_freeze": round(_eff, 3),
+                                   "phrase": [round(_f[0], 3), round(_f[1], 3), round(_f[2], 3)] if _f else None})
+                _pf = []
+                if _f:
+                    _pa = float(_pu.get("punchline_at") or 0)
+                    if _pa and abs(_pa - _f[0]) > 0.15:
+                        _pf.append(f"BGM 断点 punchline_at={_pa} 与末句开口 {_f[0]:.2f} 差 "
+                                   f"{_pa - _f[0]:+.2f}s（应 ≤0.15）")
+                    if _f[2] < 0.60:
+                        _pf.append(f"末句未覆盖 punchline_text（相似度 {_f[2]:.2f}）")
+                if _last_end > _eff + 0.10:
+                    _pf.append(f"末句结束 {_last_end:.2f} > 定格实起 {_eff:.2f}+0.10（压末句）")
+                _lg = _pu.get("laugh") or {}
+                if _lg.get("at"):
+                    _la = float(_lg["at"])
+                    if _la < _last_end - 0.15:   # 容忍 1–2 帧（词级时间戳误差；c21 实测 −0.09 应 PASS）
+                        _pf.append(f"laugh.at={_la} 早于末句结束 {_last_end:.2f}")
+                    if dur - _la < 0.60:
+                        _pf.append(f"laugh.at={_la} 到尾余仅 {dur - _la:.2f}s（应 ≥0.60）")
+                punch_info["fails"] = _pf
+                for x in _pf:
+                    fails.append("punch 实测：" + x)
+        except Exception as e:
+            punch_info["error"] = str(e)[:80]
+    info["punch_check"] = punch_info
 
     info["fails"] = fails
     json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
