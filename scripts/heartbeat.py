@@ -57,7 +57,9 @@ def alert(key, title, body, quiet, ttl=None):
 # 长口播/新闻数字人起渲时同一轮心跳会同时出现「GPU busy: 1 个进程」+「渲染进程: 无」，
 # 并在 09:10（08:00–09:00 计划 0 窗之后）误发 gpu-window-idle。统一为 _gpu_busy()：
 # 本机渲染进程（含 gpu_gate 持锁的 GPU 脚本）或 活 gpu.lock（pid 存活/未过期）都算忙。
-GPU_PROC_PAT = ("tela_shot|tela_run|strict_qc|tela_assemble|h3_|"
+# 2026-12-15 主管评审：**strict_qc 已排除**（CPU/whisper 重、不占 GPU）——
+# 它若被算"忙"，GPU 真空转时会被遮住（假阴性）。
+GPU_PROC_PAT = ("tela_shot|tela_run|tela_assemble|h3_|"
                 "comfy_gen|qwen_compose|upscale_video|faceswap_reactor")
 
 
@@ -75,6 +77,19 @@ def _gpu_busy():
         st = gpu_gate.status()
         if st.get("held") and st.get("alive") and not st.get("stale"):
             return True, f"gpu.lock {st.get('engine')} pid={st.get('pid')}"
+    except Exception:
+        pass
+    # 2026-12-15：ComfyUI 队列兜底（本机 pgrep 看不到远端/容器内的驱动进程）
+    try:
+        import gpu_gate
+        cq = gpu_gate.comfy_queue() if hasattr(gpu_gate, "comfy_queue") else None
+        if cq:
+            if isinstance(cq, dict):
+                run = cq.get("queue_running") or cq.get("run") or []
+            else:
+                run = cq[0] if isinstance(cq, (list, tuple)) else []
+            if run:
+                return True, f"ComfyUI queue run={len(run)}"
     except Exception:
         pass
     return False, ""
@@ -266,6 +281,12 @@ def check_gpu_window(quiet):
     _thr = 80 if _win_exp is None else min(80, max(0, round(_win_exp) - 15))
     if _exp is not None and _exp == 0:
         say(f"gpu-window: 计划性空窗（{now_dt.hour:02d}时 expected=0，D-20261214 排表）→ 不告警", quiet)
+        try:   # 2026-12-15：早 return 也要清 dedup，否则下一小时真空转会被旧 TTL 吞掉
+            _d = json.load(open(DEDUP, encoding="utf-8"))
+            if "gpu-window-idle" in _d:
+                _d.pop("gpu-window-idle"); json.dump(_d, open(DEDUP, "w", encoding="utf-8"))
+        except Exception:
+            pass
         return
     if avg < _thr and not busy:
         # 证据：功率/占用/lock/最近忙时点，让值班 1 秒判断「真空转 vs 计划性停」
