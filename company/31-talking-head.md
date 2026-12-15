@@ -138,3 +138,18 @@
    或复用已验证的 remix 路径（+XdB → alimiter），每次重装后跑 `vo_qc`（−16±0.5 / TP≤−1.5）。
 5. **YouTube 发布闸**：`publish_youtube.py` 2026-12-15 加 QC 闸（qc.json/fails/human_checked/sha 一致），
    `--force` 仅主管/CFO 批。
+
+## 十、punch 词级实测必须在「成片/joined」上做（2026-12-15 新教训，值班裁）
+
+**单条 clip 的时间起点会偏 0.2–0.4s** → 用单条 clip 测出来的「末句开口」不可作为 punch 时点依据。
+
+| 案例 | 单条 clip 测 | 成片/joined 测 | 结果 |
+|---|---|---|---|
+| c24 3shot | 23.09 | **23.48** | punchline 23.1 → 改 23.5 |
+| c26 | 22.1 | **22.4** | 重装 22.4 |
+| c27 | 22.3 | **23.6** | 重装 23.6 |
+
+**规则**：
+1. `punchline_at` / `bgm_stop` / `laugh.at` / `freeze_start` 的实测**一律在成片（joined）上做**（`strict_qc` 的 `punch_check` 就是整片 whisper 词级）。
+2. 建单时若只有单条 clip 的测量 → 标「待成片校」，装配后再按成片实测改一次（重装不重渲）。
+3. `freeze_start` 的余量：末句结束 ≤ eff+0.10；若贴边（>0.08 余量不足）→ 调 freeze_start 到末句结束+0.02 重装。
