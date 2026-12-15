@@ -69,7 +69,13 @@ def day_bounds(d, snaps, rows):
         if is_topup(r):
             wb = str(r.get("wallet_before"))
             buckets[wb] = max(buckets.get(wb, 0.0), -float(r.get("spent_usd") or 0))
-    topup = round(sum(buckets.values()), 6)
+    # 2026-12-15 a976 定论：负行是**真实出图请求**（各 1 张），不是重复充值行；
+    # 净到账 = 现金 − 首张扣费（50 − 0.044446）→ 现金 ≈ 净到账取整到美元（容差 3×UNIT）
+    _cash = 0.0
+    for _v in buckets.values():
+        _near = round(_v)
+        _cash += _near if abs(_v - _near) <= 3 * UNIT else _v
+    topup = round(_cash, 6)
     # ① jsonl 成对边界
     day_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == d]
     prev_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] < d]
@@ -127,7 +133,8 @@ def main():
     bad = 0
     for d in sorted(days):
         rows = [r for r in rows_all if str(r.get("at"))[:10] == d]
-        ok_rows = [r for r in rows if (r.get("status") or "success") == "success" and not is_topup(r)]
+        # 2026-12-15 a976：负行/充值行**也是真实出图请求**（各 1 张）→ 计入 n_img
+        ok_rows = [r for r in rows if (r.get("status") or "success") == "success"]
         err_rows = [r for r in rows if r.get("status") == "error"]
         att_rows = [r for r in rows if r.get("status") == "attempt"]
         # 2026-12-15 IM 会话核证：**不按 (at,images,spent) 去重**——12-14 23:17:20 两条同值行是
