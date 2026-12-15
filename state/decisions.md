@@ -4247,3 +4247,32 @@ python3 scripts/publish_all.py --slot N
   3. 催办消息必须写「**回给我**」，并给出答复格式（签/不签+原因）
   4. 值班 03:00 前未收到答复 → 打「送达失败」标记，不许只记「催签 N 次」
 - 附带：v14 字幕压脚（机器 fails=[] 没看见，G5 人眼抓到）→ G5 再次证明不可省
+
+## D-20261215-06 · dance G4 字幕残留机检已批实现（底部条带+≥2采样点）（2026-12-15 02:55）
+- **提案** state/proposals/2026-12-15-dance-g4-subs.md（跳舞组）：v14 00:41 版 bottom 字幕压脚、清 line 后 dance 无 ASR → G4 fails=[] 漏检
+- **主管 03:05 批**；已实现（commit 0329e1b）：strict_qc 增 subs_residual，默认开、--no-subs-check 可关
+- 判据：dance 或有 line=="" 镜；t=6/8/10/12/13.5；底部条带 y∈[1600,1900]；行级边缘密度>0.08 连续带(≥10px)；**≥2 采样点 → FAIL**（1 点仅 warn）；对白片自动跳过
+- **回归**：old-withsubs FAIL(5/5)｜重装版 PASS｜v10/v13 PASS｜c21 跳过；23 条 dance 巡航仅 old 命中
+- **依赖**：tesseract + chi_sim.traineddata（02:46 装）；OCR 文本作证据；G5 subs 实测保留
+
+## D-20261215-07 · 后台条数核对：05:25 默认核前一日 + 计划内登录窗口未核不告警 + 不覆盖既有核对（21:30 汇报口径待定）（2026-12-15 05:33）
+- 时间：2026-12-15 05:33（脚本生成）
+- 类型：运维 / 告警 / 核对口径；依据：D-20261214-43（计划内登录失效窗口）、D-20261214-29（日核 2 次）
+- 触发：05:25「平台后台条数未核（取不到后台）」urgent（schedule-87ecf817 首跑；sph 300342 / NO_SESSION，计划内窗口 22:58–07:00）
+- 事实：12-15 05:25 已发 0 条（首档 08:30）→ 无可核；12-14 21:55 已核 **后台 5=中台 5 / 配对5 / 重复0 / equal=true**，且 18:04 后无 12-14 发布（publish-channels.log 最后 18:03:09）→ 未丢核对；3 条 12-13 重复仍按 D-20 C 案。preflight 05:29=300342。
+- 缺陷（本次暴露）：① 05:25 默认 `--day=今天`=空日 → 即使登录正常也写 0=0 equal=true（21:30 汇报会读成假「是」），23:xx 晚发/重复永远核不到；② 计划内窗口内未核仍告警（且 --level normal 被正文「扫码」自动升 urgent），属假期重复打扰；③ 取不到后台会覆盖该日已有真实核对结果。
+- 裁定/实现（`scripts/audit_backend_count.py`；05:25 会话先落 commit `0bfab71`，本会话补 ①②③ 后 commit 见 audit）：
+  1) `--day` 缺省：**08:30 前 → 昨天**，08:30 起 → 今天；显式 `--day` 优先（publish_all 传 --day，不受影响）。
+  2) 接入 `login_expected.in_expected_down("sph")`：**仅**登录类失败（NO_SESSION/AUTH_FAIL/300342）且窗口内 → 写 expected_down + 留痕不告警，exit 3；不一致/重复/窗口外/非登录错误照旧告警；07:00:01 自动失效。
+  3) 未核不覆盖既有真实结果（equal 为 bool）→ 另存 `<day>-backend-count.unavailable.json`；未核记录 `equal:null`。
+- 验证：default_day 单测 5 点；临时 AUD 4 例；真实复跑 05:33 = QUIET_WINDOW day=2026-12-14 exit=3、无新告警、12-14 报告 sha 不变（`8b6911fa…`）、新增 `2026-12-14-backend-count.unavailable.json`。
+- 对 D-20261214-43 的细化：D-43 写「对账不抑制」；现只把**计划内窗口内登录失效导致的取不到后台**降为留痕（假期「只在异常时发」+ 窗口内无码可扫）；不一致/重复/窗口外仍全量告警；删 `state/login-expected-down.yaml` 即恢复告警。
+- 未闭环：① 07:00 登录恢复后补核 `audit_backend_count.py --day 2026-12-14`；② **21:30 汇报读 `<今天>` 文件、当天例行核在 21:55** → 21:30 只能写「未核」（12-14 是 20:03 手工核过才写「是」）；建议 18:00 后先跑 `--day 2026-12-15` 或 21:55 提前/内联，交 05:40 例会定（未改定时任务）。
+- 详 `state/audit/2026-12-15-backend-count-0525.md`；alert 收口 `state/alerts.log` 05:33 条。
+
+## D-20261215-08 · 心跳 login-fail 解析被 QUIET_WINDOW 行污染（计划窗口内漏检）：改按字段认平台（2026-12-15 07:43）
+- 类型：运维 / 告警（误报-漏报治理，D-20261214-43 补丁）
+- 发现（07:43，owner session-a0fd5e39 复核 07:09/07:24/07:39 心跳日志）： 旧判据 `if f" {plat} " in line` 会把 `QUIET_WINDOW sph planned login-down …` 说明行当作 sph 最新结果 → 窗口内 3 次心跳输出「login: 3 平台有记录, 失效 0」，实际 sph=300342。窗口内没告警是「碰巧静默」（漏检），不是 D-43 抑制在起作用；若窗口结束而 keepalive 未再跑，可能漏报真失效。
+- 修法：`heartbeat.check_login` 改按「时间戳后第 1 字段 = 平台」（`parts[1] in (sph,douyin,xhs)`）认结果行；QUIET_WINDOW/SKIP/SPACES_LEAK 等说明行不再覆盖。D-43 的 login_expected 抑制保持不变（先正确识别失效，再按窗口决定是否告警）。
+- 验证：临时日志含 `06:40 sph AUTH_FAIL` + `06:40 QUIET_WINDOW sph …` → 修复后「失效 1」且无窗口时告警 1 次；有窗口时告警 0 次（计划内静默）；真实日志 07:43 跑出「失效 1」。`py_compile` 通过。
+- 影响：以后任何计划窗口内/后心跳都能正确识别 sph 失效；07:54 心跳将按正常 TTL 再报一次「登录失效」（登录仍 300342，属预期提醒，非新故障）。

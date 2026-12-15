@@ -325,9 +325,12 @@ def check_login(quiet):
         say("login: 无心跳日志", quiet); return
     last = {}
     for line in open(p, encoding="utf-8", errors="ignore").read().splitlines()[-40:]:
-        for plat in ("sph", "douyin", "xhs"):
-            if f" {plat} " in line:
-                last[plat] = line
+        # D-20261215-08：按「时间戳后第 1 个字段 = 平台」认结果行。
+        # 旧写法 `f" {plat} " in line` 会被 `QUIET_WINDOW sph …` 这类说明行覆盖掉真正的 AUTH_FAIL 行
+        # （2026-12-15 07:09/07:24/07:39 心跳误报「失效 0」，计划窗口内看似静默实为漏检）。
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] in ("sph", "douyin", "xhs"):
+            last[parts[1]] = line
     bad = [p_ for p_, l in last.items() if "AUTH_FAIL" in l]
     # D-20261214-43：计划内登录失效窗口（state/login-expected-down.yaml，到 until 自动失效）内不重复告警；
     # 窗口内登录页已关、无码可扫，重复「需扫码」无意义且会整夜叫醒休假的鸣总。窗口外/缺字段/过期照旧告警。
