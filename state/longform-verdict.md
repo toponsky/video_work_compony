@@ -45,3 +45,5 @@
 - **数据来源**：AVD 看 YouTube Studio/Analytics（我方采集 05:00 跑全平台，但 AVD 需 Studio）；12-16 05:00 起采
 - **教训**：**YouTube 上传绕过 `publish_youtube.py` 的 QC 闸**（走 UI）→ 闸不生效；
   以后「API 路径必须过闸」「UI 路径必须在 note 记 sha + 人工确认过 gate_align」
+
+- **2026-12-15 22:10 事故**：上线版 ba709f2a 音频空洞（18 段 DH 无声）→ **22:29 已 Unlisted**；**修复版 8938412a**（音频 512.98s / gap 0.02 / QC 从成片音轨 / 产品部 23:12:52 重签 / gate_align 1 OK）→ **待重传**；48h 从新上传时刻起算

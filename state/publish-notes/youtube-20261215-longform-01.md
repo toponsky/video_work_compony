@@ -22,3 +22,12 @@
 ## 补记（诚实）
 - 本次 UI 上传**未事先写入本记录**（当时未立此规）→ 20:32 按 D-20261215-07 补齐；上传前实际已确认 G5 已签 + gate_align OK + vo_qc PASS（CFO 自述），**记录缺失 ≠ 未核，但按新规算"补记"**。
 - **`sau` 登录仍 invalid** → 本次靠「有人在 ego 里登录」；无人登录则无法上传。
+
+
+## ⚠️ 22:10 发现：上线版（ba709f2a）**音频空洞** → 已下架 + 修复
+- 事实：`ffmpeg -f concat -c copy` 拼**异构 AAC** → 段边界丢音；ep1 容器 513.05s / **解码音频 415.55s**（16 处 / 97.5–100.7s），**覆盖全部 18 段 DH 口播 → 数字人无声**。
+- 处置：**CFO 22:29 已将 YouTube 改 Unlisted**；48h 判死线作废（新上传起算）。
+- 修复（23:12）：WAV 源重建音频 → `-c:v copy` mux → **新 final `8938412a`（513.0s）**；`audio_gap_check` **OK（decoded 512.98 / gap 0.02）**；
+  重跑 QC **ASR 从成片音轨**（DH medium min 0.582）→ fails=[] ｜−16.3 LUFS/TP −2.1｜产品部 **23:12:52** 重签（sha256_12=8938412a）→ gate_align 1 OK。
+- 待办：**Owner/CFO 重传**（新片）；重传后按本记录填 URL + 新上线时刻 + 48h 新判死线。
+- 新增硬闸：`strict_qc AUDIO_GAPS`（解码音频 < 容器−0.5s → FAIL）；`scripts/audio_gap_check.py`；**QC 的 ASR 一律从成片音轨**。
