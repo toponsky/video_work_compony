@@ -17,3 +17,6 @@ qr_delivered_at=2026-12-15T07:06:14+00:00
 qr_delivered_file=~/.dsh/im/sph-qr-070545.png
 qr_delivered_feishu=img om_x100b7d3a23b034acc4f7404830 / text om_x100b7d3a235a38b4c4b9efd28f
 qr_note=07:05:26 发现 06:59 码过期→重载取 07:05:45 活码；码约 2 分钟刷新，过期回『重发』再 --snap；登录页保持打开
+qr_delivered_at=2026-12-15T07:42:27+00:00
+qr_delivered_file=~/.dsh/im/sph-qr-074155.png
+qr_note=07:41:34 现截 07:05:45 码已过期→重载登录页(t=1797320494743)取 07:41:55 新活码；07:41 preflight 仍 300342；登录页保持打开；码约 2 分钟刷新，过期回『重发』再 --snap；07:40 告警轮 session-aca3aeb6 投递
