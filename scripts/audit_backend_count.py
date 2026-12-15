@@ -151,13 +151,27 @@ def main():
 
     # 配对：标题前 10 字
     matched, unmatched_backend, dups = [], [], []
+    # 标题匹配 + 时间兜底（标题被缩短/改了时用 create_time 与 published_at 相近来配）
+    matched_central = set()
     for it in day_items:
         key = norm(it.get("short_title") or it.get("desc"))
         hit = None
         for c in central:
             if key and norm(c.get("title")).startswith(key[:10]):
                 hit = c; break
+        if hit is None:
+            bt = create_dt(it.get("create_time"))
+            for c in central:
+                if c.get("slug") in matched_central:
+                    continue
+                try:
+                    ct2 = datetime.datetime.fromisoformat(str(c.get("published_at")).replace("Z", "+00:00"))
+                except Exception:
+                    continue
+                if bt and ct2 and abs((bt - ct2).total_seconds()) <= 1200:
+                    hit = c; break
         if hit:
+            matched_central.add(hit.get("slug"))
             matched.append({"backend": {"title": it.get("short_title"), "create_time": it.get("_iso"),
                                         "object_id": it.get("object_id")}, "central": hit})
         else:

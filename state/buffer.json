@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-15T20:02:12",
- "approved_total": 62,
- "buffer_items": 22,
+ "scanned_at": "2026-12-15T20:17:12",
+ "approved_total": 63,
+ "buffer_items": 23,
  "backup_items": 1,
  "items": [
   {
@@ -189,6 +189,16 @@
    "duration": 25.5,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-15T15:59:58",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c25-orange-3shot",
+   "duration": 29.0,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T20:13:07",
    "published": false,
    "final": [
     "final.mp4"
