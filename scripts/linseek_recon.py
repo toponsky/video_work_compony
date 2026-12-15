@@ -117,14 +117,11 @@ def day_bounds(d, snaps, rows):
     e_next = _early(nxt)
     if e_next:
         end = (float(e_next[0]["wallet"]), e_next[0]["ts"])
-    if end is None:
-        l_d = _late(day_snaps)
-        if l_d:
-            end = (float(l_d[-1]["wallet"]), l_d[-1]["ts"])
     if end is None and nxt:
         end = (float(nxt[0]["wallet"]), nxt[0]["ts"])
-    # 2026-12-15 残余低优先：次日 00:02 快照缺失时，用「次日首条 cost 行的 wallet_before」兜底
-    # （比回退 d 23:58 更准：仍覆盖 23:58–00:02 这 4 分钟）
+    # 2026-12-15：优先级 = 次日 00:02 → **次日首条 cost 行 before** → d 23:58（仅前两者都无时容错）
+    # （原来 l_d 先跑，导致「缺次日 00:02 但次日有 cost 行」时仍用 d 23:58，少计 4 分钟）
+    _end_fallback = ""
     if end is None:
         try:
             _allc = load_cost()
@@ -133,11 +130,18 @@ def day_bounds(d, snaps, rows):
             _later.sort(key=lambda r: str(r.get("at") or ""))
             if _later:
                 end = (float(_later[0]["wallet_before"]), _later[0]["at"])
+                _end_fallback = "次日首行兜底"
         except Exception:
             pass
+    if end is None:
+        l_d = _late(day_snaps)
+        if l_d:
+            end = (float(l_d[-1]["wallet"]), l_d[-1]["ts"])
+            _end_fallback = "d 23:58 容错"
     if start and end:
         sp = round(start[0] + topup - end[0], 6)
-        return sp, f"jsonl 日边界（{start[1][5:16]} → {end[1][5:16]}）", topup
+        _src = f"jsonl 日边界（{start[1][5:16]} → {end[1][5:16]}" + (f"，{_end_fallback}" if _end_fallback else "") + "）"
+        return sp, _src, topup
     # ② 钱包链首尾（cost.json 当天首 before → 末 after）
     non_top = [r for r in rows if not is_topup(r) and r.get("wallet_before") is not None
                and r.get("wallet_after") is not None]
