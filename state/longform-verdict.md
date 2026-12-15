@@ -47,3 +47,7 @@
   以后「API 路径必须过闸」「UI 路径必须在 note 记 sha + 人工确认过 gate_align」
 
 - **2026-12-15 22:10 事故**：上线版 ba709f2a 音频空洞（18 段 DH 无声）→ **22:29 已 Unlisted**；**修复版 8938412a**（音频 512.98s / gap 0.02 / QC 从成片音轨 / 产品部 23:12:52 重签 / gate_align 1 OK）→ **待重传**；48h 从新上传时刻起算
+
+## 23:26 协调员复核（ep1 修复闭环）
+- ep1 修复版 `final.mp4` **8938412a**（513.0s / 42,174,804B）；`audio_gap_check` OK（容器 513.0 / 解码 512.98 / gap 0.02；旧 16 处 100.68s 空洞 → 0）；**qc fails=[]**（全从成片音轨：DH 18 段 medium min 0.582 / 图表 small 8 段 min 0.692 / 数字 ✓ / E4 0 / 静音 PASS / vo_qc −16.3 / TP −2.1）；**human 产品部 2026-12-15T23:12:52**；qca.sha=8938412a=实算 ✓；**gate_align 1 OK / 0 FAIL**。
+- 旧版 `ba709f2a` → `final-v1-audiogaps.mp4` + `qc-v1-ba709f2a.json` 留档；YouTube `qk-PrFgFB9M` 已 Unlisted 22:29 → **待 Owner/CFO 用 8938412a 重传**（48h 判死线从新上传时刻起算）。

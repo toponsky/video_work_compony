@@ -33,3 +33,12 @@
 - 我 19:54 核：`preflight_sph` **OK 视频号已登录**；queue slot1–5 全 **`published`**；`verify_platforms --day 2026-12-15` → **已发布 5 条，三平台未齐 0 条；ALL_OK 三平台齐**；ledger 新增 5 条 channels success。
 - `audit_backend_count --day 2026-12-15`：后台 5 / 中台 5 / 配对 4 / 重复 0；**`BACKEND_ONLY` news-gas @ 19:01:24** → **中台 news-gas 条 需 PATCH（视频号 link/status 配对）** → 协调员/发布班/IT 处理（不阻塞 21:30 报「5/5 三平台齐」）。
 - 21:30 报：**「12-15 5/5 三平台齐；未达 80% 实际 X%；A′ 事故（19:16 重启丢 dh05/B1 qc，已补）」**（**不写「缺视频号」**）。
+
+## 19:10 · 已全部补回（协调员 session-bc3e0bf7 复核）
+
+- **sph 19:05 恢复**（`preflight_sph.py` = OK 视频号已登录）；看守/补发自动完成 5 条 sph：
+  - slot1 news-gas channels **19:01:40**｜slot2 whiteshoes **19:03:06**｜slot3 c21-snow **19:04:37**｜slot4 c22-scale88 **19:06:30**｜slot5 v14 **19:07:57**
+- **复核（19:10）**：queue **5/5 `published`**；ledger 12-15 = **15 行**（5 条 × channels/douyin/xhs）；中台 5/5 `published`、platforms=`['sph','douyin','xhs']`；`verify_platforms --day 2026-12-15` = **已发布 5 条，三平台未齐 0 条，ALL_OK**。
+- **后台条数复核（19:12，`audit_backend_count --day 2026-12-15 --no-email`）**：后台 **5** / 中台 **5** / 配对 4 / 重复 0 → **OK 后台=中台 且无重复**；`BACKEND_ONLY 1 条「你家一年烧多少气7438度」@19:01:24` = news-gas 的**视频号短标题**（中台 title=「你家一年烧多少气？中位数 7,438 度，十年最低」）→ 配对按 title 未识别短标题，**非重复非漏**（计数 5=5 已对）；建议 pairing 加 short_title 匹配（开发部）。
+- **补核 12-14（协调员主责）**：19:06 跑 `audit_backend_count --day 2026-12-14` = **后台 5 / 中台 5 / 配对 5 / 重复 0 → OK**（`state/audits/2026-12-14-backend-count.json` 19:06 更新；05:33 unavailable 留档保留）。
+- 结论：**12-15 五条三平台全齐，无丢档、无重复；缺视频号 5 条已闭环。**

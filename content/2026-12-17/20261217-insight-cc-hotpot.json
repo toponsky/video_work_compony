@@ -1,0 +1,76 @@
+{
+ "slug": "20261217-insight-cc-hotpot",
+ "type": "insight",
+ "badge": "生活真相",
+ "native_audio": true,
+ "hook": "热菜别等凉",
+ "hook_line": "这汤就这么晾一晚上？说多少遍，放凉才进冰箱！",
+ "reveal_line": "热的直接放冰箱才对",
+ "end_hook": "当我没说",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "隔夜菜/热菜进冰箱是高频家常事（「隔夜菜」搜索 16,027、阅读 7,486 万）；但「放凉再冷藏」这个切口在跌（「热菜放冰箱」1,301 / 30日 −27.6%）→ 用 CC 反转/故事型重做切口（《热菜别等凉》：先骂错→查到热的直接冷藏→当我没说）",
+  "evidence": "宽口径（rnote keyword 2026-12-15）：「隔夜菜」搜索 16,027（30日 −0.9%）、阅读 7,486 万（−1.3%）、笔记 4,648（−10.1%）→ 量级大、几乎不跌；窄切口：「热菜放冰箱」1,301（−27.6%）、阅读 78.9 万（−40.5%）；「剩菜放冰箱」822（−44.7%）；「剩菜放凉」「饭菜放凉」「热菜直接放冰箱」无数据。**按 L1 四判（搜索>5,000 且 30日+ 且 阅读>1亿）严格算未达**（30日 −0.9% 为负、阅读 7,486 万 <1 亿）→ test_only:true；格式依据：说教 11 条完播 15.8–42.4%、仅 2/11 ≥35%；CC 反转 n=0 已 4 天（state/insights.md 2026-12-15）；值班/产品部 12-15 23:30 令 P0 #3；**CFO 特批请求已由值班 2026-12-15 23:5x 转交（等 CFO 一句 cfo_override；本 spec 不自填授权）**",
+  "test_only": true
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "**本条不是证据先行型（CC 反转/故事型首验）**：0–10s 是冲突铺垫（她骂丈夫把汤晾桌上），**反转落点 10–12s**（镜3 首 2 秒：掏手机看→愣住＝「热的直接放冰箱才对」），结尾「当我没说」是自嘲收尾（**非科普结语**）。`evidence_on_screen_s` 按 D-05 未实测写 **null**，成片实测如实回填（预计 ≈10.0s，即反转落点，**不按 0s 证据线判**）；240px/主体占比/静音闸照常实测。",
+ "scene_note": "实景=老式厨房（夜）；compose.scene 用 insight-kitchen.png（夜景由 compose prompt 重打光）；0 新图：静帧由 qwen_compose（scene+char）合成，首帧以 stills/s01–s03 为准",
+ "source_structure": "CC 反转首验（值班/产品部 12-15 23:30 选题提案 `state/proposals/2026-12-15-cc-reversal-topic.md`；12-17 备货第 11 条）。三镜：镜1 她半夜撞见整锅汤晾桌上、发火（S1）；镜2 丈夫画外音「你妈说的」(S2)→她顶回去（S1）；镜3 **10–12s 反转**：查手机愣住→默默把锅塞进冰箱→「……当我没说。」",
+ "note": "《生活里的小真相》CC 反转/故事型首验 · 《热菜别等凉》15.0s（5.0/5.0/5.0）/ 3 镜 / **0 新图**（复用 insight-kitchen + insight-host-b，qwen_compose 合成静帧）。结构：**反转落点 10–12s**（镜3 首 2 秒：掏手机→愣住）；**非科普结语**——结尾只留「当我没说」；**不解释细菌/2 小时/危险区**、不涉健康、不加关注 CTA。两说话人：S1=她（女声 30 上下急脾气）；S2=丈夫（画外音，男声，不出人，仅镜2 一句「你妈说的。」）。台词 22 / 20 / 20 字（≥19；占比 84%/76%/76%，check_spec 台词占比告警须清零）；疑问句无「对吧/是不是」独立尾巴；**每镜 2–3 个 `<d>[Chinese]` 锚**（带时间点/说话人；镜2 S2 锚 1 条 + S1 锚 2 条；镜3 两锚间留端锅塞冰箱时间）；每镜 h3_prompt ≥950 字。判据（CC 首验，12-17 起）：**完播 ≥35% 且 3→8s 不跌 >10pp**（state/proposals §5）；若仍 <35% → CC 反转亦不成立。需求：L1 未达 → `test_only:true`；滚动 7 天窗口已满（12-14 grease + 12-15 whiteshoes），**待 CFO 特批 / 主管豁免口径**（`cfo_override`）。首帧/尾帧/动作分开写：首帧 prompts/s0N.compose.txt（qwen_compose）；动作 action；口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "PENDING-2026-12-15 23:5x：0 新图——静帧待 qwen_compose 合成（insight-kitchen 夜景 + insight-host-b）；G0 待签",
+ "stills_plan": [],
+ "compose_note": "0 新图：s01–s03 由 `python3 scripts/qwen_compose.py --scene assets/scenes/insight-kitchen.png --char assets/characters/insight-host-b.png --prompt \"$(cat prompts/s0N.compose.txt)\" --out stills/s0N.png --w 864 --h 1536 --seed 8612062N` 合成（夜景靠 prompt 重打光；锅/手机/冰箱由 prompt 生成）；合成后走标准 G0（still_gate --sign 生活真相组）",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "old Chinese kitchen at night, warm overhead ceiling lamp, dark corners, old white tiles, worn wooden counter; a large soup pot with its lid off sits on the counter, steam rising; the woman stands at the counter in a medium shot from the waist up, one hand on her hip, the other index finger pointing at the pot, eyebrows furrowed, mouth open as if scolding, looking off-screen to the right; if possible show the pot and the counter clearly and keep the scene at night; photorealistic, vertical 9:16, no text",
+    "scene_note": "夜景由 prompt 重打光；0 新图，qwen_compose 合成"
+   },
+   "native": true,
+   "line": "这汤就这么晾一晚上？说多少遍，放凉才进冰箱！",
+   "dur": 5.0,
+   "action": "She leans forward and jabs her finger at the pot twice, then flings her hand toward the off-screen right and frowns harder; steam keeps rising from the pot; the pot stays open on the counter the whole shot.",
+   "camera": "locked-off medium shot, slightly low angle, very slight slow push-in toward her face",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nAn old Chinese kitchen at night: old white tiles, a worn wooden counter, a gas stove; warm overhead ceiling lamp, dark corners; a LARGE SOUP POT with its lid off sits on the counter, steam rising.\nFIRST FRAME: medium shot from the waist up; the woman (S1) — an ordinary Chinese woman in her thirties, no makeup, natural skin, hair tied loosely, plain home clothes — stands beside the counter, one hand on her hip, the other index finger pointing at the open pot; eyebrows furrowed, mouth open, angry; she looks off-screen to the right at her husband.\nACTION: she leans forward and jabs her finger at the pot twice, then flings her hand toward the off-screen right and frowns harder; steam keeps rising from the pot; the pot stays open on the counter the whole shot.\nCamera: locked-off medium shot, slightly low angle, very slight slow push-in toward her face.\nDialog:\nAt 00:00.5 (S1): <d>[Chinese] 这汤就这么晾一晚上？</d>\nAt 00:02.2 (S1): <d>[Chinese] 说多少遍，放凉才进冰箱！</d>\nS1 voice: a Chinese woman in her thirties, sharp, impatient, everyday tone, spoken once each, clearly. No other speaker. No on-screen text, no subtitles, no third person.\noverall_soundscape: quiet kitchen at night, soft bubbling from the pot, a low fridge hum.\nnon_diegetic_music: none.\nphotorealistic, realistic skin texture, no watermark.",
+   "seed": 86120620
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "old Chinese kitchen at night, warm overhead ceiling lamp; same woman, medium close-up from chest up, head turned sharply toward the off-screen right, eyes wide, lips just opening to retort, incredulous mocking half-smile; the open soup pot with steam at the bottom-left edge; no other person; photorealistic, vertical 9:16, no text",
+    "scene_note": "夜景由 prompt 重打光；0 新图，qwen_compose 合成（丈夫不出人）"
+   },
+   "native": true,
+   "line": "你妈说的。我妈说的就对？你少拿我妈压我！",
+   "dur": 5.0,
+   "action": "She hears the off-screen voice from the right, snaps her head toward it, her eyes narrow and her lips curl into a mocking half-smile; she leans back slightly and throws her free hand out in a dismissive gesture; the steam drifts.",
+   "camera": "static medium close-up, slight slow push-in on her face",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old Chinese kitchen at night: warm overhead ceiling lamp, dark kitchen background; the open soup pot with steam at the bottom-left edge of the frame.\nFIRST FRAME: medium close-up from chest up; the woman (S1) has just turned her head sharply toward the off-screen right (where her husband's voice comes from), eyes wide, mouth opening to retort; the open pot is at the bottom-left edge.\nACTION: she hears the off-screen voice from the right, snaps her head toward it, her eyes narrow and her lips curl into a mocking half-smile; she leans back slightly and throws her free hand out in a dismissive gesture; the steam drifts.\nCamera: static medium close-up, slight slow push-in on her face.\nDialog:\nAt 00:00.6 (S2, off-screen, from the right, never visible): <d>[Chinese] 你妈说的。</d>\nAt 00:01.8 (S1): <d>[Chinese] 我妈说的就对？</d>\nAt 00:03.0 (S1): <d>[Chinese] 你少拿我妈压我！</d>\nS1 voice: a Chinese woman in her thirties, sharp, snappy, incredulous, everyday tone. S2 voice: a Chinese man in his thirties, off-screen voice only, flat, defensive, a little sheepish, never appears in frame. Each line spoken once, clearly. No cuts, no other person visible, no on-screen text, no subtitles.\noverall_soundscape: kitchen at night, soft bubbling from the pot, a chair creak off-screen.\nnon_diegetic_music: none.\nphotorealistic, realistic skin texture, no watermark.",
+   "seed": 86120630
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "old Chinese kitchen at night, warm overhead ceiling lamp; same woman, medium close-up from chest up, standing between the counter (open soup pot on it, left) and an old fridge (right); she holds a smartphone and looks down at its screen, phone screen light on her face, STUNNED expression (eyes wide, eyebrows lifted, mouth slightly open); photorealistic, vertical 9:16, no text",
+    "scene_note": "夜景由 prompt 重打光；0 新图，qwen_compose 合成（含冰箱/手机）"
+   },
+   "native": true,
+   "line": "啊？原来热的直接放冰箱才对……当我没说。",
+   "dur": 5.0,
+   "action": "From 00:00.0 to 00:01.8 — REVERSAL: she taps the phone once and freezes, eyes widening, eyebrows lifting, blinking in disbelief; then at 00:02.0 she quietly pockets the phone, picks up the whole pot with both hands, carries it to the right and pushes it into the fridge; the fridge door closes with a soft thump around 00:03.8; at 00:04.0 she turns her head slightly toward the camera with a sheepish look and murmurs her last line.",
+   "camera": "static medium close-up, then follows her slightly to the right and settles on the closed fridge door",
+   "h3_prompt": "Vertical 9:16, single continuous shot, 5 seconds, no cuts.\nSame old Chinese kitchen at night, warm overhead ceiling lamp; the open soup pot on the counter at the left, an old fridge at the right.\nFIRST FRAME: medium close-up from chest up; the woman (S1) stands between the counter and the fridge, holding a smartphone in her right hand and looking down at the screen, phone screen light on her face, her expression shifting from doubt to STUNNED; the open pot beside her.\nACTION: from 00:00.0 to 00:01.8 — REVERSAL: she taps the phone once and freezes, eyes widening, eyebrows lifting, blinking in disbelief (she has just read that hot food can go straight into the fridge); then at 00:02.0 she quietly pockets the phone, picks up the whole pot with both hands, carries it to the right and pushes it into the fridge; the fridge door closes with a soft thump around 00:03.8; at 00:04.0 she turns her head slightly toward the camera with a sheepish, resigned look and murmurs her last line.\nCamera: static medium close-up, then follows her slightly to the right and settles on the closed fridge door.\nDialog:\nAt 00:00.6 (S1, surprised, half-muttering): <d>[Chinese] 啊？原来热的直接放冰箱才对……</d>\nAt 00:03.9 (S1, flat, sheepish, low voice): <d>[Chinese] 当我没说。</d>\nS1 voice: a Chinese woman in her thirties, everyday tone — the first line surprised and realizing, the second line flat, sheepish and low. No other speaker. No on-screen text, no subtitles, no third person.\noverall_soundscape: quiet night kitchen, fridge door thump, pot set down, a soft sigh.\nnon_diegetic_music: none.\nphotorealistic, realistic skin texture, no watermark.",
+   "seed": 86120640
+  }
+ ]
+}

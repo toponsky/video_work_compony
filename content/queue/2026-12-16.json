@@ -1,0 +1,393 @@
+{
+ "day": "2026-12-16",
+ "date": "2026-12-16",
+ "platform": "sph",
+ "built_at": "2026-12-15T22:30:00+00:00",
+ "built_by": "开发部 · 22:30 建队班（值班经理 db051b1d；只建队列：不出片、不渲染、不发布、不注册中台）",
+ "built_actual_at": "2026-12-15T22:33:28Z",
+ "note": "12-16 队列（2026-12-15 22:35 建队；按 company/23-quality-gate.md）。五档：slot1 `20261216-news-sppi` ready（6d059ebd；51.375s）／slot2 `20261216-insight-sweater` ready（51d91ab3；15.600s +0.60 note）／slot3 `20261213-c19-deposit` ready（7a59cb96）／slot4 `20261214-c29-onebite` ready（a4522807）／**slot5 `20261216-longform-02` pending（b894fdbc；185.00s；G5 22:45–23:10 → 23:15 判）**。依据：`state/12-16-slot-plan-draft.md`（18:40 定稿更新）+ `state/12-16-queue-precheck.md` + 主管 19:58 定稿 + 值班经理 night-watch。12-15 已 5/5 三平台齐（无待补 sph）。",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "schedule_note": "08:30 发 [1,2]（slot1 SPPI 新闻 + slot2 毛衣）；12:30 发 [3]（c19）；18:00 发 [4,5]（c29 + longform-02；slot5 23:15 未 ready → 仅发 slot4，slot5 空 + 报备）。与 12-15 同发次。",
+ "profile": "Profile 2",
+ "profile_note": "API 路径默认 Profile 2；每批前 15 分钟 `preflight_sph.py` 必须 PASS 并 tee 留时间戳（08:15 / 12:15 / 17:45）；07:00 先验证视频号登录。12-15 视频号 300342 中断 20.5h（12-14 22:40→12-15 19:00，已恢复，19:01–19:07 补发 5 条）；若再失效 → 按 degrade_on_sph_fail 降级 dy+xhs + `published_partial` + 飞书 + 日报，扫后补发 owner=当班值守→建队班→12-16 08:00 preflight。",
+ "carryover_check": {
+  "source": "content/queue/2026-12-15.json",
+  "checked_at": "2026-12-15T23:00:06+00:00",
+  "items_total": 5,
+  "published": 5,
+  "top_level_backup_or_ready_unpublished": 0,
+  "nested_backup_entries": 4,
+  "nested_backup_unique_slugs": 3,
+  "nested_backup_qc_pass": 3,
+  "nested_backup_blocked": 0,
+  "note": "12-15 顶层 5/5 published（三平台齐 ALL_OK）；递归扫 status∈(backup/ready/pending) 且 file 存在 = 4 条嵌套 backup（3 个唯一 slug：wrapfilm / c19-deposit / v12），逐条四查+sha256_12+qc_assembly+gate_align+audio_gap 全过、均未发布 → **0 条被拦**；c19 已取为 12-16 slot3。12-15 已发 5 条 + 12-16/12-17 全库 audio_gap_check 唯 ep1（longform-01）FAIL → 修 排 A′/B2 后/夜班（长口播-01；不影响 12-16）。"
+ },
+ "empty_slots_note": "无空槽：五档全有片/已签（slot1–4 ready；slot5 longform-02 于 22:47:36 G5 签核、23:15 判 ready）。不写 empty_slots:[5]。若 18:00 前 slot5 因标准口径被 CFO 拦下 → 改为 slot5 空 + empty_slots:[5] + 报备（不拿未签核片顶）。",
+ "gate_state": {
+  "signed_ready_now": 5,
+  "signed_ready_now_note": "slot1 `20261216-news-sppi`（qc 17:58:43 > final 17:53:13 / fails=[] / G5 新闻组 17:58:43 六项 / sha256_12=6d059ebd / gate_align 1 OK）、slot2 `20261216-insight-sweater`（qc 15:14:10 > final 14:25:45 / G5 生活真相组 15:11:15 六项 / sha256_12=51d91ab3 / gate_align 1 OK）、slot3 `20261213-c19-deposit`（qc 18:05:25 > final 12-13 19:36:57 / G5 搞笑组 12-13 19:51:34 六项 / sha256_12=7a59cb96 / gate_align 1 OK）、slot4 `20261214-c29-onebite`（qc 18:05:26 > final 02:14:26 / G5 搞笑组 02:23:46 六项 / sha256_12=a4522807 / gate_align 1 OK）、slot5 `20261216-longform-02`（qc 22:51:35 > final 21:53:26 / fails=[] / G5 产品部 22:47:36 六项 / sha256_12=b894fdbc / gate_align 1 OK；185.00s 长口播专项 QC——G4 120s 口径风险见 open_risks）；**5/5 ready**；precheck 5 可发/0 坏；gate_align --queue 5 OK/0 FAIL；12-17 备货 8 条（+B2 待 G4/G5 → 9）。",
+  "pending_production": "无（slot5 已于 2026-12-15T22:47:36 产品部 G5 签核；23:15 判 ready）",
+  "qc_blocked": "0 条（12-15 队列 4 条嵌套 backup（3 唯一 slug）+ 12-16 五档，四查+sha+gate_align+audio_gap 全过；无「qc.json 缺 / fails 非空 / 无 human_checked / qc 旧于成片」条目；未接位的见 blocked）"
+ },
+ "qc_gate_audit": {
+  "checked_at": "2026-12-15T23:00:06+00:00",
+  "standard": "company/23-quality-gate.md §7；scripts/daily_publish.py::_qc_gate() + gate_align（human.sha256_12 == final sha 且 human.at ≥ final mtime；QC_SIG_UNBOUND/STALE/BEFORE_FINAL/ASM_STALE）",
+  "today_queue_backups": {
+   "source": "content/queue/2026-12-15.json",
+   "entries": 4,
+   "unique_slugs": [
+    "20261213-insight-wrapfilm",
+    "20261213-c19-deposit",
+    "20261213-dance-rabbit-mei-v12"
+   ],
+   "all_pass": true,
+   "blocked": [],
+   "detail": "4 条均为 items[*].backup（status=ready、file 存在；顶层无未发 backup/ready 条目）。逐条实核：wrapfilm（qc 18:05:25 / fails=[] / 生活真相组 12-13 19:58:11 六项 / sha 2a33d7365522 / gate_align 1 OK 0 FAIL / audio_gap 0.11s）；c19-deposit（在 items[2].backup 与 items[3].backup 各 1 次；qc 18:05:25 / 搞笑组 12-13 19:51:34 六项 / sha 7a59cb969d35 / gate_align 1 OK / gap 0.03s）；v12（qc 18:05:25 / 跳舞组 12-13 10:30:18 六项 / sha 13a31f920d5b / gate_align 1 OK / gap 0.10s）；均未发布（ledger/中台 0 命中）。**0 条被拦**。"
+  },
+  "tomorrow_items": "slot1–4 四查全过（见 items.qcheck）；slot5 G5 22:47:36 后四查全过（qc 22:51:35 > final 21:53:26，sha=b894fdbc）；5/5 ready；0 条未签核进队。",
+  "slots": "5 OK / 0 FAIL（gate_align --queue 实跑）；precheck 5 可发 / 0 坏。"
+ },
+ "owner_decisions_needed": [
+  "slot5 longform-02：**已解除**（产品部 G5 2026-12-15T22:47:36 六项；主管 22:53 亲手核 ready；23:15 判 ready；不写 empty_slots）。",
+  "slot5 short：**已定**「AI写作能替人写吗」（9 字符；主管 22:53 认；_BAD_UI_CHARS 无命中）。",
+  "**长口播 G4 时长口径（CFO/鸣总）**：longform-02 185.00s 超 company/23 G4「5–120s」；qc 为长口播专项 QC（非 strict_qc 产物）；company/23 无长口播例外、队列无「鸣总 免审」→ 四查虽过、发布闸可发，但按唯一标准有 G4 合规缺口。建议：鸣总/CFO 书面确认长口播时长口径并写入 company/23 例外，或改 ≤120s；12-16 18:00 slot5 发布与否请 CFO 明确（不擅自放宽）。",
+  "ep1 longform-01 音频空洞修+重签+YouTube 重传（Owner/CFO；不占 12-16）",
+  "c19/c29 desc 已于 23:00 建队班修正（原 12-16 队列 desc 与剧情不符：c19 写成租房押金；c29 写成一只接一只）；发布班按本队列最新 desc/short 执行。"
+ ],
+ "open_risks": [
+  "**长口播 185.00s 超 company/23 G4 5–120s**（qc 为长口播专项 QC，非 strict_qc；无鸣总免审）→ 发布闸四查过，但按唯一标准有 G4 口径缺口；需 CFO/鸣总 书面确认（见 owner_decisions_needed）。",
+  "slot5 185.00s（+2.07% vs 原 181.30；DH 格差 18×0.21s）；静音 −35dB 1.505s 贴边（按 −40dB 1.434s 判 PASS，12-16 例会统一阈值）；整片 medium 未跑（DH 18 段 medium + 图表 small 8 段，可复跑）。",
+  "slot2 毛衣 15.600s = spec 15.0 +0.60 贴 ±0.6 上限（重混 loudnorm +0.06s）→ 发布 note 如实写。",
+  "12-16 视频号登录若再失效 → 降级 dy+xhs + published_partial（补发链）；08:00 preflight 必跑。",
+  "ep1 修排后/夜班（不占 12-16 slot1–4）；news-gas 中台 BACKEND_ONLY 待 PATCH（协调员/发布班/IT）。"
+ ],
+ "items": [
+  {
+   "slot": 1,
+   "slug": "20261216-news-sppi",
+   "file": "content/output/20261216-news-sppi/final.mp4",
+   "title": "会计费一年涨 13.8%、快递涨 13%：爱尔兰服务业价格 Q3 同比涨 1%",
+   "short": "会计费一年涨13.8%",
+   "desc": "爱尔兰中央统计局 12 月 15 日公布三季度服务业生产者价格指数：整体同比涨 1%、环比涨 1.8%；会计服务一年涨 13.8%、邮政快递涨 13%、管理咨询涨 11.3%。这是企业服务报价（SPPI），不是 CPI，也不等于你的账单。本视频由 AI 生成。#爱尔兰 #经济数据 #会计 #快递 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "新闻",
+   "gate": "ready",
+   "spec": "content/2026-12-16/20261216-news-sppi.json",
+   "qc": "content/output/20261216-news-sppi/qc.json",
+   "sources": "content/output/20261216-news-sppi/sources.md",
+   "sha256": "6d059ebdd93fdb7d4b5468f1dfb0764af4c10e82eca1ae822e1b4a8b4511c256",
+   "event_date": "2026-12-15",
+   "duration": 51.375,
+   "qcheck": "四查全过：qc 17:58:43 > final 17:53:13；fails=[]；human_checked 新闻组 17:58:43 六项 + sha256_12=6d059ebd；qca=6d059ebd；gate_align 1 OK/0 FAIL；vo_qc −16.0/TP −4.5；WER 4.76%；锚 9/9；subject_ratio min 17.12%。",
+   "note": "SPPI 新闻（CSO Q3 2026；事件 12-15 11:00 → 12-16 08:30 = 21.5h ≤24h）；G5 17:42:31 对 v1 无效 → 17:58:43 对 v2 重签（sha 6d059ebd）；short 11 字符；sources 顶层 F1–F16。"
+  },
+  {
+   "slot": 2,
+   "slug": "20261216-insight-sweater",
+   "file": "content/output/20261216-insight-sweater/final.mp4",
+   "title": "毛衣别挂着晾",
+   "short": "毛衣别挂着晾",
+   "desc": "两件同款毛衣同框：一件挂着晾，肩部鼓包、下摆被拉长；一件平铺阴干，形状还在。毛衣别挂着晾。本视频由 AI 生成。#生活小妙招 #毛衣 #收纳 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "spec": "content/2026-12-16/20261216-insight-sweater.json",
+   "qc": "content/output/20261216-insight-sweater/qc.json",
+   "sha256": "51d91ab3f3f104cc5c3f33f88dadb8af9d5b2fd84e16b93ea7785d5f39b6f650",
+   "duration": 15.6,
+   "qcheck": "四查全过：qc 15:14:10 > final 14:25:45；fails=[]；human_checked 生活真相组 15:11:15 六项 + sha256_12=51d91ab3；qca=51d91ab3；gate_align 1 OK/0 FAIL；LUFS −14.82（∈[−15.5,−14.5]）/TP −3.1；subject_ratio 四点 min 11.0；静音 0.92s；ASR 0.882/0.824/0.750。",
+   "note": "15.600s（spec 15.0，+0.60 贴在 ±0.6 上限，重混 loudnorm +0.06s）→ 12-16 排期/发布 note 如实写；−15 重混版（旧 68964193 −13.56 作废 → final-v2-lufs1356.mp4 留档；v1 9.64 → final-v1-ratio964.mp4）；镜1 v2 重渲；G5 15:11:15。",
+   "backup": {
+    "slug": "20261213-insight-wrapfilm",
+    "file": "content/output/20261213-insight-wrapfilm/final.mp4",
+    "title": "保鲜膜别直接盖热菜",
+    "desc": "热菜别直接盖保鲜膜，闷着的水汽和油会让膜贴到菜上。本视频由 AI 生成。#生活小妙招 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:25 / fails=[] / human_checked 生活真相组 2026-12-13T19:58:11 六项齐 / qc 新于 final(12-13 19:45:20)；15.42s / 1080×1920 / motion 3.2 / peak −2.3dB / −15.02 LUFS / sha256_12=2a33d7365522 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.11s；未发布。",
+    "note": "草案/产品部：毛衣 G4/G5 不过 → 顶 12-16 08:30 slot2（池内已签、0 生产 0 新图）；顶上后仍须过发布闸。"
+   }
+  },
+  {
+   "slot": 3,
+   "slug": "20261213-c19-deposit",
+   "file": "content/output/20261213-c19-deposit/final.mp4",
+   "title": "先交押金",
+   "short": "先交押金",
+   "desc": "村民来赊袋米，老板说要先交押金；他掏出一整塑料袋鸡蛋放到柜台上：这袋鸡蛋，押金。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "spec": "content/2026-12-13/20261213-c19-deposit.json",
+   "qc": "content/output/20261213-c19-deposit/qc.json",
+   "sha256": "7a59cb969d357403450100a10a66b08adedc9eaa7794429c8dd4b93b6e0302a1",
+   "duration": 16.33,
+   "qcheck": "四查过：fails=[]；human 搞笑组 12-13 19:51:34 六项 + sha256_12=7a59cb96（18:05 回填）；gate_align 1 OK/0 FAIL；audio_gap 0.03s。",
+   "note": "12-13 G5 搞笑组；sha 回填（sha256_12_backfilled）；12-16 12:30 发 slot3。",
+   "backup": {
+    "slug": "20261214-c28-sweater",
+    "file": "content/output/20261214-c28-sweater/final.mp4",
+    "title": "毛衣里掉出钱",
+    "desc": "她嫌妈妈寄来的旧毛衣土气要扔，结果抖出一沓私房钱。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:26 / fails=[] / human_checked 搞笑组 2026-12-15T03:13:51 六项齐 / qc 新于 final(03:08:18)；16.29s / 1080×1920 / motion 1.8 / peak −6.2dB / −15.61 LUFS / sha256_12=e2baf51cfcba 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.0s；未发布。",
+    "note": "草案：slot3 c19 不过 → c28-sweater 顶（同搞笑线、G5 03:13:51、池内已签、0 生产 0 新图）；顶上后仍须过发布闸。"
+   }
+  },
+  {
+   "slot": 4,
+   "slug": "20261214-c29-onebite",
+   "file": "content/output/20261214-c29-onebite/final.mp4",
+   "title": "就尝一只",
+   "short": "就尝一只",
+   "desc": "说好今晚一口不吃，结果一盆小龙虾全空了；她坚称：我就尝一只。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "spec": "content/2026-12-14/20261214-c29-onebite.json",
+   "qc": "content/output/20261214-c29-onebite/qc.json",
+   "sha256": "a4522807773ac9e59db142cd1fbe83f12a356f2ae363d971155a0bb72220f5de",
+   "duration": 16.33,
+   "qcheck": "四查过：fails=[]；human 搞笑组 02:23:46 六项 + sha256_12=a4522807（18:05 回填）；gate_align 1 OK/0 FAIL；audio_gap 0.0s。",
+   "note": "12-15 G5 搞笑组；sha 回填；12-16 18:00 发 slot4（与 slot5 同批）。",
+   "backup": {
+    "slug": "20261214-c28-sweater",
+    "file": "content/output/20261214-c28-sweater/final.mp4",
+    "title": "毛衣里掉出钱",
+    "desc": "她嫌妈妈寄来的旧毛衣土气要扔，结果抖出一沓私房钱。本视频由 AI 生成。#搞笑 #反转 #AI生成",
+    "status": "ready",
+    "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:26 / fails=[] / human_checked 搞笑组 2026-12-15T03:13:51 六项齐 / qc 新于 final(03:08:18)；16.29s / 1080×1920 / motion 1.8 / peak −6.2dB / −15.61 LUFS / sha256_12=e2baf51cfcba 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.0s；未发布。",
+    "note": "草案 slot4 备选 c28-sweater（G5 03:13:51）；再备 c25-orange（25.54s，池内已签）留池；顶上后仍须过发布闸。"
+   }
+  },
+  {
+   "slot": 5,
+   "slug": "20261216-longform-02",
+   "file": "content/output/20261216-longform-02/final.mp4",
+   "title": "AI 写作能不能替人写？我们用 DeepSeek 写了 100+ 篇剧本之后",
+   "short": "AI写作能替人写吗",
+   "desc": "我们用 DeepSeek 写了 100 多篇短剧本：能写，但第一遍不能直接拍；模型只负责初稿，质量判断必须由人完成。3 分钟主力首条。本视频由 AI 生成。#AI写作 #长口播 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "长口播",
+   "gate": "ready",
+   "spec": "content/2026-12-16/20261216-longform-02.json",
+   "qc": "content/output/20261216-longform-02/qc.json",
+   "sha256": "b894fdbc31d74fbf74a88b617b8cafc999180bc08067fd66cda531a0042959cc",
+   "duration": 185.0,
+   "qcheck": "四查全过（2026-12-15 建队班 22:30/23:00 实核）：qc 22:51:35 > final 21:53:26；fails=[]；human_checked 产品部 2026-12-15T22:47:36 六项齐 + sha256_12=b894fdbc；qc_assembly.final.sha256=b894fdbc… 与成片实测一致；gate_align 1 OK/0 FAIL；audio_gap 0.01s；185.00s / 1080×1920 / −16.18 LUFS / TP −2.07 / peak −2.1dB / DH 18 段 medium min 0.811 / 图表 small 8 段 / 数字 6/6 / E4 0 / subject_ratio min 16.74% / 静音 −40dB 1.43s（−35dB 1.505s 贴边注）；未发布。",
+   "pending_reason": "已解除：产品部 G5 2026-12-15T22:47:36 六项签核（sha b894fdbc）；主管 22:53 亲手核 ready；23:15 判 ready。",
+   "note": "3 分钟主力首条（D 形态；A′ 吹到 3.0min：spec 回填 184.991；final 185.00s +2.07%；DH 18 段；DH 格差 18×0.21s；重混 −16.2（旧 02495d2a −16.99 作废）；静音 −40dB 1.434s（−35dB 1.505s 贴边））；**short 待产品部 A′ 交付/23:15 回填**；18:00 发（与 slot4 同批）。；【22:54 回填】G5 产品部 22:47:36（六项）｜fails=[]｜185.0s｜−16.18 LUFS / TP −2.07｜DH 18 段 medium min 0.811 / 图表 small 8 段 / 数字 ✓｜E4 0｜ratio min 16.74｜静音 PASS｜audio gap 0.01s｜sha b894fdbc31d7｜gate_align 1 OK 0 FAIL。｜【23:00 建队班复核】四查+sha+gate_align+audio_gap 全过 → status=ready/gate=ready；short=「AI写作能替人写吗」（9 字符，主管 22:53 认）；不写 empty_slots；G4 120s 口径风险见 open_risks。",
+   "qc_assembly": {
+    "final_sha256": "b894fdbc31d74fbf74a88b617b8cafc999180bc08067fd66cda531a0042959cc",
+    "size": 28484500,
+    "mtime": "2026-12-15T21:53:26",
+    "note": "长口播专项 QC（非 strict_qc 产物）；DH 18 段 medium（成片音轨，min 0.811）+ 图表 small 8 段 + 数字 6/6；E4 0；静音 −40dB 1.43s；subject_ratio min 16.74%；I −16.18 / TP −2.07；gate_align 1 OK/0 FAIL"
+   }
+  }
+ ],
+ "fallback_pool": {
+  "note": "池口径＝state/buffer.json + state/voided.json。**buffer_scan 实测：建队前 22:32 = 缓冲池 23 条（approved 63）；22:50 = 19 条（12-16 排走 sppi/sweater/c19/c29 后）；23:00:23 = 20 条（B2 c26-3shot 22:59:44 G5 入池）**，backup-only 恒 1 条（insight-fridge）。12-16 已排 5 条（4 条池内 sppi/sweater/c19/c29 + longform-02 G5 后已排期、不计池）；12-16 备选：slot2 → 20261213-insight-wrapfilm；slot3/slot4 → 20261214-c28-sweater（四查+gate_align+audio_gap 全过，池内已签、未发布）；slot5 无备选（长口播池内无已签 3 分钟片；G5 已过；若发布前被 CFO 按口径拦下则 slot5 空并报备，不拿未签核片顶）。12-17 备货（池内，9 条）：c23/c24/c25/c26/c27（2 镜 25.5s）+ c23/c24/c25 3shot（29.0s）+ B2 c26-3shot（29.17s，67ddbdf0，22:59:44 G5）。",
+  "buffer_scan_22_50": {
+   "buffer_items": 19,
+   "backup_items": 1,
+   "approved_total": 64,
+   "read_at": "2026-12-15T22:50:15"
+  },
+  "backlog_可上卡_line": "backlog 可上卡 20 条（backup-only 1 条）",
+  "items": [
+   {
+    "slug": "20261213-insight-wrapfilm",
+    "wired_as": "slot2.backup"
+   },
+   {
+    "slug": "20261214-c28-sweater",
+    "wired_as": "slot3.backup + slot4.backup"
+   }
+  ],
+  "buffer_scan_at_build": {
+   "read_at": "2026-12-15T22:32:58+00:00",
+   "buffer_items": 23,
+   "backup_items": 1,
+   "approved_total": 63
+  },
+  "buffer_scan_latest": {
+   "read_at": "2026-12-15T23:00:23+00:00",
+   "buffer_items": 20,
+   "backup_items": 1,
+   "approved_total": 65
+  }
+ },
+ "blocked": [
+  {
+   "slug": "20261215-news-gas",
+   "type": "already_published",
+   "reason": "12-15 08:30/19:01 已发布（三平台齐），不可复用。"
+  },
+  {
+   "slug": "20261215-insight-whiteshoes",
+   "type": "already_published",
+   "reason": "12-15 08:30/19:03 已发布（三平台齐），不可复用。"
+  },
+  {
+   "slug": "20261214-c21-snow",
+   "type": "already_published",
+   "reason": "12-15 12:30 已发布（三平台齐），不可复用。"
+  },
+  {
+   "slug": "20261214-c22-scale88",
+   "type": "already_published",
+   "reason": "12-15 18:00 已发布（三平台齐），不可复用。"
+  },
+  {
+   "slug": "20261215-dance-rabbit-mei-v14",
+   "type": "already_published",
+   "reason": "12-15 18:00/19:07 已发布（三平台齐），不可复用。"
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "type": "policy_not_wired",
+   "reason": "QC 四查全过（qc 18:05:25 / fails=[] / 跳舞组 12-13 10:30:18 六项 / sha 13a31f920d5b / gate_align 1 OK / gap 0.10s），但 12-16 周三非舞日、slot5 给长口播 → 不接位，留池；非 QC 拦截。另：spec 缺 demand（check_spec DEMAND_FAIL，12-13 历史件），若启用须补 demand 或书面记录。"
+  },
+  {
+   "slug": "20261210-insight-fridge",
+   "type": "backup_only",
+   "reason": "四查全过但 backup-only（美型/说教争议，启用须 CFO/鸣总口径）；且生活真相 ≤1/天（slot2 已排 sweater）。"
+  },
+  {
+   "slug": "20261216-c26-parcel-3shot",
+   "type": "deferred_to_1217",
+   "reason": "B2 12-17 备货：final 22:06:09 67ddbdf0 / 29.17s；G4 fails=[] + G5 搞笑组 2026-12-15T22:59:44 六项；gate_align 1 OK / audio_gap 0.0s；未发布 → 12-17 备货第 9 条，不进 12-16 队列。"
+  }
+ ],
+ "sources": [
+  "company/23-quality-gate.md",
+  "demands/2026-12-15-tonight.md（CFO 20:00 定档；§八 12-16 三批五档）",
+  "state/12-16-slot-plan-draft.md（18:40 定稿更新）",
+  "state/12-16-queue-precheck.md（生產班 20:19 数据包）",
+  "state/12-16-handoff.md",
+  "state/night-watch.md（2026-12-15 22:55）",
+  "state/policy.yaml（2026-12-13T23:02）",
+  "state/buffer.json（2026-12-15 22:50 扫）+ state/voided.json + state/buffer-backup.json",
+  "state/sph-pending-2026-12-15.md（已 5/5 三平台齐收口）",
+  "state/longform-verdict.md",
+  "content/queue/2026-12-15.json（结构模板 + 当日 backup 审计对象）",
+  "content/2026-12-16/20261216-news-sppi.json、20261216-insight-sweater.json、20261216-longform-02.json",
+  "content/2026-12-13/20261213-c19-deposit.json、content/2026-12-14/20261214-c29-onebite.json、20261214-c28-sweater.json",
+  "state/audit/2026-12-15-queue-2026-12-16-audit.md（本班审计报告）"
+ ],
+ "degraded_notes": "12-15 sph 300342 中断 20.5h（12-14 22:40→12-15 19:00；鸣总 19:00 扫码 → 看守 77695 19:01–19:07 自动补 5 条；verify ALL_OK；audit 配对 4 → news-gas 中台 BACKEND_ONLY 待 PATCH）。12-16 08:00 preflight 仍须跑。",
+ "built_checks": "22:30–23:05 建队班（session-cbbba25b）实跑：precheck **5 可发 / 0 坏**；gate_align --queue **5 OK / 0 FAIL**；12-15 嵌套 backup 4 条（3 唯一 slug）四查+sha+gate_align+audio_gap 全过、0 拦下；buffer_scan 22:50 = 缓冲池 **19 正选 + 1 备**（≥3，不告警）；c19/c29 desc 修正；slot5 回填 ready（short「AI写作能替人写吗」）。主管 22:40/22:53 核；22:30 生產班 20:19 预核 4 ready + slot5 pending。",
+ "empty_slots": [],
+ "build_audit": {
+  "by": "开发部 · 22:30 建队列班（session-cbbba25b）",
+  "at": "2026-12-15T23:02:04+00:00",
+  "today_queue": "content/queue/2026-12-15.json",
+  "tomorrow_queue": "content/queue/2026-12-16.json",
+  "tomorrow_slots": [
+   {
+    "slot": 1,
+    "time": "08:30",
+    "slug": "20261216-news-sppi",
+    "line": "新闻",
+    "status": "ready",
+    "duration": 51.375,
+    "sha256_12": "6d059ebdd93f"
+   },
+   {
+    "slot": 2,
+    "time": "08:30",
+    "slug": "20261216-insight-sweater",
+    "line": "生活真相",
+    "status": "ready",
+    "duration": 15.6,
+    "sha256_12": "51d91ab3f3f1"
+   },
+   {
+    "slot": 3,
+    "time": "12:30",
+    "slug": "20261213-c19-deposit",
+    "line": "搞笑",
+    "status": "ready",
+    "duration": 16.33,
+    "sha256_12": "7a59cb969d35"
+   },
+   {
+    "slot": 4,
+    "time": "18:00",
+    "slug": "20261214-c29-onebite",
+    "line": "搞笑",
+    "status": "ready",
+    "duration": 16.33,
+    "sha256_12": "a4522807773a"
+   },
+   {
+    "slot": 5,
+    "time": "18:00",
+    "slug": "20261216-longform-02",
+    "line": "长口播",
+    "status": "ready",
+    "duration": 185.0,
+    "sha256_12": "b894fdbc31d7"
+   }
+  ],
+  "empty_slots": [],
+  "blocked_from_today_backup": [],
+  "backlog": {
+   "buffer_items": 20,
+   "backup_only": 1,
+   "approved_total": 65,
+   "read_at": "2026-12-15T23:00:23+00:00",
+   "history": [
+    {
+     "at": "2026-12-15T22:32:58+00:00",
+     "buffer_items": 23,
+     "approved_total": 63,
+     "note": "建队前"
+    },
+    {
+     "at": "2026-12-15T22:50:15+00:00",
+     "buffer_items": 19,
+     "approved_total": 64,
+     "note": "12-16 排 4 条池内片 + longform 计入已排期后"
+    },
+    {
+     "at": "2026-12-15T23:00:23+00:00",
+     "buffer_items": 20,
+     "approved_total": 65,
+     "note": "B2 c26-3shot 22:59:44 G5 入池"
+    }
+   ],
+   "line": "backlog 可上卡 20 条（backup-only 1 条）",
+   "alert_sent": false,
+   "reason": "N=20 ≥ 3（阈值 <3 才告警）"
+  },
+  "fixes": [
+   "c19 desc 错配（租房/押金 → 村民赊米、一袋鸡蛋当押金）",
+   "c29 desc 错配（一只接一只 → 一盆小龙虾空了/我就尝了一只）",
+   "slot5 半更新态补全（gate=ready/short/qcheck/qc_assembly/empty_slots=[]/gate_state=5）",
+   "补 slot2→wrapfilm、slot3/4→c28-sweater backup",
+   "12-15 嵌套 backup 审计落档",
+   "fallback_pool 池数 21→19（buffer_scan 22:50 实测）",
+   "长口播 185s 超 G4 120s 写入 open_risks/owner_decisions_needed"
+  ],
+  "open_gap": "longform-02 185.00s > company/23 G4 5–120s（专项 QC 非 strict_qc；无鸣总免审）"
+ },
+ "reviewed_by": "开发部 22:30 建队列班（session-cbbba25b）· 2026-12-15T23:00Z 复核补全",
+ "built_checks_at": "2026-12-15T23:00:06+00:00"
+}
