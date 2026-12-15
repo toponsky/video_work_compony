@@ -170,6 +170,8 @@ def main():
     ap.add_argument("--sign", default="", help="人工签核人（必须同时给齐 --human-ok 六项）")
     ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
     ap.add_argument("--frames", default="", help="签字人实际看过的那张抽帧拼图路径（必须存在，防呆）")
+    ap.add_argument("--no-subs-check", action="store_true", dest="no_subs_check",
+                    help="关闭 dance/无口播镜的「字幕残留」机检（2026-12-15 提案，默认开）")
     a = ap.parse_args()
 
     # 2026-12-12 新增：QC 单实例锁（同一时刻只允许一个 strict_qc 跑；避免 3 个 whisper 同时抢 CPU）
@@ -357,6 +359,75 @@ def main():
                 print(f"KEEP_SIGNATURE 保留 {__import__('json').dumps(_oldh, ensure_ascii=False)[:80]}（成片未变）", flush=True)
             else:
                 print("DROP_SIGNATURE 成片比旧 qc 新，旧签核作废、需重签", flush=True)
+
+    # 2026-12-15（提案 state/proposals/2026-12-15-dance-g4-subs.md，主管批）：
+    # dance 线 / 无口播镜 的「字幕残留」机检。
+    # 起因：v14 00:41 版 shots[0].line 误填 → 整段底部字幕烧到 12s、压兔子脚；清了 line 后
+    # dance 不做 ASR → strict_qc fails=[]、G4 "PASS"。直到 G5 抽帧才抓到。
+    # 判据（只加检查项，不改现有判据）：
+    #   采样 t=6.0/8.0/10.0/12.0/13.5s（< 成片长 −0.2）；底部条带 y∈[1600,1900]（1920 口径，
+    #   按实际高度缩放）；行级边缘密度 > 0.08 的连续行带（高≥10px）≥ 1 个 = 命中；
+    #   **≥2 个采样点命中 → fails「字幕残留」**；顶部贴字区 y∈[150,300] 不计。
+    #   依赖 tesseract（若可用，附 OCR 文本）；无 tesseract 时退化为仅边缘密度、只告警不判 FAIL。
+    # 校准（2026-12-15 02:50，23 条 dance 成片）：
+    #   final-0041-withsubs.mp4 → 5/5 采样命中；v10/v11/v12/v13/v14 及历史 dance 全部 0 命中。
+    subs_info = {"checked": False, "samples": [], "detected": [], "pass": True}
+    if not a.no_subs_check:
+        _shots = spec.get("shots") or []
+        _apply = (str(spec.get("type") or "").lower() == "dance") or any(
+            not (x.get("line") or "").strip() for x in _shots)
+        if _apply and dur > 6.5:
+            subs_info["checked"] = True
+            hits = []
+            for _t in (6.0, 8.0, 10.0, 12.0, 13.5):
+                if _t > dur - 0.2:
+                    continue
+                _png = "/tmp/_subs_chk.png"
+                sh(["ffmpeg", "-v", "error", "-ss", str(_t), "-i", a.video, "-frames:v", "1", "-y", _png])
+                if not os.path.exists(_png):
+                    continue
+                try:
+                    from PIL import Image, ImageFilter
+                    im = Image.open(_png).convert("L")
+                    W, H = im.size
+                    y0, y1 = int(1600 * H / 1920), min(int(1900 * H / 1920), H)
+                    e = im.filter(ImageFilter.Kernel((3, 3), [0, 1, 0, 1, -4, 1, 0, 1, 0], scale=1, offset=128))
+                    px = list(e.getdata())
+                    hot = []
+                    for y in range(y0, y1):
+                        row = px[y * W:(y + 1) * W]
+                        if sum(1 for v in row if abs(v - 128) > 40) / W > 0.08:
+                            hot.append(y)
+                    bands_ = []
+                    for y in hot:
+                        if bands_ and y - bands_[-1][1] <= 2:
+                            bands_[-1][1] = y
+                        else:
+                            bands_.append([y, y])
+                    bands_ = [b for b in bands_ if b[1] - b[0] >= 10]
+                    _txt = ""
+                    if bands_:
+                        try:
+                            c = im.crop((0, max(y0, bands_[0][0] - 8), W, min(y1, bands_[0][1] + 8)))
+                            c = c.resize((c.width * 2, c.height * 2)); c.save("/tmp/_subs_tight.png")
+                            rr = subprocess.run(["tesseract", "/tmp/_subs_tight.png", "stdout", "-l", "chi_sim",
+                                                 "--psm", "7"], capture_output=True)
+                            _txt = rr.stdout.decode("utf-8", "replace").strip().replace("\n", " ")[:40]
+                        except Exception:
+                            _txt = ""
+                    subs_info["samples"].append({"t": _t, "bands": len(bands_), "ocr": _txt})
+                    if bands_:
+                        hits.append({"t": _t, "ocr": _txt})
+                except Exception as ex:
+                    subs_info["samples"].append({"t": _t, "error": str(ex)[:60]})
+            subs_info["detected"] = [h["t"] for h in hits]
+            if len(hits) >= 2:
+                subs_info["pass"] = False
+                fails.append("字幕残留：底部条带检出文字行（t=" + ",".join(str(h["t"]) for h in hits[:3])
+                             + ("…" if len(hits) > 3 else "") + "）——无口播/dance 镜不应有底部字幕")
+            elif hits:
+                warns.append("字幕残留可疑（仅 1 个采样点命中，未判 FAIL）：t=" + str(hits[0]["t"]))
+    info["subs_residual"] = subs_info
 
     info["fails"] = fails
     json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
