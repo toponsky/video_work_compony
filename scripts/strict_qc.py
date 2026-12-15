@@ -520,7 +520,9 @@ def main():
             if _ws:
                 _last_end = max(w[1] for w in _ws)
                 _f = _find_phrase(_ws, _pu.get("punchline_text") or "", _last_end)
-                _eff = dur - float(_pu.get("freeze_sec") or 0)
+                # 2026-12-15 值班：tpad 按帧取整（stop_duration 实为 round(freeze_sec*24)/24）
+                # → eff 用帧对齐，防 c28 式边界假 FAIL（dur 16.2917 − 1.0 = 15.29 vs 实 15.333）
+                _eff = dur - round(float(_pu.get("freeze_sec") or 0) * 24) / 24.0
                 punch_info.update({"checked": True, "last_end": round(_last_end, 3),
                                    "eff_freeze": round(_eff, 3),
                                    "phrase": [round(_f[0], 3), round(_f[1], 3), round(_f[2], 3)] if _f else None})
