@@ -255,6 +255,8 @@ def main():
     ap.add_argument("--sign", default="", help="人工签核人（必须同时给齐 --human-ok 六项）")
     ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
     ap.add_argument("--frames", default="", help="签字人实际看过的那张抽帧拼图路径（必须存在，防呆）")
+    ap.add_argument("--allow-long", action="store_true", dest="allow_long",
+                    help="强制对 >120s 的 spec 跑 strict_qc（默认拒起，长口播请用专项 QC）")
     ap.add_argument("--sign-only", action="store_true", dest="sign_only",
                     help="只写 human_checked（不重跑机检；不等 QC 锁）——机检已在 qc.json 里时用")
     ap.add_argument("--no-subs-check", action="store_true", dest="no_subs_check",
@@ -328,6 +330,16 @@ def main():
         print("MISSING", a.video)
         sys.exit(2)
     spec = json.load(open(a.spec, encoding="utf-8"))
+    # 2026-12-15 值班：**>120s（长口播）不适用本闸**（硬判 4.5–120s 会把 185s 的 longform 写成
+    # fails=["时长越界"] 并覆盖 qc.json）→ 直接拒起，提示用 longform 专项 QC
+    try:
+        _tot = sum(float(sh.get("dur") or 0) for sh in spec.get("shots") or [])
+    except Exception:
+        _tot = 0
+    if _tot > 120 and not getattr(a, "allow_long", False):
+        print(f"LONGFORM_NOT_SUPPORTED spec 总长 {_tot:.1f}s >120s：strict_qc 的硬判不适用 longform，"
+              f"请用 longform 专项 QC（勿覆盖 qc.json）；确需强制加 --allow-long", flush=True)
+        sys.exit(9)
 
     p = probe(a.video)
     streams = p.get("streams") or []
