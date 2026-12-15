@@ -40,7 +40,7 @@ def whisper_words(song, model, cache):
     if os.path.exists(cache):
         return json.load(open(cache, encoding="utf-8"))
     tmp = tempfile.mkdtemp(prefix="mvsub_")
-    subprocess.run(["whisper", "--model", model, "--language", "zh",
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisperq.py"), "--model", model, "--language", "zh",
                     "--word_timestamps", "True", "--output_format", "json",
                     "--output_dir", tmp, song],
                    check=True, capture_output=True, timeout=1800)

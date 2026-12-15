@@ -31,7 +31,7 @@ def norm(s, conv):
 
 def asr(song, model="medium"):
     tmp = tempfile.mkdtemp(prefix="mvqc_")
-    subprocess.run(["whisper", "--model", model, "--language", "zh",
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisperq.py"), "--model", model, "--language", "zh",
                     "--output_format", "json", "--output_dir", tmp, song],
                    check=True, capture_output=True, text=True, timeout=1800)
     base = os.path.splitext(os.path.basename(song))[0] + ".json"
@@ -42,7 +42,7 @@ def asr(song, model="medium"):
 def asr_ts(song, model="medium"):
     """返回 [(start, end, text), ...]"""
     tmp = tempfile.mkdtemp(prefix="mvqc_")
-    subprocess.run(["whisper", "--model", model, "--language", "zh",
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisperq.py"), "--model", model, "--language", "zh",
                     "--output_format", "json", "--output_dir", tmp, song],
                    check=True, capture_output=True, text=True, timeout=1800)
     base = os.path.splitext(os.path.basename(song))[0] + ".json"

@@ -117,6 +117,12 @@ def main():
         sys.exit("缺 --bgm：搞笑片必须有 BGM（2026-12-07 Owner 判「没有 BGM 没有音效」）；"
                  "确实不要就显式 --no-bgm")
 
+    # 2026-12-15 整改（例会立项）：spec 必须在 content/YYYY-MM-DD/ 下；
+    # 拒绝 /tmp/*_spec.json 这类临时 spec（v14-tmp 案例：/tmp/v14_spec.json 曾能装成片，脱离 spec 留痕）。
+    import re as _re
+    _sp = os.path.abspath(a.spec)
+    if not _re.search(r"[\\/]content[\\/]\d{4}-\d{2}-\d{2}[\\/][^\\/]+\.json$", _sp):
+        sys.exit(f"拒绝装配：spec 不在 content/YYYY-MM-DD/ 下（{a.spec}）；请用正式 spec，勿用 /tmp 临时副本")
     spec = json.load(open(a.spec, encoding="utf-8"))
     # ---- 搞笑线硬要求（Owner 2026-12-09 18:20）：BGM 卡点 + 结尾定格 1s + 哄堂大笑 ----
     # spec["punch"] = {"punchline_at": 14.9, "freeze_sec": 1.0,

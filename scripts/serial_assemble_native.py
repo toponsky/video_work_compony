@@ -46,7 +46,7 @@ def wrap(line, n=16):
 
 def asr(path, model="small"):
     tmp = tempfile.mkdtemp(prefix="serialqc_")
-    subprocess.run(["whisper", "--model", model, "--language", "zh",
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisperq.py"), "--model", model, "--language", "zh",
                     "--output_format", "json", "--output_dir", tmp, path],
                    check=True, capture_output=True, text=True, timeout=3600)
     base = os.path.splitext(os.path.basename(path))[0] + ".json"

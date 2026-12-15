@@ -83,7 +83,7 @@ def transcribe_chunk(wav, model, timeout, outdir, idx):
     """单块转写；超时就返回空串并标记 skip。idx 可为 int 或 'r01' 这样的字符串"""
     name = f"c{idx:02d}" if isinstance(idx, int) else str(idx)
     out = os.path.join(outdir, name)
-    cmd = ["whisper", wav, "--model", model, "--language", "zh",
+    cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisperq.py"), wav, "--model", model, "--language", "zh",
            "--output_format", "txt", "--output_dir", out,
            "--condition_on_previous_text", "False", "--verbose", "False"]
     t0 = time.time()
