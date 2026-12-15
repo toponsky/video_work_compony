@@ -469,6 +469,64 @@ def _pick_backlog():
     return out[:3]
 
 
+def _fresh(path, max_min=20):
+    """2026-12-15 CFO：任何"读文件/读日志"的判据先看新鲜度（>N 分钟 → 标 stale/实时复核）。"""
+    try:
+        age = (time.time() - os.path.getmtime(path)) / 60.0
+        return age <= max_min, age
+    except Exception:
+        return False, None
+
+
+def check_machine(quiet):
+    """机器负载/内存（2026-12-15 19:16 重启后 CFO 要求：之前没有内存/负载记录 → 现在开始记）。"""
+    import shutil
+    try:
+        l1, l5, l15 = os.getloadavg()
+    except Exception:
+        return
+    ncpu = os.cpu_count() or 1
+    rec = {"at": now().isoformat(timespec="seconds"), "load": [round(l1, 2), round(l5, 2), round(l15, 2)], "cpu": ncpu}
+    # 内存：sysctl 总内存 + vm_stat 空闲页（macOS）；Linux 退回 /proc/meminfo
+    free_ratio = None
+    try:
+        total = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout.strip())
+        vs = subprocess.run(["vm_stat"], capture_output=True, text=True).stdout
+        page = 4096
+        for line in vs.splitlines():
+            if "page size of" in line:
+                try:
+                    page = int(line.split("page size of")[1].split()[0])
+                except Exception:
+                    pass
+        # macOS「Pages free」天然很小（文件缓存占大头）→ 用 **free+inactive+speculative 作可用**
+        free = 0
+        for line in vs.splitlines():
+            st = line.strip()
+            if st.startswith("Pages free") or st.startswith("Pages inactive") or st.startswith("Pages speculative"):
+                try:
+                    free += int(st.split(":")[1].strip().rstrip("."))
+                except Exception:
+                    pass
+        free_ratio = round(100.0 * free * page / total, 1) if total else None
+    except Exception:
+        free_ratio = None
+    rec["mem_free_pct"] = free_ratio
+    try:
+        d = json.load(open(os.path.join(STATE, "machine-load.json"), encoding="utf-8"))
+    except Exception:
+        d = []
+    if isinstance(d, list):
+        d.append(rec)
+        json.dump(d[-2000:], open(os.path.join(STATE, "machine-load.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    say(f"machine: load={rec['load']} cpu={ncpu} mem_free={free_ratio}%", quiet)
+    # 告警线：load5 > 2×核数（明显超载），或空闲内存 <4%
+    if l5 > 2 * ncpu or (free_ratio is not None and free_ratio < 5.0):
+        alert("machine-load", "机器过载/内存告急",
+              f"load(1/5/15)={rec['load']} cpu={ncpu}｜mem_free={free_ratio}%"
+              "｜处置：看 top/ps 内存大头；必要时停非关键任务（不碰发布/长口播渲）", quiet, ttl=1800)
+
+
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
     if not os.path.exists(p):
@@ -697,7 +755,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
