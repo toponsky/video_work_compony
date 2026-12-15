@@ -439,6 +439,94 @@
    "status": "success",
    "error": "",
    "at": "2026-12-15T08:34:48"
+  },
+  "20261214-c21-snow|2026-12-15|douyin": {
+   "slug": "20261214-c21-snow",
+   "day": "2026-12-15",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T12:32:05"
+  },
+  "20261214-c21-snow|2026-12-15|xhs": {
+   "slug": "20261214-c21-snow",
+   "day": "2026-12-15",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T12:32:26"
+  },
+  "20261214-c22-scale88|2026-12-15|douyin": {
+   "slug": "20261214-c22-scale88",
+   "day": "2026-12-15",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T18:02:18"
+  },
+  "20261214-c22-scale88|2026-12-15|xhs": {
+   "slug": "20261214-c22-scale88",
+   "day": "2026-12-15",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T18:02:40"
+  },
+  "20261215-dance-rabbit-mei-v14|2026-12-15|douyin": {
+   "slug": "20261215-dance-rabbit-mei-v14",
+   "day": "2026-12-15",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T18:05:04"
+  },
+  "20261215-dance-rabbit-mei-v14|2026-12-15|xhs": {
+   "slug": "20261215-dance-rabbit-mei-v14",
+   "day": "2026-12-15",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T18:05:29"
+  },
+  "20261215-news-gas|2026-12-15|channels": {
+   "slug": "20261215-news-gas",
+   "day": "2026-12-15",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T19:01:40"
+  },
+  "20261215-insight-whiteshoes|2026-12-15|channels": {
+   "slug": "20261215-insight-whiteshoes",
+   "day": "2026-12-15",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T19:03:06"
+  },
+  "20261214-c21-snow|2026-12-15|channels": {
+   "slug": "20261214-c21-snow",
+   "day": "2026-12-15",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T19:04:37"
+  },
+  "20261214-c22-scale88|2026-12-15|channels": {
+   "slug": "20261214-c22-scale88",
+   "day": "2026-12-15",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T19:06:30"
+  },
+  "20261215-dance-rabbit-mei-v14|2026-12-15|channels": {
+   "slug": "20261215-dance-rabbit-mei-v14",
+   "day": "2026-12-15",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-15T19:07:57"
   }
  }
 }

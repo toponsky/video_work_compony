@@ -1,0 +1,95 @@
+{
+ "slug": "20261216-c26-parcel-3shot",
+ "title": "我妈的快递到哪了",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈问我快递到哪了",
+ "hook_line": "快递到哪了？",
+ "reveal_line": "才五天，应该还没坏",
+ "end_hook": "才五天，应该还没坏",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "手机（显示物流）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 1.5,
+  "reveal": "手机上物流显示「运输中 第5天」"
+ },
+ "note": "母题复刻 D2；手机物流页，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。｜2026-12-15 13:55 **punchline_at 22.1→22.4**（qc punch_check 实测末句开口 22.40；原 22.1 是估值，差 −0.30 超 0.15 阈值 → G4 FAIL）→ 只重装不重渲；freeze 24.58 / laugh 24.63 复核不变。 ｜2026-12-15 13:34 按 strict_qc 实测末句开口 22.40 改 punchline_at=22.40（CPU 重装）｜2026-12-15 18:55 **B2 = c26 3 镜小样**：同题/同台词/同场景/同 seed（88300041×2+88300042）→ 只改镜数 2 镜 13+12 → **3 镜 ×9.5s**；台词 3/4/3 分（45/36/44 字，10 句）；静帧复用现有 4 张（0 新图）；punch 24.4/28.04/28.09 待渲后词级校。｜19:02 修正：镜3 补齐漏掉的一句「我说妈，运输中已经第五天了。」（原拆 3 镜时被我丢了 → 现在 3+3+4=10 句与 2 镜一致）｜19:05 再平衡：镜2 加「我问她到底寄的啥。」→ 3/4/3 拆法不变、字速 39/35/39（2.8 那条消失）",
+ "shots": [
+  {
+   "dur": 9.5,
+   "line": "快递到哪了？ 我妈一天问三遍快递到哪了。 我说妈，物流上写着运输中，已经在路上了。",
+   "action": "S1 坐在沙发上，一手拿着手机点屏幕，一手扶着膝盖；她抬头对着镜头说话，说到第二遍时把手机翻给镜头看，屏幕上是物流页面。",
+   "camera": "中全景锁定机位，沙发、茶几、门口都入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, woman sits on the sofa holding a phone, taps the screen, looks at camera, turns the phone toward the camera showing a delivery tracking page. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She sits on the sofa holding a phone in one hand, taps the screen, then looks at camera and shrugs. At 00.50 (S1): <d>[Chinese] 快递到哪了？</d> At 02.40 (S1): <d>[Chinese] 我妈一天问三遍快递到哪了。</d> At 05.40 (S1): <d>[Chinese] 我说妈，物流上写着运输中，已经在路上了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The parcel and the phone stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a phone tapping, a parcel being lifted, cardboard creaking.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300041,
+   "end_prompt": "medium full shot, locked camera — living room, woman on sofa holding up a phone showing the tracking page, looking at camera."
+  },
+  {
+   "dur": 9.5,
+   "line": "她说那就好。 第二天她又问，还是运输中。 她说那就好。 我问她到底寄的啥。",
+   "action": "S1 坐在沙发上，一手拿着手机点屏幕，一手扶着膝盖；她抬头对着镜头说话，说到第二遍时把手机翻给镜头看，屏幕上是物流页面。",
+   "camera": "中全景锁定机位，沙发、茶几、门口都入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, woman sits on the sofa holding a phone, taps the screen, looks at camera, turns the phone toward the camera showing a delivery tracking page. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She sets the phone down, picks it up again, and leans toward camera with a tired look, then puts the phone down. At 00.50 (S1): <d>[Chinese] 她说那就好。</d> At 02.20 (S1): <d>[Chinese] 第二天她又问，还是运输中。</d> At 04.40 (S1): <d>[Chinese] 她说那就好。</d> At 06.60 (S1): <d>[Chinese] 我问她到底寄的啥。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The parcel and the phone stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a phone tapping, a parcel being lifted, cardboard creaking.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300041,
+   "end_prompt": "medium full shot, locked camera — living room, woman on sofa, hand on forehead, laughing at camera."
+  },
+  {
+   "dur": 9.5,
+   "line": "她说腊肉，自家熏的。 我说妈，运输中已经第五天了。 她说我知道，才五天，应该还没坏。",
+   "action": "S1 坐在沙发上，一手拿着手机点屏幕，一手扶着膝盖；她抬头对着镜头说话，说到第二遍时把手机翻给镜头看，屏幕上是物流页面。",
+   "camera": "中全景锁定机位，沙发、茶几、门口都入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Same living room, woman lowers the phone, expression goes from helpless to laughing, shakes her head at camera, one hand on her forehead. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She lifts a cardboard parcel from the coffee table with both hands, weighs it, and looks at camera. At 00.50 (S1): <d>[Chinese] 她说腊肉，自家熏的。</d> At 02.80 (S1): <d>[Chinese] 我说妈，运输中已经第五天了。</d> At 05.40 (S1): <d>[Chinese] 她说我知道，才五天，应该还没坏。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The parcel and the phone stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a phone tapping, a parcel being lifted, cardboard creaking.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300042,
+   "end_prompt": "medium full shot, locked camera — living room, woman on sofa, hand on forehead, laughing at camera."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 24.4,
+  "punchline_text": "她说我知道，才五天，应该还没坏",
+  "freeze_start": 28.04,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 28.09,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的东西永远超出想象（本线数据验证过的母题）",
+  "evidence": "L2：pulse「搞笑」n=40 倍率 1.24（取数 2026-12-14 11:15，brief.keywords_rank）；本线近 7 天 8 条 均播放 2,116 / 完播中位 50.8%（/api/company 2026-12-14 11:15）；同母题 D2《我妈寄了一箱土》3,060 播 / 61.6% 完播（本线第 1 名）",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

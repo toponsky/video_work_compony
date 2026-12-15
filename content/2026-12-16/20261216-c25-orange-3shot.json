@@ -1,0 +1,95 @@
+{
+ "slug": "20261216-c25-orange-3shot",
+ "title": "我妈寄了十斤橘子",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈寄了十斤橘子",
+ "hook_line": "家里的橘子熟了？",
+ "reveal_line": "橘子皮都擦过了",
+ "end_hook": "橘子皮都擦过了",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "十斤橘子（一袋）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 2.0,
+  "reveal": "倒出橘子，袋底还有一张手写纸条"
+ },
+ "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。 ｜2026-12-15 12:29 按 strict_qc 实测末句开口 23.02 改 punchline_at=23.05（CPU 重装）｜2026-12-15 13:06 **motion 0.9 FAIL 改法（只改镜2）**：原镜2 是坐着说话几乎不动 → 改为**起身 3 步去垃圾桶扔橘子皮 → 走回 → 双手拎起整袋橘子 → 把袋底转向镜头 → 放下**；**台词/4 个 <d> 锚/12s/静帧/punch 全部未动**，仍 locked camera、无推近（避免 E4）。｜2026-12-15 17:47 **B1 = c25 3 镜小样**：同题《橘子》/同台词/同场景/同 seed（88300031×2+88300032，与 2 镜一致 → **严格单变量**）→ 只改镜数 2 镜 13+12 → **3 镜 ×9.5s**；台词 3+4+2 分（45/58/23 字）；静帧复用现有 4 张（0 新图）；punch 23.6/28.04/28.09 待渲后词级校。｜17:50 为过字速闸改成 **3+3+3 分**（41/34/39 字；原 3+4+2 会剩 2.3 字/s 低于 4 参考）——anchor 数比值班原话多 1 个在镜3、少 1 个在镜2，台词文本与顺序未变。 ｜2026-12-15 19:05 **punch 实测校正（strict_qc 同款 whisper_words；生产班）**：成片 whisper small 词级 phrase=[**26.56, 27.92, 1.0**]（末句「橘子皮都擦过了」开口 26.56 / 结束 27.92；last_end 27.92；eff 28.0 → 27.92 ≤ 28.10 ✓；laugh 28.09 ≥ 27.77 ✓ 尾余 0.91）→ punchline_at 26.2(估)→**26.55**（−0.01）；只重装 --no-upscale（不重渲）；旧 final（26.2 版）留档 final-v1-punch262.mp4；旧 spec 备份 clips/spec-v1-punch262.bak.json。",
+ "shots": [
+  {
+   "dur": 9.5,
+   "line": "家里的橘子熟了？ 我妈说家里的橘子熟了，给我寄了十斤。 我说太好了，今年能吃到自家的。",
+   "action": "S1 拎着一个鼓鼓的塑料袋放进茶几，蹲下把橘子倒出来，橘子滚满桌面；她拿一个对着镜头看，脸上有笑。",
+   "camera": "中全景锁定机位，客厅沙发茶几门口入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie puts a full plastic bag of oranges on the coffee table, pours them out, oranges roll across the table; she picks one up and smiles at camera. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a little trash bin, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She lifts a big plastic bag of oranges out of a cardboard box on the coffee table, pours some onto the table, and holds one orange up, talking to camera. At 00.50 (S1): <d>[Chinese] 家里的橘子熟了？</d> At 02.40 (S1): <d>[Chinese] 我妈说家里的橘子熟了，给我寄了十斤。</d> At 06.20 (S1): <d>[Chinese] 我说太好了，今年能吃到自家的。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bag of oranges and the note stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a bag crinkling, oranges rolling on wood, an orange peel dropped in a bin.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300031,
+   "end_prompt": "medium full shot, locked camera — living room, oranges spread over the coffee table, woman holding one orange, smiling."
+  },
+  {
+   "dur": 9.5,
+   "line": "她说可不是。 取出来，一个个擦干净了才装箱。 袋底有张纸条，我妈的字。",
+   "action": "S1 拎着一个鼓鼓的塑料袋放进茶几，蹲下把橘子倒出来，橘子滚满桌面；她拿一个对着镜头看，脸上有笑。",
+   "camera": "中全景锁定机位，客厅沙发茶几门口入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, woman in light-blue hoodie puts a full plastic bag of oranges on the coffee table, pours them out, oranges roll across the table; she picks one up and smiles at camera. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a little trash bin, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She rubs an orange with her sleeve, then reaches into the bag and pulls out a folded note, unfolds it and holds it up, talking to camera. At 00.50 (S1): <d>[Chinese] 她说可不是。</d> At 02.20 (S1): <d>[Chinese] 取出来，一个个擦干净了才装箱。</d> At 05.60 (S1): <d>[Chinese] 袋底有张纸条，我妈的字。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bag of oranges and the note stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a bag crinkling, oranges rolling on wood, an orange peel dropped in a bin.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300031,
+   "end_prompt": "medium full shot, locked camera — living room, woman holding a small handwritten note, smiling at camera, oranges on the table."
+  },
+  {
+   "dur": 9.5,
+   "line": "她说今年咱家那棵树没结，这是村口买的。 她说怕你嫌土，就说家里的。 橘子皮都擦过了。",
+   "action": "S1 拎着一个鼓鼓的塑料袋放进茶几，蹲下把橘子倒出来，橘子滚满桌面；她拿一个对着镜头看，脸上有笑。",
+   "camera": "中全景锁定机位，客厅沙发茶几门口入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Same living room, woman takes a folded handwritten note from the bottom of the bag, unfolds it, reads, looks at camera with wet eyes, smiles and puts the note on the table. Single continuous take, no cuts."
+   },
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a little trash bin, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She walks two steps to the trash bin, drops an orange peel into it, walks back and lifts the bag to show its bottom, then looks at camera. At 00.50 (S1): <d>[Chinese] 她说今年咱家那棵树没结，这是村口买的。</d> At 04.00 (S1): <d>[Chinese] 她说怕你嫌土，就说家里的。</d> At 07.20 (S1): <d>[Chinese] 橘子皮都擦过了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bag of oranges and the note stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, a bag crinkling, oranges rolling on wood, an orange peel dropped in a bin.\nnon_diegetic_music: none.",
+   "native": true,
+   "seed": 88300032,
+   "end_prompt": "medium full shot, locked camera — living room, woman holding a small handwritten note, smiling at camera, oranges on the table."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 26.55,
+  "punchline_text": "橘子皮都擦过了",
+  "freeze_start": 28.04,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 28.09,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "妈妈寄来的东西永远超出想象（本线数据验证过的母题）",
+  "evidence": "L2：pulse「搞笑」n=40 倍率 1.24（取数 2026-12-14 11:15，brief.keywords_rank）；本线近 7 天 8 条 均播放 2,116 / 完播中位 50.8%（/api/company 2026-12-14 11:15）；同母题 D2《我妈寄了一箱土》3,060 播 / 61.6% 完播（本线第 1 名）",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

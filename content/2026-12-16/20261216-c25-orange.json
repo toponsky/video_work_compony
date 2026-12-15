@@ -19,7 +19,7 @@
   "prop_visible_at_s": 2.0,
   "reveal": "倒出橘子，袋底还有一张手写纸条"
  },
- "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。",
+ "note": "母题复刻 D2；橘子+手写纸条，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。 ｜2026-12-15 12:29 按 strict_qc 实测末句开口 23.02 改 punchline_at=23.05（CPU 重装）｜2026-12-15 13:06 **motion 0.9 FAIL 改法（只改镜2）**：原镜2 是坐着说话几乎不动 → 改为**起身 3 步去垃圾桶扔橘子皮 → 走回 → 双手拎起整袋橘子 → 把袋底转向镜头 → 放下**；**台词/4 个 <d> 锚/12s/静帧/punch 全部未动**，仍 locked camera、无推近（避免 E4）。",
  "shots": [
   {
    "dur": 13.0,
@@ -40,7 +40,7 @@
   {
    "dur": 12.0,
    "line": "袋底有张纸条，我妈的字。她说今年咱家那棵树没结，这是村口买的。她说怕你嫌土，就说家里的。橘子皮都擦过了。",
-   "action": "S1 从袋底抽出一张对折的纸条，展开看了看，抬头看镜头，眼睛有点湿，笑了一下，把纸条放回桌上。",
+   "action": "她起身走到垃圾桶边扔橘子皮、走回来、双手拎起整袋橘子举到胸口、把袋底转向镜头，再放下看镜头（全程有位移，不换机位）",
    "camera": "中全景锁定机位，同上一镜，不切镜。",
    "compose": {
     "scene": "assets/scenes/comedy-living.png",
@@ -48,7 +48,7 @@
     "prop": "",
     "prompt": "Same living room, woman takes a folded handwritten note from the bottom of the bag, unfolds it, reads, looks at camera with wet eyes, smiles and puts the note on the table. Single continuous take, no cuts."
    },
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a couple of cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, at the coffee table, speaking to camera in Mandarin with a tired deadpan delivery. She turns the bag over, finds a folded note at the bottom, unfolds it and reads it, then looks at camera. At 00.50 (S1): <d>[Chinese] 袋底有张纸条，我妈的字。</d> At 03.00 (S1): <d>[Chinese] 她说今年咱家那棵树没结，这是村口买的。</d> At 05.50 (S1): <d>[Chinese] 她说怕你嫌土，就说家里的。</d> At 08.00 (S1): <d>[Chinese] 橘子皮都擦过了。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, cardboard and plastic moving, a faint fridge hum.\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, a little trash bin by the sofa arm, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She STANDS UP from the sofa, WALKS THREE STEPS to the trash bin, drops an orange peel into it, WALKS BACK to the coffee table, PICKS UP the big bag of oranges with both hands, and LIFTS IT UP to show its bottom, then sets it down and turns to camera. At 00:00.500 (S1): <d>[Chinese] 袋底有张纸条，我妈的字。</d> She holds the folded note up in one hand, then turns it to camera. At 00:03.000 (S1): <d>[Chinese] 她说今年咱家那棵树没结，这是村口买的。</d> She walks to the trash bin and drops an orange peel in. At 00:05.500 (S1): <d>[Chinese] 她说怕你嫌土，就说家里的。</d> She walks back, picks the bag up with both hands and lifts it. At 00:08.000 (S1): <d>[Chinese] 橘子皮都擦过了。</d> She turns the bag bottom toward camera with one hand, then sets it down and looks at camera. Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. The bag of oranges and the note stay visible in frame. No on-screen text, no subtitles, no third person.\noverall_soundscape: living room ambience, footsteps on tile, an orange peel dropped in a bin, a bag crinkling, the coffee table creaking.\nnon_diegetic_music: none.",
    "native": true,
    "seed": 88300032,
    "end_prompt": "medium full shot, locked camera — living room, woman holding a small handwritten note, smiling at camera, oranges on the table."
@@ -57,7 +57,7 @@
  "punch": {
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
-  "punchline_at": 22.2,
+  "punchline_at": 23.05,
   "punchline_text": "橘子皮都擦过了",
   "freeze_start": 24.58,
   "freeze_sec": 1.0,

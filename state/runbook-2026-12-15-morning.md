@@ -223,3 +223,17 @@
 - `linseek-wallet.json`（62.912686）与 `linseek-daily.csv`（$0.3111）**待会计更新**；12-14 $2.0001 不变；12-16 预支 $0.888 已含 12-14；12-14 ledger 多记 $0.8889 待会计/IT。
 - 12-16《毛衣》前置齐（spec PASS / G0 05:56:35 / 交接 05:58）→ slot2 稳，fallback wrapfilm 不触发。
 - **07:00 投递踩坑（07:06 实测）**：`dsh_im_return_file` 只在「用户 IM 消息唤醒」的 turn 有 IM consumer；被 `session_send`/定时任务唤醒的 turn 报 `No active IM delivery consumer owns this turn`，投不出图。**改用 `python3 scripts/feishu_qr_send.py <png> "<text>"`** 直连飞书开放接口（图片消息+文本消息，07:06 实测 code=0：img `om_x100b7d3a23b034acc4f7404830` / text `om_x100b7d3a235a38b4c4b9efd28f`）。二维码约 2 分钟刷新：**发送前现截 `--snap --deliver` 拿最新活码**（旧码过期会自动重载重取；065944 在 07:05:26 已判过期，换成 070545）；过期回「重发」再 `--snap --deliver`。
+
+### 15:40 · **补发 owner 链（主管定；写入交接单）**——sph 补发挂「跑过这批的会话」
+- **18:00–22:30**：**18:00 批发布班**（跑 slot4/5 的会话）= **补发唯一 owner**；扫后（看守 18:15 到点前）立即补 **5 条 sph**（slot1–3 + slot4/5 共 5 条 partial）；**先查 ledger（防重）→ 中台 GET-merge → 后台条数=应发数 → 四要素留痕**。
+- **22:30**：**建队班**（写 12-16 队列）**接班**：把「**5 条待补 sph 清单**」写进 12-16 队列 note + 交接单（slot1/2/3 partial note + 待补清单）。
+- **12-16 08:00**：preflight 任务 owner 接手（若仍 300342 → 日报写「缺视频号 5 条」；扫后补发）。
+- 原则：**补发必须挂在「跑过这批的会话」上**（有 ledger/中台上下文），**不是挂在值守/看守上**；**看守只负责出码+扫描检测**；**22:30 换 owner 必须把「待补 5 条清单」写进文件**（否则 12-16 早上没人知道缺哪 5 条）。
+- 毛衣 12-16 slot2：**ready（51d91ab3 / G5 15:11:15 / gate_align 1 OK）**；**时长 15.60s（spec 15.0，+0.60 贴 ±0.6 上限）→ 12-16 排期/发布 note 写明**；fallback wrapfilm 保留 note。
+
+### 18:40 · **补发 owner 改定（主管；值班经理 执行）** —— 跑批会话已归档 → 改「当班值守→建队→早班 preflight」
+- **原因**：每日发布-第4条（跑 slot4/5 的会话）已 `put away` 归档，`session_send` 返回 **delivery=blocked** → 「补发挂跑过这批的会话」今晚落不了地。
+- **今晚 owner**：**当班值守（值班经理 db051b1d，18:37–23:30）= 补发 owner**；若 19:00–23:30 扫码成功 → 先查 ledger → `publish_all --slot N --platforms sph` → `verify_platforms --day 2026-12-15` 5/0 → 中台 PATCH 视频号 + status back `published` → 四要素；若未扫 → 23:30 **建队班**接班（把「sph 缺 5 条待补」写进 12-16 队列 note）→ **12-16 08:00 preflight** 接手。
+- **清单**：`state/sph-pending-2026-12-15.md`（5 条：news-gas / whiteshoes / c21 / c22 / v14）。
+- **教训（12-16 例会）**：补发 owner 必须是 **23:30 前可被唤醒**（值守/建队）的会话，不能是指向已归档会话的指针；runbook owner 改「当班值守→建队→早班 preflight」。
+- **12-16 档位更新（主管 18:40）**：**slot5 = `20261216-longform-02` pending**（G5 23:45 产品部 → ready；**12-16 18:00 发 [4,5]**；若 23:45 未过 → slot5 空 + empty_slots [5] + 报备，不硬签）；slot1 SPPI ready / 2 毛衣 ready / 3 c19 / 4 c29；empty_slots = []（若 slot5 未过 → [5]）。

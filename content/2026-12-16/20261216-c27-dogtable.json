@@ -19,7 +19,7 @@
   "prop_visible_at_s": 3.0,
   "reveal": "狗跃上茶几，比人先到饭点"
  },
- "note": "母题复刻 D2 + 宠物地位母题（c10/c11）；单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。",
+ "note": "母题复刻 D2 + 宠物地位母题（c10/c11）；单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。｜2026-12-15 15:52 **punchline_at 22.3→23.6**（qc punch_check 实测末句「它年纪比你大」开口 23.58，原 22.3 差 −1.28 超 0.15 → G4 FAIL）→ 只重装不重渲；freeze 24.58 / laugh 24.63 不变。",
  "shots": [
   {
    "dur": 13.0,
@@ -57,7 +57,7 @@
  "punch": {
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
-  "punchline_at": 22.3,
+  "punchline_at": 23.6,
   "punchline_text": "它年纪比你大",
   "freeze_start": 24.58,
   "freeze_sec": 1.0,

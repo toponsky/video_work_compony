@@ -19,7 +19,7 @@
   "prop_visible_at_s": 1.5,
   "reveal": "手机上物流显示「运输中 第5天」"
  },
- "note": "母题复刻 D2；手机物流页，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。",
+ "note": "母题复刻 D2；手机物流页，单人独白，L2 证据。｜2026-12-15 04:25 v2（同 c23/c24 修法）：**原台词保留**（字速在 4–8.5），补 <d> 锚覆盖 line 每句一次 + h3_prompt 扩到 1000+ 字；静帧/镜数/时长未动。｜2026-12-15 05:02 按值班 04:59：freeze_start→24.58（joined 实长）、laugh.at→24.63（定格+0.05，保证 0.95s 尾余）；punchline_at 待渲染后按 small 词级实测再定。｜注：check_spec 报「freeze_start 24.58 < 镜头总长 25.0」为**预期警告**——24.58 是 joined 实长（13+12 两镜扣掉引擎差异），定格实际由 tpad 加在 joined 末；两镜的末句都在 ~23s 前结束，不压。｜2026-12-15 13:55 **punchline_at 22.1→22.4**（qc punch_check 实测末句开口 22.40；原 22.1 是估值，差 −0.30 超 0.15 阈值 → G4 FAIL）→ 只重装不重渲；freeze 24.58 / laugh 24.63 复核不变。 ｜2026-12-15 13:34 按 strict_qc 实测末句开口 22.40 改 punchline_at=22.40（CPU 重装）",
  "shots": [
   {
    "dur": 13.0,
@@ -57,7 +57,7 @@
  "punch": {
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
-  "punchline_at": 22.1,
+  "punchline_at": 22.4,
   "punchline_text": "才五天，应该还没坏",
   "freeze_start": 24.58,
   "freeze_sec": 1.0,

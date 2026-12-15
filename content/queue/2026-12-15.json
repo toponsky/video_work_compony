@@ -368,7 +368,7 @@
    "title": "你家一年烧多少气？中位数 7,438 度，十年最低",
    "short": "你家一年烧多少气7438度",
    "desc": "爱尔兰中央统计局 12 月 14 日公布：全国管道气用量 52,798 吉瓦时，少了 2%；家庭用气 5,914 吉瓦时，比去年少 4%，为 2016 年以来最低。家庭中位数 7,438 度，比 2016 年少了 23%。本视频由 AI 生成。#爱尔兰 #燃气 #能源数据 #AI生成",
-   "status": "published_partial",
+   "status": "published",
    "platform": "sph",
    "line": "新闻",
    "gate": "ready",
@@ -381,7 +381,7 @@
    "note": "12-15 08:30 slot1（周二=新闻日，必需有片）。事件 2026-12-14 11:00 CSO《Networked Gas Consumption 2025》→ 12-15 08:30 = 21.5h ≤24h（D-20261214-24：L1 第二支，非 test_only）。交付：root final v4（sha 40cbcede / 18,337,050B / mtime 21:34:37）；G5 重签 2026-12-14T21:34:28（旧签 21:16 / e5781b56 作废留档）；gate_align 22:09:38 = 1 OK / 0 FAIL。**status=ready、gate=ready（22:40 值班经理核队后置 ready，见 verified_by_dm；22:30 建队落盘时为 pending/gate=ready）。** 发布前仍须过 daily_publish QC 闸（exit 8 硬检）。无备选（新闻不拿旧闻/超 24h 片顶；失败则 slot1 空并报备）｜【22:40 核队·值班经理】核过：G5 新闻组 21:34:28 六项 / qc 22:10:31>final 21:34:37 / fails=[] / −16.1 LUFS / peak −4.5 / vo_qc PASS / gate_align OK / sha256 40cbcede… / WER 4.17%（7/168）medium 段首 0 错字 PASS → 置 ready。｜【22:40 核队·短标题】publish_all.sph_api_publish 当时未传 --short → 默认会用 title[:16]=「你家一年烧多少气？中位数 7,4」（含「？」「，」）；【22:48 开发部校对】`publish_all` 22:42:59 / `daily_publish` 22:46:11 已接 `--short`（未提交、AST OK）；浏览器兜底仍未接 → 见 open_risks[0] / short_title_fallback_command。｜缺视频号(300342)，已降级发抖音；小红书点击失败(PUBLISH_CLICK_FAILED，另一会话补发中)；待扫码后补 sph｜08:40 更正：小红书已于 08:37:58 重试成功（前两次 PUBLISH_CLICK_FAILED 因原标题 22 字 > 小红书 20 字上限；按 D-20261213-02b 平台适配改短标题「你家一年烧多少气？中位数7,438度」后发出）；现仅缺视频号 1 项，待扫码后看守自动补 sph（中台 id=88 已记 published_partial，platforms=[douyin,xhs]）",
    "short_title_fallback_command": "ffmpeg -y -i content/output/20261215-news-gas/final.mp4 -vf scale=720:1280 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k content/output/pub/20261215-news-gas.mp4 -loglevel error && python3 scripts/publish_sph_api.py --file content/output/pub/20261215-news-gas.mp4 --title \"你家一年烧多少气？中位数 7,438 度，十年最低\" --desc \"爱尔兰中央统计局 12 月 14 日公布：全国管道气用量 52,798 吉瓦时，少了 2%；家庭用气 5,914 吉瓦时，比去年少 4%，为 2016 年以来最低。家庭中位数 7,438 度，比 2016 年少了 23%。本视频由 AI 生成。#爱尔兰 #燃气 #能源数据 #AI生成\" --short \"你家一年烧多少气7438度\" --queue content/queue/2026-12-15.json --slug 20261215-news-gas --day 2026-12-15 --space sph-publish-Profile2 --profile \"Profile 2\"",
    "short_title_fallback_note": "仅当 08:30 日志出现 API_FAIL 回退浏览器 / NOT_SUBMITTED 时用；先压 720p（>5MB 单分片会 PART_FAIL）；唯一 owner、发前查 ledger、发后中台 GET-merge + verify_platforms + 后台条数=应发数（D-20261214-11）",
-   "published_at": "2026-12-15T08:31:55+00:00"
+   "published_at": "2026-12-15T19:01:39+00:00"
   },
   {
    "slot": 2,
@@ -389,7 +389,7 @@
    "file": "content/output/20261215-insight-whiteshoes/final.mp4",
    "title": "白鞋洗完别暴晒",
    "desc": "两双同款白鞋同框：左边鞋边发暗、右边雪白。白鞋不是晒白的，是晒黄的，一黄就白不回来；冲净包层纸巾阴干。本视频由 AI 生成。#生活小妙招 #白鞋 #AI生成",
-   "status": "published_partial",
+   "status": "published",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -414,7 +414,7 @@
    "note": "12-15 08:30 slot2（与新闻同批）。依据 demands/2026-12-14-tonight.md §三 #2 / demands/2026-12-15-insight-spec.md。**本条目是今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；出片后 strict_qc + G5 六项 + gate_align 才回填 ready。备选 wrapfilm（§四 B1）。；【23:37 回填】白鞋 G4/G5 完：final.mp4 15.542s/sha 745d41367d2b/fails=[]/−15.65 LUFS/peak −3.3dB/motion 3.0/ASR 0.90·0.97·0.73（镜3 阴干→晕肝 同音，medium 复核按 D-19 判 PASS）/subject_ratio 15.36–15.62%/evidence 0.0s/静音闸 PASS/G5 生活真相组 2026-12-14T23:29:57 六项/gate_align 1 OK 0 FAIL；cfo_override 特批 D-20261214-20③。；【23:38 回填·23:30 生产班】slot2 可发：status=ready / gate=ready；四查+sha+gate_align 全过；test_only 特批 D-20261214-20③；备选 wrapfilm（B1）保留。｜缺视频号(300342)，已降级发抖音+小红书；待扫码后补 sph",
    "qcheck": "四查全过（23:38 生产班实核）：qc.json 23:30:34（G5 生活真相组 2026-12-14T23:29:57 六项 same_person/background/props/joke/subs/badge 齐；qc 新于 final 23:19:06 +688s）/ fails=[] / qc_assembly sha 745d41367d2b 与成片实测 sha256 一致 / gate_align GATE_ALIGN_OK 1 OK 0 FAIL；15.542s / 1080×1920 / peak −3.3dB / −15.65 LUFS / motion 3.0（对白线 ≥1.0）/ ASR 0.90·0.973·0.727（镜3 阴干→晕肝 同音，medium 复核按 D-19 判 PASS）/ subject_ratio 官方 0/1/2/3s=15.38/15.36/15.62/15.38% 最低 15.36% ≥10% / evidence_on_screen_s=0.0 / 静音 --no-bgm 最长 0.62s（<1.2 免床垫）/ qc_assembly 单次整跑；未发布过。",
    "produce_done": "2026-12-14T23:30:34 · 执行会话 dc0f1373 渲 3 镜（23:04:53 提前上卡–23:14 齐）+ 装配/超分（23:19 final）+ strict_qc（23:19–23:24）；生活真相组 G5 2026-12-14T23:29:57 六项；22:37 值班经理置 status=ready 并回填；23:30 生产班 23:38 核四查+sha+gate_align 后 gate=ready。",
-   "published_at": "2026-12-15T08:34:25+00:00"
+   "published_at": "2026-12-15T19:03:06+00:00"
   },
   {
    "slot": 3,
@@ -422,7 +422,7 @@
    "file": "content/output/20261214-c21-snow/final.mp4",
    "title": "一箱雪",
    "desc": "妻子收到妈妈寄来的一箱雪，丈夫吐槽快递坐了三天车、雪都半化了，她却认真说：这是咱家头一场雪。本视频由 AI 生成。#搞笑 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -444,9 +444,10 @@
     "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在 19:51:34 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项齐 / qc(19:51:34) 新于 final(19:36:57) +877.4s；16.33s / 1080×1920 / motion 1.1≥1.0 / 峰值 −1.4dB / −15.92 LUFS / ASR 0.741·0.733 / qc_assembly sha 7a59cb969d35 一致；未发布。",
     "note": "需求单 §四 B2：D8 不过 → 顶 slot3；若 slot4 出问题也可顶 slot4。"
    },
-   "note": "12-15 12:30 slot3。依据 demands/2026-12-14-tonight.md §三 #3：D8 新一条《一箱雪》（2 镜长镜 8.0+7.1；母题复刻 D2「妈寄来的意外之物」；末镜可见雪/半化水）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。；【00:15 回填】c21-snow 出片：final.mp4 16.333s/sha 48daca8bda0e/fails=[]/−15.36 LUFS/peak −3.3dB/motion 1.7/ASR 0.829·0.857；BGM 硬断 13.2s（−41.8dB）/定格 15.1/笑声 15.15；G5 搞笑组 2026-12-15T00:13:34 六项/gate_align 1 OK 0 FAIL。；【00:15 回填·23:30 生产班】slot3 可发：status=ready / gate=ready；四查+sha+gate_align 全过；16.333s / fails=[] / G5 搞笑组 00:13:34 / gate_align 1 OK 0 FAIL；备选 c19-deposit（B2）保留。",
+   "note": "12-15 12:30 slot3。依据 demands/2026-12-14-tonight.md §三 #3：D8 新一条《一箱雪》（2 镜长镜 8.0+7.1；母题复刻 D2「妈寄来的意外之物」；末镜可见雪/半化水）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。；【00:15 回填】c21-snow 出片：final.mp4 16.333s/sha 48daca8bda0e/fails=[]/−15.36 LUFS/peak −3.3dB/motion 1.7/ASR 0.829·0.857；BGM 硬断 13.2s（−41.8dB）/定格 15.1/笑声 15.15；G5 搞笑组 2026-12-15T00:13:34 六项/gate_align 1 OK 0 FAIL。；【00:15 回填·23:30 生产班】slot3 可发：status=ready / gate=ready；四查+sha+gate_align 全过；16.333s / fails=[] / G5 搞笑组 00:13:34 / gate_align 1 OK 0 FAIL；备选 c19-deposit（B2）保留。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph",
    "qcheck": "四查全过（00:15 生产班实核）：qc.json 00:13:39（G5 搞笑组 2026-12-15T00:13:34 六项 same_person/background/props/joke/subs/badge 齐；qc 新于 final 23:50:54 +1372s）/ fails=[] / qc_assembly sha 48daca8bda0e 与成片实测 sha256 一致 / gate_align GATE_ALIGN_OK 1 OK 0 FAIL；16.333s / 1080×1920 / peak −3.3dB / −15.36 LUFS / motion 1.7（对白线 ≥1.0）/ ASR 0.829·0.857；E4 镜内无 >0.35 切点（1.08s 0.325 运动非硬切；8.04s 0.298 镜1→镜2 剪辑点）；泡沫箱 s01 进画 <4s、箱+雪全程可见；punch：BGM 硬断 13.2s / 定格 15.1 起 / 笑声 15.15 起 −21.2dB / 末句 ~14.9 后无台词；qc_assembly 单次整跑；未发布过。",
-   "produce_done": "2026-12-15T00:04:00 · 执行会话 dc0f1373：23:37:13 上卡 → 23:42 t01 / 23:47 t02 → 23:50:54 final → 00:04 strict_qc PASS；搞笑组 G5 2026-12-15T00:13:34 六项 + gate_align 行；00:15 生产班核四查+sha+gate_align 后回填 ready。"
+   "produce_done": "2026-12-15T00:04:00 · 执行会话 dc0f1373：23:37:13 上卡 → 23:42 t01 / 23:47 t02 → 23:50:54 final → 00:04 strict_qc PASS；搞笑组 G5 2026-12-15T00:13:34 六项 + gate_align 行；00:15 生产班核四查+sha+gate_align 后回填 ready。",
+   "published_at": "2026-12-15T19:04:36+00:00"
   },
   {
    "slot": 4,
@@ -454,7 +455,7 @@
    "file": "content/output/20261214-c22-scale88/final.mp4",
    "title": "永远是八十八",
    "desc": "妻子减肥一个月站上秤，显示八十八；丈夫坦白：秤被他调过，谁站都是八十八。本视频由 AI 生成。#搞笑 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -476,9 +477,10 @@
     "qcheck": "四查全过（同上 slot3.backup；qc 19:51:34 / fails=[] / human_checked 搞笑组 2026-12-13T19:51:34 六项 / qc 新于 final(19:36:57) +877.4s；motion 1.1≥1.0；未发布）。",
     "note": "需求单 §四 B2：D9 不过 → 顶 slot4；顶上后仍须走发布闸门。"
    },
-   "note": "12-15 18:00 slot4（搞笑第二档，顶 MV 停线；D-20261213-37）。依据 demands/2026-12-14-tonight.md §三 #4：D9 新一条《永远是八十八》（2 镜长镜 8.0+7.1；日常共鸣 + 末镜翻秤可见新状态）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。；【00:43 回填·23:30 生产班】slot4 可发：status=ready / gate=ready；四查+sha+gate_align 全过；16.333s / fails=[] / G5 搞笑组 00:42:01 / gate_align 1 OK 0 FAIL；punch 重装 13.4；备选 c19-deposit（B2）保留。【如实记】定格实起 ~15.29s（spec 15.1 偏差 0.19s），搞笑组 G5 note 已记，末句 15.28 说完未压冻结帧。",
+   "note": "12-15 18:00 slot4（搞笑第二档，顶 MV 停线；D-20261213-37）。依据 demands/2026-12-14-tonight.md §三 #4：D9 新一条《永远是八十八》（2 镜长镜 8.0+7.1；日常共鸣 + 末镜翻秤可见新状态）。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 c19-deposit 顶（§四 B2）。；【00:43 回填·23:30 生产班】slot4 可发：status=ready / gate=ready；四查+sha+gate_align 全过；16.333s / fails=[] / G5 搞笑组 00:42:01 / gate_align 1 OK 0 FAIL；punch 重装 13.4；备选 c19-deposit（B2）保留。【如实记】定格实起 ~15.29s（spec 15.1 偏差 0.19s），搞笑组 G5 note 已记，末句 15.28 说完未压冻结帧。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph",
    "qcheck": "四查全过（00:43 生产班实核）：qc.json 00:42:03（G5 搞笑组 2026-12-15T00:42:01 六项 same_person/background/props/joke/subs/badge 齐；qc 新于 final 00:35:37 +386s）/ fails=[] / qc_assembly sha 9b6266d26cd5 与成片实测 sha256 一致 / gate_align GATE_ALIGN_OK 1 OK 0 FAIL；16.333s / 1080×1920 / peak −5.0dB / −15.72 LUFS / motion 1.3（对白线 ≥1.0）/ ASR 0.717·0.854（数字 88 均正确）；E4 镜内无 >0.35 切点（8.04s 0.336 镜1→镜2 剪辑点）；电子秤 4–5s 进画、全程在画；punch：BGM 硬断 13.4s（与实测笑点句开口 13.44 差 0.04）/ 定格实际起 ~15.29s（spec 15.1 有偏差，搞笑组 G5 已记；末句 15.28 说完、语音未压冻结帧）/ 笑声 15.5 起 −21.1dB / 末句后无台词；qc_assembly 单次整跑；未发布过。",
-   "produce_done": "2026-12-15T00:42:03 · 执行会话 dc0f1373：00:04:09 上卡 → t01 00:09 / t02 00:14 → final 00:19 → punch 实测 13.4 重装 final 00:35:37 → strict_qc 00:37–00:42；搞笑组 G5 2026-12-15T00:42:01 六项 + gate_align 行；00:43 生产班核四查+sha+gate_align 后回填 ready。"
+   "produce_done": "2026-12-15T00:42:03 · 执行会话 dc0f1373：00:04:09 上卡 → t01 00:09 / t02 00:14 → final 00:19 → punch 实测 13.4 重装 final 00:35:37 → strict_qc 00:37–00:42；搞笑组 G5 2026-12-15T00:42:01 六项 + gate_align 行；00:43 生产班核四查+sha+gate_align 后回填 ready。",
+   "published_at": "2026-12-15T19:06:29+00:00"
   },
   {
    "slot": 5,
@@ -486,7 +488,7 @@
    "file": "content/output/20261215-dance-rabbit-mei-v14/final.mp4",
    "title": "我一转身就够妖娆吧",
    "desc": "夜广场烟花下，一只小白兔一转身就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "跳舞",
    "gate": "ready",
@@ -508,10 +510,11 @@
     "qcheck": "四查全过（2026-12-14 22:30 实查）：qc.json 存在 10:30:18 / fails=[] / human_checked 跳舞组 2026-12-13T10:30:18 六项齐 / qc(10:30:18) 新于 final(10:24:22) +355.4s；14.38s / 1080×1920 / motion 8.2≥4.0 / 峰值 −5.2dB / −14.14 LUFS / qc_assembly sha 13a31f920d5b 一致；未发布。",
     "note": "需求单 §四 B3：v14 不过 → 顶 12-15 18:00 slot5（motion 8.2 最高）；再备 v11 / b3（同日跳舞只留 1 条）。"
    },
-   "note": "12-15 18:00 slot5（周二档）。依据 demands/2026-12-14-tonight.md §三 #5：v14 新编排（背对起势→转身回眸+飞吻；交叉步/抬膝/绕胯/深波浪/小跳/半转身；画幅 58–62%、机位锁定）；周二/周五档。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。；【01:12 生产班·值班经理令】v14 G4 PASS（qc 00:46:06，final 00:41:59 未重渲）；**跳舞组 G5 未签**（00:47/00:50/00:52 三次催签无回；值班经理解释：不无授权代签，01:15 等主管授权或跳舞组；授权 A 由值班经理代签留痕 / B 主管自签 / C 不签）。**未签前 slot5 保持 pending、不得进 ready**；**18:00 前仍未签 → 按 B3 备选 `20261213-dance-rabbit-mei-v12`（motion 8.2，已签核）顶 slot5**；07:50 前补签且 17:45 前签成 → 可换回 v14。｜【02:37 回填·值班经理】v14 G5 已签（跳舞组 02:32:38，重装版）：旧版 00:41 整段底部字幕到 12s 压兔子脚（G4 因清 line 无 ASR 未抓、G5 抓到）→ 组内纯 CPU 重装（干净母版 t01-hd + _mixed_norm + 仅顶部贴字 0–5.0s + AI 角标，无整段字幕，无重渲无新图）；新成片 02:31:58/15,220,302B/sha 3f13539b/14.4167s/motion 7.3/peak −2.0/−14.54 LUFS；旧版留档 final-0041-withsubs.mp4。**组内自装越权例外已追认（留痕见 night-watch 02:38/audit）**；qca 待执行会话补。17:45 precheck 用本版。",
+   "note": "12-15 18:00 slot5（周二档）。依据 demands/2026-12-14-tonight.md §三 #5：v14 新编排（背对起势→转身回眸+飞吻；交叉步/抬膝/绕胯/深波浪/小跳/半转身；画幅 58–62%、机位锁定）；周二/周五档。**今晚 23:30 生产班产物，此刻文件不存在、未签核 → 不得发布**；不过 → 池内 v12 顶（§四 B3，motion 8.2）。；【01:12 生产班·值班经理令】v14 G4 PASS（qc 00:46:06，final 00:41:59 未重渲）；**跳舞组 G5 未签**（00:47/00:50/00:52 三次催签无回；值班经理解释：不无授权代签，01:15 等主管授权或跳舞组；授权 A 由值班经理代签留痕 / B 主管自签 / C 不签）。**未签前 slot5 保持 pending、不得进 ready**；**18:00 前仍未签 → 按 B3 备选 `20261213-dance-rabbit-mei-v12`（motion 8.2，已签核）顶 slot5**；07:50 前补签且 17:45 前签成 → 可换回 v14。｜【02:37 回填·值班经理】v14 G5 已签（跳舞组 02:32:38，重装版）：旧版 00:41 整段底部字幕到 12s 压兔子脚（G4 因清 line 无 ASR 未抓、G5 抓到）→ 组内纯 CPU 重装（干净母版 t01-hd + _mixed_norm + 仅顶部贴字 0–5.0s + AI 角标，无整段字幕，无重渲无新图）；新成片 02:31:58/15,220,302B/sha 3f13539b/14.4167s/motion 7.3/peak −2.0/−14.54 LUFS；旧版留档 final-0041-withsubs.mp4。**组内自装越权例外已追认（留痕见 night-watch 02:38/audit）**；qca 待执行会话补。17:45 precheck 用本版。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph",
    "pending_reason": "G5 未签（跳舞组 8886e5cf 三次催签无回；值班经理 01:10 决定不冒签，等主管 01:15 授权 A/B/C）；B3 备选 v12 顶底=18:00 前",
    "sha256": "3f13539bd43efbee536a",
-   "qcheck": "值班经理 02:37 回填：四查——qc 02:33:12 > final 02:31:58；fails=[]；G5 跳舞组 02:32:38 六项；sha 3f13539b = 重装版 final（15,220,302B/14.4167s）；gate_align OK；旧版 00:41（含整段底部字幕压脚）留档 final-0041-withsubs.mp4 作废；⚑ qc_assembly 仍指旧版 a2617c48 → 待执行会话补为 3f13539b（不重跑 strict_qc、不丢 human_checked）"
+   "qcheck": "值班经理 02:37 回填：四查——qc 02:33:12 > final 02:31:58；fails=[]；G5 跳舞组 02:32:38 六项；sha 3f13539b = 重装版 final（15,220,302B/14.4167s）；gate_align OK；旧版 00:41（含整段底部字幕压脚）留档 final-0041-withsubs.mp4 作废；⚑ qc_assembly 仍指旧版 a2617c48 → 待执行会话补为 3f13539b（不重跑 strict_qc、不丢 human_checked）",
+   "published_at": "2026-12-15T19:07:55+00:00"
   }
  ],
  "fallback_pool": {

@@ -1,0 +1,216 @@
+{
+  "type": "news",
+  "slug": "20261216-news-sppi",
+  "title": "会计费一年涨 13.8%、快递涨 13%：爱尔兰服务业价格 Q3 同比涨 1%",
+  "version": "v1",
+  "content_class": "news",
+  "duration_target": 51.375,
+  "demand": {
+    "signal": "小生意/自雇/租房/寄件对服务报价上涨的当期关注（官方统计发布）",
+    "evidence": "线级规则 L1 第二支「官方当天发布+公共性强」：CSO 2026-12-15 11:00《Services Producer Price Index Q3 2026》；事件日 2026-12-15；平台数据：rnote 12-15「爱尔兰会计」2,235（30 天 −13.8%）、「爱尔兰就业」1,180（−39.8%）；「爱尔兰经济/税收/快递/租房中介/搬家」查不到（如实写）",
+    "test_only": false,
+    "level": "L1-line"
+  },
+  "event_date": "2026-12-15",
+  "event_date_note": "CSO statistical release, 15 December 2026, 11am",
+  "event_date_on_screen": [
+    {
+      "timecode": "00:00:04.96-00:10.60",
+      "kind": "旁白/字幕",
+      "text": "12 月 15 日，中央统计局公布…"
+    },
+    {
+      "timecode": "00:00:46.38-00:00:51.38",
+      "kind": "片尾来源条",
+      "text": "来源：CSO《Services Producer Price Index Q3 2026》2026-12-15 发布"
+    }
+  ],
+  "hook_in_first_3s": {
+    "text": "会计涨 13.8%，邮政与快递涨 13%。",
+    "audio_window": [
+      0.0,
+      4.9
+    ],
+    "conclusion_within_5s": true,
+    "on_screen": "大字『13.8%』『13%』+『会计服务 / 邮政快递』",
+    "verify": [
+      {
+        "method": "ASR",
+        "window": [
+          0.0,
+          5.0
+        ],
+        "expect_any": [
+          [
+            "13.8",
+            "13.8%",
+            "十三点八"
+          ],
+          [
+            "会计"
+          ]
+        ]
+      },
+      {
+        "method": "抽帧",
+        "frames": [
+          "0.5",
+          "1.5",
+          "2.5",
+          "3.5"
+        ],
+        "expect": "字幕/大字含『13.8%』或『会计』"
+      },
+      {
+        "method": "时长",
+        "rule": "hook 段 ≤5.0s；结论数字『13.8%』须在 5.0s 内说出（前 5 秒结论前置）"
+      }
+    ]
+  },
+  "sources_first_hand": [
+    {
+      "id": "F1",
+      "what": "CSO 发布《Services Producer Price Index Q3 2026》（2026-12-15 11:00）",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-sppi/servicesproducerpriceindexquarter32026/",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "F2",
+      "what": "Key Findings：同比 +1.0%、环比 +1.8%；会计 +13.8%、邮政快递 +13.0%、管理咨询 +11.3%、房地产服务 +10.2%；降：办公行政 −13.0%、其他专业服务 −7.4%、仓储运输支持 −5.7%；季度：旅游 +9.1%、房地产 +6.9%、租赁 +6.4%、住宿 +6.3%、会计 +6.1%",
+      "url": "同上",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "F3",
+      "what": "口径（Background Notes）：SPPI 衡量服务提供方（producers）收费价格变化；价格不含 VAT；部分指数（N79 旅游）结合 CPI 构建；覆盖 NACE H–N（除 K）",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-sppi/servicesproducerpriceindexquarter32026/backgroundnotes/",
+      "published": "2026-12-15"
+    }
+  ],
+  "status_on_screen": "已发布统计（2026-12-15）",
+  "shots": [
+    {
+      "i": 1,
+      "name": "hook",
+      "frames": 119,
+      "dur": 4.958,
+      "start": 0.0,
+      "end": 4.958,
+      "seg": "hook-m",
+      "line": "会计涨 13.8%，邮政与快递涨 13%。"
+    },
+    {
+      "i": 2,
+      "name": "s2",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 4.958,
+      "end": 10.625,
+      "seg": "m-total",
+      "line": "12 月 15 日，中央统计局公布三季度服务业生产者价格指数。"
+    },
+    {
+      "i": 3,
+      "name": "s3",
+      "frames": 153,
+      "dur": 6.375,
+      "start": 10.625,
+      "end": 17.0,
+      "seg": "f-top",
+      "line": "会计 13.8%，邮政与快递 13%，管理咨询 11.3%。"
+    },
+    {
+      "i": 4,
+      "name": "s4",
+      "frames": 153,
+      "dur": 6.375,
+      "start": 17.0,
+      "end": 23.375,
+      "seg": "f-more",
+      "line": "房地产涨 10.2%；一个季度里，旅游服务涨 9.1%。"
+    },
+    {
+      "i": 5,
+      "name": "c1",
+      "frames": 144,
+      "dur": 6.0,
+      "start": 23.375,
+      "end": 29.375,
+      "seg": "p1",
+      "line": "先说总的：同比涨 1%，环比涨 1.8%。"
+    },
+    {
+      "i": 6,
+      "name": "c2",
+      "frames": 119,
+      "dur": 4.958,
+      "start": 29.375,
+      "end": 34.333,
+      "seg": "p2",
+      "line": "涨的四个都超 10%；降得最多的是办公行政，13%。"
+    },
+    {
+      "i": 7,
+      "name": "c3",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 34.333,
+      "end": 40.0,
+      "seg": "p3",
+      "line": "环比：旅游、房地产、租赁、住宿都涨超 6%。"
+    },
+    {
+      "i": 8,
+      "name": "m2",
+      "frames": 153,
+      "dur": 6.375,
+      "start": 40.0,
+      "end": 46.375,
+      "seg": "m-caveat",
+      "line": "注意口径：这是服务方的报价，不含增值税，不等于你的账单。"
+    },
+    {
+      "i": 9,
+      "name": "end",
+      "frames": 120,
+      "dur": 5.0,
+      "start": 46.375,
+      "end": 51.375,
+      "seg": "end2shot",
+      "line": ""
+    }
+  ],
+  "charts": [
+    "c1-total",
+    "c2-yoy-top-fall",
+    "c3-qoq"
+  ],
+  "sources_md": "content/output/20261216-news-sppi/v1/sources.md",
+  "publish": {
+    "slot": 1,
+    "date": "2026-12-16",
+    "time": "08:30",
+    "platforms": [
+      "sph",
+      "xhs"
+    ]
+  },
+  "timeline_v2": {
+    "anchors": {
+      "hook": 0.0,
+      "s2": 4.958,
+      "s3": 10.625,
+      "s4": 17.0,
+      "c1": 23.375,
+      "c2": 29.375,
+      "c3": 34.333,
+      "m2": 40.0,
+      "end": 46.375
+    },
+    "total": 51.375,
+    "note": "VoxCPM 首版 3 句 OVER → 改短重配（hook 4.65 / s3 6.11 / p3 5.27）；s2 槽位 7.792→5.667（语音 4.77）；c3 4.958→5.667；总长 52.791→51.375"
+  },
+  "terminology_note": "标题口语（会计费/快递）；正文与图表用 SPPI 官方子项：Accounting（会计，NACE 69.2）/ Postal & Courier（邮政与快递）/ Management Consultancy（管理咨询）/ Real Estate（房地产）/ Office Administration（办公行政）/ Travel Services（旅游服务）/ Renting & Leasing（租赁）/ Accommodation（住宿）/ Building & Landscaping（建筑与园林）/ Warehousing & Transportation Support（仓储与运输支持）/ Other Professional Services（其他专业服务）",
+  "short": "会计费一年涨13.8%",
+  "vo_note": "VoxCPM2 实测：hook 4.65s、s2 4.77s、s3 6.11s、s4 5.90s、p1 3.71s、p2 4.28s、p3 5.27s、m2 4.93s（无 atempo）"
+}

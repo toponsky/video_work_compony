@@ -79,6 +79,11 @@ def main():
         if best[8] is not None: body["avg_view_s"] = float(best[8])
         if best[9] is not None: body["recommends"] = int(best[9])
         if best[10] is not None: body["follows"] = int(best[10])
+        # 2026-12-15 防旧快照覆盖：播放只能涨（12-15 05:09 采到了 12-14 15:33 的旧文件，把 12-14 从 5,547 打回 3,330）
+        cur_v = int(item.get("views") or 0)
+        if int(body.get("views") or 0) < cur_v:
+            print(f"GUARD_STALE {item['slug']} 新 {body.get('views')} < 现 {cur_v}，跳过（等新采集）")
+            continue
         req = urllib.request.Request(f"{PI}/api/company/{item['slug']}",
             data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="PATCH")
         try:

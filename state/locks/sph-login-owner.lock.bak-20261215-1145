@@ -1,0 +1,102 @@
+session-9e9cdf91-bc25-4e62-a26c-dd12f302668f
+owner=session-9e9cdf91-bc25-4e62-a26c-dd12f302668f（10:48 回归：owner 恢复在线后从 lead 接回出码；lead 10:44–10:48 临时代码已结束；看守 79681 未动）
+since=2026-12-15T09:02:59+00:00
+expires=2026-12-15T18:20:00+00:00
+scope=视频号登录页 sph-login-qr + 扫码恢复（09:00 看守到点后接续窗口；300342）
+rule=其他会话勿刷新登录页、勿取码、勿另起看守、勿手动发布视频号；唯一看守=scripts/sph_login_recover.py（pid 见 state/sph-login-recover.pid）；其他会话只读核验
+page=space sph-login-qr 保持打开（登录页自动每 ~2 分钟换码）
+snap=python3 scripts/sph_login_recover.py --snap --deliver
+note=09:00 看守到点仍未扫（WATCH_RESULT=still_auth_fail）→ 本会话接续：出活码 + 重启看守（--deadline 2026-12-15T12:15 --publish-start 2026-12-15T08:30）；扫后看守自动补 slot1/slot2 sph + finalize；08:30 批已降级 dy+xhs（published_partial，缺视频号）；12:30 slot3 前 12:15 复检
+previous_owner=session-a0fd5e39 / session-dcc6e893（07:00 窗口，09:00:21 看守到点结束）
+
+qr_served_at=2026-12-15T09:03:21+00:00
+qr_served_file=~/.dsh/im/sph-qr-090321.png
+qr_sha=6d620f4154c3
+watch_pid=79681（实际 09:05:06 起；09:03:25 起的是 pid 79146，09:05:06 停 79146 换 79681；09:07 续窗：--deadline 2026-12-15T18:15 --publish-start 2026-12-15T08:30；原 12:15 截止已延长覆盖 12:30+18:00 两批）
+qr_note=09:03:00 现截 085615 已过期→重载登录页(t=1797325380620)→09:03:21 新活码（567x567 纯黑 0.2244 自检+目视清晰）
+qr_delivered_at=2026-12-15T09:04:26+00:00
+qr_delivered_file=~/.dsh/im/sph-qr-090321.png
+qr_delivered_feishu=img om_x100b7d246825f4a4c3d95f0121 / text om_x100b7d2469cdf4acc04b5711d6
+qr_delivered_im=dsh_im_return_file 已登记 090321（本轮回复随发）
+
+window_extension=2026-12-15T09:07:00+00:00 看守由 12:15 续到 18:15；lock expires 18:20；覆盖 12:30 slot3 + 18:00 slot4/5；10:15/12:15/14:15/16:15/18:15 清扫 keep 均依赖本 lock
+qr_refreshed_at=2026-12-15T09:09:15+00:00
+qr_served_file=~/.dsh/im/sph-qr-090902.png
+qr_sha=56f0db9565906754
+qr_delivered_feishu_0909=见 login-health 09:09 条
+qr_note=09:08:42 现截 090321 已过期（糊化）→ 重载登录页(t=1797325722458)→09:09:02 新活码（sha 56f0db95…，纯黑自检+目视）；以 090902 为准，090321/090611/090726 作废
+
+qr_served_at=2026-12-15T09:14:36+00:00
+qr_served_file=~/.dsh/im/sph-qr-091436.png
+qr_sha256=19777c1dda8f6c4b
+qr_sha1=f0571038e2244b4d
+qr_delivered_feishu=img om_x100b7d241e5fa0a0dfc0d34990 / text om_x100b7d241e65f4acc31b2da58f（09:06 三平台未齐告警轮 session-beaaae36 投）
+qr_note=09:14:15 090902 过期→重载登录页(t=1797326056945)→09:14:36 新活码（567x567 纯黑 0.2224 自检+read_image 目视清晰）；以 091436 为准，090902/090321/090611/090726 作废；09:15:26 owner 复核 LIVE
+
+qr_served_at=2026-12-15T09:25:48+00:00
+qr_served_file=~/.dsh/im/sph-qr-092548.png
+qr_sha256=caec59ef3aca0d32
+qr_delivered_feishu=img om_x100b7d2432dc58a8c47335eb2e / text om_x100b7d2432ea6080de12fa4221（owner 直投 09:26）
+qr_note=09:25:28 现截 091910 已过期→重载登录页(t=1797326728828)→09:25:48 新活码（567x567 纯黑 0.2241 自检+read_image 目视清晰）；以 092548 为准，091910/091835/091436/090902/090321/090611/090726 全部作废
+
+qr_served_at=2026-12-15T09:43:32+00:00
+qr_served_file=~/.dsh/im/sph-qr-094332.png
+qr_sha256=467f3a296153b7d6
+qr_delivered_feishu=img om_x100b7d248ea8e0b4c13f5e4fe6 / text om_x100b7d248e4d1d04c1f3e311d1（09:40 保活告警轮 session-c6399f92 投）
+qr_note=09:43:11 现截 092548 已过期→重载登录页(t=1797327792104)→09:43:32 新活码（567x567 纯黑 0.2242 自检+read_image 清晰）；以 094332 为准，092548 及更早已全部作废；09:45:01 owner 复核 LIVE
+
+qr_served_at=2026-12-15T09:50:24+00:00
+qr_served_file=~/.dsh/im/sph-qr-095024.png
+qr_sha256=5fea40ab
+qr_delivered_feishu=img om_x100b7d249989b4a0c36277eb0f / text om_x100b7d2499916cb0dc18a5d45c（09:40 保活告警轮 session-c6399f92 投）
+qr_note=09:50:05 现截 094332 已过期→重载登录页(t=1797328205306)→09:50:24 新活码（567x567 纯黑 0.2319 自检+read_image 清晰）；以 095024 为准，094332/092548 及更早全部作废
+
+qr_served_at=2026-12-15T09:56:47+00:00
+qr_served_file=~/.dsh/im/sph-qr-095647.png
+qr_sha256=21b102ee3ccbad4800f31a27a7469194ff0c4bb83a6d67fcf5f6b20ab3e46051
+qr_delivered_feishu=img om_x100b7d24becfd8b8dfb7d30e35 / text om_x100b7d24bed420a8c04f6a7b53（09:55 保活告警轮 session-71b231ff 投）
+qr_note=09:56:26 现截 095024 已过期→重载登录页(t=1797328587829)→09:56:47 新活码（567x567 纯黑 0.2283 自检+read_image 清晰）；以 095647 为准，095024 及更早全部作废；09:58:15 owner 复核 LIVE
+
+
+takeover=2026-12-15T10:44:00+00:00 lead(session-2295eb31) 接管「出码/投递」；原 owner 9e9cdf91 保留扫后后核；看守 79681 未动；10:37 码 103734 已过期作废
+qr_served_at=2026-12-15T10:43:45+00:00
+qr_served_file=~/.dsh/im/sph-qr-104345.png
+qr_sha256=4a091a4e6c2e53ff7b1fa2a4aa75045b66480cb43dade3d282c9dd03aac8ae97
+qr_note=10:43:24 现截 10:37 码已过期 → 重载登录页(t=1797331404916) → 10:43:45 新活码 567x567 纯黑自检+read_image 清晰；以 104345 为准，103734 及更早全部作废；preflight 10:43:58 仍 300342；看守 79681 存活
+
+owner_return=2026-12-15T10:49:32+00:00 owner 9e9cdf91 恢复在线，接回登录页/出码；lead 临时接管(10:44–10:48)结束；看守 79681 未动；expires 18:20 不变；104345 仍为当前活码直到其过期
+
+qr_served_at=2026-12-15T10:49:54+00:00
+qr_served_file=~/.dsh/im/sph-qr-104955.png
+qr_sha256=bcab48755e1087a125070659ed143906530cb8e002a80b84fa863defe6d22531
+qr_note=10:49:33 现截 104345 已过期→重载登录页(t=1797331775770)→10:49:54 新活码（567x567 纯黑自检+read_image 清晰）；以 104955 为准，104345/103734/095647 及更早全部作废；owner 10:50 复核 LIVE
+
+qr_served_at=2026-12-15T10:55:24+00:00
+qr_served_file=/Users/yimingliu/.dsh/im/sph-qr-105517.png
+qr_sha256=6182e301f82e64b3dc14a67357c56a001dc79aed6e18d0fcb470030090a2759c
+qr_delivered_feishu=om_x100b7d25876334b0c0b0bcb809 / om_x100b7d25870b10a8c48e559d8b（owner 自动续码）
+qr_note=10:55:24 到期自愈重载→新活码；以本张为准，更早全部作废
+
+qr_served_at=2026-12-15T11:00:44+00:00
+qr_served_file=/Users/yimingliu/.dsh/im/sph-qr-110037.png
+qr_sha256=f7b74d02024769049a7ae114f560f2fe670d85e4c0f6410c6bcc6434ce6dea90
+qr_delivered_feishu=om_x100b7d25936aaca8c43753d4b1 / om_x100b7d25937348a4c0e204c419（owner 自动续码）
+qr_note=11:00:44 到期自愈重载→新活码；以本张为准，更早全部作废
+
+qr_served_at=2026-12-15T11:06:17+00:00
+qr_served_file=/Users/yimingliu/.dsh/im/sph-qr-110610.png
+qr_sha256=d11066685e5496b4ac690ae19d716690b973fae0127afcf9baf027f4a721c981
+qr_delivered_feishu=om_x100b7d25bcb720a8c3054f7afd / om_x100b7d25bc5914acdfd34b7a5d（owner 自动续码）
+qr_note=11:06:17 到期自愈重载→新活码；以本张为准，更早全部作废
+
+qr_served_at=2026-12-15T11:11:37+00:00
+qr_served_file=/Users/yimingliu/.dsh/im/sph-qr-111130.png
+qr_sha256=fd7f1e38dc09d4d96c8683fd76e6929d4c065b81e1c7e796872b09934d8ac28d
+qr_delivered_feishu=om_x100b7d2648b29ca0c4280c0cd5 / om_x100b7d26485b38a4c046ddfcc5（owner 自动续码）
+qr_note=11:11:37 到期自愈重载→新活码；以本张为准，更早全部作废
+
+qr_served_at=2026-12-15T11:17:45+00:00
+qr_served_file=/Users/yimingliu/.dsh/im/sph-qr-111737.png
+qr_sha256=3b0cff270e48fb12f36f3b49e0d5e4a48837da215c735b03aea58cf52ab7d6ff
+qr_delivered_feishu=om_x100b7d2653b1e8acc38e050590 / om_x100b7d26535bf4b0c31782c9c7（owner 自动续码）
+qr_note=11:17:45 到期自愈重载→新活码；以本张为准，更早全部作废

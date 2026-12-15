@@ -1,9 +1,19 @@
 {
- "scanned_at": "2026-12-15T10:25:32",
- "approved_total": 54,
- "buffer_items": 14,
+ "scanned_at": "2026-12-15T20:02:12",
+ "approved_total": 62,
+ "buffer_items": 22,
  "backup_items": 1,
  "items": [
+  {
+   "slug": "20261216-insight-sweater",
+   "duration": 15.6,
+   "signed_by": "生活真相组",
+   "signed_at": "2026-12-15T15:11:15",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
   {
    "slug": "20261210-dance-rabbit-mei-b3",
    "duration": 14.38,
@@ -25,10 +35,30 @@
    ]
   },
   {
+   "slug": "20261216-news-sppi",
+   "duration": 51.38,
+   "signed_by": "新闻组",
+   "signed_at": "2026-12-15T17:58:43",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261213-insight-toothpaste",
    "duration": 11.93,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-13T08:00:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c24-quilt-3shot",
+   "duration": 29.0,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T17:13:34",
    "published": false,
    "final": [
     "final.mp4"
@@ -105,10 +135,40 @@
    ]
   },
   {
+   "slug": "20261216-c25-orange",
+   "duration": 25.54,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T14:51:21",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261216-c23-sausage",
    "duration": 25.5,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-15T05:01:56",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c26-parcel",
+   "duration": 25.5,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T14:26:02",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261215-longform-01",
+   "duration": 513.05,
+   "signed_by": "产品部",
+   "signed_at": "2026-12-15T13:14:39",
    "published": false,
    "final": [
     "final.mp4"
@@ -125,10 +185,30 @@
    ]
   },
   {
+   "slug": "20261216-c27-dogtable",
+   "duration": 25.5,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T15:59:58",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "20261213-dance-rabbit-mei-v11",
    "duration": 14.38,
    "signed_by": "跳舞组",
    "signed_at": "2026-12-13T02:57:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c23-sausage-3shot",
+   "duration": 29.0,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-15T15:28:14",
    "published": false,
    "final": [
     "final.mp4"
