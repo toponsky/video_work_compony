@@ -72,6 +72,14 @@ def _is_prompt_echo(txt):
     return hits >= 2 or (hits >= 1 and len(t) < 60)
 
 
+_PIDS = str(os.getpid())
+
+
+def _tmp(name):
+    """2026-12-15 值班：strict_qc 用固定 /tmp 路径，并发会互相覆盖 → 按 pid 隔离。"""
+    return f"/tmp/_qc{_PIDS}_{name}"
+
+
 def asr(path, start=None, dur=None, tag="_qc"):
     """转写整片，或只转写 [start, start+dur] 这一段（逐镜对台词用）。
 
@@ -79,7 +87,7 @@ def asr(path, start=None, dur=None, tag="_qc"):
     （如 2 镜片的第 2 句）必然被整段文字稀释到 0.45 以下——那是度量 bug，不是口播错。
     现在按 spec 的镜长切段、逐镜转写、逐镜比，比旧口径更严。
     """
-    wav = f"/tmp/_qc_{tag}.wav"
+    wav = _tmp(f"{tag}.wav")
     cmd = ["ffmpeg", "-v", "error", "-y"]
     if start is not None:
         cmd += ["-ss", f"{max(0.0, float(start)):.3f}"]
@@ -96,7 +104,7 @@ def asr(path, start=None, dur=None, tag="_qc"):
         wav_trim])
     if os.path.exists(wav_trim) and os.path.getsize(wav_trim) > 8000:
         wav = wav_trim
-    outdir = "/tmp/_qc_asr"
+    outdir = _tmp("asr")
     os.makedirs(outdir, exist_ok=True)
     # 2026-12-09 主管批准：whisper 偶尔把中文转成繁体（i-fridge 镜2/3、chopping 镜2 都中过），
     # 繁体字面相似度会把「念对」判成口播失败 —— 这是度量 bug，不是口播错。
@@ -112,11 +120,11 @@ def asr(path, start=None, dur=None, tag="_qc"):
 def asr_retry(path, tag, first):
     """兜底（测量层修复 ②，主管 2026-12-12 13:56 追认（D-20261212-08）)：首转是提示词回声时，用中性提示重转一次取较优。
     不静默：调用方必须打印 ASR_RETRY 并在 qc.json 留痕。"""
-    outdir = "/tmp/_qc_asr_retry"
+    outdir = _tmp("asr_retry")
     os.makedirs(outdir, exist_ok=True)
-    wav = f"/tmp/_qc_{tag}_trim.wav"
+    wav = _tmp(f"{tag}_trim.wav")
     if not os.path.exists(wav):
-        wav = f"/tmp/_qc_{tag}.wav"
+        wav = _tmp(f"{tag}.wav")
     sh(["whisper", wav, "--model", "small", "--language", "zh",
         "--initial_prompt", NEUTRAL_PROMPT,
         "--output_format", "txt", "--output_dir", outdir])
@@ -127,11 +135,11 @@ def asr_retry(path, tag, first):
 def asr_upgrade(path, tag):
     """测量层修复 ③（主管 2026-12-12 14:36 书面批）：small 转写 <0.45 时，用 medium 重转一次。
     硬限制：medium 结果也必须 >=0.45 才算过；数字类台词另做数字一致性核验（数字错则直接 FAIL）。"""
-    outdir = "/tmp/_qc_asr_medium"
+    outdir = _tmp("asr_medium")
     os.makedirs(outdir, exist_ok=True)
-    wav = f"/tmp/_qc_{tag}_trim.wav"
+    wav = _tmp(f"{tag}_trim.wav")
     if not os.path.exists(wav):
-        wav = f"/tmp/_qc_{tag}.wav"
+        wav = _tmp(f"{tag}.wav")
     sh(["whisper", wav, "--model", "medium", "--language", "zh",
         "--initial_prompt", "以下是普通话简体中文字幕。",
         "--output_format", "txt", "--output_dir", outdir])
@@ -147,9 +155,9 @@ def whisper_words(video, tag="_punch"):
     """整片 whisper small + word_timestamps → [(start,end,word), ...]。
     2026-12-15 值班定：G4 加 punch 实测（复用 ASR 思路；新增一次 small 词级 ~20–30s）。"""
     import json as _json
-    wav = f"/tmp/_qc_{tag}.wav"
+    wav = _tmp(f"{tag}.wav")
     sh(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav])
-    outdir = "/tmp/_qc_punch"
+    outdir = _tmp("punch")
     os.makedirs(outdir, exist_ok=True)
     sh(["whisper", wav, "--model", "small", "--language", "zh",
         "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
@@ -250,6 +258,20 @@ def main():
     ap.add_argument("--no-subs-check", action="store_true", dest="no_subs_check",
                     help="关闭 dance/无口播镜的「字幕残留」机检（2026-12-15 提案，默认开）")
     a = ap.parse_args()
+
+    # 2026-12-15 值班：**同 slug 已有 qc 在跑 → 拒起**（锁没拦住 25876/26854 那两次重复）
+    try:
+        _slug = os.path.splitext(os.path.basename(a.spec))[0]
+        _sl = open(f"/tmp/strict_qc_slug_{_slug}.lock", "w")
+        import fcntl as _fc0
+        try:
+            _fc0.flock(_sl, _fc0.LOCK_EX | _fc0.LOCK_NB)
+        except BlockingIOError:
+            sys.exit(f"QC_SAME_SLUG_RUNNING {_slug}：已有 strict_qc 在跑，拒绝并发（先看 /tmp/strict_qc_slug_{_slug}.lock）")
+    except SystemExit:
+        raise
+    except Exception:
+        pass
 
     # 2026-12-12 新增：QC 单实例锁（同一时刻只允许一个 strict_qc 跑；避免 3 个 whisper 同时抢 CPU）
     # 用 flock 排队而不是直接退出：后来的自动等待，不会把别人的跑变成失败。
