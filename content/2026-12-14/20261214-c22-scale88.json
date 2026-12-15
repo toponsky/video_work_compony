@@ -59,7 +59,7 @@
  "punch": {
   "bgm_tags": "comedy, quirky, sitcom, lighthearted, suspense",
   "bgm_stop": true,
-  "punchline_at": 13.0,
+  "punchline_at": 13.4,
   "punchline_text": "我把秤调了，谁站都是八十八",
   "freeze_start": 15.1,
   "freeze_sec": 1.0,

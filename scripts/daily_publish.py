@@ -250,7 +250,26 @@ def precheck(qpath):
             continue
         ok, mb, why = item_file_state(ROOT, it)
         print(f"{'OK' if ok else 'BROKEN'} slot={it['slot']} {it['slug']} {mb:.1f}MB {why}".rstrip())
+        # 2026-12-15 值班：precheck 只查文件存在、不查 qc → v14 只有 final 被算「可发」
+        # 整改：文件在也要过 QC（复用 gate_align.check_one 的判据：qc 存在/新于 final/fails/human）
         if ok:
+            try:
+                import importlib.util as _ilu
+                _sp = _ilu.spec_from_file_location("gate_align", os.path.join(ROOT, "scripts", "gate_align.py"))
+                _ga = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ga)
+                _f, _w = _ga.check_one(it["slug"], it)
+            except Exception as e:
+                _f = [f"GATE_ALIGN_ERR {str(e)[:80]}"]; _w = []
+            _f = [x for x in _f if not x.startswith(("VO_QC", "MISSING_SOURCES", "SHORT_TITLE"))]
+            if _f:
+                print(f"  → QC 未过：{_f[0][:90]}")
+                if str(it.get("status") or "") == "ready":
+                    bad.append(it["slug"])          # 已标 ready 却过不了 QC = 真问题
+                else:
+                    pending_only.append(it["slug"])  # 还在 pending（待渲/待签）→ 不算坏
+                repl, _ = pick_fallback(q, it, ROOT)
+                print(f"  → 备用：{repl['slug'] if repl else '无'}")
+                continue
             good.append(it)
         else:
             # 待渲 = 条目 status=pending 且成片/qc 尚未产出（今晚要渲的片）

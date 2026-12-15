@@ -4187,3 +4187,27 @@ python3 scripts/publish_all.py --slot N
   理由：用"为了明天备料"的图去打今天的软线，等于每天必然超
 - ③ **7 笔缺 1 条账（$0.044446）**：无文件、23:42–23:48 窗口 → 已要搞笑组/执行方确认（重试/失败扣费/无文件）；**会计改 `linseek-daily.csv` 12-14 为 $2.0001 + 补 linseek-cost 缺条**；**今晚不跑 linseek_watch**（跨天覆盖 bug 会丢 $1.6889）
 - ④ **D10 撞号**：`20261214-c23-sweater` 与 `20261216-c23-sausage` 撞 c23 → **D10 改 `c28-sweater`**（c23–c27 归 12-16 backlog）
+
+## D-20261215-01 · 三条整改：precheck 加 QC / punch 自洽警告 / 旧 c23-c24 标 superseded（2026-12-15 00:44）
+- **值班 00:48 三条整改**
+- ① `daily_publish --precheck` **加 QC 检查**（复用 gate_align 判据：qc 存在/新于 final/fails/human）：文件在但 QC 未过 → **status=ready 记 bad，pending 记 PENDING**；实测 12-15 队列 → **4 可发 / 0 坏 / 1 待渲（v14 缺 qc）**，与 gate_align 4 OK / 1 FAIL 对齐
+- ② `check_spec` 加 punch 自洽警告：`freeze_start < 镜头总长` → warn「定格会压末句尾」；单人独白末镜字数×0.21>镜长 → warn（**双人对白跳过**，避免 c22 误报）
+- ③ 旧 `c23-sweater`/`c24-onebite` 目录与 spec 改名 **`-superseded`**（防池/成片页/dup_scan 双计）；c28/c29 两条仍 PASS
+
+## D-20261215-02 · LinSeek 缺账根因（HTTPError/无图 提前 exit 不记账）+ attempt/失败留痕 + 对账脚本（2026-12-15 00:51）
+- **根因（CFO 假设成立）**：`linseek_image.py` 的 `HTTPError` / `无图返回` 分支直接 `sys.exit`，**在 `log_cost` 之前** → 请求已扣费但无记录；调用方重试后只留下成功那笔
+- **修**：① 请求前写 `status=attempt`（prompt hash/时间/张数）② 失败/无图/异常写 `status=error` + 钱包 before/after（images=0 也记）③ 新 `scripts/linseek_recon.py`：**以钱包日边界快照为准**、张数×bash.0444 为估算，差 >bash.05 或「失败但扣费」→ 告警
+- **口径不变**：钱包差为准，逐笔只是明细（D-20261214-07 同族）
+- **实测**：12-15 6 张 差 +bash.0003（正常）；12-14 快照差 .6889 vs 估算 .9536（差 −0.265）→ 快照 23:24 取的、不含 D10 后 7 笔（bash.311）→ **属快照时点问题，不是缺账**
+
+## D-20261214-32 · LinSeek 缺账根因＝失败分支提前 exit；要「日边界快照」但必须是 snap-only
+- 时间：2026-12-15 01:05（脚本生成）
+- 类型：账务 / 运维
+- 根因（开发部查代码，与 CFO 假设一致）：`linseek_image.py` 在 HTTPError / 无图分支 **sys.exit** → 不执行 `log_cost` → 被扣费但无流水；调用方重试后只剩成功那笔
+- 已修（四条）：请求前写 attempt（prompt_hash+钱包 before+张数）；失败/无图也写 error（images=0 也记）；`linseek_recon.py` 对账；口径仍**钱包差为准、逐笔只作明细**
+- **实测发现**：并发下「逐笔 spent 合计」会互相吃到别人的扣费（12-14 逐笔 $2.889 vs 快照差 $1.6889）→ **逐笔合计不可作总数**
+- 裁定：
+  1. **批准加日边界钱包快照**（每天 23:58 与 00:02）
+  2. **但必须做成 `--snap-only`**：只写 `{ts, wallet}` 到快照文件（如 `state/linseek-wallet-snaps.jsonl`），**不写 day_sum、不覆盖 `linseek-wallet.json` 的 day/prev 语义**
+     - 理由：`linseek_watch` 现有逻辑会用「上次钱包−本次」算当天花费 → 在 00:02 跑会把跨午夜的消费记到新一天（就是之前那个「跨天覆盖」bug）
+  3. 快照落地后，recon 以「23:58 与 00:02 两个快照之差」为日边界花费

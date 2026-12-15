@@ -505,6 +505,28 @@ def main():
             "把多句台词用「……」串成一条口播写进 action 的 0-5/5-10/10-15 时间轴"
         )
 
+    # 2026-12-15 值班：punch 时点要与「末句结束」自洽（c22 freeze_start 15.1 而末句 15.28 → 实装后移 0.19s）
+    _punch = spec.get("punch") or {}
+    if _punch and _shots:
+        try:
+            _tot = sum(float(x.get("dur") or 0) for x in _shots)
+            _fs = float(_punch.get("freeze_start") or 0)
+            if _fs and _fs < _tot - 1e-6:
+                warns.append(
+                    f"punch.freeze_start={_fs} < 镜头总长 {_tot:.2f} → 定格会压住末句尾；"
+                    "规范应为 freeze_start ≥ 末句结束 +0.05s（改 spec，或装配后按实测改并留痕）")
+            # 末句估算（0.21s/字）：超过末镜时长 → 念不完
+            _last = _shots[-1]
+            _ll = str(_last.get("line") or "")
+            # 双人对白（带「／」或「：」角色标记）语速快于单人 0.21s/字 → 只对单人独白估
+            _chars = sum(1 for c in _ll if c.strip() and c not in "，。？！、…：；,.?!")
+            _est = _chars * 0.21
+            if ("／" not in _ll and "：" not in _ll) and _est > float(_last.get("dur") or 0):
+                warns.append(
+                    f"末镜台词约 {_chars} 字 ×0.21 = {_est:.2f}s > 镜长 {float(_last.get('dur') or 0):.2f}s → 末句可能念不完/被切")
+        except Exception:
+            pass
+
     if warns:
         print("警告：")
         for w in warns:

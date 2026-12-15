@@ -2808,3 +2808,89 @@ next: 发布班按 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 发；sph 失效即降�
 - **7 笔缺账定位**：`linseek-cost.json` 6 条（$0.2667）；钱包链 **23:42:19(63.357146)→23:48:29 前(63.3127) 缺 1 笔 $0.044446**；该笔无文件（23:42–23:48 窗口）→ 请搞笑组/执行方确认（重试/失败扣费/无文件），按实扣 $0.3111 记；`linseek-daily.csv` 12-14 仍 $1.6889 → 会计/IT 改 $2.0001 + 补条（D-20261214-07 同族）；**不跑 linseek_watch**（跨天覆盖 bug）。
 - **D10 撞号**：`20261214-c23-sweater`（D10 池）vs `20261216-c23-sausage`（12-16 backlog c23）→ 建议 D10 改 **`c28-sweater`**（c23–c27 留给 12-16 backlog）；上卡前改成本低；请产品部/搞笑组定，我记录映射。
 - 其余照旧：c21 G5 催搞笑组→回填 slot3；c22→v14；02:10 加产；02:30 报 CFO；06:30 硬停；12-15 sph 默认降级（07:00 出码）；我 07:00/08:15 任务；04:10 巡检=session-d98785ec。
+
+### 2026-12-15 00:05 · D10 改名审计（c23-sweater → c28-sweater，6 处引用）+ c21 qc 落/c22 待起
+
+- **D10 当前仍名 `20261214-c23-sweater`**（CFO 00:27 裁改 `c28-sweater`，避 c23–c27=12-16 backlog 撞名）：引用 6 处 = spec `content/2026-12-14/20261214-c23-sweater.json`（23:39）/ output 目录（23:49 stills 4 帧）/ 出片单 / `_inbox/执行会话.md` SUBMITTED / decisions+night-watch / 池·队列 note。**建议保持 `20261214-` 前缀只换 c23→c28**（与 c21/c22 同批；勿改 20261215），spec 重跑 check_spec，SUBMITTED 重发一份；已报主管。
+- **c21**：qc 00:03 落：fails=[] / 16.33s / peak −3.3 / −15.36 LUFS / motion 1.7；**human False（G5 搞笑组待签）、qca False**（待补）。
+- **c22**：00:04 尚未起渲（卡空）——c21 G4 已落，按 CFO「c22 在 c21 G4 落盘即起」应已可起，已催。
+- CFO 00:27 裁：$0.50 追认（D-20261214-31；钱包日 $2.0001 = c21/c22 $0.80 + backlog $0.888 + D10 $0.3111；硬顶未超余 $0.498）；**口径拆分 A 当日发布线 ≤$1.5/天 + B 预支备料 ≤$0.9/天、未来日扣回、A+B ≤$2.5**；7 笔缺 1 条账 $0.044446 待确认。
+
+
+#### 2026-12-15 00:10 · c21 G4 PASS（00:04）+ c22 起渲（00:04:09）+ D10/D11 进度 + 图账裁定
+
+- **c21-snow《一箱雪》（D8，slot3）**：23:37:13 上卡 → 23:42 t01 / 23:47 t02 → 23:50:54 final → **00:04 qc PASS**：`fails=[]` / **16.333s** / 1080×1920 / peak −3.3dB / **−15.36 LUFS** / motion 1.7 / ASR 0.829·0.857；BGM 硬断 13.2s（`bgm_stop` 脚本内建）/ 定格 15.1–16.1 帧差 0.028 / 笑声 15.15 起 −21.2dB / E4 无 >0.35 切点；punch 实测 13.32 开口（差 0.12 ≤±0.5）；`qc_assembly` single_full_run sha 48daca8b…；**human_checked=None（待搞笑组 G5）** → `gate_align` 0 OK/1 FAIL（未签预期）。
+- **c22-scale88《永远是八十八》（D9，slot4）**：**00:04:09 起渲**（`gpu.lock` tela pid 98865；按值班经理 00:06 令「不等 c21 G5，qc 落盘即起渲」）；预计 ~00:20–00:25 出片、~00:35 qc。
+- **v14**：排 c22 后（预计 ~00:35–00:45 起渲）。
+- **D10 `20261214-c23-sweater`《毛衣里掉出钱》（进池）**：23:49 SUBMITTED（spec PASS / 6 图 / G0 23:49）；排 v14 后 ~01:40 上卡；02:20 出片、02:50 前 G5 → 池 11/12。**撞号**：与 12-16 backlog `20261216-c23-sausage` 撞 c23 → 值班经理建议改 `c28-sweater`，已转搞笑组/产品部定；未改前按现单。
+- **D11 `20261214-c24-onebite`《就尝一只》**：00:01 搞笑组落 spec（2 镜 8.0+7.1），`check_spec` 暂 FAIL 5 项（资产未落）；目标 02:00 前 SUBMITTED，否则不排。
+- **图片账（值班经理 00:06 裁定）**：D10 图 23:40:03–23:49:15 实扣 **7 笔 $0.3111**（6 条 ledger $0.2667 + 1 笔缺账 $0.044446 在 23:42:19–23:48:29 窗口、无文件，已问搞笑组）；**12-14 全天 65.223878→63.223808 = $2.0001（45 张等价）**；**记 12-14（钱包日）不跨日**；发布线 $1.5 软线超 **$0.50**（已报 CFO 追认），全公司 $2.5 硬顶未超（余 $0.498）；12-16 预支 $0.888 不变；D11 00:00 后扣费记 12-15（6 张 $0.2664）。`linseek-daily.csv` 12-14 仍 $1.6889 待会计/IT 改；**不跑 linseek_watch**（跨天快照会覆盖）。
+- **值班经理 00:06 令**：c22 不待 G5、qc 落盘即起渲；$0.50 记 12-14 并报 CFO；D10 撞号处理；其余照旧（02:10 加产判定、02:30 报 CFO、06:30 硬停、收工报告含图片成本）。
+
+### 2026-12-15 00:16 · c21 G5 签 → slot3 ready；c22 两镜齐；c28 改名+G0 重签闭环
+
+- **c21-snow G5**：搞笑组 **2026-12-15T00:13:34**（六项 + E4/punch 实测）；qc 00:04 fails=[] / 16.333s / −15.36 LUFS / motion 1.7 / ASR 0.829·0.857 / qca ✓；gate_align 1 OK 0 FAIL；**队列 slot3 回填 ready**（sha 48daca8b）。→ **01:00 前已回填，不触发 B2**。
+- **c22-scale88**：00:04:09 起渲；t01 00:09 / t02 00:14 → 装配/BGM/punch → final ~00:20–00:28；待搞笑组 G5 → slot4 ready；随后起 v14。
+- **c28-sweater（原 c23-sweater）**：改名 6 处 + **G0 搞笑组 00:13:50 重签** → `check_spec PASS（2 镜/0 警告）`；**改名规则第 7 项**（改名/复制 stills → 时间戳新于 G0 → 必须重跑 still_gate --sign）已定。
+- 队列：precheck **3 可发 / 0 坏 / 2 待渲**；gate_align 3 OK / 2 FAIL；sph 仍 300342。
+
+
+#### 2026-12-15 00:22 · slot3 回填 ready；c22 final 00:19 → v14 00:19:35 起渲；D10 改名 c28 / D11 SUBMITTED（图账 7 笔×2 批）
+
+- **c21-snow G5 → slot3 ready（00:15，生产班单写）**：搞笑组 **2026-12-15T00:13:34** 六项 + E4/punch 实测 + gate_align 行；四查全过（qc 00:13:39 > final 23:50:54 +1372s / fails=[] / G5 六项 / sha 48daca8bda0e = qc_assembly）；`gate_align --slug` = **1 OK / 0 FAIL**；回填 slot3：`status=ready` + `gate=ready` + `qcheck` + `produce_done` + note + `production_backfill.slot3_20261215_0015`；`gate_state.signed_ready_now=3`；`precheck` = **3 可发 / 0 坏 / 2 待渲 / PRECHECK_OK**；`gate_align --queue` = 3 OK / 2 FAIL（c22/v14 未产预期）。
+- **c22-scale88（slot4）**：00:04:09 起渲 → t01 00:09 / t02 00:14 → **final 00:19**（16.333s / 11,315,377B）；00:19 起 medium ASR + strict_qc（预计 ~00:30–00:32 落 qc）→ 搞笑组 G5 → 我回填 slot4。
+- **v14（slot5）**：**00:19:35 起渲**（`gpu.lock` tela pid 902，340 帧 / seed 86890001 / --audio none）；预计 ~00:30 出片、~00:40 qc；已通知跳舞组 G5 待命。
+- **D10 改名生效**：`20261214-c23-sweater` → **`20261214-c28-sweater`**（CFO 裁 D-20261214-31；spec `check_spec PASS` 2 镜 0 警告；output 目录 stills 已复制；交接单副本 `2026-12-14-搞笑组-20261214-c28-sweater.md`；**G0 搞笑组 00:13:50 重签**；原 c23 留档）。排 v14 后上卡。
+- **D11 `20261214-c24-onebite`《就尝一只》**：spec 00:01 / 6 图 / **G0 00:14 / check_spec PASS / SUBMITTED 00:14**；排 c28 后；slug 与 12-16 `c24-quilt` 撞 → 建议改 `c29-onebite`，未定前按现名。
+- **图片账（更新）**：**D11 也是 7 笔实扣 $0.3111**（6 条 ledger + 1 笔缺账 $0.044446 在 00:03:30–00:09:54 窗口、无文件；与 D10 同型）；12-15 日账钱包 63.223808→62.912686 = **$0.3111**（≤$1.5 ✓）；12-14 仍 $2.0001（CFO 追认 $0.50，D-20261214-31）。两批合计 14 笔 $0.6222 / 存档 12 张。
+- **下一步**：c22 qc → 搞笑组 G5 → slot4；v14 final/qc → 跳舞组 G5 → slot5；随后执行会话接 c28-sweater（→池 11）→ c24-onebite（→池 12）；02:10 加产判定；02:30 报 CFO。
+
+
+#### 2026-12-15 00:45 · slot4 c22 ready（G5 00:42:01）；v14 final 00:41（QC 中）；D11 改名 c29
+
+- **c22-scale88《永远是八十八》（D9，slot4）→ ready（00:43，生产班单写）**：00:04:09 上卡 → t01 00:09 / t02 00:14 → final 00:19 → **punch 实测开口 13.44 → punchline_at 13.0→13.4 重装** → final 00:35:37 → strict_qc 00:37–00:42 → **G5 搞笑组 2026-12-15T00:42:01 六项 + gate_align 行**；四查：qc 00:42:03 > final 00:35:37 +386s / fails=[] / sha 9b6266d26cd5 = qc_assembly / gate_align 1 OK 0 FAIL；16.333s / 1080×1920 / peak −5.0dB / −15.72 LUFS / motion 1.3 / ASR 0.717·0.854（88 正确）；E4 镜内无 >0.35（8.04s 0.336 镜1→镜2）；电子秤 4–5s 进画；BGM 硬断 13.4s、笑声 15.5 起 −21.1dB、末句后无台词。**如实记**：定格实起 ~15.29s（spec 15.1 偏差 0.19s；末句 15.28 说完、语音未压冻结帧，搞笑组 G5 note 已记）；回填 slot4：`status=ready` + `gate=ready` + qcheck + produce_done + note + `production_backfill.slot4_20261215_0043`；`gate_state.signed_ready_now=4`；只动 slot4。
+- **v14 `20261215-dance-rabbit-mei-v14`（slot5）**：00:19:35 起渲 → t01 00:32（340 帧）→ 超分/装配 → **final 00:41:59**（13,242,650B）；strict_qc 00:42–（预计 ~00:52–55 落 qc）→ 催跳舞组 G5 → 回填 slot5。
+- **D11 改名**：`20261214-c24-onebite` → **`20261214-c29-onebite`**（避开 12-16 backlog c24-quilt；spec/目录/交接单同步 00:20–21；**G0 00:21 在 c29 目录重签**；`check_spec PASS` 2 镜 0 警告；原 c24 留档）；排 c28 后。
+- **precheck 口径提醒**：`daily_publish --precheck` 现打印「5 可发 / 0 坏」——**含未过 QC 的 slot5**（脚本只遍历 slot1–4 的旧缺陷，open_risks 原有记）；slot5 以四查 + gate_align 为准，未 G5 前不得视为 ready。
+- **下一步**：v14 qc → 跳舞组 G5 → slot5；随后执行会话接 c28-sweater → c29-onebite（进池）；02:10 加产判定（已提前完成）；02:30 报 CFO。
+
+#### 2026-12-15 00:48 · 核过 slot1–4 ready；c22 定格 0.19s 裁定接受；三条整改（值班经理）
+- **实测（00:43–00:45）**：queue slot1–4 `ready/ready`、slot5 pending；`signed_ready_now=4`；`gate_align --queue` = **4 OK / 1 FAIL（slot5 v14 QC_MISSING，预期）**；`precheck` = 5 可发 / 0 坏 —— **含未过 qc 的 slot5**（precheck 只查文件存在；QC 闸看 gate_align）。
+- **c21**：qc 00:13:39 > final 23:50:54 / fails=[] / −15.36 LUFS / peak −3.3 / motion 1.7 / G5 搞笑组 00:13:34 ✓。**c22**：qc 00:42:03 > final 00:35:37 / fails=[] / −15.72 / peak −5.0 / motion 1.3 / G5 00:42:01 ✓。**v14**：final 00:41（13.2MB）/ strict_qc pid 3363（`--min-motion 4.0`）在跑；GPU 00:44 空（c28 未上卡）→ 已催立刻上卡（CPU 的 strict_qc 与 GPU 渲染不冲突）。
+- **c22 定格 0.19s 裁定：接受收片（不判 FAIL）**——G5 六项已签 + note 留痕；**末句 15.28 完整未压**（原 c20 判 B 是早断/压尾，这次是后移保末句）；定格 ~1.04s；总长 16.333s；punchline 13.44 vs 13.4（+0.04s）；无机器判据被改。**但 spec 自相矛盾**（`freeze_start 15.1` < 末句 15.28）→ 后续搞笑 spec `freeze_start ≥ 末句结束 + 0.05s`；`check_spec` 加「punch 时点与末句自洽」警告。
+- **D10/D11 改名核过**：`20261214-c28-sweater`（《毛衣里掉出钱》2 镜 15.1s）/ `20261214-c29-onebite`（《就尝一只》2 镜 15.1s）各 4 帧 + sheet + `.feet-checked`、spec slug 对 ✓；**旧目录 `20261214-c23-sweater` / `20261214-c24-onebite` 仍在（仅 stills）→ 必须归档/删**（防池/成片页/dup_scan 双计；c23-sweater 与 c28-sweater 同题）。
+- **图账**：12-14 = $2.0001（超发布线 $1.5 软线 $0.50、未超全公司 $2.5）；已报 CFO 追认；D10 7 笔缺 1 条（23:42–23:48 无文件）；`linseek-daily.csv` 12-14 待会计/IT 改 $2.0001；D11 记 12-15（$0.266）；不跑 linseek_watch。
+- **整改清单（→开发部/产品部）**：① `precheck` 加 QC 检查或标注「仅文件存在」；② punch 自洽 check；③ 旧目录清理；④ `_pick_backlog` 日期过滤确认（23:37 实测 `[]`）。
+- **节点**：v14 qc ~00:52–55 → G5 跳舞组 → slot5 ready；c28 ~01:10、c29 ~01:35 → 02:00 池 12/12；02:30 报 CFO；04:00 前缺口；06:30 硬停；04:10 巡检=session-d98785ec；我 07:00/08:15 任务。
+
+### 2026-12-15 00:47 · c22 G4 PASS；v14 卡 spec line（授权 A 改回 ''）；c28/c29 改名闭环
+
+- **c22-scale88 G4**：final 00:35 / **9b6266d2** / 16.333s / fails=[] / peak −5.0dB / −15.72 LUFS / motion 1.3 / ASR 0.72·0.85；punch 改 13.4 实测；qca ✓；**G5 搞笑组待签** → slot4；随后 D10 c28 上卡（01:35–01:45）。
+- **v14 卡点**：成片 14.375s / motion 7.2 / −5.2dB / −14.14 LUFS / 参考音已补——渲染装配 OK；**strict_qc FAIL 因 spec `shots[0].line` 被填文案**（v13 为 ''）→ ASR 0.07。**授权 A**：执行会话代改 `line=""`（留痕：协调员 00:47 授权、跳舞组可回滚），复跑 check_spec + strict_qc → 跳舞组 G5 → slot5；不走 C（不改 QC 判据）。
+- **改名闭环**：c28-sweater（原 c23-sweater）、c29-onebite（原 c24-onebite）；旧目录标 **superseded**（spec/目录/交接单/inbox/G0 重签/decisions/night-watch/队列 note + superseded = 8 项）；c28/c29 check_spec PASS。
+- **precheck 加 QC 判据**（复用 gate_align：qc 存在/新于 final/fails 空/human 非空）；punch 自洽两警告（freeze_start<镜长、单人独白字数×0.21>镜长）；c23/c24 不双计。
+- 队列：c22 待 G5 → slot4；v14 待 line 修 → G5 → slot5；c21 slot3 ready；precheck 4 可发/0 坏/1 待渲（v14）。
+
+
+#### 2026-12-15 00:50 · v14 G4 初判 FAIL → 授权改 line → PASS（00:46:06）；c28 起渲 00:45:28；c28/c29 旧件已归档
+
+- **v14（slot5）G4 过程（如实记，不解释 FAIL 为 PASS）**：final 00:41:59（13,242,650B）→ **00:44 首次 strict_qc FAIL**「口播对不上（镜1 相似度 0.07）：『我一转身就够妖娆吧』」——根因：装配临时 spec `/tmp/v14_spec.json` 把文案写进 `shots[0].line`，strict_qc 拿它当口播与 BGM 比对（whisper 输出「请不吝点赞…」属音乐幻觉）；**协调员 00:47 授权执行会话把 `shots[0].line` 改回 `''`**（文案只烧字幕、不进口播，与 v13 口径一致；正式 spec 本就为 ''；`_inbox/执行会话.md` 00:47 AUTHORIZED-EDIT 留痕；spec note 留痕）→ **00:46:06 重跑 strict_qc PASS：fails=[] / 14.375s / 1080×1920 / motion 7.2 / peak −5.2dB / −14.14 LUFS / has_audio=true / asr=None**；**未重渲、未改判据**；待跳舞组 G5 + gate_align → 回填 slot5。
+- **c28-sweater（进池）**：**00:45:28 起渲**（`gpu.lock` tela pid 3890；2 镜 8.0+7.1）；预计 ~00:55–00:58 clips、~01:02 final、~01:12 qc → 搞笑组 G5 → 池 11/12；随后 c29-onebite 接渲（~01:02 起 → ~01:20 final → ~01:30 qc → G5 → 池 12/12）。
+- **c28/c29 旧件清理**：`content/output/20261214-c23-sweater` / `c24-onebite` 与旧 spec 已归档为 `*-superseded`（原路径已不存在；避免 dup_scan 双计）；c28/c29 为现役目录。
+- **值班经理 00:47 核过**：slot1–4 ready/ready、`signed_ready_now=4`、`gate_align --queue` 4 OK/1 FAIL（slot5，预期）；c22 定格 0.19s 裁定接受收片（要求后续搞笑 spec `freeze_start ≥ 末句结束+0.05s` + check_spec 警告 → 记入交办）；precheck「5 可发」含未过 QC 的 slot5（只查文件存在，已立项修）。
+- **下一步**：跳舞组 G5 → slot5；c28/c29 出片→G5→`buffer_scan` → 池 12/12；02:30 报 CFO；收工写本文件（含图片成本）。
+
+#### 2026-12-15 00:50 · v14 G4 初判 FAIL→闭环裁定 + 留痕补项（值班经理）
+- **核过**：v14 final 00:41:59（未变=**未重渲**）；`qc.json` 00:46:06（> final）**PASS**：fails=[] / 14.375s / motion **7.2** / peak −5.2 / −14.14 LUFS / asr=None / has_audio；真 spec `20261215-dance-rabbit-mei-v14.json` `shots[0].line=''` ✓（note 记「00:47 协调员授权执行会话改回 ''，余字段未动」）；`human_checked=None`（待跳舞组 G5）。
+- **初判 FAIL（00:44）根因**：装配用临时 spec `/tmp/v14_spec.json` 把文案写进 `shots[0].line`，`strict_qc` 拿它当口播比对 BGM → 镜1 相似度 0.07 判 FAIL；协调员 00:47 授权改回 `''`（文案只烧字幕不进口播，与 v13 同口径）→ 00:46:06 复跑 PASS。**判定：闭环成立**（真 spec 本就为 ''；属临时件与真 spec 分叉，非改判据、非重渲、非把 FAIL 解释成 PASS）。
+- **两项补留痕（必须补，缺一不算完整）**：① 当前目录只有 00:46 PASS qc，**初判 FAIL 未落盘** → 请把初判输出/原因写入 `v1/build/qc-fail-0044.log`，qc note 或 night-watch 记「00:44 FAIL 镜1 0.07 → 临时 spec line 误写 → 改回 '' → 00:46 PASS；未重渲未改判据」；② **工具坑进例会**：装配不得用与真 spec 分叉的临时 spec（临时 spec 从真 spec 派生、不得写 line）；`/tmp/v14_spec.json` 类临时件删/归档。
+- **旧目录**：已改 `20261214-c23-sweater-superseded` / `c24-onebite-superseded` ✓，但**仍在 `content/output/`**（脚本未统一跳过 superseded）→ 建议移出到 `assets/_legacy/`（或 `content/output/_superseded/`），防 buffer_scan/成片页/dup_scan 双计；c23 归 12-16（c23-sausage）、c28/c29 归池 ✓。
+- **c28 已起渲**（00:45 `tela_run` pid 3890、GPU held=tela、187 帧、s01→s01_end）✓；c29 接后；01:35–01:45 出齐 → 02:00 池 12/12。
+- v14 待跳舞组 G5 → slot5 ready（现 slot5 pending/pending_production；`gate_align --queue` 4 OK/1 FAIL 待 slot5；precheck「5 可发」=文件存在，不作 QC 依据）。
+- **工具/流程整改（→开发部/产品部）**：precheck 加 QC 或标注；punch 自洽 check；临时 spec 禁止分叉；superseded 目录扫描豁免/移出。
+
+#### 2026-12-15 00:53 · v14 留痕三项核过；D11 记 12-15=$0.3111；缺账复发定位（值班经理）
+- **核过**：`v1/build/qc-fail-0044.log`（2481B）✓、`v1/build/v14_spec.tmp.json`（3876B）✓、`content/output/_superseded/{c23-sweater,c24-onebite}-superseded` ✓（旧目录已不在 content/output 顶层；buffer_scan 无 phantom）；**v14 G5 仍未签**（已直接催跳舞组 `session-8886e5cf`：qc 00:46:06 PASS / motion 7.2 / −14.14 / 真 spec line=''；签后协调员回填 slot5）。
+- **D11 账裁定：记 12-15 = $0.3111**（钱包 63.223808→62.912686 = 7 笔 × $0.044446）；`linseek-cost` 12-15 仅 6 条（00:02:05 / 00:02:32 / 00:03:30 / 00:09:54 / 00:10:39 / 00:11:27）+ **缺 1 笔 $0.044446**（00:03:30(63.09047)→00:09:54 前(63.046024)）→ **12-15 发布线 $0.3111 ≤ $1.5（余 $1.189）**；7 笔/计划 6 图 = 1.17× ≤1.5×（D-04 合规）。
+- **缺账连续两晚复发（系统性）**：D10 缺 23:42:19→23:48:29、D11 缺 00:03:30→00:09:54，**均第 3–4 笔之间、无文件** → 交开发部/IT 查 `linseek_image.py`/流水记账（D-20261214-07 同族）；账以钱包差为准；`linseek-daily.csv` 12-14 改 $2.0001、12-15 记 $0.3111；**不跑 linseek_watch**（跨天覆盖 bug）。
+- 已报 **CFO**（12-14 $0.50 追认；D11 记 12-15；缺账复发）与协调员；c28 00:45:28 起渲（clips 仅 p01.txt，t01 未落盘）；c29 接后；v14 G5 待签 → slot5；02:30 报 CFO；04:00 缺口；06:30 硬停；收工含图账（12-14 $2.0001 / 12-15 $0.3111）。

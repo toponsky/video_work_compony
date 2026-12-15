@@ -2780,5 +2780,41 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-15T00:03:30",
+  "images": 1,
+  "wallet_before": 63.134916,
+  "wallet_after": 63.09047,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-15T00:09:54",
+  "images": 1,
+  "wallet_before": 63.046024,
+  "wallet_after": 63.001578,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-15T00:10:39",
+  "images": 1,
+  "wallet_before": 63.001578,
+  "wallet_after": 62.957132,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446
+ },
+ {
+  "at": "2026-12-15T00:11:27",
+  "images": 1,
+  "wallet_before": 62.957132,
+  "wallet_after": 62.912686,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044446
  }
 ]

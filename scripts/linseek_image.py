@@ -43,9 +43,14 @@ def wallet_usd(key):
 
 UNIT_USD = 0.0444   # 1024×1536 实测单价（2026-12-09）；并发时钱包差会被别的调用干扰，按张数折算更稳
 
-def log_cost(n, before, after):
+def log_cost(n, before, after, status="success", error="", model="", prompt_hash=""):
+    """记一笔出图成本。**失败/重试也记（images=0）**——2026-12-15 CFO：请求被扣费但返回错误时，账不能没有。
+
+    口径不变：**钱包差为准**（spent_usd 来自钱包 before-after）；逐笔只是明细。
+    """
     import fcntl
     rec = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "images": n,
+           "status": status, "error": (error or "")[:160], "model": model, "prompt_hash": prompt_hash,
            "wallet_before": before, "wallet_after": after,
            "unit_usd": UNIT_USD, "spent_fixed_usd": round(UNIT_USD * int(n or 1), 6)}
     if before is not None and after is not None:
@@ -90,12 +95,24 @@ def gen(prompt, out, size="1024x1536", n=1, model=DEFAULT_MODEL, ref=None, timeo
         req = urllib.request.Request(BASE + "/images/generations", data=payload, headers={
             "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     t0 = time.time()
+    import hashlib as _hl
+    _ph = _hl.sha256((prompt or "").encode("utf-8", errors="ignore")).hexdigest()[:16]
+    # 请求前先落一笔 attempt（2026-12-15 CFO：扣费但返回错误 → 账不能没有）
+    log_cost(0, w0, None, status="attempt", model=model, prompt_hash=_ph)
     try:
         res = json.load(urllib.request.urlopen(req, timeout=timeout, context=CTX))
     except urllib.error.HTTPError as e:
+        _w1 = wallet_usd(get_key())
+        log_cost(0, w0, _w1, status="error", error=f"HTTP {e.code}", model=model, prompt_hash=_ph)
         sys.exit(f"HTTP {e.code}: {e.read()[:300].decode(errors='ignore')}")
+    except Exception as e:
+        _w1 = wallet_usd(get_key())
+        log_cost(0, w0, _w1, status="error", error=str(e)[:140], model=model, prompt_hash=_ph)
+        raise
     imgs = res.get("data") or []
     if not imgs:
+        _w1 = wallet_usd(get_key())
+        log_cost(0, w0, _w1, status="error", error=f"NO_IMAGE {str(res)[:80]}", model=model, prompt_hash=_ph)
         sys.exit(f"无图返回：{str(res)[:300]}")
     outs = []
     for i, item in enumerate(imgs):
@@ -108,7 +125,7 @@ def gen(prompt, out, size="1024x1536", n=1, model=DEFAULT_MODEL, ref=None, timeo
             sys.exit(f"未知返回结构：{list(item)}")
         outs.append(p)
     w1 = wallet_usd(get_key())
-    log_cost(len(imgs), w0, w1)
+    log_cost(len(imgs), w0, w1, status="success", model=model, prompt_hash=_ph)
     print(f"完成 {len(outs)} 张 / {time.time()-t0:.1f}s / 模型 {model}")
     for p in outs: print(" →", p)
     return outs
