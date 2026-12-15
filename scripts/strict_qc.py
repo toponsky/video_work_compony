@@ -374,6 +374,25 @@ def main():
         fails.append(f"时长 {dur:.1f}s 与 spec {want:.1f}s 差 {abs(dur-want):.1f}s > 0.6s")
 
     if has_audio:
+        # 2026-12-15 22:10 值班/主管：**音频空洞硬闸** —— concat -c copy 拼异构 AAC 会在段边界丢音频
+        # （ep1 实测：容器 513.05s、解码音频只 415.55s、16 处空洞 100.68s，覆盖全部 18 段 DH 口播）
+        # 判：解码音频时长 < 容器时长 − 0.5s → FAIL
+        try:
+            import wave as _wv
+            _tmpa = _tmp("audio_gap.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-vn", "-ac", "1",
+                            "-ar", "16000", _tmpa], capture_output=True, text=True, timeout=600)
+            _wa = _wv.open(_tmpa)
+            _dec = _wa.getnframes() / float(_wa.getframerate() or 1)
+            _wa.close()
+            _cont = float(info.get("duration") or 0)
+            info["audio_decoded_s"] = round(_dec, 2)
+            info["audio_container_s"] = round(_cont, 2)
+            if _cont and _dec < _cont - 0.5:
+                fails.append(f"AUDIO_GAPS 解码音频 {_dec:.1f}s < 容器 {_cont:.1f}s（差 {_cont-_dec:.1f}s，"
+                             f"疑似 concat 段边界丢音；用 wav/重编码音频重建）")
+        except Exception as _e:
+            info["audio_gap_check_error"] = str(_e)[:120]
         peak, mean, lufs = loudness(a.video)
         info.update(peak_db=peak, mean_db=mean, lufs=lufs)
         if peak is not None and peak > -1.0:
