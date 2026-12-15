@@ -269,6 +269,14 @@ def main():
         q = json.load(open(a.out, encoding="utf-8"))
         if q.get("fails"):
             print("SIGN_ONLY_REFUSED qc.fails 非空"); sys.exit(3)
+        # 2026-12-15 值班：防「签旧机检到新 final」—— qc_assembly.final.sha 必须 = 当前 final
+        _cur = hashlib.sha256(open(a.video, "rb").read()).hexdigest()[:12]
+        _fin = (q.get("qc_assembly") or {}).get("final") or {}
+        _qs = str(_fin.get("sha") or _fin.get("sha256") or "")[:12]
+        if _qs and _qs != _cur:
+            print(f"SIGN_ONLY_REFUSED_STALE qc_assembly.sha={_qs} != final sha={_cur}（签的是旧机检）"); sys.exit(5)
+        if os.path.getmtime(a.video) > os.path.getmtime(a.out) + 2:
+            print("SIGN_ONLY_REFUSED_STALE final 比 qc 新 → 先重跑机检"); sys.exit(6)
         _ok = [x.strip() for x in a.human_ok.split(",") if x.strip()]
         _need = ["same_person", "background", "props", "joke", "subs", "badge"]
         _miss = [x for x in _need if x not in _ok]
