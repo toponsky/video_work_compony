@@ -162,3 +162,22 @@
 
 **c24 3shot 终值**：`punchline_at=23.65`（gate 23.68−0.03；±0.1 波动 −0.07..+0.13 ✓）；freeze 28.04 / laugh 28.09 不动
 （qc 末句结束 28.04 ≤ eff 28.042+0.10 → 余量 0.102 ≥0.08，不贴边 → 按 §十③ 不调）。
+
+---
+
+## 十一、YouTube 上传必须留记录（D-20261215-07，2026-12-15 20:32 CFO 批）
+
+**任何 YouTube 上传（API 或 UI）之前先跑 `gate_align` + `vo_qc`，并把结果写进 `state/publish-notes/youtube-<slug>.md`：**
+
+| 必填 | 值 |
+|---|---|
+| sha256 | 成片 sha（`qc_assembly.final.sha256`） |
+| gate_align | `GATE_ALIGN SUMMARY N OK / 0 FAIL`（含时间） |
+| vo_qc | PASS + I LUFS + TP |
+| G5 | 签核人 + 时间 |
+| 方式 | **API**（`publish_youtube.py`，过 `YT_QC_GATE`）或 **UI**（Studio，**无法拦截，只能留证**） |
+| URL + 上线时间 | public 链接 + 时刻 |
+| 48h 判死线 | 上线时刻 + 48h；判据 **AVD**（≥90s 继续 / 60–90 改 3 分钟 / <60 停） |
+
+**没有这段记录的上传 = 未核**（事后补记要标「补记」，不得写成"事前已验证"）。
+**`sau`（YouTube API 路径）登录仍 invalid → 只能走 UI（人登的 ego 会话）→ 发布能力依赖人工登录，属结构风险，入例会。**
