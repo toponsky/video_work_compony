@@ -51,13 +51,40 @@ def alert(key, title, body, quiet, ttl=None):
                    capture_output=True, text=True, timeout=120)
     say(f"ALERT {key}: {title}", quiet)
 
+# ── 2026-12-15 09:10 误报修复（D-20261215-10）────────────────────────────
+# 旧版 check_gpu 与 check_gpu_window 用了两套 pgrep：后者只认 tela_shot|tela_run|strict_qc，
+# 漏掉 ComfyUI 驱动（h3_audio_drive / h3_* / comfy_gen / qwen_compose / upscale_video 等），
+# 长口播/新闻数字人起渲时同一轮心跳会同时出现「GPU busy: 1 个进程」+「渲染进程: 无」，
+# 并在 09:10（08:00–09:00 计划 0 窗之后）误发 gpu-window-idle。统一为 _gpu_busy()：
+# 本机渲染进程（含 gpu_gate 持锁的 GPU 脚本）或 活 gpu.lock（pid 存活/未过期）都算忙。
+GPU_PROC_PAT = ("tela_shot|tela_run|strict_qc|tela_assemble|h3_|"
+                "comfy_gen|qwen_compose|upscale_video|faceswap_reactor")
+
+
+def _gpu_busy():
+    """本机 GPU 忙判据：渲染进程或活 gpu.lock。返回 (busy: bool, 证据: str)。"""
+    try:
+        r = subprocess.run(["pgrep", "-fl", GPU_PROC_PAT], capture_output=True, text=True)
+        procs = [l for l in (r.stdout or "").splitlines() if l.strip()]
+    except Exception:
+        procs = []
+    if procs:
+        return True, f"{len(procs)} 个进程"
+    try:
+        import gpu_gate  # 同目录；持锁且 pid 存活、未过期
+        st = gpu_gate.status()
+        if st.get("held") and st.get("alive") and not st.get("stale"):
+            return True, f"gpu.lock {st.get('engine')} pid={st.get('pid')}"
+    except Exception:
+        pass
+    return False, ""
+
+
 def check_gpu(quiet):
     """看本机有没有渲染进程（tela/comfy 直跑，ComfyUI 队列为空不代表空闲）"""
-    r = subprocess.run(["pgrep", "-fl", "tela_shot|tela_run|strict_qc|comfy|h3_"],
-                       capture_output=True, text=True)
-    busy = [l for l in (r.stdout or "").splitlines() if l.strip()]
+    busy, evidence = _gpu_busy()
     if busy:
-        say(f"GPU busy: {len(busy)} 个进程", quiet)
+        say(f"GPU busy: {evidence}", quiet)
         return False
     say("GPU idle（无渲染进程）", quiet)
     return True
@@ -166,15 +193,40 @@ def _in_expected_window(now_dt):
 
 
 def _last_busy_hm(vals):
-    """给个粗略「最近一次 >30% 出现在第几段」——无法精确到分钟时写明是段号"""
+    """最近一次 >30% 出现在第几段（当前进行中段会明确写「当前段」；旧版「1 段前」= 当前段）"""
     for i in range(len(vals) - 1, -1, -1):
         if vals[i] and vals[i] > 30:
+            if i == len(vals) - 1:
+                return "当前段（进行中）>30%"
             return f"{len(vals)-i} 段前（>30%）"
     return None
 
 
+def _window_last3(raw_avg):
+    """最近 3 个非空 10 分钟桶：[(桶序号, 利用率), ...]；不足 3 桶返回 None。"""
+    pairs = [(i, v) for i, v in enumerate(raw_avg or []) if v is not None]
+    return pairs[-3:] if len(pairs) >= 3 else None
+
+
+def _window_plan_avg(last, plan):
+    """计划感知：按被平均的 3 个桶各自所属小时的 expected 取均值（缺失 → None）。
+
+    2026-12-15 修：旧版拿「当前小时 expected」判「过去 30 分钟」——08:00–09:00 是计划 0
+    发布窗，09:10 的窗里 20/30 分钟本来就是 0；即使 09:00 准点满速起渲，avg 也只有
+    ~33%，必 < 75% → 每天 09:10 必误报。改为窗口对齐后，09:10 窗 expected=60 → 线 45。
+    真空转（全 0%）不受影响：0 < 45 照告警/自动派单。
+    """
+    if not plan:
+        return None
+    exps = [float(plan[i // 6]) for i, _ in last if 0 <= i // 6 < len(plan)]
+    return sum(exps) / len(exps) if exps else None
+
+
 def check_gpu_window(quiet):
-    """白天窗口 09:00-23:00：利用率 <30% 且无渲染进程 → 告警（D-20261213-15 / D-20261213-09）"""
+    """白天窗口 09:00-23:00：近 30 分钟均值 < 窗口计划−15pp 且无渲染进程 → 告警。
+
+    口径：D-20261213-15 / D-20261213-07b / D-20261214-25 / D-20261214-42 / D-20261214-45。
+    """
     now_dt = datetime.datetime.now()
     if not (9 <= now_dt.hour < 23):
         return
@@ -186,27 +238,32 @@ def check_gpu_window(quiet):
         d = json.loads(urllib.request.urlopen(
             f"http://192.168.178.132:8080/api/gpu/day?day={datetime.date.today().isoformat()}",
             timeout=10).read())
-        vals = [v for v in (d.get("avg") or []) if v is not None]
+        raw_avg = d.get("avg") or []
     except Exception:
         say("gpu-window: 取不到", quiet); return
-    if len(vals) < 3:
+    last = _window_last3(raw_avg)
+    if not last:
         return
-    last3 = vals[-3:]
+    vals = [v for v in raw_avg if v is not None]
+    last3 = [v for _, v in last]
     avg = sum(last3) / len(last3)
-    busy = subprocess.run(["pgrep", "-fl", "tela_shot|tela_run|strict_qc"],
-                          capture_output=True, text=True).stdout.strip()
-    say(f"gpu-window(09-23): 近30分钟均值 {avg:.0f}% | 渲染进程 {'有' if busy else '无'}", quiet)
+    busy, busy_ev = _gpu_busy()
+    say(f"gpu-window(09-23): 近30分钟均值 {avg:.0f}% | 渲染进程 {'有' if busy else '无'}"
+        + (f"（{busy_ev}）" if busy else ""), quiet)
 
     # 2026-12-14 23:47 CFO：目标 80%；告警要带「计划性」判断（别刷屏）
     # 读 state/gpu-plan-<day>.json 的 hourly expected：expected=0 视为计划性空窗（不告警）
     _exp = None
+    _plan = None
     try:
         _pp = os.path.join(STATE, f"gpu-plan-{datetime.date.today().isoformat()}.json")
         _pd = json.load(open(_pp, encoding="utf-8"))
-        _exp = _pd["expected_pct_by_hour"][now_dt.hour]
+        _plan = _pd["expected_pct_by_hour"]
+        _exp = _plan[now_dt.hour]
     except Exception:
         _exp = None
-    _thr = 80 if _exp is None else min(80, max(0, _exp - 15))
+    _win_exp = _window_plan_avg(last, _plan)
+    _thr = 80 if _win_exp is None else min(80, max(0, round(_win_exp) - 15))
     if _exp is not None and _exp == 0:
         say(f"gpu-window: 计划性空窗（{now_dt.hour:02d}时 expected=0，D-20261214 排表）→ 不告警", quiet)
         return
@@ -246,8 +303,10 @@ def check_gpu_window(quiet):
             except Exception as e:
                 say(f"gpu-dispatch FAIL {str(e)[:80]}", quiet)
 
+        _win_txt = f"{_win_exp:.0f}%" if _win_exp is not None else "未知"
+        _exp_txt = f"{_exp}%" if _exp is not None else "未知"
         alert("gpu-window-idle", "白天窗口 GPU 利用率低（带判据）",
-              f"近 30 分钟均值 {avg:.0f}%｜目标 80%（鸣总 2026-12-14 定），本时段计划 {_exp}%，告警线 {_thr}%｜nvidia-smi: {nv}｜渲染进程: 无｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
+              f"近 30 分钟均值 {avg:.0f}%（本30分钟窗计划 {_win_txt}｜本小时 {_exp_txt}）｜目标 80%（鸣总 2026-12-14 定），告警线 {_thr}%｜nvidia-smi: {nv}（本机无卡时 n/a，权威看 Pi 桶）｜渲染进程: {'有' if busy else '无'}｜gpu.lock: {lock_owner}｜最近一次 >30%: {last_busy}\n"
               f"若这是计划性停渲：写 state/gpu-idle-expected.yaml（until: 必须带日期时刻 ISO + owner 必填，>24h 无效，D-20261214-42）才停止告警。\n"
               f"否则按 D-20261213-07：立刻喂 backlog（变体/超分/备用镜）。",
               quiet, ttl=1200)  # 20 分钟，不再 1 小时
@@ -263,9 +322,12 @@ def check_gpu_window(quiet):
 def _pick_backlog():
     """挑「可立刻上卡」的 backlog（2026-12-14 修：旧版 glob backlog-* 会把已完成成品当待跑任务）。
 
-    可上卡 = spec 存在 + 静帧齐（stills 或 G0 已签）+ 未在队列/未发布 + 不在已判死清单。
+    可上卡 = spec 存在 + 静帧齐（stills 且 G0 已签 .feet-checked）+ 未在队列/未发布
+             + 未完成（无 final/qc）+ 不在缓冲池 + 不在已判死清单。
     来源：state/backlog/README-*.md 里声明的 spec 路径；无声明则退化为扫描 content/*/*.json 中
     带 demand 且未被队列引用、且输出目录存在 stills/ 的 spec。
+    2026-12-15 修（D-20261215-10）：12-16 队列未建时，c23/c24 已出 final+qc 并进 buffer，
+    旧判据 `stills or final.mp4` 把两条成品当「可上卡」返回（违反 D-20261214-26）。
     """
     import glob as _g
     out = []
@@ -276,6 +338,25 @@ def _pick_backlog():
                 q_slugs.add(it.get("slug"))
         except Exception:
             pass
+    # 已完成/已入池的成品：不许再当待渲任务派（D-20261214-26）
+    done_slugs = set()
+    try:
+        for it in (json.load(open(os.path.join(STATE, "buffer.json"), encoding="utf-8")).get("items") or []):
+            if it.get("slug"):
+                done_slugs.add(it["slug"])
+    except Exception:
+        pass
+
+    def _ready(slug):
+        """spec 的素材是否真就绪：stills + G0 签核 + 无 final/qc。"""
+        od = os.path.join(ROOT, "content", "output", slug)
+        if slug in q_slugs or slug in done_slugs:
+            return False
+        if os.path.exists(os.path.join(od, "final.mp4")) or os.path.exists(os.path.join(od, "qc.json")):
+            return False
+        return (os.path.isdir(os.path.join(od, "stills"))
+                and os.path.exists(os.path.join(od, "stills", ".feet-checked")))
+
     # 1) README 声明的 spec 路径
     for md in _g.glob(os.path.join(ROOT, "state", "backlog", "README-*.md")):
         try:
@@ -283,14 +364,13 @@ def _pick_backlog():
                 sp = os.path.join(ROOT, m.group(1))
                 if os.path.exists(sp):
                     slug = os.path.splitext(os.path.basename(sp))[0]
-                    if slug in q_slugs or slug in out:
+                    if slug in out:
                         continue
-                    od = os.path.join(ROOT, "content", "output", slug)
-                    if os.path.isdir(os.path.join(od, "stills")) or os.path.exists(os.path.join(od, "final.mp4")):
+                    if _ready(slug):
                         out.append(slug)
         except Exception:
             pass
-    # 2) 兜底：扫 spec（有 demand、未进队列、stills 存在）
+    # 2) 兜底：扫 spec（有 demand、未进队列、stills+G0 存在、未完成）
     if not out:
         for sp in _g.glob(os.path.join(ROOT, "content", "*", "*.json")):
             try:
@@ -298,10 +378,9 @@ def _pick_backlog():
             except Exception:
                 continue
             slug = os.path.splitext(os.path.basename(sp))[0]
-            if slug in q_slugs or not d.get("demand"):
+            if not d.get("demand") or slug in out:
                 continue
-            od = os.path.join(ROOT, "content", "output", slug)
-            if os.path.isdir(os.path.join(od, "stills")) and not os.path.exists(os.path.join(od, "qc.json")):
+            if _ready(slug):
                 out.append(slug)
     # 2026-12-15 CFO 00:02 裁：**日期过滤分层**
     #   短片   → 目标日 ≤ 明天（证据衰减快）
