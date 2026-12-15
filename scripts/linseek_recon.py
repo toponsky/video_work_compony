@@ -148,6 +148,9 @@ def main():
               + (f"｜充值 +${topup:.4f}" if topup else "")
               + (f"｜钱包差 ${spend:.6f}（{src}）" if spend is not None else "｜无钱包差")
               + (f"｜估算 ${est:.6f}｜差 ${diff:+.6f}" if diff is not None else ""))
+        if spend is not None and 0.005 < abs(diff) <= 0.05:
+            # 单笔缺账（<$0.05）不告警，但要提示——否则永远发现不了
+            print(f"  NOTE 差 {diff:+.6f} ≈ {abs(diff)/UNIT:.1f} 张，**疑缺条**（低于 $0.05 告警阈值，仅提示）")
         probs = []
         if spend is None:
             probs.append("无可用日花费来源")
