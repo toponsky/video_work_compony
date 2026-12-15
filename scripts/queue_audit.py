@@ -11,7 +11,8 @@ if not os.path.exists(p):
     print(f"NO_QUEUE {day}"); sys.exit(0)
 d = json.load(open(p, encoding="utf-8"))
 items = d.get("items") or []
-pub = [i for i in items if i.get("status") == "published"]
+pub = [i for i in items if i.get("status") in ("published", "published_partial")]
+partial = [i for i in items if i.get("status") == "published_partial"]
 rej = [i for i in items if i.get("status") == "rejected"]
 wait = [i for i in items if i.get("status") in ("pending", "ready")]
 missing = [i for i in items if i.get("file") and not os.path.exists(os.path.join(ROOT, i["file"]))]
@@ -23,5 +24,7 @@ for i in missing:
     print(f"  [MISSING]  slot{i.get('slot')} {i.get('slug')} → {i.get('file')}")
 for i in wait:
     print(f"  [WAIT]     slot{i.get('slot')} {i.get('slug')}")
+for i in partial:
+    print(f"  [PARTIAL]  slot{i.get('slot')} {i.get('slug')} → 已发但缺视频号（published_partial）：{(i.get('note') or '')[:60]}")
 if rej and any(not (i.get("note") or i.get("reject_reason")) for i in rej):
     print("WARN 有被拒条目未写原因（违反 production.yaml publish.reject_reason_required）")

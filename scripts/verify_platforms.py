@@ -26,9 +26,14 @@ def main():
         data = json.load(urllib.request.urlopen(f"{PI}/api/company", timeout=15))
     except Exception as e:
         print(f"API_FAIL {e}"); sys.exit(3)
-    rows = [i for i in data.get("items", []) if i.get("day") == a.day and i.get("status") == "published"]
+    # 2026-12-15：published_partial 也是"发了但缺平台"，绝不能被当成"无内容 ↑ exit 0"漏报
+    rows = [i for i in data.get("items", [])
+            if i.get("day") == a.day and i.get("status") in ("published", "published_partial")]
     if not rows:
         print(f"{a.day} 没有已发布条目（无内容，不是失败）"); sys.exit(0)
+    part = [i for i in rows if i.get("status") == "published_partial"]
+    if part:
+        print(f"PARTIAL {len(part)} 条＝published_partial（已发但平台不全）: " + ", ".join(i["slug"] for i in part))
     gaps = []
     for r in rows:
         plats = r.get("platforms") or []
