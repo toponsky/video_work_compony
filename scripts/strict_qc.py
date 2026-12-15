@@ -24,6 +24,13 @@ import argparse, json, os, re, subprocess, sys
 
 
 def sh(cmd, **kw):
+    # 2026-12-15：whisper 全局并发=1（D-20261214-40）。两个 QC 同时跑会让 whisper 抢满 CPU，
+    # 用 /tmp/whisper.lock 串行；非 whisper 命令不排队。
+    if cmd and os.path.basename(str(cmd[0])) == "whisper":
+        import fcntl as _fc
+        with open("/tmp/whisper.lock", "w") as _lf:
+            _fc.flock(_lf, _fc.LOCK_EX)
+            return subprocess.run(cmd, capture_output=True, text=True, **kw)
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
