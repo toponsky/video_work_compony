@@ -123,6 +123,18 @@ def day_bounds(d, snaps, rows):
             end = (float(l_d[-1]["wallet"]), l_d[-1]["ts"])
     if end is None and nxt:
         end = (float(nxt[0]["wallet"]), nxt[0]["ts"])
+    # 2026-12-15 残余低优先：次日 00:02 快照缺失时，用「次日首条 cost 行的 wallet_before」兜底
+    # （比回退 d 23:58 更准：仍覆盖 23:58–00:02 这 4 分钟）
+    if end is None:
+        try:
+            _allc = load_cost()
+            _later = [r for r in _allc if str(r.get("at") or "")[:10] > d
+                      and r.get("wallet_before") is not None]
+            _later.sort(key=lambda r: str(r.get("at") or ""))
+            if _later:
+                end = (float(_later[0]["wallet_before"]), _later[0]["at"])
+        except Exception:
+            pass
     if start and end:
         sp = round(start[0] + topup - end[0], 6)
         return sp, f"jsonl 日边界（{start[1][5:16]} → {end[1][5:16]}）", topup
