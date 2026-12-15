@@ -46,10 +46,20 @@ def alert(key, title, body, quiet, ttl=None):
         return
     d[key] = now().timestamp()
     json.dump(d, open(DEDUP, "w", encoding="utf-8"))
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
-                    "--level", "urgent", "--title", title, "--body", body],
-                   capture_output=True, text=True, timeout=120)
-    say(f"ALERT {key}: {title}", quiet)
+    # 2026-12-15 值班：alert.py 超时 120s 会顶死心跳（16:36 HEARTBEAT_ERR → 告警未建会话）
+    # 修：超时收到 45s + 捕获异常；**发送失败则把 dedup 回滚**（下一轮可重试，不被 TTL 吞）
+    try:
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
+                        "--level", "urgent", "--title", title, "--body", body],
+                       capture_output=True, text=True, timeout=45)
+        say(f"ALERT {key}: {title}", quiet)
+    except Exception as e:
+        try:
+            d.pop(key, None)
+            json.dump(d, open(DEDUP, "w", encoding="utf-8"))
+        except Exception:
+            pass
+        say(f"ALERT_SEND_FAIL {key}: {title}（{type(e).__name__}: {str(e)[:80]}）", quiet)
 
 # ── 2026-12-15 09:10 误报修复（D-20261215-10）────────────────────────────
 # 旧版 check_gpu 与 check_gpu_window 用了两套 pgrep：后者只认 tela_shot|tela_run|strict_qc，
