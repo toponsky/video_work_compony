@@ -1798,7 +1798,11 @@
   "wallet_after": 68.246206,
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
-  "spent_usd": -49.955554
+  "spent_usd": -49.955554,
+  "bad": 1,
+  "bad_type": "topup_stale_before",
+  "bad_note": "2026-12-15 复核：该行是真实出图1张（09:11:02↔assets/scenes/comedy-grain-yard-D5.png；09:11:20↔content/output/20261213-dance-rabbit-mei-v12/stills/s01_raw.png/s01.png）；wallet_before 取到充值前旧值，spent_usd 负值=+$50充值−1张扣费，非现金支出。现金口径 12-13 净耗 $3.866802=87张；按 D-20261214-07 标 bad=1 留溯源不删不改原值，实际单张成本 $0.044446。",
+  "actual_spent_usd": 0.044446
  },
  {
   "at": "2026-12-13T09:11:20",
@@ -1807,7 +1811,11 @@
   "wallet_after": 68.20176,
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
-  "spent_usd": -49.911108
+  "spent_usd": -49.911108,
+  "bad": 1,
+  "bad_type": "topup_stale_before",
+  "bad_note": "2026-12-15 复核：该行是真实出图1张（09:11:02↔assets/scenes/comedy-grain-yard-D5.png；09:11:20↔content/output/20261213-dance-rabbit-mei-v12/stills/s01_raw.png/s01.png）；wallet_before 取到充值前旧值，spent_usd 负值=+$50充值−1张扣费，非现金支出。现金口径 12-13 净耗 $3.866802=87张；按 D-20261214-07 标 bad=1 留溯源不删不改原值，实际单张成本 $0.044446。",
+  "actual_spent_usd": 0.044446
  },
  {
   "at": "2026-12-13T09:12:30",
