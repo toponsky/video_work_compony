@@ -331,7 +331,11 @@ def precheck(qpath):
     for it in q["items"]:
         # rejected = Owner/质检判死，不占槽也不许算「可发」（2026-12-07：12-08 三条判死后
         # precheck 仍报 3 条可发，09:00/12:30/21:00 实际无条目，属于静默空档）
-        if it.get("status") in ("published", "failed", "blocked", "cancelled", "rejected"):
+        # 2026-12-15：published_partial 也要跳过（已发出但缺平台）——否则 precheck 会把
+        # "已发 2 条（缺视频号）" 再算成"可发 2 条"，且到期检查被判 OK（假通过）
+        if it.get("status") in ("published", "published_partial", "failed", "blocked", "cancelled", "rejected"):
+            if it.get("status") == "published_partial":
+                print(f"PARTIAL slot={it.get('slot')} {it.get('slug')}（已发但缺平台；补发走发布班）")
             continue
         ok, mb, why = item_file_state(ROOT, it)
         print(f"{'OK' if ok else 'BROKEN'} slot={it['slot']} {it['slug']} {mb:.1f}MB {why}".rstrip())
@@ -380,13 +384,18 @@ def precheck(qpath):
     if _hm >= "17:50":
         _due_slots += [4, 5]
     _good_slots = {it.get("slot") for it in good}
-    _due_unready = [sl for sl in _due_slots if sl not in _good_slots]
+    # 已发（含 published_partial）不算"到期未 ready"——它已发出，缺的平台由补发处理
+    _sent_slots = {it.get("slot") for it in q["items"]
+                   if it.get("status") in ("published", "published_partial")}
+    _due_unready = [sl for sl in _due_slots if sl not in _good_slots and sl not in _sent_slots]
     if _due_unready:
         print("PRECHECK_DUE_UNREADY 到期未 ready：slot" + ",slot".join(map(str, _due_unready)) + f"（当前 {_hm}）")
     else:
         print(f"PRECHECK_DUE 到期检查 OK（当前 {_hm}；到期槽 {_due_slots or '无'}）")
 
-    slotted = {it.get("slot") for it in good}
+    # 已发（含 partial）也算"有内容"——不能再算空槽（否则 12:17 会报 slot1/2 空槽）
+    slotted = {it.get("slot") for it in good} | {it.get("slot") for it in q["items"]
+                                                 if it.get("status") in ("published", "published_partial")}
     empty = [s for s in (1, 2, 3, 4) if s not in slotted]
     if empty:
         print("PRECHECK_EMPTY 空槽 " + ",".join(f"slot{s}" for s in empty))
