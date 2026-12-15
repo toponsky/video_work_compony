@@ -38,15 +38,28 @@ def _alive(pid):
         return False
 
 
-def status():
+def status(clean=True):
+    """锁状态。2026-12-15 主管：**pid 已不在 → 自动清锁**（重启后陈旧锁会挡 20:00 预备段）。"""
     d = _read()
     if not d:
         return {"held": False}
     age = time.time() - float(d.get("ts", 0))
     alive = _alive(d.get("pid"))
+    stale = (not alive) or age > float(d.get("ttl", DEFAULT_TTL))
+    if clean and not alive:
+        try:
+            os.remove(LOCK)
+        except OSError:
+            pass
+        try:
+            with open(os.path.join(ROOT, "state", "gpu-lock-clean.log"), "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} auto-clean dead-pid lock "
+                        f"engine={d.get('engine')} pid={d.get('pid')} age={round(age)}s\n")
+        except Exception:
+            pass
+        return {"held": False, "cleaned": True, "engine": d.get("engine"), "pid": d.get("pid")}
     return {"held": True, "engine": d.get("engine"), "pid": d.get("pid"),
-            "host": d.get("host"), "age_s": round(age), "alive": alive,
-            "stale": (not alive) or age > float(d.get("ttl", DEFAULT_TTL))}
+            "host": d.get("host"), "age_s": round(age), "alive": alive, "stale": stale}
 
 
 def acquire(engine, wait=1800, ttl=DEFAULT_TTL):

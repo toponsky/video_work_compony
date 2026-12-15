@@ -489,8 +489,24 @@ def check_login(quiet):
     say(f"login: {len(last)} 平台有记录, 失效 {len(bad)}{tail}", quiet)
     for p_ in quiet_bad:
         say(f"login: {p_} 处于计划内登录失效窗口 → 不告警（{notes.get(p_, '')}）", quiet)
+    # 2026-12-15 19:32 误报修复：keepalive 每小时才写一次，登录 19:00 已恢复但日志仍是 18:40 AUTH_FAIL
+    # → 告警前**对 sph 实时 preflight 复核**（OK 就不告警；日志旧 ≠ 现在坏）
     if real_bad:
-        alert("login-fail", f"平台登录失效：{','.join(real_bad)}", "需扫码；见 state/platform-keepalive.log", quiet)
+        _still = []
+        for p_ in real_bad:
+            if p_ == "sph":
+                try:
+                    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                                       capture_output=True, text=True, timeout=40)
+                    out = (r.stdout or "") + (r.stderr or "")
+                    if "300342" not in out and ("OK" in out or "PASS" in out or r.returncode == 0):
+                        say("login: sph keepalive 旧记录=AUTH_FAIL，但**实时 preflight OK** → 不告警（日志滞后）", quiet)
+                        continue
+                except Exception:
+                    pass
+            _still.append(p_)
+        if _still:
+            alert("login-fail", f"平台登录失效：{','.join(_still)}", "需扫码；见 state/platform-keepalive.log", quiet)
 
 def retry_pending_alerts(quiet):
     """2026-12-15：发送失败的告警入 state/alerts-pending.json，下一轮心跳重试（最多 3 次）。"""
