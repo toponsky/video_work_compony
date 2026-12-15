@@ -255,9 +255,31 @@ def main():
     ap.add_argument("--sign", default="", help="人工签核人（必须同时给齐 --human-ok 六项）")
     ap.add_argument("--human-ok", default="", help="逗号分隔：same_person,background,props,joke,subs,badge")
     ap.add_argument("--frames", default="", help="签字人实际看过的那张抽帧拼图路径（必须存在，防呆）")
+    ap.add_argument("--sign-only", action="store_true", dest="sign_only",
+                    help="只写 human_checked（不重跑机检；不等 QC 锁）——机检已在 qc.json 里时用")
     ap.add_argument("--no-subs-check", action="store_true", dest="no_subs_check",
                     help="关闭 dance/无口播镜的「字幕残留」机检（2026-12-15 提案，默认开）")
     a = ap.parse_args()
+
+    # 2026-12-15：--sign-only 只在「已有 qc.json 且 fails 空」时补签（不等 QC 锁、不重跑机检）
+    if getattr(a, "sign_only", False):
+        import hashlib, time as _st
+        if not a.sign or not a.frames or not os.path.exists(a.frames):
+            print("SIGN_ONLY_NEEDS --sign + --frames"); sys.exit(2)
+        q = json.load(open(a.out, encoding="utf-8"))
+        if q.get("fails"):
+            print("SIGN_ONLY_REFUSED qc.fails 非空"); sys.exit(3)
+        _ok = [x.strip() for x in a.human_ok.split(",") if x.strip()]
+        _need = ["same_person", "background", "props", "joke", "subs", "badge"]
+        _miss = [x for x in _need if x not in _ok]
+        if _miss:
+            print("SIGN_ONLY_MISSING " + ",".join(_miss)); sys.exit(4)
+        q["human_checked"] = {"by": a.sign, "at": _st.strftime("%Y-%m-%dT%H:%M:%S"), "items": _need,
+                              "sha256_12": hashlib.sha256(open(a.video, "rb").read()).hexdigest()[:12],
+                              "frames_sheet": a.frames}
+        json.dump(q, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"SIGN_ONLY_OK {a.sign} @ {q['human_checked']['at']} sha={q['human_checked']['sha256_12']}")
+        sys.exit(0)
 
     # 2026-12-15 值班：**同 slug 已有 qc 在跑 → 拒起**（锁没拦住 25876/26854 那两次重复）
     try:
