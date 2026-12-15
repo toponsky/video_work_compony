@@ -58,3 +58,25 @@
 **测试**：c28 clips 重装（`--no-bgm --no-upscale`）：
 - freeze_start=15.46 > joined 15.333 → WARN、16.29s（与已签版一致，**未改已签 qc**）
 - 改 freeze_start=14.0 → trim 生效、15.0s ✓
+
+## 追加（2026-12-15 03:28，值班定稿口径 + 装配后抽帧验证清单）
+
+**建单口径（硬件条件）**
+```
+freeze_start = 末句结束 + 0.05
+且 joined（Σshots 含引擎垫帧）≥ freeze_start + 0.02
+即：Σshots ≥ 末句结束 + 0.07
+末句结束必须 whisper 词级实测（medium）；check_spec 只能核 freeze_start vs Σshots
+```
+
+**装配后抽帧验证清单（punch 四项 + 两项）**
+| # | 项 | 做法 | 通过 |
+|---|---|---|---|
+| 1 | BGM 断 | 抽帧/波形看断点 | 断点 = 笑点句开口（±0.05s） |
+| 2 | 定格起 | 逐帧差（freeze_start−1 帧 vs +1 帧） | 起于 freeze_start（±0.05）；末句完整 |
+| 3 | 笑声 | 听/波形 | 落点 = laugh.at，不压末句 |
+| 4 | 末句完整 | whisper medium 末句 | 逐字完整（D-19） |
+| 5 | qca sha | human 签核后 qc 的 assembly sha | = final sha |
+| 6 | E4 | strict_qc 帧差 | 0 命中 |
+
+**已签留档**：c28（e2baf51c）不重装、不改 spec/qc；check_spec 报 warn 是预期；**将来复用该 spec 须先改 freeze_start**。
