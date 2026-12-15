@@ -4441,3 +4441,15 @@ python3 scripts/publish_all.py --slot N
   - 作为**结构性风险**入例会；修法二选一：IT/Owner 用 `sau youtube login --account creator` 登一次（持久化 storage_state，之后 API 路径可无人值守）/ 或固定走 ego 但必须人工在场
   - 建议：**先把 sau 登一次**——一次投入，之后 `publish_youtube.py` 可用；不登则长片永远要人上传
 - ③ 12-15 GPU：09:00 起均值 50.7%（69 桶）；09–23 上限约 59.5%；全天 40.6% → **80% 不可达**（认），12-16 起按新配比
+
+## D-20261215-08 · YouTube ep1 坏片（18 段 DH 无声）→ 已下架 Unlisted；根因`concat -c copy`拼异构 AAC
+- 时间：2026-12-15 22:30（脚本生成）
+- 类型：质量事故 / 发布
+- 事实（开发部 22:10 解码复核，CFO 22:2x 复现：容器 513.05s，**解码音频仅 415.55s**，16 处空洞覆盖 18 段 DH）：
+  - YouTube 上那条 `qk-PrFgFB9M`（sha ba709f2a）**观众听到的 8.5min 里约 100s 数字人口播是静音**
+  - 根因：`ffmpeg -f concat -c copy` 拼**异构 AAC**（DH clips vs 卡片 clips）→ 段边界丢音
+  - QC 为什么没抓：① **ASR 读的是源 wav（drv/vo），不是成片音轨** ② vo_qc/静音闸测响度/静音，不测"音频是否连续"；ffprobe 元数据报 513.05
+- 处置（即刻）：
+  1. **已下架：CFO 用 ego 把该视频改为 Unlisted（22:29，"Changes saved"）**；48h 判死线**作废**
+  2. 修：WAV 源重建音频 → `-c:v copy` mux → 新 sha → 重跑 QC（**ASR 从成片音轨**）+ vo_qc + audio_gap_check → 产品部重签 G5 → gate_align → publish-notes → 重传；**48h 从新上传时刻起算**
+- 已加硬闸：`strict_qc` AUDIO_GAPS（解码音频 < 容器−0.5s → FAIL）+ `scripts/audio_gap_check.py`；**规则：成片 QC 的 ASR 必须从成片音轨抽；装配 concat 不许裸 -c copy 拼异构音频**
