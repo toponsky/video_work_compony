@@ -236,3 +236,7 @@
    B3 从 25.4→25.74→25.77→25.83 迭代 4 版——**每多一版都是 5 分钟 + 一次装/QC**
 3. **闭环以 final+G5+gate 为准**（CC 06:35 仅看 clips 目录 → 误判"未起"）
 4. 重装/对拍最好在空载做（load 高时 whisper 词级时间漂移），或固定同一 whisper 运行时
+
+### 通用（2026-12-16，gpu_plan --derive 误盖教训）
+**新开关/新脚本第一次跑必须先 dry-run**（我写 `gpu_plan --derive` 时直接写盘，覆盖了值班对齐的今日 plan → 已恢复）。
+→ 现在 `--derive` 默认 dry-run，`--write` 才写盘。同类：`--force`、`--apply`、任何会改 state 的开关。
