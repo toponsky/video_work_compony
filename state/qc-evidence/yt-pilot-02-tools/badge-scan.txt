@@ -1,0 +1,53 @@
+custom badge scan on final-v2-subsnumb.mp4 (sha 80b11969, target); region x0-640,y H-150..H; near-white >=0.0035
+t=  0.20s white=0.00534 OK
+t=  2.00s white=0.00534 OK
+t=  4.00s white=0.00534 OK
+t=  6.50s white=0.00534 OK
+t=  7.10s white=0.00615 OK
+t=  8.00s white=0.00615 OK
+t=  9.50s white=0.00615 OK
+t= 12.30s white=0.00616 OK
+t= 14.70s white=0.00616 OK
+t= 17.40s white=0.00617 OK
+t= 19.90s white=0.00617 OK
+t= 22.60s white=0.00533 OK
+t= 30.00s white=0.00533 OK
+t= 35.50s white=0.00533 OK
+t= 36.70s white=0.00617 OK
+t= 39.10s white=0.00617 OK
+t= 44.30s white=0.00617 OK
+t= 47.00s white=0.00533 OK
+t= 52.00s white=0.00533 OK
+t= 57.50s white=0.00555 OK
+t= 58.70s white=0.00614 OK
+t= 61.20s white=0.00616 OK
+t= 66.30s white=0.00614 OK
+t= 71.50s white=0.00617 OK
+t= 76.70s white=0.00615 OK
+t= 81.80s white=0.00615 OK
+t= 84.50s white=0.00533 OK
+t= 90.00s white=0.00533 OK
+t= 95.90s white=0.00533 OK
+t= 97.00s white=0.00528 OK
+t=102.00s white=0.00528 OK
+t=107.90s white=0.00530 OK
+t=110.50s white=0.00615 OK
+t=115.70s white=0.00615 OK
+t=120.90s white=0.00617 OK
+t=126.00s white=0.00617 OK
+t=131.20s white=0.00617 OK
+t=133.90s white=0.00533 OK
+t=135.00s white=0.00533 OK
+t=140.00s white=0.00617 OK
+t=146.00s white=0.00618 OK
+t=150.30s white=0.00533 OK
+t=156.00s white=0.00533 OK
+t=158.10s white=0.00528 OK
+t=165.00s white=0.00528 OK
+t=170.50s white=0.00532 OK
+t=175.00s white=0.00532 OK
+t=178.80s white=0.00617 OK
+t=181.50s white=0.00616 OK
+t=183.90s white=0.00533 OK
+t=186.00s white=0.00533 OK
+t=188.70s white=0.00533 OK

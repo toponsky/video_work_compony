@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T16:21:36Z",
  "built_by": "开发部 · 12-16 值班（骨架；建队 22:30 完善）",
  "built_actual_at": "2026-12-16T16:21:36Z",
- "note": "12-18 队列骨架（12-16 16:30 值班建）：slot1 = Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯；12-17 slot1 → 12-18 slot1；62.2h≤72h 政策例外）；slot2–5 待 12-16 22:30 建队 完善（备货：B3 c27-3shot 第 10 7267e19b / CC hotpot 第 11 3b53be62 / c25-orange 备；池 19+1）；**⚠ 12-17 起 新片 G5 终签=审查部（D-20261216-16）；若 12-18 发布 → 审查部 签/重签（Senior Cycle 是否 重签 待 审查部 定）**；18:00 发 [4,5] 待 建队。",
+ "note": "12-18 队列骨架（12-16 16:30 值班建）：slot1 = Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯；12-17 slot1 → 12-18 slot1；62.2h≤72h 政策例外）；slot2–5 待 12-16 22:30 建队 完善（备货：B3 c27-3shot 第 10 7267e19b / CC hotpot 第 11 3b53be62 / c25-orange 备；池 19+1）；**⚠ 12-17 起 新片 G5 终签=审查部（D-20261216-16）；若 12-18 发布 → 审查部 签/重签（Senior Cycle 是否 重签 待 审查部 定）**；18:00 发 [4,5] 待 建队。｜21:03 生活真相组回填：**slot2 = CC《热菜别等凉》3b53be62 ready/gate=ready**（审查部终签 2026-12-16T20:32:18；四查+gate_align 1 OK+audio_gap 0.0+badge 32/32 均过；06-qc.md 20:47）；slot3–5 待 22:30 建队（c27-2镜 / c25-orange / v15 候选）。",
  "schedule": {
   "08:30": [
    1,
@@ -19,16 +19,16 @@
    5
   ]
  },
- "schedule_note": "待 12-16 22:30 建队 确认（12-18 周五：slot1 Senior Cycle 新闻；slot2 生活真相；slot3 搞笑；slot4 搞笑；slot5 长口播/备货）。",
+ "schedule_note": "12-18：slot1 Senior Cycle 新闻（ready）；**slot2 CC《热菜别等凉》3b53be62（ready，审查部 20:32:18 复签）**；slot3–5 待 22:30 建队（原：slot3 搞笑；slot4 搞笑；slot5 长口播/备货）。",
  "profile": "Profile 2",
  "profile_note": "同 12-17；sph ~19:00 到期规律 → 08:00 preflight 仍须。",
  "empty_slots_note": "建队时定。",
  "gate_state": {
-  "signed_ready_now": 1,
-  "signed_ready_now_note": "slot1 Senior Cycle ready（12-16 已签 不追溯；审查部 是否 重签 待定）；slot2–5 待 建队。"
+  "signed_ready_now": 2,
+  "signed_ready_now_note": "slot1 Senior Cycle ready（9a6d58d1b471；12-16 已签 不追溯；审查部 是否 重签 待定）；**slot2 CC《热菜别等凉》ready（3b53be62 / 15.54s；审查部终签 2026-12-16T20:32:18；06-qc.md 20:47；gate_align 1 OK/0 FAIL）**；slot3–5 待 建队。"
  },
  "owner_decisions_needed": [
-  "slot2–5 选片（B3 第 10 / CC 第 11 / c25-orange 备）+ 审查部 签/重签 口径；12-17 起 新片 G5=审查部"
+  "slot2 已定 = CC（3b53be62，审查部 20:32:18 签）→ ready；slot3–5 选片（c27-2镜 7d9fdde4 / c25-orange 8a635a28 / v15 候选）+ 审查部 终签/重签"
  ],
  "open_risks": [
   "12-18 发布 的 片 需 审查部 签/重签（D-20261216-16 + CFO 00:15 边界）；Senior Cycle 是否 重签 待 审查部 定",
@@ -57,6 +57,29 @@
    "duration": 48.21,
    "qcheck": "四查+闸全过（夜班协调员 2026-12-16 00:27 实核）：final 48.21s / 17,221,921B / sha256 4dcedb8b047a（root final mtime 00:17:57；qc mtime 00:25:22 > final ✓）；fails=[]；human_checked 新闻组 2026-12-16T00:23:46 六项 + sha256_12=4dcedb8b047a；qc_assembly.final.sha256=4dcedb8b047a 与成片实测一致；gate_align --slug → GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 48.21/48.21/0.0；vo_qc −16.1/TP −4.5/fails=[]；subject_ratio min 17.12%≥10%；锚点 9/9；静音闸 PASS；check_spec PASS；sources.md 根目录 ✓；未发布。",
    "sha": "9a6d58d1b471"
+  },
+  {
+   "slot": 2,
+   "slug": "20261217-insight-cc-hotpot",
+   "file": "content/output/20261217-insight-cc-hotpot/final.mp4",
+   "title": "热菜别等凉",
+   "short": "热菜别等凉",
+   "desc": "热菜别等凉。半夜撞见丈夫把整锅汤放桌上晾，她火了：跟你说了放凉才能进冰箱！丈夫一句「你妈说的」，她查完手机愣住：热的直接放冰箱才对——默默把锅塞进冰箱。……当我没说。本视频由 AI 生成。#生活小妙招 #热菜 #冰箱 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-17/20261217-insight-cc-hotpot.json",
+   "qc": "content/output/20261217-insight-cc-hotpot/qc.json",
+   "sha256": "3b53be6282e3bc229767de8e3c05392ba1c2754410d81e05d7d56a081be8f052",
+   "duration": 15.54,
+   "qcheck": "四查全过（2026-12-16 21:03 生活真相组回填）：qc 20:32 > final 03:17；fails=[]；human_checked **审查部** 2026-12-16T20:32:18 六项 + sha256_12=3b53be6282e3；qca=3b53be6282e3 与成片实测一致；gate_align 1 OK/0 FAIL（实跑 GATE_ALIGN_OK）；audio_gap 0.0（15.54/15.54）；badge_check 32/32 + badge_check.py ok 0.0063；15.54s / 1080×1920 / --no-bgm / ASR 1.000·0.909·0.897（medium 全文，末句「当我没说」完整）/ −15.14 LUFS / E4 0 / 06-qc.md 20:47；未发",
+   "note": "CC 反转/故事型首验《热菜别等凉》（12-17 备货第 11 条；CFO 特批 D-20261215-09 test_only 1 条）；15.54s / 3 镜 5/5/5 / 0 新图（qwen_compose）；反转落点 10.33s（镜3 首帧手机→愣住）；结尾「当我没说」；S1 她 + S2 丈夫画外（不出人）；12-17 审查部复签 **2026-12-16T20:32:18**（sha 3b53be62；旧签 生活真相组 12-16 03:24:17 记 prev_*）；12-18 08:30 slot2。",
+   "backup": {
+    "slug": "20261213-insight-wrapfilm",
+    "note": "备用池内 wrapfilm（8b0dfca2，已 12-17 slot2）不可复用；若 CC 复签/发布异常 → 报备/池内另选"
+   }
   }
  ],
  "fallback_pool": {
@@ -68,5 +91,6 @@
   "12-16 16:25 CFO 最终裁（换 + A）",
   "state/night-watch.md 22:25–22:45",
   "content/queue/2026-12-17.json"
- ]
+ ],
+ "slot2_ready_filled_by": "生活真相组 2026-12-16 21:03（审查部 20:32:18 复签后回填；原文件备份 /tmp/queue-2026-12-18.before-2103.json）"
 }

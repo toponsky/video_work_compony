@@ -1,0 +1,87 @@
+{
+ "slug": "20261219-insight-down",
+ "type": "insight",
+ "badge": "生活真相",
+ "native_audio": true,
+ "hook": "羽绒服别干洗",
+ "hook_line": "羽绒服脏了就送干洗？洗完塌成团，不蓬了！",
+ "reveal_line": "干洗剂带走油脂，越洗越结块",
+ "end_hook": "转给那个把羽绒服送干洗的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "12 月羽绒服正当时，洗法搞错的人自己会搜（干洗后结块塌扁 vs 水洗蓬松）",
+  "evidence": "小红书「羽绒服」搜索指数 11,250,575、30 日 +35.6%；阅读 34.7 亿、30 日 +47.8%；笔记 800,329、30 日 +58.9%（rnote keyword，查询日 2026-12-15）→ L1 四判全过（搜索>5,000 ✅ / 30 日为正 ✅ / 阅读>1 亿 ✅ / 我们能做 ✅）→ test_only:false",
+  "test_only": false
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "**证据 0s 上屏**：首帧即两件同款羽绒服并排（左：干洗后结块塌扁 / 右：水洗后蓬松饱满）+ 干洗袋；**240px 宽缩略图可辨**（蓬/塌体积差大）；口播首句 0.5s 起（0–1s 内）；`evidence_on_screen_s` 按 D-05 未实测写 null，成片实测回填 0.0。台词占比告警清零（20/23/20 字）；subject_ratio 官方 ≥10%（目标 ≥13%，防毛衣 9.64 覆辙：两件填满≥70%+强侧光深阴影+镜锁定不拉远）。",
+ "scene_note": "实景=家里客厅/衣柜一角（日间强侧光；浅色墙、深色木地板、衣柜边缘）；compose.scene 用 insight-kitchen.png 仅占位（与毛衣同做法）；0 新图资产外，新静帧 3 张（LinSeek --ref insight-host-b，新图 3 张 ≈$0.133，发布线 12-16 已用 $0.089，合计 ≤$1.5/天）",
+ "note": "《生活里的小真相》说教/证据先行型《羽绒服别干洗》15.0s（5.0/5.0/5.0）/ 3 镜 / 新静帧 3 张（LinSeek --ref insight-host-b；同人同装同房同光）。需求：L1 证据（羽绒服 11,250,575/+35.6%；阅读 34.7 亿/+47.8%；笔记 800,329/+58.9%，rnote 2026-12-15）→ test_only:false。三镜：镜1 立 flag + **证据 0s 两件并排**（左塌/右蓬+干洗袋）→ 镜2 破功（捏塌的/拍蓬的；reveal=干洗剂带走油脂，越洗越结块）→ 镜3 收尾（看水洗标→拍松；end_hook=转给那个把羽绒服送干洗的）。台词 20/23/20 字（≥19；占比 76%/87%/76%）；锚 3/3/2；h3 1850+/1900+/1700+ 字（≥950）；无「对吧/是不是」弱尾巴；首句口播 0.5s 起。**G0 返工 v2（2026-12-16 21:2x）**：首版 s01 左件为皱薄夹克、与右件不同款（非「同款」结团），s03 背景那件偏灰（道具漂移）→ 改：s01「同款大格绗缝羽绒服：左结团塌陷/右蓬松」、s03「背景件改浅米白同款」；s02 保持（两件同款绗缝、左压塌右拍蓬 ✓）。**红线**：只说 结块/塌/不蓬/不保暖；不涉健康（无毒/细菌/过敏/成分/呼吸道）；不念关注 CTA；不涉家庭矛盾题材；无品牌 logo/屏幕数字/价签/干洗店招牌/水洗标可读文字；无第二人；**badge 全片常驻左下**（tela_assemble 全片 drawtext）；字幕 ≤2 行、不拆词不压脸（成片复核）。验收线：LUFS ∈ [−15.5,−14.5] / TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 逐镜 ≥0.45（成片音轨）；E4 0；audio_gap；assemble_check；subject_ratio ≥10%；evidence 0.0s。G5 终签=审查部（12-17 起；12-19 08:30 slot2）；交付前自检：badge_check.py + badge-check 条带 + audit-frames-16 + ASR medium。需求单 `demands/2026-12-18-insight-spec.md`。",
+ "asset_status": "READY-2026-12-16 21:25：3 张新静帧已出（s01/s03 返工 v2；LinSeek --ref insight-host-b；图账 5 张 $0.222）+ G0 已签（2026-12-16T21:25:17）；check_spec PASS（3 条无-end 警告）→ 待渲 → 送审查部",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "compose": "prompts/s01.compose.txt"
+  },
+  {
+   "file": "stills/s02.png",
+   "compose": "prompts/s02.compose.txt"
+  },
+  {
+   "file": "stills/s03.png",
+   "compose": "prompts/s03.compose.txt"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. Indoor living-room corner beside a wardrobe in daytime; strong daylight from a window on the LEFT, deep shadows on a plain light wall and a dark wooden floor, background dim. TWO IDENTICAL light-beige DOWN PUFFERS of the SAME quilted style, hanging side by side on wooden hangers in the centre, filling at least 70% of the frame width and dominating the composition: the LEFT one is DEFLATED and CLUMPED after dry cleaning — the down has clumped into hard lumps, the quilted baffles have collapsed flat, the fabric is heavily wrinkled and the hem hangs limp and uneven; the RIGHT one is LOFTED and PUFFY after water washing — the quilted baffles are plump and rounded, the surface smooth and full. Beside them a semi-transparent plastic dry-cleaning bag with NO printed text or logo. Behind the jackets stands the same ordinary Chinese woman in her thirties (reference person: no makeup, hair in a simple bun, grey cotton T-shirt, beige apron, casual home pants), holding the dry-cleaning bag up with her right hand, stern face, looking straight into the camera. Only the two jackets and the bag as props; clean scene; no text, no logo, no watermark, no subtitles, no second person.",
+    "scene_note": "实景=客厅/衣柜一角；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "羽绒服脏了就送干洗？洗完塌成团，不蓬了！",
+   "dur": 5.0,
+   "action": "She lifts the dry-cleaning bag and speaks to the camera in a firm tone, pointing with her free hand at the left flattened jacket; her eyes stay on the lens.",
+   "camera": "locked-off, no zoom out, at most an extremely subtle push-in of less than 3 percent",
+   "h3_prompt": "At 00:00.5 (S1): <d>[Chinese] 羽绒服脏了就送干洗？</d> The opening frame is a vertical 9:16 shot, photorealistic, indoors in a living room corner near a wardrobe, lit by strong daylight from a window on the left side, casting deep shadows across the dark wooden floor and a plain light-colored wall. Two identical light beige down jackets are arranged side by side in the center, occupying at least 70 percent of the horizontal frame width, dominating the composition. The left jacket is visibly clumped, flattened, and misshapen after dry cleaning, with hard wrinkles and collapsed sections, while the right jacket is puffy, full, and voluminous after water washing. Next to them sits a semi-transparent plastic dry cleaning bag with no printed text or logos. She, a Chinese woman around 30 years old, with no makeup, a simple bun, wearing a gray T-shirt, a beige apron, and casual home pants, stands behind the jackets, holding the dry cleaning bag up with her right hand, her face stern, her eyes looking directly into the camera lens. The scene is clean, with only the two jackets and the dry cleaning bag as props, plus an inner care label hidden inside one jacket. The sound of plastic crinkling from the dry cleaning bag is heard faintly, and the room has a quiet domestic ambiance with soft ambient echoes. At 00:02.5 (S1): <d>[Chinese] 洗完塌成团，</d> She gestures with the bag toward the left flattened jacket, her expression turning more serious, her gaze shifting briefly to the clumped jacket then back to the camera, emphasizing the damage. The lighting remains consistent, with strong side window light creating a clear contrast between the highlighted puffy jacket and the shadowed flat one. The camera stays locked, no zoom out, and only an extremely subtle push of less than 3 percent may occur, keeping the two jackets as the dominant subjects. At 00:03.8 (S1): <d>[Chinese] 不蓬了！</d> She finishes the sentence with a firm tone, her lips moving clearly, her eyes locked on the lens, her posture upright. The dry cleaning bag rustles as she lowers her hand slightly. The visual stays unchanged, with the two jackets still occupying the majority of the frame, the contrast between the flattened and puffy shapes starkly visible even at thumbnail size. The audio remains solely her voice and the faint plastic sound, no background music, no other characters. No on-screen text, no subtitles, no brand logo, no readable text on the bag, no third person, no music.",
+   "seed": 86120700
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. SAME living-room corner, SAME strong window light from the LEFT and deep shadows, SAME light wall and dark wooden floor. The two identical light-beige down jackets shown together in the centre, still filling over 70% of the frame width: the left jacket clumped and flat with hard folds, the right jacket puffy and full. The same ordinary Chinese woman in her thirties (no makeup, bun, grey T-shirt, beige apron, home pants) is close to the jackets: her LEFT hand presses down on the left clumped jacket, fingers sinking into the dense stiff material; her RIGHT hand hovers above the right puffy jacket, ready to pat it. She is focused, eyes looking down at the jackets. No bag in shot or at the side. No text, no logo, no watermark, no subtitles, no second person.",
+    "scene_note": "实景=客厅/衣柜一角；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "干洗剂带走油脂，越洗越结块。水洗晾干拍松才蓬。",
+   "dur": 5.0,
+   "action": "She first presses the left clumped jacket (stiff, does not bounce back), then pats the right puffy jacket so it visibly rebounds; her eyes stay on the jackets.",
+   "camera": "locked-off, same shot size and light, no zoom out, at most an extremely subtle push-in of less than 3 percent",
+   "h3_prompt": "At 00:00.3 (S1): <d>[Chinese] 干洗剂带走油脂，</d> The camera remains locked in the same vertical 9:16 composition, photorealistic, same living room corner, same strong side window light from the left, same deep shadows on the background wall and wooden floor. The two identical light beige down jackets are shown together in the center, still occupying over 70 percent of the frame width. The left jacket remains clumped and flat, with visible hard folds and no resilience, while the right jacket is puffy and full. She, the same Chinese woman in the gray T-shirt, beige apron, and home pants, is now closer to the jackets. Her left hand presses down on the left clumped jacket, fingers sinking into the dense, stiff material, showing it does not bounce back. Her right hand hovers above the right puffy jacket, ready to pat it. Her expression is focused, her eyes looking down at the jackets, her mouth moving as she speaks. The dry cleaning bag is not in this shot or is off to the side. The ambient sound is minimal, and the only audio is her voice and the faint rustle of fabric as she touches the jackets. At 00:01.9 (S1): <d>[Chinese] 越洗越结块。</d> She presses harder on the left jacket, demonstrating its hardness and lack of elasticity, then withdraws her hand. The light from the side window highlights the deep creases on the clumped jacket, while the puffy jacket shows soft highlights. The camera does not move except for an extremely subtle push of less than 3 percent, never pulling back. The framing keeps both jackets dominant in the shot. At 00:02.8 (S1): <d>[Chinese] 水洗晾干拍松才蓬。</d> She now pats the right puffy jacket with her right hand, and it visibly bounces back, the down loft expanding. She then smooths the surface with her palm, showing the fullness. Her lips move clearly as she finishes the line, her gaze still on the jackets. The lighting remains consistent, and the background stays dark, making the two jackets the brightest elements. The sound of patting the puffy jacket creates a soft, airy thump, contrasting with the dull thud from the left jacket earlier. The scene ends with her looking up briefly at the camera, but no additional lines are spoken. No on-screen text, no subtitles, no brand logo, no third person, no music.",
+   "seed": 86120710
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. SAME living-room corner, SAME strong window light from the LEFT and deep shadows, SAME light wall and dark wooden floor. The same ordinary Chinese woman in her thirties (no makeup, bun, grey T-shirt, beige apron, home pants) holds one LIGHT-BEIGE down jacket close to her chest and flips it inside out to look at the inner care label — the label is a small BLANK white tag, no readable text or numbers, no brand logo. Her head is tilted down, eyes focused on the label, her expression understanding and confident. In the background, the OTHER light-beige puffy down jacket (same colour, same quilted style, lofted and full) is draped over a wooden chair, slightly out of focus. Both jackets are LIGHT BEIGE — do not use a grey or dark jacket in the background. No readable text on the label, no logo, no watermark, no subtitles, no second person.",
+    "scene_note": "实景=客厅/衣柜一角；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "看标水洗拍松。转给那个把羽绒服送干洗的。",
+   "dur": 5.0,
+   "action": "She flips the jacket to check the blank inner care label, then pats the puffy jacket and looks up at the camera, delivering the final sentence with a light pat at the end.",
+   "camera": "locked-off, same shot size and light, no zoom out, at most an extremely subtle push-in of less than 3 percent",
+   "h3_prompt": "At 00:00.4 (S1): <d>[Chinese] 看标水洗拍松。</d> The final shot opens with the same vertical 9:16 frame, photorealistic, in the same living room corner, with the same strong side light from the window creating deep shadows and a dark background. She, the same Chinese woman with the bun, gray T-shirt, beige apron, and home pants, is holding one of the down jackets close to her chest, flipping it inside out to look at the inner care label. The label is blank or too small to read any text or numbers, and no brand logo is visible. Her head is tilted down, eyes focused on the label, her expression understanding and confident. The other puffy down jacket is draped over a nearby chair or hanger in the background, slightly out of focus. The two jackets are not necessarily both in the center, but the puffy jacket remains visible. The dry cleaning bag may be tucked away, not prominently shown. The sound of the fabric moving and the label being touched is faint. At 00:01.9 (S1): <d>[Chinese] 转给那个把羽绒服送干洗的。</d> She lowers the jacket, looks up at the camera, and delivers the final sentence in one go with a slightly assertive tone; her eyes are directly on the lens, her posture open; as she finishes she gives the puffy jacket a light pat, showing it is fluffy; the final word is emphasized clearly. The lighting remains consistent, with the side light illuminating her face and the jacket in her hands; the background is dark and uncluttered; the camera remains locked, no zoom out, no movement beyond a tiny push of less than 3 percent. The shot ends with her looking at the camera, holding the puffy jacket. The audio consists solely of her voice and the soft patting sound, no background music, no other characters, no on-screen text, no subtitles, no brand logo, no readable text on the label, no call to action.",
+   "seed": 86120720
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"at": "2026-12-16T21:07:56", "model": "deepseek-v4-pro", "finish": "stop", "total_tokens": 13818, "prompt_tokens": 1351, "completion_tokens": 12467, "reasoning_tokens": 10192, "tag": "", "out": "/tmp/down_pro.json", "prompt_sha1": "fca9cd477cf1", "prompt_chars": 1877, "cwd": "/Users/yimingliu/视频翻拍公司"}
