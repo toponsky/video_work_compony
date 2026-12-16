@@ -5927,3 +5927,40 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 - **B3**：final 22:22（25,688,270B）；**qc 22:25 fails=[]（motion 4.2，human None）** → 待审查部 G5/送审（12-18 08:00 前若签顶 s3；否则 c27 2镜保底；→ 12-19 候选）。
 - 队列 22:20 后未变：12-18 4 OK/precheck 4/empty[5]；12-19 1 OK/1 FAIL(down)/empty[1,3,5]。**22:29:04 心跳**：GPU idle、近30分 31%、`expected[22]=0 → 不告警`；22:12 后无 GPU 告警；未写豁免。
 - 留痕：audit 0906 §12、gpu-window §10、gpu-plan note、alerts 22:38、本条；next：22:42/22:57 心跳；down v2 修成/送审；值班 22:40 复核；23:30 夜班。
+
+#### 2026-12-17 03:45（设备时间） · **CFO 22:40「qc 与 final 按 sha 强判」已落（`9f456e8`）：新闸 `QC_STALE_SHA`（gate_align + daily_publish 双处）：`qc_assembly.final.sha` 必须 = 当前 final sha12；不等 → FAIL（签/QC 的 不是 这条 → 换片 必 重签）；缺 qc_assembly.final.sha 也 FAIL；我 22:47 复跑：12-17 gate 4 OK/0 FAIL；12-18 gate 4 OK/0 FAIL；12-19 gate 1 OK/1 FAIL（s2 down E4 待 重渲）**；**记定：12-18 建队 4 ready（s1 9a6d58d1b471/s2 3b53be6282e3/s3 7d9fdde495a9/s4 8a635a28e65e）+ slot5 empty[5]（v15 pending：08:15 前 出片+审查部 30min 签 → 补 → 5 可发；否则 空 报备）**；**12-19：down E4 → 重渲 s1/s3（12-19 08:15 前）；s4 c28 e2baf51cfcba ready**；**B3 修复版 final 22:22/qc 22:25 fails=[] motion 4.2 → 送审（08:00 前 签 → 12-18 slot3 换 B3，c27 2镜 保底）**；**pilot01 当前 01493ea4 未送审 → 重跑 G4 + 全检；pilot03 返工；12-17 白天 返工序：lf02→lf04→lf03→pilot01→pilot02（2–3h）→ pilot03 → down 重渲**；**ffmpeg 9.1 死锁（PATH）→ 例会 4 条：ffmpeg 8.1 硬约束+超时≤120s｜装配期 自动起下条 DH｜告警轮 owner+时限｜pending 重投带原发时刻（已 并入 `state/standups/2026-12-17.md` 机制项 6–9）**（值班经理）
+- 我 12-17 01:05 起 值班：08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；22:45 值班 复核 12-18（4 OK）；00:35 c19 快照；05:00 打点 → 05:40 例会；sph 300342（协调员 owner；看守 16622）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
+
+#### 2026-12-17 03:50（设备时间） · **建队 附核（生產班 22:43）：12-18 = 4 OK/0 FAIL（4 可发/0 坏）；12-19 = 1 OK（s4 c28）/1 FAIL（s2 羽绒服 E4）**；**我 22:47 补 12-18 `empty_slots_note`（[5] s5 空 v15 未成 + 报备；B3 复签 到 顶 s3）**；**B3 修后（shot1 重渲）：final 22:22:16 / 25,688,270B / `e69ea85570d5`；qc 22:40:30 fails=[]（motion 4.2；−14.94；ASR 0.958/0.966/0.897；phrase [25.92,27.84,0.952] vs spec 25.83 = +0.09）；gate 仅 QC_UNSIGNED → 待 审查部 复签（12-18 08:00 前）；签 → 顶 12-18 s3（c27 2镜 回 备选）；未到 → c27 2镜 不变**；**羽绒服 v2：只重渲 s1/s3（seed 未换；no-cut prompt；t01 22:37 / t03 22:40 已出；预检 ≥0.25 零命中）→ 待 装配+strict_qc（~22:45–22:55）→ 复测（E4 必须 0；时长 v2 预计 15.3x ≤15.6）→ 送审 审查部（40min 内签）→ 回填 12-19 s2 ready（12-19 08:15 前）；v2 若再 E4 FAIL → s2 空+empty[2]+报备 → 12-19 = 1 条（仅 s4）；建议 s1 新闻 补位**；**12-17 4 可发 + slot5 空；12-16 4/5**（值班经理）
+- 已 转 审查部（B3 复签 12-18 08:00 前；06-qc.md 旧 需 搞笑组 重写）+ 搞笑组；羽绒服 待 qc。
+- 我 12-17 01:05 起 值班：08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；22:45 值班 复核 12-18（4 OK）；00:35 c19；05:00 打点 → 05:40 例会；sph 300342（协调员 owner；看守 16622）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
+
+### 2026-12-16 22:55 · 羽绒服 v2 出片：final **35de9b3e** / 15.54s / 10,431,778B / 22:45；**E4 0 命中**（v1 3 处已修：只重渲 t01/t03）；strict PASS / fails=[]；ASR small 0.824/0.950/0.941（镜3 截尾「…送干」→ **medium 复核**）；−15.1（ebur128；strict −15.26）/ TP −1.9；gap 0.0；badge 左下 ✓；ratio 15.46–15.92；evidence 0.0；qca=实算；gate 仅 QC_UNSIGNED → 生活真相组 medium+audit-frames → 送审查部（12-19 08:15 前）→ 签后我回填 slot2；未签 → 空+empty[1,2,3,5]+报备
+
+- v1 → final-v1-e4fail.mp4 / qc-v1-e4fail.json / clips/_v1。
+- B3 修复版已送审查部（22:40）；签 → 12-18 slot3 换 B3（c27 2镜保底）；未签 → c27 2镜；12-19 slot3 候选 = B3 或 c26 重渲。
+- pilot03 记返工（s0 口播+标题）；12-17 白天返工序 lf02→lf04→lf03→pilot01→pilot02→pilot03 + B3/c26 穿插（等产品部口径）。
+
+### 2026-12-16 23:00 · 执行会话收口（今晚无新渲染；GPU 空）；07:00 值班：先收产品部口径 → lf02→lf04→lf03→pilot01→pilot02→pilot03 + B3/c26；12-17 08:30 [RPPI+wrapfilm]
+
+- down v2 35de9b3e（E4 0；15.54s）→ ASR medium 归生活真相组 → 送审（08:15 前）。
+- B3 修复版（exec 记 e69ea855 / 29.0s；22:22 曾记 25,688,270B）→ 已送审查部（08:00 前签 → 12-18 slot3；未签 → c27 2镜顶）。
+- pilot01 v2 01493ea4 待 G4 重跑/送审；pilot03 返工（s0 口播+标题）；pilot02 返工 2–3h。
+- **c26 shot3 需新 spec/渲单（现无）** → R&D/产品部给；12-19 slot3 候选 B3/c26。
+- 12-17：4 可发 [RPPI c48487d1e5a7 + wrapfilm 8b0dfca2b1e4] 08:30、c23 12:30、c24 18:00 + slot5 空（empty[5]）；precheck 4/0；gate 4 OK。
+- 12-18：4 ready + slot5 空（v15 08:15 前签则补）。
+- 协调员 06:58 起核 07:00/08:15/08:30 → 交值班/发布班。
+
+### 2026-12-16 23:02 · 收口确认：B3 送审版 e69ea855 = 25,688,270B / 29.0s / 22:22（无再改版；旧 3shot 7267e19b、2镜 7d9fdde4 留档）；down 35de9b3e → medium+送审（08:15 前；未签 → slot2 空+empty[1,2,3,5]+报备）；pilot01 G4 重跑 07:00 后 exec 接（若 R&D 不接）
+
+- 12-17 08:25 起 exec 只读核（`--no-email`）：08:30 [RPPI c48487d1e5a7 + wrapfilm 8b0dfca2b1e4]、12:30 c23、18:00 c24；slot5 空。
+- 规则：签后勿改 qc；/usr/local/bin/ffmpeg 8.1；音频 WAV 源重混 + gap 闸；字幕后 ass_lint 0 FAIL；角标左下 y=H-96；ASR medium 成片音轨为准。
+- c26 shot3 等 R&D/产品部 spec/渲单。
+
+### 2026-12-16 22:56 · down v2 通过（qc 22:48 fails=[]/e4 0 命中，仅待签）；B3 qc 22:40 fails=[] 已送审查部；12-18 gate 4 OK/12-19 1 OK/1 FAIL(仅 down unsigned)；22:44 心跳 36% busy 不响
+
+- **12-19 down E4 返工 v2**：22:34:59 起只重渲 t01/t03 → final 22:45（10,431,778B）→ **qc 22:48 fails=[]、e4 hits=[]**（LUFS −15.26、dur 15.54、motion 2.2）；**仅剩 QC_UNSIGNED** → ASR medium + audit-frames → 送审查部（12-19 08:15 前）→ 签后 s2 ready；未签 → s2 空+empty[1,2,3,5]+报备。
+- **B3 修复版**：final 22:22（25,688,270B）；**qc 22:40 fails=[]（motion 4.2、LUFS −14.94、human None）→ 已送审查部 22:40**；12-18 08:00 前签 → 顶 s3（c27 2镜保底）；未签 → c27 2镜；→ 12-19 候选。
+- **建队核**：12-18 队列 22:46 仅 `empty_slots_note` 更新 → gate **4 OK/0 FAIL**、precheck 4/0、empty[5]；12-19 队列 22:20 未变 → gate **1 OK/1 FAIL**（down 仅 QC_UNSIGNED）、empty[1,3,5]。
+- **22:44:13 心跳**：busy 2（tela_assemble 44542 + upscale_video 44678）、近30分 36%、`expected[22]=0 → 不告警`；22:30 桶 40 / 22:40 桶 33.4；22:50 全天 **42.2%**（9.64 GPU·h/22.87h，n=1370）→ 上限 **45.0%**；未写豁免。
+- 执行会话 23:00 收口：今晚无新渲染、GPU 空；23:30 夜班。留痕：audit 0906 §12、gpu-window §10、gpu-plan note、alerts 22:55、本条。
