@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T22:20:01Z",
  "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
  "built_actual_at": "2026-12-16T22:20:01Z",
- "note": "12-19 骨架（22:20 值班 建；12-18 22:30 建队 完善）：s2 `20261219-insight-down` pending（12-17 夜班 渲 22:13 final；待 复测+送 审查部；12-19 08:15 前 签）；s4 `20261214-c28-sweater` ready（审查部 21:54:04；e2baf51c）；s1 新闻 空（12-17 白 定题；12-18 建队 填）/ s3 空（c26/B3 修后 候选）/ s5 空 → empty [1,3,5] 报备；B3 3shot 修 shot1 后 候选 / c26 shot3 修 后 候选 / pilot03 返工。",
+ "note": "12-19 骨架（22:20 值班 建；12-18 22:30 建队 完善）：s2 `20261219-insight-down` pending（12-17 夜班 渲 22:13 final；待 复测+送 审查部；12-19 08:15 前 签）；s4 `20261214-c28-sweater` ready（审查部 21:54:04；e2baf51c）；s1 新闻 空（12-17 白 定题；12-18 建队 填）/ s3 空（c26/B3 修后 候选）/ s5 空 → empty [1,3,5] 报备；B3 3shot 修 shot1 后 候选 / c26 shot3 修 后 候选 / pilot03 返工。｜23:14 回填：**s2 `20261219-insight-down` ready（sha 35de9b3e5453 / 15.54s / 审查部 23:10:05 签；E4 0；qcheck 四查）**；empty 保持 [1,3,5]；signed_ready_now 1→2。",
  "schedule": {
   "08:30": [
    1,
@@ -26,10 +26,10 @@
   3,
   5
  ],
- "empty_slots_note": "[1,3,5]（s1 新闻 待 12-17 定题；s3 c26/B3 待定；s5 空）；s2 羽绒服 pending、s4 c28-sweater ready；12-18 22:30 建队 完善。",
+ "empty_slots_note": "[1,3,5]（s1 新闻 待 12-17 定题；s3 c26/B3 待定；s5 空）；s2 羽绒服 ready（35de9b3e / 15.54s；审查部 23:10:05）、s4 c28-sweater ready；12-18 22:30 建队 完善。",
  "gate_state": {
-  "signed_ready_now": 1,
-  "signed_ready_now_note": "slot4 c28-sweater ready（审查部 21:54:04；e2baf51c）；slot2 insight-down pending（待 审查部 签）；slot1/s3/s5 空"
+  "signed_ready_now": 2,
+  "signed_ready_now_note": "slot2 insight-down ready（**35de9b3e5453 / 15.54s；审查部终签 2026-12-16T23:10:05；06-qc.md；gate_align 1 OK/0 FAIL**）；slot4 c28-sweater ready（审查部 21:54:04；e2baf51c）；slot1/s3/s5 空"
  },
  "owner_decisions_needed": [
   "s1 新闻 题（12-17 定题）",
@@ -37,7 +37,6 @@
   "12-18 22:30 建队 补 s1/s3/s5"
  ],
  "open_risks": [
-  "s2 羽绒服 待 送审/签（12-19 08:15 前）",
   "sph 300342（12-17 08:15 前 恢复；未恢复 → 12-17 降级；12-19 亦然 若 未 恢复）",
   "B3/c26 重渲 1 镜 等 卡窗"
  ],
@@ -48,22 +47,24 @@
    "file": "content/output/20261219-insight-down/final.mp4",
    "title": "羽绒服别干洗",
    "short": "羽绒服别干洗",
-   "desc": "生活真相：羽绒服别干洗——只结块/塌/不蓬/不保暖（不涉健康）；证据 0s 两件同框；3 镜 5/5/5；0.5s 起口播；badge 全片常驻；12-19 08:30 slot2。",
-   "status": "pending",
+   "desc": "羽绒服别干洗！干洗后结成一团、塌下去、不蓬了；水洗晾干拍松才蓬。看水洗标，水洗拍松。转给那个把羽绒服送干洗的。本视频由 AI 生成。#生活小妙招 #羽绒服 #干洗 #AI生成",
+   "status": "ready",
    "platform": "sph",
    "line": "生活真相",
-   "gate": "pending",
-   "type": "short",
+   "gate": "ready",
+   "type": "insight",
    "spec": "content/2026-12-19/20261219-insight-down.json",
    "qc": "content/output/20261219-insight-down/qc.json",
-   "sources": [],
+   "sources": [
+    "demands/2026-12-18-insight-spec.md（L1：rnote keyword 2026-12-15 羽绒服 11,250,575/+35.6%；阅读 34.7 亿/+47.8%；笔记 800,329/+58.9%）"
+   ],
    "event_date": null,
-   "note": "12-17 雪班/夜班 渲（21:49 起）；final 22:13（v1-lufs156）；待 复测+拼图+badge_check+ASR medium → 送 审查部 G5（12-19 08:15 前）→ ready；G0 21:25:17；图额度 $0.3111 线。",
+   "note": "12-17 雪班/夜班 渲（21:49 起）；final 22:13（v1-lufs156）；待 复测+拼图+badge_check+ASR medium → 送 审查部 G5（12-19 08:15 前）→ ready；G0 21:25:17；图额度 $0.3111 线。 ｜**12-16 23:14 生活真相组回填 ready**：v1 E4 3 处 FAIL（H3 镜内跳切）→ 只重渲镜1/镜3（h3 v2 单一连续动作+no-cut；镜2 复用；静帧/G0 不变）→ v2 **35de9b3e** E4 0 命中；−15.26 LUFS/TP −1.9；ASR medium 末句完整；ratio 15.46–15.92；badge 31/31；字幕 8 条单行；**审查部 G5 签 2026-12-16T23:10:05（条件注记：下条起送审附依据 1 行）**；12-19 08:30 slot2；v1 留档 final-v1-e4fail.mp4。",
    "backup_note": "",
-   "sha256": "",
-   "duration": 15.0,
-   "qcheck": "pending：G4 复测 + 送 审查部（12-17 起 新片 G5=审查部）",
-   "sha": ""
+   "sha256": "35de9b3e54539ad4c7aba6ef1c02a9a7c660536724a6eea6458a05b5d7ada0f0",
+   "duration": 15.54,
+   "qcheck": "四查全过（2026-12-16 23:14 生活真相组回填）：qc 22:48（+sign 23:10）> final 22:45；**fails=[]**；**human_checked 审查部 2026-12-16T23:10:05 六项 + sha256_12=35de9b3e5453 + qc_sha12=c3edd207d278**（06-qc.md 已写；签后未改 qc）；qca=35de9b3e 与成片实测一致；**gate_align 1 OK / 0 FAIL**（实跑 GATE_ALIGN_OK）；**E4 0 命中**（v1 3 处已修；镜2 warn 非命中）；**−15.26 LUFS / TP −1.9**（硬线 PASS）；ASR small 0.824/0.950/0.941 + **medium 末句完整**（12.4–15.4）；**subject_ratio 四点 15.46/15.67/15.59/15.92（min 15.46 ≥10）**；evidence 0.0；**badge 31/31 帧** + badge_check ok；字幕 8 条全单行不拆词；audio_gap 0.0；assemble_check OK；vo_qc PASS；**15.54s（+0.54 贴边）**；未发",
+   "sha": "35de9b3e5453"
   },
   {
    "slot": 4,
@@ -98,5 +99,6 @@
   "state/standups/2026-12-17-返工排期.md",
   "content/queue/2026-12-18.json",
   "state/night-watch.md 03:05–03:20"
- ]
+ ],
+ "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）"
 }

@@ -203,3 +203,13 @@
 - 我 17:07 打回针对旧版 **ec7e656e**；旧版「首句 7.76s」出自 rev-pilot01 当时 ASR（旧文件已不在，标「据 ASR 未复量」）。**「0–7.76s 无口播」对当前版不成立；我未标版本、未回看 17:40 换片 → 记录失真，认错**。review/06-qc/本 audit 已更正。
 - **当前 01493ea4 与 qc（qca=ec7e656e）失配** → 未送审/未复审；待生产重跑 G4 新版送审 → 我全检（新清单：hook 问句是否答、字幕 51 events 抽帧、复述、标题/事实、角标左下、badge_check、时长回填、E4）。
 - pilot01 打回主因不变：旧版 subs 硬伤 + joke（同机位/复述/「最赚钱」无收入）；hook 项改为「问句未答」（同 pilot02 模板病）。
+
+### 22:55 B3 v2 复核 → 打回（仅字幕：误烧 `clips/_subs.ass`）；羽绒服 v2 待送审
+- B3 v2（e69ea855 / 22:22）：shot1 已修好——0.0 起狗一直在茶几（扶狗→抱起→放椅→后退，无纸箱/不消失/无跳切；v1 0.5s 跳变已消）；E4 0、ASR 0.958/0.966/0.897、motion 4.2、gap 0.01、badge ok、punch +0.09/eff 28.04/laugh 28.09。**但重装未加 `--no-subs` → 误烧遗留 `clips/_subs.ass`**（v1 无字幕；c23/c24 前例已注记勿误烧；烧入 event5 还有孤行「还快。」、event8 拖 0.28s）→ **打回（仅字幕）**：`--no-subs` 重装（不重渲，保留 spec hook 顶标）→ 新 sha → 08:00 前复签则顶 12-18 slot3，否则 c27 2镜（7d9fdde4）顶。**建议 `_subs.ass` 移出/改名防再误烧。**
+- 羽绒服 v1（e5a20fc2）E4 FAIL 3 处（2.375/3.875/10.625；H3 镜内跳切）→ 生活真相组自拦；v2 只重渲 t01/t03 → 预告 **35de9b3e / 15.54s / 22:45**：E4 0、strict fails=[]、ASR small 0.824/0.950/0.941（镜3 截尾待 medium 复核）、motion 2.2、−15.1 LUFS、gap 0.0、badge ok、ratio 15.46–15.92、evidence 0.0 → 待生活真相组正式送审（材料齐后我核 E4/ASR medium/字幕/badge/ratio/evidence/六项）→ 12-19 slot2。
+- pilot01 当前 01493ea4 未送审（qc 失配）；pilot02 返工中；pilot03 待出；lf04 送审中。
+
+### 23:10 羽绒服 v2（35de9b3e5453）→ **G5 终签（过，条件注记）**（23:10:05）
+- v1（22:13）E4 FAIL 3 处（2.375/3.875/10.625；H3 镜内跳切）→ 生活真相组**自拦不送**，只重渲 t01/t03（no-cut prompt；t02 复用）→ v2；E4 hits=[]（warn 0.337/0.304 ≤0.35 非命中）；fails=[]；audio_gap 0.0；lufs −15.26；TP −1.9；motion 2.2；15.54s（+0.54 贴边）；evidence 0.0；ratio 15.46–15.92；badge 左下全片（badge_check 8 点 ok + 31/31 条带 + 抽帧）；ASR medium 末句完整「转给那个把羽绒服送干洗的。」；字幕 8 条全单行不拆词不压 badge；六项过；红线过（只结块/塌/不蓬，不涉健康；无品牌/价签/可读水洗标/第二人/关注 CTA；「转给…」为 end_hook 转发）。
+- **注记**：① 时长 +0.54 贴边；② **「干洗剂带走油脂→结块」依据未在送审包**——审查部外部常识核（知乎/Helly Hansen 等二手来源支持；非权威标准）→ 本次不拦；**生活真相线自下一条起送审须附 1 行依据**；③ 转发 CTA 属 end_hook 允许。
+- 签核：`human_checked.by=审查部` 2026-12-16T23:10:05 / sha 35de9b3e5453 / `qc_sha12=c3edd207d278` / frames `state/qc-evidence/20261219-insight-down/sheet-01.png`；`gate_align` 1 OK/0 FAIL；`audio_gap` 预置后签（签后未改 qc）。06-qc 已写 → 12-19 08:30 slot2（待值班回填 ready）。

@@ -1,0 +1,25 @@
+2026-12-16T22:48:31 ===== recover watch start deadline=2026-12-17 09:00:00 =====
+2026-12-16T22:48:38 #1 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T22:50:20 #6 看守中 url=login
+2026-12-16T22:51:48 #10 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T22:52:29 #12 看守中 url=login
+2026-12-16T22:54:32 #18 看守中 url=login
+2026-12-16T22:54:59 #19 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T22:56:41 #24 看守中 url=login
+2026-12-16T22:58:09 #28 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T22:58:50 #30 看守中 url=login
+2026-12-16T23:00:53 #36 看守中 url=login
+2026-12-16T23:01:19 #37 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:03:02 #42 看守中 url=login
+2026-12-16T23:04:30 #46 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:05:11 #48 看守中 url=login
+2026-12-16T23:07:14 #54 看守中 url=login
+2026-12-16T23:07:41 #55 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:09:23 #60 看守中 url=login
+2026-12-16T23:10:51 #64 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:11:32 #66 看守中 url=login
+2026-12-16T23:13:34 #72 看守中 url=login
+2026-12-16T23:14:02 #73 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:15:44 #78 看守中 url=login
+2026-12-16T23:17:12 #82 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T23:17:53 #84 看守中 url=login

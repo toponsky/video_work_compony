@@ -2,10 +2,10 @@
  "day": "2026-12-18",
  "date": "2026-12-18",
  "platform": "sph",
- "built_at": "2026-12-16T16:21:36Z",
- "built_by": "开发部 · 12-16 值班（骨架；建队 22:30 完善）",
- "built_actual_at": "2026-12-16T16:21:36Z",
- "note": "12-18 建队（22:20 值班 落盘；22:30 建队 窗）：s1 SC v5 / s2 CC / s3 c27-2镜 / s4 c25-3shot = 4 ready（全 审查部 终签）；s5 空 + empty[5] + 报备（v15 未成）→ 4/5；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；12-18 08:30 [1,2] / 12:30 [3] / 18:00 [4]；**B3 3shot 修 shot1 → 12-18 08:00 前 送审 → 复签 到 顶 slot3（c27 2镜 回 备选）；未 到 → c27 2镜 顶**；12-18 发布 全 审查部 签（12-17 起 新片 口径）；sph 300342（协调员 owner；看守 16622）→ 08:15 未恢复 → 降级。",
+ "built_at": "2026-12-16T22:30:00+00:00",
+ "built_by": "开发部 · 22:30 建队列班（session-df77c838；12-16 22:30 建队窗；值班经理 db051b1d 22:20 落 s3–s5 骨架，本班按 company/23 四查+闸复核补全；只建队列：不出片、不渲染、不发布、不注册中台）",
+ "built_actual_at": "2026-12-16T23:02:55+00:00",
+ "note": "12-18 队列（12-16 22:30 建队班定稿；按 company/23-quality-gate.md）：**4/5 ready（全 审查部 终签）**——slot1 `20261217-news-seniorcycle`（v5 9a6d58d1b471；48.21s）／slot2 `20261217-insight-cc-hotpot`（3b53be6282e3；15.54s）／slot3 `20261216-c27-dogtable`（2 镜 7d9fdde495a9；25.5s）／slot4 `20261216-c25-orange-3shot`（3 镜 8a635a28e65e；29.0s）；**slot5 空（v15 未成；empty_slots [5] + 报备）**；gate_align 4 OK/0 FAIL；precheck 4 可发/0 坏/0 待渲；**B3 `20261216-c27-dogtable-3shot`（重渲 e69ea85570d5）审查部 22:55 打回（误烧 clips/_subs.ass，仅字幕）→ 23:04 重装 703a37cb69c4（待 qc 对齐+审查部复签）；08:00 前复签 → 顶 slot3（c27 2镜 回备选），否则 slot3 保持 c27 2镜**。依据：demands/2026-12-16-tonight.md（CFO 20:00 定档）+ state/12-18-12-19-queue-precheck.md + state/night-watch.md 22:20–23:05；审计：state/audit/2026-12-16-queue-2026-12-18-audit.md。",
  "schedule": {
   "08:30": [
    1,
@@ -19,20 +19,30 @@
    5
   ]
  },
- "schedule_note": "08:30 [1 SC 48.21s + 2 CC 15.54s]；12:30 [3 c27 2镜 25.5s]；18:00 只发 [4 c25 3镜 29.0s]（slot5 空 + empty[5] + 报备；v15 未成）；**B3 3shot 若 12-18 08:00 前 审查部 复签 → 顶 slot3（c27 2镜 回 备选）**；12-18 08:30 若 sph 未恢复 → 降级 dy+xhs+partial+报备。",
+ "schedule_note": "08:30 发 [1 SC 48.21s + 2 CC 15.54s]；12:30 发 [3 c27 2镜 25.5s]；18:00 只发 [4 c25 3镜 29.0s]（slot5 空 + empty_slots [5] + 报备；v15 未成）。B3 3shot 若 12-18 08:00 前 审查部 复签 → 顶 slot3（c27 2镜 回备选）；未到 → slot3 不变；B3 修好顺延 12-19 slot3 候选。12-18 08:30 若 sph 300342 未恢复 → 降级 dy+xhs + published_partial + 报备。",
  "profile": "Profile 2",
- "profile_note": "同 12-17；sph ~19:00 到期规律 → 08:00 preflight 仍须。",
- "empty_slots_note": "建队时定。",
+ "profile_note": "同 12-17；sph 300342 自 12-16 19:17 失效（协调员 owner；看守 16622，deadline 12-17 09:00）→ 08:00/08:15 preflight 必须；08:15 未恢复 → 08:30 降级 dy+xhs + published_partial + 报备。",
+ "empty_slots_note": "[5]（slot5 空：v15 未成 → 报备；08:15 前若出片+审查部 30min 签 → 可补 5 可发；否则 4/5 + empty[5] + 报备；不拿旧签/旧片顶）；slot1–4 ready（全 审查部 终签 22:16）；B3 修复版若 08:00 前复签 → 顶 s3（c27 2镜 回备选）。",
  "gate_state": {
   "signed_ready_now": 4,
-  "signed_ready_now_note": "slot1 SC v5 9a6d58d1b471（审查部 19:41:49）、slot2 CC 3b53be62（20:32:18）、slot3 c27 2镜 7d9fdde4（20:46:46）、slot4 c25 3shot 8a635a28（20:32:18）；slot5 空（v15 未成；empty[5]）"
+  "signed_ready_now_note": "slot1 `20261217-news-seniorcycle`（9a6d58d1b471 / 48.21s；审查部 22:16:04 重签，qc_sha12=b4bc93c5b36b；gate_align 1 OK）、slot2 `20261217-insight-cc-hotpot`（3b53be6282e3 / 15.54s；审查部 22:16:03，qc_sha12=dd433b807b73；1 OK）、slot3 `20261216-c27-dogtable`（7d9fdde495a9 / 25.5s；审查部 22:16:03，qc_sha12=a8da77742b2d；1 OK）、slot4 `20261216-c25-orange-3shot`（8a635a28e65e / 29.0s；审查部 22:16:03，qc_sha12=a2bbc9b8db59；1 OK）；slot5 空（v15 未成；empty[5]）",
+  "pending_production": "无（12-18 4/5 ready）；v15 未成 → slot5 空报备；B3 3shot 待 08:00 前复签（到 → 顶 s3；未到 → c27 2镜 不变）",
+  "qc_blocked": "0 条未签核进队；12-17 嵌套 backup 2 唯一 slug（c23-sausage/c24-quilt）旧签 → 被拦未入 12-18（留池）；B3/c26/lf03/lf04/v15 见 blocked"
  },
  "owner_decisions_needed": [
-  "slot2 已定 = CC（3b53be62，审查部 20:32:18 签）→ ready；slot3–5 选片（c27-2镜 7d9fdde4 / c25-orange 8a635a28 / v15 候选）+ 审查部 终签/重签"
+  "slot5：v15 未成 → 本班按「不硬凑/不拿旧片顶」留空 + empty_slots [5] 报备；若 08:15 前 v15 成+审查部签（或 v12 重签）可补 5 可发，由值班/产品临场裁。",
+  "B3 `20261216-c27-dogtable-3shot`（23:04 重装版 703a37cb69c4，待 qc 对齐+送审）08:00 前审查部复签 → 顶 12-18 slot3（c27 2镜 回备选）；未到 → c27 2镜 不变；B3 修好顺延 12-19 slot3 候选。",
+  "12-19：down v2 已签（审查部 23:10:05）→ s2 ready；c28-sweater ready；s1 新闻空 / s3 c26 或 B3 待定 / s5 空 + empty[1,3,5]；12-19 队列 12-18 22:30 完善。",
+  "长口播 >120s 的 G4 时长口径仍待书面确认（longform-02/03/04 同族；company/23 目前仅 12-16 CFO 口头例外）。"
  ],
  "open_risks": [
-  "12-18 发布 的 片 需 审查部 签/重签（D-20261216-16 + CFO 00:15 边界）；Senior Cycle 是否 重签 待 审查部 定",
-  "sph ~19:00 到期；08:00 preflight"
+  "`20261216-c27-dogtable-3shot`：审查部 21:06 打回 shot1 props 穿越 → 重渲 e69ea85570d5 → 22:55 再打回（仅字幕：误烧 clips/_subs.ass）→ **23:04 --no-subs 重装 final 703a37cb69c4**（25,736,092B；旧 e69ea855 留档 final-v5-subsburnt.mp4）；23:10 qc fails=[] 但 qc_assembly.final.sha 仍指 e69ea855（待对齐）、human_checked 为空 → 待送审/审查部复签；**08:00 前复签 → 顶 12-18 slot3；未到 → slot3 保持 c27 2镜 7d9fdde495a9**（不回退旧片/不硬签）；B3 修好 → 12-19 slot3 候选。",
+  "slot5 空（v15 未成）：12-18 为周五舞日，按 policy slot5=跳舞；无已签 v15，旧签 v12/v11 未重签 → 空 + empty[5] + 报备；08:15 前若出片+审查部签才可补。",
+  "sph 300342 自 12-16 19:17 失效（协调员 owner；看守 16622，deadline 12-17 09:00）→ 08:00/08:15 preflight 必跑；08:15 未恢复 → 08:30 降级 dy+xhs + published_partial + 飞书 + 日报；恢复后按唯一 owner+先查 ledger 补 sph。",
+  "12-19 s2 `20261219-insight-down` 已回填 ready：v1 E4 硬切 3 处 → 重渲 s1/s3 后 v2 `35de9b3e5453`（15.54s / E4 hits=[] / qc 22:54:08 fails=[]）→ 审查部 23:10:05 终签 → 12-19 slot2 ready（12-19 队列 23:14 回填）；12-19 s4 c28-sweater ready（21:54:04）；s1 新闻空 / s3 空 / s5 空 + empty[1,3,5]，12-18 22:30 完善。",
+  "B3 修复版若 12-19 用需审查部对最终 sha 重签；c26-3shot 待 shot3 重渲；lf02/lf03/lf04 返工线与 pilot 系列在 12-17 白天班，不占 12-18 发布。",
+  "12-18 08:00/12:00/17:30 三次 preflight；发布班按本队列最新 desc/short 执行（s3/s4 desc 已由本班按 spec 台词补为可发文案）。",
+  "`backup` 字段只放已签核且未发布件；B3 / washveg / c26 等未签候选仅记 `fallback_pool`+`blocked`，不写进 `items[*].backup`（daily_publish 的 ensure_playable 降级不会重跑 _qc_gate，写进去会有自动顶未签片的风险）。"
  ],
  "items": [
   {
@@ -51,11 +61,11 @@
    "qc": "content/output/20261217-news-seniorcycle/qc.json",
    "sources": "content/output/20261217-news-seniorcycle/sources.md",
    "event_date": "2026-12-15",
-   "note": "Senior Cycle 政策题（事件 2026-12-15 18:20 → 12-17 08:30 = 38.2h，政策类 72h 例外；需求 L2-weak 如实；值班 23:05 批准）。成片：48.21s（装配 48.208） / 1080×1920 / 17,221,921B / sha256 4dcedb8b047a / mtime 2026-12-16T00:17:57；G5 新闻组 2026-12-16T00:23:46 六项（sha256_12=4dcedb8b047a 一致；qc_assembly.final 已补）；qc mtime 00:25:22 > final ✓；fails=[]、−16.09 LUFS、TP −4.5、motion 1.3；audio_gap OK container 48.21/decoded 48.21/gap 0.0；ASR 从成片音轨（strict_qc 解码）；subject_ratio min 17.12%≥10%；锚点 9/9 OK；静音闸 PASS。gate_align --slug 20261217-news-seniorcycle → GATE_ALIGN_OK｜1 OK / 0 FAIL（00:25:28）。时间轴 v3：hook 141→136f、s2 141→136f、s3/s4 124→119f、m2 141→136f → 48.209s（spec 已同步 48.21/9 镜/9 锚）。口径：政策未落地/只说宣布的措施与时间表/不预测；三点不变项片内讲清；CAO 加分=要复审+不影响 2027 届高阶数学考生。ASR 披露：medium 复核「爱尔兰语」正确；「家政」被转写为同音「加证」(jiāzhèng)——非漏字/非数字，字幕与图表均为「家政」。 ｜12-16 16:25 值班：因 RPPI 11:00 上线（21.5h≤24h，需求 1,973/1,299 >> 351），12-17 slot1 换 RPPI → 本片 顺延 12-18 slot1（62.2h≤72h 政策例外；12-16 00:23:46 已签 不追溯；审查部 是否 重签 待定）\n【2026-12-16 19:08 主管】Senior Cycle **v4 重签版**已交：final **c942bf2aaaf7** / 48.208s / 17,291,460B（mtime 19:03）；qc fails=[] / E4 hits=[] / ASR 0.913–1.0（4 处同音披露）/ −16.09；审查部 16:53 打回全修（subs 10→8 逐句对齐、图卡 s5/s6/s7、AI 左下、sources 4 引文、12-18=62.2h）；short 改 15 字「高考改革放慢：3科新考纲给时间」→ **等审查部 12-17 重签**（签后才可发）；旧 sha 4dcedb8b 作废。\n【2026-12-16 19:38 主管】seniorcycle **v5**（badge 整片左下 + sources 重写 §二·4/c1 补「现考生不受影响」）：sha **9a6d58d1b471** / 48.208s / 17,078,778B；qc fails=[] / E4 [] / ASR 0.913–1.0 / −16.09；**等审查部重签（12-18 08:30 前）**；short 15 字不变；旧 4dcedb8b / c942bf2a 作废。\n【2026-12-16 19:55 主管】审查部 **19:41:49 重签**（v5 9a6d58d1b471）+ 06-qc.md 19:43 → gate_align 1 OK/0 FAIL → **回填 ready**。",
+   "note": "Senior Cycle 政策题（事件 2026-12-15 18:20 → 12-17 08:30 = 38.2h，政策类 72h 例外；需求 L2-weak 如实；值班 23:05 批准）。成片：48.21s（装配 48.208） / 1080×1920 / 17,221,921B / sha256 4dcedb8b047a / mtime 2026-12-16T00:17:57；G5 新闻组 2026-12-16T00:23:46 六项（sha256_12=4dcedb8b047a 一致；qc_assembly.final 已补）；qc mtime 00:25:22 > final ✓；fails=[]、−16.09 LUFS、TP −4.5、motion 1.3；audio_gap OK container 48.21/decoded 48.21/gap 0.0；ASR 从成片音轨（strict_qc 解码）；subject_ratio min 17.12%≥10%；锚点 9/9 OK；静音闸 PASS。gate_align --slug 20261217-news-seniorcycle → GATE_ALIGN_OK｜1 OK / 0 FAIL（00:25:28）。时间轴 v3：hook 141→136f、s2 141→136f、s3/s4 124→119f、m2 141→136f → 48.209s（spec 已同步 48.21/9 镜/9 锚）。口径：政策未落地/只说宣布的措施与时间表/不预测；三点不变项片内讲清；CAO 加分=要复审+不影响 2027 届高阶数学考生。ASR 披露：medium 复核「爱尔兰语」正确；「家政」被转写为同音「加证」(jiāzhèng)——非漏字/非数字，字幕与图表均为「家政」。 ｜12-16 16:25 值班：因 RPPI 11:00 上线（21.5h≤24h，需求 1,973/1,299 >> 351），12-17 slot1 换 RPPI → 本片 顺延 12-18 slot1（62.2h≤72h 政策例外；12-16 00:23:46 已签 不追溯；审查部 是否 重签 待定）\n【2026-12-16 19:08 主管】Senior Cycle **v4 重签版**已交：final **c942bf2aaaf7** / 48.208s / 17,291,460B（mtime 19:03）；qc fails=[] / E4 hits=[] / ASR 0.913–1.0（4 处同音披露）/ −16.09；审查部 16:53 打回全修（subs 10→8 逐句对齐、图卡 s5/s6/s7、AI 左下、sources 4 引文、12-18=62.2h）；short 改 15 字「高考改革放慢：3科新考纲给时间」→ **等审查部 12-17 重签**（签后才可发）；旧 sha 4dcedb8b 作废。\n【2026-12-16 19:38 主管】seniorcycle **v5**（badge 整片左下 + sources 重写 §二·4/c1 补「现考生不受影响」）：sha **9a6d58d1b471** / 48.208s / 17,078,778B；qc fails=[] / E4 [] / ASR 0.913–1.0 / −16.09；**等审查部重签（12-18 08:30 前）**；short 15 字不变；旧 4dcedb8b / c942bf2a 作废。\n【2026-12-16 19:55 主管】审查部 **19:41:49 重签**（v5 9a6d58d1b471）+ 06-qc.md 19:43 → gate_align 1 OK/0 FAIL → **回填 ready**。\n【2026-12-16 22:16 审查部重签】v5 9a6d58d1b471 六项 + sha256_12 + qc_sha12=b4bc93c5b36b（旧 4dcedb8b/c942bf2a 作废）；22:30 建队班四查+gate 复跑全过 → 12-18 slot1 ready；新片发布日 ≥12-17 口径审查部终签 ✓。",
    "backup_note": "无备选：无合规当天题材 → 空档报备，不拿旧闻顶。",
    "sha256": "9a6d58d1b471",
    "duration": 48.21,
-   "qcheck": "四查+闸全过（夜班协调员 2026-12-16 00:27 实核）：final 48.21s / 17,221,921B / sha256 4dcedb8b047a（root final mtime 00:17:57；qc mtime 00:25:22 > final ✓）；fails=[]；human_checked 新闻组 2026-12-16T00:23:46 六项 + sha256_12=4dcedb8b047a；qc_assembly.final.sha256=4dcedb8b047a 与成片实测一致；gate_align --slug → GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 48.21/48.21/0.0；vo_qc −16.1/TP −4.5/fails=[]；subject_ratio min 17.12%≥10%；锚点 9/9；静音闸 PASS；check_spec PASS；sources.md 根目录 ✓；未发布。",
+   "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 19:27:02（17,078,778B；sha256 9a6d58d1b471）= qc_assembly.final.sha ✓；qc 22:16:04 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:04 六项 + sha256_12=9a6d58d1b471 + qc_sha12=b4bc93c5b36b；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.0（48.21/48.21）；vo_qc −16.1 / TP −4.5 / fails=[]；E4 hits=[]；badge 全片常驻左下；subject_ratio min 17.14%≥10%；anchors 9/9；sources 4 引文；short 15 字符无 _BAD_UI_CHARS；check_spec PASS；未发布（ledger 0 命中）。",
    "sha": "9a6d58d1b471"
   },
   {
@@ -74,12 +84,9 @@
    "qc": "content/output/20261217-insight-cc-hotpot/qc.json",
    "sha256": "3b53be6282e3bc229767de8e3c05392ba1c2754410d81e05d7d56a081be8f052",
    "duration": 15.54,
-   "qcheck": "四查全过（2026-12-16 21:03 生活真相组回填）：qc 20:32 > final 03:17；fails=[]；human_checked **审查部** 2026-12-16T20:32:18 六项 + sha256_12=3b53be6282e3；qca=3b53be6282e3 与成片实测一致；gate_align 1 OK/0 FAIL（实跑 GATE_ALIGN_OK）；audio_gap 0.0（15.54/15.54）；badge_check 32/32 + badge_check.py ok 0.0063；15.54s / 1080×1920 / --no-bgm / ASR 1.000·0.909·0.897（medium 全文，末句「当我没说」完整）/ −15.14 LUFS / E4 0 / 06-qc.md 20:47；未发",
-   "note": "CC 反转/故事型首验《热菜别等凉》（12-17 备货第 11 条；CFO 特批 D-20261215-09 test_only 1 条）；15.54s / 3 镜 5/5/5 / 0 新图（qwen_compose）；反转落点 10.33s（镜3 首帧手机→愣住）；结尾「当我没说」；S1 她 + S2 丈夫画外（不出人）；12-17 审查部复签 **2026-12-16T20:32:18**（sha 3b53be62；旧签 生活真相组 12-16 03:24:17 记 prev_*）；12-18 08:30 slot2。",
-   "backup": {
-    "slug": "20261213-insight-wrapfilm",
-    "note": "备用池内 wrapfilm（8b0dfca2，已 12-17 slot2）不可复用；若 CC 复签/发布异常 → 报备/池内另选"
-   }
+   "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 03:17:34（7,836,286B；sha256 3b53be6282e3）= qc_assembly.final.sha ✓；qc 22:16:03 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:03 六项 + sha256_12=3b53be6282e3 + qc_sha12=dd433b807b73；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.0（15.54/15.54）；ASR 1.000·0.909·0.897（medium；末句「当我没说」完整）；−15.14 LUFS / peak −2.3；motion 3.1；E4 0；badge 32/32；未发布。",
+   "note": "CC 反转/故事型首验《热菜别等凉》（12-17 备货第 11 条；CFO 特批 D-20261215-09 test_only 1 条）；15.54s / 3 镜 5/5/5 / 0 新图（qwen_compose）；反转落点 10.33s（镜3 首帧手机→愣住）；结尾「当我没说」；S1 她 + S2 丈夫画外（不出人）；12-17 审查部复签 **2026-12-16T20:32:18**（sha 3b53be62；旧签 生活真相组 12-16 03:24:17 记 prev_*）；12-18 08:30 slot2。\n【2026-12-16 22:16 审查部重签】3b53be6282e3 六项 + sha + qc_sha12=dd433b807b73（原 20:32:18 签补指纹）；22:30 建队班复跑全过 → 12-18 slot2 ready。",
+   "backup_note": "无已签备选：池内 washveg（旧签 生活真相组 12-13，无 qc_sha12）未审查部重签 → 不写 backup 字段（避免 ensure_playable 降级绕过 QC 闸自动顶未签片）；若 CC 异常 → 先送 审查部 重签 washveg，或报备空槽。"
   },
   {
    "slot": 3,
@@ -87,7 +94,7 @@
    "file": "content/output/20261216-c27-dogtable/final.mp4",
    "title": "狗比我先上桌",
    "short": "狗比我先上桌",
-   "desc": "12-16 c27 2 镜版：狗比我先上桌（2 镜 25.5s；12-18 备货；审查部 20:46:46 终签）",
+   "desc": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
    "status": "ready",
    "platform": "sph",
    "line": "搞笑",
@@ -97,11 +104,11 @@
    "qc": "content/output/20261216-c27-dogtable/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "12-17 起 新片 G5=审查部；审查部 20:46:46 终签（sha 7d9fdde4）；12-16 前 旧签 不追溯（旧 搞笑组 签 已 由 审查部 重签 覆盖）；c27 3shot（7267e19b）审查部 21:06 打回（shot1 props 穿越）→ shot1 重渲 → 12-19 候选；本 2 镜版 托底 12-18 s3。",
-   "backup_note": "",
+   "note": "12-16 c27 2 镜版《狗比我先上桌》（25.5s；final 12-15 15:46:04 / 7d9fdde495a9 / 16,993,163B）；12-16 20:46:46 审查部首签 → 22:16:03 重签补指纹（qc_sha12=a8da77742b2d）；22:30 建队班四查复跑全过 → 12-18 slot3 ready。原 3 镜版 B3（7267e19b）审查部 21:06 打回（shot1 props 穿越）→ 重渲 e69ea85570d5 / qc 22:40:30 fails=[]，但审查部 22:55 再打回（误烧 clips/_subs.ass，仅字幕）→ 23:04 --no-subs 重装 703a37cb69c4（qc 23:10 fails=[]；qc_assembly 待对齐；待送审/复签）；B3 08:00 前复签 → 顶 slot3，否则本 2 镜版保持 slot3。desc 由本班按 spec 台词补为可发文案。",
+   "backup_note": "无已签备选：B3 3shot（23:04 重装 703a37cb69c4）未复签 → 不写 backup 字段（避免坏片降级绕过 QC 闸自动顶未签片）；若 08:00 前 审查部 复签 → 由值班/产品手动换入 slot3；未到 → 本 2 镜版保持。",
    "sha256": "7d9fdde495a938dcdce89ffe1debcac744de1300f0549740a9d298e0cb28574f",
    "duration": 25.5,
-   "qcheck": "四查（2026-12-16 22:20 值班建队写入）：fails=[]；human 审查部 2026-12-16T20:46:46 六项+sha；gate_align 1 OK；audio_gap OK；badge BADGE_OK；审查部终签（12-17 起 新片 口径）",
+   "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 12-15 15:46:04（16,993,163B；sha256 7d9fdde495a9）= qc_assembly.final.sha ✓；qc 22:16:04 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:03 六项 + sha256_12=7d9fdde495a9 + qc_sha12=a8da77742b2d；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.01（25.5/25.49）；ASR 0.957/0.957；−14.0 LUFS / peak −1.5；motion 1.4（搞笑线 ≥1.0）；E4 0；badge 左下全片；未发布。",
    "sha": "7d9fdde495a938dcdce89ffe1debcac744de1300f0549740a9d298e0cb28574f"
   },
   {
@@ -110,7 +117,7 @@
    "file": "content/output/20261216-c25-orange-3shot/final.mp4",
    "title": "我妈寄了十斤橘子",
    "short": "我妈寄了十斤橘子",
-   "desc": "12-16 c25 3 镜版：我妈寄了十斤橘子（3 镜 29.0s；12-18 备货；审查部 20:32:18 终签）",
+   "desc": "我妈说家里的橘子熟了，给我寄了十斤。取出来一个个擦干净才装箱，袋底有张纸条，是我妈的字：今年咱家那棵树没结，这是村口买的；怕我嫌土，就说家里的。橘子皮都擦过了。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
    "status": "ready",
    "platform": "sph",
    "line": "搞笑",
@@ -120,27 +127,288 @@
    "qc": "content/output/20261216-c25-orange-3shot/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "12-17 起 新片 G5=审查部；审查部 20:32:18 终签（sha 8a635a28）；12-16 前 旧签 不追溯（旧 搞笑组 签 已 由 审查部 重签 覆盖）；12-18 s4。",
-   "backup_note": "",
+   "note": "12-16 c25 3 镜版《我妈寄了十斤橘子》（29.0s；final 12-15 19:06:55 / 8a635a28e65e / 21,684,274B）；12-16 20:32:18 审查部首签 → 22:16:03 重签补指纹（qc_sha12=a2bbc9b8db59）；22:30 建队班四查复跑全过 → 12-18 slot4 ready；desc 由本班按 spec 台词补为可发文案。",
+   "backup_note": "池内 2 镜版 `20261216-c25-orange`（25.54s）与 c26-3shot 均旧签/未重签，需 审查部 重签方可用。",
    "sha256": "8a635a28e65e8eaf3dda63b18ddbdd2b3036618e4ec62c0a40886d305742e8e6",
    "duration": 29.0,
-   "qcheck": "四查（2026-12-16 22:20 值班建队写入）：fails=[]；human 审查部 2026-12-16T20:32:18 六项+sha；gate_align 1 OK；audio_gap OK；badge BADGE_OK；审查部终签（12-17 起 新片 口径）",
+   "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 12-15 19:06:55（21,684,274B；sha256 8a635a28e65e）= qc_assembly.final.sha ✓；qc 22:16:03 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:03 六项 + sha256_12=8a635a28e65e + qc_sha12=a2bbc9b8db59；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.01（29.0/28.99）；ASR 1.0/0.929/0.857；−16.08 LUFS / peak −3.7；motion 2.3；E4 0；badge 左下全片；未发布。",
    "sha": "8a635a28e65e8eaf3dda63b18ddbdd2b3036618e4ec62c0a40886d305742e8e6"
   }
  ],
  "fallback_pool": {
-  "note": "备选：c27-3shot（B3 修 shot1 后；12-19 候选）/ c26-3shot（shot3 修；12-19 待定）/ pilot03（返工 0–7s 无口播）/ lf04（送审 中）/ lf02（修口播后 12-18 备货）/ c28-sweater（已在 12-19 s4）/ 池 19+1"
+  "note": "缓冲池 15 条 + backup-only 1 条（buffer_scan 口径；其中多数为旧签，12-17 起需审查部重签才可用于 12-18+）。12-18 已排 4 条后池 = 15+1；备选：s2→washveg（旧签，需审查部重签）；s3→B3 修复版（08:00 前复签）否则 c27 2镜 不变 / c26-3shot（打回，待重渲）；s4→c25-orange 2镜（旧签）/ c26 3shot（打回）；s1 无备选（无合规当天题材，不拿旧闻顶）；s5→空报备（v15 未成；v12 重签后或可补，08:15 前由值班/产品裁）。12-19：down v2 `35de9b3e` ready（审查部 23:10:05）/ c28-sweater ready（审查部 21:54:04）/ c26-3shot 或 B3 修复候选 / s1 新闻空 / s5 空。",
+  "items": [
+   {
+    "slug": "20261216-c27-dogtable-3shot",
+    "wired_as": "12-18 s3 首选备选（23:04 重装 703a37cb69c4；待 qc 对齐+送审/复签）"
+   },
+   {
+    "slug": "20261213-insight-washveg",
+    "wired_as": "12-18 s2 备选（旧签，待审查部重签）"
+   },
+   {
+    "slug": "20261216-c26-parcel-3shot",
+    "wired_as": "12-18 s3/s4 备选（审查部预审不过/待重渲）"
+   },
+   {
+    "slug": "20261216-c25-orange",
+    "wired_as": "12-18 s4 备选（2 镜 25.54s；旧签，待重签）"
+   },
+   {
+    "slug": "20261213-dance-rabbit-mei-v12",
+    "wired_as": "12-18 s5 备选（旧签，待重签；v15 未成）"
+   },
+   {
+    "slug": "20261219-insight-down",
+    "wired_as": "12-19 s2（ready；35de9b3e5453；审查部 23:10:05）"
+   },
+   {
+    "slug": "20261214-c28-sweater",
+    "wired_as": "12-19 s4（ready；e2baf51c）"
+   }
+  ],
+  "buffer_scan_at_build": {
+   "read_at": "2026-12-16T23:03:30",
+   "buffer_items": 15,
+   "backup_items": 1,
+   "approved_total": 70
+  }
  },
- "blocked": [],
+ "blocked": [
+  {
+   "slug": "20261216-c27-dogtable-3shot",
+   "type": "qc_rejected_resubmit",
+   "reason": "审查部 21:06 打回（shot1 props 穿越：0.0–0.4 狗在桌上→0.5s 跳回扛箱）；shot1 重渲后 final e69ea85570d5（22:22:16 / 25,688,270B）/ qc 22:40:30 fails=[]，但审查部 22:55 再打回（仅字幕：误烧 clips/_subs.ass，8 条字幕+孤行「还快。」）→ → 23:04 已 --no-subs 重装（final 703a37cb69c4 / 25,736,092B；旧 e69ea855 留档 final-v5-subsburnt.mp4）；23:10 qc fails=[]，但 qc_assembly.final.sha 仍指 e69ea855（待对齐）且 human_checked 为空（未签）→ 不得进 12-18；08:00 前新 sha+qc 对齐+审查部复签 → 顶 slot3，未到 → slot3 保持 c27 2镜。"
+  },
+  {
+   "slug": "20261216-c26-parcel-3shot",
+   "type": "qc_rejected",
+   "reason": "审查部 20:45 备选预审不过（props：镜3 纸箱 22.2–25.5 现、25.8 凭空消失 0→1→0）；旧签 搞笑组 2026-12-15T22:59:44（未重签）；shot3 重渲未成 → 不得进 12-18。"
+  },
+  {
+   "slug": "20261218-dance-rabbit-mei-v15",
+   "type": "not_produced",
+   "reason": "无目录/无 final（v15 未产出；最新 v14 12-15）→ 12-18 slot5 空 + empty_slots [5] + 报备（不拿旧片顶）。"
+  },
+  {
+   "slug": "20261217-longform-03",
+   "type": "qc_rejected",
+   "reason": "审查部 17:07 打回（subs 28 event 拆行/9 屏 4 行/[1]-[7] 脚注上屏；口播 P0 事实错 四毛四/52→58/爆款条数/561s/30%/取数日）；旧签 产品部 → gate QC_SIGNER_NOT_QC；12-17 slot5 deferred → 不进 12-18。"
+  },
+  {
+   "slug": "20261217-longform-04",
+   "type": "unsigned_pending_review",
+   "reason": "final e3c090634341（171.88s）/ qc 18:53:48 fails=[]，human_checked 为空（送审中）→ gate QC_UNSIGNED → 未签不得进 12-18。"
+  },
+  {
+   "slug": "20261216-c23-sausage",
+   "type": "old_signer_needs_resign",
+   "reason": "12-17 备份（2 镜 25.5s / a5143304459d）；qc fails=[]，human_checked=搞笑组 2026-12-15T05:01:56（旧签、无 qc_sha12）；12-17 起 G5 终签人=审查部 → 未重签不得进 12-18。"
+  },
+  {
+   "slug": "20261216-c24-quilt",
+   "type": "old_signer_needs_resign",
+   "reason": "12-17 备份（2 镜 25.5s / 1904888387d5）；qc fails=[]，human_checked=搞笑组 2026-12-15T05:01:56（旧签、无 qc_sha12）；未重签不得进 12-18。"
+  },
+  {
+   "slug": "20261213-insight-washveg",
+   "type": "old_signer_needs_resign",
+   "reason": "12-18 备选 B1（14.42s / da6a259a2127）；旧签 生活真相组 2026-12-13T09:38:17，无 qc_sha12 → 未审查部重签，不得顶 12-18 slot2。"
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "type": "old_signer_needs_resign",
+   "reason": "12-18 舞日 slot5 备选（14.38s / 13a31f920d5b）；旧签 跳舞组 2026-12-13T10:30:18，无 qc_sha12；且 spec 缺 demand（12-13 历史件）→ 未审查部重签，不得顶 12-18 slot5。"
+  },
+  {
+   "slugs": [
+    "20261213-insight-toothpaste",
+    "20261213-insight-egg",
+    "20261213-dance-rabbit-mei-v11",
+    "20261210-dance-rabbit-mei-b3",
+    "20261209-dance-rabbit-mei-v6b",
+    "20261215-longform-01",
+    "20261216-c25-orange",
+    "20261216-c26-parcel"
+   ],
+   "type": "old_signer_pool",
+   "reason": "池内旧签件（跳舞组/生活真相组/产品部/搞笑组，12-16 前签，无 qc_sha12）；12-17 起 G5 终签人=审查部，未重签不得用于 12-18+。另 `yt-pilot-01-top5` 已作废、`20261212-insight-ricepot` 已打回禁用（buffer_scan 口径仍计入，需扣减）。"
+  }
+ ],
  "sources": [
-  "D-20261216-16（审查部 G5 终签）",
-  "12-16 16:25 CFO 最终裁（换 + A）",
-  "state/night-watch.md 22:25–22:45",
-  "content/queue/2026-12-17.json"
+  "company/23-quality-gate.md",
+  "demands/2026-12-16-tonight.md（CFO 20:00 定档；§六 22:30 建 12-18 队列 + §八）",
+  "state/12-18-12-19-queue-precheck.md（生产班 21:55 数据包）",
+  "state/night-watch.md（2026-12-16 22:20–23:05）",
+  "state/standups/2026-12-17-返工排期.md",
+  "state/qc-audit.md",
+  "state/buffer.json（2026-12-16T22:36:41 扫）",
+  "content/queue/2026-12-17.json（今日队列 + 嵌套 backup 审计对象）",
+  "content/2026-12-17/20261217-news-seniorcycle.json、20261217-insight-cc-hotpot.json",
+  "content/2026-12-16/20261216-c27-dogtable.json、20261216-c25-orange-3shot.json、20261216-c26-parcel-3shot.json、20261216-c27-dogtable-3shot.json",
+  "state/audit/2026-12-16-queue-2026-12-18-audit.md（本班审计报告）"
  ],
  "slot2_ready_filled_by": "生活真相组 2026-12-16 21:03（审查部 20:32:18 复签后回填；原文件备份 /tmp/queue-2026-12-18.before-2103.json）",
  "empty_slots": [
   5
  ],
- "reviewed_by": "值班经理 db051b1d 2026-12-17T22:25 建队 落盘（12-18 s3–s5 补写；22:30 建队 窗）"
+ "reviewed_by": "开发部 · 22:30 建队列班（session-df77c838）· 2026-12-16T23:03+00:00 复核定稿（值班经理 db051b1d 22:20/22:46 落盘与补注保留；items 排期未动）",
+ "skeleton_at": "2026-12-16T16:21:36Z",
+ "skeleton_by": "开发部 · 12-16 值班（s1 SC / s2 CC）；值班经理 db051b1d 22:20 补 s3–s5",
+ "qc_gate_audit": {
+  "checked_at": "2026-12-16T23:02:55+00:00",
+  "by": "开发部 · 22:30 建队列班（session-df77c838）",
+  "standard": "company/23-quality-gate.md §7；scripts/gate_align.py + scripts/daily_publish.py::_qc_gate()（qc 存在 / fails 空 / human_checked 六项 / qc 新于 final / sha 绑定 / 发布日 ≥12-17 终签人=审查部）",
+  "today_queue_backups": {
+   "source": "content/queue/2026-12-17.json",
+   "checked_at": "2026-12-16T23:02:55+00:00",
+   "top_level_ready": 4,
+   "top_level_ready_note": "slot1 RPPI / slot2 wrapfilm / slot3 c23-3shot / slot4 c24-3shot 为 12-17 当日待发（已排期；审查部 22:16:02–05 重签，sha 绑定 + qc_sha12 指纹；gate_align 4 OK/0 FAIL）→ 不结转 12-18。",
+   "nested_backup_entries": 3,
+   "nested_backup_unique_slugs": [
+    "20261213-insight-wrapfilm",
+    "20261216-c23-sausage",
+    "20261216-c24-quilt"
+   ],
+   "nested_backup_detail": "wrapfilm 为 slot2 自身重复（12-17 即发，不可复用）；c23-sausage（a5143304459d / 25.5s）与 c24-quilt（1904888387d5 / 25.5s）四查（qc 存在 / fails=[] / human_checked / qc 新于 final）全过，但 human_checked=搞笑组 2026-12-15T05:01:56（旧签、无 qc_sha12）→ 12-17 起 G5 终签人=审查部，未重签 → 不得进 12-18，留池。",
+   "blocked": [
+    "20261216-c23-sausage",
+    "20261216-c24-quilt"
+   ],
+   "blocked_count": 2
+  },
+  "tomorrow_items": "slot1–4 逐条四查+闸全过：qc 存在；fails=[]；human_checked 六项且 by=审查部；qc 22:16:03/04 > final；sha256_12=final 实际 sha=qc_assembly.final.sha；gate_align 各 1 OK/0 FAIL → 4/4 ready；0 条未签核进队。",
+  "slots": "gate_align --queue 4 OK / 0 FAIL；precheck 4 可发 / 0 坏 / 0 待渲（PRECHECK_OK）",
+  "backlog_line": "backlog 可上卡 15 条（backup-only 1 条）",
+  "dual_metric": "备片 15/12｜待渲 0"
+ },
+ "carryover_check": {
+  "source": "content/queue/2026-12-17.json",
+  "checked_at": "2026-12-16T23:02:55+00:00",
+  "items_total": 5,
+  "ready": 4,
+  "deferred": 1,
+  "nested_backup_entries": 3,
+  "nested_backup_unique_slugs": [
+   "20261213-insight-wrapfilm",
+   "20261216-c23-sausage",
+   "20261216-c24-quilt"
+  ],
+  "nested_backup_blocked": [
+   "20261216-c23-sausage",
+   "20261216-c24-quilt"
+  ],
+  "note": "12-17 顶层 4 ready 均 审查部 22:16 重签、gate_align 4 OK/0 FAIL，为其当日（12-17）待发，不结转 12-18；slot5 lf03 deferred。递归 backup 3 条（1 重复 wrapfilm + 2 唯一 c23-sausage/c24-quilt）：四查过但旧签（搞笑组 12-15）→ 按 12-17 起 G5=审查部，未重签 → 2 条被拦、留池（非 QC 坏片）。"
+ },
+ "backlog": {
+  "line": "backlog 可上卡 15 条（backup-only 1 条）",
+  "buffer_items": 15,
+  "backup_only": 1,
+  "approved_total": 70,
+  "read_at": "2026-12-16T23:03:30",
+  "source": "python3 scripts/buffer_scan.py 首行：已签核 70 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 15 条 + backup-only 1 条（真实可用目标 6）",
+  "real_usable_note": "N=15 为 buffer_scan 口径；其中 c23-sausage/c24-quilt/washveg/toothpaste/egg/dance v12·v11·b3·v6b/longform-01/c26-3shot/c25-orange 等为旧签或待重签，12-17 起需审查部重签方可用于 12-18+；`yt-pilot-01-top5` 已作废、`ricepot` 已打回禁用却仍被 buffer 计入 → 真实可上卡需扣减（目标 6）。",
+  "alert_sent": false,
+  "reason": "N=15 ≥ 3（阈值 <3 才告警）→ 未调用 scripts/alert.py；无飞书告警。"
+ },
+ "dual_metrics": {
+  "line": "备片 15/12｜待渲 0",
+  "X": 15,
+  "target": 12,
+  "Y": 0,
+  "note": "X=15 ≥ 12 无备片缺口；Y=0（12-18 无 pending 槽；4 ready、slot5 空报备）→ 不触发缺口点名/告警。备片口径提醒：15 中多数旧签，需审查部重签方可用（真实可用目标 6）。"
+ },
+ "pending_production": [],
+ "built_checks": {
+  "by": "开发部 · 22:30 建队列班（session-df77c838）",
+  "at": "2026-12-16T23:02:55+00:00",
+  "buffer_scan": "python3 scripts/buffer_scan.py → 已签核 70 条；缓冲池 15 条 + backup-only 1 条",
+  "gate_align": "python3 scripts/gate_align.py --queue content/queue/2026-12-18.json → SUMMARY 4 OK / 0 FAIL",
+  "precheck": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-18.json → PRECHECK 4 条可发 / 0 条坏 / PRECHECK_OK（0 待渲）",
+  "pending_count": 0,
+  "alert": "N=15 ≥ 3 → 未触发飞书告警（scripts/alert.py 未调用）"
+ },
+ "build_audit": {
+  "by": "开发部 · 22:30 建队列班（session-df77c838）",
+  "at": "2026-12-16T23:02:55+00:00",
+  "today_queue": "content/queue/2026-12-17.json",
+  "tomorrow_queue": "content/queue/2026-12-18.json",
+  "tomorrow_slots": [
+   {
+    "slot": 1,
+    "time": "08:30",
+    "slug": "20261217-news-seniorcycle",
+    "line": "新闻",
+    "status": "ready",
+    "duration": 48.21,
+    "sha256_12": "9a6d58d1b471",
+    "signed_by": "审查部 2026-12-16T22:16:04"
+   },
+   {
+    "slot": 2,
+    "time": "08:30",
+    "slug": "20261217-insight-cc-hotpot",
+    "line": "生活真相",
+    "status": "ready",
+    "duration": 15.54,
+    "sha256_12": "3b53be6282e3",
+    "signed_by": "审查部 2026-12-16T22:16:03"
+   },
+   {
+    "slot": 3,
+    "time": "12:30",
+    "slug": "20261216-c27-dogtable",
+    "line": "搞笑",
+    "status": "ready",
+    "duration": 25.5,
+    "sha256_12": "7d9fdde495a9",
+    "signed_by": "审查部 2026-12-16T22:16:03"
+   },
+   {
+    "slot": 4,
+    "time": "18:00",
+    "slug": "20261216-c25-orange-3shot",
+    "line": "搞笑",
+    "status": "ready",
+    "duration": 29.0,
+    "sha256_12": "8a635a28e65e",
+    "signed_by": "审查部 2026-12-16T22:16:03"
+   }
+  ],
+  "empty_slots": [
+   5
+  ],
+  "blocked_from_today_backup": [
+   "20261216-c23-sausage",
+   "20261216-c24-quilt"
+  ],
+  "blocked_candidates": [
+   "20261216-c27-dogtable-3shot",
+   "20261216-c26-parcel-3shot",
+   "20261218-dance-rabbit-mei-v15",
+   "20261217-longform-03",
+   "20261217-longform-04",
+   "20261213-insight-washveg",
+   "20261213-dance-rabbit-mei-v12"
+  ],
+  "backlog": {
+   "buffer_items": 15,
+   "backup_only": 1,
+   "approved_total": 70,
+   "line": "backlog 可上卡 15 条（backup-only 1 条）",
+   "alert_sent": false
+  },
+  "precheck": "4 可发 / 0 坏 / 0 待渲（PRECHECK_OK）",
+  "gate_align": "4 OK / 0 FAIL",
+  "dual_metric": "备片 15/12｜待渲 0",
+  "fixes": [
+   "slot3/slot4 desc 由占位（「12-16 c27 2 镜版：…」）改为可发布文案（按 spec 台词）",
+   "slot1 note/qcheck 旧 sha 4dcedb8b047a 与「新闻组签」→ 更新为 v5 9a6d58d1b471 + 审查部 22:16:04 重签",
+   "slot2/3/4 qcheck/note 签核时间更新为 22:16:03 重签（补 qc_sha12 指纹）",
+   "补齐 gate_state / qc_gate_audit / carryover_check / backlog / dual_metrics / build_audit / blocked / fallback_pool / sources",
+   "B3 22:55 打回（subs）写入 blocked（原 08:00 前复签口径保留）"
+  ]
+ },
+ "top_updated_at": "2026-12-16T23:16:22+00:00",
+ "top_updated_by": "开发部 · 22:30 建队列班（session-df77c838）"
 }
