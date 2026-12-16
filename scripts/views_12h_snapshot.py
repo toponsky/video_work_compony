@@ -5,7 +5,7 @@
 把「已到 12h」的条目快照进 state/views-12h.jsonl（每 slug 一次，不重复写）。
 
 用法：python3 scripts/views_12h_snapshot.py [--dry] [--min-hours 11.5]
-数据源：state/publish-ledger.json（首次发布时刻）+ http://192.168.178.132:8080/api/company（views）
+数据源：state/publish-ledger.json 的 **channels（视频号）首次发布时刻**（缺则回退任意平台）+ /api/company views（=视频号）
 """
 import argparse
 import datetime
@@ -32,15 +32,22 @@ def parse(ts):
 def first_publish():
     d = json.load(open(LEDGER, encoding="utf-8")).get("items") or {}
     out = {}
+    # 2026-12-16 CFO：first_publish 必须是 **视频号（channels）的首次发布时刻**，不是 dy/xhs
+    # （ledger 里 platform 值：channels = 视频号；douyin / xhs 另列）→ 只取 channels；缺则回退任意平台最早
+    pick = {}
+    fallback = {}
     for _k, v in d.items():
         ts = parse(v.get("at"))
-        if not ts:
-            continue
         s = v.get("slug")
-        if not s:
+        if not ts or not s:
             continue
-        if s not in out or ts < out[s]:
-            out[s] = ts
+        if s not in fallback or ts < fallback[s]:
+            fallback[s] = ts
+        if v.get("platform") == "channels" or v.get("platform") == "sph":
+            if s not in pick or ts < pick[s]:
+                pick[s] = ts
+    out = dict(fallback)
+    out.update(pick)
     return out
 
 
