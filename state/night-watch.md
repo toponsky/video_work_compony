@@ -6030,3 +6030,14 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 #### 2026-12-17 04:20（设备时间） · **B3 v3 审查部 终签 23:23:50（human 审查部 23:23:50；sha12 703a37cb69c4；gate 1 OK/0 FAIL）→ 我 23:26 已 换 12-18 s3 = B3 `20261216-c27-dogtable-3shot`（703a37cb / 29.0s / file+qc B3 目录 / qcheck 四查）；c27 2镜 7d9fdde4 回 备选（12-19 候选）；备份 /tmp/queue-2026-12-18.before-2326.json；我 23:27 复跑：gate_align 12-18 = 4 OK/0 FAIL；precheck = 4 可发/0 坏；signed_ready_now 4；empty [5] 不变；note/schedule_note 更新（s3=B3 703a37cb 审查部 23:23:50；c27 2镜 备选）**（值班经理）
 - 12-18：s1 SC 9a6d58d1b471 / s2 CC 3b53be62 / s3 B3 703a37cb / s4 c25 8a635a28 = 4 ready（全 审查部 终签）+ s5 空+[5]（v15 未成；08:15 前 若 成 → 补 5）；08:30 [1,2] / 12:30 [3] / 18:00 [4]；12-19：s2 羽绒服 35de9b3e（23:10:05）/ s4 c28 e2baf51c ready；empty [1,3,5]；2 可发；12-17 4 可发 + slot5 空；12-16 4/5。
 - 我 12-17 01:05 起 值班：00:35 c19 快照（值班）；05:00 打点 → 05:40 例会；08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；sph 300342（协调员 owner；看守 16622）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+### 2026-12-16 23:45 · 12-18 slot3 换 B3 v3（703a37cb69c4 / 29.0s / 25,736,092B / ready）；审查部 23:23:50 终签（qc_sha12=9ac17972cb89）；c27 2镜 7d9fdde4 回备选（12-19 slot3 可直接顶）；gate 12-18 4 OK/0 FAIL；precheck 4/0；签后禁写 qc 已转各组（第二次事故：B3 23:21:31 补 punch_check 清空 human → 首签作废 → 23:23:50 重签）
+
+- 12-18：slot1 SC 9a6d58d1b471 / slot2 CC 3b53be62 / slot3 **B3 703a37cb69c4** / slot4 c25 8a635a28e65e / slot5 空（v15 8:15 前签则补）；precheck 4/0；gate 4 OK/0 FAIL。
+- 12-17：4 可发 + slot5 空；precheck 4/0；gate 4 OK。12-19：slot2 down 35de9b3e5453 ready / slot4 c28 e2baf51cfcba ready / slot3 备选 c27 2镜 7d9fdde4（或 c26 重渲）/ empty [1,3,5]。
+- 签后禁写 qc（送审前写完 punch/ASR/E4/qca/note；要补先告知审查部重签；注记写 06-qc.md）已转各组；c28 + B3 两次入审计。
+- 05:40 例会：审查部按预读出席；我 06:58 起核 07:00/08:15/08:30。
+
+#### 2026-12-17 04:30（设备时间） · **23:31 生產班 附核 收：12-18（换 s3=B3 后）gate 4 OK/0 FAIL、precheck 4 可发/0 坏；三队列 终态：12-16 4/5｜12-17 4 可发+slot5 空（gate 4 OK/0 FAIL；precheck 4 可发/0 坏）｜12-18 4/5（gate 4 OK/0 FAIL；precheck 4 可发/0 坏；s5 空+empty[5]）｜12-19 2 可发（s2 羽绒服 35de9b3e / s4 c28 e2baf51c；gate 2 OK/0 FAIL；precheck 2 可发/0 坏；empty[1,3,5]）**；**我 23:33 更新 12-18 `empty_slots_note` 末句（B3 已 顶 s3 703a37cb；c27 2镜 回 备选；[5] v15 未成 报备）；我 23:32 复跑 12-17/12-19 gate 4 OK/0 FAIL / 2 OK/0 FAIL**；**c26-3shot shot3 重渲 23:28:18 已 起（t03 ~23:35–36；装配/QC/送审 交 夜班；12-19 slot3 候选）**（值班经理）
+- 12-17 08:30 [RPPI+wrapfilm] / 12:30 c23 / 18:00 c24；12-18 08:30 [SC+CC] / 12:30 B3 / 18:00 c25（s5 空）；12-19 08:30 [2 羽绒服]（若 s1 未成）/ 12:30 空 / 18:00 [4 c28]；empty [1,3,5]。
+- 我 12-17 01:05 起 值班：00:35 c19 快照（值班）；05:00 打点 → 05:40 例会；08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；sph 300342（协调员 owner；看守 16622）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。

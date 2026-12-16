@@ -224,3 +224,8 @@
 ### 23:24 B3 v3 重签（23:23:50；`qc_sha12=9ac17972cb89`）—— 签后写 qc 事故一次
 - 我 23:21:28 首签后，生产组 23:21:31 补写 `punch_check`（whisper small 词级：phrase 25.9–27.84 sim 0.952；末句止 28.06；eff 28.04；Δ+0.07；laugh 28.09）**覆盖 qc 并清空 `human_checked`** → 签核作废（gate `QC_UNSIGNED`）。→ 我 **23:23:50 重签**（qc 已含 punch_check + audio_gap + g5_note；`human_checked` by=审查部 23:23:50 / sha 703a37cb69c4 / `qc_sha12=9ac17972cb89` / 复算一致 / mtime=at）；`gate_align` 1 OK/0 FAIL。→ **12-18 slot3 = B3 703a37cb69c4**。
 - **教训**：生产补充字段（punch_check/ASR 等）须在送审前写完；签后任何人不得写 qc（要补 → 告知审查部重签）。gate 指纹闸有效（覆盖后 human 清空/指纹不符会 FAIL）；本次靠我复跑发现。
+
+### 23:45 CFO 07:38 裁定入账
+- B3 v3 闭环认；**「签后写 qc」第 2 次 → 硬 SOP：送审前写完字段；签后任何人不得写 qc（要补先告知审查部重签）**；gate 需打印「签后被改」的改动字段/可追溯（已提开发部：签时存 field_sha12、mismatch 列变更字段 + writer 标记）。
+- 羽绒服依据缺失转条件注记认；周报：**事实类 4 片（lf02/lf03/lf04/pilot02）+ 依据缺失 1 片（down）+ 流程事故 2 次（c28/B3）单列**（已入 `state/qc-metrics.md` §一·补2）。
+- 12-18 4 OK（SC/CC/B3/c25 + slot5 空）；12-19 2 OK（down/c28；+c27 2镜/c26 候选）；c19 00:35 快照待判。

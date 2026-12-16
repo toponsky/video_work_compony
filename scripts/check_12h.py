@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""12h 判点：拉中台 /api/company，按近 7 日同类型基线判「正常/异常」，追加台账。
+
+用法：
+  python3 scripts/check_12h.py --slugs 20261216-news-sppi,20261216-insight-sweater
+  python3 scripts/check_12h.py --recent 14      # 自动取 14 小时内发布、且已过 12h 的条目
+  python3 scripts/check_12h.py --slugs ... --dry # 只打印不写台账
+
+判异常口径（可在 COMPANY_12H_THRESHOLDS 里改）：
+  低播放:     views < 0.6 × 近7日同类型中位
+  高完播低播放: completion ≥ 1.2×中位 且 views < 0.8×中位
+  低 AVG:     avg_view_s < 0.6 × 近7日同类型中位
+"""
+import argparse, datetime, json, os, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PI = "http://192.168.178.132:8080"
+LEDGER = os.path.join(ROOT, "state", "12h-checks.md")
+
+
+def get(path):
+    with urllib.request.urlopen(PI + path, timeout=15) as r:
+        return json.load(r)
+
+
+def median(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def fmt_time(iso):
+    try:
+        t = datetime.datetime.fromisoformat(iso)
+        return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except Exception:
+        return str(iso)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slugs", default="", help="逗号分隔的 slug 或 slug 片段")
+    ap.add_argument("--recent", type=int, default=0, help="自动选 N 小时内发布且已过 12h 的条目")
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+
+    d = get("/api/company")
+    items = d.get("items", [])
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def pub_dt(it):
+        try:
+            return datetime.datetime.fromisoformat(it.get("published_at", ""))
+        except Exception:
+            return None
+
+    targets = []
+    if a.slugs:
+        keys = [s.strip() for s in a.slugs.split(",") if s.strip()]
+        for it in items:
+            if any(k in (it.get("slug") or "") for k in keys):
+                targets.append(it)
+    elif a.recent:
+        for it in items:
+            t = pub_dt(it)
+            if t and 12 <= (now - t).total_seconds() / 3600 <= a.recent:
+                targets.append(it)
+
+    if not targets:
+        print("没有匹配的条目")
+        return 0
+
+    out_lines = [f"\n## {now.astimezone().strftime('%Y-%m-%d %H:%M %Z')} 12h 判点"]
+    abnormal = 0
+    for it in targets:
+        day = (it.get("published_at") or "")[:10]
+        t = pub_dt(it)
+        age = round((now - t).total_seconds() / 3600, 1) if t else None
+        ptype = it.get("type")
+        # 近 7 日同类型基线（不含本条）
+        base = []
+        for o in items:
+            if o is it or o.get("type") != ptype:
+                continue
+            od = (o.get("published_at") or "")[:10]
+            if od < day:
+                try:
+                    delta = (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(od)).days
+                except Exception:
+                    continue
+                if 0 < delta <= 7 and o.get("views"):
+                    base.append(o)
+        mv = median([o.get("views") for o in base])
+        mc = median([o.get("completion_rate") for o in base if o.get("completion_rate") is not None])
+        ma = median([o.get("avg_view_s") for o in base if o.get("avg_view_s") is not None])
+        v = it.get("views")
+        c = it.get("completion_rate")
+        av = it.get("avg_view_s")
+
+        flags = []
+        if mv and v is not None and v < 0.6 * mv:
+            flags.append("低播放")
+        if mv and mc and c is not None and c >= 1.2 * mc and (v is None or v < 0.8 * mv):
+            flags.append("高完播低播放")
+        if ma and av is not None and av < 0.6 * ma:
+            flags.append("低 AVG")
+        if c is None or av is None:
+            flags.append("完播/AVG 未采到")
+        ok = not [f for f in flags if f not in ("完播/AVG 未采到",)]
+        if not ok:
+            abnormal += 1
+
+        line = (
+            f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
+            f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {\"None\" if av is None else round(av, 1)}s，"
+            f"点赞 {it.get('likes')}，评论 {it.get('comments')}，转发 {it.get('shares')}；"
+            f"基线（近7日{ptype}, n={len(base)}）中位：播放 {mv}，完播 {None if mc is None else round(mc, 4)}，AVG {None if ma is None else round(ma, 1)}s"
+            f" → {(('正常' if not [x for x in flags if x != '完播/AVG 未采到'] else '异常: ' + '、'.join([x for x in flags if x != '完播/AVG 未采到']))) }{'（完播/AVG 未采到）' if '完播/AVG 未采到' in flags else ''}"
+        )
+        print(line)
+        out_lines.append(line + ("  " + "、".join(flags) if flags else ""))
+
+    print(f"\n本轮 {len(targets)} 条，异常 {abnormal} 条")
+    if not a.dry:
+        os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+        with open(LEDGER, "a", encoding="utf-8") as f:
+            f.write("\n".join(out_lines) + f"\n\n本轮 {len(targets)} 条，异常 {abnormal} 条\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
