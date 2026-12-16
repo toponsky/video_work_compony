@@ -681,10 +681,18 @@ def check_backlog_stock(quiet):
     except Exception as e:
         say(f"backlog-stock: 取不到 {str(e)[:60]}", quiet)
         return
-    say(f"backlog-stock: 可上卡 {n} 条（目标 ≥3）", quiet)
+    # 2026-12-16 CFO D-20261216-07（B主+A辅）：**双指标** = 备片 ≥12 天 + 待渲可上卡 ≥1（保池期）
+    _buf = None
+    try:
+        _b = json.load(open(os.path.join(STATE, "buffer.json"), encoding="utf-8"))
+        _items = _b.get("items") or _b.get("approved") or []
+        _buf = len([x for x in _items if x.get("status") != "used"])
+    except Exception:
+        _buf = None
+    say(f"backlog-stock: **备片 {_buf if _buf is not None else '?'} 条（目标 ≥12 天）｜待渲可上卡 {n} 条（保池期 ≥1 / 非保池 ≥3）**", quiet)
     if n < 3:
         alert("backlog-low", "backlog 可上卡 <3（库存缺口）",
-              f"当前可上卡 {n} 条（要求 ≥3；D-20261214-42）。\n"
+              f"当前可上卡 {n} 条（要求 ≥3；D-20261214-42）｜备片 {_buf if _buf is not None else '?'} 条（目标 ≥12）。\n"
               "处置：产品/开发今晚补「0 新图可上卡」候选（c24 3shot / 长口播续集 / 池内已签备片），"
               "或写清为什么补不出。", quiet, ttl=12 * 3600)
 
