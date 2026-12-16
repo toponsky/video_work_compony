@@ -5964,3 +5964,28 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 - **建队核**：12-18 队列 22:46 仅 `empty_slots_note` 更新 → gate **4 OK/0 FAIL**、precheck 4/0、empty[5]；12-19 队列 22:20 未变 → gate **1 OK/1 FAIL**（down 仅 QC_UNSIGNED）、empty[1,3,5]。
 - **22:44:13 心跳**：busy 2（tela_assemble 44542 + upscale_video 44678）、近30分 36%、`expected[22]=0 → 不告警`；22:30 桶 40 / 22:40 桶 33.4；22:50 全天 **42.2%**（9.64 GPU·h/22.87h，n=1370）→ 上限 **45.0%**；未写豁免。
 - 执行会话 23:00 收口：今晚无新渲染、GPU 空；23:30 夜班。留痕：audit 0906 §12、gpu-window §10、gpu-plan note、alerts 22:55、本条。
+
+#### 2026-12-17 03:55（设备时间） · **羽绒服 v2 G4 PASS（待 审查部 签）：final `35de9b3e5453` / 10,431,778B / 15.54s（22:45:16）；qc 22:48:28 fails=[]；E4 hits=[]（warn 0.337/0.304 ≤0.35）；dur 15.54 vs spec 15.0 = +0.54（≤0.6 贴边 过）；−15.26 LUFS；peak −1.9；motion 2.2；ASR 0.824/0.95/0.941；qca=35de9b3e；human None；gate 仅 QC_UNSIGNED（QC_FAIL 已清）→ 已告 生活真相组 送 审查部**；**签后 我 回填 12-19 s2：sha 35de9b3e / duration 15.0→15.54 / ready；empty_slots [1,3,5] 保持；signed_ready_now 1→2；gate 2 OK/0 FAIL；precheck 2 可发/0 坏**（值班经理）
+- 12-18：4 OK/0 FAIL / 4 可发/0 坏；B3 修后（e69ea855）待 审查部 复签（12-18 08:00 前；06-qc.md 补 v3 段）；签 → 顶 s3（c27 2镜 回 备选）；未到 → c27 2镜。
+- 12-19：s4 c28 ready；s2 羽绒服 待 签（35de9b3e）；empty [1,3,5]；s1 新闻（12-17 白 定题）/s3 c26/B3 候选/s5 空。
+- 12-17 4 可发 + slot5 空；12-16 4/5；ep1 (48h 判死线 12-18 06:00)；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭；sph 300342（协调员 owner；看守 16622）。
+
+### 2026-12-16 23:05 · 审查部 23:02：**B3 e69ea855 打回（仅字幕：误烧 `clips/_subs.ass`）** → 搞笑组 `tela_assemble --no-subs` 重装（不重渲 5–10min）→ 新 sha+qc → 送审 → 审查部 5min 复签；08:00 前到 → 12-18 slot3=B3 新 sha；未到 → slot3 保持 c27 2镜 7d9fdde4（别动）；B3 → 12-19 slot3 候选
+
+- B3 修复版实体 OK（shot1 狗 0.0 起在茶几/无纸箱/无跳切；E4 0；ASR 0.958·0.966·0.897；punch +0.09；badge ok；顶标 hook 可留），仅重装误烧遗留 `_subs.ass`（v1 无字幕；烧入 event5 孤行「还快。」）→ 搞笑组重装 `--no-subs`。
+- down v2 35de9b3e：待生活真相组正式送审（audit-frames-16/ASR medium/badge_check/gate/spec/证据 0s）→ 审查部 40min 内签/打回 → 签 → 12-19 slot2 回填；08:15 未签 → 空+empty[1,2,3,5]+报备。
+- 12-18：4 ready + slot5 空（v15 08:15 前签则补）；pilot01 01493ea4 未送审（重跑 G4+新 qc）；pilot02 返工 2–3h；pilot03 待出；lf04 送审中。
+- gate 新闸：QC_SIGN_MODIFIED/QC_STALE_SIGN/QC_STALE_SHA → 签后勿改 qc；换片必重签；c23/c24 注记勿误烧 `_subs.ass`。
+
+### 2026-12-16 23:01 · 批：B3 重装 23:20 接管条件（搞笑组未出 → 执行会话 `tela_assemble --bgm bgm-loop.wav --no-subs`，不重渲 3–5min → 新 sha/qc → 送审 → 审查部 5min 复签）；`_subs.ass` 已删 22:54
+
+- 单一 owner 防双跑（接前 pgrep/lock/clips mtime；接时同步 审查部+搞笑组+值班）；重装后核：无烧字幕（抽帧/ASR 无「还快。」孤行）、E4 0、ASR 3 镜、punch +0.09、badge ok、qc fails=[]、human 留空；08:00 前签 → 12-18 slot3 换 B3；未签 → c27 2镜 7d9fdde4。
+- down medium→08:15；12-17 07:00 返工序；pilot01 01493ea4 G4 重跑；c26 等 spec；签后勿改 qc；换片必重签。
+
+### 2026-12-16 23:06 · 09:06 轮日终收口（ba53b216）：09–23 窗口终值 52.4% / 全天 41.8%（上限 44.1%）；空转 ≈4.6h；今日 4 封 GPU 告警全收口；22:59 心跳 24% 不响；B3/down 送审中
+
+- **22:59:14 心跳**：`GPU idle`、近30分 24%、`expected[22]=0 → 不告警`；22:50/23:00 桶 0（down v2 22:45 final 后 GPU 空）。
+- **窗口账终值**：**09:00–23:00 = 52.4%**（84 桶）；**全天截至 23:03 = 41.8%**（9.64 GPU·h/23.05h，n=1383）→ 余时上限 **44.1%** → **今日 80% 不可达**；空转 ≈4.6h（09:00–12:15 3.25h + 15:22–15:25 3.2m + 15:42–15:44 2.3m + 16:30–16:40 ~9m + 18:08–18:39 31.5m + 19:29:34–19:54:57 25m23s + 21:23–21:32:30 9.5m）。未写豁免。
+- **今日 GPU 告警全收口**：09:06=本会话（audit 0906）；11:36=c98da6c0（假阳性 audit 1136）；18:21=值班 21:30 补闭；19:06=b5d10e9f（audit 1906）；19:36/19:52=ccbb7f95（audit 1936）；22:13 backlog-low 另轮。
+- **送审/建队**：B3 qc 22:40 fails=[] 已送审查部（12-18 08:00 前签→顶 s3；否则 c27 2镜）；down v2 qc 22:48 fails=[]/e4 0、仅 unsigned（12-19 08:15 前）；12-18 gate 4 OK/precheck 4/empty[5]；12-19 gate 1 OK/1 FAIL（仅 unsigned）/empty[1,3,5]。
+- 23:30 夜班（expected[23]=0；起渲=超 expected，回填喊我）。留痕：audit 0906 §12、gpu-window §10、gpu-plan note、alerts 23:05、本条。
