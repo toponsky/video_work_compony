@@ -15,7 +15,7 @@ LOCK = "/tmp/whisper.lock"
 def main():
     if len(sys.argv) < 2:
         sys.exit("用法：python3 scripts/whisperq.py <whisper 参数...>")
-    cmd = ["whisper"] + sys.argv[1:]
+    cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisper_remote_cli.py")] + sys.argv[1:]  # 2026-12-17：ASR 全走 5090（鸣总令）
     with open(LOCK, "w") as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)
         return subprocess.run(cmd).returncode

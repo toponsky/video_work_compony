@@ -45,7 +45,7 @@ def main():
         expect="".join(norm(s["line"]) for s in spec.get("shots",[]))
         if not expect:  # A 线 spec 用 lines 而不是 shots
             expect="".join(norm(str(x)) for x in spec.get("lines",[]))
-        out=sh('whisper /tmp/qc_a.wav --language Chinese --model small --output_format txt --output_dir /tmp/qc_asr >/dev/null 2>&1; cat /tmp/qc_asr/qc_a.txt')
+        out=sh(f'{sys.executable} "{os.path.join(os.path.dirname(os.path.abspath(__file__)), "whisper_remote_cli.py")}" /tmp/qc_a.wav --language zh --model small --output_format txt --output_dir /tmp/qc_asr >/dev/null 2>&1; cat /tmp/qc_asr/qc_a.txt')
         got=norm(out)
         print("期望:", expect[:60]); print("ASR :", got[:60])
         # 用字符覆盖率粗略判断

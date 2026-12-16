@@ -17,9 +17,12 @@ import argparse
 import json
 import os
 import re
-import subprocess
+import subprocess, sys
 import sys
 import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WHISPER_CMD = [sys.executable, os.path.join(HERE, "whisper_remote_cli.py")]
 
 TARGET_I = -16.0
 TOL_I = 0.5
@@ -88,7 +91,7 @@ def asr_text(video, model="small"):
     _run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav])
     if not os.path.exists(wav):
         return ""
-    _run(["whisper", wav, "--model", model, "--language", "zh",
+    _run(WHISPER_CMD + [wav, "--model", model, "--language", "zh",
           "--output_format", "txt", "--output_dir", tmp,
           "--initial_prompt", "以下是普通话简体中文字幕。"], timeout=1800)
     p = os.path.join(tmp, "a.txt")

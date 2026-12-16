@@ -107,6 +107,8 @@ def _is_prompt_echo(txt):
 
 
 _PIDS = str(os.getpid())
+HERE = os.path.dirname(os.path.abspath(__file__))
+WHISPER_CMD = [sys.executable, os.path.join(HERE, "whisper_remote_cli.py")]  # 2026-12-17：ASR 全走 5090（鸣总令）
 
 
 def _tmp(name):
@@ -143,7 +145,7 @@ def asr(path, start=None, dur=None, tag="_qc"):
     # 2026-12-09 主管批准：whisper 偶尔把中文转成繁体（i-fridge 镜2/3、chopping 镜2 都中过），
     # 繁体字面相似度会把「念对」判成口播失败 —— 这是度量 bug，不是口播错。
     # 给简体偏好，只改 ASR 输出字符集，不改 0.45 阈值、不改判据。
-    sh(["whisper", wav, "--model", "small", "--language", "zh",
+    sh(WHISPER_CMD + [wav, "--model", "small", "--language", "zh",
         "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
         "--output_format", "txt", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
@@ -159,7 +161,7 @@ def asr_retry(path, tag, first):
     wav = _tmp(f"{tag}_trim.wav")
     if not os.path.exists(wav):
         wav = _tmp(f"{tag}.wav")
-    sh(["whisper", wav, "--model", "small", "--language", "zh",
+    sh(WHISPER_CMD + [wav, "--model", "small", "--language", "zh",
         "--initial_prompt", NEUTRAL_PROMPT,
         "--output_format", "txt", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
@@ -174,7 +176,7 @@ def asr_upgrade(path, tag):
     wav = _tmp(f"{tag}_trim.wav")
     if not os.path.exists(wav):
         wav = _tmp(f"{tag}.wav")
-    sh(["whisper", wav, "--model", "medium", "--language", "zh",
+    sh(WHISPER_CMD + [wav, "--model", "medium", "--language", "zh",
         "--initial_prompt", "以下是普通话简体中文字幕。",
         "--output_format", "txt", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".txt")
@@ -193,7 +195,7 @@ def whisper_words(video, tag="_punch"):
     sh(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav])
     outdir = _tmp("punch")
     os.makedirs(outdir, exist_ok=True)
-    sh(["whisper", wav, "--model", "small", "--language", "zh",
+    sh(WHISPER_CMD + [wav, "--model", "small", "--language", "zh",
         "--initial_prompt", "以下是普通话的句子，请用简体中文输出。",
         "--word_timestamps", "True", "--output_format", "json", "--output_dir", outdir])
     p = os.path.join(outdir, os.path.splitext(os.path.basename(wav))[0] + ".json")

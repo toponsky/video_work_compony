@@ -160,7 +160,7 @@
    "title": "就尝一只",
    "short": "就尝一只",
    "desc": "说好今晚一口不吃，结果一盆小龙虾全空了；她坚称：我就尝一只。本视频由 AI 生成。#搞笑 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -178,7 +178,8 @@
     "status": "ready",
     "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:26 / fails=[] / human_checked 搞笑组 2026-12-15T03:13:51 六项齐 / qc 新于 final(03:08:18)；16.29s / 1080×1920 / motion 1.8 / peak −6.2dB / −15.61 LUFS / sha256_12=e2baf51cfcba 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.0s；未发布。",
     "note": "草案 slot4 备选 c28-sweater（G5 03:13:51）；再备 c25-orange（25.54s，池内已签）留池；顶上后仍须过发布闸。"
-   }
+   },
+   "published_at": "2026-12-16T18:09:30+00:00"
   },
   {
    "slot": 5,

@@ -599,6 +599,30 @@
    "status": "success",
    "error": "",
    "at": "2026-12-16T12:32:04"
+  },
+  "20261214-c29-onebite|2026-12-16|channels": {
+   "slug": "20261214-c29-onebite",
+   "day": "2026-12-16",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T18:09:30"
+  },
+  "20261214-c29-onebite|2026-12-16|douyin": {
+   "slug": "20261214-c29-onebite",
+   "day": "2026-12-16",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T18:10:17"
+  },
+  "20261214-c29-onebite|2026-12-16|xhs": {
+   "slug": "20261214-c29-onebite",
+   "day": "2026-12-16",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T18:10:52"
   }
  }
 }

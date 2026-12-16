@@ -4813,3 +4813,18 @@ python3 scripts/publish_all.py --slot N
   ③ 图卡段字幕口径：**图面自足（数字/标题完整）→ 可不加编辑字幕**；图面被裁/不完整 → 必须有字幕；两类都必须一致
   ④ 「211.1」读音：新闻组确认 TTS 是否读成「211.1 点 1」/带百分号 → 若读错要改口播（重录→今天来不及→作废）；ASR 误识不算
   ```
+
+## D-20261217-06 · ASR 全量迁 5090（HTTP 服务 8765，medium int8 24 线程）；Mac 不再跑 whisper
+- 时间：2026-12-17 02:20（脚本生成）
+- 鸣总令：读 IT 最近 5 轮 → **whisper ASR 拉满、全部在 5090 上做，不在 Mac mini 上**
+- IT 最近 5 轮的结论：104 上 faster-whisper CPU（medium/int8/8 线程）185s→66s（2.8× 实时），与 Mac 18 段 avg 0.958；large-v3 更慢更差（242.6s、前 60s 幻觉、漏 11 句）→ **不用 large**
+- 落地（CFO 直接做 + 待 IT 接管守护）：
+  ```
+  D:\asr\asr_http.py  → http://192.168.178.104:8765/health + POST /asr（medium/int8/24 线程，模型常驻）
+  实测：16.33s→asr 8.9s；186.5s（lf03）→ 78.3s（2.4× 实时）
+  Mac: scripts/asr_remote.py（HTTP→ssh fallback）/ whisper_remote_cli.py（whisper CLI 形状，small→medium）
+       strict_qc.py / vo_qc.py / whisperq.py / qc_check.py 全部指向远程
+  文档：state/asr-5090-service.md
+  ```
+- 遗留：服务无自启/守护（PID 3808）；线程 24=CPU 拉满；IT 接管守护
+- 附带发现（IT）：`content/output/20261216-longform-02/final.mp4` 16:52 重烧后**容器 185.09s 但解码 100.5s**（AUDIO_GAP FAIL gap=84.58s）→ 重烧链条把音频烧坏了，且**长口播 qc 无 AUDIO_GAPS 项** → 报开发部/审查部
