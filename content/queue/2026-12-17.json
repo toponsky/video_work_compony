@@ -5,7 +5,7 @@
  "built_at": "2026-12-15T23:55:00+00:00",
  "built_by": "20:00 预备段 lead（session-2841a3d9）代夜班落盘（23:30 夜班 71f4d2a3 正盯 12-17 新闻 DH；值班 23:36 夜巡令④：12-17 队列 23:55 前建）— 只建队列：不出片、不渲染、不发布",
  "built_actual_at": "2026-12-15T23:53:37Z",
- "note": "12-17 队列（2026-12-15 23:55 建；夜班协调员 00:27–02:41 回填；5/5 ready）：slot1 `20261217-news-seniorcycle` ready（48.21s / 4dcedb8b047a / G5 新闻组 00:23:46 / gate 1 OK）／slot2 `20261212-insight-ricepot` ready（池内已签 12-12 16:17:19）／slot3 `20261216-c23-sausage-3shot` ready（12-15 15:28:14）／slot4 `20261216-c24-quilt-3shot` ready（12-15 17:13:34）／slot5 `20261217-longform-03` ready（186.58s / 6ea3c64e5218 / G5 产品部 02:38:58）。发次 `schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`；`empty_slots=[]`；备选 B1 wrapfilm / B2 c23 2镜 / B3 c24 2镜；CC《热菜别等凉》= 12-17 第 11 备货（不进五档）；B3 c27-3shot G4 FAIL 交 12-16 白天。",
+ "note": "12-17 队列（2026-12-15 23:55 建；夜班协调员 00:27–02:41 回填；5/5 ready）：slot1 `20261217-news-seniorcycle` ready（48.21s / 4dcedb8b047a / G5 新闻组 00:23:46 / gate 1 OK）／slot2 `20261212-insight-ricepot` ready（池内已签 12-12 16:17:19）／slot3 `20261216-c23-sausage-3shot` ready（12-15 15:28:14）／slot4 `20261216-c24-quilt-3shot` ready（12-15 17:13:34）／slot5 `20261217-longform-03` ready（186.58s / 6ea3c64e5218 / G5 产品部 02:38:58）。发次 `schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`；`empty_slots=[]`；备选 B1 wrapfilm / B2 c23 2镜 / B3 c24 2镜；CC《热菜别等凉》= 12-17 第 11 备货（不进五档）；B3 c27-3shot 已闭环（G4 07:04 / 搞笑组 G5 07:07:32 / sha 7267e19b41e3）→ 12-18 备货第 10；CC 第 11。",
  "schedule": {
   "08:30": [
    1,
@@ -193,14 +193,15 @@
   "precheck": "待建后跑 `python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-17.json`（预期 3 可发 / 2 待渲 / 0 坏）",
   "buffer_scan": "23:35:17 = 20 正选 + 1 备（approved 65）；12-17 排走 3 条（ricepot/c23-3shot/c24-3shot）→ 17 正选 + 1 备",
   "night_audit_0027": "夜班协调员 2026-12-16 00:27 实核：gate_align --queue = 4 OK / 1 FAIL（仅 slot5 pending 预期：MISSING_FINAL/QC_MISSING）；precheck = 4 可发 / 0 坏 / 1 待渲 PRECHECK_OK；slot1 已回填（gate/sha/duration/qcheck）；check_spec 新闻 PASS（9 镜 10 warn）。",
-  "night_audit_0241": "夜班协调员 02:41 实核：slot5 回填 ready（sha 6ea3c64e5218 / 186.58s / qcheck）；gate_align --queue = 5 OK / 0 FAIL；precheck = 5 可发 / 0 坏 PRECHECK_OK；lf03 G5 产品部 02:38:58 六项+sha；qc 02:39:03 > final 02:19:03；audio_gap 0.04；vo_qc −15.9/TP −1.9；spec 186.555 check_spec PASS。B3 G4 FAIL 2 条 → 未签留档，交 12-16 白天。"
+  "night_audit_0241": "夜班协调员 02:41 实核：slot5 回填 ready（sha 6ea3c64e5218 / 186.58s / qcheck）；gate_align --queue = 5 OK / 0 FAIL；precheck = 5 可发 / 0 坏 PRECHECK_OK；lf03 G5 产品部 02:38:58 六项+sha；qc 02:39:03 > final 02:19:03；audio_gap 0.04；vo_qc −15.9/TP −1.9；spec 186.555 check_spec PASS。B3 G4 FAIL 2 条 → 未签留档，交 12-16 白天。",
+  "b3_closed_0710": "夜班协调员 07:10 复核：B3 20261216-c27-dogtable-3shot G4 PASS（fails=[]；qc 07:07:33；motion 4.9；punch phrase [25.9,28.04] vs spec 25.83 差 +0.07；末句 28.04 ≤28.10；laugh 28.09；ASR 1.0/0.931/0.931；E4 ok；gate_align 1 OK/0 FAIL）；G5 搞笑组 07:07:32 六项+sha 7267e19b41e3；buffer_scan 07:09:37 = 19 正选+1 备（approved 69）。"
  },
  "open_risks": [
-  "B3 `20261216-c27-dogtable-3shot` G4 FAIL 2 条（motion 0.7 <1.0：s2/s3 action 复制 s1；punch 25.4 vs 成片 25.94 差 −0.54）→ 未签、留档 final-v1-g4fail.mp4（ee98a69e）；建议交 12-16 白天：改 s2/s3 action 重渲 + punch 25.94 重装 → strict_qc → G4 → 搞笑组 G5（12-18 备货，不占 12-17 五档）。",
+  "B3 `20261216-c27-dogtable-3shot` **已闭环（12-16 07:04 G4 PASS / 07:07:32 搞笑组 G5 / gate 1 OK；sha 7267e19b41e3 / 29.0s / motion 4.9 / punch [25.9,28.04] 差 +0.07）** → 12-18 备货第 10；旧 v1 FAIL（ee98a69e）留档；根因= `--no-upscale` 用 raw 丢超分+时间轴短（v3 修）+ `_find_phrase` 丢首字（f92b9aa 修）；12-18 备货 11 条（含 CC 第 11）。",
   "CC《热菜别等凉》：CFO 特批 D-20261215-09 已批 1 条；spec 23:50 + order 23:51 已落（0 新图）；静帧待 qwen_compose 合成（12-16 白天空档 3 张 ≈$0.13）；12-17 第 11 备货（不挤 12-17 队列）。",
   "sph ~24h 到期（07:00 失效）→ 07:00/08:00/08:15 preflight 协调员；失效按 12-15 口径出码。",
   "长口播 186.58s 超 company/23 G4「5–120s」口径（同 longform-02 185s）→ 12-16 例会定口径。",
-  "待渲可上卡 0（B3 FAIL 待重做；CC 静帧未合成；longform-04 冷备 12-16 12:00；downjacket 12-16 18:00）→ 12-16 白天补。",
+  "待渲可上卡 0（B3 已闭环、CC 已闭环；longform-04 冷备 12-16 12:00；downjacket 12-16 18:00）→ 12-16 白天补 0 新图候选。",
   "ep1 修复 8938412a 待 Owner/CFO 重传 + publish-notes（旧片 qk-PrFgFB9M 改 Private/删）。"
  ],
  "owner_decisions_needed": [

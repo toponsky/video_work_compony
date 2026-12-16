@@ -1,7 +1,7 @@
 # YouTube 上传记录 · 20261215-longform-01
 
 - 标题：AI 做短视频，一条到底花多少钱？我们 30 天的账本
-- URL（修复版）：https://youtu.be/Jy8-NDiuU1M
+- URL（修复版）：https://youtu.be/Jy8-NDIuU1M
 - 状态：Public / Published 2026-12-16 06:00 GMT
 - 文件：content/output/20261215-longform-01/final.mp4
 - sha256_12：8938412a

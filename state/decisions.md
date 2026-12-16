@@ -4503,13 +4503,13 @@ python3 scripts/publish_all.py --slot N
   - **纯追热点/无证据凑数** → 不特批，等窗口
   - 特批不设先例：周报必须写「本周 test_only = 4 条（含 CFO 特批 1）」；连续两周特批 → 下周不批
 
-## D-20261216-01 · 修复版 ep1 已重传 YouTube 并 Public（Jy8-NDiuU1M）；旧坏片留 Unlisted
+## D-20261216-01 · 修复版 ep1 已重传 YouTube 并 Public（Jy8-NDIuU1M）；旧坏片留 Unlisted
 - 时间：2026-12-16 06:00（脚本生成）
 - 类型：发布
 - 事实：
   - 修复版 `content/output/20261215-longform-01/final.mp4` sha **8938412a** / 513.0s
     - 我复核：容器 513.0s，解码音频 **512.98s（gap 0.02s）**；`audio_gap_check` OK；`vo_qc` PASS（-16.3 LUFS / TP -2.1）
-  - 新上传：**https://youtu.be/Jy8-NDiuU1M**，**Public / Published 2026-12-16**（Studio 列表核实）
+  - 新上传：**https://youtu.be/Jy8-NDIuU1M**，**Public / Published 2026-12-16**（Studio 列表核实）
   - 旧坏片 `qk-PrFgFB9M`：**保持 Unlisted**（未删）
   - 上传路径：ego Studio UI（sau 仍 invalid）；先传 Unlisted → 确认四闸（已在本地核过：audio_gap/vo_qc/G5 23:12:52 重签/gate_align 1 OK）→ 改 Public
 - 48h 判死线：**从 2026-12-16 06:00 起算 → 2026-12-18 06:00**；判据不变（AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停）
@@ -4519,9 +4519,17 @@ python3 scripts/publish_all.py --slot N
 - 时间：2026-12-16 06:12（脚本生成）
 - 类型：发布 / 待核
 - 事实：Studio 内容列表显示 `Public / Published Dec 16, 2026`；但 06:07–06:12 多次检测：
-  - `youtube.com/oembed?url=...Jy8-NDiuU1M` → Not Found
-  - `youtube.com/watch?v=Jy8-NDiuU1M` → `"status":"ERROR"`（Video unavailable）
+  - `youtube.com/oembed?url=...Jy8-NDIuU1M` → Not Found
+  - `youtube.com/watch?v=Jy8-NDIuU1M` → `"status":"ERROR"`（Video unavailable）
 - 判断：**多半是处理未完成**（8.5 分钟竖屏 1080×1920 编码较慢；上传 05:52、发布 05:56、检测 06:07–06:12）；**不能确认已可公开播放**
 - 动作：**继续每 10–15 分钟查一次**；若 06:40 仍 unavailable → 去 Studio 看 video 行是否有处理/审核提示；若 07:30 仍不可播 → 考虑改回 Unlisted 再排查（不让"不可播"状态挂着）
 - 另：旧坏片 qk-PrFgFB9M（Unlisted）oembed 正常（unlisted 可嵌）
 - 48h 判死线仍按 2026-12-18 06:00 记（以"可公开播放"为准；若延后需顺延）
+
+## D-20261216-03 · 更正 URL：正确 ID 是 `Jy8-NDIuU1M`（大写 I）——06:07–06:12 的「不可播」是我打错了小写 i
+- 时间：2026-12-16 08:05（脚本生成）
+- 事实：我 06:07–06:12 查的是 `Jy8-NDiuU1M`（小写 i）→ oembed Not Found / watch ERROR → 误判"处理未完成"
+  - 从 Studio 行内取真实 ID：**Jy8-NDIuU1M**；oembed 返回标题/作者，watch `status: OK` → **已可公开播放**
+- 更正：`D-20261216-01/-02` 的 URL 已改；`state/publish-notes/...`、`state/longform-verdict.md` 同步改
+- 48h 判死线：**2026-12-18 06:00**（不变）
+- 教训：**URL/ID 不许凭输入粘——要从 Studio 行内取真实 ID 再查**（手打 11 位 ID 一次大小写错，就把"已上线"误报成"不可播"）

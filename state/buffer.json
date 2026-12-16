@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-16T06:06:27",
- "approved_total": 68,
- "buffer_items": 18,
+ "scanned_at": "2026-12-16T07:51:31",
+ "approved_total": 69,
+ "buffer_items": 19,
  "backup_items": 1,
  "items": [
   {
@@ -89,6 +89,16 @@
    "duration": 16.29,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-15T03:13:51",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c27-dogtable-3shot",
+   "duration": 29.0,
+   "signed_by": "搞笑组",
+   "signed_at": "2026-12-16T07:07:32",
    "published": false,
    "final": [
     "final.mp4"

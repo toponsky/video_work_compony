@@ -53,7 +53,7 @@
 - 旧版 `ba709f2a` → `final-v1-audiogaps.mp4` + `qc-v1-ba709f2a.json` 留档；YouTube `qk-PrFgFB9M` 已 Unlisted 22:29 → **待 Owner/CFO 用 8938412a 重传**（48h 判死线从新上传时刻起算）。
 
 ## 2026-12-16 06:02 重传完成（CFO）
-- **修复版 8938412a 已重传 Public**：https://youtu.be/Jy8-NDiuU1M （Published 2026-12-16）
+- **修复版 8938412a 已重传 Public**：https://youtu.be/Jy8-NDIuU1M （Published 2026-12-16）
 - **旧坏片 qk-PrFgFB9M 保持 Unlisted**（留证据，未删）
 - **48h 判死线重新起算：2026-12-18 06:00**（判据 AVD：≥90s 继续 / 60–90 改 3 分钟 / <60 停；完播 <10% 仅辅助）
 - 上传前复核：容器 513.00 / 解码 512.98（gap 0.02）｜audio_gap OK｜vo_qc −16.3/TP −2.1｜G5 产品部 23:12:52｜gate_align 1 OK

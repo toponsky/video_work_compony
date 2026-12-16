@@ -389,5 +389,20 @@
   "open_gap": "longform-02 185.00s > company/23 G4 5–120s（专项 QC 非 strict_qc；无鸣总免审）"
  },
  "reviewed_by": "开发部 22:30 建队列班（session-cbbba25b）· 2026-12-15T23:00Z 复核补全",
- "built_checks_at": "2026-12-15T23:00:06+00:00"
+ "built_checks_at": "2026-12-15T23:00:06+00:00",
+ "slots_locked_at": "2026-12-16T07:58:51+00:00",
+ "slots_locked_by": "协调员 session-bc3e0bf7（12-16 08:00 值守；D-11 ③；发布班/值班知悉）",
+ "slots_locked": {
+  "08:30": [
+   "20261216-news-sppi",
+   "20261216-insight-sweater"
+  ],
+  "12:30": [
+   "20261213-c19-deposit"
+  ],
+  "18:00": [
+   "20261214-c29-onebite",
+   "20261216-longform-02"
+  ]
+ }
 }
