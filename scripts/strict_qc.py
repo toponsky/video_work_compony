@@ -111,6 +111,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WHISPER_CMD = [sys.executable, os.path.join(HERE, "whisper_remote_cli.py")]  # 2026-12-17：ASR 全走 5090（鸣总令）
 
 
+def _qc_content_sha12(q):
+    """qc.json 内容指纹（剔除 human_checked）——签核后若 qc 又被改（内容变）→ gate 可判 QC_SIGN_MODIFIED。"""
+    import hashlib as _h, json as _j
+    base = {k: v for k, v in (q or {}).items() if k != "human_checked"}
+    return _h.sha256(_j.dumps(base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+
+
 def _tmp(name):
     """2026-12-15 值班：strict_qc 用固定 /tmp 路径，并发会互相覆盖 → 按 pid 隔离。"""
     return f"/tmp/_qc{_PIDS}_{name}"
@@ -327,7 +334,9 @@ def main():
             print("SIGN_ONLY_MISSING " + ",".join(_miss)); sys.exit(4)
         q["human_checked"] = {"by": a.sign, "at": _st.strftime("%Y-%m-%dT%H:%M:%S"), "items": _need,
                               "sha256_12": hashlib.sha256(open(a.video, "rb").read()).hexdigest()[:12],
-                              "frames_sheet": a.frames}
+                              "frames_sheet": a.frames,
+                              "qc_sha12": _qc_content_sha12(q)}
+        q["human_checked"]["qc_sha12"] = _qc_content_sha12(q)  # 含自身前的指纹（写完后重算，排除 human）
         json.dump(q, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"SIGN_ONLY_OK {a.sign} @ {q['human_checked']['at']} sha={q['human_checked']['sha256_12']}")
         sys.exit(0)
@@ -556,7 +565,7 @@ def main():
             import hashlib as _hl
             _sha12 = _hl.sha256(open(a.video, "rb").read()).hexdigest()[:12] if os.path.exists(a.video) else ""
             info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS,
-                                     "sha256_12": _sha12}
+                                     "sha256_12": _sha12, "qc_sha12": _qc_content_sha12(info)}
     # 2026-12-12 修复：重跑机检会把 qc.json 整体覆盖 → 之前的人眼签核被抹掉（kettle 16:17 就这么丢的）
     # 规则：本次没 --sign 时，若成片没换过（final 不比旧 qc 新），保留原有 human_checked；换过则丢弃并告警
     if not a.sign:

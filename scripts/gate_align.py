@@ -108,6 +108,26 @@ def check_one(slug, item=None, day=None):
                         if os.path.exists(final) and _att + 2 < os.path.getmtime(final):
                             fails.append(f"QC_SIG_BEFORE_FINAL human.at={_at} 早于 final mtime"
                                          f"（{_t.strftime('%H:%M:%S', _t.localtime(os.path.getmtime(final)))}）")
+                        # 2026-12-16 22:16 审查部/CFO：**签后改 qc（内容/mtime）→ 签核作废**
+                        _qmt = os.path.getmtime(qc) if os.path.exists(qc) else 0
+                        _cs = str(hc.get("qc_sha12") or "")
+                        _legacy = not _cs
+                        if _att and _qmt > _att + 5:
+                            _msg = (f"QC_STALE_SIGN qc.json 被改于 {_t.strftime('%H:%M:%S', _t.localtime(_qmt))}"
+                                    f"（签核 {_at}）→ 签后改 qc = 签核作废（重签）")
+                            # 旧签（无 qc_sha12）无法判「内容」是否变 → 只 warn（不挡 12-17 发布）；有指纹的新签 → FAIL
+                            (warns if _legacy else fails).append(_msg if not _legacy else _msg + "［legacy 签，仅警告；请重签拿指纹］")
+                        if _cs:
+                            try:
+                                import hashlib as _h3, json as _j3
+                                _base = {k: v for k, v in d.items() if k != "human_checked"}
+                                _re = _h3.sha256(_j3.dumps(_base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+                                if _re != _cs:
+                                    fails.append(f"QC_SIGN_MODIFIED 签核后 qc 内容被改（现指纹 {_re} ≠ 签时 {_cs}）→ 签核作废（重签）")
+                            except Exception:
+                                pass
+                        else:
+                            warns.append("QC_SIGN_NO_FINGERPRINT 旧签无 qc_sha12 → 只能按 mtime 判（新签不再有此缺口）")
                     except Exception:
                         pass
                 except Exception:
