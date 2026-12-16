@@ -9,9 +9,11 @@
   3. --day --show → 只读、不写盘
   4. 边界：state 已有不同 expected → 不写盘、文件保持原样、打印 NOTE
   5. --derive 无 --write → DERIVE_DRY、不写盘
+  6. GPU_PLAN_STATE_DIR 隔离：默认 repo/state、设环境变量后写盘只落临时目录
+  7. --derive --write → 推导结果写盘（note 带 derive 标记）
 
 跑法：python3 scripts/tests/test_gpu_plan.py
-（纯本地：mock state_path/build，不联网、不碰真实 state/gpu-plan-*.json）
+（纯本地：mock state_path/build 或 GPU_PLAN_STATE_DIR 指向临时目录，不联网、不碰真实 state/gpu-plan-*.json）
 """
 import importlib.util
 import io
