@@ -1,0 +1,102 @@
+{
+ "day": "2026-12-19",
+ "date": "2026-12-19",
+ "platform": "sph",
+ "built_at": "2026-12-16T22:20:01Z",
+ "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
+ "built_actual_at": "2026-12-16T22:20:01Z",
+ "note": "12-19 骨架（22:20 值班 建；12-18 22:30 建队 完善）：s2 `20261219-insight-down` pending（12-17 夜班 渲 22:13 final；待 复测+送 审查部；12-19 08:15 前 签）；s4 `20261214-c28-sweater` ready（审查部 21:54:04；e2baf51c）；s1 新闻 空（12-17 白 定题；12-18 建队 填）/ s3 空（c26/B3 修后 候选）/ s5 空 → empty [1,3,5] 报备；B3 3shot 修 shot1 后 候选 / c26 shot3 修 后 候选 / pilot03 返工。",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "schedule_note": "12-19：08:30 若 s1 未成 → 只发 [2 羽绒服]；12:30 s3 空 → 空；18:00 只发 [4 c28-sweater]；空槽 [1,3,5] 报备（不硬凑）；12-18 22:30 建队 完善。",
+ "profile": "Profile 2",
+ "empty_slots": [
+  1,
+  3,
+  5
+ ],
+ "empty_slots_note": "[1,3,5]（s1 新闻 待 12-17 定题；s3 c26/B3 待定；s5 空）；s2 羽绒服 pending、s4 c28-sweater ready；12-18 22:30 建队 完善。",
+ "gate_state": {
+  "signed_ready_now": 1,
+  "signed_ready_now_note": "slot4 c28-sweater ready（审查部 21:54:04；e2baf51c）；slot2 insight-down pending（待 审查部 签）；slot1/s3/s5 空"
+ },
+ "owner_decisions_needed": [
+  "s1 新闻 题（12-17 定题）",
+  "s3 c26/B3 修后 候选（12-19 待定）",
+  "12-18 22:30 建队 补 s1/s3/s5"
+ ],
+ "open_risks": [
+  "s2 羽绒服 待 送审/签（12-19 08:15 前）",
+  "sph 300342（12-17 08:15 前 恢复；未恢复 → 12-17 降级；12-19 亦然 若 未 恢复）",
+  "B3/c26 重渲 1 镜 等 卡窗"
+ ],
+ "items": [
+  {
+   "slot": 2,
+   "slug": "20261219-insight-down",
+   "file": "content/output/20261219-insight-down/final.mp4",
+   "title": "羽绒服别干洗",
+   "short": "羽绒服别干洗",
+   "desc": "生活真相：羽绒服别干洗——只结块/塌/不蓬/不保暖（不涉健康）；证据 0s 两件同框；3 镜 5/5/5；0.5s 起口播；badge 全片常驻；12-19 08:30 slot2。",
+   "status": "pending",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "pending",
+   "type": "short",
+   "spec": "content/2026-12-19/20261219-insight-down.json",
+   "qc": "content/output/20261219-insight-down/qc.json",
+   "sources": [],
+   "event_date": null,
+   "note": "12-17 雪班/夜班 渲（21:49 起）；final 22:13（v1-lufs156）；待 复测+拼图+badge_check+ASR medium → 送 审查部 G5（12-19 08:15 前）→ ready；G0 21:25:17；图额度 $0.3111 线。",
+   "backup_note": "",
+   "sha256": "",
+   "duration": 15.0,
+   "qcheck": "pending：G4 复测 + 送 审查部（12-17 起 新片 G5=审查部）",
+   "sha": ""
+  },
+  {
+   "slot": 4,
+   "slug": "20261214-c28-sweater",
+   "file": "content/output/20261214-c28-sweater/final.mp4",
+   "title": "毛衣里掉出钱",
+   "short": "毛衣里掉出钱",
+   "desc": "生活真相：毛衣里掉出钱（2 镜 16.29s；12-19 备货；审查部 21:54:04 复签）",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-14/20261214-c28-sweater.json",
+   "qc": "content/output/20261214-c28-sweater/qc.json",
+   "sources": [],
+   "event_date": null,
+   "note": "审查部 21:54:04 二次复签（sha e2baf51c；条件注记 末句 15.40/定格 15.46 余 0.06 贴边）；12-17 起 新片 口径；12-19 s4。",
+   "backup_note": "",
+   "sha256": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb",
+   "duration": 16.29,
+   "qcheck": "四查（22:20 值班 建队）：fails=[]；human 审查部 21:54:04 六项+sha；gate_align 1 OK（legacy warn 不挡）；audio_gap OK；badge OK；审查部 终签",
+   "sha": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb"
+  }
+ ],
+ "fallback_pool": {
+  "note": "备选：B3 3shot（修 shot1 后）/ c26-3shot（修 shot3 后）/ pilot03（返工）/ pilot02（返工）/ lf04（送审 中）/ lf02（修口播）/ 池 19+1"
+ },
+ "blocked": [],
+ "sources": [
+  "state/12-18-12-19-queue-precheck.md",
+  "state/standups/2026-12-17-返工排期.md",
+  "content/queue/2026-12-18.json",
+  "state/night-watch.md 03:05–03:20"
+ ]
+}
