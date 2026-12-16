@@ -18,7 +18,7 @@
 | 优先级 | `P0 / P1 / P2` |
 | 期望完成 | `YYYY-MM-DD HH:MM`（执行会话按这个排） |
 | 引擎 | `tela` / `ComfyUI:h3_audio_drive` / `ComfyUI:SCAIL` / `ComfyUI:qwen_compose`（可多选，逐步骤写清） |
-| 交付给谁签核 | `<组名>`（**执行会话不签核**） |
+| 交付给谁签核 | **审查部**（2026-12-16 20:05 起 G5 终签人=审查部；出片人只做 G2–G4 自检；`session-9a82955c-c225-4f93-a412-37e699116332`） |
 
 ---
 
@@ -108,13 +108,13 @@
 1. `final.mp4`
 2. `qc.json` —— `strict_qc.py` 输出；**不要写 `human_checked`**
 3. `render-report.md` —— 用了什么参数、重渲几次、每镜 motion、总耗时
-4. 队列 `content/queue/<日期>.json` 对应条目 → `status=ready`，note 写「已渲染，待 `<组名>` 签核」
+4. 队列 `content/queue/<日期>.json` 对应条目 → `status=ready`，note 写「已渲染，待审查部 G5 签核」
 
 回执报三行：
 ```
 done: <slug> final.mp4 Xs / qc PASS|FAIL(原因) / 重渲 N 次 / 耗时 M 分钟
 open: <没做到的部分，或「无」>
-next: <交回哪个组签核>
+next: 送审查部（session-9a82955c-c225-4f93-a412-37e699116332）请求 G5
 ```
 
 ---
