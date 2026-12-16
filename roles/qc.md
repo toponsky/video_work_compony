@@ -67,3 +67,21 @@ ASR：medium 模型、从成片音轨（不许读源 wav）
 - 不自己改片、不自己重渲
 - 不凭感觉签：**每张签要能说出"看了哪几帧、听了哪几句、哪项过了哪项不过"**
 - 数据说不清就写「未核」
+
+---
+
+## G5 检查清单（审查部 2026-12-16 追加；每次签/重签/回看逐项打勾）
+> 依据：CFO 2026-12-17 02:30 新源 + 本班踩坑。缺项即不得签。
+
+1. **sha 冻结**：`final.mp4` sha256_12 = 队列/交付 sha；`qc.json` 新于 final；`qc_assembly.final.sha256` 一致（防「签 v1 换 v2」）。
+2. **audio_gap 必跑**：`python3 scripts/audio_gap_check.py <final>` → 必须 `AUDIO_GAP OK`（decoded ≥ container − 0.5s）；写入 `qc.json.audio_gap`（lf02 16:52 事故：容器 185.09 / 解码 100.52 / gap 84.58 → 标 bad）。
+3. **ASR 成片音轨 medium**：走 5090 远程（`http://192.168.178.104:8765`；strict_qc/vo_qc 输出应见 `[remoteASR]`；Mac 不再跑 whisper）；未走远程 → 报 CFO。human 不足只做粗筛。
+4. **G4 实跑/复核**：fails=[]、E4 镜内 0（wording：「镜内 0 命中（切点命中 N）」）、静音/峰值/LUFS/motion、punch/freeze（搞笑线）；长口播专项 QC：DH/图表 ASR + 数字逐项 + 音频连续 + subject_ratio + vo_qc；qc.json 必须有 audio_gap/motion（长口播）。
+5. **字幕后检查（新）**：`build/*.ass` 逐 event：≤2–3 行/屏、不拆词/数字+单位/ASCII/英文名/日期、无孤立标点/短行、按句拆 event（长段不得整段 1 条）、不压图表/页脚/不超框、**脚注 [N] 与内部字样不上屏**；图卡段「图面自足可无字幕 / 图面不全必有字幕，同片统一」。
+6. **图文对位**：每张口播 ↔ 当前图卡主题一致（RPPI 3 张错位教训）；长口播检查复述段/单卡时长。
+7. **事实/口径**：口播/字幕/图卡数字逐项 ↔ sources/台账；标题/首句断言（「最赚钱」「Top5」）必须有来源；坑库/取数日等内部数字用最新值（52→58、12-14）；口径冲突（延期/推迟/给更多时间）不得上屏。
+8. **G5 拼图全覆盖**：人眼证据必须覆盖 0–2s + 每镜 + punchline/定格 + 结尾 + 字幕重灾区；**>12s 不得只用 strict_qc 自动 4x3@1fps（只盖 0–11s）**；`--frames` 指向实际看过的图。
+9. **六项逐项**（same_person/background/props/joke/subs/badge）+ 人眼时间码；joke 对长口播按内容价值；badge 左下（新片；图卡左下被占按注记放行并写理由）；同人/同景/道具守恒（复用帧尾摆等 WARN 记注）。
+10. **人耳项如实标「未核」**：ASR 只替代「读对」，不替代「好听」；英文专名/情绪/BGM 听感标未核（除非人耳）。
+11. **签核记录**：`qc.json.human_checked.by=审查部` + 六项 + sha256_12 + frames_sheet + note + `gate_align: GATE_ALIGN SUMMARY N OK / 0 FAIL`（实跑照抄）；`content/output/<slug>/06-qc.md` 写清「看了哪几帧/听了哪几句/六项结论/注记」；旧签 `prev_*` 留档；`gate_align --slug` 重跑 1 OK。
+12. **打回**：`slug / 不过项 / 帧或 ASR 原句 / 回哪道闸` → 发 CFO + 值班 + 组，并写 06-qc.md；**不许记录一下继续发**。

@@ -4828,3 +4828,16 @@ python3 scripts/publish_all.py --slot N
   ```
 - 遗留：服务无自启/守护（PID 3808）；线程 24=CPU 拉满；IT 接管守护
 - 附带发现（IT）：`content/output/20261216-longform-02/final.mp4` 16:52 重烧后**容器 185.09s 但解码 100.5s**（AUDIO_GAP FAIL gap=84.58s）→ 重烧链条把音频烧坏了，且**长口播 qc 无 AUDIO_GAPS 项** → 报开发部/审查部
+
+## D-20261217-07 · RPPI 镜3 真跳切（E4 FAIL）；先重渲 dh-s3（一次），仍跳则按跳点拆两镜
+- 时间：2026-12-17 02:45（脚本生成）
+- 复核（审查部 18:34）：15.20→15.30 帧差 mean abs diff 50.78；15.20 画面=低头看稿/桌面有纸+反光；15.30=抬头正脸/纸消失/构图更近 → **镜3（11.33–17.71）H3 自插近景跳切（真跳切）**
+- 我重启后重跑 strict_qc（远程 ASR，73s）→ **FAIL E4 t=15.25 score=0.427**；qc.json 18:24 落盘 fails=[E4]；human_checked 空 → gate_align FAIL（QC_FAIL/UNSIGNED）
+- 裁定：
+  ```
+  1 先重渲 dh-s3（一次；强化 single continuous take / no cuts / no pose jump）
+  2 重渲仍跳 → 按真实跳点拆 2 镜（重排锚点；spec 拆镜）
+  3 与图卡重排 / sources（480,000/485,000）/ 角标左下 / 211.1 读音（人耳）一起：**20:30 前出**
+  → 审查部 21:00 前复签；20:30 未出 → 12-17 slot1 空 + empty_slots[1]
+  ```
+- 12-17 slot1 = RPPI 待定（不变）

@@ -27,3 +27,21 @@
 ## 遗留
 - 服务进程是手动起的（PID 3808 @12-16 18:16）→ **没做开机自启/守护**；崩了要重起（IT 接）
 - 线程 24 = CPU 拉满（鸣总要求）；如影响 ComfyUI 的 CPU 段，降到 16
+
+---
+
+## 守护 / 自启（IT 2026-12-16 18:20 接管）
+
+| 项 | 配置 |
+|---|---|
+| 自启任务 | 计划任务 **`ASR_Service`**：`MSFT_TaskBootTrigger`（开机触发），SYSTEM，最高权限，`RestartCount=3 / RestartInterval=PT1M / ExecutionTimeLimit=0` |
+| 启动命令 | `cmd /c D:\asr\asr_service.bat`（设 `PYTHONPATH=D:\asr\lib`、`ASR_MODEL=medium`、`ASR_CT=int8`、`ASR_THREADS=24`、`ASR_BEAM=5`；日志 `D:\asr\asr_service.log`） |
+| 看门狗 | 计划任务 **`ASR_Watchdog`**：每 5 分钟跑 `D:\asr\asr_watchdog.ps1`；`/health` 4s 超时；失败 → 杀 `asr_http.py` 进程 → `Start-ScheduledTask ASR_Service`；日志 `D:\asr\watchdog.log` |
+| 实测 | 18:21 手动 `Stop-Process` 杀 9376 → `health=000` → 跑 watchdog → **25s 内 `/health` 恢复**（新 PID 13164）；watchdog.log 记 `DOWN -> restart` |
+| Mac 侧探活 | `scripts/comfy_probe.py` 每 15 分钟（`schedule-abee7285`）同时探 ComfyUI 8188 + ASR 8765；失败 `alert.py urgent` 飞书（30 min 冷却）；日志 `state/asr-probe.log`、`state/comfy-probe.log` |
+| 手动重启 | `ssh liuyi@192.168.178.104 'schtasks /run /tn ASR_Service'`（或 PowerShell `Start-ScheduledTask -TaskName ASR_Service`） |
+| 线程降到 16 | 改 `D:\asr\asr_service.bat` 的 `ASR_THREADS=16` → `schtasks /end /tn ASR_Service` + `/run` |
+
+**线程 24**：CPU 采样 98%（24 核拉满），ASR 期间 GPU 显存 25,210 MiB 不变（ComfyUI 自己 100%）→ 未见 ComfyUI 被影响；若后续观察到 ComfyUI CPU 段变慢，按上表降到 16。
+
+**清理**：`D:\asr` 现只留 `lib/ models/ asr_http.py asr_cli.py asr_service.bat asr_service.log asr_watchdog.ps1 watchdog.log run_asr*.py`；`jobs/`、`lf02/lf03 wav+json` 已删。

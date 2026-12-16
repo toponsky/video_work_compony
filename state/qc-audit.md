@@ -98,3 +98,15 @@
   8. 12-18 建队（22:30）：B3 `7267e19b`、CC `3b53be62` 若 12-18 发 → 送审我重签（按发布日口径）。
   9. 新闸落地：`subs_lint`、`QC_SIGNER_NOT_QC`、口播乱语机检、拼图全覆盖、图文对位、事实断言闸（报开发部排期；`company/23` 增补由鸣总/CFO 定）。
   10. 全库 ASR 回扫 + 7 项目字幕模板回扫 + 抽检随机化（12-17 起常规线 20–30%）。
+
+---
+
+## 2026-12-16 18:20 补记（设备时间）：lf02 16:52 重烧事故 + 队列 slot2 字段错 + 新检查清单
+
+- **lf02 `final.mp4` 现为 16:52 重烧版 sha `19262ca7`（25,628,027B，185.09s）—— AUDIO_GAP FAIL：容器 185.09s / 解码 100.52s / gap 84.58s**（CFO 复核 + 审查部 18:21 实跑一致）。`build/assemble.log` 显示 AAC 解码错：`Number of scalefactor bands in group (51) exceeds limit (49)` / `Error submitting packet to decoder: Invalid data found` → 疑似重烧时用了坏 AAC 源（`audio_mix.m4a`/AAC 直通），非 WAV 源（WAV 源：`build/audio_clean.wav` 184.991s / `bed.wav` 185.0s / `raw.mp4` 185.008s 均完整）。**修字幕那条路先停，等开发部查根因；重建须从 WAV 源重编音频 + 重跑 audio_gap + ASR。**
+- **好版 `b894fdbc`（我 16:45 回看的那版，28,484,500B）被 16:52 重烧覆盖，`content/`、`state/`、`/tmp` 未见留档**（现存 v1-lufs1699 02495d2a / v2-badaudio 40806cf0 均非好版）→ 需从 build 源重建或找备份。**教训：重出前先把上一版好 final 改名留档（`final-<sha12>.mp4`），再覆盖。**
+- **`content/queue/2026-12-17.json` slot2 字段错（审查部 18:22 发现，需值班修）**：slug 已改 `20261213-insight-wrapfilm`，但 `file` 仍指 `content/output/20261212-insight-ricepot/final.mp4`、`title` 仍是《电饭煲内胆别用钢丝球》、`sha256` 仍 `cc84e6cbdaba`（ricepot）、`qc` 仍 ricepot/qc.json、`duration` 16.25。应改：`file=content/output/20261213-insight-wrapfilm/final.mp4`、`sha256=2a33d7365522（重烧后新 sha）`、`title/short/desc=保鲜膜别直接盖热菜`、`qc=content/output/20261213-insight-wrapfilm/qc.json`、`duration=15.42`。**否则 precheck/发布闸会按 ricepot 的 qc 验 wrapfilm 的 slug，或发错片。**
+- **ASR 新源（CFO 02:30）**：5090 远程 medium/int8/24 线程；strict_qc/vo_qc/whisperq 已切；Mac 不再本地跑 whisper。本班 16:22–17:48 的 ASR 为 Mac whisper-ctranslate2 medium（同档，18 段 avg 0.958），下一班起以 `[remoteASR]` 为准；未见该行 → 报 CFO。
+- **图卡段字幕口径（CFO 02:07 定）**：图面自足 → 可无编辑字幕；图面被裁/不完整 → 必须有字幕；同片须统一（不一致=FAIL）；RPPI 22.6–39.8s 按自足无字幕放行；已产不追溯。
+- **G5 检查清单**已写入 `roles/qc.md` 末节（12 项，含 audio_gap 必跑、ASR 远程、字幕/图文/事实/拼图全覆盖、人耳未核、签核记录、打回格式）。
+- **c23/c24 追加 audio_gap**：实跑 OK（container 29.0 / decoded 28.99 / gap 0.01s）；已写入 `qc.json.audio_gap` 与 06-qc。
