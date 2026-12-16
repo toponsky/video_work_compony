@@ -527,6 +527,54 @@
    "status": "success",
    "error": "",
    "at": "2026-12-15T19:07:57"
+  },
+  "20261216-news-sppi|2026-12-16|channels": {
+   "slug": "20261216-news-sppi",
+   "day": "2026-12-16",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:33:03"
+  },
+  "20261216-news-sppi|2026-12-16|douyin": {
+   "slug": "20261216-news-sppi",
+   "day": "2026-12-16",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:33:42"
+  },
+  "20261216-news-sppi|2026-12-16|xhs": {
+   "slug": "20261216-news-sppi",
+   "day": "2026-12-16",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:34:04"
+  },
+  "20261216-insight-sweater|2026-12-16|channels": {
+   "slug": "20261216-insight-sweater",
+   "day": "2026-12-16",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:35:28"
+  },
+  "20261216-insight-sweater|2026-12-16|douyin": {
+   "slug": "20261216-insight-sweater",
+   "day": "2026-12-16",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:36:00"
+  },
+  "20261216-insight-sweater|2026-12-16|xhs": {
+   "slug": "20261216-insight-sweater",
+   "day": "2026-12-16",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T08:36:24"
   }
  }
 }

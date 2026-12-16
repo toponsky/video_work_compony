@@ -81,7 +81,7 @@
    "title": "会计费一年涨 13.8%、快递涨 13%：爱尔兰服务业价格 Q3 同比涨 1%",
    "short": "会计费一年涨13.8%",
    "desc": "爱尔兰中央统计局 12 月 15 日公布三季度服务业生产者价格指数：整体同比涨 1%、环比涨 1.8%；会计服务一年涨 13.8%、邮政快递涨 13%、管理咨询涨 11.3%。这是企业服务报价（SPPI），不是 CPI，也不等于你的账单。本视频由 AI 生成。#爱尔兰 #经济数据 #会计 #快递 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "新闻",
    "gate": "ready",
@@ -92,7 +92,8 @@
    "event_date": "2026-12-15",
    "duration": 51.375,
    "qcheck": "四查全过：qc 17:58:43 > final 17:53:13；fails=[]；human_checked 新闻组 17:58:43 六项 + sha256_12=6d059ebd；qca=6d059ebd；gate_align 1 OK/0 FAIL；vo_qc −16.0/TP −4.5；WER 4.76%；锚 9/9；subject_ratio min 17.12%。",
-   "note": "SPPI 新闻（CSO Q3 2026；事件 12-15 11:00 → 12-16 08:30 = 21.5h ≤24h）；G5 17:42:31 对 v1 无效 → 17:58:43 对 v2 重签（sha 6d059ebd）；short 11 字符；sources 顶层 F1–F16。"
+   "note": "SPPI 新闻（CSO Q3 2026；事件 12-15 11:00 → 12-16 08:30 = 21.5h ≤24h）；G5 17:42:31 对 v1 无效 → 17:58:43 对 v2 重签（sha 6d059ebd）；short 11 字符；sources 顶层 F1–F16。",
+   "published_at": "2026-12-16T08:33:03+00:00"
   },
   {
    "slot": 2,
@@ -101,7 +102,7 @@
    "title": "毛衣别挂着晾",
    "short": "毛衣别挂着晾",
    "desc": "两件同款毛衣同框：一件挂着晾，肩部鼓包、下摆被拉长；一件平铺阴干，形状还在。毛衣别挂着晾。本视频由 AI 生成。#生活小妙招 #毛衣 #收纳 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -119,7 +120,8 @@
     "status": "ready",
     "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:25 / fails=[] / human_checked 生活真相组 2026-12-13T19:58:11 六项齐 / qc 新于 final(12-13 19:45:20)；15.42s / 1080×1920 / motion 3.2 / peak −2.3dB / −15.02 LUFS / sha256_12=2a33d7365522 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.11s；未发布。",
     "note": "草案/产品部：毛衣 G4/G5 不过 → 顶 12-16 08:30 slot2（池内已签、0 生产 0 新图）；顶上后仍须过发布闸。"
-   }
+   },
+   "published_at": "2026-12-16T08:35:27+00:00"
   },
   {
    "slot": 3,

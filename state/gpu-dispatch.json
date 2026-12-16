@@ -1,9 +1,6 @@
 {
- "at": "2026-12-15T17:52:36",
+ "at": "2026-12-16T09:21:49",
  "avg": 0.0,
- "candidates": [
-  "20261216-c25-orange-3shot",
-  "20261216-longform-02"
- ],
+ "candidates": [],
  "note": "heartbeat 自动派单：白天窗空转 ≥20 分钟"
 }

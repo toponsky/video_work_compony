@@ -1,0 +1,122 @@
+{
+ "旧 VoxCPM voice-design（现产线）": {
+  "n_chunks": 7,
+  "dur": 17.54,
+  "f0_med_range": 47.8,
+  "f0_med_std": 15.9,
+  "f0_within_std_mean": 30.4,
+  "f0_medians": [
+   182.0,
+   202.0,
+   180.0,
+   160.0,
+   176.0,
+   200.0,
+   208.0
+  ],
+  "timbre_sim_mean": 0.831,
+  "timbre_sim_min": 0.62,
+  "lufs": "-16.14",
+  "tp": "-1.59",
+  "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/sample-fast-vo.wav"
+ },
+ "online Seed Audio（doc 女声）": {
+  "n_chunks": 10,
+  "dur": 20.88,
+  "f0_med_range": 80.6,
+  "f0_med_std": 25.6,
+  "f0_within_std_mean": 38.8,
+  "f0_medians": [
+   225.0,
+   208.0,
+   210.0,
+   258.0,
+   205.0,
+   258.0,
+   213.0,
+   215.0,
+   264.0,
+   184.0
+  ],
+  "timbre_sim_mean": 0.849,
+  "timbre_sim_min": 0.46,
+  "lufs": "-19.23",
+  "tp": "-2.60",
+  "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/audio/online/seed-doc-f.wav"
+ },
+ "online Seed Audio（chat 女声）": {
+  "n_chunks": 12,
+  "dur": 23.32,
+  "f0_med_range": 65.8,
+  "f0_med_std": 18.3,
+  "f0_within_std_mean": 36.8,
+  "f0_medians": [
+   235.0,
+   222.0,
+   225.0,
+   173.0,
+   202.0,
+   202.0,
+   219.0,
+   200.0,
+   194.0,
+   219.0,
+   198.0,
+   239.0
+  ],
+  "timbre_sim_mean": 0.807,
+  "timbre_sim_min": 0.209,
+  "lufs": "-13.84",
+  "tp": "-0.46",
+  "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/audio/online/seed-chat-f.wav"
+ },
+ "VoxCPM clone（ref=doc online）": {
+  "n_chunks": 11,
+  "dur": 17.76,
+  "f0_med_range": 98.0,
+  "f0_med_std": 28.2,
+  "f0_within_std_mean": 51.1,
+  "f0_medians": [
+   302.0,
+   262.0,
+   302.0,
+   299.0,
+   267.0,
+   235.0,
+   269.0,
+   254.0,
+   254.0,
+   333.0,
+   250.0
+  ],
+  "timbre_sim_mean": 0.764,
+  "timbre_sim_min": 0.194,
+  "lufs": "-17.89",
+  "tp": "-0.13",
+  "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/audio/clone-doc-raw.wav"
+ },
+ "VoxCPM clone（ref=chat online）": {
+  "n_chunks": 10,
+  "dur": 21.76,
+  "f0_med_range": 101.7,
+  "f0_med_std": 36.0,
+  "f0_within_std_mean": 44.0,
+  "f0_medians": [
+   286.0,
+   344.0,
+   340.0,
+   288.0,
+   267.0,
+   333.0,
+   258.0,
+   258.0,
+   320.0,
+   242.0
+  ],
+  "timbre_sim_mean": 0.591,
+  "timbre_sim_min": -0.18,
+  "lufs": "-13.48",
+  "tp": "-0.10",
+  "file": "/Users/yimingliu/视频翻拍公司/research/rd/youtube-longform-01/audio/clone-chat-raw.wav"
+ }
+}
