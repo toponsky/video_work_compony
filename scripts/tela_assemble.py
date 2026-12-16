@@ -230,6 +230,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         t += d
     ass = os.path.join(a.clips, "_subs.ass")
     open(ass, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
+    if getattr(a, "subs", False) and not os.path.exists(ass):
+        # 2026-12-17 07:12 CFO：显式 --subs 但字幕文件缺失 → 清晰报错，不许静默不烧/烧空
+        print("SUBS_MISSING 要烧字幕（--subs）但找不到 _subs.ass（请先重生成字幕）", flush=True)
+        raise SystemExit(4)
 
     hook = (spec.get("hook") or "").replace(":", "\\:").replace("'", "")
     # 2026-12-17 默认不烧字幕；要烧必须显式 --subs（B3 v2 就是"靠记得 --no-subs"漏了 → 打回）
