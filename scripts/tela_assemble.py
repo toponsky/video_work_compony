@@ -104,7 +104,9 @@ def main():
     ap.add_argument("--bgm-gain", default="-20dB", help="BGM 基础音量（相对口播），默认 -20dB")
     ap.add_argument("--sfx", action="append", default=[], help="音效：秒:文件[:增益]，可重复")
     ap.add_argument("--no-badge", action="store_true")
-    ap.add_argument("--no-subs", action="store_true", help="不烧字幕（Owner 2026-12-07：这条片不要字幕）")
+    ap.add_argument("--no-subs", action="store_true", help="不烧字幕（旧开关；2026-12-17 起默认就不烧）")
+    ap.add_argument("--subs", action="store_true",
+                    help="**要烧字幕必须显式加**（2026-12-16 23:03 CFO：B3 v2 重装漏 --no-subs 把遗留 _subs.ass 烧进去 → 默认不烧）")
     ap.add_argument("--no-hook", action="store_true", help="不烧开场钩子字幕")
     ap.add_argument("--no-upscale", action="store_true",
                     help="跳过 RealESRGAN 超分（草稿/预览用；正式出片必须超分）")
@@ -230,7 +232,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(ass, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
 
     hook = (spec.get("hook") or "").replace(":", "\\:").replace("'", "")
-    if a.no_subs:
+    # 2026-12-17 默认不烧字幕；要烧必须显式 --subs（B3 v2 就是"靠记得 --no-subs"漏了 → 打回）
+    if a.no_subs or not getattr(a, "subs", False):
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
         vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,ass={ass}"
