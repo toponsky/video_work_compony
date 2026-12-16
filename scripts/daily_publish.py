@@ -272,6 +272,22 @@ def _qc_gate(item):
     if os.path.exists(video) and os.path.getmtime(qc) < os.path.getmtime(video):
         print(f"QC_STALE {slug}：qc.json 比成片旧（成片换过要重新审）")
         sys.exit(8)
+    # 2026-12-16 22:40 CFO：**绑定按 sha 强判**（换片必重签）——pilot01 final ec7e656e→01493ea4 而 qc 未跟
+    try:
+        import hashlib as _h
+        _fsha = _h.sha256(open(video, "rb").read()).hexdigest()[:12] if os.path.exists(video) else ""
+        _asm = ((info.get("qc_assembly") or {}).get("final") or {})
+        _asha = str(_asm.get("sha") or _asm.get("sha256") or "")[:12]
+        if not _asha:
+            print(f"QC_STALE_SHA {slug}：qc 缺 qc_assembly.final.sha（无法验证 qc 与当前 final 绑定）")
+            sys.exit(8)
+        if _fsha and _asha != _fsha:
+            print(f"QC_STALE_SHA {slug}：qc_assembly.final.sha={_asha} ≠ final sha={_fsha}（签/QC 的不是这条 → 重签）")
+            sys.exit(8)
+    except SystemExit:
+        raise
+    except Exception:
+        pass
     print(f"QC_OK {slug} 签核 {info['human_checked'].get('by')} @ {info['human_checked'].get('at')}")
 
 

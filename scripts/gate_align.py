@@ -99,8 +99,13 @@ def check_one(slug, item=None, day=None):
                         fails.append("QC_SIG_UNBOUND human_checked 无 sha256_12（签核未绑定成片；签的是哪版说不清）")
                     elif _sha and _h12 != _sha:
                         fails.append(f"QC_SIG_STALE human_checked.sha256_12={_h12} ≠ final sha={_sha}（签的是旧版）")
-                    if _q12 and _sha and _q12 != _sha:
-                        fails.append(f"QC_ASM_STALE qc_assembly.sha={_q12} ≠ final sha={_sha}")
+                    # 2026-12-16 22:40 CFO 令：**qc 与 final 的绑定按 sha 强判**（不是 mtime）
+                    # pilot01 曾 final 17:40 换成 01493ea4，qc 仍记 ec7e656e → 失配至今（审查部据此打错一条）
+                    if not _q12:
+                        fails.append("QC_STALE_SHA qc 缺 qc_assembly.final.sha → qc 与 final 的绑定无法验证（必须回填）")
+                    elif _sha and _q12 != _sha:
+                        fails.append(f"QC_STALE_SHA qc_assembly.final.sha={_q12} ≠ 当前 final sha={_sha}"
+                                     f"（签/QC 的不是这条 → 换片必重签）")
                     _at = str(hc.get("at") or "")
                     try:
                         import datetime as _dt, time as _t
