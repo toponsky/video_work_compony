@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-16T19:53:43",
+ "scanned_at": "2026-12-16T20:39:56",
  "approved_total": 71,
  "buffer_items": 20,
  "backup_items": 1,
@@ -27,8 +27,8 @@
   {
    "slug": "20261217-insight-cc-hotpot",
    "duration": 15.54,
-   "signed_by": "生活真相组",
-   "signed_at": "2026-12-16T03:24:17",
+   "signed_by": "审查部",
+   "signed_at": "2026-12-16T20:32:18",
    "published": false,
    "final": [
     "final.mp4"
@@ -187,8 +187,8 @@
   {
    "slug": "20261216-c25-orange-3shot",
    "duration": 29.0,
-   "signed_by": "搞笑组",
-   "signed_at": "2026-12-15T20:13:07",
+   "signed_by": "审查部",
+   "signed_at": "2026-12-16T20:32:18",
    "published": false,
    "final": [
     "final.mp4"

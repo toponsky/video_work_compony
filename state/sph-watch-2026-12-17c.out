@@ -13,3 +13,38 @@
 2026-12-16T20:01:22 #42 看守中 url=login
 2026-12-16T20:02:50 #46 preflight rc=1 ERROR 自检接口返回 300342 url=login
 2026-12-16T20:03:31 #48 看守中 url=login
+2026-12-16T20:05:33 #54 看守中 url=login
+2026-12-16T20:06:00 #55 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:07:42 #60 看守中 url=login
+2026-12-16T20:09:10 #64 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:09:51 #66 看守中 url=login
+2026-12-16T20:11:54 #72 看守中 url=login
+2026-12-16T20:12:20 #73 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:14:02 #78 看守中 url=login
+2026-12-16T20:15:30 #82 preflight rc=1 ego's nodejs process exited with code 1. url=login
+2026-12-16T20:16:11 #84 看守中 url=login
+2026-12-16T20:18:14 #90 看守中 url=login
+2026-12-16T20:18:40 #91 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:20:23 #96 看守中 url=login
+2026-12-16T20:21:51 #100 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:22:32 #102 看守中 url=login
+2026-12-16T20:24:35 #108 看守中 url=login
+2026-12-16T20:25:02 #109 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:26:45 #114 看守中 url=login
+2026-12-16T20:28:14 #118 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:28:55 #120 看守中 url=login
+2026-12-16T20:30:58 #126 看守中 url=login
+2026-12-16T20:31:25 #127 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:33:07 #132 看守中 url=login
+2026-12-16T20:34:35 #136 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:35:16 #138 看守中 url=login
+2026-12-16T20:37:19 #144 看守中 url=login
+2026-12-16T20:37:46 #145 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:39:28 #150 看守中 url=login
+2026-12-16T20:40:56 #154 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:41:37 #156 看守中 url=login
+2026-12-16T20:43:39 #162 看守中 url=login
+2026-12-16T20:44:05 #163 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:45:48 #168 看守中 url=login
+2026-12-16T20:47:15 #172 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-16T20:47:56 #174 看守中 url=login
