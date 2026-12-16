@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""发布后 12h 播放快照（CFO D-20261216-04：上线 12h 视频号播放 <100 → 停该片/形态/方向）。
+
+背景：现有采集 05:00/05:10/21:50 → 拿不到「上线后 12h」那个点；本脚本在 20:35 / 00:35 / 06:10 跑，
+把「已到 12h」的条目快照进 state/views-12h.jsonl（每 slug 一次，不重复写）。
+
+用法：python3 scripts/views_12h_snapshot.py [--dry] [--min-hours 11.5]
+数据源：state/publish-ledger.json（首次发布时刻）+ http://192.168.178.132:8080/api/company（views）
+"""
+import argparse
+import datetime
+import json
+import os
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEDGER = os.path.join(ROOT, "state", "publish-ledger.json")
+OUT = os.path.join(ROOT, "state", "views-12h.jsonl")
+API = "http://192.168.178.132:8080/api/company"
+
+
+def parse(ts):
+    ts = str(ts or "").replace("Z", "")
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f"):
+        try:
+            return datetime.datetime.fromisoformat(ts.split("+")[0])
+        except Exception:
+            continue
+    return None
+
+
+def first_publish():
+    d = json.load(open(LEDGER, encoding="utf-8")).get("items") or {}
+    out = {}
+    for _k, v in d.items():
+        ts = parse(v.get("at"))
+        if not ts:
+            continue
+        s = v.get("slug")
+        if not s:
+            continue
+        if s not in out or ts < out[s]:
+            out[s] = ts
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--min-hours", type=float, default=11.5, dest="min_hours")
+    ap.add_argument("--max-hours", type=float, default=14.0, dest="max_hours",
+                    help="只抓 11.5–14h 窗口内的（真 12h 快照；更老的已不可回溯，记未核）")
+    a = ap.parse_args()
+    fp = first_publish()
+    try:
+        comp = json.load(urllib.request.urlopen(API, timeout=20)).get("items") or []
+    except Exception as e:
+        print("COMPANY_API_FAIL", e)
+        comp = []
+    seen = set()
+    if os.path.exists(OUT):
+        for line in open(OUT, encoding="utf-8"):
+            try:
+                seen.add(json.loads(line)["slug"])
+            except Exception:
+                pass
+    now = datetime.datetime.now()
+    rows = []
+    for it in comp:
+        s = it.get("slug")
+        if not s or s in seen or s not in fp:
+            continue
+        hrs = (now - fp[s]).total_seconds() / 3600.0
+        if hrs < a.min_hours or hrs > a.max_hours:
+            continue
+        rows.append((s, it.get("title"), round(hrs, 1), it.get("views"), fp[s].isoformat(timespec="seconds")))
+    rows.sort(key=lambda x: x[2])
+    for r in rows:
+        print("SNAP", r)
+        if not a.dry:
+            with open(OUT, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"slug": r[0], "title": r[1], "hours": r[2], "views": r[3],
+                                    "first_publish": r[4], "snapshot_at": now.isoformat(timespec="seconds")},
+                                   ensure_ascii=False) + "\n")
+    if not rows:
+        print("NO_NEW_12H_SNAPSHOT")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
