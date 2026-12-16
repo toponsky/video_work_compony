@@ -52,7 +52,17 @@ def daily_burn():
             if i.get("category") in ("power", "network"): continue
             by.setdefault(i.get("day"), 0.0)
             by[i["day"]] += float(i.get("amount_cny") or 0)
-        vals = [v for v in by.values() if v < 50]
+        # 一次性判定：单日 ≥50 且前后日历日都不 ≥50 才算一次性（连续 2 天大额 = 新常态，进日耗）
+        big = {d for d, v in by.items() if v >= 50}
+        oneoff = set()
+        for d in big:
+            dt = datetime.date.fromisoformat(d)
+            prev = (dt - datetime.timedelta(days=1)).isoformat()
+            nxt = (dt + datetime.timedelta(days=1)).isoformat()
+            if prev in big or nxt in big:
+                continue
+            oneoff.add(d)
+        vals = [v for d, v in by.items() if d not in oneoff]
         return round(sum(vals) / len(vals), 2) if vals else None
     except Exception:
         return None
