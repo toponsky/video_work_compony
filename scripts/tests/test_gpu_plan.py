@@ -102,6 +102,63 @@ class GpuPlanDryRunTest(unittest.TestCase):
         self.assertIn("DERIVE_DRY", out)
         self.assertFalse(os.path.exists(self.plan_path))
 
+    def test_env_var_isolates_state_path(self):
+        """GPU_PLAN_STATE_DIR：默认 repo/state；设后裸跑不写、--write 只落临时目录。"""
+        import json
+        env_key = "GPU_PLAN_STATE_DIR"
+        saved = os.environ.pop(env_key, None)
+        tmp_abs = os.path.abspath(self.tmp)
+        try:
+            self.assertEqual(gp.state_dir(), os.path.join(ROOT, "state"))
+            os.environ[env_key] = self.tmp
+            self.assertEqual(gp.state_dir(), tmp_abs)
+            self.assertEqual(gp.state_path("2099-01-01"),
+                             os.path.join(tmp_abs, "gpu-plan-2099-01-01.json"))
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                gp.main(["--day", "2099-01-01"])
+            self.assertIn("DRY_RUN", buf.getvalue())
+            self.assertFalse(os.path.exists(self.plan_path))
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                gp.main(["--day", "2099-01-01", "--write"])
+            self.assertIn("写入", buf.getvalue())
+            self.assertTrue(os.path.exists(self.plan_path))
+            with open(self.plan_path, encoding="utf-8") as f:
+                d = json.load(f)
+            self.assertEqual(d["day"], "2099-01-01")
+            self.assertEqual(len(d["expected_pct_by_hour"]), 24)
+        finally:
+            os.environ.pop(env_key, None)
+            if saved is not None:
+                os.environ[env_key] = saved
+
+    def test_derive_with_write_writes(self):
+        """--derive + --write：确实写盘，note 带 derive 标记。"""
+        import json
+
+        class _FakeHB:
+            @staticmethod
+            def _pick_backlog():
+                return []
+
+        with mock.patch.object(gp, "state_path", return_value=self.plan_path), \
+                mock.patch.object(gp, "build", return_value=list(PLAN)), \
+                mock.patch("importlib.util.spec_from_file_location",
+                           return_value=mock.Mock(loader=mock.Mock(
+                               exec_module=lambda m: setattr(m, "_pick_backlog", _FakeHB._pick_backlog))) ), \
+                mock.patch("importlib.util.module_from_spec", return_value=_FakeHB()):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                gp.main(["--day", "2099-01-01", "--derive", "--write"])
+            out = buf.getvalue()
+        self.assertIn("写入", out)
+        self.assertTrue(os.path.exists(self.plan_path))
+        with open(self.plan_path, encoding="utf-8") as f:
+            d = json.load(f)
+        self.assertIn("derive", d["note"])
+        self.assertEqual(d["day"], "2099-01-01")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
