@@ -4758,3 +4758,17 @@ python3 scripts/publish_all.py --slot N
 - GPU：**选 A（16:30–17:00 插 RPPI，5 镜 DH ~25–30min）**；pilot02 顺延 17:25、lf04 超分 17:25–17:45、lf04 G4 ~18:15；pilot03 DH 18:00–19:50 → 03 出片 ~20:00（比 19:15 晚 45min，可接受）
 - 约束：RPPI 若 18:00 前审查部签不出来 → 12-17 slot1 用 Senior Cycle（回转），不空
 - 12-17 五条（发布日 ≥12-17）全部要审查部重签（D-20261216-16 已定）
+
+## D-20261217-02 · ASR 搬 5090 主机走 CPU（不用 GPU）；先测一条比速度与 WER
+- 时间：2026-12-17 00:48（脚本生成）
+- 类型：工具 / 质检
+- 鸣总 2026-12-16 23:40 定：**IT 在 5090 主机（192.168.178.104，Windows，68GB RAM）装 ASR，走 CPU，不挤占 GPU、不排队**
+- 背景：whisper medium 现在 Mac mini（x86_64）CPU 跑，3 分钟片 4–5 分钟；GPU 显存峰值 32,151/32,607MB（98%）→ GPU 跑 ASR 会 OOM → 走 CPU
+- 任务（已发 IT）：
+  ```
+  1 104 上装 faster-whisper / whisper.cpp（CPU）；模型 medium（与 Mac 同款）
+  2 实测 20261216-longform-02/final.mp4（3min）：耗时 / 线程 / GPU 占用 0 / CPU 占用
+  3 与 Mac 基线比速度 + **WER 是否一致**
+  4 落 state/asr-5090-cpu.md；不动 ComfyUI、线程别拉满
+  ```
+- 待回：耗时 / WER / 是否影响 ComfyUI / 文件路径
