@@ -57,7 +57,10 @@
    "card": "cards/s0-title.png",
    "start": 0.0,
    "end": 7.0,
-   "frames": 168
+   "frames": 168,
+   "audio": "vo/hook.wav",
+   "hook_text1": "做一条十五秒的视频，AI 要多久？",
+   "hook_text2": "五个工具，只有一个能天天用。"
   },
   {
    "n": "dh01",
