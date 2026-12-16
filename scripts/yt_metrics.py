@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """YouTube 指标抓取（2026-12-16 CFO 定 B：ego 只读 Studio；不点任何按钮）。
 
-背景：YouTube OAuth refresh token 12-09 起失效（HTTP 400）→ YouTube 数据 7 天没入库（incident 2026-12-16-youtube-collect-dead）；
-      ep1 48h AVD、D-20261216-11 的「12h 播放<100 / 48h AVD<60s」判死线都需要 YouTube 口径数据。
+背景：YouTube OAuth refresh token 12-09 起失效（HTTP 400）→ YouTube 数据 7 天没入库（见
+      state/incidents/2026-12-16-youtube-collect-dead.md）；ep1 的 48h AVD、D-20261216-11 的
+      「12h 播放<100 / 48h AVD<60s」判死线都需要 YouTube 口径数据。
 
 用法：python3 scripts/yt_metrics.py [--dry]
-产出：state/youtube-metrics.json  {"captured_at": "...", "url": "...", "rows":[...], "raw_text": "...", "note": "..."}
-     抓不到（未登录/超时/页面结构变化）→ {"captured_at", "error": "...", "note": "未核（不许猜）"}
-**只读**：只 goto + evaluate(innerText)，不点击、不上传、不修改。
+产出：state/youtube-metrics.json
+      {"captured_at": "...", "url": "...", "rows":[{duration,title,visibility,date,state,views,comments}], "note": ...}
+      抓不到 → {"captured_at", "error", "note": "未核（不许猜）"}
+**只读**：goto Studio「Channel content」页 → 读 ytcp-video-row 的文本；不点击、不上传、不修改。
+AVD/平均观看% 目前需 Studio「Analytics → Content」逐条看（页面为重渲染表格，未解析）→ 该字段标「未核」。
 """
 import argparse
 import datetime
@@ -21,24 +24,38 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "state", "youtube-metrics.json")
 
 JS = r'''
-const PROFILE_NAME = "视频翻拍公司";
-const wanted = (await profiles()).find((x) => x.name === PROFILE_NAME);
-const wantId = wanted ? wanted.id : "Profile 2";
 const spaces = await listTaskSpaces();
-const pick = spaces.find((s) => s.profileId === wantId && /youtube|yt/i.test(s.name || ""))
-  || spaces.find((s) => s.profileId === wantId);
-const task = pick ? await taskSpace(pick.id) : await taskSpace("youtube-studio", { profileId: wantId });
+const pick = spaces.find((s) => /youtube|yt/i.test(s.name || "")) || spaces[0];
+const task = pick ? await taskSpace(pick.id) : null;
 const p = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
 await p.goto("https://studio.youtube.com/").catch(() => {});
-await p.waitForTimeout(11000);
-let url = "";
-try { url = await p.evaluate(() => location.href); } catch (e) { url = ""; }
-let txt = "";
-try { txt = await p.evaluate(() => (document.body ? document.body.innerText : "")); } catch (e) { txt = ""; }
+await p.waitForTimeout(6000);
+await p.goto("https://studio.youtube.com/channel/UCSZVSRqRCDL1VPnAU42Bi5w/videos/upload").catch(() => {});
+await p.waitForTimeout(14000);
+const url = await p.evaluate(() => location.href).catch(() => "");
+const rows = await p.evaluate(() => {
+  const vis = new Set(["Public", "Unlisted", "Private"]);
+  const out = [];
+  document.querySelectorAll("ytcp-video-row").forEach((el) => {
+    const lines = ((el.innerText || "")).split("\n").map((s) => s.trim()).filter(Boolean);
+    if (!lines.length) return;
+    const dur = /^\d+:\d+$/.test(lines[0]) ? lines[0] : "";
+    const title = lines[1] || "";
+    let vi = lines.findIndex((l) => vis.has(l));
+    const rec = {duration: dur, title: title};
+    if (vi >= 0) {
+      rec.visibility = lines[vi];
+      rec.date = lines[vi + 1] || "";
+      rec.state = lines[vi + 2] || "";
+      rec.views = lines[vi + 3] || "";
+      rec.comments = lines[vi + 4] || "";
+    }
+    out.push(rec);
+  });
+  return out;
+});
 console.log("YT_URL:" + url);
-console.log("YT_TEXT_START");
-console.log((txt || "").slice(0, 30000));
-console.log("YT_TEXT_END");
+console.log("YT_ROWS:" + JSON.stringify(rows));
 '''
 
 
@@ -47,48 +64,36 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     now = datetime.datetime.now().isoformat(timespec="seconds")
-    rec = {"captured_at": now, "source": "ego_studio_readonly", "rows": []}
+    rec = {"captured_at": now, "source": "ego_studio_readonly", "rows": [], "avd": "未核（需 Studio Analytics → Content 逐条看）"}
+    out = ""
     try:
-        r = subprocess.run(["ego-browser", "nodejs"], input=JS, capture_output=True, text=True, timeout=180)
+        r = subprocess.run(["ego-browser", "nodejs"], input=JS, capture_output=True, text=True, timeout=200)
         out = (r.stdout or "") + "\n" + (r.stderr or "")
     except Exception as e:
         rec["error"] = f"ego 调用失败：{str(e)[:120]}"
-        out = ""
     m = re.search(r"YT_URL:(\S*)", out)
     if m:
         rec["url"] = m.group(1)
-    mt = re.search(r"YT_TEXT_START\n(.*?)\nYT_TEXT_END", out, re.S)
-    txt = mt.group(1) if mt else ""
-    rec["raw_text_len"] = len(txt)
-    if not txt.strip():
-        rec.setdefault("error", "Studio 页面没有可取文本（未登录 / 超时 / 选择器失效）")
-        rec["note"] = "未核（不猜）：需要 ego 会话已登 YouTube Studio"
+    mr = re.search(r"YT_ROWS:(.*)", out)
+    rows = []
+    if mr:
+        try:
+            rows = json.loads(mr.group(1).strip())
+        except Exception:
+            rows = []
+    if rows:
+        rec["rows"] = rows
+        rec["note"] = "ego Studio 只读（Channel content 表）；views = Studio 该行 Views 列；AVD 未核"
     else:
-        # 只做**可判定的最少解析**：找「点击率 / CTR」「平均观看时长」「平均观看百分比」等行，取紧随其后的值
-        # （Studio 结构会变 → 解析不到就留 raw_text，标 need_parse；核心是 captured_at + 原文可回溯）
-        lines = [l.strip() for l in txt.splitlines() if l.strip()]
-        rec["raw_text"] = "\n".join(lines[:400])
-        picked = {}
-        keys = ["观看次数", "views", "平均观看时长", "平均观看百分比", "点击率", "曝光次数", "impressions",
-                "average view duration", "Average view duration", "Average percentage viewed", "CTR"]
-        for i, l in enumerate(lines):
-            for k in keys:
-                if l == k or l.startswith(k):
-                    for nxt in lines[i + 1:i + 4]:
-                        if nxt and not any(x in nxt for x in ["观看", "平均", "点击", "曝光", "views"]):
-                            picked.setdefault(k, nxt)
-                            break
-        rec["fields"] = picked
-        if not picked:
-            rec["note"] = "抓到页面文本但未解析出指标（Studio 结构改动？）→ 未核；raw_text 可人工核"
-        else:
-            rec["note"] = "ego Studio 只读抓取（值来自页面文本；AVD=平均观看时长）"
+        rec.setdefault("error", "没抓到 ytcp-video-row（未登录 / 超时 / Studio 结构变化）")
+        rec["note"] = "未核（不猜）"
     if a.dry:
-        print(json.dumps({k: rec[k] for k in ("captured_at", "url", "raw_text_len", "error", "fields", "note") if k in rec},
-                         ensure_ascii=False))
+        print(json.dumps({"captured_at": rec["captured_at"], "url": rec.get("url"),
+                          "n_rows": len(rows), "sample": rows[:2], "error": rec.get("error")},
+                         ensure_ascii=False)[:900])
     else:
         json.dump(rec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(f"WROTE {OUT}｜captured_at={now}｜text_len={rec.get('raw_text_len', 0)}｜error={rec.get('error', '-')}")
+        print(f"WROTE {OUT}｜captured_at={now}｜rows={len(rows)}｜error={rec.get('error', '-')}")
     return 0
 
 

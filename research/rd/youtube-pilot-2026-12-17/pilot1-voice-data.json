@@ -1,0 +1,42 @@
+{
+ "VoxCPM voice-design（旧）": {
+  "dur": 17.54,
+  "f0_med": 179.8,
+  "f0_std": 35.4,
+  "f0_range": 79.29999999999998,
+  "sim_mean": 0.831,
+  "sim_min": 0.62
+ },
+ "VoxCPM clone A修（Seed doc 参考）": {
+  "dur": 17.76,
+  "f0_med": 262.3,
+  "f0_std": 64.6,
+  "f0_range": 175.60000000000002,
+  "sim_mean": 0.781,
+  "sim_min": 0.113
+ },
+ "VoxCPM clone B（Seed chat 参考）": {
+  "dur": 21.76,
+  "f0_med": 296.3,
+  "f0_std": 74.4,
+  "f0_range": 207.8,
+  "sim_mean": 0.64,
+  "sim_min": -0.098
+ },
+ "IndexTTS-2.5（Seed f1 参考）": {
+  "dur": 17.81,
+  "f0_med": 266.7,
+  "f0_std": 71.5,
+  "f0_range": 194.3,
+  "sim_mean": 0.943,
+  "sim_min": 0.797
+ },
+ "Seed Audio online 直出（doc）": {
+  "dur": 20.88,
+  "f0_med": 228.6,
+  "f0_std": 77.3,
+  "f0_range": 211.7,
+  "sim_mean": 0.849,
+  "sim_min": 0.46
+ }
+}
