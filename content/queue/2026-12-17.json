@@ -31,7 +31,7 @@
    "slot": 1,
    "slug": "20261217-news-rppi",
    "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
-   "short": "房价一年涨4.4% 中位40.3万欧",
+   "short": "爱尔兰房价涨4.4% 中位40万",
    "desc": "CSO 10 月住宅物业价格指数：全国同比 +4.4%（前值 4.7%）；都柏林 +3.3%、都柏林外 +5.3%；中位 €403,000（都柏林 €500,000；DLR €684,411 最高 / Longford €205,000 最低）；10 月成交 4,788 笔 / €2.23bn（+5.2% yoy）；Border +8.1%、SE +8.0% 最强；指数 211.1（比 2007 峰值 +29.0%）。本视频由 AI 生成。#爱尔兰 #房价 #CSO #RPPI #AI生成",
    "status": "pending",
    "platform": "sph",
@@ -39,11 +39,13 @@
    "gate": "pending",
    "spec": "content/2026-12-17/20261217-news-rppi.json",
    "qc": "content/output/20261217-news-rppi/qc.json",
-   "sha256": "",
+   "sha256": "3c5b7fcab541",
    "duration": null,
    "qcheck": "pending：RPPI 打回 → 20:30 修复版 + 新 qc → 审查部 21:00 前复签 → 回填 ready/sha/short；20:30 未出 → 空 + empty_slots[1]。",
    "pending_reason": "【18:00 审查部打回】图文错位 3 处（c1-growth→s5 / c2-median→s6 / c3-region→s7 各差一拍；帧 23.5/26.0/30.0/36.5 已证）+ qc 未出。CFO 给 20:30 修复窗口（重排图卡/改装配 不重渲 + c2/c3/211.1 对齐 + 补 sources 480k/485k + 角标左下/注记 + 重跑 strict_qc）→ 审查部 21:00 前复签；**20:30 未出 → slot1 空 + empty_slots[1]（不回退 seniorcycle；RPPI 超 24h 作废）**。",
-   "note": "⚠ 12-16 16:25 值班 按 CFO 最终裁（换 + A）：12-17 slot1 = RPPI（新闻组；CSO 11:00 上线；21.5h≤24h）；原 slot1 Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯）→ 12-18 slot1（62.2h≤72h 政策例外）；**12-17 起 新片 G5 终签=审查部（D-20261216-16）→ RPPI 走 审查部 G5（不自签）**；short 暂拟「房价中位数40万3」待 新闻组 交付 确认；title 按 spec 更新。｜spec 16:16 已落；title/short 按 spec（short「房价一年涨4.4% 中位40.3万欧」）；shots 9。\n【2026-12-16 17:45 主管按 CFO 01:42 P0】RPPI 审查部 18:00 前结论：**签了 → 留；未签 → 空 + empty_slots[1]**（**不回退 seniorcycle**，它也被打回）。strict_qc 被 load 拖慢（ETA 17:55±）；不中止、不用 --no-asr。"
+   "note": "⚠ 12-16 16:25 值班 按 CFO 最终裁（换 + A）：12-17 slot1 = RPPI（新闻组；CSO 11:00 上线；21.5h≤24h）；原 slot1 Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯）→ 12-18 slot1（62.2h≤72h 政策例外）；**12-17 起 新片 G5 终签=审查部（D-20261216-16）→ RPPI 走 审查部 G5（不自签）**；short 暂拟「房价中位数40万3」待 新闻组 交付 确认；title 按 spec 更新。｜spec 16:16 已落；title/short 按 spec（short「房价一年涨4.4% 中位40.3万欧」）；shots 9。\n【2026-12-16 17:45 主管按 CFO 01:42 P0】RPPI 审查部 18:00 前结论：**签了 → 留；未签 → 空 + empty_slots[1]**（**不回退 seniorcycle**，它也被打回）。strict_qc 被 load 拖慢（ETA 17:55±）；不中止、不用 --no-asr。\n【2026-12-16 19:02 主管】RPPI v2 已交（19:00，早于 20:30 死线）：final **3c5b7fcab541** / 50.333s / 17,287,687B；qc 18:52 PASS（fails=[]，E4 hits=[]，ASR 8/8 sim=1.0，−16.05）；**human 留空 → 等审查部 21:00 复签**；short 改 **「爱尔兰房价涨4.4% 中位40万」**（16 字符）；8 项打回全修（图卡重排 s5/s6/s7、dh-s3 重渲 seed 20261291、角标左下、sources、图卡无字幕按 CFO 18:40 口径）→ 审查部签后我复跑 gate/precheck。",
+   "sha": "3c5b7fcab541",
+   "file": "content/output/20261217-news-rppi/final.mp4"
   },
   {
    "slot": 2,
