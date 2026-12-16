@@ -228,13 +228,18 @@ def _find_phrase(words, target, end_ref=None):
     2026-12-15：**优先「结束贴近末句结尾」的匹配**（c20 出现两次时取末句那次），
     在候选中取相似度最高；避免"取最晚"把后缀词拉进来造成误判（c21 曾 0.62 误选）。"""
     import difflib
-    tg = _cn2num(_norm_cn(target))
+    def _norm_pron(t):
+        # 2026-12-16 B3 v3：**他/她/它 同音归一**（ASR 常把「她说」写成「他说」→ 丢首字、窗口扩到
+        # 0.857 > 全窗 0.818 → 取到「说」起 26.14 vs 真实开口 25.82 → punch 误判 −0.37）
+        return (t or "").replace("她", "他").replace("它", "他").replace("祂", "他")
+
+    tg = _cn2num(_norm_cn(_norm_pron(target)))
     if not tg or not words:
         return None
     hits = []
     for i in range(len(words)):
         for j in range(i, min(i + max(3, len(tg)), len(words)) + 1):
-            txt = _cn2num(_norm_cn("".join(w[2] for w in words[i:j])))
+            txt = _cn2num(_norm_cn(_norm_pron("".join(w[2] for w in words[i:j]))))
             if not txt:
                 continue
             r = difflib.SequenceMatcher(None, tg, txt).ratio()
@@ -251,7 +256,7 @@ def _find_phrase(words, target, end_ref=None):
     best = (0.0, 0.0, 0.0)
     for i in range(len(words)):
         for j in range(i, min(i + max(3, len(tg)), len(words)) + 1):
-            txt = _cn2num(_norm_cn("".join(w[2] for w in words[i:j])))
+            txt = _cn2num(_norm_cn(_norm_pron("".join(w[2] for w in words[i:j]))))
             r = difflib.SequenceMatcher(None, tg, txt).ratio() if txt else 0
             if r > best[2]:
                 best = (words[i][0], words[j - 1][1], r)
