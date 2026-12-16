@@ -2,7 +2,7 @@
   "type": "news",
   "slug": "20261217-news-rppi",
   "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
-  "short": "房价一年涨4.4% 中位40.3万欧",
+  "short": "爱尔兰房价涨4.4% 中位40万",
   "version": "v1",
   "content_class": "news",
   "duration_target": 50.335,
@@ -184,9 +184,9 @@
     }
   ],
   "charts": [
-    "c1-growth",
-    "c2-median",
-    "c3-region"
+    "c1-deal",
+    "c2-region",
+    "c3-index"
   ],
   "sources_md": "content/output/20261217-news-rppi/sources.md",
   "publish": {
@@ -213,5 +213,21 @@
     "total": 50.335,
     "note": "v2：按 VoxCPM 实测 speech 收紧槽位（hook 136f/5.667、s2 136f/5.667、s3 153f/6.375、s4 119f/4.958、m2 136f/5.667；c1/c2/c3 各 136f/5.667）→ 总 50.335s；s2/s4/m2 尾静音由连续床垫（−26dB）垫底"
   },
-  "vo_note": "VoxCPM2 speech：hook 4.62、s2 4.01、s3 6.02、s4 3.54、p1 5.42、p2 5.06、p3 5.39、m2 3.80（无 atempo）"
+  "vo_note": "VoxCPM2 speech：hook 4.62、s2 4.01、s3 6.02、s4 3.54、p1 5.42、p2 5.06、p3 5.39、m2 3.80（无 atempo）",
+  "chart_note": "图卡段（s5/s6/s7，22.7–39.7s）图面自足、无字幕（CFO 2026-12-16 18:40 口径）；每卡数字与口播逐镜对齐：s5=成交（4,788 笔/22.3 亿）、s6=房屋区域涨幅（边境 8.1/东南 8.0）、s7=指数（211.1/比 2007 峰 +29.0%）",
+  "caliber": "；v2：图卡与口播逐镜对齐（s5 成交 / s6 房屋区域涨幅 / s7 指数）；区域柱=房屋价格（不含公寓），住宅/公寓口径在图注分行；AI 生成落左下 footer；中位价不再上屏（改成交卡），sources 已补 3,541/1,247、+5.2%、+2.3%、21.8 亿",
+  "fix_log": [
+    {
+      "v": "v1→v2",
+      "why": "审查部 18:00 打回（图文错位 3 处；E4 镜内硬切 t=15.25 score=0.427；short 18 字>16；AI 角标右下）",
+      "what": [
+        "图卡重排：c1-deal→s5、c2-region→s6、c3-index→s7（与口播逐镜对齐）",
+        "dh-s3 重渲（prompt dh-lock-strong：锁机位/禁 cut·close-up·pose jump；seed 20261291）",
+        "short → 爱尔兰房价涨4.4% 中位40万（16 字符）",
+        "AI 生成移左下 footer（与来源同行）",
+        "sources 补 3,541/1,247、+5.2%、+2.3%、€2.18bn、房屋/公寓分口径"
+      ],
+      "evidence": "待补：E4 hits=[]、新 qc、帧证 23.5/26/30/36.5s 与口播对齐"
+    }
+  ]
 }
