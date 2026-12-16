@@ -5909,3 +5909,21 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 #### 2026-12-17 03:35（设备时间） · **羽绒服 E4 根因/修法 收（生活真相组 22:32）：v1 E4 三处 硬切 根因 = H3 镜内 跳切（镜1「两件挂着→举到身前」+「袋子甩到镜头前」→ 2.375/3.875；镜3「翻衣/抬头」→ 10.625；非 装配；镜2 仅 warn 0.337/0.304 <0.35 不动）；镜3 small ASR 截「…送干。」（medium 完整；锚 提前 0.3/1.7）**；**修法 批：只 重渲 镜1+镜3（t01/t03 v2：动作 收成 单一 连续 小动作 + 显式 NO cuts/NO jump cuts/NO scene change/NO camera change/NO reframing；镜2 复用；静帧/G0 不变；锚 0.3/1.7）；已 发 执行会话（只重渲 1、3 + 重装 + strict_qc；留档 final-v1-e4fail/qc-v1-e4fail/clips/_v1）；卡窗 12-17 白天/夜班 空档（2 镜 ≈8–10min；不抢 08:00–08:40 发 次 窗口）；回执 必须 E4 hits 0 + sha/LUFS/ASR；仍 hit → 再 简化 重渲（先报）**；**排期：12-19 s2 pending（已写）；修成 → audit-frames-16/ASR medium/badge_check/gate_align → 送 审查部（12-19 08:15 前）→ 复签 → 回填 s2 ready；修不成 → s2 空 + empty[1,2,3,5] + 报备**（值班经理）
 - 12-18 4/5（s1 SC/s2 CC/s3 c27-2镜/s4 c25 + s5 空+[5]）；12-19 骨架（s2 pending/s4 c28 ready/empty [1,3,5]）；B3 shot1 修 → 12-18 08:00 前 送审（复签 到 顶 s3）；c26 shot3 修 → 12-19 候选；pilot03 返工。
 - 我 12-17 01:05 起 值班：08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；22:40 值班 复核 12-18（我 22:20 落盘）；sph 300342（协调员 owner；看守 16622）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
+
+### 2026-12-16 22:58 · 12-18 queue 建队落盘：4 ready（SC 9a6d58d1b471 / CC 3b53be62 / c27-2镜 7d9fdde4 / c25 8a635a28e65e）+ slot5 empty[5]（v15 pending）；precheck 4/0；gate 4 OK/0 FAIL；12-19：c28 ready / down **E4 FAIL 3 处**（t=2.375/3.875/10.625）→ 重渲 s1/s3；B3 修复版（final 22:22 / qc 22:25 fails=[] / motion 4.2）→ 送审查部（08:00 前签 → 12-18 slot3 换 B3）
+
+- 12-18 队列（22:25 建队 落盘，reviewed_by 值班经理；我 22:36 核）：slot1 seniorcycle 9a6d58d1b471 / slot2 CC 3b53be62 / slot3 c27 2镜 7d9fdde495a9 / slot4 c25-orange 8a635a28e65e / slot5 empty[5]；schedule 08:30[1,2]/12:30[3]/18:00[4,5]；precheck 4 可发/0 坏；gate 4 OK/0 FAIL。v15 若 08:15 前签 → 补 slot5。
+- 12-19（22:20 草稿）：slot2 `20261219-insight-down` pending（**E4 FAIL：t=2.375 score 0.434 / 3.875 0.386 / 10.625 0.67**；final-v1-e4fail 留档）→ 重渲 s1+s3（锁镜/换 seed）→ 12-17 白天；12-19 08:15 未齐 → slot2 空 + empty [1,2,3,5] + 报备；slot4 c28-sweater e2baf51cfcba ready；empty [1,3,5]。
+- **B3 修复版**：shot1 重渲 t01 22:16 → final 22:22（25,688,270B）→ qc 22:25 fails=[] / motion 4.2 / human None → 送审查部（08:00 前签 → 12-18 slot3 换 B3，c27 2镜保底；修好 → 12-19 slot3 候选）。
+- 审查部 22:48：9 条重签补 `qc_sha12`（22:16:02–05；gate 9/9 OK；12-17 queue 4 OK/0 FAIL/0 warn）；**签后勿改 qc**（新闸 QC_SIGN_MODIFIED/QC_STALE_SIGN 判签核作废；注记写 06-qc.md）。
+- 19:36/19:52 闭环（IM ccbb7f95）：根因=**ffmpeg 9.1 死锁（PATH 首位）+ 未按 19:32 排表并行起 pilot03**；空窗 19:29:34–19:54:57 = 25m23s；**ffmpeg 8.1 硬约束（显式 /usr/local/bin/ffmpeg + 超时≤120s）**；例会 4 条（ffmpeg 8.1 / 装配期自动起下条 DH / 告警轮 owner+时限 / pending 重投带原发时刻）。
+- pilot02 打回更正：0–7s 其实有口播 0.59s；返工 2–3h（WER 4.5→4.0/7.6% 口径、561/锚/币种/实录/页脚/复述/spec）；pilot03 返工（s0 口播+标题口径）。
+- 12-17 08:30 发 [RPPI+wrapfilm]（值班/发布班）；协调员 06:58 起核。
+
+### 2026-12-16 22:39 · 19:36/19:52 由 ccbb7f95 收口（audit 1936；精确空窗 25m23s，ffmpeg 9.1 死锁）；12-19 down E4 返工 22:34:59 起；B3 qc 22:25 fails=[]；22:29 心跳 31% 不响
+
+- **19:36/19:52 收口（ccbb7f95）**：audit `2026-12-16-1936-gpu-idle-closure.md`；**精确空窗 19:29:34–19:54:57 = 25m23s**（原记 ≈24min 更新）；根因=`cards_render.py` 19:42:59 起 ffmpeg 9.1 死锁阻塞 10min → 19:54:05 kill → 19:54:56 起 pilot03（非等料/drv）；19:52 邮件=19:36 重投；19:52:57 0%→20:08:58→20:24:44→20:24:54 OK。我 §11/§12 已标「已收口（audit 1936）」/25m23s。
+- **12-19 down E4 返工 v2 22:34:59 起**（值班裁：只重渲镜1/镜3，镜2 复用；tela 43107/43109；22:30 桶 25%）→ 重装+strict_qc → 送审查部（12-19 08:15 前）；修成→s2 ready；修不成→s2 空+empty[1,2,3,5]+报备。**超 expected；[22]=0 保持**。
+- **B3**：final 22:22（25,688,270B）；**qc 22:25 fails=[]（motion 4.2，human None）** → 待审查部 G5/送审（12-18 08:00 前若签顶 s3；否则 c27 2镜保底；→ 12-19 候选）。
+- 队列 22:20 后未变：12-18 4 OK/precheck 4/empty[5]；12-19 1 OK/1 FAIL(down)/empty[1,3,5]。**22:29:04 心跳**：GPU idle、近30分 31%、`expected[22]=0 → 不告警`；22:12 后无 GPU 告警；未写豁免。
+- 留痕：audit 0906 §12、gpu-window §10、gpu-plan note、alerts 22:38、本条；next：22:42/22:57 心跳；down v2 修成/送审；值班 22:40 复核；23:30 夜班。
