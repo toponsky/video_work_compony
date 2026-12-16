@@ -89,8 +89,17 @@ def main():
                 f.write(json.dumps({"slug": r[0], "title": r[1], "hours": r[2], "views": r[3],
                                     "first_publish": r[4], "snapshot_at": now.isoformat(timespec="seconds")},
                                    ensure_ascii=False) + "\n")
+    # 2026-12-16 CFO：**NO_NEW 也要留一行**（别静默 —— 让人知道"这轮没新片"，不是脚本坏了）
+    _log = os.path.join(ROOT, "state", "views-12h.log")
+    try:
+        with open(_log, "a", encoding="utf-8") as f:
+            f.write(f"{now.isoformat(timespec='seconds')}\t"
+                    f"snapped={len(rows)}\twindow={a.min_hours}-{a.max_hours}h\t"
+                    f"slugs={','.join(r[0] for r in rows) if rows else 'NO_NEW'}\n")
+    except Exception:
+        pass
     if not rows:
-        print("NO_NEW_12H_SNAPSHOT")
+        print("NO_NEW_12H_SNAPSHOT（已在 state/views-12h.log 记一行）")
     return 0
 
 
