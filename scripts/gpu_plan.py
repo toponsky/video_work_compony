@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--day", required=True)
     ap.add_argument("--longform", type=int, default=1)
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--write", action="store_true", help="配合 --derive：确实写盘（默认只打印，避免覆盖手工对齐的排程）")
     ap.add_argument("--derive", action="store_true",
                     help="2026-12-16：按「ready 待渲 + in-flight」推导（ready=0 时把未到的小时标 0，note 写原因）")
     a = ap.parse_args()
@@ -84,7 +85,10 @@ def main():
     out = {"day": a.day, "longform_n": a.longform, "expected_pct_by_hour": plan,
            "note": note}
     p = os.path.join(ROOT, "state", f"gpu-plan-{a.day}.json")
-    json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if a.derive and not a.write:
+        print("DERIVE_DRY（未写盘；确认后加 --write）")
+    else:
+        json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     avg = sum(plan) / 24
     print(f"GPU_PLAN {a.day}: 写入 {p}｜全天预期 {avg:.1f}%（目标 80%）｜长口播 {a.longform} 条")
     if a.show:
