@@ -57,6 +57,8 @@ def main():
         if best is None:
             for pid, title, views, likes, shares, comments, pub, vid, comp_r, avg, recs, fols in db:
                 if pid not in plats: continue
+                # 2026-12-16：视频号口径优先（有 sph 就不许被 dy/xhs 的同名行抢走 video_id/views）
+                if "channels" in plats and pid != "channels": continue
                 if vid in used: continue
                 try:
                     t1 = datetime.datetime.fromisoformat(str(pub).replace("Z", "+00:00"))

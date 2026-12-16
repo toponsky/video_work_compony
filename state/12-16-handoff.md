@@ -32,3 +32,27 @@
 - **仍需 CFO/鸣总**：longform-02 185.00s 超 company/23 G4「5–120s」（长口播专项 QC 非 strict_qc；无鸣总免审）→ 书面确认口径或改 ≤120s；发布闸四查已过（18:00 发 slot5 与否由 CFO 定）。
 - **待渲 backlog 可上卡 <3**（D-42）：22:02/22:18 backlog-low 已响；B3 c27-3shot 22:58 就绪、23:02 起渲（1 条）；产品/开发仍需补 0 新图候选。
 - 详 `state/audit/2026-12-15-queue-2026-12-16-audit.md`。
+
+## 02:52 夜班收尾（12-15 23:30 夜班 → 12-16 早班；协调员 session-71f4d2a3）
+
+### 12-17 队列：**5/5 ready**（`content/queue/2026-12-17.json`；值班经理 02:42 已复核）
+| slot | slug | 时长 | sha256_12 | G5 | 发次 |
+|---|---|---|---|---|---|
+| 1 | 20261217-news-seniorcycle | 48.21s | 4dcedb8b047a | 新闻组 00:23:46 | 08:30 |
+| 2 | 20261212-insight-ricepot | 16.25s | cc84e6cbdaba | 生活真相组 12-12 16:17:19 | 08:30 |
+| 3 | 20261216-c23-sausage-3shot | 29.0s | 26d24580063f | 搞笑组 12-15 15:28:14 | 12:30 |
+| 4 | 20261216-c24-quilt-3shot | 29.0s | 7232abc6cde6 | 搞笑组 12-15 17:13:34 | 18:00 |
+| 5 | 20261217-longform-03 | 186.58s | 6ea3c64e5218 | 产品部 02:38:58（重建版） | 18:00 |
+
+- `gate_align --queue` = **5 OK / 0 FAIL**；`precheck` = **5 可发 / 0 坏 PRECHECK_OK**；`empty_slots=[]`；schedule `08:30:[1,2] / 12:30:[3] / 18:00:[4,5]`。备选 B1 wrapfilm / B2 c23 2镜 / B3 c24 2镜（+c25-orange）。
+- 12-16 队列 5/5 ready **未动**；`gate_align --queue` 5 OK/0 FAIL。08:00 preflight、08:30 发 [1,2]、12:30 [3]、18:00 [4,5] 照旧。
+- 池：`buffer_scan` 02:39:55 = **17 正选 + 1 备**（approved 67；12-17 排走 3 条后）≥ 目标 12。
+
+### 12-16 早班待办（夜班交）
+1. **07:00 / 08:00 / 08:15 preflight_sph**（sph ~24h 到期 ~07:00；失效立刻飞书鸣总 + 降级口径）；08:30 发 [1,2]。
+2. **B3 `20261216-c27-dogtable-3shot` G4 FAIL 2 条**（motion 0.7：s2/s3 action 复制 s1；punch 25.4 vs 成片 25.94 差 −0.54）→ 值班裁「不追」→ **12-16 白天重做**：改 s2/s3 action（逐镜不同，参考 c27 2 镜 motion 1.4）+ punch 25.94 重装 → strict_qc → G4 → 搞笑组 G5 → 12-18 备货第 10 条；旧版留档 `final-v1-g4fail.mp4`（ee98a69e）/`qc-v1-g4fail.json`。
+3. **CC《热菜别等凉》**（12-17 第 11 备货）：spec `content/2026-12-17/20261217-insight-cc-hotpot.json` 23:50 + order `state/render-orders/2026-12-15-生活真相组-20261217-insight-cc-hotpot.md` 23:51 已落（0 新图；CFO 特批 D-20261215-09 已批）；静帧 qwen_compose 待合成（12-16 白天空档，3 张 ≈$0.13）→ 起渲。
+4. **待渲可上卡 0** → 产品/开发白天补 0 新图候选（B3 重做 / CC / longform-04 冷备 / downjacket 12-16 18:00 spec）。
+5. **ep1 修复 `8938412a`**：待 Owner/CFO 重传 + publish-notes（旧片 qk-PrFgFB9M 改 Private/删）。
+6. 长口播 186.58s 超 company/23 G4「5–120s」口径（同 longform-02 185s）→ 12-16 例会定口径。
+7. 12-17 发布班：按 5/5 ready 发；slot1 新闻 72h 政策例外（38.2h；事件 12-15 18:20）已披露；CC 第 11 条 1 条特批（周报写）。

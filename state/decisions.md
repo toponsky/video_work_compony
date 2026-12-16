@@ -4502,3 +4502,15 @@ python3 scripts/publish_all.py --slot N
   - **形态验证类**（0 新图/0 现金/判死线明确）→ CFO 可特批
   - **纯追热点/无证据凑数** → 不特批，等窗口
   - 特批不设先例：周报必须写「本周 test_only = 4 条（含 CFO 特批 1）」；连续两周特批 → 下周不批
+
+## D-20261216-01 · 修复版 ep1 已重传 YouTube 并 Public（Jy8-NDiuU1M）；旧坏片留 Unlisted
+- 时间：2026-12-16 06:00（脚本生成）
+- 类型：发布
+- 事实：
+  - 修复版 `content/output/20261215-longform-01/final.mp4` sha **8938412a** / 513.0s
+    - 我复核：容器 513.0s，解码音频 **512.98s（gap 0.02s）**；`audio_gap_check` OK；`vo_qc` PASS（-16.3 LUFS / TP -2.1）
+  - 新上传：**https://youtu.be/Jy8-NDiuU1M**，**Public / Published 2026-12-16**（Studio 列表核实）
+  - 旧坏片 `qk-PrFgFB9M`：**保持 Unlisted**（未删）
+  - 上传路径：ego Studio UI（sau 仍 invalid）；先传 Unlisted → 确认四闸（已在本地核过：audio_gap/vo_qc/G5 23:12:52 重签/gate_align 1 OK）→ 改 Public
+- 48h 判死线：**从 2026-12-16 06:00 起算 → 2026-12-18 06:00**；判据不变（AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停）
+- 待办：`state/publish-notes/youtube-20261215-longform-01.md` 记录 sha/ga/qc/G5/URL/时刻（D-20261215-07）

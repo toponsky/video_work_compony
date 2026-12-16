@@ -62,6 +62,40 @@ ECHO_MARKS = ("请用简体中文输出", "以下是普通话的句子", "以下
 NEUTRAL_PROMPT = "以下是普通话简体中文字幕。"
 
 
+def scene_points(path):
+    """ffmpeg 场景分：返回 [(pts_time, scene_score)]（>=0.30 的点）。"""
+    import re
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an",
+                        "-vf", "select='gte(scene,0.30)',metadata=print:file=-", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=900)
+    pts, out = None, []
+    for line in (r.stdout or "").splitlines():
+        if "pts_time:" in line:
+            m = re.search(r"pts_time:([0-9.]+)", line)
+            if m: pts = float(m.group(1))
+        elif "scene_score=" in line:
+            try: out.append((pts if pts is not None else 0.0, float(line.split("scene_score=")[1].split()[0])))
+            except Exception: pass
+    return out
+
+
+def e4_scene_cut(video, shots, freeze_sec=0.0):
+    """E4 镜内硬切（2026-12-16，搞笑组提案 2026-12-15）：命中镜内 scene>0.35 判 FAIL；
+    落在镜间边界 ±0.6s 的排除；0.30–0.35 记 WARN。"""
+    bnd, t = [], 0.0
+    for sh in shots:
+        t += float(sh.get("dur") or 0)
+        bnd.append(t)
+    bnd = bnd[:-1]  # 末镜之后不算边界
+    hits, warn = [], []
+    for pt, sc in scene_points(video):
+        near = any(abs(pt - b) <= 0.60 for b in bnd)
+        if near: continue
+        if sc > 0.35: hits.append((round(pt, 3), round(sc, 3)))
+        elif sc > 0.30: warn.append((round(pt, 3), round(sc, 3)))
+    return {"ok": not hits, "hits": hits, "warn": warn, "boundaries": [round(b, 2) for b in bnd]}
+
+
 def _is_prompt_echo(txt):
     """whisper 在长静音开头的切片上会回显 initial_prompt（2026-12-12 取证）。
     判据：文本非空、且几乎整段是提示词子串。"""
@@ -358,7 +392,7 @@ def main():
     except Exception:
         _prev = {}
     _MACHINE_KEYS = {"resolution", "duration", "spec_duration", "has_audio", "peak_db", "mean_db",
-                     "lufs", "motion", "asr", "frames_sheet_auto", "frames_sheet", "fails", "human_checked"}
+                     "lufs", "motion", "asr", "e4", "frames_sheet_auto", "frames_sheet", "fails", "human_checked"}
     for _k, _v in _prev.items():
         if _k not in _MACHINE_KEYS:
             info[_k] = _v
@@ -433,6 +467,14 @@ def main():
         fails.append(f"动作强度 {mo} < {a.min_motion}（几乎不动）")
 
     shots = spec.get("shots", [])
+    # 2026-12-16 E4 镜内硬切机检（搞笑组提案；校准集见 state/proposals/2026-12-15-e4-scene-cut.md）
+    try:
+        _e4 = e4_scene_cut(a.video, shots, float((spec.get("punch") or {}).get("freeze_sec") or 0))
+        info["e4"] = _e4
+        if _e4["hits"]:
+            fails.append("E4 镜内硬切 " + "、".join(f"t={t} score={s}" for t, s in _e4["hits"]))
+    except Exception as _e:
+        info["e4_error"] = str(_e)[:120]
     if any((s.get("line") or "").strip() for s in shots) and not a.no_asr and has_audio:
         t0, per = 0.0, []
         for i, s in enumerate(shots, 1):

@@ -104,3 +104,17 @@
 - 经验与工具（可复用）：`scripts/mv_lyric_qc_chunked.py`（分片 ASR 歌词闸）、`company/23-quality-gate.md` 坑库
 
 **今日无交办、无在跑任务。**
+
+## 2026-12-16 05:42 · 例会回执 + 口播可懂度闸用法（可复用）
+
+**状态：停线待命**，无在跑任务；MV 素材归档路径见 12-15 条。
+
+**口播可懂度闸（给 0.45 闸做补充证据，不改阈值）**
+```
+python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json> \
+  --out <qc.json> --chunk 7 --model medium --chunk-timeout 120
+```
+- `<逐句.json>`：`{"lines":["句1","句2",...],"hook":""}`
+- 输出 `lines[].sim` = 该句与转写的最佳窗口相似度 → **能定位到具体哪句听不清**，不用整条重录
+- **medium 比 small 高约 5pp**；small 只做快筛，不做结论
+- 数字/专名是 ASR 最高发误听点（实测「到站」→「告证」），含数字的句子优先抽听

@@ -13,14 +13,16 @@
  "demand": {
   "signal": "隔夜菜/热菜进冰箱是高频家常事（「隔夜菜」搜索 16,027、阅读 7,486 万）；但「放凉再冷藏」这个切口在跌（「热菜放冰箱」1,301 / 30日 −27.6%）→ 用 CC 反转/故事型重做切口（《热菜别等凉》：先骂错→查到热的直接冷藏→当我没说）",
   "evidence": "宽口径（rnote keyword 2026-12-15）：「隔夜菜」搜索 16,027（30日 −0.9%）、阅读 7,486 万（−1.3%）、笔记 4,648（−10.1%）→ 量级大、几乎不跌；窄切口：「热菜放冰箱」1,301（−27.6%）、阅读 78.9 万（−40.5%）；「剩菜放冰箱」822（−44.7%）；「剩菜放凉」「饭菜放凉」「热菜直接放冰箱」无数据。**按 L1 四判（搜索>5,000 且 30日+ 且 阅读>1亿）严格算未达**（30日 −0.9% 为负、阅读 7,486 万 <1 亿）→ test_only:true；格式依据：说教 11 条完播 15.8–42.4%、仅 2/11 ≥35%；CC 反转 n=0 已 4 天（state/insights.md 2026-12-15）；值班/产品部 12-15 23:30 令 P0 #3；**CFO 特批请求已由值班 2026-12-15 23:5x 转交（等 CFO 一句 cfo_override；本 spec 不自填授权）**",
-  "test_only": true
+  "test_only": true,
+  "note": "cfo_override：值班/产品部 P0 #3「CC 反转首验」《热菜别等凉》（3 镜 5/5/5；0 新图/0 现金）；L1 未达四判（隔夜菜 搜索 16,027 / 阅读 7,486万 / 30日 −0.9%；热菜放冰箱 1,301 / −27.6%）→ 特批 1 条 test_only 占周窗；判据=完播 ≥35% 且 3→8s 不跌 >10pp；T+2 回填 demand-basis；若完播<35% 或 3→8s 跌>10pp → CC 反转 停产复评；记「CFO 特批」入周报：窗口超额 1 条（3/2 → 4/2）",
+  "cfo_override": "CFO 特批 D-20261215-09（2026-12-16 00:02，CFO 原话照抄见 demand.note）：特批 1 条 test_only 占周窗；不设先例；连续两周特批→下周不批"
  },
  "evidence_on_screen_s": null,
  "evidence_plan": "**本条不是证据先行型（CC 反转/故事型首验）**：0–10s 是冲突铺垫（她骂丈夫把汤晾桌上），**反转落点 10–12s**（镜3 首 2 秒：掏手机看→愣住＝「热的直接放冰箱才对」），结尾「当我没说」是自嘲收尾（**非科普结语**）。`evidence_on_screen_s` 按 D-05 未实测写 **null**，成片实测如实回填（预计 ≈10.0s，即反转落点，**不按 0s 证据线判**）；240px/主体占比/静音闸照常实测。",
  "scene_note": "实景=老式厨房（夜）；compose.scene 用 insight-kitchen.png（夜景由 compose prompt 重打光）；0 新图：静帧由 qwen_compose（scene+char）合成，首帧以 stills/s01–s03 为准",
  "source_structure": "CC 反转首验（值班/产品部 12-15 23:30 选题提案 `state/proposals/2026-12-15-cc-reversal-topic.md`；12-17 备货第 11 条）。三镜：镜1 她半夜撞见整锅汤晾桌上、发火（S1）；镜2 丈夫画外音「你妈说的」(S2)→她顶回去（S1）；镜3 **10–12s 反转**：查手机愣住→默默把锅塞进冰箱→「……当我没说。」",
- "note": "《生活里的小真相》CC 反转/故事型首验 · 《热菜别等凉》15.0s（5.0/5.0/5.0）/ 3 镜 / **0 新图**（复用 insight-kitchen + insight-host-b，qwen_compose 合成静帧）。结构：**反转落点 10–12s**（镜3 首 2 秒：掏手机→愣住）；**非科普结语**——结尾只留「当我没说」；**不解释细菌/2 小时/危险区**、不涉健康、不加关注 CTA。两说话人：S1=她（女声 30 上下急脾气）；S2=丈夫（画外音，男声，不出人，仅镜2 一句「你妈说的。」）。台词 22 / 20 / 20 字（≥19；占比 84%/76%/76%，check_spec 台词占比告警须清零）；疑问句无「对吧/是不是」独立尾巴；**每镜 2–3 个 `<d>[Chinese]` 锚**（带时间点/说话人；镜2 S2 锚 1 条 + S1 锚 2 条；镜3 两锚间留端锅塞冰箱时间）；每镜 h3_prompt ≥950 字。判据（CC 首验，12-17 起）：**完播 ≥35% 且 3→8s 不跌 >10pp**（state/proposals §5）；若仍 <35% → CC 反转亦不成立。需求：L1 未达 → `test_only:true`；滚动 7 天窗口已满（12-14 grease + 12-15 whiteshoes），**待 CFO 特批 / 主管豁免口径**（`cfo_override`）。首帧/尾帧/动作分开写：首帧 prompts/s0N.compose.txt（qwen_compose）；动作 action；口播 h3_prompt；仅首帧驱动 --allow-no-end。",
- "asset_status": "PENDING-2026-12-15 23:5x：0 新图——静帧待 qwen_compose 合成（insight-kitchen 夜景 + insight-host-b）；G0 待签",
+ "note": "《生活里的小真相》CC 反转/故事型首验 · 《热菜别等凉》15.0s（5.0/5.0/5.0）/ 3 镜 / **0 新图**（复用 insight-kitchen + insight-host-b，qwen_compose 合成静帧）。结构：**反转落点 10–12s**（镜3 首 2 秒：掏手机→愣住）；**非科普结语**——结尾只留「当我没说」；**不解释细菌/2 小时/危险区**、不涉健康、不加关注 CTA。两说话人：S1=她（女声 30 上下急脾气）；S2=丈夫（画外音，男声，不出人，仅镜2 一句「你妈说的。」）。台词 22 / 20 / 20 字（≥19；占比 84%/76%/76%，check_spec 台词占比告警须清零）；疑问句无「对吧/是不是」独立尾巴；**每镜 2–3 个 `<d>[Chinese]` 锚**（带时间点/说话人；镜2 S2 锚 1 条 + S1 锚 2 条；镜3 两锚间留端锅塞冰箱时间）；每镜 h3_prompt ≥950 字。判据（CC 首验，12-17 起）：**完播 ≥35% 且 3→8s 不跌 >10pp**（state/proposals §5）；若仍 <35% → CC 反转亦不成立。需求：L1 未达 → `test_only:true`；滚动 7 天窗口已满（12-14 grease + 12-15 whiteshoes），**待 CFO 特批 / 主管豁免口径**（`cfo_override`）。**G0 返工 v2（2026-12-16 03:0x）**：s01 首版锅带盖+铜锅+无围裙+视线看锅 → 改「**敞口黑锅带汤（同 s02/s03 锅型）、无围裙、视线朝画外右**」；s02 首版带围裙 → 改「**无围裙**（与 s01/s03 一致）、锅与 s01 同型」；s03 保持（无围裙/黑锅/冰箱+手机屏无字/愣住）。首帧/尾帧/动作分开写：首帧 prompts/s0N.compose.txt（qwen_compose）；动作 action；口播 h3_prompt；仅首帧驱动 --allow-no-end。",
+ "asset_status": "READY-2026-12-16 03:01：3 张静帧已由 qwen_compose 合成（s01/s02 返工 v2；s03 保持；0 新图）+ G0 已签（--local-only 2026-12-16T03:01:16）；demand override 已填 → check_spec PASS",
  "stills_plan": [],
  "compose_note": "0 新图：s01–s03 由 `python3 scripts/qwen_compose.py --scene assets/scenes/insight-kitchen.png --char assets/characters/insight-host-b.png --prompt \"$(cat prompts/s0N.compose.txt)\" --out stills/s0N.png --w 864 --h 1536 --seed 8612062N` 合成（夜景靠 prompt 重打光；锅/手机/冰箱由 prompt 生成）；合成后走标准 G0（still_gate --sign 生活真相组）",
  "shots": [
@@ -29,7 +31,7 @@
     "scene": "assets/scenes/insight-kitchen.png",
     "char": "assets/characters/insight-host-b.png",
     "prop": "",
-    "prompt": "old Chinese kitchen at night, warm overhead ceiling lamp, dark corners, old white tiles, worn wooden counter; a large soup pot with its lid off sits on the counter, steam rising; the woman stands at the counter in a medium shot from the waist up, one hand on her hip, the other index finger pointing at the pot, eyebrows furrowed, mouth open as if scolding, looking off-screen to the right; if possible show the pot and the counter clearly and keep the scene at night; photorealistic, vertical 9:16, no text",
+    "prompt": "Vertical 9:16 photorealistic film still; old Chinese kitchen AT NIGHT, warm hanging ceiling lamp, dark corners, old white tiles and a worn wooden counter. The same ordinary Chinese woman in her thirties (reference person: no makeup, natural skin, hair tied back, plain grey cotton T-shirt, NO apron, dark trousers) stands beside the stove in a medium shot from the waist up, one hand on her hip, the other index finger pointing at a LARGE BLACK WOK FILLED WITH SOUP — ITS LID IS OFF, the soup and vegetables are visible, steam rising heavily — sitting on the gas stove / counter. Her eyebrows are furrowed, mouth open as if scolding, and her eyes look OFF-SCREEN TO THE RIGHT (at her husband off-screen right), not at the pot. No apron, no second person. Photorealistic, no text, no watermark, no subtitles.",
     "scene_note": "夜景由 prompt 重打光；0 新图，qwen_compose 合成"
    },
    "native": true,
@@ -45,7 +47,7 @@
     "scene": "assets/scenes/insight-kitchen.png",
     "char": "assets/characters/insight-host-b.png",
     "prop": "",
-    "prompt": "old Chinese kitchen at night, warm overhead ceiling lamp; same woman, medium close-up from chest up, head turned sharply toward the off-screen right, eyes wide, lips just opening to retort, incredulous mocking half-smile; the open soup pot with steam at the bottom-left edge; no other person; photorealistic, vertical 9:16, no text",
+    "prompt": "Vertical 9:16 photorealistic film still; old Chinese kitchen AT NIGHT, warm hanging ceiling lamp, dark kitchen background. The same ordinary Chinese woman in her thirties (reference person: no makeup, natural skin, hair tied back, plain grey cotton T-shirt, NO apron, dark trousers) in a medium close-up from chest up, her head turned sharply toward the OFF-SCREEN RIGHT, eyes wide, lips just opening to retort with an incredulous mocking half-smile. At the bottom-left edge: a LARGE BLACK WOK FILLED WITH SOUP, its lid OFF, a ladle in it, steam rising (same pot as the previous shot). No apron, no other person visible. Photorealistic, no text, no watermark, no subtitles.",
     "scene_note": "夜景由 prompt 重打光；0 新图，qwen_compose 合成（丈夫不出人）"
    },
    "native": true,

@@ -309,6 +309,42 @@ no anonymous hands, presenter only, single continuous medium shot
 缺任一步 = **「渲完未回收」**，不得报「渲完了」，不得进装配。
 > 12-14 两次踩坑：when-v1、when-v2 都在 server 端渲完但本地没有，靠从 `/history` 手动拉回才赶上死线。
 
+
+### 5.4 ASR/whisper 单实例纪律（2026-12-16 定，机器过载告警 00:05 轮）
+
+**事故**：12-16 00:05 机器 load5 冲 12.16→13.4（swap 3.36GB）——新闻装配/QC 窗口内**多路 whisper 重叠**：`strict_qc` 逐段 small + 整片 medium ct2 + hook medium + 变体 2×medium。除关键路径外均为 ad-hoc 进程（**不走 `/tmp/whisper.lock`**）。
+
+**规则**：
+1. **起 ad-hoc whisper 前先 `pgrep -f whisper`**；有任何命中 → **等**（`strict_qc` 自带同 slug 锁，ad-hoc 没有）
+2. **整片 ASR 不与 `strict_qc` 并行**（本机 6 核/8GB，medium 单进程 2GB/350%）
+3. **交付关键路径优先**：装配→`strict_qc`（含 ASR）→签核→gate 期间，**不做变体/探索类 TTS+ASR**；挪到交付后或空载
+4. 过载时**只停非关键**（探索类）；不要 kill `strict_qc`/`vo_qc`/`gate_align`（会丢关键路径）
+5. 变体对照若要结果：**空载后单实例重跑**，一次一路
+
+> 本次结果：关键路径无损（qc 00:23 自然完成 fails=[]、G5 00:23:46、gate 00:25:28、slot1 ready 00:26:58）；非关键的 hook 变体对照被 TERM 停，**结果不需要**（交付决策不依赖它）。
+
+
+### 5.5 交付 copy 保 mtime（2026-12-16 定，12-17 新闻实跑）
+
+**事故形态**：`strict_qc` 签核在 `v1/final-v1.mp4`（mtime 00:17:57）→ `cp` 到 output 根后 final mtime 变 00:25:07 → `gate_align` 报 `QC_SIG_BEFORE_FINAL`（human 00:23:46 早于 final）。
+
+**规则**：
+1. 交付 copy 用 **`cp -p`**（保 mtime）或 copy 后 `touch -r <源> <目标>` 还原构建时间
+2. 顺序固定：**final 冻结/落根 → 机检 → 签核（绑 sha）→ qc_assembly.final → gate**；qc 必须晚于 final
+3. 若已 copy 变新：`touch -r` 还原 + **同步更新 `qc_assembly.final.mtime`**，再 `gate_align`
+4. `gate_align` 现查：`human.sha256_12 == final sha` 且 `human.at >= final mtime`；**签核必须对最终 sha**（先冻结再签）
+
+### 5.6 ASR 唯一入口：`scripts/whisperq.py`（2026-12-15 已存在 a8af095；2026-12-16 补心跳检测 db61e7a）
+
+**`scripts/whisperq.py`**：`python3 scripts/whisperq.py <whisper 原参数...>` → 内部 `flock /tmp/whisper.lock` 串行（并发=1）。`strict_qc` / `vo_qc` 的 `sh()` 与 `mv_lyric_qc` / `serial_assemble` 等 5 个脚本都走同一把锁。
+
+**规则（新闻线执行）**：
+1. **所有 ASR —— 诊断、探索、hook 自检、整片复核 —— 一律 `python3 scripts/whisperq.py ...`**；**禁止直接 `whisper ...`**
+2. 脚本里起 whisper 的：**换成 `python3 /Users/yimingliu/视频翻拍公司/scripts/whisperq.py`（同参数，前面加包装）**；`mk_all.sh` 的 hook 自检已改
+3. 与 §5.4 并用：交付窗口不做探索类；过载只停非关键
+4. **心跳已加检测**：发现 whisper 进程且父进程不是 whisperq.py → `whisper-unlocked` 告警（30 分钟去重）——ad-hoc CLI 一跑 15 分钟内报出，不再靠 load 告警事后反推
+5. 验收：交付前 `pgrep -fl whisper` 应无「非 whisperq 父进程」的残留
+
 ## 6. 质量审查（不通过怎么办）
 
 ### 6.1 三重检查 + 六项

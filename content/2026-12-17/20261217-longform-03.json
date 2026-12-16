@@ -3,10 +3,10 @@
  "slug": "20261217-longform-03",
  "version": "v1",
  "title": "长口播 12-17《AI 绘画接不了单的 5 个原因——我们踩过的坑》",
- "duration_target": 181.409,
+ "duration_target": 186.555,
  "purpose": "长口播 3 分钟主力第一条（C 音源，A′：DH ≤18 段 / 每段 ≤24 字 ≤5s）",
- "dh_ratio": 0.4842,
- "dh_seconds": 87.839,
+ "dh_ratio": 0.4784,
+ "dh_seconds": 89.255,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -65,15 +65,15 @@
   {
    "n": "ch01",
    "seg": "ch01",
-   "dur": 3.7,
+   "dur": 4.32,
    "line": "小红书AI绘画搜索量两万一千八百三十二[7]。",
    "sec": "开场",
    "kind": "chart",
    "audio": "vo/ch01.wav",
    "card": "cards/s1-open.png",
    "start": 13.167,
-   "end": 16.867,
-   "frames": 89
+   "end": 17.487,
+   "frames": 104
   },
   {
    "n": "dh02",
@@ -84,8 +84,8 @@
    "kind": "dh",
    "audio": "vo/dh02.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 16.867,
-   "end": 22.034,
+   "start": 17.487,
+   "end": 22.653,
    "frames": 124
   },
   {
@@ -97,8 +97,8 @@
    "kind": "dh",
    "audio": "vo/dh03.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 22.034,
-   "end": 27.201,
+   "start": 22.653,
+   "end": 27.82,
    "frames": 124
   },
   {
@@ -110,22 +110,22 @@
    "kind": "dh",
    "audio": "vo/dh04.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 27.201,
-   "end": 32.368,
+   "start": 27.82,
+   "end": 32.987,
    "frames": 124
   },
   {
    "n": "dh05",
    "seg": "dh05",
-   "dur": 5.167,
+   "dur": 5.875,
    "line": "第一个坑是同一张脸在MV不同镜头里总会变。",
    "sec": "原因1",
    "kind": "dh",
    "audio": "vo/dh05.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 32.368,
-   "end": 37.535,
-   "frames": 124
+   "start": 32.987,
+   "end": 38.862,
+   "frames": 141
   },
   {
    "n": "dh06",
@@ -136,8 +136,8 @@
    "kind": "dh",
    "audio": "vo/dh06.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 37.535,
-   "end": 42.702,
+   "start": 38.862,
+   "end": 44.028,
    "frames": 124
   },
   {
@@ -149,8 +149,8 @@
    "kind": "dh",
    "audio": "vo/dh07.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 42.702,
-   "end": 47.869,
+   "start": 44.028,
+   "end": 49.195,
    "frames": 124
   },
   {
@@ -162,8 +162,8 @@
    "kind": "dh",
    "audio": "vo/dh08.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 47.869,
-   "end": 53.036,
+   "start": 49.195,
+   "end": 54.362,
    "frames": 124
   },
   {
@@ -175,8 +175,8 @@
    "kind": "dh",
    "audio": "vo/dh09.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 53.036,
-   "end": 58.203,
+   "start": 54.362,
+   "end": 59.528,
    "frames": 124
   },
   {
@@ -188,22 +188,22 @@
    "kind": "dh",
    "audio": "vo/dh10.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 58.203,
-   "end": 63.37,
+   "start": 59.528,
+   "end": 64.695,
    "frames": 124
   },
   {
    "n": "dh11",
    "seg": "dh11",
-   "dur": 5.167,
+   "dur": 5.875,
    "line": "我们真出过三只拖鞋脚上两只手里还一只。",
    "sec": "原因2",
    "kind": "dh",
    "audio": "vo/dh11.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 63.37,
-   "end": 68.537,
-   "frames": 124
+   "start": 64.695,
+   "end": 70.57,
+   "frames": 141
   },
   {
    "n": "dh12",
@@ -214,21 +214,21 @@
    "kind": "dh",
    "audio": "vo/dh12.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 68.537,
-   "end": 73.704,
+   "start": 70.57,
+   "end": 75.737,
    "frames": 124
   },
   {
    "n": "ch11",
    "seg": "ch11",
-   "dur": 3.91,
+   "dur": 3.833,
    "line": "这种硬伤客户一看到就觉得整体很不专业。",
    "sec": "原因2",
    "kind": "chart",
    "audio": "vo/ch11.wav",
-   "start": 73.704,
-   "end": 77.614,
-   "frames": 94,
+   "start": 75.737,
+   "end": 79.57,
+   "frames": 92,
    "card": "cards/s3-prop.png"
   },
   {
@@ -240,8 +240,8 @@
    "kind": "dh",
    "audio": "vo/dh14.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 77.614,
-   "end": 82.781,
+   "start": 79.57,
+   "end": 84.737,
    "frames": 124
   },
   {
@@ -253,8 +253,8 @@
    "kind": "dh",
    "audio": "vo/dh15.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 82.781,
-   "end": 87.948,
+   "start": 84.737,
+   "end": 89.903,
    "frames": 124
   },
   {
@@ -266,8 +266,8 @@
    "kind": "dh",
    "audio": "vo/dh16.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 87.948,
-   "end": 93.115,
+   "start": 89.903,
+   "end": 95.07,
    "frames": 124
   },
   {
@@ -279,8 +279,8 @@
    "kind": "dh",
    "audio": "vo/dh17.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 93.115,
-   "end": 98.282,
+   "start": 95.07,
+   "end": 100.237,
    "frames": 124
   },
   {
@@ -292,126 +292,126 @@
    "kind": "dh",
    "audio": "vo/dh18.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 98.282,
-   "end": 103.449,
+   "start": 100.237,
+   "end": 105.403,
    "frames": 124
   },
   {
    "n": "ch02",
    "seg": "ch02",
-   "dur": 7.83,
+   "dur": 7.04,
    "line": "系统经常把这类画面整段都标注无法识别。所以遇到电子屏我们就会先提前解释风险。",
    "sec": "原因3",
    "kind": "chart",
    "audio": "vo/ch02.wav",
    "card": "cards/s4-digit.png",
-   "start": 103.449,
-   "end": 111.279,
-   "frames": 188
+   "start": 105.403,
+   "end": 112.443,
+   "frames": 169
   },
   {
    "n": "ch03",
    "seg": "ch03",
-   "dur": 8.04,
+   "dur": 8.625,
    "line": "第四个坑是手和文字都特别容易出现大问题。手指有时会莫名多出一根有时又少了一根。",
    "sec": "原因4",
    "kind": "chart",
    "audio": "vo/ch03.wav",
    "card": "cards/s5-text.png",
-   "start": 111.279,
-   "end": 119.319,
-   "frames": 193
+   "start": 112.443,
+   "end": 121.068,
+   "frames": 207
   },
   {
    "n": "ch04",
    "seg": "ch04",
-   "dur": 7.83,
+   "dur": 8.0,
    "line": "可读文字也容易乱码所以我们尽量不出现。尤其标题和价格做进画面就特别容易出错。",
    "sec": "原因4",
    "kind": "chart",
    "audio": "vo/ch04.wav",
    "card": "cards/s5-text.png",
-   "start": 119.319,
-   "end": 127.149,
-   "frames": 188
+   "start": 121.068,
+   "end": 129.068,
+   "frames": 192
   },
   {
    "n": "ch05",
    "seg": "ch05",
-   "dur": 8.48,
+   "dur": 9.583,
    "line": "文字一旦生成错误只能局部重绘还容易更乱。我们一百多条里回炉大约三十条占比三成左右[6]。",
    "sec": "原因4",
    "kind": "chart",
    "audio": "vo/ch05.wav",
    "card": "cards/s5-text.png",
-   "start": 127.149,
-   "end": 135.629,
-   "frames": 204
+   "start": 129.068,
+   "end": 138.652,
+   "frames": 230
   },
   {
    "n": "ch06",
    "seg": "ch06",
-   "dur": 8.04,
+   "dur": 8.792,
    "line": "版权和标识这两件事，比画得好不好更先被看。第五个坑是能出片不等于能拿来直接商用。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch06.wav",
    "card": "cards/s6-license.png",
-   "start": 135.629,
-   "end": 143.669,
-   "frames": 193
+   "start": 138.652,
+   "end": 147.443,
+   "frames": 211
   },
   {
    "n": "ch07",
    "seg": "ch07",
-   "dur": 7.83,
+   "dur": 7.04,
    "line": "平台现在要求必须全部主动标注AI生成内容。不标AI或不拿授权都可能会被平台直接打回。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch07.wav",
    "card": "cards/s6-license.png",
-   "start": 143.669,
-   "end": 151.499,
-   "frames": 188
+   "start": 147.443,
+   "end": 154.483,
+   "frames": 169
   },
   {
    "n": "ch08",
    "seg": "ch08",
-   "dur": 7.83,
+   "dur": 7.833,
    "line": "参考音轨没拿到授权也会直接就卡住交付。所以我们现在会先清授权再进入正式制作。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch08.wav",
    "card": "cards/s6-license.png",
-   "start": 151.499,
-   "end": 159.329,
+   "start": 154.483,
+   "end": 162.317,
    "frames": 188
   },
   {
    "n": "ch09",
    "seg": "ch09",
-   "dur": 8.04,
+   "dur": 9.28,
    "line": "单条现金确实只有两毛二接单前真得算清账[2]。三十天发了一百多条但真正爆款只有两条[5]。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch09.wav",
    "card": "cards/s6-license.png",
-   "start": 159.329,
-   "end": 167.369,
-   "frames": 193
+   "start": 162.317,
+   "end": 171.597,
+   "frames": 223
   },
   {
    "n": "ch10",
    "seg": "ch10",
-   "dur": 8.04,
+   "dur": 8.958,
    "line": "这五个坑让我们从出片兴奋变成交付很谨慎。下一期我们拆解一条爆款的完整制作过程。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch10.wav",
    "card": "cards/s6-license.png",
-   "start": 167.369,
-   "end": 175.409,
-   "frames": 193
+   "start": 171.597,
+   "end": 180.555,
+   "frames": 215
   },
   {
    "n": "s9",
@@ -421,10 +421,10 @@
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 175.409,
-   "end": 181.409,
+   "start": 180.555,
+   "end": 186.555,
    "frames": 144
   }
  ],
- "note": "A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。本 spec：30 镜，片头 8s + DH 18 段 73.7s（45.1%）/ 339 字 + 图表旁白 10 段 + 片尾 6s；总 163.33s = 2.72 分钟。时长按 DH 4.6 字/秒、图表 4.6 字/秒估算，TTS 后按 wav 实测重排。首帧 canonical anchor-news-f.png。"
+ "note": "A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。本 spec：30 镜，片头 8s + DH 18 段 73.7s（45.1%）/ 339 字 + 图表旁白 10 段 + 片尾 6s；总 163.33s = 2.72 分钟。时长按 DH 4.6 字/秒、图表 4.6 字/秒估算，TTS 后按 wav 实测重排。首帧 canonical anchor-news-f.png。 ｜00:05 按 vo 实测重排 + DH 17 帧对齐（ceil17，min 119，drv pad）：总 183.06s / DH 85.7s（2057 帧） ｜02:15 按 clips 实测回填（DH 每段实出 = 槽+5 帧 0.208s；h3_audio_drive --exact）；总 186.56s / DH 89.3s；音频改由 WAV 源重建（concat -c copy 的 AAC 坏帧 → 旧 final gap 80.69s 作废）"
 }

@@ -4860,3 +4860,404 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 - **需求闸 exit 88**：L1 实测（rnote keyword 2026-12-15）未达 四判 → `test_only:true`；滚动 7 天 窗口 满（12-11 news-saving + 12-14 grease + 12-15 whiteshoes）→ 需 **CFO 特批 1 条**（同白鞋 cfo_override）或 豁免口径；**我 不 越权代批**；**draft override 文本**（供 CFO 签）：`cfo_override：值班/产品部 P0 #3「CC 反转首验」《热菜别等凉》（0 新图；判据=完播≥35% 且 3→8s 不跌>10pp）；L1 未达四判（隔夜菜 搜索 16,027 过线但 30 日 −0.9%、阅读 7,486 万<1 亿）→ 特批 1 条 test_only 占周窗；T+2 回填 demand-basis；若完播<35% 或 3→8s 跌>10pp → CC 反转 停产复评`。
 - **下一步（拿到 CFO 批后）**：填 override → `check_spec` PASS → qwen_compose 3 张静帧（卡 2–4min；12-16 夜班后/12-17 白天）→ 生活真相组 签 G0 → 12-17 第 11 条 上卡/备货；T+2 回填 demand-basis；**12-17 5 档 已满（新闻 + ricepot + c23-3shot + c24-3shot + longform-03）；CC = 备货 第 11 / 12-18**；不批 → 延后，不硬凑。
 - 现况：**12-17 新闻 DH 渲染中（h3 49993 @23:31:01；ETA 00:35 出片/01:00 G5）**；**B3 c27-3shot 交 夜班 00:20 档**；**longform-03 缺 10 cards/stills+TTS+G0（ETA 23:45；00:50 档）**；12-17 队列 待建（23:55 前）；06:30 前 第一轮 未完成 → 砍第二轮；07:00/08:00/08:15 preflight = 協調員；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+#### 2026-12-16 04:50（设备时间） · **CC 反转首验《热菜别等凉》：CFO 已批 D-20261215-09（00:02）→ spec 填 override（`cfo_override`="CFO 特批 D-20261215-09"；note 照抄 CFO 原话）+ `check_spec` PASS（TESTONLY_OVERRIDE 放行；3 条 无-end 警告）**；组规 D-09 边界（形态验证类 0 新图/0 现金/判死线 可特批；纯追热点不批；不设先例；连续两周特批→下周不批；不自填 override 入流程）；静帧 排 **12-16 白天 卡 空档**（qwen_compose 3 张 2–4min；0 新图；禁用 linseek；不抢 12-17 新闻/longform 夜班卡）→ 人眼 G0 → SUBMITTED → **12-17 第 11 条（备货，不挤五档；或 12-18）**；T+2 判据 按 CFO：**完播 ≥35% 且 3→8s 不跌 >10pp** → 回填 demand-basis；不达 → CC 反转 停产复评；周报 记 窗口 3/2→4/2（值班经理）
+- **CC**：CFO 批 D-20261215-09；`check_spec` PASS；不提前 SUBMIT/G0；静帧 12-16 白天 空档；**12-17 第 11 备货**（12-17 5 档 = 新闻 + ricepot + c23-3shot + c24-3shot + longform-03 不变）；交接单 §9 + inbox CFO-OVERRIDE；组规 `roles/teams/4-insight.md` 记 D-09 边界。
+- **现况（00:05 前）**：12-17 新闻 DH 渲染中（h3 49993 @23:31:01；ETA 00:35 出片 → 01:00 核 G5 + spec 回填）；B3 00:20 档（夜班）；longform-03 缺 10 cards/stills+TTS+G0（ETA 23:45；00:50 档）；12-17 队列 待建；06:30 前 第一轮 未完成 → 砍二轮；07:00/08:00/08:15 preflight = 協調員；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+---
+
+### 2026-12-15 23:55 · 23:30 夜班协调员开工（补位口径；session-71f4d2a3）
+
+- **第 0.5 步判定**：`state/production-started-2026-12-15.flag` **存在**（20:00 预备段已派 c26-3shot）→ 今晚**不重开、不重派 c26**（c26-3shot 已 G5 22:59:44）；只做补位三件：① 核 demands + render-orders 找未认领任务 ② GPU 空闲 >30min 才催执行会话（不自己渲）③ 04:00 前报缺口 + 收工写本文件（含图片成本节）。
+- **现场（23:32–23:52 实核）**：GPU=12-17 新闻 Senior Cycle DH 独占（comfy 23:23:26 起；hook 23:31/454s、s2 23:37/392s、s3 23:42/298s、s4 23:47/299s、m2 23:47:32 起，ETA 23:55）；B3 `20261216-c27-dogtable-3shot` clips 齐 23:22:53（t01/t02/t03 raw + 残件 `t01-hd_p0.mp4`），超分/装配/punch/QC 未做（生产班 23:28 让卡，交接单已落）；longform-03 spec 23:26（check_spec PASS，169.66s / DH 17 段 87.8s），**cards/TTS/G0 未落、无交接单**；12-16 队列 5/5 ready（夜班不碰）；12-17 备货 9 条（B3 成→10）；buffer 20 正选+1 备；钱包 $62.78。
+- **未认领/待办（本次接班认领）**：① 12-17 新闻 slot1（新闻组→执行会话；G5 新闻组，目标 01:00）；② B3 c27-3shot 超分+装配+punch 实测校+strict_qc→G4→搞笑组 G5（离线则早班/夜班按 23:32 inbox 口径留痕）→12-17 第 10 条；③ longform-03 slot5（等产品部 cards/TTS/G0 → 执行会话 00:40–00:50 起渲 → 02:50–03:10 完 → G4/G5 交早班）；④ CC《热菜别等凉》spec（0 新图，12-17 第 11 条，不急）；⑤ ep1 修复 `8938412a` 待 Owner/CFO 重传（非生产，不占夜班卡）。
+- **已发**：开发部（开工计划，23:38）；执行会话（串行排程：新闻→B3→longform-03，23:38）；新闻组/搞笑组/产品部（G5 时段与 longform-03 前置 ETA，23:52）。
+- **图片成本（开工基线）**：今晚迄今 0 张 / $0；钱包 $62.779348（12-15 20:00 快照；12-15 已花 $0.4445/10 张）。预计今晚 0 新图（新闻/长口播=matplotlib 图表+复用卡；B3 复用 c27 静帧）。
+- **风险**：longform-03 无交接单 + cards/TTS/G0 未落（00:35 不齐则 00:40–00:50 起渲不可能 → 03:10 完不成 → 12-17 slot5 空）；B3 装配时长 5–6.5min 需在新闻后错开；新闻 QC/ASR 单实例不并发。
+
+### 2026-12-15 23:54 · 20:00 预备段 lead（2841a3d9）代落 **12-17 队列**（23:53:37，早于 23:55 截止）+ 校验；⚠ longform-03 cards/TTS/G0 23:54 仍 0 产出
+
+- **12-17 队列** `content/queue/2026-12-17.json`（23:53:37 落盘；23:54 补 CC 已批）：slot1 `20261217-news-seniorcycle` **pending**（待 00:35 出片 → 01:00 G5 后回填 ready/sha/duration）｜slot2 `20261212-insight-ricepot` **ready**（sha `cc84e6cbdaba`；G5 生活真相组 12-12 16:17:19）｜slot3 `20261216-c23-sausage-3shot` **ready**（sha `26d24580063f`；G5 搞笑组 15:28:14）｜slot4 `20261216-c24-quilt-3shot` **ready**（sha `7232abc6cde6`；G5 搞笑组 17:13:34）｜slot5 `20261217-longform-03` **pending**（169.66s；缺 cards/TTS/G0）。`schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`；`empty_slots=[]`（slot1/5 在制）；备选 B1 wrapfilm / B2 c23 2 镜 / B3 c24 2 镜（+c25-orange）；slot1/5 无备选 → 空档报备；CC hotpot 第 11（CFO 特批 D-20261215-09 已批，静帧 12-16 白天空档）。
+- **校验（建后实跑）**：`gate_align --slug` ricepot / c23-3shot / c24-3shot **均 GATE_ALIGN_OK 1 OK/0 FAIL**；`gate_align --queue` = **3 OK / 2 FAIL**（FAIL 仅 slot1/slot5 pending 无 final/qc；回填后复跑）；`daily_publish --precheck --queue content/queue/2026-12-17.json` = **3 条可发 / 0 条坏 / 2 条待渲（PENDING，非故障）**、PRECHECK_OK（WARN_SLOT4 为通用提示）；sha 三处一致（final 实测 = qc_assembly = human.sha256_12）。
+- **分工/依据**：值班 23:36 夜巡令④（23:55 前建）；夜班 `71f4d2a3` 23:50 时仍在盯新闻 DH，23:52 已发消息请其复核/勿重复写；值班经理 00:55 复核（建后复跑 gate_align+check_spec）。**未出片/未渲染/未发布/未碰 12-16 五条**。
+- **⚠ longform-03 风险（23:54 实核）**：`content/output/20261217-longform-03/` **不存在**（23:54:22）；无 cards/TTS/G0 进程；无交接单；原 ETA 23:45 已过。按值班 23:36 口径：**00:35 三样齐才放 00:40–00:50 起渲；不齐 → 00:50 不硬开、顺延 12-17 白天**；03:30 未 ready → slot5 空 + `empty_slots:[5]` + 报备。已报值班经理/夜班/主管请确认 owner（当前**无 owner 认领**）。
+- **新闻**：DH 5/5 齐（hook 23:31 / s2 23:37 / s3 23:42 / s4 23:47 / m2 23:53 / SC_ALL_DONE）→ **装配 mk_all 23:54 起**（53364 / ffmpeg 53428）；B3 00:20 档（超分 5–6.5min 实测）；目标 00:35 出片 / 01:00 G5（spec 回填 + check_spec + audio_gap + ASR 成片音轨 + gate + human 绑最终 sha）。
+
+#### 2026-12-16 05:00（设备时间） · **12-17 队列 已 落盘 23:53:37（预備段 lead 2841a3d9；我 不 重写；00:55 复核 读最新）：slot1 `20261217-news-seniorcycle` pending（00:35 出片→01:00 G5 回填）｜slot2 `20261212-insight-ricepot` ready（cc84e6cb）｜slot3 `20261216-c23-sausage-3shot` ready（26d24580）｜slot4 `20261216-c24-quilt-3shot` ready（7232abc6）｜slot5 `20261217-longform-03` pending；schedule 08:30 [1,2]/12:30 [3]/18:00 [4,5]；empty_slots []；备选 B1 wrapfilm/B2 c23 2镜/B3 c24 2镜（+c25-orange）；CC 第 11（D-09）；建后校验：3 ready gate OK；--queue 3 OK/2 FAIL（pending 预期）；precheck 3 可发/0 坏/2 待渲**；**⚠ longform-03 无 owner 认领（23:54 实核 output 不存在/无进程/无交接单；ETA 23:45 已过）→ 我 点 owner：產品部（分镜/cards 内容 + 修 demand 错抄）+ 执行会话（cards/stills/TTS/G0 执行）；00:35 三样齐 才 放 00:40–00:50 起渲；不齐 → 00:50 不硬开 → 顺延 12-17 白天；03:30 未 ready → slot5 空 + empty_slots [5] + 报备**（值班经理）
+- **12-17 队列**：`content/queue/2026-12-17.json` 23:53:37；我 未 重写；00:55 复核 读最新；夜班 71f4d2a3 复核/勿重复写（已 告 预備段 以 最新 为准）；备选 + CC 第 11。
+- **longform-03 风险（最大）**：23:54 无 output/无 cards/TTS/G0 进程/无交接单；demand 错抄 AI写作→应 AI绘画；**owner 点：產品部 + 执行会话**（已 发）；**00:35 三样齐 → 报 → 我 核 → 00:40–00:50 起渲**；不齐 → 00:50 不硬开 → 12-17 白天（03:30 前 ready → 18:00 发 [4,5] 仍可；否则 slot5 空 + empty_slots [5] + 报备）；**不硬开/不硬签/不降判据**。
+- **12-17 新闻**：DH 23:23:26 起（h3 52188 @23:47:32）；装配 23:54 起 mk_all → 00:35 出片 → 01:00 核 G5（sha/ASR 成片音轨/audio_gap/spec 回填/check_spec/gate）；**spec 回填 必查**（hook 136f/5.667s；54.875→48.542）。
+- **B3 00:20 档**（夜班；clips 齐 23:22:53；超分 5–6.5min 实测）；**06:30 前 第一轮（新闻/longform-03/B3）未完成 → 砍二轮**；12-16 5/5 ready（别碰）；07:00/08:00/08:15 preflight=協調員；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+### 2026-12-16 00:10 · 12-17 备料：longform-03 三样齐（G0 待产品部签）；12-17 news 48.208（ASR 中）；demand 已核对=AI绘画正确
+
+- **longform-03**《AI 绘画接不了单的 5 个原因》：cards 8（y≤1250）+ **TTS 28/28**（C 音源，去 [n]）+ 17 帧对齐（dh05/dh11=136f，其余 119f，drv pad）+ stills 10 + sheet；**183.06s（3.05min）/ DH 17 段 85.7s（46.8%）/ 2,057 帧 → 2.17h**；check_spec 1 阻塞=G0 → 已请产品部；**G0 签 + PASS → 即起渲**（不等 00:40；卡 00:07 空）。
+- **demand 核对**：`content/2026-12-16/20261217-longform-03.json` = **AI绘画（21,832 / +11.4% / 1.48 亿 / +34.5%，L1 #3）正确**（执行会话报「AI写作错抄」应为旧稿/缓存；已请其核对路径，勿为不存在错抄改 demand）。
+- **12-17 news `news-seniorcycle`**：final-v1 **48.208s**（mk_all 23:57 版 136 布局；spec 同步 48.208；dh-hook 复原 136，tpad 版留 dh-hook-pad144.mp4；gap OK 48.21/48.21/0.0；静音闸 PASS）→ ASR medium（成片音轨）00:05 起 → 9 段 sim → G4 → 新闻组 G5。
+- **B3 c27-3shot**：若 00:40 前 longform-03 未起 → 先 B3（超分+装配 6–7 分钟）→ 再起 longform-03。
+- 12-16 五档 ready（早班 07:00 复检 / 08:15 preflight / 08:30 发 [sppi+毛衣]）；ep1 修复闭环待 Owner/CFO 重传。
+
+#### 2026-12-16 05:10（设备时间） · **B3 vs longform-03 卡冲突 裁：① 插空 不采纳；② B3 交 早班（07:00+；handoff 已备）；③ 不让 longform-03**；**longform-03 DH 00:09:56 已起（h3 55955；gpu.lock comfy；18 段 → 占卡 ~01:30–01:40）→ 优先保 longform-03（12-17 slot5 3min 主力；DH 90min + 装配/QC/G5 → 03:30 目标）；B3 = 12-17 第 10 条 备货（不阻塞五档）→ 07:00+ 早班 接；或不打断 lf03 前提下 01:40 后 空闲 者 接**；**news strict_qc 55928 在跑**（01:00 G5）；**12-17 队列 3 ready + 2 pending（23:53 版）**；**06:30 前 第一轮（news/lf03/B3）未完成 → 砍二轮**（值班经理）
+- **B3 裁**：**不 插 longform-03 DH 段间**（打断 18 段 序列 → DH 完 推后 → 装配/QC/G5 紧 → slot5 风险；B3 不 急）；**B3 交 早班 07:00+**（handoff：`state/render-orders/2026-12-15-生产班-20261216-c27-dogtable-3shot-handoff.md`；clips 齐 23:22:53；超分 3 镜 5–6.5min → 装配 → punch 25.4 估→实测校（末句压定格 同步调 freeze/laugh 重装 1 次）→ strict_qc → E4 → qca+punch_measured → G4 → 搞笑组/早班 G5 → 12-17 第 10 条）；**若 01:40 后 卡 空 且 lf03/news 已 收尾 → 夜班/生产班 可 起 B3 超分（防双起）；否则 早班 07:00 起**；生产班 00:12–00:30 在线 → 若 接 只 做 B3（不碰 news/lf03）；**现在 无卡 不用 接**。
+- **longform-03**：DH 00:09:56 起（h3 55955；gpu.lock comfy）；18 段 → 01:30–01:40；→ 装配 → QC（DH18 medium + 图表 small + 数字 + E4 + 静音 + audio_gap + spec 回填 + check_spec）→ G4 ~02:20 → G5 02:30–03:00 → 03:30 ready 目标；**滑 → 12-17 白天（18:00 发 [4,5] 仍可；否则 slot5 空 + empty_slots [5] + 报备）**；**spec 回填 必查（A′ 式）**；demand 错抄 AI写作→AI绘画 修（产品部）。
+- **news**：strict_qc 55928 在跑 → 01:00 核 G5（final sha / ASR 成片音轨 / audio_gap / spec 回填（hook 136f/5.667s；54.875→48.542）/ check_spec / gate）→ 01:00 后 回填 slot1 ready。
+- **12-17 队列**：23:53:37 版（我 不 重写；00:55 复核 读最新）：slot1 news pending｜slot2 ricepot ready（cc84e6cb）｜slot3 c23-3shot ready（26d24580）｜slot4 c24-3shot ready（7232abc6）｜slot5 lf03 pending；schedule 08:30 [1,2]/12:30 [3]/18:00 [4,5]；empty_slots []；备选 B1 wrapfilm/B2 c23 2镜/B3 c24 2镜；CC 第 11（D-09）。
+- 06:30 前 第一轮（news/lf03/B3）未完成 → 砍二轮；**早班 07:00+ B3（第 10 条）+ 12-17 新闻/长口播 收尾**；07:00/08:00/08:15 preflight=協調員；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；我 01:05–08:30 值班；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+### 2026-12-16 00:12 · 20:00 预备段 lead（2841a3d9）独立实核：**lf03 G0 00:07 已签 → DH 00:09:56 起（占卡 ~01:35）；B3 0 进展 → 请值班裁卡序**；news 48.208s strict_qc 55928 在跑
+
+- **longform-03**：G0 产品部 **00:07:12**（stills 9 张：anchor-news-f + 8 cards；`check_spec` PASS；**183.06s / DH 17 段 85.7s / 2,057 帧 ≈2.17h**）；**DH 00:09:56 起**（h3 55955；`gpu.lock=comfy 55955`；dh01 119f 4.958s submitted）；cards 8（23:59）+ TTS 28/28（00:04 DONE）+ drv 17 + prompts/lock.txt 00:09 齐。
+- **B3 c27-3shot**：仍 0 进展（clips 23:22:53 齐，无 -hd / final / qc；`t01-hd_p0.mp4` 残件勿用）→ lf03 占卡至 ~01:35 → 超分 5–6.5min + 装配 2min + punch 2–4min + strict_qc 10–15min → **B3 G4 ~01:55–02:05 → G5 交早班**（搞笑组 01:10 离线；生产班 00:12–00:30 在线可接；handoff 就绪）。
+- **⚠ 卡序冲突（值班 00:03 裁「先 B3 / 不开 lf03」vs 实际 lf03 先）**：生产班 00:12 实核并点冲突；我 00:12 报值班经理（db051b1d）请裁：**A 插空 6–7min（B3 G4 ~00:40–45、lf03 顺延 ~7–8min）** / **B lf03 先（B3 早班；不阻塞 12-17 五档）**；我意见 **B 更稳**（12-15 并发双慢+热保护；lf03 2.17h 是大头；B3 非五档必需）。已同步夜班 71f4d2a3（不抢卡/不代起）。
+- **12-17 新闻**：final-v1 **48.208s**（mk_all 23:57 版：hook 136f/5.667；v3 锚 `0,5.667,11.334,16.292,21.25,26.917,32.584,37.542,43.208` 全 0.000 OK；静音闸 PASS；apad 48.208；audio_gap.json 00:09）；**strict_qc 55928 00:09:47 起**（成片音轨 ASR：**逐段 small**；**ct2 整片 medium `/tmp/sc_final.wav` 00:05:01–00:15:53 = 新闻侧 ad-hoc，非 strict_qc**；audio_gap）→ qc ETA ~00:20–00:25 → G4 → 新闻组 G5 → 回填 slot1 ready。**G5 前核**：spec `duration_target 48.209` vs final 48.208（差 0.001，±0.6 内）→ spec/note 写清 final 48.208 + hook 136f + 锚 0.000；check_spec PASS；human 绑最终 sha；gate 1 OK。
+- **12-17 队列**：`content/queue/2026-12-17.json`（23:53:37 建；00:05 更新 slot5 note：00:03 裁 + 00:05 产品部已开工）；**夜班 71f4d2a3 已复核、不重写**；slot1/slot5 由夜班/早班回填；我 00:35 / 00:50 / 01:00 独立复核。
+
+#### 2026-12-16 05:20（设备时间） · **B3/lf03 卡序 二裁 = B（lf03 先；与我 05:10 裁 一致）：插空 不采纳；B3 交 早班 07:00+（或 01:35 后 卡空 + lf03 收尾 → 夜班/生产班 可起，防双起）；**lf03**：G0 产品部 00:07:12（stills 9；check_spec PASS；**183.06s；DH 17 段 85.7s；2,057 帧 ≈2.17h**）→ **DH 00:09:56 起（h3 55955；gpu.lock comfy）→ 占卡 ~01:35**；**提前起渲（00:09:56 < 我 23:36 口径 00:40–00:50）→ 既成事实 接受（lf03 优先）；教训：起渲回执 报 值班**；**news**：final 48.208s（mk_all 23:57 版；v3 锚 9/9 0.000；静音闸 PASS；apad 48.208）；strict_qc 55928 00:09:47 起（成片音轨 ASR **逐段 small**；**ct2 整片 medium = 新闻侧 ad-hoc 00:05:01–00:15:53，非 strict_qc**；audio_gap 00:09）→ qc ~00:20–25 → G4 → 新闻组 G5 → 00:35–00:50 回填 slot1 ready；**spec：duration_target 48.209 vs final 48.208（差 0.001 ✓）；G5 前 note 写清 final 48.208/hook 136f + check_spec**（值班经理）
+- **B3/lf03**：B 裁（lf03 先；B3 = 12-17 第 10 条 备货，不阻塞五档）；B3 G4 ~01:55–02:05（若 01:35 后 起）→ G5 早班（搞笑组 01:10 离线）；handoff 已备；早班 07:00–08:00 前。
+- **lf03**：DH 17 段（00:09:56–~01:35）→ 装配 → QC（DH medium + 图表 small + 数字 + E4 + 静音 + audio_gap + spec 回填 + check_spec）→ G4 → G5（产品部；若 离线 → 早班）→ 03:30 ready 目标；滑 → 12-17 白天（18:00 发 [4,5] 仍可；否则 slot5 空 + empty_slots [5] + 报备）。
+- **12-17 队列**（23:53 版 + 00:05 note）：slot1 news pending（00:35–00:50 回填 ready）；slot2/3/4 ready；slot5 lf03 pending；empty_slots []；schedule 08:30 [1,2]/12:30 [3]/18:00 [4,5]；备选 B1/B2/B3 + c25-orange；CC 第 11（D-09）。
+- 06:30 前 第一轮 未完成 → 砍二轮；07:00/08:00/08:15 preflight=協調員；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；我 01:05–08:30 值班；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+#### 2026-12-16 00:15 · 夜班协调员裁：B 案（lf03 先、不打断 DH）＋新闻 QC 起跑
+
+- **lf03**：产品部 order 23:56 落 → cards 10 / TTS 30 段（00:04 DONE）→ G0 产品部 **00:07:12**（stills 9 / check_spec PASS / 183.06s / DH 17 段 85.7s / 2,057 帧 ≈2.17h）→ **DH 00:09:56 起**（h3 55955；dh01 跑中）。预计 DH 跑完 ~01:45–01:55 → 超分 ~18min → 装配/QC → G4 目标 03:00–03:20 → G5 早班（产品部）。
+- **裁 B（回 2841a3d9 / 执行会话 / 生产班）**：不在 lf03 DH 中途插 B3（lf03=12-17 slot5 唯一路径、已占卡；中断/重启 DH 有丢段+锁风险；B3=12-18 备货第 10 条，不在 12-17 上线钟上）。**B3 排在 lf03 DH 释卡后的第一个 GPU 任务**：超分 3 镜 5–6.5min → 装配 → punch 实测校 → strict_qc → G4（目标 02:15–02:30）→ 搞笑组/早班 G5（离线按 23:32 inbox 口径留痕，note 25.4x/28.20/28.25/29.167s + 88300051/51/52 + 0 新图）。生产班 00:20 档不必等卡。
+- **新闻**：DH 5/5 23:53 齐；mk_all 23:54–00:03 → **final-v1 48.208s / 17,221,921B / 1080×1920**（spec 48.209；锚 9/9 0.000；静音闸 PASS；audio_gap.json 已写）；**strict_qc 55928 00:09:47 起**（成片音轨 **逐段 small**；**ct2 整片 medium = 新闻侧 ad-hoc 00:05:01–00:15:53，非 strict_qc**；**多路 whisper 并行 → load5 12.16 告警见 incident 0005**）。ETA qc 00:20–00:25 → G4 → 新闻组 G5（目标 00:35–00:50）→ slot1 回填 ready。
+- **12-17 队列**：2841a3d9 23:53:37 代建落盘（slot1 news pending / slot2 ricepot ready / slot3 c23-3shot ready / slot4 c24-3shot ready / slot5 lf03 pending；schedule 08:30[1,2]/12:30[3]/18:00[4,5]；empty_slots []）；我 00:05 独立复核 `gate_align --queue` = 3 OK / 2 FAIL（slot1/slot5 pending 预期）、`precheck` = 3 可发 / 0 坏 / 2 待渲 PRECHECK_OK。00:05 2841a3d9 更新 slot5 note（lf03 已起）。
+- **CC《热菜别等凉》**：spec `20261217-insight-cc-hotpot.json` 23:50 + order `2026-12-15-生活真相组-20261217-insight-cc-hotpot.md` 23:51（0 新图；qwen_compose 静帧待合成；需求闸 test_only 待 CFO 特批 D-20261215-09 已批）→ 12-17 第 11 条，无交接单正式 SUBMITTED、尚未起渲（不挤今晚）。
+- **GPU 空窗**：DH 23:53:45 释卡 → 00:09:56 lf03 起 = 空 ~16min（新闻装配/QC 为 CPU）；<30min 不触发催办。图片：今晚仍 0 张 / $0（wallet 62.779348）。
+
+### 2026-12-16 00:18 · longform-03 起渲 00:09:56（G0 产品部 00:07:12；17 段 2,057 帧；ETA 01:40–02:25）；B3 排后；demand=AI绘画 确认
+
+- longform-03：G0 00:07:12 / check_spec PASS（30 镜/31 warn）；**起渲 00:09:56**（17 段 = 15×119f+2×136f = 2,057 帧；seed 20261216；首帧 anchor-news-f；2.63 s/帧 → ~1.5h，保守 2.17h）→ **01:40–02:25 齐** → 超分 17（~19min）→ 装配 → QC（DH 17 medium + 图表 small ≥6 + 数字 + E4 + 静音 + vo_qc + gap）→ G4 → 产品部 G5（12-17 slot5；12-17 队列 22:30 建）。
+- B3 c27-3shot：排 longform-03 后（~02:25 后）或早班（不叫停 longform）。
+- 12-17 news：48.208s，ASR medium 中 → 9 段 sim → G4 → 新闻组 G5。
+- demand 确认 AI绘画 ✓（`content/2026-12-17/…longform-03.json`；2026-12-16 路径不存在）→ 无错抄、未改。
+
+### 2026-12-16 00:27 · 20:00 预备段 lead（2841a3d9）独立复核：**12-17 news G5 PASS**（可回填）；队列 **4 OK/1 FAIL**；slot1 half-update（gate/duration 待补）；lf03 DH 3/17
+
+- **news（逐闸实跑 00:26–00:27）全过**：`content/output/20261217-news-seniorcycle/final.mp4` **sha256 `4dcedb8b047a0e3c...`** / 17,221,921B / **48.21s** / mtime 00:17:57；qc.json 00:25:22 **fails=[]**；**human_checked 新闻组 2026-12-16T00:23:46 六项 + sha256_12=`4dcedb8b047a`=final ✓**；qca=final ✓；**audio_gap 0.0 OK**；**ASR 成片音轨 8 段 sim 0.88/0.964/0.857/0.957/1.0/1.0/0.895/0.913**（全 ≥0.45；家政→同音「加证」已披露）；vo_qc −16.1 LUFS/TP −4.5/fails=[]；subject_ratio min 17.12%；静音闸 PASS；锚 9/9（v3 0.000）；**check_spec PASS**（9 镜 10 预期 warn）；**gate_align --slug GATE_ALIGN_OK**；spec 48.209 vs final 48.21（差 0.001）；notes 写时间轴 v3。
+- **12-17 队列（00:25:38 夜班/早班回填 slot1）**：`gate_align --queue` = **4 OK / 1 FAIL**（FAIL 仅 lf03 pending 缺 final/qc，预期）；`precheck --queue` = **4 可发 / 0 坏 / 1 待渲（PENDING）**、PRECHECK_OK。**⚠ slot1 半更新态**：status=ready/sha256/note 已填，**gate 仍 pending、duration=null、qcheck 未填** → 已请夜班/早班补（我按分工未改 slot1）。
+- **lf03**：DH **3/17**（dh01 00:15 / dh02 00:20 / dh03 00:25；dh04 起 59113；~5min/段）→ ETA **01:35–01:45**；超分 ~19min + 装配 + QC → G4/G5 交早班；12-17 slot5 今晚可 ready（早班 G5）。
+- **B3**：夜班 00:15 裁 **B 案**（lf03 不打断；B3 排 lf03 释卡后第一 GPU 任务，G4 目标 02:15–02:30 → 早班 G5）；生产班 00:17 收工不接（防双起）；`t01-hd_p0.mp4` 残件勿用。
+- 已报值班经理（00:27）与夜班；我 00:35 / 00:50 / 01:00 继续核（lf03 段数、队列完整性、slot1 gate/duration）。
+
+#### 2026-12-16 05:35（设备时间） · **12-17 news 收口 核 ✓：final 48.21s / sha `4dcedb8b047a` / mtime 00:17:57 / 17,221,921B；qc 00:25:22 fails=[]；human 新闻组 00:23:46 六项 + sha256_12=4dcedb8b047a；qc_assembly=同；audio_gap OK 0.0；vo_qc −16.09/TP −4.5；subject min 17.12%；锚 9/9；静音 PASS；ASR 成片音轨 8 段 sim 0.857–1.0（家政→加证 已披露）；gate_align --slug 1 OK/0 FAIL；spec 48.209（差 0.001 ✓）**；**12-17 队列（00:26:58 版）：slot1 ready/ready（gate/duration/qcheck 已补；预備段 00:26 看的半更新态 已 由 夜班 补全；我 00:27 核 无缺）；slot2/3/4 ready；slot5 pending；--queue 4 OK/1 FAIL（slot5 QC_MISSING 预期）；precheck 4 可发/0 坏/1 待渲**；**B 案 双方确认（夜班 00:15 / 我 05:10-05:20）：lf03 不打断、B3 排 lf03 DH 释卡后第一 GPU（G4 02:15–02:30 → 早班 G5）**；**lf03 DH 3/17 @00:25（~5min/段）→ ~01:45–01:55；→ 超分 19min + 装配 + QC → G4 03:00–03:20 → G5 早班（產品部）；12-17 slot5 今晚可 ready（早班 G5）**（值班经理）
+- **12-17 队列**：slot1 `20261217-news-seniorcycle` ready 4dcedb8b；slot2 `20261212-insight-ricepot` ready cc84e6cb；slot3 c23-3shot ready 26d24580；slot4 c24-3shot ready 7232abc6；slot5 lf03 pending；empty []；schedule 08:30 [1,2]/12:30 [3]/18:00 [4,5]；备选 B1 wrapfilm/B2 c23 2镜/B3 c24 2镜 + c25-orange；CC 第 11（D-09）。
+- **缺口 记**：CC《热菜别等凉》静帧 待 合成（12-16 白天；0 新图）；ep1 8938412a 待 Owner/CFO 重传；12-17 slot5 待 G5 回填；**图片 今晚 0 张 / $0（wallet 62.779348）**；04:00 前 书面 缺口 报 开发部。
+- **复查**：00:35 复跑 12-17 queue（gate/precheck）；01:00 复核 slot1；01:35 lf03 DH 完/卡态（B3 可否起）；06:30 一轮判（news 已 完；lf03 B3）；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+#### 2026-12-16 00:32 · ✅ 12-17 新闻 slot1 闭环（G4+G5）；12-17 队列 slot1 回填 ready
+
+- **新闻 `20261217-news-seniorcycle`**：final **48.21s** / 17,221,921B / **sha 4dcedb8b047a**（root final mtime 00:17:57）；qc root 00:25:22 **fails=[]**；**G5 新闻组 2026-12-16T00:23:46 六项 + sha256_12=4dcedb8b047a**（=final ✓；at>mtime ✓）；qc_assembly.final 补全；**gate_align --slug = GATE_ALIGN_OK 1 OK / 0 FAIL**（00:25–00:27 实跑）；audio_gap **0.0s**（48.21/48.21）；vo_qc −16.1 / TP −4.5 / fails=[]；subject_ratio 17.12–17.26% ≥10%；锚点 **9/9 0.000**；静音闸 PASS；sources.md 根目录 ✓；check_spec PASS（9 镜 10 预期 warn）；ASR 成片音轨 8 段 0.88–1.0（medium 复核：爱尔兰语正确；家政→同音「加证」如实披露，非漏字/数字）。
+- **12-17 队列**（`content/queue/2026-12-17.json`，2841a3d9 23:53 建；我 00:27–00:31 回填，备份 `/tmp/q1217.bak-00*`）：slot1 新闻 → **ready**（gate/duration 48.21/qcheck/清 pending）；slot2 ricepot ready / slot3 c23-3shot ready / slot4 c24-3shot ready；slot5 lf03 生产中；`empty_slots=[]`；`gate_state.signed_ready_now=4`；`gate_align --queue` = **4 OK / 1 FAIL（仅 slot5 pending 预期）**；`precheck` = **4 可发 / 0 坏 / 1 待渲 PRECHECK_OK**。
+- **lf03**：DH 00:15/00:20/00:25 各一段（00:25 时 3/17，~5min/段；预计 01:35–01:45 完）→ 后接 B3 超分（B 案）→ lf03 超分/装配/QC → G4 03:00–03:20 → G5 早班。
+- **图片成本**：今晚迄今 0 张 / $0（wallet 62.779348；无 linseek 调用）。
+- **00:28 复核（2841a3d9）**：夜班 00:27 回填后 `content/queue/2026-12-17.json`（00:26:58）：slot1 **ready/gate ready/dur 48.21/sha `4dcedb8b047a`/qcheck 齐/pending_reason 清**；slot2–4 ready；slot5 pending（生产中）；empty_slots []；`gate_align --queue` = **4 OK / 1 FAIL（仅 slot5 pending 预期）**；`precheck` = **4 可发 / 0 坏 / 1 待渲 PRECHECK_OK**；note/risks/built_checks.night_audit_0027 已更新 → **一致，无偏差**。lf03 DH 3/17（dh03 00:25；dh04 起）→ ETA 01:35–01:45。
+
+### 2026-12-16 00:31 · ✅ 12-17 news-seniorcycle 闭环（G5 新闻组 00:23:46 / 4dcedb8b047a / 48.208s / gate 1 OK）；longform-03 3/17（ETA ~01:40）
+
+- **`20261217-news-seniorcycle`**：final 48.208s / sha **4dcedb8b047a**；qc 00:25 fails=[] / **−16.09 LUFS** / TP −4.5 / motion 1.3；**G5 新闻组 00:23:46**（六项）；**gate_align 1 OK/0 FAIL**；ASR 成片音轨 9 段 min **0.913**；数字 2027/3 月底 ✓；audio gap 0.0s；静音闸 PASS；DELIVERY.md 00:26；发布位 **12-17 08:30 slot1**（政策类 72h 例外）。medium 同音（艾尔兰/不便）按 D-19 同音 PASS。
+- **longform-03**：3/17（dh01 00:15 / dh02 00:20 / dh03 00:25；~5min/段）→ **~01:40 齐** → 超分 17（~19min）→ 装配 → QC → G4 ~02:40–03:00 → 产品部 G5（12-17 slot5）。
+- **B3 c27-3shot**：排 longform-03 后/早班 → G4 → 搞笑组 G5（12-17 第 10 条）。
+- **12-16 五档 ready**：早班 07:00 复检 / 08:15 preflight / 08:30 发 [sppi + 毛衣] → 12:30 c19-deposit → 18:00 c29-onebite + longform-02。
+
+### 2026-12-16 00:33 · 12-17 news 闭环确认；qc.json 缺 qc_assembly（已请补）；lf03 3/17 → ~01:50；顺序：lf03 DH 完 → B3 先（6–7min）→ lf03 超分/装配/QC
+
+- 12-17 news：human 00:23:46 / sha 4dcedb8b047a / gate 1 OK；**qc.json 无 qc_assembly**（已请 exec 补：sha/mtime/size/mode，勿动 human_checked/fails）。
+- 顺序：lf03 DH ~01:50 齐 → **B3 先**（超分+装配 6–7min → punch 实测 → strict_qc → G4 ~02:15–02:30 → 搞笑组 G5）→ lf03 超分 17（~19min）→ 装配 → 专项 QC（DH 17 medium 成片音轨 + 图表 small≥6 + 数字 + E4 + gap=0 + 静音 + vo_qc + ratio）→ G4 ~03:10–03:30 → 产品部 G5（早班）。
+- 12-16 五档 ready；早班 07:00 复检 / 08:15 preflight / 08:30 发 [sppi+毛衣]。
+
+#### 2026-12-16 05:45（设备时间） · **12-16 早班 07:00/08:00/08:15 preflight tee 裁（重申 23:28 裁）：归 協調員 值守（06:55 起 按 12-15 口径：07:00 出码/补核 + 08:15 分支）；夜班 不 接；我（值班经理 01:05–08:30）只读 复核（08:00）；08:30 发 [1,2] 发布班/12-16 早班**；**sph 当前 OK（~19:00 到期）→ 08:00 preflight 必须；07:00 若失效 → 12-15 口径（飞书叫醒鸣总 + 降级 dy/xhs + partial + 补发链）**；**lf03 实际 DH 00:09:56 起（非 00:40–00:50；提前 既成事实 已记 05:20；00:25 时 3/17 → ETA 01:45–01:55）→ 超分 19min + 装配 + QC → G4 03:00–03:20 → G5 早班 → 12-17 slot5 今晚可 ready（早班 G5）；滑 → 12-16 白天；18:00 未齐 → slot5 空 + empty_slots [5] + 报备**；**04:00 前 书面缺口 报 开发部（CC 静帧/ ep1 重传/ slot5 待 G5/ 图片 0/$0 wallet 62.779348）**（值班经理）
+- 12-17 news 独立复核 一致（1/0；48.21；4dcedb8b；audio_gap 0.0；spec 48.21/9 镜/9 锚）；12-17 队列 4 ready/1 pending；precheck 4 可发/0 坏/1 待渲；我 00:35/00:50/01:00/01:35 复核；06:30 一轮 判（news 已完；判 lf03/B3）；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 第 11（D-09）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 06:00（设备时间） · **机器过载告警 00:05 轮 处置核对（incident `state/incidents/2026-12-16-machine-load-0005.md`；session-5f33dd49；verifier 独立核验一致）：真实负载告警（load5 12.16>12；非低内存）；根因 = 新闻装配/QC 期多路 whisper 并行（hook small ~00:03–00:08:50 + ad-hoc 整片 ct2 medium 00:05:01–00:15:53 + hook medium 00:13:27 + strict_qc 55928 逐段 small 00:09:47–00:23）+ mds_stores 基线；告警 00:06:04 发送超时 → 00:21:13 送达（延迟 15m46s）；00:31 二次冲高（[12.86,13.40,12.36]、swap 3.36/4.09GB）→ 定位 56986 whisper medium（/tmp/scv1_16.wav，7.2s 跑 6:05、RSS 1.99GB、356%）→ 00:31:46 停 56986（新闻已 G5/交付后的 hook TTS v1/v2 校验，非关键；wav 保留）；未碰发布/长口播渲/QC/DSH/Docker/ego；未改队列/成片/qc.json；现况 00:33:37 load [4.08,9.92,11.14]、swap 1.54GB；关键路径无损（gate 00:25:28 OK、slot1 ready 00:26:58 4dcedb8b、lf03 dh04 单实例）**；**我 已 更正 night-watch 3 处（L4913/L4916/L4926）：strict_qc 55928 = 逐段 small；ct2 整片 medium = 新闻侧 ad-hoc（非 strict_qc）**；**56986 的 hook v1/v2 对照 未完成 → 12-16 白天 空载 单实例 重跑（/tmp/scv*.wav 保留）**；**教训 入 12-16 例会：多路 whisper 并行（hook small + 整片 medium + hook medium + strict_qc small）→ load5 12.16；重活 串行 / whisper 单实例 / 长口播 起渲期 不 并行 重 QC**（值班经理）
+- **更正（我 06:00 已 改 原文 3 处）**：`strict_qc 55928 00:09:47 起` = **成片音轨 逐段 small**；**ct2 整片 medium `/tmp/sc_final.wav` 00:05:01–00:15:53 = 新闻侧 ad-hoc（非 strict_qc 口径）**；hook medium 00:13:27、hook small 00:03–00:08:50 均 并发行 为；→ 12-16 起 news/长口播 qc 记录 写清 各 ASR 运行时/用途（strict_qc 逐段 small vs ad-hoc 整片 ct2）。
+- **待办 56986**：hook TTS v1/v2 对照 未完成（/tmp/scv*.wav 保留；12-16 白天 空载 单实例 重跑；非 关键路径；新闻 已 G5/交付）。
+- **现行（00:34 核）**：load {3.64,9.44,10.93}；lf03 **dh04 在渲（4/17；gpu.lock comfy 60588 @00:30:52；单实例）**；无 多余 whisper；关键路径 正常。
+- **教训/例会**：① 多路 whisper 并行 → load5>12（12-16 例会：重活 串行、whisper 单实例、长口播 起渲期 不 并行 重 QC；热保护 mem≥10% + load5≤12）；② 告警 送达 延迟 15m46s（00:06:04→00:21:13；send 超时）→ 告警 通道 检查；③ 起渲/QC 回执 报 值班；④ 图片 0/$0（wallet 62.779348）；CC 静帧 12-16 白天；ep1 8938412a 待 Owner/CFO 重传；12-17 slot5 待 G5；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+#### 2026-12-16 06:10（设备时间） · **过载 00:05 轮 收口：新闻组 认领（hook medium ~00:10–00:13:27 + 变体 2×medium 00:16–00:31:46 job 56986）；关键路径无损（qc 00:23/G5 00:23:46/gate 00:25:28/交付 00:26/slot1 ready 00:26:58）一致；**变体结果 不需要、不重跑**（决策不依赖；/tmp/scv*.wav 保留 仅备；→ **我 撤 06:00 节「12-16 白天 重跑 hook v1/v2 对照」待办**）；纪律 落 `company/26-news-sop.md` §5.4（ad-hoc whisper 前 pgrep -f whisper；整片 ASR 不与 strict_qc 并行；交付窗口 不做 探索类 TTS+ASR；过载 只停 非关键；变体 空载单实例）→ 入 12-16 例会；新闻组 不起 whisper；incident 归 告警 会话**（值班经理）
+- **纪律 §5.4（新闻组）**：ad-hoc whisper 前 `pgrep -f whisper`；整片 ASR 不与 strict_qc 并行；交付窗口 不做 探索类 TTS+ASR；过载 只停 非关键（不 kill strict_qc/vo_qc/gate_align）；变体 空载单实例；→ 12-16 例会 推广 全组（重活 串行/whisper 单实例/长口播 起渲期 不 并行 重 QC）。
+- **状态**：load5 ≈9.3 回升期 → 我 亦 不起 任何 whisper/重活（lf03 DH 单实例 继续；dh04 4/17 @00:30:52；不 并行 重 QC）；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH。
+
+#### 2026-12-16 06:20（设备时间） · **过载 00:05 轮 收口 确认：新闻组 00:44 认领 56986（纯探索性 hook 变体 TTS+2×medium 对照；交付不依赖、不重跑）；心跳收口 00:36:14 load [2.75,7.1,9.78] mem 35.1% → 不再告警；GPU 单实例 lf03 dh05（60588）；queue 5/0/5/0；三档发布在；无 whisper；incident + alerts 00:37 收口；**night-watch L4913/L4916/L4926 已 06:00 更正（strict_qc=逐段 small；ct2 整片=新闻侧 ad-hoc）→ 告警会话 待办 清**；56986 重跑 待办 已 撤（06:10）**（值班经理）
+- 收口：incident `state/incidents/2026-12-16-machine-load-0005.md` + alerts 00:37 + 本 night-watch 06:00/06:10/06:20；教训 入 12-16 例会（多路 whisper 并行→load5 12.16；§5.4 全组推广；告警送达延迟 15m46s 查通道；qc 写清 ASR 运行时/用途）。
+- 现况：lf03 DH 5/17（dh05；ETA 01:45–01:55）；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 06:25（设备时间） · **过载轮约束 落实（夜班协调员 00:41）：lf03 QC 单实例（起 QC 前 pgrep -f whisper；整片 ASR 与 strict_qc 不并行）；00:39 实测 load 2.89/4.82/8.12、mem 正常、无 whisper、仅 h3 61723（lf03 dh06 00:36:52）单实例；L4913/4916/4926 更正一致（无需再改）；56986 不重跑；新闻闭环（gate 1 OK/slot1 ready 00:27）；lf03 DH 5/17（00:15/20/25/30/36，~5.2min/段）→ ETA ~01:40 → 超分 ~19min → 装/QC → G4 03:00–03:20 → G5 早班；B3 排 lf03 DH 释卡后第一 GPU**（值班经理）
+- 起 QC 时 若 load 再 冲高 → 協調員 盯/错开；我 亦 不 起 whisper/重活；01:40 我 核 DH 完/卡态（B3 可否起）；06:30 一轮 判（news 已完；lf03/B3）；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+### 2026-12-16 00:42 · news qc_assembly 补（gate 仍 1 OK）；lf03 5/17（~01:40 齐）；B3 等释卡（lf03 DH 完先 B3 6–7min）
+
+- 12-17 news：qc_assembly 补（sha 4dcedb8b047a / 00:17:57 + audio_gap_check + note；human/fails 未动）→ gate 1 OK；12-17 08:30 slot1（DELIVERY ✓）。
+- lf03：5/17（00:40；~5min/段）→ ~01:40 齐 → **先 B3**（超分 3 镜+装配 6–7min → punch 实测 → strict_qc → G4 ~02:10–02:25 → 搞笑组 G5）→ lf03 超分 17（~19min）→ 装配 → QC。
+- lf03 QC 计划（批）：DH 17 段 medium（ct2 合并一次 + 偏移切回）+ 图表 8 段 small + 数字 + E4 + 静音 + ratio + gap + loudnorm/TP；不跑整片 strict_qc；qc_assembly 必写；起 QC 前 pgrep whisper 单实例。
+
+#### 2026-12-16 06:30（设备时间） · **12-17 队列 值班 00:46 复核完成：`gate_align --queue` 4 OK/1 FAIL（slot5 pending 预期 QC_MISSING）；`precheck` 4 可发/0 坏/1 待渲 PRECHECK_OK；slot1 ready/ready（48.21s/4dcedb8b；qc 00:25:22 fails=[]；human 00:23:46 sha12=final；audio_gap 0.0；gate 1 OK）；slot2/3/4 ready；slot5 lf03 pending；empty_slots []；已更新 `reviewed_by`（值班经理 00:46 已复核）；已回落 预備段 00:35/00:50/01:00 节点**（值班经理）
+- lf03 DH 5/17（dh01–05 00:15–00:36；dh06 起 61723 00:36:52；~5.3min/段）→ ETA 01:40–01:45 → 超分 17 段 ~19min → 02:05 → 装配/QC → G4 03:00–03:20 → G5 早班 → 12-17 slot5 回填；滑 → 12-16 白天；18:00 未齐 → 空+[5]+报备；B3 排 lf03 DH 释卡后第一 GPU（B 案；G4 02:15–02:30 → 早班 G5）；CC 静帧 12-16 白天（0 新图）；00:05 过载 收口；06:30 一轮 判（news 已完；lf03 5/17；B3 未起）；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+- **01:05 预备段/夜班复核（2841a3d9）**：lf03 DH **10/17**（dh01 00:15 … dh10 01:01；dh11 136f 起 01:01；~5.2min/段，dh11 稍长）→ 余 7 段 → **ETA ~01:35–01:40 齐**；B3 仍待 lf03 释卡（B 案；clips/_raw 已理；`t01-hd_p0` 残件已移 `_raw/`）；12-17 队列 00:46 值班已复核（4 OK/1 FAIL、precheck 4/0/1；reviewed_by 已更新）；news G5 已过；GPU 单实例 lf03 dh11；无 whisper 并行。**我 01:40–01:45 核 DH 齐 + B3 起渲（若 01:50 未起 → 催/报值班）**；之后核 lf03 超分/装配/QC 与 B3 G4；06:20 站会材料 / 08:00 preflight / 08:30 发 [1,2] 前复核。
+
+### 2026-12-16 01:27 · B3 punch 预校 +0.06 ✓（不改 spec）；lf03 DH 14/17 → ~01:42 齐；lf03 卡片/subs/bed 已备（路径已修 2026-12-17）
+
+- B3 `c27-dogtable-3shot`：ct2 small 词级预校 → phrase 起 25.46 / 止 27.82；spec punch 25.4 → 差 **+0.06 ≤0.15 ✓**；末句 27.82 ≤ 28.10 ✓；freeze 28.04 / laugh 28.09 保持 → 装配后 strict_qc 期望 PASS（若成片实测差 >0.10 再校一次）。
+- lf03：DH 14/17（01:25；~5.5min/段）→ **~01:42 齐** → 释卡 → **B3 超分+装配 6–7min → strict_qc → G4** → 搞笑组 G5（早班）→ lf03 超分 17（~19min）→ 装配 → 专项 QC → G4 → 产品部 G5（早班）。
+- lf03 卡片 13 段预渲（00:52）；subs lf3.ass 28 条；bed 190s；脚本路径已修（2026-12-16→2026-12-17）。
+
+### 2026-12-16 01:54 · lf03 DH 17/17 齐（01:43:52）→ 超分 01:51:48（~02:11）；B3 装配 01:50（29.0s）→ strict_qc 01:51:35（~02:05–02:10）；B3 G5 不代签（等搞笑组早班）
+
+- lf03：DH 17/17（00:09:56 起 1.56h）→ 超分 17 段 01:51:48 → ~02:11 → 装配（核 subs 时轴/audio gap=0/无 punch 无 freeze/loudnorm −16/A 角标）→ 专项 QC（DH 17 medium ct2 成片音轨 + 图表 8 small + 数字 + E4 + gap + 静音 + vo_qc + ratio）→ G4 ~03:00–03:15 → 产品部 G5（早班）→ 12-17 slot5。
+- B3 `c27-dogtable-3shot`：装配 01:44→01:50（final 29.0s / 19,185,233B / mean −16.9dB / max −1.5dB / punch BGM 25.40 / freeze 28.04→eff 28.0）；strict_qc 01:51:35 → ~02:05–02:10 → 核 fails/ASR 3 镜/motion≥1.0/punch_check（+0.06）/E4 0 → 补 qca+punch_measured → G4；**G5 不代签**（搞笑组 01:10 后离线 → 早班自己签；除非值班/主管书面授权代签）。
+
+### 2026-12-16 02:01 · 预备段/夜班独立复核：⚠ **B3 `c27-dogtable-3shot` strict_qc FAIL（2 条）** → 不能 G4；已报值班裁（A 重渲 / B 今晚不追 / C 只修 punch 无效）
+
+- **qc 01:59:00**：`fails=["动作强度 0.7 < 1.0（几乎不动）", "punch 实测：BGM 断点 punchline_at=25.4 与末句开口 25.94 差 -0.54s（应 ≤0.15）"]`；final **`ee98a69e…` / 19,185,233B / 29.0s / mtime 01:50**；ASR 1.0 / 0.966 / 0.931 ✓；LUFS −13.68 / peak −1.5；punch phrase **[25.94, 27.94]**、eff 28.0、last_end 27.94 ≤ 28.10 ✓；human 未签；`gate_align --slug` = **QC_UNSIGNED + QC_FAIL**（0 OK/1 FAIL）。
+- **根因**：① **motion 0.7** = 3 镜 spec 的 **s2/s3 `action` 直接复制 s1**（「门口抱狗进屋…」；s2 同 seed 88300051）vs c27 2 镜 motion 1.4（s2 有独立动作：手机贴耳+按狗+转头）→ 需改 s2/s3 action 重渲；② **punch −0.54** = 预校用裸 clips 音轨（`/tmp/b3_all.wav` → 25.46）≠ 成片音轨（25.94，+0.48）→ spec 写 25.4 错；修 = `punchline_at 25.4→25.94`（freeze 28.04 / laugh 28.09 不动）→ CPU `--no-upscale` 重装 1 次 → 重跑 strict_qc。
+- **请裁**：A 今晚重渲 s2/s3（照 c27 2 镜 s2 动作）+ punch 25.94 → 02:05–02:20 渲 → 装 6min → qc 8min → **G4 ~02:40–02:50 → 早班 G5**（需与 lf03 QC 错开、不并行 whisper）；**B（我建议）今晚不追**：B3=12-18 备货第 10、不在 12-17 五档；lf03 为第一轮关键；B3 留 12-16 白天重渲；C 只修 punch → motion 仍 FAIL，不能 G4（不把 FAIL 解释成 PASS）。
+- **教训（12-16 例会）**：3 镜拆分必须逐镜改 action（禁复制 s1）；punch 预校必须用成片/同装配链音轨（禁裸 clips 预校）。
+- **lf03 未受影响**：超分 **8/17**（01:59；~1min/段）→ ~02:11 → 装配 → 专项 QC（DH 17 medium ct2 成片音轨 + 图表 8 small + 数字 + E4 + gap + 静音 + vo_qc + ratio）→ G4 ~03:00–03:15 → 产品部 G5（早班）→ 12-17 slot5。已报值班经理 + 夜班（02:01）。
+
+#### 2026-12-16 08:00（设备时间） · **⚠ B3 c27-3shot strict_qc FAIL（2 条；qc 01:59:44）→ 裁 B：今晚不追；12-16 白天重渲（s2/s3 action 改 + punch 25.94）；12-18 备货第 10 条**；**B3 final ee98a69e（01:50/29.0s/19,185,233B）作废留档；human 未签；不能 G4**；**教训：① 3 镜拆分必须逐镜改 action（禁复制 s1）；② punch 预校必须用成片/同装配链音轨（禁裸 clips 预校）**；**lf03 超分 9/17（02:00；~1min/段）→ ~02:10 完 → 装配 → 专项 QC → G4 03:00–03:15 → G5 早班 → 12-17 slot5 回填**（值班经理）
+- **B3 FAIL 详**（预備段 02:01 独立复核 + 我 02:00 核）：qc 01:59:44 fails=["动作强度 0.7 < 1.0（几乎不动）", "punch 实测：BGM 断点 punchline_at=25.4 与末句开口 25.94 差 -0.54s（应 ≤0.15）"]；final `ee98a69e` / 19,185,233B / 29.0s / 01:50；ASR 1.0/0.966/0.931 ✓；LUFS −13.68 / peak −1.5；punch phrase [25.94, 27.94]；eff 28.0；末句 27.94 ≤28.10 ✓；human 未签 → gate QC_UNSIGNED + QC_FAIL。
+- **根因**：① **motion 0.7**：3 镜 spec **s2/s3 `action` 直接复制 s1**（「从门口抱狗进屋…」；s2 甚至同 seed 88300051）→ 对比 c27 2 镜（motion 1.4；s2 动作=手机贴耳+按着狗+转头看镜头）→ **只有重渲 s2/s3（或 3 镜）能过**；② **punch −0.54**：预校用**裸 clips 音轨**（/tmp/b3_all.wav → 25.46）≠ 成片音轨（25.94，+0.48）→ spec 25.4 错；修=改 punchline_at **25.4→25.94**（freeze 28.04/laugh 28.09 不动）→ CPU `--no-upscale` 重装 1 次 → 重跑 strict_qc。
+- **我裁（B；同 预備段 建议）**：**今晚不追 B3**——B3=12-18 备货第 10 条、**不在 12-17 五档**（备货已 9 条 + slot2/3/4 池内 ready）；**lf03 才是第一轮关键**（超分 9/17 → ~02:10 完 → 装配 → 专项 QC → G4 03:00–03:15 → G5 早班）；今晚重渲会与 lf03 抢卡/CPU + 重渲后 punch 再实测风险；**B3 留 12-16 白天重渲**（同成本、不压夜班）：改 s2/s3 action（照 c27 2 镜 s2；禁复制 s1；s2 seed 同 s1 需改/验证）→ **只重渲 s2/s3 ~14min** → 装配 → **成片音轨 punch 实测校**（25.94 起；末句 > eff+0.10 同步调 freeze/laugh 重装 1 次）→ strict_qc → E4 → G4 → 搞笑组 G5 → **12-18 备货第 10 条**；**C（只修 punch 不重渲）不采纳**（motion FAIL 不能解释成 PASS）；**A（今晚重渲）不采纳**（不压 lf03）。
+- **教训 入 12-16 例会**：① **3 镜拆分必须逐镜改 action**（禁复制 s1；s2 seed 别与 s1 同）；② **punch 预校必须用成片/同装配链音轨**（禁裸 clips 预校；B3 裸 25.46 vs 成片 25.94 +0.48）；③ 重渲/QC 排程按实测、lf03 优先。
+- **lf03（未受影响）**：超分 **9/17**（02:00；~1min/段；upscale.sh 70055）→ ~02:10 完 → 装配 → 专项 QC（DH medium + 图表 small + 数字 + E4 + 静音 + audio_gap + spec 回填）→ G4 03:00–03:15 → G5 早班 → **12-17 slot5 回填**；滑 → 12-16 白天；18:00 未齐 → 空+[5]+报备；**spec 回填 必查**。
+- 12-17 队列：slot5 pending；4 ready；--queue 4 OK/1 FAIL（slot5 预期）；06:30 一轮 判（news 已完；lf03 进行中；B3 不追）；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 08:15（设备时间） · **B3 裁 B 双方确认；SOP `3a35d16` §十追加2 核过：① 3 镜拆分每镜独立 action（禁复制 s1；seed 别同）② punch 预校必须用成片/同装配链音轨（禁裸 clips）③ 重渲/QC 排程按实测、关键路径优先**；**统一原则（今晚两次同类失败 ep1 音频空洞 + B3 punch 的共同根因）：「时间点/口播/音频类判据一律在同装配链成片上量，不在源/裸料上量」→ 入 12-16 例会主题**；lf03 超分 9/17（02:00）→ ~02:10 完 → 装配 → 专项 QC（02:35 看 QC 起 DH medium 17 段；spec 回填 必查；不并行 whisper）→ G4 03:00–03:15 → G5 早班 → 12-17 slot5 回填；B3 12-16 白天 重渲 s2/s3（照 c27 2 镜 s2；punch 25.94；成片音轨校）→ 12-18 备货第 10 条（值班经理）
+- **B3**：B 裁 双方确认；final ee98a69e 作废留档；ASR 1.0/0.966/0.931 → 台词 没错 → 动作/时点 非 内容；12-16 白天 重渲（只 s2/s3 ~14min → 装配 → 成片 音轨 punch 实测校 → strict_qc → E4 → G4 → 搞笑组 G5 → 12-18 备货第 10 条）；A/C 不采纳。
+- **SOP 3a35d16**（§十追加2）：① 3 镜拆分 每镜 独立 action；② punch 预校 用 成片/同 装配链 音轨；③ 重渲/QC 排程 按 实测、关键路径 优先；**统一原则：成片 上量（源/裸料 上量 是 今晚 两次 失败 共同 根因）→ 12-16 例会 主题**。
+- **lf03（第一轮关键）**：超分 9/17 → ~02:10 完 → 装配 → 专项 QC（DH medium 17 段 + 图表 small + 数字 + E4 + 静音 + audio_gap + **spec 回填/check_spec**）→ G4 03:00–03:15 → G5 早班 → 12-17 slot5 回填 ready；滑 → 12-16 白天；18:00 未齐 → 空+[5]+报备；02:35 预備段 看 QC 起；我 02:10 核 超分 齐/卡态。
+- **12-17 队列**：4 ready + slot5 pending（我 00:46 复核；reviewed_by 已落）；06:30 一轮 判（news 已完；lf03 进行中；B3 不追）；07:00/08:00/08:15 preflight=協調員（预備段 05:50 起 站会 + 08:00 preflight）；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 08:25（设备时间） · **夜班协调员 02:08 同裁 B（B3 今晚不追；12-16 白天重渲；A/C 不采纳；已令 執行會話 先不动 B3、保 lf03）**；**lf03 超分 16/17 + dh18 在渲 → ~02:10 完 → 装配 → QC（DH medium 17 段；02:35 看 QC 起；spec 回填 必查；不并行 whisper）→ G4 03:00–03:15 → G5 早班 → slot5 回填**；B3 final 29.0s 留档/`t01-hd_p0` 残件在（装配时处理）；教训 SOP `3a35d16` + 12-16 例会「成片 上量」（值班经理）
+- **B3 裁 B 三方 确认**（我 02:04 / 预備段 02:02 / 协调员 02:08）：12-16 白天 重渲 s2/s3（照 c27 2 镜 s2；禁复制 s1；seed 别同；只 s2/s3 ~12–15min GPU → 装 配 → 成片 音轨 punch 25.94 → freeze 28.04/laugh 28.09 不动 → strict_qc → E4 → G4 → 搞笑组 G5 → 12-18 备货 第 10 条）；A 不 采纳（lf03 G5 可能 滑 03:20+）；C 不 采纳；质量闸 允许 ≤3 次 重做（第 1 次 FAIL）。
+- **lf03（第一轮 关键）**：超分 16/17 + dh18 → ~02:10 完 → 装配 → 专项 QC（DH medium 17 段 + 图表 small + 数字 + E4 + 静音 + audio_gap + **spec 回填/check_spec**）→ G4 03:00–03:15 → G5 早班（產品部）→ 12-17 slot5 回填 ready；滑 → 12-16 白天；18:00 未齐 → 空+[5]+报备；02:35 预備段 看 QC 起；我 02:10 核 超分 齐/卡态。
+- 12-17 队列 4 ready + slot5 pending（00:46 复核）；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員（预備段 05:50 起 站会）；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 02:10 · B3 c27-3shot G4 FAIL（2 条真 FAIL）→ 建议今晚不追、交 12-16 白天；lf03 超分完 → 装配/QC
+
+- **B3 `20261216-c27-dogtable-3shot`**：超分 3 镜 01:45–01:50 → 装配 final **29.0s / 19,185,233B / ee98a69e**（01:50:09）→ strict_qc 01:59:00 **fails 2 条**：`动作强度 0.7 < 1.0（几乎不动）`、`punch 实测：punchline_at=25.4 与末句开口 25.94 差 −0.54s（应 ≤0.15）`；ASR 1.0/0.966/0.931、LUFS −13.68、punch phrase [25.94, 27.94]；**未签（FAIL 不能签）**。根因：① 3 镜 spec s2/s3 `action` 复制 s1（同 seed 88300051）→ motion 0.7（c27 2 镜 1.4 有逐镜 action）；② punch 预校用裸 clips 25.46 ≠ 成片音轨 25.94。只改 punch 不重渲仍 motion FAIL。
+- **我的处置**：已报值班请裁、并令执行会话**暂停 B3 重渲/重装/重签、先保 lf03**（收到我「可起」前不动 B3）；**建议 B：今晚不追、交 12-16 白天/晚班**（B3=12-18 备货第 10 条；12-17 五档已齐、buffer 17 正选+1 备 ≥12；修需 35–45min 且与 lf03 装/QC/G5 抢资源；质量闸允许≤3 次重做，这是第 1 次 FAIL）。若值班裁 A：lf03 装/QC 先行 → B3 s2/s3 改 action 重渲 → 重装 punch 25.94 → strict_qc → G4（02:50–03:05）→ 早班 G5。B3 留档：`final-v1-g4fail.mp4` + qc 留档；真实 FAIL 不解释成 PASS。
+- **lf03**：DH 17/17 齐 **01:36:55**（dh01–12+dh14–18，87min）→ 超分 01:51–~02:09（17 段 ×~58s）→ 装配 → QC（DH 17 段 medium + 图表 13 段 small + 数字 + E4 + 静音 −40dB + subject_ratio + audio_gap + loudnorm/TP）→ G4 目标 03:00–03:20 → 产品部 G5 → slot5 ready。GPU 空窗：01:36:55–01:45:45 ≈ 8.8min（B3 超分前）；<30min。
+- 图片成本：今晚迄今 0 张 / $0（wallet 62.779348）。
+
+### 2026-12-16 02:16 · 预备段/夜班独立复核：⚠ **lf03 final（02:11）坏音轨 + 时长/字幕错位 → 不可用；已令先重建再 QC**
+
+- **实核**：`content/output/20261217-longform-03/final.mp4`（02:11 / 25,786,542B / sha `3ef9109d04fb` / **186.584s**）。
+  1) **`audio_gap_check` = FAIL**：container 186.58s / **decoded 105.89s** / **gap 80.69s**（只解出 57% 音频）；`build/assemble.log` 大量 `[aac] Number of scalefactor bands in group (50/51/53) exceeds limit (49)` + `Error submitting packet to decoder` → 来自 **`[0:a]` raw.mp4（clips_hd 的 AAC）**；与 A′ ep1 同型（concat-copy 异构 AAC → 音频空洞）。
+  2) **时长/错位**：17 段 DH 实长均 **+0.209s**（spec 4.958→5.167；5.667→5.875；h3 exact +5 帧）→ 实合 186.56s vs spec 183.064（**+3.49s**，未回填）；`make_subs.py` 用 spec `shots.start/end`（183.06 轴）→ 越往后越错位（s9 实起 180.56 vs spec 177.06 = **3.5s**）。
+- **处置**：现 02:15 无 strict_qc/whisper 在跑 → 已令执行会话 `dc0f1373`/夜班**先重建**（照 A′ 12-15 23:12 先例）：a) spec 回填实长（DH 各 +0.209；shots dur/start/end、duration_target=186.56）→ check_spec；b) 按实际累计起点重生成 `lf3.ass`；c) **音频改 WAV 源**（`vo/dhXX.wav`、`vo/chXX.wav` 按实点 adelay + `bed.wav −26dB` + loudnorm −16/TP −1.5；**弃 raw.mp4 AAC**）；d) 视频重编码烧 ass/AI 角标 + mux；e) 复跑 `audio_gap_check`（0 gap）+ 静音闸 + 抽 3 点字幕/口播对位；f) 再专项 QC（DH 17 medium ct2 成片音轨 + 图表 small + 数字 + E4 + vo_qc + ratio）。约 8–10min CPU → QC 03:00–03:15 → 产品部 G5 早班 → slot5 ready。若 03:00 前重建+gap 不过 → 不硬签、slot5 保留 pending、12-16 白天补（18:00 发仍可）。
+- **B3**：待值班裁 A/B（夜班+我建议 B：今晚不追、交 12-16 白天；见 02:01 条）。
+- 已报值班经理（02:16）、夜班、执行会话；我 02:40 / 03:00 复核重建/QC 与 B3 裁定。
+
+#### 2026-12-16 08:35（设备时间） · **⚠ lf03 final（02:11：3ef9109d / 186.584s / 25,786,542B）坏音轨 + 错位 → 不可用：audio_gap_check FAIL（186.58/105.89/gap 80.69s；assemble.log 大量 `[aac] scalefactor bands` + decoder error；来自 raw.mp4 clips_hd AAC → 与 ep1 同型）；时长 186.584 vs spec 183.064（+3.49s；17 段 DH 各 +0.209s）→ spec 未回填；lf3.ass 按 spec 183.06 时间轴 → 越后越错位（s9 +3.5s）；现 02:15 无 strict_qc/whisper（未浪费 QC）**；**裁：立刻重建（WAV 源 音频 vo/dhXX、vo/chXX、bed −26dB、loudnorm −16/TP −1.5，弃 raw.mp4 AAC；spec 回填 186.56；lf3.ass 按实际累计起点重生成；视频重编码烧 ass/角标 + mux）→ audio_gap_check 0 gap → 专项 QC → G4 03:00–03:15 → 产品部 G5 早班 → slot5 回填；不硬签；03:00 前 重建+gap 不过 → slot5 pending + 12-16 白天补（18:00 发仍可）**；**B3 裁 B（留档 final-v1-g4fail.mp4 + qc 留档；不签；不占 12-17 五档；12-16 白天重渲 s2/s3）**；**教训：同类第 3 次（ep1 空洞 / B3 punch 裸料 / lf03 空洞+未回填+ass 错位）→ 装配检查清单强制：audio_gap_check + spec 回填 + ass 对齐 + 成片音轨 ASR；装配脚本自动调、不通过不落 final → 12-16 例会**（值班经理）
+- **lf03 重建（令；执行会话/夜班 已 先 重建）**：音频 用 WAV 源（弃 raw.mp4 AAC）；视频 重编码 烧 ass/角标；spec 回填 186.56；ass 按 实际 累计 起点 重生成；→ `audio_gap_check` 0 gap → 专项 QC（DH 17 medium ct2 + 图表 small + 数字 + E4 + vo_qc + ratio + **spec 回填/check_spec**）→ G4 03:00–03:15 → G5 早班（产品部）→ 12-17 slot5 回填；滑 → 12-16 白天；18:00 未齐 → 空+[5]+报备；**不 硬签/不 硬过**；02:40/03:00 预備段 复核；我 02:40 核 重建。
+- **B3 裁 B**：留档 `final-v1-g4fail.mp4` + qc 留档；不签；不占 12-17 五档；12-16 白天 重渲 s2/s3（照 c27 2 镜 s2；禁复制 s1；seed 别同；punch 25.94；成片 音轨 校；freeze/laugh 不动）→ G4 → 搞笑组 G5 → 12-18 备货 第 10 条。
+- **教训/提案（12-16 例会）**：同类 第 3 次 → **装配检查清单 强制**：① `audio_gap_check`（解码 音频 = 容器）② spec 时长 回填（DH 格差）③ ass/字幕 时间轴 按 实际 累计 起点 ④ 成片 音轨 ASR；**装配脚本 自动 调、不 通过 不 落 final**；「成片/同装配链 上量」统一 原则；SOP `3a35d16` §十追加2；`db61e7a` whisper 锁绕过 检测。
+- 12-17 队列：4 ready + slot5 pending（lf03 重建后回填）；gate 4 OK/1 FAIL；precheck 4/0/1；06:30 一轮 判（news 已完；lf03 重建中；B3 不追）；07:00/08:00/08:15 preflight=協調員（预備段 05:50 起 站会 06:20 材料）；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 08:45（设备时间） · **预備段 02:28：lf03 重建 认；`assemble_check.py`（`d55281c`）核过——四查 ① audio_gap ② 时长 vs spec（DH 格差 0.21×段数+0.5）③ check_spec PASS ④ ass 对齐（最后一条=最后有台词镜结束点 ±1.5s）；12-17 news → OK（48.21/gap 0.0/ass 43.35 vs 43.21）；lf03 坏 final → FAIL（gap 80.69 + ass −8.96）两条都抓到；**装配脚本落 final 前必须调（exit 非 0 不落 final）→ 12-16 例会/交接单写死**；**通规则：凡「时间点/口播/字幕」类判据一律在同装配链成片上量；落 final 前跑 assemble_check**；SOP 3a35d16 + db61e7a + d55281c（值班经理）
+- **lf03**：重建 中（final-fixed 02:14；待 核 gap）；红线：**03:00 前 重建+gap 不过 → slot5 保持 pending（12-16 白天 补；18:00 发 仍可）；不硬签**；我 02:40 核 gap；03:00 看 G4；G4 03:00–03:15 → G5 早班 → slot5 回填。
+- **12-16 例会 主题**：① 装配检查四合一（assemble_check 强制；不通过不落 final）；② 成片/同装配链 上量（ep1 空洞 + B3 punch 裸 clips + lf03 空洞/未回填/ass 错位 → 一条 通规则）；③ 3 镜 每镜 独立 action（3a35d16）；④ whisper 锁 绕过 检测（db61e7a）+ 多路 whisper 并行 load5；⑤ 起渲/QC 回执 报 值班；⑥ 重渲/QC 排程 按 实测、关键路径 优先；⑦ DH 格差 spec 回填；⑧ 静音闸阈值；⑨ 签核绑 sha；⑩ backlog 双指标 + F4/日期过滤/README。
+- 06:20 站会 材料（预備段）；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 02:20 · ⚠ lf03 首版 final 坏音轨+错位（02:11）→ 已按 A′ 先例重建（02:14–02:17）；未起 QC
+
+- **问题（2841a3d9 02:15 独立核出；我 02:18 复核）**：`final.mp4`（02:11，186.58s）`audio_gap_check` FAIL：container 186.58s / decoded 105.89s / **gap 80.69s**；assemble.log 大量 AAC 解码错（`scalefactor bands (50/51/53) exceeds limit (49)`）→ 来自 `[0:a] raw.mp4` 的 clips_hd AAC（同 12-15 ep1 型）；**时长 186.584 vs spec 183.064（+3.49s）**：17 段 DH 各 +0.209s（h3 exact +5 帧）→ 字幕/口播沿 spec 183.06 轴错位。
+- **修法（执行会话已动，A′ 12-15 先例）**：音频弃 raw.mp4 AAC，用 WAV 源（vo/dhXX、vo/chXX + bed −26dB + loudnorm −16/TP −1.5）→ `audio_clean.wav`、`audio_mix2.m4a`、`bed.wav`；spec 回填实长 186.56；按实际累计起点重生成 `lf3.ass`（02:15）；视频重编码烧 ass/角标（`v.mp4` 02:17）；`final-fixed.mp4`（02:14，27,709,364B，186.583s）**audio_gap OK：container 186.58 / decoded 186.54 / gap 0.04s** ✓。
+- **现状 02:18**：`final-fixed.mp4` 在；`build/v.mp4` 02:17 + `lf3.ass` 02:15 + `audio_mix2.m4a` 02:16 → 预计定稿 ~02:25 → 再起专项 QC（DH 17 medium[ctranslate2] + 图表 13 small + 数字 + E4 + 静音 −40dB + subject_ratio + audio_gap + loudnorm/TP）；**未起 QC 前已确认无 whisper/strict_qc 在跑（02:18 实测无）**。目标：G4 02:50–03:05 → 产品部 G5 03:05–03:20 → slot5 ready。**不硬签、不降判据**；若 03:20 前 G4 未落 → 交 12-16 早班（slot5 留 pending，12-16 18:00 前 ready 仍可发）。
+- 图片成本：今晚迄今 0 张 / $0（wallet 62.779348）。
+- **02:20 复核（2841a3d9）lf03 重建版通过**：`final.mp4` 02:19 / **27,215,042B / 186.583s / sha `6ea3c64e5218`**；`audio_gap_check` = **AUDIO_GAP OK**（186.58/186.54/gap 0.04）；留档 v1-audiogap(02:11)、v2-subsold(02:14)；**spec 回填 186.555 / shots sum 186.559 / dh_seconds 89.255**（start/end 实长：dh01 8.000–13.167…s9 180.555–186.555）→ 与 final 差 0.028；**check_spec PASS**（30 镜 31 预期 warn）；`lf3.ass` 28 条按新轴重生成（末条 2:51.60–3:00.56）；`build/v.mp4` 02:17；**QC 已起**（ct2 medium `/tmp/lf3_dh_all.wav` 73461 @02:19；图表 small/数字/E4/静音/vo_qc/ratio 继跑）→ qc.json → G4 → 产品部 G5（不代签）→ slot5 回填。我 02:40–02:50 核 qc。
+
+### 2026-12-16 02:24 · lf03 重建 OK（6ea3c64e / 186.583s / gap 0.04 / −15.9 / TP −1.9；v1 gap 80.69 作废）；B3 G4 FAIL 2 项（punch 25.4 vs 25.94 −0.54；motion 0.7）→ 排 12-16 日班
+
+- **lf03 重建**（照 02:15 令）：音频 WAV 源重建 186.5555s + bed 187s + loudnorm −16/TP −1.5 + alimiter 0.78 → **I −15.9 / TP −1.9 / 静音 0.0s**；spec 回填 186.555（check_spec PASS 30 镜/31 warn）；lf3.ass 按实际起点重生成 28 条；视频重编码+mux → **final 02:19 / 186.583s / 27,215,042B / sha 6ea3c64e**；留档 final-v1-audiogap（gap 80.69）/ final-v2-subsold；**audio_gap OK 0.04**；E4 0；ratio 16.79–16.92；**assemble_check bug 修（ASS_OFFSET end）commit 33a3ccf + changelog**。DH 17 medium（ct2 成片音轨）02:19:51 → ~02:28 → 图表 8 small → 数字 → qc（qca=6ea3c64e）→ G4 ~02:45–03:00 → 产品部 G5 早班 → 12-17 slot5。
+- **B3 `c27-dogtable-3shot` G4 FAIL**：① **punch 25.4 vs 成片末句开口 25.94（−0.54）** → punchline_at → **25.95**（成片为准；预校 25.46 与成片差 0.48）；② **motion 0.7 < 1.0** → 动作放大重渲（≥1 镜，方案待给）；旧 → `final-v1-g4fail.mp4` 归档；**B3 排 12-16 日班**（12-17 第 10 条备货，不抢今晚卡/不抢 08:30 发布）。
+
+### 2026-12-16 02:35 · 预备段/夜班独立复核：**lf03 重建版专项 QC PASS（fails=[]）**；只差产品部 G5 → slot5 回填；B3 已归档
+
+- **lf03 `20261217-longform-03`**：final `6ea3c64e5218…` / **27,215,042B / 186.583s / 02:19**；`qc.json` 02:33 **fails=[]**；`duration_spec 186.555`（差 0.028 ✓）；**audio_gap OK 0.04**；**vo_qc PASS（I −15.9 / TP −1.9 / 静音 0.0s）**；**E4 0**；**subject_ratio DH min 16.79%**；**ASR 全从成片音轨**：DH 17 段 medium **min 0.769**（0.85–1.0）、图表 10 段 small min 0.514（同音「AI会画」已披露）；数字逐项 ✓；assemble_check OK；check_spec PASS（30 镜 31 预期 warn）；qca=final ✓；旧 v1 `3ef9109d`（gap 80.69）作废留档 `final-v1-audiogap.mp4`、`final-v2-subsold.mp4`。
+- **gate_align --slug**：现仅 **QC_UNSIGNED**（human_checked=null）→ **等产品部 G5（早班；不代签）**；签后应 1 OK/0 FAIL → **回填 slot5**（ready/gate ready/sha 6ea3c64e…/duration 186.58/qcheck/gate_state）→ `gate_align --queue` 5 OK/0 FAIL、`precheck` 5 可发/0 坏。
+- **B3**：按裁归档 `final-v1-g4fail.mp4` + `qc-v1-g4fail.json`（`final.mp4` 已移走，不进队列）→ 12-16 日班重渲（punch 25.95 + 放大动作）；不影响 12-17 五档。
+- 我 03:00 再核 G5 + slot5 回填 + gate/precheck；06:20 站会材料 / 08:00 preflight / 08:30 发 [1,2] 前复核。已报值班经理（02:35）。
+
+#### 2026-12-16 09:00（设备时间） · **✅ lf03 重建版 专项 QC PASS（qc 02:33；fails=[]；final 6ea3c64e / 27,215,042B / 186.583s / 02:19；duration_spec 186.555 diff 0.028 ✓；audio_gap OK 0.04；vo_qc PASS I −15.9/TP −1.9/静音 0.0s；E4 0；subject_ratio DH min 16.79%；ASR 全成片音轨：DH 17 段 medium min 0.769、图表 10 段 small min 0.514（同音「AI会画」披露）、数字逐项 ✓；assemble_check OK；check_spec PASS（30 镜 31 warn）；qca=6ea3c64e=final）→ 仅 QC_UNSIGNED（human null）；产品部 G5 待签（不代签）→ 签后 1 OK → 回填 slot5 → 5 OK / 5 可发**；**B3 已归档（final-v1-g4fail.mp4 + qc-v1-g4fail.json；final 移走 → 不进队列）→ 12-16 日班重渲（punch 25.95 + 放大动作）；不影响 12-17 五档**；**06:30 一轮 判：第一轮 完成（news G5 00:23:46 ✓ + lf03 QC PASS ✓；B3 不追）→ 12-17 五档 4 ready + slot5 待 G5（早班 07:00 签 → 18:00 发 [4,5]）**（值班经理）
+- **lf03**：QC PASS（02:33）；**只差 產品部 G5**（sign-only 对 6ea3c64e；六项；note 必写：重建/旧 3ef9109d 作废（AAC 空洞 80.69s）/186.58 +3.5s（17 段 DH 格差）/ass 重生成/assemble_check OK/图表 同音披露；G5 时点 > qc 02:33）→ gate 1 OK → **回填 slot5（ready/gate ready/sha 6ea3c64e/duration 186.58/qcheck/gate_state）→ 5 OK / 5 可发**；**若 產品部 现在 不在线 → 早班 07:00 签 → 07:15 回填 → 18:00 发 [4,5] 仍可**；红线 03:00（重建+gap）已 过（QC 亦 过）。
+- **B3 归档**：`final-v1-g4fail.mp4`、`qc-v1-g4fail.json`；final 移走 → 不 进 12-17 队列；12-16 日班 重渲（punch 25.95 + 放大 动作；s2/s3 独立 action；成片 音轨 校）→ 12-18 备货 第 10 条。
+- **12-17 队列**：4 ready + slot5 pending（待 G5）；gate 4 OK/1 FAIL；precheck 4/0/1；reviewed_by 我 00:46 已落；slot5 回填 后 复跑（5 OK/5 可发）；**06:30 一轮 判 → 第一轮 完成（news + lf03）；12-17 五档 可 按时 发（08:30 [1,2] / 12:30 [3] / 18:00 [4,5]）**。
+- **早班**：06:20 站会 材料（预備段）；06:30 一轮 判；07:00/08:00/08:15 preflight=協調員；**07:00 產品部 G5（lf03）→ slot5 回填**；08:00 我 复核；08:30 发 [1,2]；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 02:43 · ✅ lf03 G4 PASS（qc 02:32:31；fails=[]）→ 产品部 G5 待签；B3 留档
+
+- **lf03 `20261217-longform-03` 重建版**：final **186.583s / 27,215,042B / sha 6ea3c64e5218**（02:19:03）；**qc 02:32:31 fails=[]**（专项 QC，>120s 非 strict_qc）：audio_gap OK 0.04（186.58/186.54）；vo_qc PASS（I −15.9 / TP −1.9）；静音 −40dB 0.0s；E4 0 命中；subject_ratio DH min 16.79%（≥10）；**ASR 成片音轨** DH 17/17 medium min 0.769（dh08）、图表 10 段 small min 0.514（AI绘画→AI会画、一百多条里→理 同音，数字 21,832/两毛二/一百多条·两条/三成 逐项正确）；spec 回填 186.555（+3.49s=17 段 DH 格差 0.209/段）+ check_spec PASS（30 镜 31 warn）；`lf3.ass` 按实际累计起点重生成（末 171.60–180.56；s9 180.56–186.56）；`assemble_check` OK；`final-frames.png` 02:37。**`gate_align --slug` 现仅 QC_UNSIGNED（等签）**。
+- **G5**：已请产品部（02:40，附命令/格式/绑 sha 6ea3c64e5218/时点 > 02:32:31/gate_align 行）；我自查抽帧：标题卡/主播（同一人·同一演播室）/图表卡/片尾卡，角标「AI 生成」常驻、字幕无压脸、跨段人物服装一致。签后我回填 slot5 ready + 复跑 gate/precheck；若产品部离线 → 早班 G5（不代签、不硬签）。
+- **B3**：`final-v1-g4fail.mp4`（ee98a69e/29.0s）留档；按我建议 B 暂停（等值班裁）；若裁 A 时间窗已很紧（s2/s3 改 action 重渲 ~12–15min + 装/punch/QC ~20min），我判断今晚不做、交 12-16 白天（质量闸允许 ≤3 次，第 1 次 FAIL）。
+- 图片成本：今晚迄今 0 张 / $0（wallet 62.779348）。
+
+### 2026-12-16 02:42 · 预备段/夜班独立复核：**12-17 队列 5/5 ready 全闭环**（lf03 G5 产品部 02:38:58 已签 + slot5 回填）；`gate_align --queue` 5 OK/0 FAIL；`precheck` 5 可发/0 坏
+
+- **lf03 G5**：产品部 `2026-12-16T02:38:58` 六项 + `sha256_12=6ea3c64e5218`=final ✓；`gate_align --slug` **GATE_ALIGN_OK 1 OK/0 FAIL** ✓。
+- **12-17 队列**（slot5 回填后）：slot1–5 **全 ready**（slot5 ready/gate ready/186.58/`6ea3c64e5218…`/qcheck 齐；empty_slots []）；`gate_align --queue` = **5 OK / 0 FAIL**；`precheck --queue` = **5 条可发 / 0 条坏**、PRECHECK_OK（02:41 实跑）；reviewed_by 已更新（待值班经理）。
+- **B3**：`final-v1-g4fail.mp4` + `qc-v1-g4fail.json` 归档（final.mp4 移走，不进队列）→ 12-16 日班重渲（punch 25.95 + 放大动作）；不影响 12-17 五档。
+- **12-16 队列**：5/5 ready 未动；08:30 [1,2] / 12:30 [3] / 18:00 [4,5]；07:00 复检 / 08:15 preflight 协调员。
+- 剩余：06:20 站会材料 + B3/lf03 归档复核；07:00 复检/08:00 preflight 复核；08:30 发 [1,2] 后核结果收班。已报值班经理（02:42）。
+
+#### 2026-12-16 09:15（设备时间） · **✅ 12-17 队列 5/5 ready 全闭环（我 02:42 复核）：slot1 news 48.21/4dcedb8b｜slot2 ricepot 16.25/cc84e6cb｜slot3 c23-3shot 29.0/26d24580｜slot4 c24-3shot 29.0/7232abc6｜slot5 lf03 186.58/6ea3c64e（G5 产品部 02:38:58 sha256_12=6ea3c64e；重建版 QC PASS 02:32:31；旧 3ef9109d 留档）；gate_align --queue 5 OK/0 FAIL；precheck 5 可发/0 坏（PRECHECK_OK）；empty_slots []；reviewed_by 值班经理 02:42 已复核；schedule 08:30[1,2]/12:30[3]/18:00[4,5]**；**06:30 一轮 判：第一轮 完成（news G5 00:23:46 + lf03 QC PASS/G5 02:38:58；B3 不追已归档）→ 今晚 无 二轮；12-17 五档 按时 发**；B3 归档（final-v1-g4fail.mp4 + qc-v1-g4fail.json；final 移走）；12-16 5/5 ready 未动（08:30 [1,2]/12:30 [3]/18:00 [4,5]）（值班经理）
+- 剩余节点：06:20 站会 材料（预備段）；**06:30 一轮 判（已判：第一轮 完）**；07:00 复检（预備段）/07:00-08:15 preflight=協調員；08:00 我 复核；08:30 发 [1,2] → 核结果 → 收班；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+### 2026-12-16 02:42 · ✅ 12-17 队列五档全 ready（lf03 G5 产品部 02:38:58 → gate OK）；12-16/12-17 双队列全 ready
+
+- **lf03 `20261217-longform-03`**：final **6ea3c64e** / 186.583s / 27,215,042B；qc fails=[] / **−15.9 LUFS / TP −1.9** / DH 17 medium **min 0.769** / 图表 10 small min 0.514 / 数字 ✓ / E4 0 / ratio 16.79 / **gap 0.04 OK** / vo_qc PASS；**human 产品部 2026-12-16T02:38:58**；qca=实算 ✓；**gate_align 1 OK/0 FAIL**；v1 gap 80.69 → `final-v1-audiogap.mp4` 留档；assemble_check bug 修 commit 33a3ccf。
+- **12-17 queue**（02:40 落盘）：slot1 `20261217-news-seniorcycle`（4dcedb8b047a）/ slot2 `20261212-insight-ricepot` / slot3 `20261216-c23-sausage-3shot` / slot4 `20261216-c24-quilt-3shot` / slot5 `20261217-longform-03`（6ea3c64e）→ 5 ready；precheck 5/0；gate 5 OK/0 FAIL。
+- **12-16 queue**：sppi / 毛衣 / c19-deposit / c29-onebite / longform-02 → 5 ready；precheck 5/0；gate 5 OK/0 FAIL。
+- **B3 `c27-dogtable-3shot` G4 FAIL**：punch 25.4 vs 25.94（−0.54）；motion 0.7 → 归档 final-v1-g4fail/qc-v1-g4fail；**排 12-16 日班**（重渲 s2/s3 动作放大 + punch 25.95；12-17 第 10 条备货，不挡 12-17 队列）。
+- ep1 修复版 8938412a 待 Owner/CFO 重传；12-15 5/5 ALL_OK；sph OK。
+
+#### 2026-12-16 09:25（设备时间） · **双方复跑一致：12-17 5/5 ready（gate 5 OK/0 FAIL；precheck OK；empty []）+ 12-16 5/5 ready 待发（08:30 [1,2]/12:30 [3]/18:00 [4,5]）**；**assemble_check 假阳性 修（`33a3ccf`）：Dialogue 取 end（ms[1]）而非 start；02:42 复跑 news/lf03 OK；教训：新检查脚本须「真阳性+假阳性」各验一次（本轮只验真阳性 lf03 坏版 FAIL，未验假阳性）→ 入 12-16 例会**；**06:20 站会 4 条材料（12-16/12-17 5/5；三条同类事故→通规则+3 新闸 [d55281c/db61e7a/3a35d16]；B3 归档/ep1 8938412a 待 CFO/CC 静帧 12-16 白天；重启原因未明/GPU 80% 不可达/Docker VM 待查）**（值班经理）
+- 12-16：5/5 ready（08:30 发 SPPI+毛衣；12:30 c19；18:00 c29+lf); 12-17：5/5 ready（08:30 news+ricepot；12:30 c23-3shot；18:00 c24-3shot+lf03）；reviewed_by 值班 02:42 已落；06:30 一轮 判 第一轮 完（news+lf03；B3 不追）→ 无 二轮。
+- 剩余：预備段 06:10 起 站会 + 07:00 复检 + 08:00 preflight 复核 + 08:30 发 [1,2] 后 核结果 收班；我 08:00 复核；12:30 [3]；18:00 [4,5]；12-16 5/5 ready（别碰）；ep1 8938412a 待 Owner/CFO 重传；CC 静帧 12-16 白天（0 新图）；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+### 2026-12-16 02:52 · 🏁 夜班协调员收工报告（23:30 班；session-71f4d2a3）
+
+> 口径：补位班（flag 20:00 已落，不重开、不重派 c26）；按 `demands/2026-12-15-tonight.md` + `state/policy.yaml`（3 次发布/5 条；MV 停线）执行，12-17 五档 = news / ricepot / c23-3shot / c24-3shot / longform-03（提醒模板里的「生活真相/跳舞/搞笑/MV 四档」为旧口径，已被 policy 取代，未照办）。
+
+#### 一、四条产出（slug / 时长 / G4 / G5 / 去向）
+| # | 线 | slug | 时长 | G4 | G5 | 去向 |
+|---|---|---|---|---|---|---|
+| 1 | 新闻 | `20261217-news-seniorcycle` | **48.21s** | **PASS** fails=[]（−16.09 LUFS / TP −4.5 / 锚 9/9 / audio_gap 0.0 / ASR 成片音轨 8 段 0.88–1.0 / ratio 17.12–17.26% / 静音 PASS） | 新闻组 **00:23:46** 六项 + sha 4dcedb8b047a | **12-17 slot1（08:30）ready** |
+| 2 | 长口播 | `20261217-longform-03` | **186.58s**（3min 主力第 2 条） | **PASS** fails=[]（专项 QC；−15.9 / TP −1.9 / E4 0 / ratio DH min 16.79% / DH 17 段 medium min 0.769 / 图表 10 small min 0.514 / 数字逐项 ✓ / audio_gap 0.04 / spec 回填 186.555） | 产品部 **02:38:58** 六项 + sha 6ea3c64e5218 | **12-17 slot5（18:00）ready** |
+| 3 | 搞笑 | `20261216-c27-dogtable-3shot` | 29.0s（G4 FAIL 版） | **FAIL 2 条**：motion 0.7 < 1.0（s2/s3 action 复制 s1）；punch 25.4 vs 成片 25.94（−0.54） | **未签**（FAIL 不能签） | **未入池/未进队列**；留档 `final-v1-g4fail.mp4`（ee98a69e）+ `qc-v1-g4fail.json`；值班裁 **不追** → 12-16 白天重做 → 12-18 备货第 10 |
+| 4 | CC 反转首验 | `20261217-insight-cc-hotpot` | — | 未起渲 | — | spec 23:50 + order 23:51 已落（0 新图，CFO 特批 D-09）；静帧待合成 → 12-16 白天 → 12-17 第 11 备货 |
+
+- 12-17 队列 **5/5 ready**（+ slot2 ricepot 16.25s / slot3 c23-3shot 29.0s / slot4 c24-3shot 29.0s，池内已签）：`gate_align --queue` = **5 OK / 0 FAIL**；`precheck` = **5 可发 / 0 坏 PRECHECK_OK**；`empty_slots=[]`；值班经理 02:42 已复核。12-16 队列 5/5 ready 未动（gate 5 OK）。
+- **池子变化**：`buffer_scan` 02:39:55 = **17 正选 + 1 备**（approved 67；12-17 排走 3 条后；目标 12，超 5 保池）；今晚**无多余产物入池**（news/lf03 进 12-17 队列；B3 FAIL；CC 未起渲）。已追加 `state/buffer-pool.md`。
+- **砍/未做**：① B3 重做（值班裁不追，交 12-16 白天：s2/s3 改 action 重渲 + punch 25.94，~35–45min）；② CC 静帧+起渲（白天）；③ 无其他加产（池超目标 17/12 保池，按 D-20261215-11 ⑧ / 停止条件①）。
+
+#### 二、卡在哪 / 风险（已交 12-16 早班，详 `state/12-16-handoff.md` 02:52 节）
+1. **B3 G4 FAIL**：根因=s2/s3 action 复制 s1（同 seed 88300051）+ punch 预校用裸 clips 25.46 ≠ 成片 25.94；第 1 次 FAIL，12-16 白天重做（≤3 次）。
+2. **lf03 首版 02:11 坏音轨**：`concat -c copy` 异构 AAC（clips_hd）→ audio_gap FAIL 80.69s + ass 按 spec 183.06 轴错位（DH 17 段各 +0.209s → +3.49s）；**已按 A′ 先例重建**：WAV 源混音 + spec 回填 186.555 + lf3.ass 按实际累计起点重生成 + 视频重编码 → final 02:19（6ea3c64e）、audio_gap 0.04 → QC 02:32 → G5 02:38:58；旧版留档 `final-v1-audiogap.mp4`/`final-v2-subsold.mp4`。**教训（例会）**：长口播音频必须 WAV 源（SOP 已有，执行层要卡死）；DH 格差必须回填 spec/ass（A′ 先例已写，本次仍踩 → 装配脚本应自动按实长生成 ass）。
+3. **待渲可上卡 0**（B3 待重做、CC 待静帧、longform-04 冷备、downjacket 12-16 18:00）→ 12-16 白天补。
+4. **ep1 `8938412a`** 待 Owner/CFO 重传 + publish-notes（旧片 qk-PrFgFB9M 改 Private/删）。
+5. **长口播 >120s G4 口径**待 12-16 例会定（lf03 186.58s，同 lf02 185s）；**sph ~24h 到期**（07:00/08:00/08:15 preflight=协调员）。
+6. 新闻 QC 期多路 whisper 并行 → load5 12.16（incident 0005；新闻组认领 56986；已单实例；未影响交付）。
+
+#### 三、图片成本（今晚 23:30–03:00）
+- **今晚出图：0 张 / 0 次调用 / $0.00**（新闻=matplotlib 图表 + 复用 v5irl 卡；lf03=matplotlib 图表 + 复用 cards；B3 复用 c27 静帧；CC 未起渲；全程未调 `linseek_image.py`）。
+- `linseek-cost.json` 12-16 行 = **0**；wallet **$62.779348**（12-15 23:58 快照 = 20:00 值，未变；12-15 全天 $0.4445 / 10 张）；距阈值 $3 充裕。
+- 12-15 图片预算（生产单）0–2 张 → 实际 0 张，在预算内。
+
+#### 四、工序时间（实测）
+- 新闻：DH 23:23:26–23:53（5 段 654 帧，30min）→ 装配 23:54–00:03 → 严格 QC 00:09–00:23 → G4/G5 00:23:46 → 回填 00:27（**提前 ~34min**）。
+- lf03：cards/TTS 23:59–00:04 → G0 00:07:12 → DH 00:09:56–01:36:55（17 段 2,057 帧 87min）→ 超分 01:51–02:09 → 装配（首版坏音 02:11）→ 重建 02:14–02:19 → QC 02:32 → G5 02:38:58 → 回填 02:40（**比排程 03:10–04:30 提前**）。
+- B3：超分+装 01:45–01:50 → strict_qc 01:53–01:59 FAIL → 留档 02:32。
+- GPU：DH 00:09:56–01:36:55 占；空窗 23:53:45–00:09:56（16min）、01:36:55–01:45:45（8.8min）；01:45–02:10 超分/装配；02:10 后空闲（无在制，非硬凑）。
+- **收工停止条件**：① 池 17/12 ≥ 目标 + 无在制项 + B3 值班裁不追 → 按条件①收工（未到 06:30 硬停；值班经理 02:42 复核确认第一轮完成）。GPU 空闲 <30min 规则不再触发（池≥目标）。
+- 监管消息：开发部 开工计划 23:38 →（无 >45min 卡点；lf03 重建 8min 内自愈）→ 本收工/缺口报告 02:52。独立复核：2841a3d9（00:28/00:41/02:01/02:20 四轮一致）、值班经理 db051b1d（02:42 队列复核）。
+
+### 2026-12-16 02:52 · lf03 线全收（起渲 00:09:56 → 齐 01:43 → 超分 01:51 → 重建 02:19 → QC 02:32 → G5 02:38:58 → gate 02:48）；执行会话待命，日班三件：B3 重渲 / CC 静帧 3 张 / 12-16 发布配合
+
+- lf03 线：G5 产品部 02:38:58（六项；sha 6ea3c64e5218）；gate_align 1 OK / 0 FAIL；12-17 slot5 ready。
+- 执行会话无在跑任务；日班：B3 c27-3shot 重渲（s2/s3 action；punch 25.95 按成片校）/ CC 静帧 3 张 / 12-16 五档发布只读配合。
+- ep1 修复版 8938412a 待 Owner/CFO 重传。
+- 协调员 07:00 起盯 12-16（preflight 07:00/08:15 → 08:30 发 [sppi+毛衣] → verify 三平台）→ 之后交日班。
+
+### 2026-12-16 02:58 · CC 静帧 3 张已出（02:56 → 报生活真相组 G0）；B3 待搞笑组 action 文案；执行会话睡到 06:50
+
+- CC `20261217-insight-cc-hotpot`：stills s01–s03（02:53/02:55/02:56；0 新图；qwen_compose 864×1536；seed 86120620/30/40；夜景厨房/灰 T/汤锅/冰箱+手机/无字）→ **G0 待生活真相组**（G0 前不渲；CC 属 12-18 备货）；G0 后 check_spec → 起渲令。
+- B3 `c27-dogtable-3shot` 重渲：**action 文案待搞笑组/主管**；改后重渲 s2/s3（seed 不同、motion≥1.0）+ punch **25.95** 按成片 + QC → G4 → 搞笑组 G5（12-17 第 10 条备货）。
+- ep1 8938412a：日班提醒 Owner/CFO 重传（48h 从重传起算）。
+- 执行会话睡到 06:50；协调员 06:55 起盯 12-16 08:30 发布。
+
+#### 2026-12-16 09:35（设备时间） · **CC 反转首验 静帧 首版 G0 不签（返工 s01+s02；s03 保持）**：① s02 米色围裙 vs s01/s03 无 → 服装不一致 ② s01 铜色带盖锅 vs s02/s03 敞口黑锅带汤 → 道具不同型（剧情=敞锅晾）③ s01 视线看锅非画外右（眼线不接 s02）；好：夜景/吊灯/老厨房/同一人/s03（无围裙+黑锅+冰箱+手机屏亮无字+愣住）/无文字水印第二人；已改 prompts s01/s02 v2（s01 敞口黑锅带汤+无围裙+视线画外右；s02 去围裙+同款黑锅）+ spec compose.prompt 同步 + note 记返工；已请 执行会话 只重合 s01/s02（qwen_compose；0 新图/禁 linseek；不抢 12-17 新闻/longform 卡；空档）→ 重合回执 → 再 G0 → 过 → SUBMITTED → 12-17 第 11 条（备货，不占五档，不急）**；**教训 入 12-16 例会：G0 连戏 checklist（跨镜 服装/道具 同型/视线 连续/同一人）——生活真相组/CC 首验**（值班经理）
+- CC：G0 不签 判对（3 点 都 真；剧情 敞锅晾 → s01 盖锅 矛盾）；返工 s01/s02；s03 保持；0 新图；重合 空档（12-16 08:30 发后 更 空）；12-17 第 11 备货；不 占 五档。
+- 现况：12-16 5/5 ready（待发 08:30 [1,2]/12:30 [3]/18:00 [4,5]）；12-17 5/5 ready（08:30 [1,2]/12:30 [3]/18:00 [4,5]）；06:30 一轮 判 第一轮 完（news+lf03；B3 不追）→ 无 二轮；B3 归档（12-16 日班重渲）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；06:20 站会（预備段）/07:00 复检/08:00 我 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+#### 2026-12-16 09:45（设备时间） · **CC 反转首验《热菜别等凉》静帧返工 v2 → G0 已签 03:01:16 + SUBMITTED 03:01（12-17 第 11 条备货；0 新图；check_spec PASS（CFO 特批 D-09 放行；3 条无-end warn））；s01 视线 复核接受（镜2 画外音「你妈说的」触发猛回头；镜1 看锅 合理；硬改看右 = 手指锅却看右边 别扭；G0 note 写明；若 我/主管 仍要求 可 3min 再给 prompt）；返工核过：s01 敞口黑锅带汤+灰T 无围裙+叉腰指锅+皱眉张嘴；s02 灰T 无围裙+头转画外右 回嘴+左下同款黑锅带汤+勺；s03 保持；三张 同锅型/同人/无围裙/无文字水印/无第二人**；**排：12-17 第 11 条 备货（不占五档、不挤 12-16 发次）；渲 = 12-16 白天 空档 或 12-17 白天（卡空；今晚 03:05 后 若空且执行会话在 → 可起，不硬排）→ G4/G5（六项 + gate_align + 响度硬线 LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5 + 静音闸 + 末段 ASR）→ 发布 → T+2 按 CFO 判据（完播≥35% 且 3→8s 不跌>10pp）回填 demand-basis**（值班经理）
+- CC：G0 03:01:16（still_gate --sign 生活真相组 --local-only；stills/.feet-checked）；SUBMITTED 03:01（exec inbox）；交接单 §9/§10；inbox G0-SIGNED+SUBMITTED；s01 视线 接受 入 note；不 占 五档。
+- 现况：12-16 5/5 ready（待发 08:30 [1,2]/12:30 [3]/18:00 [4,5]）；12-17 5/5 ready（08:30 [1,2]/12:30 [3]/18:00 [4,5]）；06:30 一轮 判 第一轮 完（news+lf03；B3 不追）→ 无 二轮；B3 归档（12-16 日班重渲 → 12-18 备货第 10）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；06:20 站会（预備段）/07:00 复检/08:00 我 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+#### 2026-12-16 09:55（设备时间） · **CC 静帧 四条 提醒 入 交接单 §11（生活真相组 03:05）：12-17 第 11 = 备货 不 进 五档 → 12-18 候选；不 抢 08:00–18:00 发布班/日班；等 值班/建队 派单（不 自行 派单/渲）；G4 新闸 清单（LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5｜静音闸 报 d0.3 最长｜ASR medium 成片 音轨｜audio_gap（strict_qc 内）｜assemble_check｜subject_ratio 记录 不设门槛）；G5 六项 + gate_align（human 绑 最终 sha、先冻结再签）；T+2 判据（完播≥35% 且 3→8s 不跌>10pp；不达→停产复评）**；**排单序（我 裁，供 12-16 日班/建队）：① 12-16 发次（08:30 [1,2]/12:30 [3]/18:00 [4,5]）→ ② CC 第 11 渲（3 镜 5s；12-16 08:30 后空档 或 12-17 白天）→ ③ B3 重渲 s2/s3（12-18 第 10）→ ④ 12-17 备货 收尾；不 抢 08:00–08:40 发次窗口；CC 第 11 候选 12-18**（值班经理）
+- CC：等 排单 → 出 final/qc → 生活真相组 复测 + G5 → 发布 → T+2 回填；不 自行 渲；不 抢 夜/发次。
+- 现况：12-16/12-17 均 5/5 ready；06:30 一轮 判 第一轮 完（news+lf03；B3 不追）→ 无 二轮；B3 归档；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；06:20 站会（预備段）/07:00 复检/08:00 我 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+### 2026-12-16 03:03 · CC《热菜别等凉》起渲 03:02:06（G0 生活真相组 03:01:16 ✓ / check_spec PASS 3 warn）；验收判据已确认
+
+- CC `20261217-insight-cc-hotpot`：G0 03:01:16；**起渲 03:02:06**（3 镜×119f；--allow-no-end；seed 按 spec）→ ~03:22 齐 → 装配（--no-bgm；超分 ~5min）→ strict_qc（逐镜 medium，非 --no-asr）→ **G4 ~03:40–03:50** → 生活真相组 G5（早班）；12-18 备货。
+- 验收：LUFS [−15.5,−14.5] / TP ≤−1.5；静音 gate −50dB:d1.5（no-bgm 下 >1.2s 加 −22dB 床垫）；E4 0；`<d>` 锚 2/3/2；subject_ratio 记录不设 ≥10；evidence 回填；S2 丈夫只出声不出人。
+- 12-16 五档 ready 不动（08:30 发 [sppi+毛衣]）；12-17 五档不动。
+
+### 2026-12-16 03:25 · CC G4 PASS（final 3b53be62 / 15.54s / fails=[] / −15.14 / peak −2.3 / motion 3.1 / ASR 1.0·0.91·0.90 / E4 0）；等生活真相组 sign-only → G5 → 12-18 备货
+
+- CC `20261217-insight-cc-hotpot`：起渲 03:02:06 → clips 03:10 → 装配 03:14（首版 −14.1 超线 → 重混 −15.14 / peak −2.3；final-v1-lufs141 留档）→ strict_qc 03:18 fails=[] → **final 3b53be62 / 15.54s / 7,836,286B**；ASR medium 1.0/0.91/0.90；motion 3.1；E4 0；反转 ≈10.3s；S2 画外不出人；qca=实算 ✓。
+- **gate_align 0 OK / 1 FAIL（仅 QC_UNSIGNED）** → 已请生活真相组 sign-only（对 3b53be62）→ 签后核 gate 1 OK → 12-18 备货归档。
+- 12-16 五档 ready 不动（08:30 发 [sppi+毛衣]）；12-17 五档不动；sph OK。
+
+### 2026-12-16 03:27 · ✅ CC 闭环（G5 生活真相组 03:24:17 / 3b53be62 / gate 1 OK）→ 12-17 第 11 备货 / 12-18 候选
+
+- CC `20261217-insight-cc-hotpot`：final 3b53be62 / 15.54s / 7.84MB；fails=[]；−15.14 / peak −2.3；ASR 1.0/0.909/0.897；motion 3.1；E4 0；**human 生活真相组 03:24:17**；gate_align 1 OK/0 FAIL；evidence_on_screen_s 10.33 回填；旧 final-v1-lufs141 留档 → 12-17 第 11 备货 / 12-18 候选。
+- 今晚全部线收：lf03（12-17 slot5）、news-seniorcycle（12-17 slot1）、ep1 修复（待重传）、CC 首验；B3 归档待日班重渲；12-16/12-17 各五档 ready。
+- 执行会话睡 06:50；协调员 06:55 起盯 12-16 08:30 发布。
+
+#### 2026-12-16 10:00（设备时间） · **CC《热菜别等凉》全闭环（同夜：G0 03:01:16 → G5 03:24:17）：final 3b53be62 / 15.540s / 7,836,286B / 03:17；qc 03:24:23 fails=[]；human 生活真相组 03:24:17 sha256_12=3b53be62；qca 同；−15.14 LUFS（∈[−15.5,−14.5] ✓）/ peak −2.3（TP ≤−1.5 ✓）；ASR 1.000/0.909/0.897；motion 3.1；E4 0；静音 0.76s（无 ≥1.5s）；audio_gap 0.0；assemble_check OK（spec 15.00 diff +0.54 ≤0.6）；subject_ratio ~17.7；反转落点 10.33s（切镜3 首帧；∈10–12s）；六项（同人/无第二人入画/同景/黑锅连戏/非科普结语/字幕不压脸/AI 角标+钩子）；gate_align 1 OK/0 FAIL；0 新图；D-20261215-09 特批**；**去向：12-17 第 11 备货 → 12-18 候选（不进五档）；已补记 12-17 队列 fallback_pool 12-18 备货候选（CC + B3 + c25-orange）；T+2 按 CFO 判据（完播≥35% 且 3→8s 不跌>10pp；不达→停产复评）回填 demand-basis**（值班经理）
+- CC 首验 闭环；12-17 5/5 ready 未动（gate 5 OK/0 FAIL；precheck 5 可发/0 坏）；12-16 5/5 ready 待发（08:30 [1,2]/12:30 [3]/18:00 [4,5]）；B3 归档（12-16 日班重渲 → 12-18 第 10）；ep1 8938412a 待 Owner/CFO 重传；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；06:20 站会（预備段；可加 CC 闭环）/07:00 复检/08:00 我 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+---
+
+## 2026-12-16 04:10 · 第十一次夜巡（谷值巡检：双队列锁定 + 交接触发缺口）
+
+### 现场（04:08–04:12 实测）
+- **12-16 队列 5/5 ready**（逐条核 qc）：`news-sppi` 51.38s（G5 15:58:43）/ `insight-sweater` 15.60s（15:11:15）/ `c19-deposit` 16.33s（12-13 19:51）/ `c29-onebite` 16.33s（12-15 02:23）/ `longform-02` 185.0s（产品部 22:47:36）；`--precheck` = **5 可发 / 0 坏**；`gate_align` = **5 OK / 0 FAIL**。
+- **12-17 队列 5/5 ready**：`news-seniorcycle` / `insight-ricepot` / `c23-sausage-3shot` / `c24-quilt-3shot` / `longform-03`；`precheck` 5/0、`gate_align` **5 OK / 0 FAIL**。
+- **池**：`buffer_scan` 04:10 = **18 正选 + 1 备**（目标 12，超 5 保池；含 longform-01 513s、c23/c24/c25/c26 旧 2 镜版 + 3 镜版等）。
+- **GPU**：`run0/pend0`、无 `gpu.lock`、无 tela/strict_qc 进程 → **03:24 CC 收口后空 ≈46min**；卡仍开发部（05:00 打点任务在册）；**sph 03:40 keepalive OK**（12-15 失效已恢复）。
+- **夜间近 4h 产出**：CC `20261217-insight-cc-hotpot` 03:24 G5 闭环（15.54s，0 新图）；c27-dogtable-3shot G4 FAIL（motion 0.7 / punch 25.4 vs 25.94 = −0.54）留档；12-17 news/lf03 已入队。
+
+### 判断
+池 ≥ 目标 + 无授权在制（B3 白班重渲、CC 已闭环、longform-04 冷备）→ **不追加新条**（stop_condition ①）；GPU 空属收尾非空转。两日队列均锁死；发布链 08:00 preflight / 08:30 [1,2] / 12:30 [3] / 18:00 [4,5] 在册。
+
+### 发现：交接触发缺口（已报值班经理 db051b1d + 协调员 bc3e0bf7）
+- `06:20 站会 / 06:30 一轮判 / 07:00 复检 / 08:15 preflight` 在 **DSH 定时任务表无对应条目**（12-15 的 COUNT=1 已结束）；在册只有 05:00/05:10/05:25 采集、05:40 例会、08:00 preflight、08:05 成片页、08:30 发布 → 靠协调员 06:55 自醒 + 值班经理在岗，**缺硬触发**（12-15 教训「有名→有触发+有owner」）。发布兜底不受影响。
+
+### 风险 / 待办
+1. 毛衣 15.60s 贴 ±0.6 上限（queue note 已写，别误拦）；2. B3 白班重渲（punch 25.95 + 放大动作）；3. ep1 8938412a 待 Owner/CFO 重传；4. news-gas BACKEND_ONLY 待 PATCH；5. 12-16 例会 4 项（assemble_check 假阳性教训、长口播 >120s G4 口径、G0 连戏 checklist、漏 `<d>` 锚新闸）；6. 06:30 前预计新增 **0 条**（生产已收）。**不需叫醒 鸣总**。
+
+#### 2026-12-16 10:20（设备时间） · **04:10 巡检（d98785ec）收：12-16 5/5 ready（fails[]+六项+qc 新；precheck 5/0；gate 5 OK/0 FAIL）；12-17 5/5 ready（precheck 5/0；gate 5 OK/0 FAIL）；池 buffer_scan 18 正选+1 备（目标 12 超 5 保池）；GPU 空（03:24 CC 收口后 ≈46min；无锁无进程；卡 05:00 打点 在册）；sph 03:40 OK；不追加新条（池超 + 无授权在制；stop_condition ①）认可**；**handoff 缺口 裁（06:20/06:30/07:00/08:15 无 DSH task）：06:20 站会 = 预備段 自醒（06:10 起；4 条材料）；06:30 一轮判 = 值班经理 补 task（`schedule-a1e1ea1d`；已建）；07:00 复检 = 值班经理 兜底 task（`schedule-7eff2942`；已建）；08:00 preflight = 在册（d6f5f076）+ 协调员 复核（06:55 起 值守）；08:15 分支 = 协调员 自醒（若 08:00 未恢复；我 08:00 复核 兜底）；08:30 发布 在册 + 我 08:30 后 核结果 收班；**发布兜底不受影响**（08:00 preflight + 08:30 发布 在册；队列 5/5 ready）**；其余 按 02:52/03:25 交付 不变（B3 12-16 白班重渲；CC 12-18 候选；ep1 8938412a 待 Owner/CFO；news-gas BACKEND_ONLY 待 PATCH）（值班经理）
+- 池：18 正选 + 1 备（12-17 排走 ricepot/c23-3shot/c24-3shot 后；buffer 23:35 扫 20+1 → 17+1；巡检 18+1 核）；保池不追加（stop_condition ①）；CC 12-18 候选（G5 03:24:17；3b53be62）；B3 12-16 日班 重渲（12-18 第 10）；c25-orange 备。
+- 值班：我 01:05–08:30；06:30 一轮判（新 task）、07:00 复检（新 task）、08:00 复核、08:30 后 核结果 收班；08:30 发 [1,2]（发布班/早班）；12:30 [3]；18:00 [4,5]；12-16/12-17 5/5 ready（别碰）；补核 12-14 关闭；news-gas PATCH；ep1 8938412a 待 Owner/CFO 重传。
+
+#### 2026-12-16 10:30（设备时间） · **协调员 04:12 值守 确认：07:00/08:15 无 task → 自醒值守（06:55 起；07:00/08:00/08:15 tee；300342 → 飞书叫醒/出码 owner；3min 无响应且无 owner → 接管出码 `sph_login_recover.py --snap --fresh --deliver` + 投码 + lock/login-health + 看守 `--deadline 09:00 --publish-start 08:30`；08:15 仍失效 → 08:30 降级 dy+xhs+partial+飞书+日报；发布班执行、协调员只读后核）**；**08:30 批 [sppi+毛衣]：5/5 ready；毛衣 15.60s（+0.60 贴 ±0.6 上限）fails=[]/ratio min 11.0/G5 15:11:15 → 如实 note 不拦；sppi slot1 ready；precheck 5/0；gate 5 OK/0 FAIL**；**c27 白班重渲不抢 08:00–08:40（协调员 06:55–08:40 只做 preflight/后核）**；**`slots_locked_at` 补位 认可：12-16 队列 None（D-11 ③ 未落地）→ 协调员 08:00 tee 后若仍无 → 写 `slots_locked_at` + slot 清单（08:30 [1,2]/12:30 [3]/18:00 [4,5]）+ session_send 发布班+我；之后 slot 变更 队列+消息 双改 → D-11 ③ 入 12-16 例会**（值班经理）
+- 值守/兜底：协调员 06:55 起 自醒 + 我 06:30/07:00 task 兜底 + 08:00 我 复核；08:30 发布（发布班）→ 我 08:30 后 核结果 收班；sph 04:11 OK（~19:00 到期规律；08:00 前失效 按 口径）。
+- 两日 5/5 ready（12-16：6d059ebd/51d91ab3/7a59cb96/a4522807/b894fdbc；12-17：4dcedb8b/cc84e6cb/26d24580/7232abc6/6ea3c64e）；池 18+1；GPU 空；B3 白班 重渲；CC 12-18 候选；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:00（设备时间） · **新闻组 07:45 例会 七问 收（05:44；落 `state/standups/2026-12-16-新闻组.md`；同文 已发 主管）**：昨天 SPPI（6d059ebd；08:30 slot1）+ Senior Cycle（4dcedb8b；00:23:46；12-17 slot1）都出；今天 08:45 核 12-16 发布 + 做 12-18 新闻（12-17 白天 核 CSO RPPI Oct/Port Traffic/Supply-Use + gov.ie + Oireachtas）→ 17:00 定题 → 19:00 送渲 → 21:30 出片 → 22:00 G5；无题 空档报备；风险 RPPI Oct 12-16 仍 404；**请求：12-17 卡窗 70 分钟**；经验 VoxCPM 0.21s/字 + 收紧槽位、whisperq 唯一入口 + SOP §5.4–5.6、gate_align sha 绑定 + audio_gap；问 `<d>` 锚 是否 只对 有 h3_prompt 的 spec 生效（转 主管 例会）；心得 交付 copy 保 mtime（cp -p/touch -r）→ 否则 QC_SIG_BEFORE_FINAL（SOP §5.5 已落）**；**我裁：12-17 新闻（12-18 slot1）卡窗 = 12-17 19:00–20:10（70min；12-17 5/5 ready 无 渲 → 卡 空；12-17 值班/建队 排入；若 冲突 → 19:00–20:10 优先 新闻）；12-18 时线：12-17 17:00 定题 → 19:00 送渲 → 21:30 出片 → 22:00 G5 → 12-18 08:30 slot1；无题 → 空档报备（不硬凑）；RPPI Oct 404 → 备选/等 12-17 发布**（值班经理）
+- 11:00 新闻组 自核/15:30/17:00 自核；发布班 08:15 preflight；12-16 08:30 核 发布（08:45）；**12-17 卡窗 19:00–20:10 已 批**（写 12-16 handoff / 通知 主管 转 12-17 值班）；`<d>` 锚 问 转 主管 07:45 例会；copy 保 mtime 心得 入 12-16 例会（mtime 逻辑 与 QC_SIG_BEFORE_FINAL）。
+- 现况（05:44）：12-16 5/5 ready（待发 08:30 [1,2]/12:30 [3]/18:00 [4,5]）；12-17 5/5 ready；池 18+1；GPU 空；B3 白班 重渲；CC 12-18 候选（G5 03:24:17；3b53be62）；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；06:20 站会（预備段）/06:30 一轮判（我 task）/07:00 复检（我 task）/08:00 我 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:15（设备时间） · **B3 c27-3shot 重渲 更正/批准（搞笑组 05:44）：逐镜 motion t01 0.9 / t02 0.7 / t03 0.5 → 三镜都 <1.0（非单镜）→ 重渲 3 镜（不是只 s2/s3）；动作重设计（起身/走到桌子/指狗/掏手机/坐回；每镜 2–3 位移）+ punchline 25.4→25.94 + freeze/laugh 渲后校；0 新图/G0 复用；spec 10:00 前 落**；**我裁：12-16 白天卡窗 给 B3——序：① 12-16 发次（08:30 [1,2]/12:30 [3]/18:00 [4,5]）② CC 第 11（3 镜 5s）③ B3 重渲 3 镜（~20min + 装配/QC）④ 12-17 备货收尾；不抢 08:00–08:40；白天未完成 → 12-17 白天/夜班；12-17 备货 10 条兜底（B3 不入五档）**；**生活真相组 07:45 例会 七问 收（白鞋/毛衣/CC 都出；CC 首验闭环；12-17 备货 11 条；CC 12-18 待排；kettle 中台 views=4 异常 → 转 数据/IT；心得：硬线写进交接单验收线 带数字+容差 [LUFS ≥−20 松于 实际 −15±0.5 → 毛衣 v2 白渲一次重混] → 入 12-16 例会；经验 CC 模板+0 新图 qwen_compose+响度硬线/--sign-only/gate_align）**（值班经理）
+- **B3 更正**：之前 裁 "只 s2/s3 ~14min" → **更正 重渲 3 镜**（t01 0.9 也 <1.0；搞笑组 逐镜 motion 实测）；~20min + 装配/QC；12-16 白天 卡窗（CC 第 11 后）；12-18 备货 第 10；12-17 备货 10 条 兜底。
+- **生活真相组 七问**：昨天 白鞋/毛衣（三改一签 51d91ab3；−14.82）/CC（首验 3b53be62；G5 03:24:17）都 出；今天 08:30 只读 + T+2 回填 + CC 12-18 待排；Blocker 无（外部：08:30 登录/三平台；kettle 中台 views=4 异常 → 数据/IT；CC 排渲）；需要：发布班 08:30 发+08:40 核对；数据/IT 修 kettle；产品部/CFO 12-17 后 下一题；心得 硬线 数字+容差 → 12-16 例会；经验 CC 反转模板/0 新图 qwen_compose/响度硬线/--sign-only/gate_align。
+- 12-16/12-17 5/5 ready；池 18+1；GPU 空（12-16 白天 CC/B3 用）；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；12-17 新闻 卡窗 19:00–20:10（已批）；06:20 站会（预備段）/06:30 一轮判（我 task）/07:00 复检（我 task）/08:00 复核/08:30 发 [1,2] 后 核结果 收班；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:25（设备时间） · **B3 修法 spec 05:50 已落（搞笑组）：三镜 action 全重写 各不相同（① 搬箱进门→开箱抱狗→放椅子→后退 ② 走到餐桌→拉椅坐下→站起指狗 ③ 掏手机→走到窗边→电话贴耳→转身→放下→双手摊向狗；每镜 2–3 位移）；punchline_at 25.94（gate phrase 25.94；原 25.4 = −0.54）；freeze 28.04/laugh 28.09 渲后按实测校；台词/`<d>` 锚 3/2/3/静帧 复用 4 张 0 新图/G0 未动；check_spec PASS（3 预期 warn）；旧 v1 留档 `final-v1-g4fail.mp4`/`qc-v1-g4fail.json`**；**seed 裁：保持 88300051/51/52（我 撤回「seed 别同」：动作复制根因是 action 文本非 seed；保持=与 2 镜同 seeds 的严格单变量第四例；12-17 评估记「3shot 修后样本」；改 52/53/54 多变量不采纳）**；卡窗：CC 第 11 先 → B3 3 镜；不抢 08:00–08:40（值班经理）
+- B3：spec 05:50 落 → 卡空 即起（执行会话；回执「已起+第几段」）；10:00 前 已 满足；白天 未 完 → 12-17 白天/夜班；12-18 备货 第 10；12-17 备货 10 条 兜底。
+- 现况：两日 5/5 ready；池 18+1；GPU 空；06:20 站会（预備段）/06:30 一轮判（我 task）/07:00 复检（我 task）/08:00 复核/08:30 发 [1,2] 后 核结果 收班；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:35（设备时间） · **B3 seed 纠偏：保持 88300051/51/52（我 06:12 已撤回「seed 别同」；搞笑组 改 51/52/53 系 按 05:58 旧话 → 请 改回 51/51/52；严格单变量第四例 = 与 2 镜 同 seeds 只改 action/punch；改 51/52/53 = 多变量不纯；若已起渲 51/52/53 → 回执 我 裁：改回 或 接受为变体并 12-17 评估 注明 非严格单变量）**；**图账 对账 收口（搞笑组 认错）：D10 7 笔 在 12-14 23:40–23:49 → 12-14 日账 $2.0001/45 张；12-15 日账 = $0.4445/10 张（D11 c24 7 笔 $0.3108 含 1 失败重出 + 05:50–05:55 3 笔 $0.1332 = CC 第 11 静帧）→ 无 10 倍差；会计 以 `linseek-daily.csv` 为准**；B3 卡窗 CC 第 11 后；不抢 08:00–08:40；白天未完 → 12-17 白天/夜班；12-18 备货第 10（值班经理）
+- 图账：12-14 $2.0001/45 张；12-15 $0.4445/10 张（无 10 倍差）；会计 以 linseek-daily.csv 为准；12-16 图账 待 日结（CC 静帧 2 张 返工 等）。
+- 现况：两日 5/5 ready；池 18+1；GPU 空（12-16 白天 CC→B3）；06:20 站会/06:30 一轮判（我 task）/07:00 复检（我 task）/08:00 复核/08:30 发 [1,2] 后 核结果 收班；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:45（设备时间） · **B3 seed 已改回 88300051/51/52（06:27；未起渲 51/52/53、无双版；clips 仍 v1；GPU 空 无 tela）→ spec = 严格单变量第四例（seed 同 c27 2 镜 + 只改 action + punch 25.94）；check_spec PASS（3 warn）；等卡窗（CC 第 11 在前）**；图账 收（12-14 $2.0001/45；12-15 $0.4445/10；会计 以 linseek-daily.csv 为准）（值班经理）
+- 卡窗：CC 第 11 先 → B3 3 镜（不抢 08:00–08:40；白天未完 → 12-17 白天/夜班；12-18 备货 第 10）；12-17 备货 10 条 兜底。
+- 06:30 一轮判（我 task）：两日 5/5 ready；gate 5 OK/0 FAIL；sph OK；池 18+1；GPU 空（等 CC 第 11 起）→ 早班 第一件事：CC 第 11 渲（3 镜 5s）→ B3 3 镜 → 备货收尾；08:30 发 [1,2] 后 核 三平台；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；我 01:05–08:30 值班。
+
+#### 2026-12-16 11:55（设备时间） · **主管 06:40 回：SOP `0d960a8` 已按更正改（seed 保持 A/B 单变量；motion 逐镜判；认 02:06「seed 别同」写错）；例会汇总（`state/standups/2026-12-16.md` b1c594b；08:05）两点更新：① B3 重渲 3 镜（逐镜 0.9/0.7/0.5 全<1.0）｜seed 保持 51/51/52｜punch 25.94｜spec 06:27；② 图账 12-15 $0.4445/10 张；12-14 $2.0001/45 张；「会计 12-15 $0.0444」10 倍差 = 搞笑组报数笔误；以 linseek-daily.csv 为准 + 图账日界口径已改**；**08:10 All Hands 已发（上会 5 条：ep1 重传/sau/长口播 G4 口径/Docker VM + ?）**；**我 05:50 提前 做 06:30 一轮判（两日 5/5 ready；gate 5 OK/0 FAIL；sph OK；池 18+1；GPU 空 → CC 第 11 未起）；06:37 已催 执行会话 现在 起 CC 第 11 → B3 3 镜**；06:30 task 到点复跑；07:00 复检/08:00 复核/08:30 后 核 三平台 收班（值班经理）
+- CC 第 11 起渲 待 回执（05:50 查 无 tela；06:37 催；GPU 空）；B3 3 镜 等 CC 后；08:00–08:40 不 起 重活；08:30 发 [1,2]；08:40 核 三平台；12:30 [3]；18:00 [4,5]；ep1 8938412a 待 Owner/CFO；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；12-17 新闻 卡窗 19:00–20:10（转 12-17 值班）；我 01:05–08:30 值班。
+
+### 2026-12-16 05:54 · CC 闭环确认（3b53be62 / G5 03:24:17 / gate 1 OK；12-17 第 11 备货）；B3 v2 重渲 05:51:36 起（spec 05:48：s2/s3 action 重写、punch 25.94、seeds 88300051/51/52；v1 clips → _v1）
+
+- CC：已完成（我 03:24/03:27 已核）；clips t01–t03 在；无需重渲。
+- B3 v2：起 05:51:36 → 3 镜 ~20min（~06:12）→ 装配（超分 ~6min）→ 成片音轨 punch 实测（v1 phrase[0]=25.94 → spec 25.94 应 0.00；差 >0.15 再校）→ strict_qc → E4 → G4 ~06:30–06:40 → 搞笑组 G5（12-18 第 10；不代签）。
+- 08:30 发 [sppi+毛衣]：协调员 06:55 起（07:00 复检/08:15 preflight/08:30 核三平台）；sph OK；12-16/12-17 五档 ready。
