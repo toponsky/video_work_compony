@@ -170,7 +170,9 @@ def main():
         q = json.load(open(a.queue, encoding="utf-8"))
         _day = q.get("day") or os.path.basename(a.queue)[:-5]
         for it in q.get("items", []):
-            if it.get("status") in ("published", "rejected"):
+            # 2026-12-16 CFO D-20261217-03：deferred＝本档不发（如 longform-02 延期），
+            # 不是"待发条目"，--queue 核验不该把它当 FAIL（否则 1 OK / 1 FAIL 误导值班）
+            if it.get("status") in ("published", "rejected", "deferred"):
                 continue
             targets.append((it["slug"], it, _day))
     else:
