@@ -114,7 +114,7 @@ def check_one(slug, item=None, day=None):
                         _legacy = not _cs
                         if _att and _qmt > _att + 5:
                             _msg = (f"QC_STALE_SIGN qc.json 被改于 {_t.strftime('%H:%M:%S', _t.localtime(_qmt))}"
-                                    f"（签核 {_at}）→ 签后改 qc = 签核作废（重签）")
+                                    f"（签核 {_at}）→ 签后改 qc = 签核作废（重签）｜注记请写 06-qc.md，勿改 qc.json")
                             # 旧签（无 qc_sha12）无法判「内容」是否变 → 只 warn（不挡 12-17 发布）；有指纹的新签 → FAIL
                             (warns if _legacy else fails).append(_msg if not _legacy else _msg + "［legacy 签，仅警告；请重签拿指纹］")
                         if _cs:

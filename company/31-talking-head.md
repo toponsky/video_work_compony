@@ -246,3 +246,11 @@
 - 实测（12-16）：lc4/lf04 17 段 = **5.0 min/段 ≈ 3.0 s/帧**；pilot 01 同速（13:58 → 14:13 = 5.0 min/段）
 - 错例：CFO 21:12 的「1807 帧≈50min」是按 **1.7 s/帧** 估的 → 实测 3.0 s/帧 → **翻倍**（01 90min 不是 50min）
 - 规则：**用最近 3 段的实测均分钟 × 段数**；不给"更快"假设；滑点按实测重算再报
+
+### §十二 签核后不许改 qc.json（2026-12-16 22:16 审查部 / CFO）
+
+- 签核 = `qc.json` 的 `human_checked`+`qc_sha12`（内容指纹）**与该文件内容绑定**：**签后任何 qc.json 改动 → gate 判 `QC_SIGN_MODIFIED`/`QC_STALE_SIGN`（签核作废）**
+- **签后的注记/前值/证据一律写 `06-qc.md`（+ audit），不要写回 qc.json**（c28 21:40 被生产组重写 qc 就是这种事）
+- 流程：先预置 `audio_gap`/`g5_note` 等非 human 字段 → 最后 `strict_qc --sign-only` → **之后不动 qc.json**
+- 重签：`--sign-only` 会保留旧 `human_checked.note/prev_*`（不清空）；但 `by/at/sha/qc_sha12` 以本次为准
+- 机检文案：E4 无命中写「镜内硬切 0（切点命中 N）」

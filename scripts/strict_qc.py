@@ -332,11 +332,14 @@ def main():
         _miss = [x for x in _need if x not in _ok]
         if _miss:
             print("SIGN_ONLY_MISSING " + ",".join(_miss)); sys.exit(4)
+        _oldh = q.get("human_checked") or {}
+        _extras = {k: v for k, v in _oldh.items()
+                   if k not in ("by", "at", "items", "sha256_12", "frames_sheet", "qc_sha12")}
         q["human_checked"] = {"by": a.sign, "at": _st.strftime("%Y-%m-%dT%H:%M:%S"), "items": _need,
                               "sha256_12": hashlib.sha256(open(a.video, "rb").read()).hexdigest()[:12],
-                              "frames_sheet": a.frames,
-                              "qc_sha12": _qc_content_sha12(q)}
-        q["human_checked"]["qc_sha12"] = _qc_content_sha12(q)  # 含自身前的指纹（写完后重算，排除 human）
+                              "frames_sheet": a.frames}
+        q["human_checked"].update(_extras)   # 2026-12-16 22:16 审查部：重签不要抹掉旧 note/prev_*
+        q["human_checked"]["qc_sha12"] = _qc_content_sha12(q)
         json.dump(q, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"SIGN_ONLY_OK {a.sign} @ {q['human_checked']['at']} sha={q['human_checked']['sha256_12']}")
         sys.exit(0)
@@ -489,6 +492,10 @@ def main():
         info["e4"] = _e4
         if _e4["hits"]:
             fails.append("E4 镜内硬切 " + "、".join(f"t={t} score={s}" for t, s in _e4["hits"]))
+        else:
+            # 2026-12-16 审查部：文案统一「镜内硬切 0（切点命中 N）」
+            info["e4_text"] = f"镜内硬切 0（切点命中 {len(_e4.get('warns') or _e4.get('cuts') or [])}）"
+            print("E4:", info["e4_text"], flush=True)
     except Exception as _e:
         info["e4_error"] = str(_e)[:120]
     if any((s.get("line") or "").strip() for s in shots) and not a.no_asr and has_audio:
