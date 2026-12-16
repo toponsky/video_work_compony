@@ -15,11 +15,10 @@
    3
   ],
   "18:00": [
-   4,
-   5
+   4
   ]
  },
- "schedule_note": "08:30 发 [1,2]（slot1 SPPI 新闻 + slot2 毛衣）；12:30 发 [3]（c19）；18:00 发 [4,5]（c29 + longform-02；slot5 23:15 未 ready → 仅发 slot4，slot5 空 + 报备）。与 12-15 同发次。",
+ "schedule_note": "08:30 发 [1,2]（SPPI + 毛衣）；12:30 发 [3]（c19）；**18:00 只发 [4] c29**（slot5 longform-02 按 D-20261217-03 **延期**：审查部 G5 subs FAIL + 口播「52 条」vs 现 58 条 + 「100+ 篇剧本」vs 107/104 spec JSON 口径 → 改口播 2 段+重渲+重烧字幕+重装+QC → 审查部重签 → 12-18 备货）。",
  "profile": "Profile 2",
  "profile_note": "API 路径默认 Profile 2；每批前 15 分钟 `preflight_sph.py` 必须 PASS 并 tee 留时间戳（08:15 / 12:15 / 17:45）；07:00 先验证视频号登录。12-15 视频号 300342 中断 20.5h（12-14 22:40→12-15 19:00，已恢复，19:01–19:07 补发 5 条）；若再失效 → 按 degrade_on_sph_fail 降级 dy+xhs + `published_partial` + 飞书 + 日报，扫后补发 owner=当班值守→建队班→12-16 08:00 preflight。",
  "carryover_check": {
@@ -34,7 +33,7 @@
   "nested_backup_blocked": 0,
   "note": "12-15 顶层 5/5 published（三平台齐 ALL_OK）；递归扫 status∈(backup/ready/pending) 且 file 存在 = 4 条嵌套 backup（3 个唯一 slug：wrapfilm / c19-deposit / v12），逐条四查+sha256_12+qc_assembly+gate_align+audio_gap 全过、均未发布 → **0 条被拦**；c19 已取为 12-16 slot3。12-15 已发 5 条 + 12-16/12-17 全库 audio_gap_check 唯 ep1（longform-01）FAIL → 修 排 A′/B2 后/夜班（长口播-01；不影响 12-16）。"
  },
- "empty_slots_note": "无空槽：五档全有片/已签（slot1–4 ready；slot5 longform-02 于 22:47:36 G5 签核、23:15 判 ready）。不写 empty_slots:[5]。若 18:00 前 slot5 因标准口径被 CFO 拦下 → 改为 slot5 空 + empty_slots:[5] + 报备（不拿未签核片顶）。",
+ "empty_slots_note": "**slot5 空（D-20261217-03 延期）**：lf02 需改口播 2 段（dh03/dh15）+ 重烧断行字幕 → 重渲/重装/QC → 审查部 G5 重签 → 12-18 备货。18:00 只发 slot4 c29（不连坐）。",
  "gate_state": {
   "signed_ready_now": 5,
   "signed_ready_now_note": "slot1 `20261216-news-sppi`（qc 17:58:43 > final 17:53:13 / fails=[] / G5 新闻组 17:58:43 六项 / sha256_12=6d059ebd / gate_align 1 OK）、slot2 `20261216-insight-sweater`（qc 15:14:10 > final 14:25:45 / G5 生活真相组 15:11:15 六项 / sha256_12=51d91ab3 / gate_align 1 OK）、slot3 `20261213-c19-deposit`（qc 18:05:25 > final 12-13 19:36:57 / G5 搞笑组 12-13 19:51:34 六项 / sha256_12=7a59cb96 / gate_align 1 OK）、slot4 `20261214-c29-onebite`（qc 18:05:26 > final 02:14:26 / G5 搞笑组 02:23:46 六项 / sha256_12=a4522807 / gate_align 1 OK）、slot5 `20261216-longform-02`（qc 22:51:35 > final 21:53:26 / fails=[] / G5 产品部 22:47:36 六项 / sha256_12=b894fdbc / gate_align 1 OK；185.00s 长口播专项 QC——G4 120s 口径风险见 open_risks）；**5/5 ready**；precheck 5 可发/0 坏；gate_align --queue 5 OK/0 FAIL；12-17 备货 8 条（+B2 待 G4/G5 → 9）。",
@@ -65,14 +64,16 @@
   "**长口播 G4 时长口径（CFO/鸣总）**：longform-02 185.00s 超 company/23 G4「5–120s」；qc 为长口播专项 QC（非 strict_qc 产物）；company/23 无长口播例外、队列无「鸣总 免审」→ 四查虽过、发布闸可发，但按唯一标准有 G4 合规缺口。建议：鸣总/CFO 书面确认长口播时长口径并写入 company/23 例外，或改 ≤120s；12-16 18:00 slot5 发布与否请 CFO 明确（不擅自放宽）。",
   "ep1 longform-01 音频空洞修+重签+YouTube 重传（Owner/CFO；不占 12-16）",
   "c19/c29 desc 已于 23:00 建队班修正（原 12-16 队列 desc 与剧情不符：c19 写成租房押金；c29 写成一只接一只）；发布班按本队列最新 desc/short 执行。",
-  "【CFO 2026-12-16 19:50 已定】长口播专项 QC：company/23 G4「5–120s」不适用（已写例外）；12-16 18:00 lf02 照发，与 slot4 同批。"
+  "【CFO 2026-12-16 19:50 已定】长口播专项 QC：company/23 G4「5–120s」不适用（已写例外）；12-16 18:00 lf02 照发，与 slot4 同批。",
+  "【已裁 D-20261217-03】lf02 延期（18:00 slot5 空；只发 slot4）；修复排 12-17 白天 → 12-18 备货。"
  ],
  "open_risks": [
   "**长口播 185.00s 超 company/23 G4 5–120s**（qc 为长口播专项 QC，非 strict_qc；无鸣总免审）→ 发布闸四查过，但按唯一标准有 G4 口径缺口；需 CFO/鸣总 书面确认（见 owner_decisions_needed）。",
   "slot5 185.00s（+2.07% vs 原 181.30；DH 格差 18×0.21s）；静音 −35dB 1.505s 贴边（按 −40dB 1.434s 判 PASS，12-16 例会统一阈值）；整片 medium 未跑（DH 18 段 medium + 图表 small 8 段，可复跑）。",
   "slot2 毛衣 15.600s = spec 15.0 +0.60 贴 ±0.6 上限（重混 loudnorm +0.06s）→ 发布 note 如实写。",
   "12-16 视频号登录若再失效 → 降级 dy+xhs + published_partial（补发链）；08:00 preflight 必跑。",
-  "ep1 修排后/夜班（不占 12-16 slot1–4）；news-gas 中台 BACKEND_ONLY 待 PATCH（协调员/发布班/IT）。"
+  "ep1 修排后/夜班（不占 12-16 slot1–4）；news-gas 中台 BACKEND_ONLY 待 PATCH（协调员/发布班/IT）。",
+  "slot5 空：lf02 延期（subs FAIL + 口播 52 vs 58 + 100+ 篇 vs spec JSON 口径）；12-18 备货修复中。"
  ],
  "items": [
   {
@@ -186,7 +187,7 @@
    "title": "AI 写作能不能替人写？我们用 DeepSeek 写了 100+ 篇剧本之后",
    "short": "AI写作能替人写吗",
    "desc": "我们用 DeepSeek 写了 100 多篇短剧本：能写，但第一遍不能直接拍；模型只负责初稿，质量判断必须由人完成。3 分钟主力首条。本视频由 AI 生成。#AI写作 #长口播 #AI生成",
-   "status": "ready",
+   "status": "deferred",
    "platform": "sph",
    "line": "长口播",
    "gate": "ready",
@@ -196,7 +197,7 @@
    "duration": 185.0,
    "qcheck": "四查全过（2026-12-15 建队班 22:30/23:00 实核）：qc 22:51:35 > final 21:53:26；fails=[]；human_checked 产品部 2026-12-15T22:47:36 六项齐 + sha256_12=b894fdbc；qc_assembly.final.sha256=b894fdbc… 与成片实测一致；gate_align 1 OK/0 FAIL；audio_gap 0.01s；185.00s / 1080×1920 / −16.18 LUFS / TP −2.07 / peak −2.1dB / DH 18 段 medium min 0.811 / 图表 small 8 段 / 数字 6/6 / E4 0 / subject_ratio min 16.74% / 静音 −40dB 1.43s（−35dB 1.505s 贴边注）；未发布。",
    "pending_reason": "已解除：产品部 G5 2026-12-15T22:47:36 六项签核（sha b894fdbc）；主管 22:53 亲手核 ready；23:15 判 ready。",
-   "note": "3 分钟主力首条（D 形态；A′ 吹到 3.0min：spec 回填 184.991；final 185.00s +2.07%；DH 18 段；DH 格差 18×0.21s；重混 −16.2（旧 02495d2a −16.99 作废）；静音 −40dB 1.434s（−35dB 1.505s 贴边））；**short 待产品部 A′ 交付/23:15 回填**；18:00 发（与 slot4 同批）。；【22:54 回填】G5 产品部 22:47:36（六项）｜fails=[]｜185.0s｜−16.18 LUFS / TP −2.07｜DH 18 段 medium min 0.811 / 图表 small 8 段 / 数字 ✓｜E4 0｜ratio min 16.74｜静音 PASS｜audio gap 0.01s｜sha b894fdbc31d7｜gate_align 1 OK 0 FAIL。｜【23:00 建队班复核】四查+sha+gate_align+audio_gap 全过 → status=ready/gate=ready；short=「AI写作能替人写吗」（9 字符，主管 22:53 认）；不写 empty_slots；G4 120s 口径风险见 open_risks。",
+   "note": "3 分钟主力首条（D 形态；A′ 吹到 3.0min：spec 回填 184.991；final 185.00s +2.07%；DH 18 段；DH 格差 18×0.21s；重混 −16.2（旧 02495d2a −16.99 作废）；静音 −40dB 1.434s（−35dB 1.505s 贴边））；**short 待产品部 A′ 交付/23:15 回填**；18:00 发（与 slot4 同批）。；【22:54 回填】G5 产品部 22:47:36（六项）｜fails=[]｜185.0s｜−16.18 LUFS / TP −2.07｜DH 18 段 medium min 0.811 / 图表 small 8 段 / 数字 ✓｜E4 0｜ratio min 16.74｜静音 PASS｜audio gap 0.01s｜sha b894fdbc31d7｜gate_align 1 OK 0 FAIL。｜【23:00 建队班复核】四查+sha+gate_align+audio_gap 全过 → status=ready/gate=ready；short=「AI写作能替人写吗」（9 字符，主管 22:53 认）；不写 empty_slots；G4 120s 口径风险见 open_risks。\n【2026-12-16 16:53 主管按 CFO P0 D-20261217-03】**lf02 延期**：审查部 G5 subs FAIL + 口播硬数字错（52 条 vs 现 58 条）+ 口径错（100+ 篇剧本 vs 107/104 个 spec JSON）→ 需改 2 段口播+重渲+重烧字幕→重装→QC→审查部重签→12-18 备货；**18:00 只发 slot4 c29**；slot5 空 + empty_slots=[5]。",
    "qc_assembly": {
     "final_sha256": "b894fdbc31d74fbf74a88b617b8cafc999180bc08067fd66cda531a0042959cc",
     "size": 28484500,
@@ -297,7 +298,9 @@
  ],
  "degraded_notes": "12-15 sph 300342 中断 20.5h（12-14 22:40→12-15 19:00；鸣总 19:00 扫码 → 看守 77695 19:01–19:07 自动补 5 条；verify ALL_OK；audit 配对 4 → news-gas 中台 BACKEND_ONLY 待 PATCH）。12-16 08:00 preflight 仍须跑。",
  "built_checks": "22:30–23:05 建队班（session-cbbba25b）实跑：precheck **5 可发 / 0 坏**；gate_align --queue **5 OK / 0 FAIL**；12-15 嵌套 backup 4 条（3 唯一 slug）四查+sha+gate_align+audio_gap 全过、0 拦下；buffer_scan 22:50 = 缓冲池 **19 正选 + 1 备**（≥3，不告警）；c19/c29 desc 修正；slot5 回填 ready（short「AI写作能替人写吗」）。主管 22:40/22:53 核；22:30 生產班 20:19 预核 4 ready + slot5 pending。",
- "empty_slots": [],
+ "empty_slots": [
+  5
+ ],
  "build_audit": {
   "by": "开发部 · 22:30 建队列班（session-cbbba25b）",
   "at": "2026-12-15T23:02:04+00:00",

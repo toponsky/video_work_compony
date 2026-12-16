@@ -22,7 +22,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _BAD_UI_CHARS = "、" + "，,。；;！!（）()【】[]～~—…·\"'“”‘’"
 
 
-def check_one(slug, item=None):
+def _pub_day(day, item):
+    """发布日：显式 day → item['day'] → 从 queue 里反查（找不到返回 None，跳过签核人校验）"""
+    if day:
+        return str(day)[:10]
+    if item and item.get("day"):
+        return str(item["day"])[:10]
+    return None
+
+
+def _lookup_day(slug):
+    import glob as _g
+    for f in sorted(_g.glob(os.path.join(ROOT, "content", "queue", "*.json"))):
+        try:
+            q = json.load(open(f, encoding="utf-8"))
+            for it in q.get("items") or []:
+                if it.get("slug") == slug:
+                    return (q.get("day") or os.path.basename(f)[:-5])[:10], it
+        except Exception:
+            continue
+    return None, None
+
+
+def check_one(slug, item=None, day=None):
     """返回 (fails, warns)。fails 为空才算可签/可发。"""
     fails, warns = [], []
     out_dir = os.path.join(ROOT, "content", "output", slug)
@@ -61,6 +83,10 @@ def check_one(slug, item=None):
             hc = d.get("human_checked") or {}
             if not (hc.get("by") and hc.get("at")):
                 fails.append("QC_UNSIGNED human_checked 为空（六项没签）")
+            elif _pub_day(day, item) and _pub_day(day, item) >= "2026-12-17" and "审查部" not in str(hc.get("by") or ""):
+                # 2026-12-16 20:05 CFO P0 / 审查部首班提请 c)：**发布日 ≥12-17 的签核人必须是审查部**
+                fails.append(f"QC_SIGNER_NOT_QC human_checked.by={hc.get('by')!r} 发布日={_pub_day(day, item)}"
+                             f" → 2026-12-17 起 G5 终签人=审查部（出片人只做 G2–G4）")
             else:
                 # 2026-12-15 值班/主管：**签核必须绑到当前成片**——「签 v1 换 v2」曾过闸（SPPI 17:42 vs final 17:53）
                 try:
@@ -136,23 +162,27 @@ def main():
                     help="该 slug 已发布：VO/响度类差异只告警不判 FAIL（标准变更不回溯）")
     a = ap.parse_args()
 
-    targets = []
+    targets = []          # [(slug, item, day)]
     if a.slug:
-        targets.append((a.slug, {"status": "published"} if a.published else None))
+        _d, _it = _lookup_day(a.slug)
+        targets.append((a.slug, {"status": "published"} if a.published else _it, _d))
     elif a.queue:
         q = json.load(open(a.queue, encoding="utf-8"))
+        _day = q.get("day") or os.path.basename(a.queue)[:-5]
         for it in q.get("items", []):
             if it.get("status") in ("published", "rejected"):
                 continue
-            targets.append((it["slug"], it))
+            targets.append((it["slug"], it, _day))
     else:
         print("用法：--slug <slug> 或 --queue <path>")
         return 2
 
     bad = 0
     res = {}
-    for slug, item in targets:
-        fails, warns = check_one(slug, item)
+    for _t in targets:
+        slug, item = _t[0], _t[1]
+        day = _t[2] if len(_t) > 2 else None
+        fails, warns = check_one(slug, item, day)
         res[slug] = {"fails": fails, "warns": warns}
         if fails:
             bad += 1
