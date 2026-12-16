@@ -34,8 +34,10 @@ def check(path):
         body = raw.rstrip("\n")
         # Text 字段是最后一个逗号段（可能本身含逗号）→ 取 ",,0,0,0,," 之后
         # 2026-12-16 执行会话：原正则少算一个空字段（Effect），把 Text 前面的逗号吃进文本 → 行宽多算 1 字（lf2 「AI写作…[1]，」被误判 20 字）。改 5 个字段。
-        m = re.search(r"Default,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(.*)$", body)
-        txt = m.group(1) if m else body
+        # 2026-12-16 执行会话：原正则写死 "Default"（Style 名）→ wrapfilm 用 Style=S 时匹配失败，把整行当文本（假 FAIL）。
+        # 改：按 Dialogue 格式取第 10 段（Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text）。
+        parts = body[len("Dialogue:"):].split(",", 9)
+        txt = parts[9] if len(parts) == 10 else body
         if "<d>" in txt:
             fails.append((n, "TTS_ANCHOR_LEAK", txt[:60]))
         lines = [x for x in txt.split("\\N")]
