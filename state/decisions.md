@@ -4514,3 +4514,14 @@ python3 scripts/publish_all.py --slot N
   - 上传路径：ego Studio UI（sau 仍 invalid）；先传 Unlisted → 确认四闸（已在本地核过：audio_gap/vo_qc/G5 23:12:52 重签/gate_align 1 OK）→ 改 Public
 - 48h 判死线：**从 2026-12-16 06:00 起算 → 2026-12-18 06:00**；判据不变（AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停）
 - 待办：`state/publish-notes/youtube-20261215-longform-01.md` 记录 sha/ga/qc/G5/URL/时刻（D-20261215-07）
+
+## D-20261216-02 · 修复版已 Public 但公网仍不可播（Studio 显示 Public/Published，watch 返回 unavailable）
+- 时间：2026-12-16 06:12（脚本生成）
+- 类型：发布 / 待核
+- 事实：Studio 内容列表显示 `Public / Published Dec 16, 2026`；但 06:07–06:12 多次检测：
+  - `youtube.com/oembed?url=...Jy8-NDiuU1M` → Not Found
+  - `youtube.com/watch?v=Jy8-NDiuU1M` → `"status":"ERROR"`（Video unavailable）
+- 判断：**多半是处理未完成**（8.5 分钟竖屏 1080×1920 编码较慢；上传 05:52、发布 05:56、检测 06:07–06:12）；**不能确认已可公开播放**
+- 动作：**继续每 10–15 分钟查一次**；若 06:40 仍 unavailable → 去 Studio 看 video 行是否有处理/审核提示；若 07:30 仍不可播 → 考虑改回 Unlisted 再排查（不让"不可播"状态挂着）
+- 另：旧坏片 qk-PrFgFB9M（Unlisted）oembed 正常（unlisted 可嵌）
+- 48h 判死线仍按 2026-12-18 06:00 记（以"可公开播放"为准；若延后需顺延）
