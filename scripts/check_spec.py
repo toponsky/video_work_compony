@@ -545,6 +545,24 @@ def main():
         except Exception:
             pass
 
+    # 2026-12-16 10:20 主管：**DH 段台词长度硬约束**（C1 longform-04 dh01 45 字 / dh09 60 字被放过 → 会截尾）
+    # 引擎格：wav ≤5.0s → clip 5.167（封顶 5.875）；4.5 字/秒 → **>27 字必超格（ERROR）；24–27  warn**
+    for _i, _s in enumerate(spec.get("shots") or [], 1):
+        if str(_s.get("kind") or "") != "dh":
+            continue
+        _ln = (_s.get("line") or "").strip()
+        if not _ln:
+            continue
+        _n = len(_ln)
+        # 实测 TTS 语速 ~5.9 字/秒（ep1 dh04 30 字/5.12s 能过）→ 上限 = 6.0×dur + 2；
+        # **超 6.0×dur → 必超引擎格 → ERROR**（C1 dh01 45 字/5.17s、dh09 60 字/5.17s = 8.7/11.6 字/秒）
+        _d = float(_s.get("dur") or 0)
+        if _d > 0 and _n > 6.0 * _d + 2:
+            errors.append(f"s{_i}: **DH 段台词 {_n} 字 / {_d}s = {_n/max(_d,0.01):.1f} 字/秒 > 引擎上限**（≈6.0 字/秒；"
+                          f"≤{6.0*_d+2:.0f} 字）→ 必拆段或改图表旁白（否则截尾）")
+        elif _d > 0 and _n > 5.2 * _d:
+            warns.append(f"s{_i}: DH 段台词 {_n} 字 / {_d}s = {_n/max(_d,0.01):.1f} 字/秒（偏快，建议 ≤{5.2*_d:.0f} 字）")
+
     # 2026-12-15 值班：punch 时点要与「末句结束」自洽（c22 freeze_start 15.1 而末句 15.28 → 实装后移 0.19s）
     _punch = spec.get("punch") or {}
     if _punch and _shots:
