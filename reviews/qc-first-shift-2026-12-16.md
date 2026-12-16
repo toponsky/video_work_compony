@@ -45,7 +45,7 @@
 - **wrapfilm（8b0dfca2）已复签**（19:14:23）→ 12-17 slot2 ready；**RPPI v3（c48487d1e5a7，19:17）已复签**（19:29:27，badge 全片常驻左下已核；gate 1 OK）→ **12-17 已确认 4 条**（slot1 RPPI / slot2 wrapfilm / slot3 c23 / slot4 c24；slot5 空）。
 - **lf04**：初核维持 FAIL（52→58、爆款两条过时、561/脚注[4] 无出处、`[N]` 上屏、新模板仍有 warns、ch01 极短句 ASR 0.264 需抽听）→ 12-17 slot5 空；返工 12-18/19。
 - **CC（3b53be62）/B3（7267e19b）**：预审通过/待抽帧复核 → 12-18 建队后正式送审重签。
-- **首班最终账**：审 12 条（+3 已发清单 + lf04 + CC/B3 预审）；放行 1（c29 WARN）；**签 4**（c23/c24 条件签 + wrapfilm 8b0dfca2 + RPPI c48487d1e5a7）；**打回/延期 6**（lf02 延期、pilot01、lf03、ricepot、seniorcycle、RPPI v1/v2）+ lf04 初核 FAIL；**待重签 1**（seniorcycle 补标+留痕，12-18 前）；旧签漏检 5 条（未流出）+ 旧签缺陷 2 条（已发）；12-17 发布 4 条（slot1/2/3/4），slot5 空。
+- **首班最终账**：审 12 条（+3 已发清单 + lf04 + CC/B3 预审）；放行 1（c29 WARN）；**签 5**（c23/c24 条件签 + wrapfilm 8b0dfca2 + RPPI c48487d1e5a7 + seniorcycle 9a6d58d1b471）；**打回/延期 6**（lf02 延期、pilot01、lf03、ricepot、seniorcycle、RPPI v1/v2）+ lf04 初核 FAIL；seniorcycle v5（9a6d58d1b471）19:41:49 已复签 → 12-18 08:30 slot1（queue 已回填 ready）；旧签漏检 5 条（未流出）+ 旧签缺陷 2 条（已发）；12-17 发布 4 条（slot1/2/3/4），slot5 空。
 
 ## 2. 已签/需重签清单（按发布日口径）
 
@@ -205,4 +205,27 @@
 done: 审 12 条（+3 已发清单）；拦 6（lf02 延期、pilot01、lf03、ricepot、seniorcycle、RPPI）+ lf04 初核 FAIL、放行 1（c29 WARN）、重签 2（c23/c24 条件签）、待重烧 1（wrapfilm）；落 state/qc-audit.md、state/qc-metrics.md、reviews/qc-first-shift-2026-12-16.md、roles/qc.md 12 项清单、10 份 review.md、06-qc 3 份；G5 签核 c23/c24（sha 绑定+gate 1 OK）；提 8 条检查项（CFO 已批 3）。
 open: RPPI 20:30 修复版→21:00 复签；wrapfilm 重烧→08:00 前复签；seniorcycle 12-18 前复签；lf02 12-17 白天修；lf03 口径待定；pilot01 修复；ricepot 镜1 重做；全库 ASR 回扫；7 项目字幕模板回扫；company/23 增补；人耳抽听机制；queue slot2 字段错待修。
 next: 等 RPPI 修复版（20:30）→ 复签/或 slot1 空；wrapfilm 重烧版到即审；05:40 例会报三句。
+```
+
+
+---
+
+## 10. 20:00 收口（设备时间；最终态）
+
+| 项 | 最终 |
+|---|---|
+| 已签（审查部终签） | **5 条**：c23 26d24580（17:28:31，条件签）｜c24 7232abc6（17:28:31，条件签）｜wrapfilm 8b0dfca2（19:14:23，重烧版）｜RPPI v3 c48487d1e5a7（19:29:27）｜seniorcycle v5 9a6d58d1b471（19:41:49） |
+| 12-17 队列 | **4 ready + slot5 空（`empty_slots:[5]` 报备）**：slot1 RPPI（c48487d1e5a7）｜slot2 wrapfilm（8b0dfca2）｜slot3 c23｜slot4 c24；`gate_align --queue` **4 OK / 0 FAIL**；08:30 [RPPI+wrapfilm] / 12:30 c23 / 18:00 c24 |
+| 12-18 队列 | slot1 seniorcycle v5（9a6d58d1b471）ready；`gate_align --queue` **1 OK / 0 FAIL**；CC（3b53be62）/B3（7267e19b）22:30 建队后送审重签 |
+| 拦下/打回 | 6 条：lf02（延期；12-17 白天修→12-18）｜pilot01（打回）｜lf03（打回；12-17 slot5 空）｜ricepot（打回；slot2 换 wrapfilm）｜seniorcycle v3/v4（v5 已重签）｜RPPI v1/v2（v3 已签）；+ lf04 初核 FAIL（12-17 slot5 空；返工 12-18/19） |
+| 12-16 | 5/5 收口 = 4 已发（sppi/sweater/c19/c29）+ slot5 lf02 deferred（`empty_slots:[5]` 报备）；c29 18:09 已发 |
+| 旧签 | 旧签漏检 5 条（未流出被拦：lf02/pilot01/lf03/ricepot/seniorcycle v3）；旧签缺陷（已发、不追溯）2 条：sppi/gas 无 DH AI 角标；旧签件打回 5/8=62.5% |
+| 机检 | `badge_check.py` 已上线并纳入清单；我复跑 RPPI/wrapfilm/c23/c24/seniorcycle 均 ok；`ass_lint`/`QC_SIGNER_NOT_QC` 已上；`subs_lint`/乱语/拼图/图文/事实闸 12-17 排期 |
+| 证据/交付 | `state/qc-audit.md`、`state/qc-metrics.md`、`reviews/qc-first-shift-2026-12-16.md`（本文）、`state/qc-meeting-2026-12-17-0540.md`（三句+6问+§四根因）、`roles/qc.md` 12 项清单、`state/qc-evidence/<slug>/`（review + 全覆盖图 + badge 条带）、`content/output/<slug>/06-qc.md`（签/回看/打回单齐） |
+| 待办 | 12-17 12:00 前 lf02/lf03/lf04 返工方案（产品部）｜12-18 建队 CC/B3 送审｜12h/48h 回看（sppi/sweater 20:30 后、c19 00:30 后、c29 06:00）｜全库 ASR 回扫｜`badge_check` 进发布闸｜05:40 / 10:15 例会 |
+
+```
+done: 签 5（c23/c24/wrapfilm/RPPI v3/seniorcycle v5）；12-17 4 ready + slot5 空；12-18 slot1 seniorcycle ready；拦 6（lf02 延期/pilot01/lf03/ricepot/seniorcycle v3/RPPI v1v2）+ lf04 初核 FAIL；落 audit/metrics/首班报告/早会预读/12 项清单/10 份 review/06-qc 齐；badge 机检纳入；提 9 提案（已批 3+已定 2+已上 badge_check/ass_lint/signer）。
+open: 12-18 建队 CC/B3 送审；lf02/lf03/lf04/pilot01/ricepot 返工；12h/48h 回看；全库 ASR 回扫；subs_lint/乱语/拼图/图文/事实闸排期落地；05:40 开发部例会 + 10:15 All Hands 出席/预读。
+next: 05:40 例会报三句（拦 6 + 旧签漏检 5/旧签缺陷 2 + 要签 CC/B3/12-18）；RPPI 12-17 08:30 发布后看 12h 数据；CC/B3 建队后送审即审。
 ```
