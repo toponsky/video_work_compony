@@ -6,7 +6,7 @@ FF='assets/characters/anchor-news-f.png'
 CARD={'开场':'cards/s1-open.png','原因1':'cards/s2-face.png','原因2':'cards/s3-prop.png',
       '原因3':'cards/s4-digit.png','原因4':'cards/s5-text.png','原因5':'cards/s6-license.png'}
 RATE_DH=4.6; RATE_CH=4.6; MAXDH=18; CAP=24
-def cjk(s): return len(re.findall(r'[\u4e00-\u9fff]',s))
+def cjk(s): return len(re.findall(r'[\u4e00-\u9fff]',s)) + len(re.findall(r'[0-9A-Za-z]',s))
 body=re.sub(r'^# [^#].*$','',open(SRC,encoding='utf-8').read(),flags=re.M)
 body=re.sub(r'^>.*$','',body,flags=re.M); body=re.sub(r'^\|.*$','',body,flags=re.M)
 secs=[s for s in re.split(r'\n(?=## )',body) if s.strip().startswith('## ')]

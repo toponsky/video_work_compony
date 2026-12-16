@@ -1,0 +1,16 @@
+{
+ "drift": {
+  "f0_range": 48.9,
+  "f0_std": 13.8,
+  "within_std": 55.9,
+  "sim_mean": 0.976,
+  "sim_min": 0.876
+ },
+ "track": {
+  "dur": 93.74,
+  "lufs": "-16.18",
+  "tp": "-1.59",
+  "silence_pct": 24.2,
+  "max_gap": 0.98
+ }
+}
