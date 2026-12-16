@@ -33,7 +33,8 @@ def check(path):
         n += 1
         body = raw.rstrip("\n")
         # Text 字段是最后一个逗号段（可能本身含逗号）→ 取 ",,0,0,0,," 之后
-        m = re.search(r"Default,[^,]*,[^,]*,[^,]*,[^,]*,(.*)$", body)
+        # 2026-12-16 执行会话：原正则少算一个空字段（Effect），把 Text 前面的逗号吃进文本 → 行宽多算 1 字（lf2 「AI写作…[1]，」被误判 20 字）。改 5 个字段。
+        m = re.search(r"Default,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(.*)$", body)
         txt = m.group(1) if m else body
         if "<d>" in txt:
             fails.append((n, "TTS_ANCHOR_LEAK", txt[:60]))
