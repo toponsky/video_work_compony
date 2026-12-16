@@ -66,9 +66,11 @@ def main():
             last = 0.0
             for line in open(a.ass, encoding="utf-8", errors="ignore"):
                 if line.startswith("Dialogue:"):
-                    m = re.search(r"(\d+):(\d+):(\d+\.\d+)", line)
-                    if m:
-                        t = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+                    # 2026-12-16 执行会话：旧版只取第一条时间戳（=start）与「最后有台词镜的 end」比 → 最后一句稍长必报错（lf03 ch10 8.96s 假阳性）。改取 end。
+                    ms = re.findall(r"(\d+):(\d+):(\d+\.\d+)", line)
+                    if ms:
+                        m = ms[1] if len(ms) > 1 else ms[0]
+                        t = int(m[0]) * 3600 + int(m[1]) * 60 + float(m[2])
                         last = max(last, t)
             # 期望：最后一条「有台词的镜」的结束点（尾镜可能无台词，如 end 卡）
             _t = 0.0
