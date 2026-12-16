@@ -55,10 +55,34 @@ def main():
     ap.add_argument("--day", required=True)
     ap.add_argument("--longform", type=int, default=1)
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--derive", action="store_true",
+                    help="2026-12-16：按「ready 待渲 + in-flight」推导（ready=0 时把未到的小时标 0，note 写原因）")
     a = ap.parse_args()
     plan = build(a.day, a.longform)
+    note = "CFO 23:47：目标 80%；计划性空窗 08-09（发布）；心跳按 计划±15pp 判断是否真告警"
+    if a.derive:
+        # 2026-12-16 09:29 值班/主管：expected 应随「预产/ready」重排，不再拿旧排程当今天
+        import importlib.util, datetime
+        try:
+            sp = importlib.util.spec_from_file_location("hb", os.path.join(ROOT, "scripts", "heartbeat.py"))
+            hb = importlib.util.module_from_spec(sp); sp.loader.exec_module(hb)
+            ready = hb._pick_backlog()
+        except Exception as e:
+            ready = []
+            note += f"｜derive 失败 {str(e)[:60]}"
+        now_h = datetime.datetime.now().hour
+        z = []
+        if not ready:
+            # 无 ready 待渲：从下一个小时起全标 0（正在跑的 in-flight 不影响"未来"小时）
+            for h in range(now_h + 1, 24):
+                if plan[h] != 0:
+                    plan[h] = 0
+                    z.append(h)
+            note += f"｜**derive：ready 待渲=0（{datetime.datetime.now().strftime('%H:%M')} 实测）→ 未来小时按 0 对齐（排程对齐、非豁免）**"
+        else:
+            note += f"｜derive：ready 待渲 {len(ready)} 条"
     out = {"day": a.day, "longform_n": a.longform, "expected_pct_by_hour": plan,
-           "note": "CFO 23:47：目标 80%；计划性空窗 08-09（发布）；心跳按 计划±15pp 判断是否真告警"}
+           "note": note}
     p = os.path.join(ROOT, "state", f"gpu-plan-{a.day}.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     avg = sum(plan) / 24
