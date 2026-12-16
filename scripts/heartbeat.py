@@ -506,6 +506,37 @@ def _fresh(path, max_min=20):
         return False, None
 
 
+def check_whisper_locked(quiet):
+    """2026-12-16 00:05 过载事故：ad-hoc `whisper` CLI 绕过 whisperq 的全局锁 → 多路并行。
+    检测：有 whisper 进程在跑，但其父进程不是 whisperq.py（且 /tmp/whisper.lock 未被持有）→ 告警。"""
+    try:
+        out = subprocess.run(["ps", "-axo", "pid=,ppid=,command="], capture_output=True, text=True).stdout
+    except Exception:
+        return
+    rows = {}
+    for line in (out or "").splitlines():
+        parts = line.strip().split(None, 2)
+        if len(parts) == 3:
+            rows[parts[0]] = (parts[1], parts[2])
+    bad = []
+    for pid, (ppid, cmd) in rows.items():
+        first = os.path.basename(cmd.split()[0])
+        if first != "whisper" and "/bin/whisper" not in cmd.split()[0]:
+            continue
+        parent_cmd = (rows.get(ppid) or ("", ""))[1]
+        if "whisperq.py" in parent_cmd:
+            continue
+        bad.append(f"{pid}(parent={os.path.basename(parent_cmd.split()[0] if parent_cmd else '?')})")
+    if bad:
+        say(f"whisper: **未走 whisperq 锁** {len(bad)} 路：{','.join(bad[:4])}", quiet)
+        alert("whisper-unlocked", "有 whisper 绕过全局锁（whisperq.py）",
+              f"未走锁的 whisper 进程：{', '.join(bad[:4])}\n"
+              "规则：ASR 一律走 `python3 scripts/whisperq.py ...`（/tmp/whisper.lock 全局串行）；"
+              "ad-hoc CLI 直接调 whisper 会与 strict_qc 并行 → 00:05 过载事故根因。", quiet, ttl=1800)
+    else:
+        say("whisper: 无绕过锁的进程", quiet)
+
+
 def check_machine(quiet):
     """机器负载/内存（2026-12-15 19:16 重启后 CFO 要求：之前没有内存/负载记录 → 现在开始记）。"""
     import shutil
@@ -802,7 +833,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
