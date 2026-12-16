@@ -126,11 +126,17 @@ def vacation_report(vac_from, vac_to, today, spent, rate, todays, one_offs, fetc
         ds = bv.deepseek_balance()
         ls = bv.linseek_balance()
         burn = bv.daily_burn()
+        try:
+            cur = bv.current_burn()  # 2026-12-16 D-10：当前速率（最近 2 个大额日均）= 主口径
+        except Exception:
+            cur = None
     except Exception as e:
         lines.append(f"[warn] 平台余额读取失败（{e}）→ 请人工核 DeepSeek / LinSeek / RunningHub / rnote")
         return lines, level
+    if cur:
+        lines.append(f"**当前速率 ¥{cur}/天（最近 2 个大额日均）→ 主口径（告警/跑道）**")
     if burn:
-        lines.append(f"近 7 天现金日均 ¥{burn}（不含单日 ≥50 的一次性）")
+        lines.append(f"近 7 天现金日均 ¥{burn}（副口径）")
     checks = []
     if ds is not None:
         checks.append(("DeepSeek", ds, 963.72, "CNY"))
@@ -141,8 +147,9 @@ def vacation_report(vac_from, vac_to, today, spent, rate, todays, one_offs, fetc
         return lines, level
     for name, bal, start, unit in checks:
         pct = bal / start * 100 if start else 0
-        if unit == "CNY" and burn:
-            runway = f"，约还能撑 {bal / burn:.0f} 天"
+        _rate = cur or burn
+        if unit == "CNY" and _rate:
+            runway = f"，约还能撑 {bal / _rate:.1f} 天" + (f"（7 天均值口径 {bal/burn:.0f} 天，参考）" if burn else "")
         else:
             runway = ""
         lines.append(f"{name}: {bal:.2f} {unit}（假期起点 {start} 的 {pct:.0f}%{runway}）")

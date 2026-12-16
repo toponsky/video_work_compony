@@ -83,14 +83,54 @@ def deepseek_daily_burn():
     except Exception:
         return None
 
+def current_burn():
+    """2026-12-16 CFO D-20261216-10：**当前速率 = 最近一段连续大额日的日均**（主口径，告警/跑道用它）。
+    7 天均值（daily_burn）作副参考 —— 它把低耗日也平均进去会高估跑道 2.3 倍（22.55→28 天；61.4→10.1 天）。"""
+    today = datetime.date.today()
+    frm = (today - datetime.timedelta(days=7)).isoformat()
+    try:
+        d = get(f"{API}/api/cost?from={frm}&to={today.isoformat()}")
+        by = {}
+        for i in d.get("items") or []:
+            if i.get("category") in ("power", "network"): continue
+            by.setdefault(i["day"], 0.0)
+            by[i["day"]] += float(i.get("amount_cny") or 0)
+        days = sorted(by)
+        best, run, prev = [], [], None
+        for dd in days:
+            try:
+                cur = datetime.date.fromisoformat(dd)
+            except Exception:
+                continue
+            if by[dd] >= 50 and prev is not None and (cur - prev).days == 1:
+                run.append((dd, by[dd]))
+            elif by[dd] >= 50:
+                run = [(dd, by[dd])]
+            else:
+                run = []
+            if len(run) > len(best):
+                best = list(run)
+            prev = cur
+        if len(best) >= 2:
+            # 2026-12-16 CFO D-10：主口径 = **最近 2 个大额日**的日均（12-15/16 = 147.41/137.75 → 142.6 → 4.4 天）
+            # （取最近 2 天而不是整段连续：连续段含 12-13/14 的 65/51，会把"当前速率"拉低到 100 → 6.2 天）
+            tail = best[-2:]
+            return round(sum(v for _, v in tail) / len(tail), 2)
+        return None
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     ds = deepseek_balance(); ls = linseek_balance(); burn = daily_burn(); ds_burn = deepseek_daily_burn()
+    cur = current_burn()  # 2026-12-16 D-10：主口径（当前速率）；burn=7 天均值（副）
     days_left = (VACATION_END - datetime.date.today()).days
     lines, level = [], 0
     lines.append(f"假期剩余 {days_left} 天（到 {VACATION_END}）")
-    if burn: lines.append(f"近 7 天现金日均 ¥{burn}（连续 2 天 >50 的前后才计一次性）")
+    if cur: lines.append(f"**当前速率 ¥{cur}/天（最近 2 个大额日日均）→ 主口径/告警/跑道**")
+    if burn: lines.append(f"参考：7 天均值 ¥{burn}/天（把低耗日也平均进来 → 会高估跑道）")
     if ds_burn: lines.append(f"DeepSeek 近 7 天日均 ¥{ds_burn}/天 → 余额约 {ds/burn:.0f} 天" if False else f"DeepSeek 近 7 天日均 ¥{ds_burn}/天（单列）")
     checks = []
     if ds is not None:
@@ -99,7 +139,8 @@ def main():
         checks.append(("LinSeek", ls, 68.20, "USD"))
     for name, bal, start, unit in checks:
         pct = bal / start * 100 if start else 0
-        runway = f"，约 {bal/burn:.0f} 天" if (burn and unit == "CNY") else ""
+        _rate = cur or burn
+        runway = f"，约 {bal/_rate:.1f} 天（当前速率）" if (_rate and unit == "CNY") else ""
         lines.append(f"{name}: {bal:.2f} {unit}（{pct:.0f}% of 假期起点{runway}）")
         if pct < 5: level = max(level, 3)
         elif pct < 20: level = max(level, 2)
