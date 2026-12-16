@@ -213,3 +213,14 @@
 - v1（22:13）E4 FAIL 3 处（2.375/3.875/10.625；H3 镜内跳切）→ 生活真相组**自拦不送**，只重渲 t01/t03（no-cut prompt；t02 复用）→ v2；E4 hits=[]（warn 0.337/0.304 ≤0.35 非命中）；fails=[]；audio_gap 0.0；lufs −15.26；TP −1.9；motion 2.2；15.54s（+0.54 贴边）；evidence 0.0；ratio 15.46–15.92；badge 左下全片（badge_check 8 点 ok + 31/31 条带 + 抽帧）；ASR medium 末句完整「转给那个把羽绒服送干洗的。」；字幕 8 条全单行不拆词不压 badge；六项过；红线过（只结块/塌/不蓬，不涉健康；无品牌/价签/可读水洗标/第二人/关注 CTA；「转给…」为 end_hook 转发）。
 - **注记**：① 时长 +0.54 贴边；② **「干洗剂带走油脂→结块」依据未在送审包**——审查部外部常识核（知乎/Helly Hansen 等二手来源支持；非权威标准）→ 本次不拦；**生活真相线自下一条起送审须附 1 行依据**；③ 转发 CTA 属 end_hook 允许。
 - 签核：`human_checked.by=审查部` 2026-12-16T23:10:05 / sha 35de9b3e5453 / `qc_sha12=c3edd207d278` / frames `state/qc-evidence/20261219-insight-down/sheet-01.png`；`gate_align` 1 OK/0 FAIL；`audio_gap` 预置后签（签后未改 qc）。06-qc 已写 → 12-19 08:30 slot2（待值班回填 ready）。
+
+### 23:21 B3 v3（703a37cb69c4）→ **G5 终签（过）**（23:21:28）；v2 打回闭环
+- 版本链：v1 7267e19b（props/开头穿越，打回）→ v2 e69ea855（shot1 修好，但误烧 `clips/_subs.ass`，打回）→ **v3 703a37cb**（23:04：`--no-subs --no-hook --no-upscale` 去字幕重装 + shot1 重渲；25,736,092B；v2 留档 `final-v5-subsburnt.mp4`）。
+- 我核 v3：**无字幕**（v2 误烧已去）、无顶标；0.0 起狗一直在茶几（扶狗→抱起→放椅→后退，无纸箱/不消失/无跳切）；同人同景/道具守恒；badge 左下（badge_check 0.00671）；E4 hits=[]；ASR 0.958/0.966/0.897；audio_gap 0.01；punch 25.83/28.04/28.09（末句 27.84，+0.09）；lufs −14.92；motion 4.2；29.0s；fails=[]。
+- **卡点处理**：v3 重装后 `qc_assembly.final` 仍旧 v2（e69ea855/22:22）→ 我未签（签后 gate `QC_ASM_STALE`/`QC_STALE_SHA` 会 FAIL）；搞笑组/执行会话 23:19 对齐 qca=703a37cb 后 → 我 23:21:28 签（`qc_sha12=3da8643927fc`、frames `sheet-02-v3.png`、`gate_align 1 OK`、`06-qc` 已写、签后未改 qc）。
+- 根因：`tela_assemble` 默认烧 `clips/_subs.ass` → 开发部 `85f7551` 改默认不烧（要烧显式 `--subs`）；70 个 `.DISABLED`，其中 **CC/down 两处被误改名 → 我指出后已还原（`da342a7`）**（它们是成片字幕源，不是遗留）；装配日志加 `ASSEMBLE_SUBS: burn/none`；`--subs` 缺文件报 `SUBS_MISSING`。`subs_ocr_check.py` 试做但 B3 v2 正控未命中 → 只作筛子，12-17 改进（P-10）。
+- 去向：12-18 **slot3=B3（703a37cb69c4）**；c27 2镜（7d9fdde4）回备选（可用于 12-19 slot3）；12-19 s2 羽绒服 ready、s4 c28 ready。
+
+### 23:24 B3 v3 重签（23:23:50；`qc_sha12=9ac17972cb89`）—— 签后写 qc 事故一次
+- 我 23:21:28 首签后，生产组 23:21:31 补写 `punch_check`（whisper small 词级：phrase 25.9–27.84 sim 0.952；末句止 28.06；eff 28.04；Δ+0.07；laugh 28.09）**覆盖 qc 并清空 `human_checked`** → 签核作废（gate `QC_UNSIGNED`）。→ 我 **23:23:50 重签**（qc 已含 punch_check + audio_gap + g5_note；`human_checked` by=审查部 23:23:50 / sha 703a37cb69c4 / `qc_sha12=9ac17972cb89` / 复算一致 / mtime=at）；`gate_align` 1 OK/0 FAIL。→ **12-18 slot3 = B3 703a37cb69c4**。
+- **教训**：生产补充字段（punch_check/ASR 等）须在送审前写完；签后任何人不得写 qc（要补 → 告知审查部重签）。gate 指纹闸有效（覆盖后 human 清空/指纹不符会 FAIL）；本次靠我复跑发现。
