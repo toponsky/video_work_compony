@@ -388,3 +388,11 @@ ffmpeg -i final.mp4 -vf "select='gt(scene,0.35)',showinfo" -an -f null -
 | `badge-crops-0.5-182.4s.png` | 20 个时刻左上角标/底部区域（badge + 字幕压页脚） |
 | `shorts-6s-inherits-subs-defect.png` | Shorts 6s 帧（继承同一字幕缺陷） |
 | `asr-medium-review.json` / `.log` | 本会话 medium ASR 原始输出与日志 |
+
+---
+
+## 审查部 lead 更正（2026-12-16 22:40）—— **hook「0–7.76s 无口播」不成立（当前版）**
+
+- 当前 `final.mp4` = **01493ea4**（17:40，182.50s）：**0.58s 起声**；ASR 0–6s「没有真人的频道，能赚到钱吗？先看这五个。」；字幕 0.8/2.5s「没有真人的频道，能赚到钱吗？」；`vo/hook.wav` 17:02 + `audio_mix_v2` 17:38 + `build/pilot.ass` 17:37（51 events、max 2 行）→ **有 hook 口播**。
+- 本 review 的「0–7.76s 无口播 / ASR 首句 7.76s」针对旧版 **ec7e656e**（rev-pilot01 17:10 左右 medium ASR 33 段；旧文件已不在，未独立复量）；生产 17:40 重装已补 hook 口播 + 字幕 v2。
+- **保留**：`subs` 旧版硬伤（E04 12 行等）、`joke`（51% 同机位、50–60s 复述、「最赚钱」只给订阅数）；**改**：hook 打回项 = **问句「能赚到钱吗？」未答**（不是无口播）。当前 01493ea4 未送审/未复审，qc 仍记 ec7e656e（失配）→ 待重送全检。

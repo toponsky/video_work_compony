@@ -81,8 +81,13 @@ ASR：medium 模型、从成片音轨（不许读源 wav）
 6. **图文对位**：每张口播 ↔ 当前图卡主题一致（RPPI 3 张错位教训）；长口播检查复述段/单卡时长。
 7. **事实/口径**：口播/字幕/图卡数字逐项 ↔ sources/台账；标题/首句断言（「最赚钱」「Top5」）必须有来源；坑库/取数日等内部数字用最新值（52→58、12-14）；口径冲突（延期/推迟/给更多时间）不得上屏。
 8. **G5 拼图全覆盖**：人眼证据必须覆盖 0–2s + 每镜 + punchline/定格 + 结尾 + 字幕重灾区；**>12s 不得只用 strict_qc 自动 4x3@1fps（只盖 0–11s）**；`--frames` 指向实际看过的图。
-9. **首句口播 ≤3s**（长口播/YouTube 片，**新片**；CFO 2026-12-17 新规；pilot01/02、lf02 均犯）——抽 0–2s 帧 + event 起点核；
-10. **六项逐项**（same_person/background/props/joke/subs/badge）+ 人眼时间码；joke 对长口播按内容价值；**badge：定位置 + 定存在（必须抽 DH 主播镜 / 图卡 / 片尾三类帧逐一确认「左下 AI 生成」；新闻线旧片 DH 无角标教训：只看图卡会漏）**；新片全片常驻左下；图卡左下被占 → 按注记放行并写理由；同人/同景/道具守恒（复用帧尾摆等 WARN 记注）。
-10. **人耳项如实标「未核」**：ASR 只替代「读对」，不替代「好听」；英文专名/情绪/BGM 听感标未核（除非人耳）。
-11. **签核记录**：`qc.json.human_checked.by=审查部` + 六项 + sha256_12 + frames_sheet + note + `gate_align: GATE_ALIGN SUMMARY N OK / 0 FAIL`（实跑照抄）；`content/output/<slug>/06-qc.md` 写清「看了哪几帧/听了哪几句/六项结论/注记」；旧签 `prev_*` 留档；`gate_align --slug` 重跑 1 OK。
-12. **打回**：`slug / 不过项 / 帧或 ASR 原句 / 回哪道闸` → 发 CFO + 值班 + 组，并写 06-qc.md；**不许记录一下继续发**。
+9. **hook / 首句口播 ≤3s**（长口播/YouTube 片，**新片**；CFO 2026-12-17 新规）：**先量音频 onset（silencedetect）+ ASR 0–5s**，再采信披露/ spec 的「有无口播」；同时核 **hook 问句是否在片内被回答**（pilot02：有口播 0.59s 但「15 秒视频 AI 要多久」全片未答；其 `s0.line=""` 被误报「0–8s 无口播」）；
+10. **字幕↔卡片页脚安全区**：字幕不得压卡片 footer/来源行（pilot02 5 卡被压；lf03/lf04 同病）；**卡片段页脚上移或字幕避让**；
+11. **内部字样/路径不得上屏**：`<d>`、`c23`、`content/…`、`validate/…`、`sources.md`、`取数日`、`spec/charts`、`[N]`、`✅` 豆腐块等（pilot02/lf03 均犯）；面向受众写「公司台账 2026-11/12」「2026-12-16 验证记录」；
+12. **「实测/实录」真实性**：终端/日志卡必须可回源（真实命令/文件/原始 JSON），不得模拟卡 + 不存在脚本（pilot02：`voice_diag.py`/`c23_qc.json` 不存在）；标注「整理自真实记录」，字幕不写「这是真实的运行日志」；本片未跑的引擎（pilot02 未跑 tela）不得写成「本片实测」；
+13. **签核后不得改 qc.json**：先预置字段（audio_gap 等）→ 最后 `--sign-only` → 注记/prev/证据只写 `06-qc.md`+audit；签后被改 → gate `QC_SIGN_MODIFIED`/`QC_STALE_SIGN` 判签核作废（开发部 `0d424b2`）；
+
+14. **六项逐项**（same_person/background/props/joke/subs/badge）+ 人眼时间码；joke 对长口播按内容价值；**badge：定位置 + 定存在（必须抽 DH 主播镜 / 图卡 / 片尾三类帧逐一确认「左下 AI 生成」；新闻线旧片 DH 无角标教训：只看图卡会漏）**；新片全片常驻左下；图卡左下被占 → 按注记放行并写理由；同人/同景/道具守恒（复用帧尾摆等 WARN 记注）。
+15. **人耳项如实标「未核」**：ASR 只替代「读对」，不替代「好听」；英文专名/情绪/BGM 听感标未核（除非人耳）。
+16. **签核记录**：`qc.json.human_checked.by=审查部` + 六项 + sha256_12 + frames_sheet + note + `gate_align: GATE_ALIGN SUMMARY N OK / 0 FAIL`（实跑照抄）；`content/output/<slug>/06-qc.md` 写清「看了哪几帧/听了哪几句/六项结论/注记」；旧签 `prev_*` 留档；`gate_align --slug` 重跑 1 OK。
+17. **打回**：`slug / 不过项 / 帧或 ASR 原句 / 回哪道闸` → 发 CFO + 值班 + 组，并写 06-qc.md；**不许记录一下继续发**。
