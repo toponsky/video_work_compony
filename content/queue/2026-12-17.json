@@ -19,11 +19,13 @@
    5
   ]
  },
- "schedule_note": "08:30 发 [1,2]（新闻 + 生活真相 ricepot）；12:30 发 [3]（搞笑腊肠 3 镜）；18:00 发 [4,5]（搞笑棉被 3 镜 + 长口播 3 分钟）。若 slot1 未 ready → 08:30 只发 slot2 且报备缺新闻；若 slot5 未 ready → 18:00 只发 slot4 且 slot5 空 + empty_slots:[5] + 报备。12-16 队列独立：08:00 preflight / 08:30 发 [sppi+毛衣]。",
+ "schedule_note": "08:30 发 [1,2]（新闻 + 生活真相 ricepot）；12:30 发 [3]（搞笑腊肠 3 镜）；18:00 发 [4,5]（搞笑棉被 3 镜 + 长口播 3 分钟）。若 slot1 未 ready → 08:30 只发 slot2 且报备缺新闻；若 slot5 未 ready → 18:00 只发 slot4 且 slot5 空 + empty_slots:[5] + 报备。12-16 队列独立：08:00 preflight / 08:30 发 [sppi+毛衣]。｜【17:15】slot5 空（lf03 打回）；slot2 待换（ricepot 打回，wrapfilm 17:35 结论）；slot1 RPPI 待审查部签（未签 → 回退 Senior Cycle）。｜【17:48】CFO 01:42 定盘：slot1 RPPI（18:00 前签否则空）｜slot2 wrapfilm（待重烧复签）｜slot3/4 已签｜slot5 空。",
  "profile": "sph",
  "profile_note": "视频号主档；三平台（xhs/dy）按 12-16 起口径随 daily_publish/publish_all 执行；本文件只管 12-17 队列。",
- "empty_slots": [],
- "empty_slots_note": "建队时 slot1/slot5 为在制 pending（非空槽）→ empty_slots=[]。【00:03 值班裁】longform-03 今晚不追、改 12-16 白天；【00:05 更新】产品部已开工、00:35 三样齐仍可能起渲（值班 00:35 核）；slot5 保持 pending（12-17 22:30 建队按实际状态写）；若 12-16 18:00 仍未齐 → slot5 空 + empty_slots:[5] + 报备；若 01:00 新闻未 G5 → slot1 空 + empty_slots:[1] + 报备；均不拿旧闻/旧片顶。",
+ "empty_slots": [
+  5
+ ],
+ "empty_slots_note": "slot5 空（lf03 打回：口播错多+字幕模板）；**slot1 若 18:00 未签 → 空 + empty_slots[1]**（不回退 seniorcycle）；slot2 wrapfilm 待重烧复签；slot3/4 已签（条件注记/WARN）。",
  "items": [
   {
    "slot": 1,
@@ -41,16 +43,16 @@
    "duration": null,
    "qcheck": "pending：CSO RPPI Oct 2026（今天 11:00 上线；到 12-17 08:30 = 21.5h ≤24h）；16:30 送渲 → 17:15 出片 → 17:25 QC → 17:35 送 审查部 G5 → 18:00 前 签；签后 回填 ready + sha + short + 复跑 gate/precheck。",
    "pending_reason": "RPPI 出片/G5 未完成（16:30 送渲；17:35 送 审查部；18:00 前 签）；**18:00 前 未签 → 回退 Senior Cycle 占 12-17 slot1（RPPI 12-18 超 24h 作废，不换 12-18）**。",
-   "note": "⚠ 12-16 16:25 值班 按 CFO 最终裁（换 + A）：12-17 slot1 = RPPI（新闻组；CSO 11:00 上线；21.5h≤24h）；原 slot1 Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯）→ 12-18 slot1（62.2h≤72h 政策例外）；**12-17 起 新片 G5 终签=审查部（D-20261216-16）→ RPPI 走 审查部 G5（不自签）**；short 暂拟「房价中位数40万3」待 新闻组 交付 确认；title 按 spec 更新。｜spec 16:16 已落；title/short 按 spec（short「房价一年涨4.4% 中位40.3万欧」）；shots 9。"
+   "note": "⚠ 12-16 16:25 值班 按 CFO 最终裁（换 + A）：12-17 slot1 = RPPI（新闻组；CSO 11:00 上线；21.5h≤24h）；原 slot1 Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯）→ 12-18 slot1（62.2h≤72h 政策例外）；**12-17 起 新片 G5 终签=审查部（D-20261216-16）→ RPPI 走 审查部 G5（不自签）**；short 暂拟「房价中位数40万3」待 新闻组 交付 确认；title 按 spec 更新。｜spec 16:16 已落；title/short 按 spec（short「房价一年涨4.4% 中位40.3万欧」）；shots 9。\n【2026-12-16 17:45 主管按 CFO 01:42 P0】RPPI 审查部 18:00 前结论：**签了 → 留；未签 → 空 + empty_slots[1]**（**不回退 seniorcycle**，它也被打回）。strict_qc 被 load 拖慢（ETA 17:55±）；不中止、不用 --no-asr。"
   },
   {
    "slot": 2,
-   "slug": "20261212-insight-ricepot",
+   "slug": "20261213-insight-wrapfilm",
    "file": "content/output/20261212-insight-ricepot/final.mp4",
    "title": "电饭煲内胆别用钢丝球",
    "short": "电饭煲内胆别用钢丝球",
    "desc": "电饭煲内胆别用钢丝球。台面上两个内胆：左边被钢丝球刮花露底，右边完好；涂层被刮花，划痕一多会掉涂层粘锅——用海绵洗。转给那个用钢丝球刷内胆的人。本视频由 AI 生成。#生活小妙招 #电饭煲 #厨房 #AI生成",
-   "status": "ready",
+   "status": "pending",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -59,7 +61,7 @@
    "sha256": "cc84e6cbdaba031b70881b079fdf2d2f3bd1d53080555ab9d728d10a2ee3ae7f",
    "duration": 16.25,
    "qcheck": "四查全过（2026-12-15 23:54 建队实核）：qc.json 存在且新于 final（12-15 18:05 > 12-12 15:39）；fails=[]；human_checked 生活真相组 2026-12-12T16:17:19 六项 + sha256_12=cc84e6cbdaba；qc_assembly.final.sha256=cc84e6cbdaba 与成片实测一致；gate_align 1 OK/0 FAIL；16.25s / 1080×1920 / 未发布。",
-   "note": "池内 FIFO（12-17 08:30 slot2）；0 生产 0 新图；生活真相说教型（12-17 唯一生活真相主档；CC 反转首验 CC《热菜别等凉》另列第 11/备货，待 CFO 特批）。",
+   "note": "【17:45 CFO 01:42 定】ricepot 打回（镜1 2.2s H3 自编乱码）→ **换成 wrapfilm（2a33d736）**：仅 1 处字幕拆行（「菜/里」）→ 重烧 → **审查部 08:00 前复签** → 留；复签不过 → slot2 空 + empty_slots。short/title 待回填。",
    "backup": {
     "slug": "20261213-insight-wrapfilm",
     "file": "content/output/20261213-insight-wrapfilm/final.mp4",
@@ -131,14 +133,14 @@
    "title": "AI 绘画接不了单的 5 个原因——我们踩过的坑",
    "short": "AI绘画接不了单的5个原因",
    "desc": "AI 绘画接不了单的 5 个原因：跨镜换脸、道具数量对不上、屏幕数字画不出、手和文字易崩、能出片不等于能商用。3 分钟主力第 2 条。本视频由 AI 生成。#AI绘画 #长口播 #AI生成",
-   "status": "ready",
+   "status": "deferred",
    "platform": "sph",
    "line": "长口播",
    "gate": "ready",
    "spec": "content/2026-12-17/20261217-longform-03.json",
    "qc": "content/output/20261217-longform-03/qc.json",
    "duration": 186.58,
-   "note": "12-17 slot5 长口播《AI 绘画接不了单的 5 个原因》（3 分钟主力第 2 条；0 新图=matplotlib 图表+复用 cards）。成片：186.58s（+3.5s=17 段 DH 格差 0.209/段；spec 回填 186.555）/ 1080×1920 / sha 6ea3c64e5218；G5 产品部 2026-12-16T02:38:58 六项+sha 绑定；qc 02:39:03 fails=[]；gate_align 1 OK/0 FAIL。重建记录：旧 02:11 final 3ef9109d 因 AAC 空洞 80.69s + ass 错位作废留档 final-v1-audiogap.mp4；WAV 源次重建（audio_gap 0.04）+ spec/ass 按实际累计起点重生成。注：DH 17 段 medium min 0.769（dh08）；图表 small min 0.514（AI绘画→AI会画、一百多条里→理 同音，数字 21,832/两毛二/一百多条·两条/三成 逐项正确）；E4 0；ratio DH min 16.79%；vo_qc I −15.9 / TP −1.9。长口播 186.58s 超 company/23 G4「5–120s」口径（同 longform-02 185s）→ 12-16 例会定口径。",
+   "note": "12-17 slot5 长口播《AI 绘画接不了单的 5 个原因》（3 分钟主力第 2 条；0 新图=matplotlib 图表+复用 cards）。成片：186.58s（+3.5s=17 段 DH 格差 0.209/段；spec 回填 186.555）/ 1080×1920 / sha 6ea3c64e5218；G5 产品部 2026-12-16T02:38:58 六项+sha 绑定；qc 02:39:03 fails=[]；gate_align 1 OK/0 FAIL。重建记录：旧 02:11 final 3ef9109d 因 AAC 空洞 80.69s + ass 错位作废留档 final-v1-audiogap.mp4；WAV 源次重建（audio_gap 0.04）+ spec/ass 按实际累计起点重生成。注：DH 17 段 medium min 0.769（dh08）；图表 small min 0.514（AI绘画→AI会画、一百多条里→理 同音，数字 21,832/两毛二/一百多条·两条/三成 逐项正确）；E4 0；ratio DH min 16.79%；vo_qc I −15.9 / TP −1.9。长口播 186.58s 超 company/23 G4「5–120s」口径（同 longform-02 185s）→ 12-16 例会定口径。\n【2026-12-16 17:15 主管按 CFO P0】**lf03 打回**（口播错多 + 字幕模板缺陷；审查部 17:09）→ **12-17 slot5 空** + empty_slots[5]；lf04 若 12-17 12:00 前审查部全检+内容核过 → 可顶（另批）。",
    "backup_note": "无池内备选（长口播池内无已签 3 分钟片）→ 未 ready 则 slot5 空 + empty_slots:[5] + 报备，不拿旧片顶。",
    "sha256": "6ea3c64e52189c61bfbafd80d6887417bf13f8a70cd3d7be058a84c8ad8f387e",
    "qcheck": "四查+闸全过（夜班协调员 2026-12-16 02:40 实核）：final 186.583s / 27,215,042B / sha256 6ea3c64e5218（mtime 02:19:03）；qc 02:39:03 > final ✓；fails=[]；human_checked 产品部 2026-12-16T02:38:58 六项 + sha256_12=6ea3c64e5218；qc_assembly.final.sha256=6ea3c64e5218 与成片实测一致；gate_align --slug → GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.04s（186.58/186.54）；vo_qc PASS（I −15.9 / TP −1.9）；静音 −40dB 0.0s；E4 0；subject_ratio DH min 16.79%；ASR 成片音轨 DH 17/17 medium min 0.769、图表 10 small min 0.514；spec 回填 186.555 + check_spec PASS；未发布。"

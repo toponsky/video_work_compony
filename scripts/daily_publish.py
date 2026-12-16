@@ -248,6 +248,27 @@ def _qc_gate(item):
     if not info.get("human_checked"):
         print(f"QC_UNSIGNED {slug}：机检过了但没人眼签核（--sign + --human-ok 六项）")
         sys.exit(8)
+    # 2026-12-16 CFO 20:05 P0 / 审查部提案 b：**发布日 ≥12-17 的 G5 必须由审查部终签**（产品部旧签过闸=漏洞）
+    try:
+        _d = item.get("day")
+        if not _d:
+            import glob as _g
+            for _f in sorted(_g.glob(os.path.join(root, "content", "queue", "*.json")), reverse=True):
+                try:
+                    _q = json.load(open(_f, encoding="utf-8"))
+                    if any((_x.get("slug") == slug) for _x in (_q.get("items") or [])):
+                        _d = _q.get("day") or os.path.basename(_f)[:-5]
+                        break
+                except Exception:
+                    continue
+        if _d and str(_d)[:10] >= "2026-12-17" and "审查部" not in str(info["human_checked"].get("by") or ""):
+            print(f"QC_SIGNER_NOT_QC {slug}：签核人 {info['human_checked'].get('by')!r}，发布日 {str(_d)[:10]}"
+                  f" → 2026-12-17 起 G5 终签人=审查部（出片人只做 G2–G4）")
+            sys.exit(8)
+    except SystemExit:
+        raise
+    except Exception:
+        pass
     if os.path.exists(video) and os.path.getmtime(qc) < os.path.getmtime(video):
         print(f"QC_STALE {slug}：qc.json 比成片旧（成片换过要重新审）")
         sys.exit(8)
