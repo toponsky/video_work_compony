@@ -345,6 +345,35 @@ no anonymous hands, presenter only, single continuous medium shot
 4. **心跳已加检测**：发现 whisper 进程且父进程不是 whisperq.py → `whisper-unlocked` 告警（30 分钟去重）——ad-hoc CLI 一跑 15 分钟内报出，不再靠 load 告警事后反推
 5. 验收：交付前 `pgrep -fl whisper` 应无「非 whisperq 父进程」的残留
 
+
+### 5.7 全片常驻左下「AI 生成」角标（2026-12-16 定，CFO 12-17 03:40 P0；旧片不追溯）
+
+**事故**：RPPI v2、Senior Cycle v4 被审查部打回 —— **DH 主播镜/片尾双主播全片无 AI 角标**，只有图卡 footer/片尾字幕有；`badge` 判 FAIL（§3「左下 AI 生成 常驻」）。旧片 sppi/gas/seniorcycle v3 同样无 → 旧签缺陷，不追溯。
+
+**规则（新片一律）**：
+1. **全片 0.0–片尾每帧**都要有左下「AI 生成」角标；**DH 主播镜、图卡、片尾都算**；**片尾字幕里写「AI 生成」不替代角标**
+2. 做法（overlay，不重渲）：出片前 `drawtext=fontfile=/System/Library/Fonts/Supplemental/Songti.ttc:text='AI 生成':fontsize=34:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=10:x=48:y=1792`（全片叠）；**图卡 footer 上移到 y≈1632/1676 给角标让位**；图卡 footer 不再重复「· AI 生成」；片尾字幕去掉「· AI 生成」
+3. 位置安全区：x≈48、y≈1780–1860（避开字幕 y≈1450–1600、避开图卡 footer）
+4. **交付前抽帧自检**：DH 首/中、图卡每张、片尾（如 2.0/8.0/15.2/24/30/36/42/47/50s）逐帧确认角标可见、未裁未盖、不压字
+5. 复用：`mk_all_v3.sh`（RPPI）/`mk_all_v5.sh`（SC）的 drawtext 行可直接抄
+
+### 5.8 图卡与口播「逐镜对齐」（2026-12-16 定，审查部 18:00 打回）
+
+**事故**：RPPI v1 三张图各差一拍（c1-growth 配成交口播、c2-median 配区域口播、c3-region 配指数口播）→ 审查部帧证 23.5/30.0/36.5s 图文错位。
+
+**规则**：
+1. 每张图卡**只讲本镜口播那一件事**；镜号↔卡片↔口播句三者一一对应（写 `spec.chart_note`）
+2. 图卡数字必须**全部**能对回 `sources.md`（新卡补脚注）；**中位价≠指数、区域「房屋」≠「住宅含公寓」**——不同口径分行/分卡，不混
+3. 图卡段按 CFO 口径**图面自足、无字幕**（图面自带数字；不再为「编辑字幕」另编非口播句）
+4. **视频里不要放没在 sources 留痕的数字**（如中位价卡上的 480k/Wicklow → 要么补脚注要么撤）
+5. 送审前抽帧核：每图卡首/中 + 口播对应句
+
+### 5.9 交付文件被旧版覆盖（2026-12-16 踩）
+
+**事故**：Senior Cycle 修 sources 后 `cp v1/sources.md sources.md` 把旧版（标题「推迟」、38.2h、无 4 引文）覆盖回根目录 → 审查部核「g5 声称已补、实际没有」。
+
+**规则**：改完 `v1/sources.md` 后再 `cp -p v1/sources.md sources.md`，并 `grep` 关键串（`62.2h`、`给更多时间`、4 条引文）确认；**根目录文件以最后一次 cp 为准**；交付前 `grep -c` 自检。
+
 ## 6. 质量审查（不通过怎么办）
 
 ### 6.1 三重检查 + 六项

@@ -105,3 +105,12 @@ next: 审查部 17:20 前回 lead；打回则新闻组重出 subs（+图卡角�
 ```
 
 > 附：证据图副本（本目录）— chart-badge-bottom.png chart-c1-25.0.png chart-c2-30.0.png chart-c3-35.0.png review.md sheet-01.png sheet-02.png sheet-03.png sheet-04.png subs-band.png 
+
+
+---
+
+## 审查部 lead 复核更正（2026-12-16 19:20，设备）—— badge 抽帧核实 & v4 复核
+
+- **更正 badge 结论**：v3 review 写「主播镜与片尾在左下（0.0/6.0/12.0/17.5/38.5/44.5s 可见）」**不实**。审查部抽帧核实：**主播镜（0.6/9.5/39.0/41.5s）与片尾双主播（44.5/47.0s）全无 AI 角标**；v3 仅图卡右下 + 片尾字幕「· AI 生成」；v4 图卡改 footer 左下「· AI 生成」，但**主播镜/片尾仍无角标**。→ badge 项不过；已并入打回单（需全片常驻左下 overlay）。
+- **v4（c942bf2aaaf7，19:01）复核**：subs 8 条逐句对齐（9.5s 单行、删 3 条编辑句、片尾 2 行、hook 3 行 500px）✓；图卡对位 s5=c2-reviews / s6=c1-timeline / s7=c3-change ✓（抽帧 23/29/35s）；E4 hits=[] ✓；audio_gap 0.0 ✓；ASR 0.913–1.0 ✓；short 15 字 / spec 62.2h / queue 12-18 指 c942bf2a ✓。**仍不过**：① badge（主播镜/片尾无角标）；② 留痕未落实（`sources.md` 标题仍「推迟」、header 仍 38.2h；g5 声称的 4 引文在 sources 查无）。→ 打回（仅 badge+留痕，不重渲）；新 sha 后我 12-18 08:30 前重签。
+- 系统发现：**新闻线 DH 一直无 AI 角标**（sppi 12-16 已发、gas 12-15 已发、seniorcycle v3、RPPI v1/v2 均无）——旧签缺陷（已发不追溯）；RPPI、seniorcycle v4 新片必须补。见 `state/qc-audit.md` §19:30。

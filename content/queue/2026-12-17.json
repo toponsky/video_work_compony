@@ -5,7 +5,7 @@
  "built_at": "2026-12-15T23:55:00+00:00",
  "built_by": "20:00 预备段 lead（session-2841a3d9）代夜班落盘（23:30 夜班 71f4d2a3 正盯 12-17 新闻 DH；值班 23:36 夜巡令④：12-17 队列 23:55 前建）— 只建队列：不出片、不渲染、不发布",
  "built_actual_at": "2026-12-15T23:53:37Z",
- "note": "12-17 队列（2026-12-15 23:55 初建；12-16 19:25 协调员 bc3e0bf7 更新顶层汇总）：**3 ready + 1 pending + 1 deferred** → slot1 `20261217-news-rppi` **pending**（50.33s / 3c5b7fca / fails=[] / 19:00 送审；待值班 20:15 核签 + 审查部 21:00 复签；未签→空+empty[1]+报备）｜slot2 `20261213-insight-wrapfilm` **ready**（重烧版 15.42s / 8b0dfca2 / 审查部复签 19:14:23；gate_align 1 OK）｜slot3 `20261216-c23-sausage-3shot` **ready**（29.0s / 26d24580 / 审查部 17:28:31）｜slot4 `20261216-c24-quilt-3shot` **ready**（29.0s / 7232abc6 / 审查部）｜slot5 `20261217-longform-03` **deferred**（6ea3c64e 审查部打回；empty=[5]）。发次 `schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}`；`empty_slots=[5]`。备选：B1 wrapfilm（已入 slot2）｜B2 c23 2 镜｜B3 c24 2 镜；CC《热菜别等凉》12-17 第 11 备货（不进五档）；B3 c27-3shot 已闭环 → 12-18 备货。｜沿革：18:31 修 slot2 错配 ricepot→wrapfilm；19:16 生活真相组回填 wrapfilm ready；19:22 值班复核；19:25 协调员更新顶层（gate_state/schedule_note/qc_gate_audit/open_risks）。",
+ "note": "12-17 定稿 4 条 ready（RPPI v3 c48487d1e5a7 / wrapfilm 8b0dfca2 / c23 26d24580 / c24 7232abc6；全部 审查部 签）；slot5 lf03 deferred + empty [5]（报备；不回退旧片）；gate_align 4 OK/0 FAIL；precheck 4 可发/0 坏；12-18 骨架 slot1 seniorcycle v5 9a6d58d1b471（BADGE_OK；等 重签）；12-16 4/5（slot5 lf02 deferred；D-20261217-03）。",
  "schedule": {
   "08:30": [
    1,
@@ -19,13 +19,13 @@
    5
   ]
  },
- "schedule_note": "**当前（19:25）**：08:30 发 [1,2] —— slot2 wrapfilm 稳；**slot1 RPPI 看签**（20:15 核签 / 21:00 审查部复签；签成→发；未签→08:30 只发 slot2 + 空 slot1 + empty=[1,5] + 报备，不回退旧片）；12:30 发 [3] c23-sausage-3shot；18:00 **只发 [4]** c24-quilt-3shot（slot5 lf03 deferred → 空 + empty[5] + 报备）。｜沿革：【17:15】slot5 空（lf03 打回）；【17:48】CFO 01:42 定盘：slot1 RPPI / slot2 wrapfilm / slot3-4 已签 / slot5 空；【19:16】wrapfilm 审查部复签 → ready；【19:22】值班复核。",
+ "schedule_note": "08:30 [1 RPPI 35s + 2 wrapfilm 15.42s] 两槽 ready；12:30 [3 c23-3shot 29s]；18:00 [4 c24-3shot 29s]（slot5 空 + empty[5] + 报备）；12-17 起 新片 G5=审查部（D-20261216-16）。",
  "profile": "sph",
  "profile_note": "视频号主档；三平台（xhs/dy）按 12-16 起口径随 daily_publish/publish_all 执行；本文件只管 12-17 队列。",
  "empty_slots": [
   5
  ],
- "empty_slots_note": "[5]（slot5 lf03 审查部 打回 → deferred）；slot1 RPPI pending 待 21:00 审查部 签（未签 → 写 [1,5] + 报备）；slot2 wrapfilm 已 ready（审查部 19:14:23）；不回退旧片。",
+ "empty_slots_note": "[5]（slot5 lf03 审查部 打回 → deferred；报备）；slot1–4 ready（全 审查部 签）；08:00 前 定盘。",
  "items": [
   {
    "slot": 1,
@@ -33,17 +33,17 @@
    "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
    "short": "爱尔兰房价涨4.4% 中位40万",
    "desc": "CSO 10 月住宅物业价格指数：全国同比 +4.4%（前值 4.7%）；都柏林 +3.3%、都柏林外 +5.3%；中位 €403,000（都柏林 €500,000；DLR €684,411 最高 / Longford €205,000 最低）；10 月成交 4,788 笔 / €2.23bn（+5.2% yoy）；Border +8.1%、SE +8.0% 最强；指数 211.1（比 2007 峰值 +29.0%）。本视频由 AI 生成。#爱尔兰 #房价 #CSO #RPPI #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "新闻",
-   "gate": "pending",
+   "gate": "ready",
    "spec": "content/2026-12-17/20261217-news-rppi.json",
    "qc": "content/output/20261217-news-rppi/qc.json",
-   "sha256": "c48487d1e5a7",
-   "duration": null,
-   "qcheck": "pending：RPPI 打回 → 20:30 修复版 + 新 qc → 审查部 21:00 前复签 → 回填 ready/sha/short；20:30 未出 → 空 + empty_slots[1]。",
-   "pending_reason": "【18:00 审查部打回】图文错位 3 处（c1-growth→s5 / c2-median→s6 / c3-region→s7 各差一拍；帧 23.5/26.0/30.0/36.5 已证）+ qc 未出。CFO 给 20:30 修复窗口（重排图卡/改装配 不重渲 + c2/c3/211.1 对齐 + 补 sources 480k/485k + 角标左下/注记 + 重跑 strict_qc）→ 审查部 21:00 前复签；**20:30 未出 → slot1 空 + empty_slots[1]（不回退 seniorcycle；RPPI 超 24h 作废）**。",
-   "note": "⚠ 12-16 16:25 值班 按 CFO 最终裁（换 + A）：12-17 slot1 = RPPI（新闻组；CSO 11:00 上线；21.5h≤24h）；原 slot1 Senior Cycle（4dcedb8b；12-16 00:23:46 已签 不追溯）→ 12-18 slot1（62.2h≤72h 政策例外）；**12-17 起 新片 G5 终签=审查部（D-20261216-16）→ RPPI 走 审查部 G5（不自签）**；short 暂拟「房价中位数40万3」待 新闻组 交付 确认；title 按 spec 更新。｜spec 16:16 已落；title/short 按 spec（short「房价一年涨4.4% 中位40.3万欧」）；shots 9。\n【2026-12-16 17:45 主管按 CFO 01:42 P0】RPPI 审查部 18:00 前结论：**签了 → 留；未签 → 空 + empty_slots[1]**（**不回退 seniorcycle**，它也被打回）。strict_qc 被 load 拖慢（ETA 17:55±）；不中止、不用 --no-asr。\n【2026-12-16 19:02 主管】RPPI v2 已交（19:00，早于 20:30 死线）：final **3c5b7fcab541** / 50.333s / 17,287,687B；qc 18:52 PASS（fails=[]，E4 hits=[]，ASR 8/8 sim=1.0，−16.05）；**human 留空 → 等审查部 21:00 复签**；short 改 **「爱尔兰房价涨4.4% 中位40万」**（16 字符）；8 项打回全修（图卡重排 s5/s6/s7、dh-s3 重渲 seed 20261291、角标左下、sources、图卡无字幕按 CFO 18:40 口径）→ 审查部签后我复跑 gate/precheck。\n【2026-12-16 19:27 主管】RPPI **v3（补全片左下 AI 角标）**：sha **c48487d1e5a7** / 16,868,393B / mtime 19:17:21；qc fails=[] / E4 0 / ASR 8/8 1.0 / audio_gap 0.01；short 16 字不变；**等审查部 20:30 前复签**。",
+   "sha256": "c48487d1e5a7c12bd3f9fb9ab3bc695584afb84d2402a57accc8e0446a093493",
+   "duration": 50.33,
+   "qcheck": "二查过（2026-12-16 19:36 协调员）：审查部 G5 **19:29:27**（sha c48487d1e5a7）；qc.json 19:29 fails=[]；duration 50.33；audio_gap 0.01；ASR 8/8=1.0；E4 hits=[]；badge 全片左下（10 帧核）；图卡对位（24.0 成交/30.0 房屋涨幅/36.0 指数）；gate_align --slug **1 OK/0 FAIL**；short 16 字 ✓；sources 480k/485k 已补。",
+   "pending_reason": "",
+   "note": "【19:36 协调员回填】RPPI v3（补全片 AI 角标版，sha **c48487d1e5a7** / 50.333s / 16,868,393B / 19:17:21）→ 审查部复签 **19:29:27** → 12-17 slot1 ready。v1 55efdf69 / v2 3c5b7fca 留档；18:00 打回项全修：图卡重排（s5=c1-deal 成交 / s6=c2-region 房屋涨幅 / s7=c3-index 指数）+ E4 15.25（dh-s3 重渲 seed 20261291）+ 补 sources 480k/485k + 角标左下全片 + short 16 字；ASR 8/8=1.0；audio_gap 0.01。发布位 12-17 08:30 slot1（事件 12-16 11:00 → 12-17 08:30 = 21.5h ≤24h）。",
    "sha": "c48487d1e5a7",
    "file": "content/output/20261217-news-rppi/final.mp4"
   },
@@ -261,20 +261,11 @@
   ],
   "note": "23:55 截止落盘（夜班 71f4d2a3 正盯新闻 DH；已同步请其复核）；值班 00:55 核（复跑 gate_align + check_spec）；12-17 白天由早班按夜间回填后发布。"
  },
- "reviewed_by": "值班经理 db051b1d 2026-12-16T19:22 复核：12-17 = slot2/3/4 ready（3 OK）；slot1 RPPI pending（待 21:00 审查部 签；未签→空+empty[1]+报备）；slot5 lf03 deferred + empty [5]；gate_align --queue 3 OK/1 FAIL；precheck 3 可发/0 坏/1 待渲；12-18 骨架 slot1 seniorcycle ready（建队 22:30 完善）；08:00 前 定盘。 ｜ 协调员 session-bc3e0bf7 2026-12-16T19:25 更新顶层（gate_state/note/schedule_note/qc_gate_audit/open_risks；备份 /tmp/queue-2026-12-17.before-*.json；未动 items）。",
+ "reviewed_by": "值班经理 db051b1d 2026-12-16T19:44 复核（定稿）：12-17 = 4 ready（全 审查部 签：RPPI 19:29:27/wrapfilm 19:14:23/c23 17:28:31/c24）+ slot5 lf03 deferred + empty [5]；gate_align --queue 4 OK/0 FAIL；precheck 4 可发/0 坏；08:30 [RPPI+wrapfilm] / 12:30 [c23] / 18:00 [c24]；12-18 slot1 seniorcycle v5（9a6d58d1b471；等 重签）；08:00 前 定盘（sph：19:17 300342；看守 15256；19:40:43 新码 已 飞书 发 鸣总；未恢复 → 08:30 降级）。",
  "gate_state": {
-  "signed_ready_now": 3,
-  "signed_ready_now_note": "slot2 `20261213-insight-wrapfilm`（15.42s/8b0dfca2b1e4；审查部 复签 2026-12-16T19:14:23；gate_align 1 OK）、slot3 `20261216-c23-sausage-3shot`（29.0s/26d24580063f；审查部 17:28:31；1 OK）、slot4 `20261216-c24-quilt-3shot`（29.0s/7232abc6cde6；1 OK）；slot1 `20261217-news-rppi` pending（3c5b7fca；50.33s；19:00 送审 审查部 → 21:00 签；未签 → 空+empty[1]+报备）；slot5 `20261217-longform-03` deferred（6ea3c64e 审查部打回；empty [5]）",
-  "note": "19:25 协调员复核（gate_align --queue 实跑 3 OK / 1 FAIL；precheck 3 可发/0 坏/1 待渲 RPPI/DEFERRED slot5/EMPTY slot1）：ready = slot2 wrapfilm 8b0dfca2（审查部 19:14:23）/ slot3 c23-3shot 26d24580 / slot4 c24-3shot 7232abc6；pending = slot1 RPPI 3c5b7fca（仅 QC_UNSIGNED）；deferred = slot5 lf03；empty=[5]（若 RPPI 21:00 未签 → [1,5] + 报备）；不回退旧片。",
-  "pending_production": [
-   "slot1 20261217-news-rppi（3c5b7fca；50.33s；fails=[]；待 20:15 值班核签 + 21:00 审查部复签；未签→空+empty[1]+报备）"
-  ],
-  "qc_blocked": [
-   "slot1 20261217-news-rppi（QC_UNSIGNED：human_checked 空）"
-  ],
-  "deferred": [
-   "slot5 20261217-longform-03（6ea3c64e；审查部打回；empty[5]）"
-  ]
+  "signed_ready_now": 4,
+  "signed_ready_now_note": "slot1 `20261217-news-rppi`（RPPI v3；50.33s/c48487d1e5a7；审查部 19:29:27 六项；gate_align 1 OK）、slot2 `20261213-insight-wrapfilm`（15.42s/8b0dfca2b1e4；审查部 19:14:23；1 OK）、slot3 `20261216-c23-sausage-3shot`（29.0s/26d24580063f；审查部 17:28:31；1 OK）、slot4 `20261216-c24-quilt-3shot`（29.0s/7232abc6cde6；1 OK）；slot5 `20261217-longform-03` deferred（6ea3c64e 审查部打回；empty [5]）",
+  "note": "12-17 定稿 = 4 条 ready（4 条全部 审查部 签）+ slot5 deferred + empty [5]（lf03 打回；报备）；gate_align --queue = 4 OK / 0 FAIL；precheck = 4 可发 / 0 坏；08:30 [RPPI + wrapfilm] / 12:30 [c23-3shot] / 18:00 [c24-3shot]；不回退旧片；08:00 前 定盘（sph 恢复 与否 见 08:00/08:15 preflight；未恢复 → 降级 dy+xhs+partial+报备）。"
  },
  "slot2_ready_filled_by": "生活真相组 2026-12-16 19:16（审查部 19:14:23 复签后回填；原文件备份 /tmp/queue-2026-12-17.before-1916.json）",
  "qc_gate_audit": {
@@ -355,5 +346,6 @@
   "changed_by": "协调员 bc3e0bf7（顶层 gate_state/note/schedule_note/qc_gate_audit/open_risks/reviewed_by；未动 items/empty_slots）"
  },
  "top_updated_at": "2026-12-16T19:22:42+00:00",
- "top_updated_by": "协调员 session-bc3e0bf7（19:25；生产班 19:21 请求；值班 19:22 复核保留）"
+ "top_updated_by": "协调员 session-bc3e0bf7（19:25；生产班 19:21 请求；值班 19:22 复核保留）",
+ "pending_production": []
 }

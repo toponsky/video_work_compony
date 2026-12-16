@@ -4879,3 +4879,12 @@ python3 scripts/publish_all.py --slot N
   ```
 - 另：wrapfilm 重烧版（8b0dfca2）已到 → 审查部 08:00 前复签
 - 审查部自认漏检（18:00 只看了图卡右下、没查 DH 有无角标）；rev-shorts 报「主播镜左下可见」不实已更正 → 认
+
+## D-20261217-11 · 审查部首班收口：签 5；12-17 = 4 可发（slot5 空）；12-18 slot1 seniorcycle 已签
+- 时间：2026-12-17 04:00（脚本生成）
+- 已签 5：c23（条件）/ c24（条件）/ wrapfilm（重烧）/ RPPI v3（c48487d1e5a7，19:29）/ seniorcycle v5（9a6d58d1b471，19:41）
+- 12-17 定稿：slot1 RPPI / slot2 wrapfilm / slot3 c23 / slot4 c24 ready；slot5 空（lf03 打回）→ **4 可发 + slot5 空报备**；precheck 4/0；gate 4 OK/0 FAIL
+- 12-18：slot1 seniorcycle（9a6d58d1b471，待值班回填）；CC/B3 22:30 建队后送审
+- 拦下（6）+ 初核 1：lf02 延期｜pilot01、lf03、ricepot、seniorcycle v3、RPPI v1/v2 打回｜lf04 初核 FAIL
+- 指标：旧签漏检 5 条；旧签缺陷（已发）2 条（sppi/gas 无 DH 角标，不追溯）；**误杀 0/6**；到岗→结论 0.75–2.0h；闸门贡献 9 提案 + 12 项 G5 清单；badge_check + ass_lint + QC_SIGNER_NOT_QC 已上；subs_lint/乱语/拼图/图文/事实闸排 12-17
+- 注意：12-17 无长口播（lf03/lf04 均打回）——长口播线连续两天断档，产品部 12-17 12:00 前交 lf02/03/04 返工方案

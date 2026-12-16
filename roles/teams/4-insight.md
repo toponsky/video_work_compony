@@ -93,3 +93,10 @@
 - 我组做法：在 `final-frames.png` 之外，另出 **`audit-frames-16.png`**（4×4=16 格：0/0.5/1.0/2.0 + 每镜 ×2–4 格 + 反转/punchline + 结尾两格），随 `g5-evidence.md` 一起送审查部。
 - 送审**双写**：`session_send` → 审查部 `session-9a82955c-c225-4f93-a412-37e699116332` + `state/render-orders/_inbox/审查部.md` 追加一行（格式：时间|类型|slug|sha12|时长|final|qc|spec|帧图|申请方|截止）。
 - **`qc.json.human_checked` 与 `06-qc.md` 只由审查部写**；我组自检单标题写「出片方自检（非签核）」；**12-16 前已签不追溯；12-17 起按发布日审查部终签/重签**。
+
+**AI 角标 P0（CFO 2026-12-17 03:40）：全片任何时刻左下「AI 生成」常驻**
+- 新片（12-17 起发布/交付）：**全片每一时刻**左下须有「AI 生成」（DH/主播镜、图卡、片尾都算；片尾字幕不算替代）；**旧片已发不追溯**。
+- 我线 tela 片：`tela_assemble.py:241` 全片 `drawtext='AI 生成'`（非分段）→ 默认常驻；**不得 `--no-badge`**。
+- **交付前自检（固定动作）**：① 抽 1 帧中段看左下；② 跑 `badge-check.png` 条带（每 0.5s 左下 460×80 裁条拼图）→ 全帧有字才算过；随送审材料附给审查部（`content/output/<slug>/badge-check.png`）。
+- 缺口处置：**不重渲**，补 overlay/mux → 新 sha → 更新 queue sha → **重新送审查部（新 sha）**；不重签不能发。
+- 已核：wrapfilm 8b0dfca2（31/31 帧有）、CC 3b53be62（32/32 帧有）→ 无缺、sha 不变。

@@ -5684,3 +5684,33 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 #### 2026-12-17 00:15（设备时间） · **wrapfilm 字幕 重烧 完成（12-17 slot2）：final 18:57:12 / 17,346,312B / **8b0dfca2** / 15.42s；旧 2a33d736 → final-v1-subwrap 留档；审查部 17:35 预审 仅 1 处 subs 不过（event2「…滴进菜\N里」末字「里」孤行）→ 只重烧 1 行 `一掀开保鲜膜，\N水珠全顺着膜滴进菜里`（event1/3/4、画面/音轨/时长/hook/角标 未动）；新 qc 18:58 fails[] / ASR 0.812/1.000/0.970 / −15.02 / audio_gap OK 0.11 / assemble_check OK / subject_ratio 15.91；human 空（留 审查部）；qc_assembly 已对齐 8b0dfca2（19:03）；已送 审查部 复签（12-17 08:00 前；ETA 今晚）**；**我 19:08 已 更新 12-17 queue slot2 sha 2a33d736→8b0dfca2（file/qc/title/short 已 指向 wrapfilm；协调员 18:31 修）；status pending（待 复签）→ 复签后 ready + 复跑；若 打回 → slot2 空 + empty_slots [2,5] + 报备**（值班经理）
 - 12-17 预期 2–4 条：c23/c24 ready；RPPI 待 审查部 签（21:00）；wrapfilm 待 复签（08:00 前）；slot5 空（lf03 打回）；empty_slots 写清（[5] 或 加 未成 槽）；不回退 旧片；12-18 slot1 seniorcycle ready；B3 第 10 / CC 第 11 / lf02 修后 / lf03、lf04 返工若成 / c25-orange 备。
 - 我 20:15 核 RPPI 签；20:30 报；22:30 建队 12-18；12-17 08:00 前 队列 定盘；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
+
+### 2026-12-16 19:15 · wrapfilm 重烧版送审（8b0dfca2b1e4；ASR 0.812/1.000/0.970；fails=[]；gap 0.11）→ 审查部 08:00 前复签；pilot02 DH 18/18（19:10）→ 超分 19:12–19:32 → G4 ~19:55 → 送审；pilot03 续渲 19:32–21:10 → 超分 21:10–21:30 → 夜班；RPPI 20:30 送审；lf04 已送审（slot5 空备）
+
+- wrapfilm（20261213-insight-wrapfilm）：final 8b0dfca2b1e4 / 15.4167s；qca 更新（mtime 18:57:12；旧 2a33d736 留档 final-v1-subwrap.mp4）；音频 md5 同旧 4bd5c10c；event2 已改；ass_lint 0 FAIL 0 warn；strict fails=[]（ASR 0.812/1.000/0.970；−15.02；motion 3.2；E4 ok）；gap 0.11；gate 仅 QC_UNSIGNED → 送审查部 → 复签后我回填 12-17 slot2 ready/sha。
+- lf04：18:59 已送审查部（附 52→58/爆款时点/ch01 0.264 披露）；slot5 空+报备备。
+- pilot02：DH 18/18（19:10）→ 超分 19:12:11–~19:32 → 装配（v2 字幕 31 events/ass_lint 0 FAIL 2 warn）→ 专项 QC → G4 ~19:55 → 送审查部。
+- pilot03：DH 19:32–21:10 → 超分 21:10–21:30 → 夜班装/QC/G4/审查部（~22:00；不赶 21:20；12-18 用）。
+- RPPI：s3-v2 18:46；新闻组重装 → 20:30 送审 → 审查部 21:00 复签 → 回填 slot1；20:35 未成 → slot1 空+empty[1]+报备。
+- 12-17 建队 22:30：我核 queue（slot1 RPPI?/slot2 wrapfilm?/slot3 c23/slot4 c24/slot5 空+empty[5]）；pilot01 重做排 12-17/夜班；lf02/lf03/lf04 返工 12-17 白天 → 12-18/19。
+
+#### 2026-12-17 00:25（设备时间） · **12-17 slot2 wrapfilm 复签/回填 核 ✓：审查部 复签 19:14:23（六项 + sha 8b0dfca2b1e4；06-qc.md；audio_gap 0.11）；slot2 ready/gate ready；**我 19:18 复跑：gate_align --queue = 3 OK/1 FAIL（slot1 RPPI pending 仅 QC_UNSIGNED）；precheck = 3 可发/0 坏/1 待渲（PRECHECK_PENDING news-rppi）；empty [5]；slot5 lf03 deferred**；**我 19:22 已 更新 顶层 gate_state（signed_ready_now 3：slot2 wrapfilm 审查部 19:14:23 / slot3 c23 17:28:31 / slot4 c24；slot1 pending；slot5 deferred）+ empty_slots_note + reviewed_by（旧 5/slot1 seniorcycle/slot2 ricepot 已 清）；12-18 骨架 slot1 seniorcycle ready（建队 22:30 完善；B3 第 10/CC 第 11/lf02 修后/lf03·lf04 返工若成/c25-orange 备）**；**12-17 08:30 [1,2]：slot2 稳（ready）；slot1 看 21:00 审查部 签（未签 → slot1 空 + empty[1] + 报备；不回退旧片）**（值班经理）
+- 20:15 我 核 RPPI 签；20:30 报；22:30 建队（我 附核）；12-17 08:00 前 定盘；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
+
+### 2026-12-16 19:41 · ✅ 12-17 定稿：4 条可发（RPPI c48487d1e5a7 + wrapfilm 8b0dfca2b1e4 + c23 + c24）+ slot5 空（empty[5] 报备）；precheck 4/0；gate 4 OK/0 FAIL；12-16 = 4/5
+
+- **12-17 queue 定稿（我回填）**：slot1 RPPI v3 **c48487d1e5a7 / 50.33s / short「爱尔兰房价涨4.4% 中位40万」**（审查部复签 19:29:27；图卡对位 s5=c1-deal/s6=c2-region/s7=c3-index；E4 15.25 经 dh-s3 重渲 seed 20261291 清零；badge 全片左下 10 帧核；补 sources 480k/485k；ASR 8/8=1.0；gap 0.01；gate 1 OK）；slot2 wrapfilm **8b0dfca2b1e4 / 15.42s**（审查部 19:14:23；event2 重烧；ASR 0.812/1.000/0.970；gap 0.11；ass_lint 0/0；gate 1 OK）；slot3 c23 ready；slot4 c24 ready；slot5 lf03 **deferred** + empty_slots [5]；**precheck 4 可发/0 坏**；**gate 4 OK/0 FAIL**。
+- **12-16**：4/5（sppi/sweater/c19/c29 全 ALL_OK；slot5 lf02 deferred 报备）。
+- **12-18 计划**：seniorcycle 修（badge+sources+c1）→ 今晚 20:30 前送审→审查部；CC 3b53be62 / B3 7267e19b 建队 22:30 后送审重签；lf03/lf04/lf02 返工（12-17 白天；产品部定口径 + 重渲/重建 + 字幕 v2/ass_lint）→ 12-18/19；pilot01 重做。
+- **pilot02**：超分 19:12–~19:32 → 装配/QC → G4 ~19:55 → 送审；pilot03 DH 19:32–21:10 → 夜班。
+- **根因汇总**：① 字幕器拆词/数字/脚注上屏（4 片同病）；② 长口播口播旧数（52/爆款/561s/四毛四）；③ AAC 重封第 4 次复发（lf02）；④ 审查部新 G5 流程（发布日口径）致重签/打回集中。
+
+### 2026-12-16 19:48 · CFO 角标 P0：seniorcycle（12-18 slot1）无 AI 角标；lf03/lf04/pilot01 角标左上不合规（+内容 P0）；RPPI v3/CC/B3/wrapfilm 合规；12-17 定稿不变（4 可发 + slot5 空）
+
+- 角标清单：缺=seniorcycle 4dcedb8b（旧 mk_all 无 drawtext；需左下 overlay+sources 重写+c1 一行 → 20:30 前送审）；左上=y56 不合规=lf03 6ea3c64e / lf04 e3c09063 / pilot01 ec7e656e；合规左下=RPPI v3 c48487d1e5a7 / CC 3b53be62 / B3 7267e19b / wrapfilm 8b0dfca2b1e4；未装=pilot02/pilot03（y=H-96）；脚本 finish_lf.py + lf03/lf04/pilot01-03 assemble.sh → y=H-96。
+- **优先级（我 19:45 定）**：pilot02 装配（左下）→ QC → 送审 ＞ seniorcycle 补左下/送审（20:30，12-18 slot1）＞ lf03/lf04 12-17 白天内容修（产品部口径 + 重渲/重录）+ 字幕 v2/ass_lint + 左下 → 送审 → 12-18/19 ＞ pilot01 重做；**lf03 不救 12-17 slot5**（slot5 空+empty[5] 报备已定）。
+- 12-17 = 4/5（RPPI/wrapfilm/c23/c24 ready；slot5 空）；12-18 预期 3–5（seniorcycle/CC/B3 + 返工）；12-18 建队 12-17 22:30。
+
+#### 2026-12-17 00:45（设备时间） · **12-17 定稿 4 条（我 19:44 复核）：slot1 RPPI v3 `c48487d1e5a7`（审查部 19:29:27；50.33s）+ slot2 wrapfilm `8b0dfca2`（19:14:23）+ slot3 c23 `26d24580` + slot4 c24 `7232abc6`；slot5 lf03 deferred + empty [5]；gate_align 4 OK/0 FAIL；precheck 4 可发/0 坏；08:30 [RPPI+wrapfilm]/12:30 [c23]/18:00 [c24]；空槽报备 不回退旧片**；**我 19:42 补 顶层（signed_ready_now 4 / pending_production [] / note / empty_slots_note / schedule_note / reviewed_by；备份 /tmp/queue-2026-12-17.before-1942.json）**；**12-18 slot1 seniorcycle v5 `9a6d58d1b471`（BADGE_OK；sources 62.2h/4 引文；c1 一行；旧 4dcedb8b/c942bf2a 作废；等 重签；12-18 slot1 已改）；CC 3b53be62 / B3 7267e19b 22:30 建队后送审重签；lf02/lf03/lf04 返工；pilot01 重做；12-18 若 返工 未成 → ≤3 条 → 按 过审数 发 不硬凑（缺口报备）**；**⚠ sph 300342（19:17 到期）：我 19:23 写 owner lock（db051b1d）；19:29 起 看守 15256（deadline 2026-12-17T09:00；publish-start 2026-12-17T08:30）；19:30 截 的 码 实为 过期/刷新中（我 19:34 目视 核 出 → 19:31 飞书 误发 作废）；19:40:43 截 到 清晰新码 → 19:41:56 飞书 发 鸣总（image+text 0 success；om_x100b7d1ad64e3ca0df620fe123；已说明 上张作废）；19:41 preflight 仍 300342；看守 在（url=login）；请 告警轮/其他会话 勿 重复 出码/勿 重开 登录页；若 未 扫 → 我 19:46 再 snap 新码；未恢复 → 08:30 降级 dy+xhs+partial+报备（12-17 08:15 前 必须 恢复）**（值班经理）
+- 12-17 白天 排期（生產班 ec85758）：subs_wrap 统一 09:00–11:00；subs_lint 扩/拼图 10:00–12:00；乱语机检 12:00–14:00；lf02 改口播/重建 12:00–14:00；12:00 前 给 12-18 排期 修正版；05:00 后台打点 / 05:40 例会（审查部入席）/ 08:30 核 三平台。
+- 我 核 点：19:45/19:50 preflight（扫没扫）→ 未扫 重发 新码；20:00/20:15/20:30 核；22:30 建队 12-18；08:00 前 定盘；补核 12-14 关闭；news-gas BACKEND_ONLY 待 PATCH；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）。
