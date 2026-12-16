@@ -1,223 +1,236 @@
 {
- "type": "news",
- "slug": "20261217-news-seniorcycle",
- "title": "爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审",
- "short": "高考改革放慢：数学等3科延期",
- "version": "v1",
- "content_class": "news",
- "duration_target": 48.209,
- "demand": {
-  "signal": "在爱尔兰的华人家长/学生对 Leaving Cert（爱尔兰高考）改革节奏、以及自家孩子是否受影响的当期关注",
-  "evidence": "**需求弱（L2）**：rnote 12-15/16「爱尔兰高考」351（30 天 +50.0%）、「爱尔兰中学/教育」查不到（如实写）；公共性：中（华人家长/学生）。**L1 第二支不成立（需求弱）**；本片依据 = 政策类 72h 例外（首次公开 2026-12-15 18:20，D-20261211-02 口径）+ 值班 23:05 批准（无当天合规题时做此政策题，不空档）",
-  "test_only": false,
-  "level": "L2-weak"
- },
- "event_date": "2026-12-15",
- "event_date_note": "政策类：首次公开日 2026-12-15 18:20（gov.ie 教育部长新闻稿）→ 12-17 08:30 = 38.2h ≤72h 政策例外",
- "policy_exception": {
-  "authorized_by": "值班（主管）2026-12-15 23:05",
-  "decision": "D-20261211-02",
-  "window_hours": 72,
-  "first_public": "2026-12-15T18:20:00+00:00",
-  "hours_to_publish": 38.2,
-  "reason": "政策类（教育部长改革措施宣布）；首次公开日晚 18:20 → 38.2h",
-  "must_show_event_date": true
- },
- "event_date_on_screen": [
-  {
-   "timecode": "00:05.8-00:11.3",
-   "kind": "旁白/字幕",
-   "text": "12 月 15 日，爱尔兰教育部长宣布…"
+  "type": "news",
+  "slug": "20261217-news-seniorcycle",
+  "title": "爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审",
+  "short": "高考改革放慢：3科新考纲给时间",
+  "version": "v1",
+  "content_class": "news",
+  "duration_target": 48.209,
+  "demand": {
+    "signal": "在爱尔兰的华人家长/学生对 Leaving Cert（爱尔兰高考）改革节奏、以及自家孩子是否受影响的当期关注",
+    "evidence": "**需求弱（L2）**：rnote 12-15/16「爱尔兰高考」351（30 天 +50.0%）、「爱尔兰中学/教育」查不到（如实写）；公共性：中（华人家长/学生）。**L1 第二支不成立（需求弱）**；本片依据 = 政策类 72h 例外（首次公开 2026-12-15 18:20，D-20261211-02 口径）+ 值班 23:05 批准（无当天合规题时做此政策题，不空档）",
+    "test_only": false,
+    "level": "L2-weak"
   },
-  {
-   "timecode": "00:00:43.21-00:00:48.21",
-   "kind": "片尾来源条",
-   "text": "来源：gov.ie 教育部新闻稿 2026-12-15 18:20（首次公开）"
-  }
- ],
- "hook_in_first_3s": {
-  "text": "爱尔兰高考改革放慢：数学、爱尔兰语、家政，新考纲给更多时间。",
-  "audio_window": [
-   0.0,
-   5.8
+  "event_date": "2026-12-15",
+  "event_date_note": "政策类：首次公开日 2026-12-15 18:20 → **12-18 08:30 = 62.2h ≤72h 政策例外**；原为 12-17 slot1（38.2h），12-16 16:25 值班/CFO 裁：RPPI 换入 12-17 slot1，本片顺延 12-18 slot1（→ 审查部 16:53：顺延 12-18 属新口径，需审查部重签）",
+  "policy_exception": {
+    "authorized_by": "值班 2026-12-15 23:05（原 12-17）+ 值班/CFO 2026-12-16 16:25 换题裁（12-18）",
+    "decision": "D-20261211-02",
+    "window_hours": 72,
+    "first_public": "2026-12-15T18:20:00+00:00",
+    "hours_to_publish": 62.2,
+    "reason": "政策类（教育部长改革措施宣布）；首次公开 12-15 18:20 → 12-18 08:30 = 62.2h ≤72h",
+    "must_show_event_date": true
+  },
+  "event_date_on_screen": [
+    {
+      "timecode": "00:05.8-00:11.3",
+      "kind": "旁白/字幕",
+      "text": "12 月 15 日，爱尔兰教育部长宣布…"
+    },
+    {
+      "timecode": "00:43.35-00:48.15",
+      "kind": "片尾来源条",
+      "text": "来源：gov.ie 教育部长新闻稿 / 2026-12-15 18:20 首次公开"
+    }
   ],
-  "conclusion_within_5s": true,
-  "on_screen": "大字『高考改革放慢』+『数学/爱尔兰语/家政 新考纲推迟』",
-  "verify": [
-   {
-    "method": "ASR",
-    "window": [
-     0.0,
-     5.8
+  "hook_in_first_3s": {
+    "text": "爱尔兰高考改革放慢：数学、爱尔兰语、家政，新考纲给更多时间。",
+    "audio_window": [
+      0.0,
+      5.8
     ],
-    "expect_any": [
-     [
-      "高考改革",
-      "改革放慢",
-      "放慢"
-     ],
-     [
-      "新考纲",
-      "考纲",
-      "推迟"
-     ]
+    "conclusion_within_5s": true,
+    "on_screen": "大字『高考改革放慢』+『数学/爱尔兰语/家政 新考纲推迟』",
+    "verify": [
+      {
+        "method": "ASR",
+        "window": [
+          0.0,
+          5.8
+        ],
+        "expect_any": [
+          [
+            "高考改革",
+            "改革放慢",
+            "放慢"
+          ],
+          [
+            "新考纲",
+            "考纲",
+            "推迟"
+          ]
+        ]
+      },
+      {
+        "method": "抽帧",
+        "frames": [
+          "0.5",
+          "1.5",
+          "2.5",
+          "3.5",
+          "4.5"
+        ],
+        "expect": "字幕/大字含『高考改革』或『推迟』"
+      },
+      {
+        "method": "时长",
+        "rule": "hook 段 ≤6.0s；结论『改革放慢/新考纲推迟』须在 5.0s 内说出"
+      }
     ]
-   },
-   {
-    "method": "抽帧",
-    "frames": [
-     "0.5",
-     "1.5",
-     "2.5",
-     "3.5",
-     "4.5"
-    ],
-    "expect": "字幕/大字含『高考改革』或『推迟』"
-   },
-   {
-    "method": "时长",
-    "rule": "hook 段 ≤6.0s；结论『改革放慢/新考纲推迟』须在 5.0s 内说出"
-   }
+  },
+  "sources_first_hand": [
+    {
+      "id": "F1",
+      "what": "教育部长 Naughton 宣布加强 Senior Cycle Redevelopment 的一系列措施",
+      "url": "https://www.gov.ie/en/department-of-education/press-releases/minister-naughton-announces-further-measures-to-strengthen-senior-cycle-redevelopment/",
+      "published": "2026-12-15 18:20"
+    },
+    {
+      "id": "F2",
+      "what": "① 独立专家审查科目开发流程 ② 独立国际评估专家制定 AAC 框架 ③ 数学/爱尔兰语/家政新规格给更多时间 ④ 高阶数学 CAO 加分复审（2027 考生不受影响）⑤ 历史课纲：1 月与教师协会会谈 ⑥ 两项审查预计 2027-03 底完成",
+      "url": "同上",
+      "published": "2026-12-15 18:20"
+    }
+  ],
+  "status_on_screen": "政策宣布（2026-12-15）；具体实施待后续安排",
+  "shots": [
+    {
+      "i": 1,
+      "name": "hook",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 0.0,
+      "end": 5.667,
+      "seg": "hook-m",
+      "line": "爱尔兰高考改革放慢：数学、爱尔兰语、家政，新考纲给更多时间。"
+    },
+    {
+      "i": 2,
+      "name": "s2",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 5.667,
+      "end": 11.334,
+      "seg": "m-what",
+      "line": "12 月 15 日，爱尔兰教育部长宣布一系列措施，调整高考改革节奏。"
+    },
+    {
+      "i": 3,
+      "name": "s3",
+      "frames": 119,
+      "dur": 4.958,
+      "start": 11.334,
+      "end": 16.292,
+      "seg": "f-more-time",
+      "line": "新的数学、爱尔兰语和家政考纲，会有更多开发时间。"
+    },
+    {
+      "i": 4,
+      "name": "s4",
+      "frames": 119,
+      "dur": 4.958,
+      "start": 16.292,
+      "end": 21.25,
+      "seg": "f-maths",
+      "line": "高阶数学的高考加分，要重新评估它对学生选科的影响。"
+    },
+    {
+      "i": 5,
+      "name": "c1",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 21.25,
+      "end": 26.917,
+      "seg": "p1",
+      "line": "两项独立审查：一项看科目开发，一项看附加评估。"
+    },
+    {
+      "i": 6,
+      "name": "c2",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 26.917,
+      "end": 32.584,
+      "seg": "p2",
+      "line": "审查预计 2027 年 3 月底完成；现在的考生不受影响。"
+    },
+    {
+      "i": 7,
+      "name": "c3",
+      "frames": 119,
+      "dur": 4.958,
+      "start": 32.584,
+      "end": 37.542,
+      "seg": "p3",
+      "line": "历史课纲有争议，部长 1 月要跟教师协会面谈。"
+    },
+    {
+      "i": 8,
+      "name": "m2",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 37.542,
+      "end": 43.209,
+      "seg": "m-caveat",
+      "line": "部长说：已经推出的科目照常，在读学生和评估安排不变。"
+    },
+    {
+      "i": 9,
+      "name": "end",
+      "frames": 120,
+      "dur": 5.0,
+      "start": 43.209,
+      "end": 48.209,
+      "seg": "end2shot",
+      "line": ""
+    }
+  ],
+  "charts": [
+    "c2-reviews",
+    "c1-timeline",
+    "c3-change"
+  ],
+  "sources_md": "content/output/20261217-news-seniorcycle/sources.md",
+  "publish": {
+    "slot": 1,
+    "date": "2026-12-18",
+    "time": "08:30",
+    "platforms": [
+      "sph",
+      "xhs"
+    ]
+  },
+  "timeline_v2": {
+    "anchors": {
+      "hook": 0.0,
+      "s2": 5.667,
+      "s3": 11.334,
+      "s4": 16.292,
+      "c1": 21.25,
+      "c2": 26.917,
+      "c3": 32.584,
+      "m2": 37.542,
+      "end": 43.209
+    },
+    "total": 48.209,
+    "note": "v3：hook 实渲 141 帧(5.875s，执行会话按 136 目标出) → 装配按 136 帧(5.667s)裁；总长 48.542→48.208s"
+  },
+  "exception": "policy_72h",
+  "caliber": "政策尚未落地（审查/会谈阶段）：只说「宣布的措施/时间表」，不说「从 X 年起实施」；不写「改革取消/失败」；CAO 加分只是「要复审」且不影响 2027 届高阶数学考生；已推出科目照常、在读学生/AAC 照常、两项审查预计 2027-03 底完成 —— 三点片内必须讲清 ｜2026-12-15 23:40 执行会话留痕：hook 实渲 136 帧（5.667s；--exact 17 帧对齐）；**装配时 tpad 补 8 帧（0.333s 末帧定格，尾静音区）→ 144 帧/6.0s**，与 spec/mk_all/subs（48.542s、654 DH 帧）保持一致；drv/hook speech 4.877 完整 ｜2026-12-16 00:05 执行会话留痕：改按 **48.208s（hook 136f/5.667s）** —— h3_audio_drive --exact 17 帧对齐；mk_all（23:57 版）adelay 5667/11334/…/43208 已按 5.667 布局；subs-v3 末条 48.10 兼容；spec/总长同步 48.208；drv/hook speech 4.877 完整、裁尾静音 0.33s",
+  "vo_note": "VoxCPM2 speech：hook 4.88、s2 5.15、s3 4.34、s4 4.74、p1 4.44、p2 5.25、p3 4.16、m2 4.88（无 atempo）",
+  "chart_note": "图卡段（s5/s6/s7，21.25–37.54s）图面自足、无字幕（与 RPPI v2 同口径；CFO 18:40 图面自足）；逐镜对齐：s5=c2-reviews 配 p1（两项独立审查）、s6=c1-timeline 配 p2（审查预计 2027-03 底完成；现在的考生不受影响）、s7=c3-change 配 p3（历史课纲有争议/1 月会谈）；AI 生成落左下 footer",
+  "fix_log": [
+    {
+      "v": "v3→v4（12-18 重签版）",
+      "why": "审查部 16:53 审核打回（subs 4 项；badge 位置；留痕/排期/文案口径）",
+      "what": [
+        "subs 重写（10→8 条，逐句对齐）：删除 3 条非口播编辑句（「不是取消——是给时间」「不影响 2027 届高阶数学考生」「审查预计 2027 年 3 月底完成」→ 不再与口播错位）；event3 拆为「调整高考改革节奏」单行（不再自动折英文）；hook 3 行（第二行 960px→500px，进 150 安全区）；片尾 2 行（不再折 4 行/不拆英文）",
+        "图卡重排：s5=c2-reviews（配 p1）、s6=c1-timeline（配 p2）、s7=c3-change（配 p3）；AI 生成移左下 footer；c1 日期补年份（2026-12-15/2027-01/2027-03 底）；c3「2027 届高阶数学考生」",
+        "留痕：sources 补 4 条引文（AAC 设计与权重、选科 subject choices、continuing as planned、get it right）；排期改 12-18=62.2h（≤72h）；术语统一「给更多时间」（short/标题/片内/sources）"
+      ],
+      "evidence": "待补：qc4（strict_qc 19:0x）+ E4 hits=[] + 帧证"
+    }
   ]
- },
- "sources_first_hand": [
-  {
-   "id": "F1",
-   "what": "教育部长 Naughton 宣布加强 Senior Cycle Redevelopment 的一系列措施",
-   "url": "https://www.gov.ie/en/department-of-education/press-releases/minister-naughton-announces-further-measures-to-strengthen-senior-cycle-redevelopment/",
-   "published": "2026-12-15 18:20"
-  },
-  {
-   "id": "F2",
-   "what": "① 独立专家审查科目开发流程 ② 独立国际评估专家制定 AAC 框架 ③ 数学/爱尔兰语/家政新规格给更多时间 ④ 高阶数学 CAO 加分复审（2027 考生不受影响）⑤ 历史课纲：1 月与教师协会会谈 ⑥ 两项审查预计 2027-03 底完成",
-   "url": "同上",
-   "published": "2026-12-15 18:20"
-  }
- ],
- "status_on_screen": "政策宣布（2026-12-15）；具体实施待后续安排",
- "shots": [
-  {
-   "i": 1,
-   "name": "hook",
-   "frames": 136,
-   "dur": 5.667,
-   "start": 0.0,
-   "end": 5.667,
-   "seg": "hook-m",
-   "line": "爱尔兰高考改革放慢：数学、爱尔兰语、家政，新考纲给更多时间。"
-  },
-  {
-   "i": 2,
-   "name": "s2",
-   "frames": 136,
-   "dur": 5.667,
-   "start": 5.667,
-   "end": 11.334,
-   "seg": "m-what",
-   "line": "12 月 15 日，爱尔兰教育部长宣布一系列措施，调整高考改革节奏。"
-  },
-  {
-   "i": 3,
-   "name": "s3",
-   "frames": 119,
-   "dur": 4.958,
-   "start": 11.334,
-   "end": 16.292,
-   "seg": "f-more-time",
-   "line": "新的数学、爱尔兰语和家政考纲，会有更多开发时间。"
-  },
-  {
-   "i": 4,
-   "name": "s4",
-   "frames": 119,
-   "dur": 4.958,
-   "start": 16.292,
-   "end": 21.25,
-   "seg": "f-maths",
-   "line": "高阶数学的高考加分，要重新评估它对学生选科的影响。"
-  },
-  {
-   "i": 5,
-   "name": "c1",
-   "frames": 136,
-   "dur": 5.667,
-   "start": 21.25,
-   "end": 26.917,
-   "seg": "p1",
-   "line": "两项独立审查：一项看科目开发，一项看附加评估。"
-  },
-  {
-   "i": 6,
-   "name": "c2",
-   "frames": 136,
-   "dur": 5.667,
-   "start": 26.917,
-   "end": 32.584,
-   "seg": "p2",
-   "line": "审查预计 2027 年 3 月底完成；现在的考生不受影响。"
-  },
-  {
-   "i": 7,
-   "name": "c3",
-   "frames": 119,
-   "dur": 4.958,
-   "start": 32.584,
-   "end": 37.542,
-   "seg": "p3",
-   "line": "历史课纲有争议，部长 1 月要跟教师协会面谈。"
-  },
-  {
-   "i": 8,
-   "name": "m2",
-   "frames": 136,
-   "dur": 5.667,
-   "start": 37.542,
-   "end": 43.209,
-   "seg": "m-caveat",
-   "line": "部长说：已经推出的科目照常，在读学生和评估安排不变。"
-  },
-  {
-   "i": 9,
-   "name": "end",
-   "frames": 120,
-   "dur": 5.0,
-   "start": 43.209,
-   "end": 48.209,
-   "seg": "end2shot",
-   "line": ""
-  }
- ],
- "charts": [
-  "c1-timeline",
-  "c2-reviews",
-  "c3-change-unchanged"
- ],
- "sources_md": "content/output/20261217-news-seniorcycle/sources.md",
- "publish": {
-  "slot": 1,
-  "date": "2026-12-17",
-  "time": "08:30",
-  "platforms": [
-   "sph",
-   "xhs"
-  ]
- },
- "timeline_v2": {
-  "anchors": {
-   "hook": 0.0,
-   "s2": 5.667,
-   "s3": 11.334,
-   "s4": 16.292,
-   "c1": 21.25,
-   "c2": 26.917,
-   "c3": 32.584,
-   "m2": 37.542,
-   "end": 43.209
-  },
-  "total": 48.209,
-  "note": "v3：hook 实渲 141 帧(5.875s，执行会话按 136 目标出) → 装配按 136 帧(5.667s)裁；总长 48.542→48.208s"
- },
- "exception": "policy_72h",
- "caliber": "政策尚未落地（审查/会谈阶段）：只说「宣布的措施/时间表」，不说「从 X 年起实施」；不写「改革取消/失败」；CAO 加分只是「要复审」且不影响 2027 届高阶数学考生；已推出科目照常、在读学生/AAC 照常、两项审查预计 2027-03 底完成 —— 三点片内必须讲清 ｜2026-12-15 23:40 执行会话留痕：hook 实渲 136 帧（5.667s；--exact 17 帧对齐）；**装配时 tpad 补 8 帧（0.333s 末帧定格，尾静音区）→ 144 帧/6.0s**，与 spec/mk_all/subs（48.542s、654 DH 帧）保持一致；drv/hook speech 4.877 完整 ｜2026-12-16 00:05 执行会话留痕：改按 **48.208s（hook 136f/5.667s）** —— h3_audio_drive --exact 17 帧对齐；mk_all（23:57 版）adelay 5667/11334/…/43208 已按 5.667 布局；subs-v3 末条 48.10 兼容；spec/总长同步 48.208；drv/hook speech 4.877 完整、裁尾静音 0.33s",
- "vo_note": "VoxCPM2 speech：hook 4.88、s2 5.15、s3 4.34、s4 4.74、p1 4.44、p2 5.25、p3 4.16、m2 4.88（无 atempo）"
 }

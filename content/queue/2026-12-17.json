@@ -60,10 +60,10 @@
    "gate": "pending",
    "spec": "content/2026-12-13/20261213-insight-wrapfilm.json",
    "qc": "content/output/20261213-insight-wrapfilm/qc.json",
-   "sha256": "2a33d7365522",
+   "sha256": "8b0dfca2b1e4634715609be1b8ca0beef98727f4809bddef7fe1f57ab0af6103",
    "duration": 15.42,
    "qcheck": "【18:31 协调员修】原错配 ricepot 字段（会发错片，审查部 18:28 指出）→ 已改 wrapfilm 全字段（sha 2a33d736 为 12-13 旧版；重烧后回填新 sha）。待：重烧 6.5–10.1s「菜/里」行 → 新 final+qc+拼图+gate_align+ASR+audio_gap 送审 → 审查部 12-17 08:00 前复签 → 回填新 sha/ready。",
-   "note": "【18:31 协调员修】slot2 原 slug=wrapfilm 但 file/qc/title/sha/dur=ricepot（ricepot 已被审查部打回：镜1 2.2s 乱码）→ 字段已全部改为 wrapfilm（final 12-13 19:45 / 2a33d736 / 15.42s）；**重烧 1 行（6.5–10.1s「菜/里」）→ 新 final sha → 新 qc → 审查部 08:00 前复签**；重烧未成 → slot2 空 + 报备。",
+   "note": "【18:31 协调员修】slot2 原 slug=wrapfilm 但 file/qc/title/sha/dur=ricepot（ricepot 已被审查部打回：镜1 2.2s 乱码）→ 字段已全部改为 wrapfilm（final 12-13 19:45 / 2a33d736 / 15.42s）；**重烧 1 行（6.5–10.1s「菜/里」）→ 新 final sha → 新 qc → 审查部 08:00 前复签**；重烧未成 → slot2 空 + 报备。 ｜12-17 值班 19:08 更新：sha 2a33d736 → **8b0dfca2**（审查部 17:35 预审仅 1 处 subs 不过 → 只重烧 1 行 event2「一掀开保鲜膜，\\N水珠全顺着膜滴进菜里」，18:57:12 / 17,346,312B / 15.42s；旧 2a33d736 留档 final-v1-subwrap；新 qc 18:58 fails[] / ASR 0.812/1.000/0.970 / −15.02 / audio_gap 0.11 / assemble_check OK；human 空 留 审查部；已送 审查部 复签 → 复签后 status=ready + 复跑）；file/qc/title/short 已 指向 wrapfilm（协调员 18:31 修）",
    "backup": {
     "slug": "20261213-insight-wrapfilm",
     "file": "content/output/20261213-insight-wrapfilm/final.mp4",

@@ -4865,3 +4865,17 @@ python3 scripts/publish_all.py --slot N
 - 旧签件全检 8 条：打回 5 / 条件签 2（c23/c24）/ 放行 1（c29）→ **旧签不合格率 5/8 = 62.5%**
 - 已落盘：reviews/qc-first-shift-2026-12-16.md §6、state/qc-metrics.md §1、state/qc-audit.md §三、state/qc-meeting-2026-12-17-0540.md
 - 意义：旧 G5（生产者自签）在 8 条里漏了 5 条 → 独立审查部成立的必要性有数了
+
+## D-20261217-10 · RPPI v2 打回：DH 镜无 AI 角标（仅图卡/片尾有）；新闻线系统缺陷（旧片不追溯）
+- 时间：2026-12-17 03:35（脚本生成）
+- 审查部 19:16：RPPI v2 8 项修过（图卡对位/E4=0 帧差 2.49/ASR 1.0/audio_gap 0.01/sha/sources/footer/无字幕），但 **badge FAIL**：DH 主播镜/双主播镜全片无 AI 角标（只有图卡 footer + 片尾字幕）；0–22.7s、39.7–45.3s 约 28s 无标识
+- **系统性**：新闻线 DH/双主播从来就没角标——已发 `20261216-news-sppi`、`20261215-news-gas` 全无；seniorcycle v3 全无 → 旧签 badge"通过"实际不满足 company/23 §3
+- 裁定：
+  ```
+  1 RPPI 打回 → 补左下角标（全片 overlay/drawtext，不重渲）→ 重 mux 新 sha → strict_qc+audio_gap → 20:30 前复签
+  2 新片一律：**全片常驻左下「AI 生成」**（DH 镜/图卡/片尾都算）；G5 清单 badge 项必须"定位置 + 定存在（抽 DH/图卡/片尾三类帧）"
+  3 旧片（sppi/gas/seniorcycle v3）**不追溯**：记「旧签缺陷」，列入周报，不与"漏检 5 条"混
+  4 12-17 slot1 = RPPI 待定（20:30 出→21:00 前复签）；未出 → 空 + empty_slots[1]
+  ```
+- 另：wrapfilm 重烧版（8b0dfca2）已到 → 审查部 08:00 前复签
+- 审查部自认漏检（18:00 只看了图卡右下、没查 DH 有无角标）；rev-shorts 报「主播镜左下可见」不实已更正 → 认
