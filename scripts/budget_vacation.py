@@ -67,14 +67,31 @@ def daily_burn():
     except Exception:
         return None
 
+def deepseek_daily_burn():
+    """DeepSeek 单独日耗：近 7 天（含今日）deepseek 类目日均，用于跑道单列。"""
+    try:
+        today = datetime.date.today()
+        frm = (today - datetime.timedelta(days=6)).isoformat()
+        d = get(f"{API}/api/cost?from={frm}&to={today.isoformat()}")
+        by = {}
+        for i in d.get("items") or []:
+            if i.get("voided") or i.get("category") != "deepseek": continue
+            by.setdefault(i["day"], 0.0)
+            by[i["day"]] += float(i.get("amount_cny") or 0)
+        if not by: return None
+        return round(sum(by.values()) / 7, 2)
+    except Exception:
+        return None
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    ds = deepseek_balance(); ls = linseek_balance(); burn = daily_burn()
+    ds = deepseek_balance(); ls = linseek_balance(); burn = daily_burn(); ds_burn = deepseek_daily_burn()
     days_left = (VACATION_END - datetime.date.today()).days
     lines, level = [], 0
     lines.append(f"假期剩余 {days_left} 天（到 {VACATION_END}）")
-    if burn: lines.append(f"近 7 天现金日均 ¥{burn}")
+    if burn: lines.append(f"近 7 天现金日均 ¥{burn}（连续 2 天 >50 的前后才计一次性）")
+    if ds_burn: lines.append(f"DeepSeek 近 7 天日均 ¥{ds_burn}/天 → 余额约 {ds/burn:.0f} 天" if False else f"DeepSeek 近 7 天日均 ¥{ds_burn}/天（单列）")
     checks = []
     if ds is not None:
         checks.append(("DeepSeek", ds, 963.72, "CNY"))

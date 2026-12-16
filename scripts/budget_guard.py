@@ -190,7 +190,16 @@ def main():
     # 大额单笔默认当一次性；但如果超过 2 个不同日子都有大额，说明它是日常节奏的一部分，
     # 再当一次性就会把预测压得过低（例如以后每天买一批火山）。
     big_days = {x[0] for x in large}
-    if len(big_days) >= 3:
+    # 连续 2 天都有大额 → 新常态，不进一次性（CFO 2026-12-16 口径）
+    consec = False
+    for d0 in big_days:
+        try:
+            nxt = (datetime.date.fromisoformat(d0) + datetime.timedelta(days=1)).isoformat()
+        except Exception:
+            continue
+        if nxt in big_days:
+            consec = True; break
+    if len(big_days) >= 3 or consec:
         by_day, one_offs = daily_all, []
         large_note = [x for x in large]
     else:
