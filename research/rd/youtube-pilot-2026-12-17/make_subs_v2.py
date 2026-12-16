@@ -11,7 +11,7 @@ CJK_W=1.0; ASC_W=0.52; LINE_W=15.0; MAXLINES=2; FONT=48; MARGINV=190
 
 def is_ascii_alnum(c): return c.isascii() and c.isalnum()
 CNUM='零一二两三四五六七八九十百千万亿点'
-UNIT='万亿千百十元美元年月日天号小时分钟秒次个条张块只件箱盒瓶斤公斤米厘米克度成倍岁家部名额句段页层位名人帧词步件箱'
+UNIT='万亿兆元美元年月日天号小时分钟秒次个条张块只件箱盒瓶斤公斤米厘米克度成倍岁家部名额句段页层位名人帧词步'
 def _bundle_num(text, i):
     """从 i 起，把 数字/CJK数字 + 后续数字/单位 绑成一个 atom（不拆「六百六十五万」「2.21亿」「2025年」）"""
     j=i
@@ -19,8 +19,11 @@ def _bundle_num(text, i):
         if text[j] in UNIT and j>i:
             j+=1
             # 单位后可再跟一个单位（美元/小时/分钟/公斤/厘米）
-            if j<len(text) and text[j] in '元时钟斤米尺': j+=1
-            if j<len(text) and text[j] in '元钟斤米': j+=1
+            if text[j:j+2] in ('美元','小时','分钟','公斤','厘米','毫米'):
+                j+=2
+            elif j<len(text) and text[j] in '元时钟斤米尺': j+=1
+            if text[j:j+2] in ('美元','小时','分钟','公斤','厘米','毫米'):
+                j+=2
             break
         j+=1
     return j
@@ -55,12 +58,29 @@ def disp_w(s):
         w += ASC_W if ch.isascii() else CJK_W
     return w
 
+def _is_word(a):
+    return a[0]=='A' and any(ch.isascii() and ch.isalpha() for ch in a[1])
+def _ends_ascii(a):
+    return bool(a[1]) and a[1][-1].isascii() and a[1][-1].isalnum()
 def join_atoms(ats):
     out=''; prev=None
-    for kind,s in ats:
-        if prev=='A' and kind=='A':
-            out+=' '
-        out+=s; prev=kind if kind!='P' else 'P'
+    for a in ats:
+        kind,s=a
+        if prev is not None:
+            add=False
+            if prev[0]=='A' and kind=='A':
+                if _is_word(prev) or _is_word(a):
+                    # 词与词/词与数字之间加空格；数字单位与数字单位不加
+                    if not (prev[0]=='A' and kind=='A' and not _is_word(prev) and not _is_word(a)):
+                        add=True
+                if prev[1][-1:] in '年月日号' and kind=='A' and any(ch.isdigit() for ch in s[:1]):
+                    add=False
+            elif prev[0]=='A' and kind=='C' and _ends_ascii(prev):
+                add=True
+            elif prev[0]=='C' and kind=='A' and _is_word(a):
+                add=True
+            if add and out and not out.endswith(' '): out+=' '
+        out+=s; prev=a
     return out
 
 def wrap_clause(cl, maxw=LINE_W):
@@ -134,6 +154,9 @@ def ts(t):
 def events_for_shot(sh, text=None, t0=None, t1=None, maxlines=MAXLINES):
     text=(text if text is not None else (sh.get('line') or '')).strip()
     if not text: return []
+    # 去掉 CJK 与数字/英文之间的空格（"2025 年 12 月"→"2025年12月"、"tela 负责"→"tela负责"），ASCII 词间空格保留（Seed Audio）
+    text=re.sub(r'\s+(?=[\u4e00-\u9fff])', '', text)
+    text=re.sub(r'(?<=[\u4e00-\u9fff])\s+', '', text)
     t0=sh['start'] if t0 is None else t0; t1=sh['end'] if t1 is None else t1
     screens=make_screens(text, maxlines)
     if not screens: return []
