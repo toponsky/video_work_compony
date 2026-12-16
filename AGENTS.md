@@ -12,6 +12,7 @@
 - IT 部 → `roles/it.md`
 - 会计 → `roles/accountant.md`
 - 开发部经理 → `roles/rd-manager.md`
+- **审查部（视频质检组，独立，报 CFO）→ `roles/qc.md`**
 - 视频组（H3 提示词）→ `company/10-h3-prompt.md`
 - 火山出片（Seedance 提示词）→ `company/16-volc-prompt.md`
 - 音乐 MV（原创歌 + 数字人 + 多机位 + 发布排期）→ `company/19-music-mv.md`

@@ -1,13 +1,23 @@
 {
  "day": "2026-12-16",
- "checked_at": "2026-12-16T10:34:19+00:00",
- "backend_count": 2,
- "central_count": 2,
+ "checked_at": "2026-12-16T13:08:15+00:00",
+ "backend_count": 3,
+ "central_count": 3,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 2,
+ "matched": 3,
  "central": [
+  {
+   "slug": "20261213-c19-deposit",
+   "title": "先交押金",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-16T12:31:12+00:00"
+  },
   {
    "slug": "20261216-insight-sweater",
    "title": "毛衣别挂着晾",
@@ -30,6 +40,13 @@
   }
  ],
  "backend": [
+  {
+   "object_id": "15077887504980250656",
+   "short_title": "先交押金",
+   "create_time": 1797424257,
+   "_iso": "2026-12-16T12:30:57+00:00",
+   "desc": "村民来赊袋米，老板说要先交押金；他掏出一整塑料袋鸡蛋放到柜台上：这袋鸡蛋，押金。本视频由 AI 生成。#搞笑 #反转 #AI生成"
+  },
   {
    "object_id": "15077768857814044697",
    "short_title": "毛衣别挂着晾",

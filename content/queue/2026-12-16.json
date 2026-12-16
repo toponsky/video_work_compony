@@ -131,7 +131,7 @@
    "title": "先交押金",
    "short": "先交押金",
    "desc": "村民来赊袋米，老板说要先交押金；他掏出一整塑料袋鸡蛋放到柜台上：这袋鸡蛋，押金。本视频由 AI 生成。#搞笑 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -149,7 +149,8 @@
     "status": "ready",
     "qcheck": "四查全过（2026-12-15 22:30 实查）：qc.json 18:05:26 / fails=[] / human_checked 搞笑组 2026-12-15T03:13:51 六项齐 / qc 新于 final(03:08:18)；16.29s / 1080×1920 / motion 1.8 / peak −6.2dB / −15.61 LUFS / sha256_12=e2baf51cfcba 与成片及 qc_assembly 一致 / gate_align 1 OK 0 FAIL / audio_gap 0.0s；未发布。",
     "note": "草案：slot3 c19 不过 → c28-sweater 顶（同搞笑线、G5 03:13:51、池内已签、0 生产 0 新图）；顶上后仍须过发布闸。"
-   }
+   },
+   "published_at": "2026-12-16T12:31:12+00:00"
   },
   {
    "slot": 4,

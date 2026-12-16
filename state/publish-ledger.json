@@ -575,6 +575,30 @@
    "status": "success",
    "error": "",
    "at": "2026-12-16T08:36:24"
+  },
+  "20261213-c19-deposit|2026-12-16|channels": {
+   "slug": "20261213-c19-deposit",
+   "day": "2026-12-16",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T12:31:12"
+  },
+  "20261213-c19-deposit|2026-12-16|douyin": {
+   "slug": "20261213-c19-deposit",
+   "day": "2026-12-16",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T12:31:43"
+  },
+  "20261213-c19-deposit|2026-12-16|xhs": {
+   "slug": "20261213-c19-deposit",
+   "day": "2026-12-16",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-16T12:32:04"
   }
  }
 }
