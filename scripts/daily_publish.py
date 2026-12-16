@@ -333,9 +333,11 @@ def precheck(qpath):
         # precheck 仍报 3 条可发，09:00/12:30/21:00 实际无条目，属于静默空档）
         # 2026-12-15：published_partial 也要跳过（已发出但缺平台）——否则 precheck 会把
         # "已发 2 条（缺视频号）" 再算成"可发 2 条"，且到期检查被判 OK（假通过）
-        if it.get("status") in ("published", "published_partial", "failed", "blocked", "cancelled", "rejected"):
+        if it.get("status") in ("published", "published_partial", "failed", "blocked", "cancelled", "rejected", "deferred"):
             if it.get("status") == "published_partial":
                 print(f"PARTIAL slot={it.get('slot')} {it.get('slug')}（已发但缺平台；补发走发布班）")
+            if it.get("status") == "deferred":
+                print(f"DEFERRED slot={it.get('slot')} {it.get('slug')}（延期不发；不计可发/不计空槽/不计到期未 ready）")
             continue
         ok, mb, why = item_file_state(ROOT, it)
         print(f"{'OK' if ok else 'BROKEN'} slot={it['slot']} {it['slug']} {mb:.1f}MB {why}".rstrip())
@@ -387,16 +389,26 @@ def precheck(qpath):
     # 已发（含 published_partial）不算"到期未 ready"——它已发出，缺的平台由补发处理
     _sent_slots = {it.get("slot") for it in q["items"]
                    if it.get("status") in ("published", "published_partial")}
-    _due_unready = [sl for sl in _due_slots if sl not in _good_slots and sl not in _sent_slots]
+    # 2026-12-16 CFO D-20261217-03：deferred（延期不发）+ empty_slots（声明空档）都不算"到期未 ready"
+    _deferred_slots = {it.get("slot") for it in q["items"] if it.get("status") == "deferred"}
+    _empty_declared = set()
+    for s in (q.get("empty_slots") or []):
+        try:
+            _empty_declared.add(int(s))
+        except Exception:
+            pass
+    _due_unready = [sl for sl in _due_slots if sl not in _good_slots and sl not in _sent_slots
+                    and sl not in _deferred_slots and sl not in _empty_declared]
     if _due_unready:
         print("PRECHECK_DUE_UNREADY 到期未 ready：slot" + ",slot".join(map(str, _due_unready)) + f"（当前 {_hm}）")
     else:
         print(f"PRECHECK_DUE 到期检查 OK（当前 {_hm}；到期槽 {_due_slots or '无'}）")
 
     # 已发（含 partial）也算"有内容"——不能再算空槽（否则 12:17 会报 slot1/2 空槽）
+    # 2026-12-16：声明在 empty_slots 里的槽也不再报空槽（按 D-03 是计划内空档）
     slotted = {it.get("slot") for it in good} | {it.get("slot") for it in q["items"]
                                                  if it.get("status") in ("published", "published_partial")}
-    empty = [s for s in (1, 2, 3, 4) if s not in slotted]
+    empty = [s for s in (1, 2, 3, 4) if s not in slotted and s not in _empty_declared]
     if empty:
         print("PRECHECK_EMPTY 空槽 " + ",".join(f"slot{s}" for s in empty))
     if pending_only:
@@ -523,6 +535,11 @@ def main():
         print(f"NO_ITEM slot={a.slot}"); return
     if item.get("status") == "published":
         print(f"ALREADY {item['slug']}"); return
+    if item.get("status") == "deferred":
+        # 2026-12-16 CFO D-20261217-03：deferred＝本档不发（longform-02 延期）。
+        # 必须在 _qc_gate 之前拦：旧逻辑只认 published/failed，deferred 会掉进 QC 闸
+        # （--slots 4,5 时被报 QC_STALE 假失败；若 qc 被重签还会误发）。
+        print(f"DEFERRED {item['slug']}（队列标 deferred＝本档不发；不尝试、不换片）"); return
     # QC 闸门（2026-12-08 立）：没签核、机检 FAIL、或 QC 记录比成片旧，一律不发。
     # 背景：12-07 夜间班自己出片自己判合格，变脸/黑尾/12 段同一机位全放过。
     _qc_gate(item)
