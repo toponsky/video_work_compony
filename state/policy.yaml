@@ -1,4 +1,4 @@
-version: 2026-12-13T23:02
+version: 2026-12-16T12:04
 updated_by: CFO
 lines:
   搞笑:
@@ -137,7 +137,6 @@ daily_mix:
     '2': 生活真相
     '3': 搞笑
     '4': 搞笑（第二档；MV 停线 2026-12-13）
-    # 跳舞 2/周：周二/周五放 slot5，其余日 slot5 由池内或空
     '5': 跳舞
 mv_hook_audit:
   before: 2026-12-15 前：鸣总抽听 MV hook（人耳）
@@ -185,7 +184,8 @@ publish_platforms:
     checkpoint: 2026-12-22（第 7 天）硬判：视频号<120 或 小红书<280 → 换打法
   youtube_rule:
     enabled: true
-    only: ≥8 分钟长内容（合集/数字人解说/长剧）
-    ban: 15 秒等短内容不发 YouTube
+    only: ≥3 分钟长内容（试点期 3 分钟可用；主力 8.5 分钟）
+    ban: 15 秒等短内容不发 YouTube（导流用 Shorts 切片除外）
     reason: 鸣总 2026-12-13 提出对接 YouTube 长视频；短内容发 YT 无意义（频道 75 条仅 4,739 播放，均值 63）
     decided_at: 2026-12-13T22:55
+    note: 2026-12-16 CFO：为 YouTube 新类型试验放宽下限（3 分钟）；旧口径 ≥8 分钟为主力
