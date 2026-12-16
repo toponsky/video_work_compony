@@ -16,7 +16,9 @@ CFG = {
   "xhs": {"js": "/Users/yimingliu/视频翻拍公司/scripts/vendor/xhs_publish.js", "job": "job.json", "mark": "XHS_RESULT:"},
   "sph": {"js": "/Users/yimingliu/视频翻拍公司/scripts/vendor/sph_publish.js", "job": "sph_job.json", "mark": "SPH_RESULT:"},
   "dy":  {"js": "dy_publish.js",  "job": "dy_job.json",  "mark": "DY_RESULT:"},
-  "yt":  {"js": "yt_publish.js",  "job": "yt_job.json",  "mark": "YT_RESULT:"},
+  # 2026-12-16 主管：yt 分支原来指向不存在的 yt_publish.js（回程清单）→ 改为委派 scripts/publish_youtube.py
+  # （sau 唯一上传工具；线上还有 YT_QC_GATE：qc.json/fails/human/sha）。sau 未登录会返回 YT_LOGIN_REQUIRED。
+  "yt":  {"js": "", "job": "yt_job.json", "mark": "YT_RESULT:"},
 }
 
 def main():
@@ -33,6 +35,12 @@ def main():
     ap.add_argument("--day", default="", help="发布日 YYYY-MM-DD（默认今天）")
     a = ap.parse_args()
     c = CFG[a.platform]
+    if a.platform == "yt":
+        # 委派给唯一实现（publish_youtube.py）；不再走 ego + yt_publish.js（文件不存在）
+        py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_youtube.py")
+        cmd = [sys.executable, py, "--file", a.file, "--title", a.title, "--desc", a.desc]
+        r = subprocess.run(cmd)
+        return r.returncode if hasattr(r, "returncode") else 0
     job = {"file": os.path.abspath(a.file), "title": a.title, "desc": a.desc, "timeout_min": a.timeout}
     if a.dry:
         job["dry"] = True
