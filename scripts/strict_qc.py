@@ -118,6 +118,29 @@ def _qc_content_sha12(q):
     return _h.sha256(_j.dumps(base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
 
 
+def _stamp_writer(q):
+    """qc 写入者留痕（签后若被别的脚本改 → gate 能看到是谁的 _qc_writer）"""
+    import os, sys as _sys, time as _t, pwd as _pwd
+    try:
+        uid = os.getuid(); who = _pwd.getpwuid(uid).pw_name
+    except Exception:
+        who = "?"
+    q["_qc_writer"] = {"tool": "strict_qc", "at": _t.strftime("%Y-%m-%dT%H:%M:%S"),
+                       "argv": " ".join(_sys.argv[1:8])[:200], "uid": who}
+    return q
+
+
+def _qc_field_sha12(q):
+    """逐字段指纹（2026-12-17 CFO：签后改 qc 要能指出"改动了哪些字段"）。"""
+    import hashlib as _h, json as _j
+    out = {}
+    for k, v in (q or {}).items():
+        if k in ("human_checked", "_qc_writer"):
+            continue
+        out[k] = _h.sha256(_j.dumps(v, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    return out
+
+
 def _tmp(name):
     """2026-12-15 值班：strict_qc 用固定 /tmp 路径，并发会互相覆盖 → 按 pid 隔离。"""
     return f"/tmp/_qc{_PIDS}_{name}"
@@ -332,6 +355,7 @@ def main():
         _miss = [x for x in _need if x not in _ok]
         if _miss:
             print("SIGN_ONLY_MISSING " + ",".join(_miss)); sys.exit(4)
+        _stamp_writer(q)
         _oldh = q.get("human_checked") or {}
         _extras = {k: v for k, v in _oldh.items()
                    if k not in ("by", "at", "items", "sha256_12", "frames_sheet", "qc_sha12")}
@@ -340,6 +364,8 @@ def main():
                               "frames_sheet": a.frames}
         q["human_checked"].update(_extras)   # 2026-12-16 22:16 审查部：重签不要抹掉旧 note/prev_*
         q["human_checked"]["qc_sha12"] = _qc_content_sha12(q)
+        q["human_checked"]["qc_sig_fields"] = _qc_field_sha12(q)
+        q["human_checked"]["field_sha12"] = q["human_checked"]["qc_sig_fields"]   # 审查部口径别名
         json.dump(q, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"SIGN_ONLY_OK {a.sign} @ {q['human_checked']['at']} sha={q['human_checked']['sha256_12']}")
         sys.exit(0)
@@ -572,7 +598,9 @@ def main():
             import hashlib as _hl
             _sha12 = _hl.sha256(open(a.video, "rb").read()).hexdigest()[:12] if os.path.exists(a.video) else ""
             info["human_checked"] = {"by": a.sign, "at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "items": HUMAN_ITEMS,
-                                     "sha256_12": _sha12, "qc_sha12": _qc_content_sha12(info)}
+                                     "sha256_12": _sha12, "qc_sha12": _qc_content_sha12(info),
+                                     "qc_sig_fields": _qc_field_sha12(info),
+                                     "field_sha12": _qc_field_sha12(info)}
     # 2026-12-12 修复：重跑机检会把 qc.json 整体覆盖 → 之前的人眼签核被抹掉（kettle 16:17 就这么丢的）
     # 规则：本次没 --sign 时，若成片没换过（final 不比旧 qc 新），保留原有 human_checked；换过则丢弃并告警
     if not a.sign:
@@ -703,6 +731,7 @@ def main():
     info["punch_check"] = punch_info
 
     info["fails"] = fails
+    _stamp_writer(info)
     json.dump(info, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for k in ("resolution", "duration", "spec_duration", "peak_db", "mean_db", "lufs", "motion"):

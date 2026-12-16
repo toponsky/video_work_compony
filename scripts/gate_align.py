@@ -22,6 +22,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _BAD_UI_CHARS = "、" + "，,。；;！!（）()【】[]～~—…·\"'“”‘’"
 
 
+def _qc_field_sha12_local(q):
+    """逐字段指纹（与 strict_qc._qc_field_sha12 同算法）"""
+    import hashlib as _h, json as _j
+    out = {}
+    for k, v in (q or {}).items():
+        if k in ("human_checked", "_qc_writer"):
+            continue
+        out[k] = _h.sha256(_j.dumps(v, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    return out
+
+
 def _pub_day(day, item):
     """发布日：显式 day → item['day'] → 从 queue 里反查（找不到返回 None，跳过签核人校验）"""
     if day:
@@ -118,8 +129,12 @@ def check_one(slug, item=None, day=None):
                         _cs = str(hc.get("qc_sha12") or "")
                         _legacy = not _cs
                         if _att and _qmt > _att + 5:
+                            _sfx = hc.get("qc_sig_fields") or hc.get("field_sha12") or {}
+                            _nowx = _qc_field_sha12_local(d) if _sfx else {}
+                            _chx = sorted(set(list(_sfx.keys()) + list(_nowx.keys())) - {k for k in _sfx if _sfx.get(k) == _nowx.get(k)}) if _sfx else []
                             _msg = (f"QC_STALE_SIGN qc.json 被改于 {_t.strftime('%H:%M:%S', _t.localtime(_qmt))}"
-                                    f"（签核 {_at}）→ 签后改 qc = 签核作废（重签）｜注记请写 06-qc.md，勿改 qc.json")
+                                    f"（签核 {_at}）→ 签后改 qc = 签核作废（重签）｜注记请写 06-qc.md，勿改 qc.json"
+                                    + (f"｜changed={','.join(_chx[:8])}" if _chx else ""))
                             # 旧签（无 qc_sha12）无法判「内容」是否变 → 只 warn（不挡 12-17 发布）；有指纹的新签 → FAIL
                             (warns if _legacy else fails).append(_msg if not _legacy else _msg + "［legacy 签，仅警告；请重签拿指纹］")
                         if _cs:
@@ -128,7 +143,16 @@ def check_one(slug, item=None, day=None):
                                 _base = {k: v for k, v in d.items() if k != "human_checked"}
                                 _re = _h3.sha256(_j3.dumps(_base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
                                 if _re != _cs:
-                                    fails.append(f"QC_SIGN_MODIFIED 签核后 qc 内容被改（现指纹 {_re} ≠ 签时 {_cs}）→ 签核作废（重签）")
+                                    # 2026-12-17 CFO：**指出改动时间、改动字段、改动者**（可追溯）
+                                    _sf = hc.get("qc_sig_fields") or hc.get("field_sha12") or {}
+                                    _now = _qc_field_sha12_local(d)
+                                    _changed = sorted(set(list(_sf.keys()) + list(_now.keys())) - {k for k in _sf if _sf.get(k) == _now.get(k)})
+                                    _wr = d.get("_qc_writer") or {}
+                                    _who = _wr.get("uid") or "?"
+                                    _at2 = _wr.get("at") or _t.strftime("%Y-%m-%dT%H:%M:%S", _t.localtime(os.path.getmtime(qc)))
+                                    fails.append(f"QC_SIGN_MODIFIED 签核后 qc 内容被改（现指纹 {_re} ≠ 签时 {_cs}）→ 签核作废（重签）｜"
+                                                 f"改动时间≈{_at2}｜改动字段={','.join(_changed[:8]) or '?'}｜"
+                                                 f"改动者={_who}（_qc_writer={str(_wr.get('tool') or '?')}）")
                             except Exception:
                                 pass
                         else:
