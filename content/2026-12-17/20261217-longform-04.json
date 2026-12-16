@@ -408,5 +408,9 @@
    "frames": 144
   }
  ],
- "note": "A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。本 spec：30 镜，片头 8s + DH 18 段 74.5s（47.7%）/ 343 字 + 图表旁白 10 段 + 片尾 6s；总 156.16s = 2.60 分钟。时长按 DH 4.6 字/秒、图表 4.6 字/秒估算，TTS 后按 wav 实测重排。首帧 canonical anchor-news-f.png。｜cards 重映射：坑1–5 各一卡（s2..s6），chart 镜按 sec；charts 清空（c1-asr 属 lf03，已删） ｜2026-12-16 12:08 按 vo 实测重排 + DH 17 帧对齐（ceil17，min 119，drv pad）：总 168.34s / DH 85.7s（2057 帧）"
+ "note": "A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。本 spec：30 镜，片头 8s + DH 18 段 74.5s（47.7%）/ 343 字 + 图表旁白 10 段 + 片尾 6s；总 156.16s = 2.60 分钟。时长按 DH 4.6 字/秒、图表 4.6 字/秒估算，TTS 后按 wav 实测重排。首帧 canonical anchor-news-f.png。｜cards 重映射：坑1–5 各一卡（s2..s6），chart 镜按 sec；charts 清空（c1-asr 属 lf03，已删） ｜2026-12-16 12:08 按 vo 实测重排 + DH 17 帧对齐（ceil17，min 119，drv pad）：总 168.34s / DH 85.7s（2057 帧）｜G5 终签=审查部（D-20261216-20:05 CFO 令）",
+ "qc_policy": {
+  "g2_g4_selfcheck": "出片人",
+  "g5": "审查部（session-9a82955c，2026-12-16 20:05 CFO 令；产品部不再签 G5）"
+ }
 }

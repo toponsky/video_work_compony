@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-16T15:52:23",
- "approved_total": 69,
- "buffer_items": 19,
+ "scanned_at": "2026-12-16T16:07:24",
+ "approved_total": 70,
+ "buffer_items": 20,
  "backup_items": 1,
  "items": [
   {
@@ -139,6 +139,16 @@
    "duration": 25.5,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-15T14:26:02",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "yt-pilot-01-top5",
+   "duration": 182.54,
+   "signed_by": "产品部",
+   "signed_at": "2026-12-16T16:01:42",
    "published": false,
    "final": [
     "final.mp4"

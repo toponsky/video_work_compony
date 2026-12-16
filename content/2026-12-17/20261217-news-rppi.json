@@ -1,0 +1,215 @@
+{
+  "type": "news",
+  "slug": "20261217-news-rppi",
+  "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
+  "short": "房价一年涨4.4% 中位40.3万欧",
+  "version": "v1",
+  "content_class": "news",
+  "duration_target": 53.502,
+  "demand": {
+    "signal": "在爱尔兰的华人/准买家对房价与买房门槛的当期关注（官方月度房价数据）",
+    "evidence": "线级规则 L1 第二支「官方当天发布+公共性强」：CSO 2026-12-16 11:00《Residential Property Price Index October 2026》；事件日 2026-12-16；rnote：『爱尔兰买房』1,973（30 天 −4.6%）、『爱尔兰房价』1,299（−11.4%）——均值在跌但量级高，走 L1 第二支（非 test_only）",
+    "test_only": false,
+    "level": "L1-line"
+  },
+  "event_date": "2026-12-16",
+  "event_date_note": "CSO statistical release, 16 December 2026, 11am",
+  "event_date_on_screen": [
+    {
+      "timecode": "00:05.8-00:13.4",
+      "kind": "旁白/字幕",
+      "text": "12 月 16 日，中央统计局公布 10 月住宅价格指数…"
+    },
+    {
+      "timecode": "00:00:48.50-00:00:53.50",
+      "kind": "片尾来源条",
+      "text": "来源：CSO《Residential Property Price Index October 2026》2026-12-16 11:00 发布"
+    }
+  ],
+  "hook_in_first_3s": {
+    "text": "爱尔兰房价一年涨 4.4%，中位数 40.3 万欧元。",
+    "audio_window": [
+      0.0,
+      5.6
+    ],
+    "conclusion_within_5s": true,
+    "on_screen": "大字『+4.4%』『€403,000』",
+    "verify": [
+      {
+        "method": "ASR",
+        "window": [
+          0.0,
+          5.6
+        ],
+        "expect_any": [
+          [
+            "4.4",
+            "4.4%",
+            "四点四"
+          ],
+          [
+            "403",
+            "40.3",
+            "40万3"
+          ]
+        ]
+      },
+      {
+        "method": "抽帧",
+        "frames": [
+          "0.5",
+          "1.5",
+          "2.5",
+          "3.5"
+        ],
+        "expect": "字幕/大字含『4.4%』或『40.3 万』"
+      },
+      {
+        "method": "时长",
+        "rule": "hook 段 ≤5.7s；结论数字『4.4%』须在 5.0s 内说出"
+      }
+    ]
+  },
+  "sources_first_hand": [
+    {
+      "id": "F1",
+      "what": "CSO 发布《Residential Property Price Index October 2026》（2026-12-16 11:00）",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-rppi/residentialpropertypriceindexoctober2026/",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "F2",
+      "what": "全国 +4.4%（前值 4.7%）；都柏林 +3.3%；都柏林外 +5.3%；公寓 +4.8%、独立屋 +4.3%；10 月 4,788 笔/€2.23bn（+5.2%）；中位 €403,000（都柏林 €500,000；DLR €684,411 最高；Longford €205,000 最低）；Border +8.1%、SE +8.0%、SW +2.9%；指数 211.1（比 2007 峰值 +29.0%）",
+      "url": "同上",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "F3",
+      "what": "口径：RPPI 基于 Revenue 印花税申报（44 天申报期）；最新三个月为临时值、可能修订",
+      "url": "同上 Background Notes",
+      "published": "2026-12-16"
+    }
+  ],
+  "status_on_screen": "已发布统计（2026-12-16）；最新三个月为临时值",
+  "shots": [
+    {
+      "i": 1,
+      "name": "hook",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 0.0,
+      "end": 5.667,
+      "seg": "hook-m",
+      "line": "爱尔兰房价一年涨 4.4%，中位数 40.3 万欧元。"
+    },
+    {
+      "i": 2,
+      "name": "s2",
+      "frames": 187,
+      "dur": 7.792,
+      "start": 5.667,
+      "end": 13.459,
+      "seg": "m-what",
+      "line": "12 月 16 日，中央统计局公布 10 月住宅价格指数。"
+    },
+    {
+      "i": 3,
+      "name": "s3",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 13.459,
+      "end": 19.126,
+      "seg": "f-dub",
+      "line": "全国涨 4.4%，都柏林涨 3.3%，都柏林以外涨 5.3%。"
+    },
+    {
+      "i": 4,
+      "name": "s4",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 19.126,
+      "end": 24.793,
+      "seg": "f-flat",
+      "line": "公寓涨 4.8%，独立屋涨 4.3%。"
+    },
+    {
+      "i": 5,
+      "name": "c1",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 24.793,
+      "end": 30.46,
+      "seg": "p1",
+      "line": "10 月成交 4,788 笔住宅，总价 22.3 亿欧元。"
+    },
+    {
+      "i": 6,
+      "name": "c2",
+      "frames": 144,
+      "dur": 6.0,
+      "start": 30.46,
+      "end": 36.46,
+      "seg": "p2",
+      "line": "涨幅最高的是 Border 8.1% 和 South-East 8.0%。"
+    },
+    {
+      "i": 7,
+      "name": "c3",
+      "frames": 136,
+      "dur": 5.667,
+      "start": 36.46,
+      "end": 42.127,
+      "seg": "p3",
+      "line": "指数 211.1，比 2007 年峰值还高 29%。"
+    },
+    {
+      "i": 8,
+      "name": "m2",
+      "frames": 153,
+      "dur": 6.375,
+      "start": 42.127,
+      "end": 48.502,
+      "seg": "m-caveat",
+      "line": "注意：最新三个月数据是临时的，之后可能修订。"
+    },
+    {
+      "i": 9,
+      "name": "end",
+      "frames": 120,
+      "dur": 5.0,
+      "start": 48.502,
+      "end": 53.502,
+      "seg": "end2shot",
+      "line": ""
+    }
+  ],
+  "charts": [
+    "c1-growth",
+    "c2-median",
+    "c3-region"
+  ],
+  "sources_md": "content/output/20261217-news-rppi/sources.md",
+  "publish": {
+    "slot": 1,
+    "date": "2026-12-17",
+    "time": "08:30",
+    "platforms": [
+      "sph",
+      "xhs"
+    ]
+  },
+  "timeline_v2": {
+    "anchors": {
+      "hook": 0.0,
+      "s2": 5.667,
+      "s3": 13.459,
+      "s4": 19.126,
+      "c1": 24.793,
+      "c2": 30.46,
+      "c3": 36.46,
+      "m2": 42.127,
+      "end": 48.502
+    },
+    "total": 53.502
+  }
+}
