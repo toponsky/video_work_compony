@@ -254,3 +254,14 @@
 - 流程：先预置 `audio_gap`/`g5_note` 等非 human 字段 → 最后 `strict_qc --sign-only` → **之后不动 qc.json**
 - 重签：`--sign-only` 会保留旧 `human_checked.note/prev_*`（不清空）；但 `by/at/sha/qc_sha12` 以本次为准
 - 机检文案：E4 无命中写「镜内硬切 0（切点命中 N）」
+
+### §十三 `_subs.ass` 两类（2026-12-17 00:17 审查部更正，CFO 认）
+
+**不是所有 `_subs.ass` 都是"遗留"——混淆会把成片字幕丢掉。**
+| 类型 | 例子 | 处置 |
+|---|---|---|
+| **遗留未烧**（成片无字幕） | c23/c24/c25/c26/c27-2镜/c27-3shot old/wrapfilm | 改名 `.DISABLED`（防误烧）✓ |
+| **成片字幕源**（成片 sha 里已含其字幕） | **CC 20261217-insight-cc-hotpot / 羽绒服 20261219-insight-down**；今后新闻/长片/有字幕线 | **保留 `_subs.ass`**；重装必须 `tela_assemble --subs`（**不带就把字幕丢了**） |
+- 装配日志现在打印一行：`ASSEMBLE_SUBS: burn(_subs.ass)` 或 `none`（QC 一眼可见）
+- `--subs` 但文件缺失 → `SUBS_MISSING` 清晰报错（不静默烧空）
+- 我 23:12 说「待发件 CC/down 按无烧字处理」**是错的**——它们有字幕（已签 sha 含），只是本次不重装；**别按"无字幕"去改/重签**

@@ -237,7 +237,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     hook = (spec.get("hook") or "").replace(":", "\\:").replace("'", "")
     # 2026-12-17 默认不烧字幕；要烧必须显式 --subs（B3 v2 就是"靠记得 --no-subs"漏了 → 打回）
-    if a.no_subs or not getattr(a, "subs", False):
+    _burn_subs = (not a.no_subs) and bool(getattr(a, "subs", False))
+    # 2026-12-17 审查部/CFO：**在装配日志里打印「字幕：烧/不烧」一行**，QC 一眼可见（B3 v2 误烧就是没人看见）
+    print(f"ASSEMBLE_SUBS: {'burn(_subs.ass)' if _burn_subs else 'none'}"
+          f"（--subs={'on' if getattr(a,'subs',False) else 'off'} / --no-subs={'on' if a.no_subs else 'off'}）", flush=True)
+    if not _burn_subs:
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
         vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,ass={ass}"
