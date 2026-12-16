@@ -4841,3 +4841,19 @@ python3 scripts/publish_all.py --slot N
   → 审查部 21:00 前复签；20:30 未出 → 12-17 slot1 空 + empty_slots[1]
   ```
 - 12-17 slot1 = RPPI 待定（不变）
+
+## D-20261217-08 · lf02 音频坏根因（AAC 直通 + loudnorm 单遍截短）+ 修复；ASR 5090 验收通过；12-16 4/5
+- 时间：2026-12-17 02:55（脚本生成）
+- lf02 根因（开发部 28bbe1f，两层）：
+  ```
+  1 concat -c copy 直通 clip AAC → 解码报 Number of scalefactor bands… → 音频只出 100.52s（源 AAC 已坏，重编救不回）
+  2 loudnorm 单遍会截短 ~3s（185.0→182.06）
+  修：音频=build/audio_mix2.m4a（WAV 源 185.0s 混音）；滤镜改 alimiter；重出前 cp final.mp4 final-<sha12>.mp4；重出后必跑 audio_gap_check + vo_qc
+  实测 /tmp/lf02_fix6：AUDIO_GAP OK（185.0/184.99/0.01）；VO_QC PASS（−16.4/TP −2.0）
+  ```
+- SOP（同族第 4 次：ep1/lf03/lf02v2/lf02）：禁 AAC 直通；一律 WAV 源；loudnorm 单遍会截时长（用 alimiter）；重出前先留档；重烧≠只改字幕
+- ASR 验收：strict_qc c29 PASS sim 0.936；asr_remote 6s→5.4s；ASR 全部走 5090（Mac 常驻 whisper 不参与）
+- slot2：值班已改回 wrapfilm 全字段（file/qc/sha 2a33d736/title 保鲜膜/dur 15.42）
+- RPPI dh-s3 重渲排 pilot03 之后（~18:50）；20:30 全齐 → 21:00 复签
+- 12-16 收口：c29 18:09–18:10 ALL_OK → **4/5（08:30 2 + 12:30 1 + 18:00 1），slot5 deferred**
+- 12-17 若仅 c23/c24 可发 → slot1/2/5 空 + 报备、不回退旧片
