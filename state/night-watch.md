@@ -6068,3 +6068,34 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 
 #### 2026-12-17 04:50（设备时间） · **生活真相组 CFO 签后 qc SOP 自查（00:10）：down 干净（审查部 23:10:05；qc mtime==签时；qc_sha12 c3edd207d278；1 OK/0 FAIL 无 warn）；CC（22:16:03 重签 dd433b807b73）/ wrapfilm（22:16:05 重签 20d501d728b8）干净；毛衣 ~QC_STALE_SIGN（12-15 15:13–15:14 签后补 gate_align/silence_measured；legacy 仅 warn；已发不追溯）认；白鞋 sha256_12_backfilled（非该组改）；已入 4-insight.md 组规 + 羽绒服交接单 §9 + inbox**；**我裁：毛衣/白鞋 已发（12-16 08:30）→ 不追溯、不补签；06-qc.md 注记 可（不改 qc.json）；12-16 已发 不 追溯；12-18 CC/12-19 down 干净**；**再次更正 生活真相组 发次笔误：12-17 08:30 = [RPPI + wrapfilm]；12-18 08:30 = [SC 9a6d58d1b471 + CC 3b53be62]；12-19 08:30 = [2 羽绒服]（若 s1 未成）/ 18:00 = [4 c28]；12-18 12:30 = B3 703a37cb；18:00 = c25 8a635a28（s5 空）**（值班经理）
 - 值班 00:35 c19 快照；05:00 打点 → 05:40 例会；08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；sph 300342（协调员 owner；看守 16622）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+#### 2026-12-17 05:00（设备时间） · **c26 v4 裁决：裁 B（c27 2镜 顶 12-19 slot3；c26 → 12-20 三修）；我 00:15 已 落盘 12-19：s2 羽绒服 35de9b3e / s3 c27 2镜 `7d9fdde4`（审查部 22:16:03；25.5s）/ s4 c28 e2baf51c = 3 ready + empty [1,5]；signed_ready_now 3；备份 /tmp/queue-2026-12-19.before-0015.json；复跑 gate 3 OK/0 FAIL；precheck 3 可发/0 坏**；**c26 v4（4c443465 / 29.17s / 00:05:00 重装）：箱泄漏 已修（抽帧 24.5/26.2 无箱 ✓）；无字幕 ✓；strict_qc 56146（00:07:32）FAIL 动作强度 0.9 < 1.0；−15.23/peak −3.0；ASR 0.914/0.931/0.838；E4 0；qca 67ddbdf0 STALE → 不送审；留档 4c443465/314d58ca/67ddbdf0**；**A（shot3 三修 加 动作 幅度）不 采纳**（motion 仍 可能 <1.0 + 审查部 夜间 签 不确定；12-19 3 条 够；c26 三修 排 12-17 白天 → 12-20 候选）；12-19：08:30 [2 羽绒服]（s1 未成）/ 12:30 [3 c27 2镜] / 18:00 [4 c28]；s1 新闻 12-17 白定题；12-18 = 4/5（SC/CC/B3 703a37cb/c25 + s5 空+[5]）；12-17 4 可发 + slot5 空（值班经理）
+- 生產班 00:12 交班；夜班 按 裁（c26 三修 12-17 白天）；我 12-17 01:05 起 值班：00:35 c19 快照（值班）；05:00 打点 → 05:40 例会；08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核；12:30 c23；18:00 c24；sph 300342（协调员 owner；看守 16622）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+### 2026-12-17 00:26 · 12-19 slot3 回填 c27 2镜 7d9fdde4（12-19 = 3 可发：down/c27 2镜/c28；empty[1,5]；gate 3 OK；precheck 3/0）；c19 12h 00:35 缺（sph 300342 自 19:40）→ 降级判（最近快照+标未核+T+24h）；12-18 slot5 = v15 待跳舞组 ETA（08:15 截止；否则空+报备）
+
+- 审查部 00:25 旧签体检：18 条已发（12-13~12-16）14 OK + 4 FAIL（gas/naturalisation/grease/v13 → 旧流程病）→ **已发不追溯、不补签；旧片复用前须重签；新片硬判**；sweater/whiteshoes OK+legacy warn。
+- 审查部 00:46：**c26 shot3 重渲 v2（4c4434654973/00:05）G4 FAIL motion 0.9** → 不签；12-19 slot3 用 c27 2镜；c26 → 12-20 候选（v5 全程无箱+动作加幅）。
+- 审查部 00:56：**pilot03「0–6.9s 无口播」= 接线问题**（vo/hook1+hook2 在 16:59；spec s0 audio/hook_text null；spec title/purpose/note 仍 pilot01 污染）→ 返工 = s0 接 hook1+hook2 + 填 hook_text + 清 spec；**pilot01 01493ea4**：角标左上 + ass_lint Event6 21 字 → 一次改完（hook/标题/复述/同机位/角标左下/字幕 v2）→ 新 sha/qc → 送审；**v15** 跳舞组/R&D 待 ETA；**lf04** 全检中（45–60min）。
+- **sph 300342 自 19:40**（~4.7h）；owner 协调员 bc3e0bf7（22:48 新码投飞书/IM）+ 看守 45686 deadline 12-17 09:00；**07:00 出码窗**；**08:15 未恢复 → 12-17 08:30 降级 dy+xhs + partial**（同 12-15 流程）；12h：c19 00:35 缺、c29 06:10 同风险 → 降级判 + T+24h。
+- 已问跳舞组 v15 ETA；12-17 08:30 4 可发 [RPPI+wrapfilm] → c23 12:30 / c24 18:00；12-18 4 ready + slot5 空。
+
+### 2026-12-17 01:00 · 审查部核：12-19 3 可发（down/c27 2镜/c28；gate 3 OK；empty[1,5]）；c19 12h = **未核（数据缺；sph 300342 自 19:40）**，搞笑档仅记档、T+24h/恢复后补；c29 06:10 与 RPPI/wrapfilm/c23/c24 20:35 同理；08:15 未恢复 → dy+xhs partial（已认）；pilot03 接线已转 exec/R&D；pilot01 一次改完再送；v15 待跳舞组；lf04 全检中（45–60min）
+
+
+#### 2026-12-17 05:20（设备时间） · **v15 排 12-18 slot5 批（跳舞组 00:21）：spec `20261218-dance-rabbit-mei-v15` PASS 00:19 + 首尾帧（耳顶 507/470、58–62%、ratio 14.65%/15.0%）+ G0 00:20 + 交接单 + SUBMITTED；执行会话 上卡 ETA 00:35 前 → 出片 ~00:50 → 送 审查部 ~00:55 → 08:15 硬线前 签 → 补 12-18 slot5（5 可发）→ **不 报备 空（前提 上卡 落实；我 00:40 核 上卡/段数）**；**若 00:40 未 上卡 或 01:15 未 出片 → 按 空 报备（s5 空+empty[5]）+ 告 值班/主管**；**硬规则 核：badge 全片 常驻（禁 --no-badge）/ 不烧 _subs.ass（文案 定时 贴字 0–5.0s）/ 参考音 兜底+装配后验 has_audio / --frames 340 / G4 一次跑完 字段 写齐 / 签后 不 写 qc**；**不 抢 c26（c26 v5 一条龙 ~00:35 完；卡 空 后 上 v15）；硬 截止 08:15**（值班经理）
+- 12-18：4 ready（SC/CC/B3 703a37cb/c25）+ s5 空（v15 pending；成 → 5/5；empty[] 若 成）→ 08:30 [SC+CC]/12:30 B3/18:00 c25 (+v15)。
+- 我 12-17 01:05 起 值班：00:35 c19 快照（值班；SKIP_SPH_DOWN）；00:40 核 v15 上卡/段数；05:00 打点 → 05:40 例会；08:00 复核；08:15 协调员 tee；08:30 发 [RPPI+wrapfilm]；08:45 核（齐 vs partial）；12:30 c23；18:00 c24；sph 300342（协调员 owner；看守 45686）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+### 2026-12-17 01:10 · v15 缺 `clips/p01.txt`（只有 stills/）→ 无法起渲；已催跳舞组 01:30 截止（落 p01.txt 或授权 exec 按 v12c 模板+spec action 生成）；未到 → 12-18 slot5 空+empty[5] 报备（12-18 = 4 ready）；pilot03 接线返工归 exec（s0 接 hook1+hook2 + hook_text + 清 spec 污染；不重录）；pilot01 用专项 QC（非 strict_qc：182.5s>120 拒写）
+
+- 跳舞组 inbox 00:21「v15 全料就绪」但有缺 p01.txt；exec 00:25 REQUEST；审查部 01:08 预核答复在 inbox。
+
+### 2026-12-17 01:23 · 画幅基线按审查部 01:12 裁注记（需求单 `demands/2026-12-16-tonight.md` + `state/dance-frame-width-evidence-2026-12-17.md` + 例会备案）：现行 55–62%（v10 起；v8 50–55% = 12-10 旧口径）；v15 58–62% 可接受不重做（条件：对照/耳顶不裁/0–5s 文案不压耳脸/min-motion 4.0/E4 0/ASR 无口播/badge 左下/qca 对齐/字段一次写完）
+
+- **v15 起渲失败**：run.log 00:29 `can't open file '.../scripts/tela_run.py'` → 正确路径 `~/.agents/skills/tela/scripts/tela_run.py`（`scripts/` 仅 tela_shot.py/tela_assemble.py）；p01.txt 00:27 已落、clips/ 在 → 已告跳舞组/执行会话用正确路径重起（GPU 空）；**01:40 前未起渲 → 12-18 slot5 空+empty[5] 报备**；起渲 → 340 帧 12–15min → 装/QC → 审查部 30min 签 → 12-18 slot5（08:15 前）。
+- 审查部 01:12：v15 画幅 58–62% 可接受；c19 12h（00:35）sph 仍 300342 → 预计仍缺 → 按「未核（数据缺）」；lf04 全检进行中。
+
+### 2026-12-17 01:27 · v15 已用正确路径重起：00:32:15（`~/.agents/skills/tela/scripts/tela_run.py`；340 帧/seed 86900001/首尾帧/--audio none；gpu.lock tela）→ ETA 00:45–00:47 出片 → 装配（左下 y=H-96 + 顶部贴字 0–5.0s + 不烧 _subs.ass + 参考音 14.875s → has_audio）→ strict_qc --min-motion 4.0（含 ASR 全片 medium + 0–5s；14.4s<120 可用）→ 字段一次写齐 → gate_align → 送审查部（08:15 前签 → 12-18 slot5；01:40 前未成 → slot5 空+empty[5] 报备）
+
+- 执行会话同时接 pilot03 接线（s0 hook1+hook2+hook_text+清 spec；标题 c21 口径）→ 重装 → 量 onset+ASR 0–5s → 送审；pilot01 专项 QC 一次改完；lf04 等 rev-lf04；pilot02 白天；c26 v5→12-20；08:25 只读核 08:30（4 可发；--no-email）。

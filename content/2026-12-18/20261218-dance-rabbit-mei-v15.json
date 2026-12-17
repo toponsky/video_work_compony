@@ -1,0 +1,35 @@
+{
+ "slug": "20261218-dance-rabbit-mei-v15",
+ "type": "dance",
+ "native_audio": false,
+ "badge": "",
+ "hook": "",
+ "reveal_line": "",
+ "end_hook": "",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "bgm_tags": "",
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/dance-plaza.png",
+    "char": "assets/characters/dance-rabbit.png",
+    "prompt": "Very wide vertical night shot of a city plaza: tall lit skyscrapers, fireworks high in the deep blue sky, wet stone paving reflecting neon. The rabbit is SMALL and sits very low in the frame: its ear tips start at about 73 percent of the image height from the top (the upper 70 percent is empty sky, fireworks and buildings), and its whole body is only about 20 percent of the image height, both feet on the ground in the bottom fifth of the frame. A small cream-white 3D plush rabbit with one floppy ear stands with one paw on its hip, chin slightly raised, half-lidded eyes, facing the camera. Exactly one rabbit, no people, no text, no watermark.",
+    "neg": "two people, second person, human, two rabbits, other animals, extra limbs, deformed hands, missing feet, text, watermark, subtitles, different background, daytime, fast bouncing, static camera"
+   },
+   "end_prompt": "Same very wide vertical night shot, EXACTLY the same camera distance and rabbit size as the reference image: ear tips at about 73 percent of image height, the upper 70 percent empty sky, fireworks and buildings. Same cream-white plush rabbit, one floppy ear, same plaza and neon reflections. Final pose: hips pushed to one side, one short paw on the hip, the other short paw raised and pointing diagonally outward, one eye half-lidded in a wink, small smirk, tail lifted. Short chubby arms, both feet flat on the ground, full body visible, exactly one rabbit, no people, no text.",
+   "native": false,
+   "line": "",
+   "dur": 14.0,
+   "action": "Locked scene and character for the whole clip: night city plaza with wet reflective pavement, distant lit skyscrapers, colour fireworks in the deep blue sky, no other people; one cream-white 3D plush rabbit with an oversized round head, black bead eyes, pale pink inner ears (one ear floppy), short chubby arms and legs, no clothes. The rabbit stays exactly this rabbit and the background stays exactly this plaza for all 14 seconds. Hook in the first 3 seconds: the rabbit claps both paws high above its head twice on the first beats and adds a small bounce on each clap, then snaps into a wide stance facing the camera. Then it keeps dancing with big amplitude: crossing side-steps left and right, wide figure-eight hip rolls, a deep body wave, a two-turn pivot spin on one foot, one small hop, a slow half-turn glancing over the shoulder, and it finishes with a wide hip push and both paws lifted high in a cheeky cheer. It travels sideways only, never walks toward or away from the camera, its size in frame stays constant — no approach, no push-in, no zoom. Camera is locked off, framing never changes.",
+   "camera": "static eye-level full-body shot, camera locked, no zoom, no push-in, no orbit, fixed framing",
+   "seed": 86900001
+  }
+ ],
+ "note": "v15（12-18 18:00 slot5，周五舞日）：新编排——双手举高拍两下+小跳（拍手钩子）+ 交叉步/8 字胯/深波浪/单脚两周转/小跳/半转身，收势双爪高举欢呼；画幅 58–62%、机位锁定；单镜 14s；文案「我一拍就够妖娆吧」为定时贴字 0–5.0s（line 留空，不写进 line，避免二次字幕）；参考音兜底。",
+ "demand": {
+  "signal": "跳舞线回应「拟人动物跟着流行歌乱扭」的即时娱乐需求；开场 1 秒给可看动作（0→2 秒流失 62%）",
+  "evidence": "站内爆款榜：「流行歌曲」n=19 中位倍率 1.09（/api/pulse 2026-12-13 22:57）；本线 v9 322 播放、3 秒留存 43.8%（同次采集 state/insights.md #20）；详见 state/demand-basis-dance.md",
+  "test_only": false
+ }
+}

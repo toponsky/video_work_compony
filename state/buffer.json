@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-17T00:00:03",
+ "scanned_at": "2026-12-17T00:45:17",
  "approved_total": 71,
- "buffer_items": 15,
+ "buffer_items": 14,
  "backup_items": 1,
  "items": [
   {
@@ -129,16 +129,6 @@
    "duration": 513.0,
    "signed_by": "产品部",
    "signed_at": "2026-12-15T23:12:52",
-   "published": false,
-   "final": [
-    "final.mp4"
-   ]
-  },
-  {
-   "slug": "20261216-c27-dogtable",
-   "duration": 25.5,
-   "signed_by": "审查部",
-   "signed_at": "2026-12-16T22:16:03",
    "published": false,
    "final": [
     "final.mp4"

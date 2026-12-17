@@ -113,3 +113,8 @@
 4. **脚本重写 qc 写 `qc_writer="生活真相组/<script>"`**；**别在签后跑 `strict_qc` 重写**。
 5. **自查**：`gate_align --slug <slug>` 应 `GATE_ALIGN_OK` **且无 `~` 警告**；送审前跑一次确认。
 - **旧账如实（已报 CFO/审查部/值班）**：毛衣 2026-12-15T15:11:15 签后我 15:13–15:14 补写 `gate_align`/`silence_measured` 两字段（legacy 旧签无 `qc_sha12` → gate 仅 `~ QC_STALE_SIGN` 警告；12-16 08:30 已发，不追溯）；白鞋 12-15 18:05 的改动是 `sha256_12_backfilled`（非我组改，同 legacy 警告）；**CC/wrapfilm 审查部 12-16 22:16 重签带指纹（干净）**；**羽绒服 2026-12-16T23:10:05 签前写完、签后未动（干净，1 OK/0 FAIL 无警告）**。
+
+**旧签处置与复用规则（审查部 2026-12-17 00:18 定）**
+- **毛衣 / 白鞋旧签：不追溯、不补签**；审查部已在各自 `06-qc.md` 写注记（毛衣：`QC_STALE_SIGN` 15:14 补 `gate_align`/`silence_measured` + `QC_SIGN_NO_FINGERPRINT`，旧流程痕迹非内容问题；白鞋：18:05 系 `sha256_12_backfilled` 回填）。**已发不追溯**。
+- **旧片复用（Shorts / 二创 / 转载）前须重签拿指纹**（`qc_sha12`）；换片必重签。
+- 本线 clean 三片：down（23:10:05 / `c3edd207d278`）、CC（22:16:03）、wrapfilm（22:16:05）——0 warn。

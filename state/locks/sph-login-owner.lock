@@ -1,18 +1,18 @@
 owner=协调员 session-bc3e0bf7（19:56 接手；20:25 出码投飞书）
 since=2026-12-16T19:54:52+00:00
 expires=2026-12-17T09:00:00+00:00
-note=看守 16622 在跑（deadline 2026-12-17T09:00；publish-start 08:30）；20:24:57 重开登录页出新码（sha 36618b954782bfd0）已飞书投鸣总 20:25:23；本码约 2 分钟；过期回「重发」现截；07:00 再出码 window 备选；12-17 08:15 前必须恢复
-qr_served_at=2026-12-16T20:25:36+00:00
-qr_served_file=content/sph-qr.png
-qr_sha256=36618b954782bfd0239b3279b9a9aed2224691585525c6806f6ba6c7170a11e3
-qr_delivered_at=2026-12-16T20:25:23+00:00
-qr_delivered_channel=feishu om_x100b7d1b75bac4a0c487d6fb84 / om_x100b7d1b754608a0c4a904d3c6
+note=00:07:51 重开登录页出新码（sha a7c939368454dc66）→ 00:09:17 飞书投鸣总；23:50 码(31f7bb13)未扫作废；看守 45686（22:48 起 / deadline 09:00 / publish-start 08:30）；过期回「重发」；07:00 window 再出码；12-17 08:15 前必须恢复，否则 08:30 降级 dy+xhs+partial
+qr_served_at=2026-12-17T00:09:28+00:00
+qr_served_file=content/sph-qr.png (= ~/.dsh/im/sph-qr-000751.png)
+qr_sha256=a7c939368454dc66961363c58e7c27efef29fafa9f57010b81d9e805e3670f23
+qr_delivered_at=2026-12-17T00:09:17+00:00
+qr_delivered_channel=feishu img om_x100b7d06cddfe4b4c13bf9cb57 / text om_x100b7d06cdea90a8de0cbea863
 
 # 20:00 双检告警轮（lead IM）投递：23:50 现截 22:47 码已过期 → 重载出新活码；owner 仍=协调员 bc3e0bf7
-qr_served_at=2026-12-16T23:50:40+00:00
-qr_served_file=~/.dsh/im/sph-qr-235040.png (= content/sph-qr.png)
-qr_sha256=31f7bb13ffac713c849435eac53b61a8bb327adf2f313ac9f86db7a32332e679
-qr_delivered_at=2026-12-16T23:51:42+00:00
-qr_delivered_channel=feishu img om_x100b7d060e1f3d3cc3da4af7e2 / text om_x100b7d060e2b7cb4dfb3916a1e（IM consumer 不在，dsh_im_return_file 未投出）
+qr_served_at=2026-12-17T00:09:28+00:00
+qr_served_file=content/sph-qr.png (= ~/.dsh/im/sph-qr-000751.png)
+qr_sha256=a7c939368454dc66961363c58e7c27efef29fafa9f57010b81d9e805e3670f23
+qr_delivered_at=2026-12-17T00:09:17+00:00
+qr_delivered_channel=feishu img om_x100b7d06cddfe4b4c13bf9cb57 / text om_x100b7d06cdea90a8de0cbea863
 watch_pid=45686（22:48 起；deadline 2026-12-17T09:00；publish-start 08:30；state/sph-login-recover.pid=45686）
-note=lead(20:00 双检告警轮) 23:50 现截发现 22:47 码已过期 → 重载登录页出新活码；preflight 23:51:32 仍 300342；20:25 码 / 22:48 码均未扫、作废；以 235040 为准；过期回「重发」；扫后看守自动补发；12-17 08:15 前必须恢复，否则 08:30 降级 dy/xhs
+note=00:07:51 重开登录页出新码（sha a7c939368454dc66）→ 00:09:17 飞书投鸣总；23:50 码(31f7bb13)未扫作废；看守 45686（22:48 起 / deadline 09:00 / publish-start 08:30）；过期回「重发」；07:00 window 再出码；12-17 08:15 前必须恢复，否则 08:30 降级 dy+xhs+partial

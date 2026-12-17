@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T22:20:01Z",
  "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
  "built_actual_at": "2026-12-16T22:20:01Z",
- "note": "12-19 骨架（22:20 值班 建；12-18 22:30 建队 完善）：s2 `20261219-insight-down` pending（12-17 夜班 渲 22:13 final；待 复测+送 审查部；12-19 08:15 前 签）；s4 `20261214-c28-sweater` ready（审查部 21:54:04；e2baf51c）；s1 新闻 空（12-17 白 定题；12-18 建队 填）/ s3 空（c26/B3 修后 候选）/ s5 空 → empty [1,3,5] 报备；B3 3shot 修 shot1 后 候选 / c26 shot3 修 后 候选 / pilot03 返工。｜23:14 回填：**s2 `20261219-insight-down` ready（sha 35de9b3e5453 / 15.54s / 审查部 23:10:05 签；E4 0；qcheck 四查）**；empty 保持 [1,3,5]；signed_ready_now 1→2。",
+ "note": "12-19（00:15 值班 定盘）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4（顶 c26）/ s4 c28 e2baf51c = 3 ready（全 审查部 签）+ empty [1,5] → 08:30 [2]（s1 未成）/ 12:30 [3] / 18:00 [4]；c26 v4 4c443465 motion 0.9 FAIL → 12-20 三修（v4/314d58ca/67ddbdf0 留档）；s1 新闻 12-17 白定题；gate 3 OK/0 FAIL；precheck 3 可发/0 坏。｜00:59 协调员：slot3=c27 2镜 7d9fdde4（c26 v2 motion 0.9 FAIL → 12-20 候选）；empty=[1,5]；12-19 3 可发（down/c27 2镜/c28）。",
  "schedule": {
   "08:30": [
    1,
@@ -19,17 +19,16 @@
    5
   ]
  },
- "schedule_note": "12-19：08:30 若 s1 未成 → 只发 [2 羽绒服]；12:30 s3 空 → 空；18:00 只发 [4 c28-sweater]；空槽 [1,3,5] 报备（不硬凑）；12-18 22:30 建队 完善。",
+ "schedule_note": "12-19：08:30 若 s1 未成 → 只发 [2 羽绒服]；12:30 [3 c27 2镜 25.5s]（c26 v4 motion 0.9 FAIL → 12-20 三修）；18:00 只发 [4 c28-sweater]；空槽 [1,5] 报备（不硬凑）；s1 新闻 12-17 白定题（若成 → 补 [1]）。",
  "profile": "Profile 2",
  "empty_slots": [
   1,
-  3,
   5
  ],
- "empty_slots_note": "[1,3,5]（s1 新闻 待 12-17 定题；s3 c26/B3 待定；s5 空）；s2 羽绒服 ready（35de9b3e / 15.54s；审查部 23:10:05）、s4 c28-sweater ready；12-18 22:30 建队 完善。",
+ "empty_slots_note": "[1,5]（s1 新闻 待 12-17 定题；s5 空）；s2 羽绒服 35de9b3e（审查部 23:10:05）、s3 c27 2镜 7d9fdde4（审查部 22:16:03）、s4 c28-sweater e2baf51c（审查部 21:54:04）ready；c26 v4 motion 0.9 FAIL → 12-20 三修。",
  "gate_state": {
-  "signed_ready_now": 2,
-  "signed_ready_now_note": "slot2 insight-down ready（**35de9b3e5453 / 15.54s；审查部终签 2026-12-16T23:10:05；06-qc.md；gate_align 1 OK/0 FAIL**）；slot4 c28-sweater ready（审查部 21:54:04；e2baf51c）；slot1/s3/s5 空"
+  "signed_ready_now": 3,
+  "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）；slot1/slot5 空（empty [1,5]）"
  },
  "owner_decisions_needed": [
   "s1 新闻 题（12-17 定题）",
@@ -67,6 +66,27 @@
    "sha": "35de9b3e5453"
   },
   {
+   "slot": 3,
+   "slug": "20261216-c27-dogtable",
+   "file": "content/output/20261216-c27-dogtable/final.mp4",
+   "title": "狗比我先上桌",
+   "short": "狗比我先上桌",
+   "desc": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-16/20261216-c27-dogtable.json",
+   "qc": "content/output/20261216-c27-dogtable/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "7d9fdde495a938dcdce89ffe1debcac744de1300f0549740a9d298e0cb28574f",
+   "duration": 25.5,
+   "qcheck": "四查全过（2026-12-17 00:59 协调员回填）：审查部 G5 2026-12-16T20:46:46（重签补指纹 qc_sha12=a8da77742b2d；sha 7d9fdde4 未变）；qc 对 7d9fdde4；fails=[]；gate_align 1 OK/0 FAIL；25.5s / 16,993,163B / 1080×1920；未发布。",
+   "note": "【00:59 协调员回填】12-19 slot3 = **c27 2镜 `7d9fdde495a9`**（25.5s；已签；gate OK；clean）——c26 shot3 重渲 v2（4c4434654973）G4 FAIL（motion 0.9<1.0）不能签 → c26 留 12-20 候选（v5 全程无箱+动作加幅）；B3 3镜 703a37cb 已用于 12-18 slot3（不在 12-19 重复）。"
+  },
+  {
    "slot": 4,
    "slug": "20261214-c28-sweater",
    "file": "content/output/20261214-c28-sweater/final.mp4",
@@ -100,5 +120,6 @@
   "content/queue/2026-12-18.json",
   "state/night-watch.md 03:05–03:20"
  ],
- "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）"
+ "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）",
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T00:15 裁 B 并 落盘 12-19 s3 = c27 2镜（c26 v4 motion 0.9 FAIL → 12-20 三修）+ 复跑"
 }

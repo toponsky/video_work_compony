@@ -229,3 +229,17 @@ done: 签 5（c23/c24/wrapfilm/RPPI v3/seniorcycle v5）；12-17 4 ready + slot5
 open: 12-18 建队 CC/B3 送审；lf02/lf03/lf04/pilot01/ricepot 返工；12h/48h 回看；全库 ASR 回扫；subs_lint/乱语/拼图/图文/事实闸排期落地；05:40 开发部例会 + 10:15 All Hands 出席/预读。
 next: 05:40 例会报三句（拦 6 + 旧签漏检 5/旧签缺陷 2 + 要签 CC/B3/12-18）；RPPI 12-17 08:30 发布后看 12h 数据；CC/B3 建队后送审即审。
 ```
+
+---
+
+## 11. 00:10 旧签全量 gate 体检（18 条已发；回测；**旧片不追溯**）
+
+- **14 OK（legacy warn）+ 4 FAIL**：
+  - `gas`（12-15）：`QC_SIG_UNBOUND` + `QC_SIG_BEFORE_FINAL`（签 21:34:28 早于 final 21:34:37 **9s**）
+  - `naturalisation-timeline`（12-14）：同上（签早 **16s**）+ `SHORT_TITLE_BAD_CHARS`（short 含「、」）
+  - `insight-grease`（12-14）：`SHORT_TITLE_BAD_CHARS`（short 含「，」）
+  - `dance-rabbit-mei-v13`（12-14）：`QC_STALE_SHA`（qc 缺 `qc_assembly.final.sha`）
+- 14 OK 全带 legacy warn：无 `qc_sha12` 指纹 + 签后 qc 被改（12-16 18:05 批量回填、sweater 15:14 补 gate_align/silence 等）。
+- **定性**：旧签缺陷（已发、不追溯）；与旧签漏检 5 条（未流出）分账。**处置**：不追溯不补签；旧片复用前须重签；新片 gate 硬判；sweater/whiteshoes 已补 06-qc 注记。
+- **给 All Hands 的一句**：旧流程两个洞——**「签核不绑 sha」（签完 9–16s final 又变）**、**「签后随便改 qc」**——现在 gate 硬判（QC_SIG_UNBOUND / QC_SIG_BEFORE_FINAL / QC_SIGN_MODIFIED / QC_STALE_SHA）。
+- **周报「旧签缺陷（已发、不追溯）」表**：新闻线 DH 无角标（sppi/gas）；签核未绑 sha+签在 final 前（gas/naturalisation）；short 禁标（naturalisation/grease）；qca 缺 sha（dance-v13）；legacy 改 qc 通病（14 条）。
