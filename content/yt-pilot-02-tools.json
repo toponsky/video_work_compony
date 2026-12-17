@@ -3,10 +3,10 @@
  "slug": "yt-pilot-02-tools",
  "version": "v2",
  "title": "AI 视频工具实测：做一条 15 秒视频要多久？5 个工具、3 组真实数字",
- "duration_target": 175.256,
+ "duration_target": 187.583,
  "purpose": "YouTube 新类型试点 02（类型 1 工具实测·日志摘录替代 / 3min 形态 / doc 参考 VoxCPM clone / 0 新图；只发 YouTube，不进五档）",
- "dh_ratio": 0.2249,
- "dh_seconds": 39.416,
+ "dh_ratio": 0.2479,
+ "dh_seconds": 46.5,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -50,7 +50,7 @@
   {
    "n": "s0",
    "seg": "s0",
-   "dur": 6.4,
+   "dur": 6.417,
    "line": "",
    "sec": "开场",
    "kind": "card",
@@ -59,59 +59,59 @@
    "hook_text1": "做一条 15 秒的视频，AI 要多久？",
    "hook_text2": "3 镜，15 到 16 分钟。",
    "start": 0.0,
-   "end": 6.4,
+   "end": 6.417,
    "frames": 154
   },
   {
    "n": "dh01",
    "seg": "dh01",
-   "dur": 3.042,
+   "dur": 5.167,
    "line": "这条片子，就是我们自己产线做出来的。",
    "sec": "开场",
    "kind": "dh",
    "audio": "vo/dh01.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 6.4,
-   "end": 9.442,
-   "frames": 73
+   "start": 6.417,
+   "end": 11.583,
+   "frames": 124
   },
   {
    "n": "ch01",
    "seg": "ch01",
-   "dur": 14.26,
+   "dur": 14.25,
    "line": "先看这 5 个工具：tela 出片，ComfyUI 做静帧和口型，VoxCPM 和 IndexTTS 配音，Seed Audio 造参考音色。先记住这五个名字，后面三组数字都从这条线出来。",
    "sec": "五个工具",
    "kind": "chart",
    "audio": "vo/ch01.wav",
    "card": "cards/c1-tools.png",
-   "start": 9.442,
-   "end": 23.702,
+   "start": 11.583,
+   "end": 25.833,
    "frames": 342
   },
   {
    "n": "dh02",
    "seg": "dh02",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "按每天出片的产线口径，能天天用的是 tela 一个。",
    "sec": "五个工具",
    "kind": "dh",
    "audio": "vo/dh02.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 23.702,
-   "end": 28.16,
-   "frames": 107
+   "start": 25.833,
+   "end": 31.0,
+   "frames": 124
   },
   {
    "n": "ch02",
    "seg": "ch02",
-   "dur": 18.58,
+   "dur": 18.583,
    "line": "第一组是渲染：本片的口播镜，每段约 5 秒，ComfyUI 音频驱动，单段 294 到 320 秒，只算渲染；15 秒就是 3 段。12 月 7 日那组 15 秒单镜对比：tela 773 到 801 秒，现产线 2139 秒。",
    "sec": "渲染",
    "kind": "chart",
    "audio": "vo/ch02.wav",
    "card": "cards/c2-tela.png",
-   "start": 28.16,
-   "end": 46.74,
+   "start": 31.0,
+   "end": 49.583,
    "frames": 446
   },
   {
@@ -123,151 +123,151 @@
    "kind": "dh",
    "audio": "vo/dh03.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 46.74,
-   "end": 51.907,
+   "start": 49.583,
+   "end": 54.75,
    "frames": 124
   },
   {
    "n": "ch03",
    "seg": "ch03",
-   "dur": 15.54,
+   "dur": 15.542,
    "line": "第二组是配音：旧声的段间音高极差 158.5 赫兹，新声 48.9；音色相似度 0.943 到 0.976；整片转写错误率，旧声 4.5%，新声 4.0%。",
    "sec": "配音",
    "kind": "chart",
    "audio": "vo/ch03.wav",
    "card": "cards/c3-tts.png",
-   "start": 51.907,
-   "end": 67.447,
+   "start": 54.75,
+   "end": 70.292,
    "frames": 373
   },
   {
    "n": "dh04",
    "seg": "dh04",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "这组数不是本片测的，是另一条长片的 18 段验证。",
    "sec": "配音",
    "kind": "dh",
    "audio": "vo/dh04.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 67.447,
-   "end": 71.905,
-   "frames": 107
+   "start": 70.292,
+   "end": 75.458,
+   "frames": 124
   },
   {
    "n": "tr01",
    "seg": "tr01",
-   "dur": 17.78,
+   "dur": 17.792,
    "line": "这是验证日志原文：旧声、中间版、新声、备选，四列并排；7.6 是换 seed 前的中间版。30 秒文本样本，17.76 秒生成完，平均 0.21 秒一个字。刚才那组数，就来自这四列。",
    "sec": "日志摘录·配音",
    "kind": "chart",
    "audio": "vo/tr01.wav",
    "card": "cards/t1-term.png",
-   "start": 71.905,
-   "end": 89.685,
+   "start": 75.458,
+   "end": 93.25,
    "frames": 427
   },
   {
    "n": "dh05",
    "seg": "dh05",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "第三组数字是钱：单价不难，单位最容易错。",
    "sec": "账本",
    "kind": "dh",
    "audio": "vo/dh05.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 89.685,
-   "end": 94.143,
-   "frames": 107
+   "start": 93.25,
+   "end": 98.417,
+   "frames": 124
   },
   {
    "n": "ch04",
    "seg": "ch04",
-   "dur": 12.82,
+   "dur": 12.833,
    "line": "单条现金 0.22 元；一张图 0.0444 美元，约三毛二；一次数据查询 0.02 美元。都是单价，不含电费、网费和设备折旧。",
    "sec": "账本",
    "kind": "chart",
    "audio": "vo/ch04.wav",
    "card": "cards/c4-cost.png",
-   "start": 94.143,
-   "end": 106.963,
+   "start": 98.417,
+   "end": 111.25,
    "frames": 308
   },
   {
    "n": "dh06",
    "seg": "dh06",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "图和查询都是美元计价；换算了，才好跟两毛二比。",
    "sec": "账本",
    "kind": "dh",
    "audio": "vo/dh06.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 106.963,
-   "end": 111.421,
-   "frames": 107
+   "start": 111.25,
+   "end": 116.417,
+   "frames": 124
   },
   {
    "n": "ch05",
    "seg": "ch05",
-   "dur": 16.34,
+   "dur": 16.333,
    "line": "还有一次真翻车：一条 25 秒长片，第一版台词锚一个都没写，也就是提示词里没标台词；ASR 相似度满分是 1.0，两镜只有 0.14 和 0.13，判 FAIL。",
    "sec": "翻车样本",
    "kind": "chart",
    "audio": "vo/ch05.wav",
    "card": "cards/c5-fail.png",
-   "start": 111.421,
-   "end": 127.761,
+   "start": 116.417,
+   "end": 132.75,
    "frames": 392
   },
   {
    "n": "dh07",
    "seg": "dh07",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "同一批素材、同一段台词，补上锚就过了。",
    "sec": "翻车样本",
    "kind": "dh",
    "audio": "vo/dh07.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 127.761,
-   "end": 132.219,
-   "frames": 107
+   "start": 132.75,
+   "end": 137.917,
+   "frames": 124
   },
   {
    "n": "tr02",
    "seg": "tr02",
-   "dur": 12.98,
+   "dur": 13.0,
    "line": "日志原文：ASR 这一列，是配音转写和台词的相似度；第二版补了 5 个和 4 个锚，回到 0.939 和 0.851，两镜 PASS。",
    "sec": "日志摘录·翻车",
    "kind": "chart",
    "audio": "vo/tr02.wav",
    "card": "cards/t2-term.png",
-   "start": 132.219,
-   "end": 145.199,
+   "start": 137.917,
+   "end": 150.917,
    "frames": 312
   },
   {
    "n": "dh08",
    "seg": "dh08",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "工具不是互相替代；缺哪一道，片都出不来。",
    "sec": "结论",
    "kind": "dh",
    "audio": "vo/dh08.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 145.199,
-   "end": 148.949,
-   "frames": 90
+   "start": 150.917,
+   "end": 156.083,
+   "frames": 124
   },
   {
    "n": "ch06",
    "seg": "ch06",
-   "dur": 16.34,
+   "dur": 16.333,
    "line": "所以这 5 个工具，是一条流水线：出片、口型、配音、音色，各管一段。这条片子 0 张新图，画面是数字人、数据卡和日志摘录。下一期，拆我们这条片子的完整账本。",
    "sec": "结论",
    "kind": "chart",
    "audio": "vo/ch06.wav",
    "card": "cards/c6-end.png",
-   "start": 148.949,
-   "end": 165.289,
+   "start": 156.083,
+   "end": 172.417,
    "frames": 392
   },
   {
@@ -279,22 +279,67 @@
    "kind": "dh",
    "audio": "vo/dh09.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 165.289,
-   "end": 170.456,
+   "start": 172.417,
+   "end": 177.583,
    "frames": 124
   },
   {
    "n": "s9",
    "seg": "s9",
-   "dur": 4.8,
+   "dur": 10.0,
    "line": "",
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 170.456,
-   "end": 175.256,
+   "start": 177.583,
+   "end": 187.583,
    "frames": 115
   }
  ],
- "note": "19 镜：片头 6.4s + DH 9 段 39.4s（22.5%）+ 图表/日志摘录 8 段 124.6s + 片尾 4.8s；总 175.26s = 2.92 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref+seed 20261216）；首帧 anchor-news-f.png；0 新图（10 张 PIL 卡）。v1 旧版 a7fcd92d 作废。"
+ "note": "19 镜：片头 6.4s + DH 9 段 39.4s（22.5%）+ 图表/日志摘录 8 段 124.6s + 片尾 4.8s；总 175.26s = 2.92 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref+seed 20261216）；首帧 anchor-news-f.png；0 新图（10 张 PIL 卡）。v1 旧版 a7fcd92d 作废。",
+ "backfill": {
+  "final": 187.583,
+  "dh_actual": 46.5,
+  "dh_ratio": 0.2479,
+  "chart_actual": 124.667,
+  "note": "按实际 clip 时长回填（含 h3 exact 最小 119/124 帧）",
+  "dh_parts": [
+   [
+    "dh01",
+    5.17
+   ],
+   [
+    "dh02",
+    5.17
+   ],
+   [
+    "dh03",
+    5.17
+   ],
+   [
+    "dh04",
+    5.17
+   ],
+   [
+    "dh05",
+    5.17
+   ],
+   [
+    "dh06",
+    5.17
+   ],
+   [
+    "dh07",
+    5.17
+   ],
+   [
+    "dh08",
+    5.17
+   ],
+   [
+    "dh09",
+    5.17
+   ]
+  ]
+ }
 }
