@@ -7,6 +7,7 @@
 （strict_qc / vo_qc 的 sh() 已有同样的锁；本包装给诊断/手工/其它脚本用。）
 """
 import fcntl
+import os
 import subprocess
 import sys
 
