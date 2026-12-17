@@ -247,7 +247,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,ass={ass}"
     if hook and not a.no_hook:
         vf += (f",drawtext=fontfile='{AI_FONT}':text='{hook}':fontcolor=white:fontsize=56:"
-               f"bordercolor=black@0.9:borderw=4:x=(w-text_w)/2:y=150:enable='lt(t,1.6)'")
+               f"bordercolor=black@0.9:borderw=4:x=(w-text_w)/2:y=150:enable='lt(t,{(spec.get('hook_sec') or 1.6)})'")  # 2026-12-17 D-20261217-31: hook_sec（前 3 秒标题字）
     if not a.no_badge:
         vf += (f",drawtext=fontfile='{AI_FONT}':text='AI 生成':fontcolor=white@0.85:fontsize=32:"
                f"box=1:boxcolor=black@0.45:boxborderw=10:x=40:y=h-80")
