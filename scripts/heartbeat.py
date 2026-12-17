@@ -812,6 +812,39 @@ def check_publish_due(quiet):
     say("publish-due: 已核（到点+10min 应发未发检测）", quiet)
 
 
+def check_sph_skipped(quiet):
+    """2026-12-17 21:00 CFO：**preflight OK 但当天已发条 platforms 缺 sph → 告警 SPH_SKIPPED**
+    （c23 12:53 走降级 dy+xhs 而 12:55 preflight 已 OK → 漏补没人催）"""
+    import json as _j, subprocess as _sp
+    tz = datetime.timezone(datetime.timedelta(hours=0))
+    day = datetime.datetime.now(tz).date().isoformat()
+    try:
+        d = _j.load(__import__("urllib.request").request.urlopen(f"http://192.168.178.132:8080/api/company?day={day}", timeout=10))
+    except Exception:
+        return
+    miss = []
+    for i in (d.get("items") or []):
+        if i.get("status") not in ("published", "published_partial"):
+            continue
+        pl = i.get("platforms") or []
+        if isinstance(pl, str):
+            try: pl = _j.loads(pl)
+            except Exception: pl = []
+        if "sph" not in pl:
+            miss.append(i.get("slug"))
+    if not miss:
+        say("sph-skipped: 0", quiet); return
+    try:
+        r = _sp.run([__import__("sys").executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                    capture_output=True, text=True, timeout=120)
+        ok = "OK" in ((r.stdout or "") + (r.stderr or "")) and "300342" not in ((r.stdout or "") + (r.stderr or ""))
+    except Exception:
+        ok = False
+    if ok:
+        alert("sph-skipped", "已发条缺视频号但 sph 登录 OK → 应补 sph",
+              "preflight OK，但这些已发条 platforms 缺 sph：" + ",".join(miss[:6]), quiet)
+
+
 def check_schedules(quiet):
     p = os.path.expanduser("~/.dsh/storages/schedule.json")
     if not os.path.exists(p):
@@ -877,7 +910,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_sph_skipped(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3

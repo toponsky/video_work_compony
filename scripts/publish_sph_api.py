@@ -336,13 +336,33 @@ def main():
                 it.pop("last_error", None)
         json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         vtype = a.slug.split("-")[1] if a.slug.count("-") >= 1 else ""
+        # 2026-12-17 13:00 修：**补 sph 时必须 union 已有平台**（c23 原 row=[douyin,xhs] 被写成 ['sph'] → verify 报"缺抖音/小红书"）
+        _plats = ["sph"]
+        _status = "published"
+        _note = "publish_sph_api 直发"
+        try:
+            _d = json.load(urllib.request.urlopen(f"{PI}/api/company?day={a.day or q.get('day','')}", timeout=10))
+            _row = next((x for x in (_d.get("items") or []) if x.get("slug") == a.slug), None)
+            if _row:
+                _old = _row.get("platforms") or []
+                if isinstance(_old, str):
+                    try: _old = json.loads(_old)
+                    except Exception: _old = []
+                for x in _old:
+                    if x not in _plats:
+                        _plats.append(x)
+                if len([x for x in _plats if x in ("sph", "douyin", "xhs")]) < 3:
+                    _status = "published_partial"
+                _note = (str(_row.get("note") or "") + "｜" if _row.get("note") else "") + "补 sph（union 平台）"
+        except Exception as e:
+            print("ROW_LOOKUP_SKIP", str(e)[:80], flush=True)
         body = {"slug": a.slug, "day": a.day or q.get("day", ""), "type": vtype, "title": title,
-                "platforms": ["sph"], "status": "published", "published_at": now,
+                "platforms": _plats, "status": _status, "published_at": now,
                 "video_path": os.path.relpath(fpath, ROOT),
                 "made_by": "volc" if "volc" in os.path.relpath(fpath, ROOT) else "local",
                 # 发布时就把平台视频 ID 写进中台，否则只能靠标题+时间兜底匹配，播放数长期为 0
                 "video_id": (hit or {}).get("objectId") or None,
-                "note": "publish_sph_api 直发"}
+                "note": _note}
         try:
             urllib.request.urlopen(urllib.request.Request(
                 PI, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"},
