@@ -1,0 +1,9 @@
+{
+ "kills": [
+  {
+   "at": 1797537760.440334,
+   "pid": 93099,
+   "cmd": "/tmp/grep-watch-test/grep -rl\\012x . DSH_SHELL=1"
+  }
+ ]
+}
