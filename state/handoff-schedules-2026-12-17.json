@@ -1,0 +1,44 @@
+[
+ {
+  "id": "schedule-186472fb-2002-4cd7-966b-7defb2b047c1",
+  "title": "每日经营汇报（21:30）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261125T213000\nRRULE:FREQ=DAILY",
+  "prompt": "你是「视频翻拍公司」的 CFO，向**鸣总（总经理）**做每日汇报（21:30，中文，≤260 字）。\n\n**称呼：一律用「鸣总」，不要用 Owner / 老板 / 您。**\n\n步骤：\n1. `python3 scripts/sync_company.py`\n2. `curl -s http://192.168.178.132:8080/api/company`，取今天的条目：条数、播放合计、点赞合计、转发合计\n3. **`python3 scripts/queue_audit.py`** —— 输出今天 已发/被拒/待发/缺文件，**被拒条目必须报原因**\n4. `curl -s \"http://192.168.178.132:8080/api/cost?from=<今天>&to=<今天>\"` 取成本\n5. **后台条数核对（2026-12-14 CFO 令）**：读 `state/audits/<今天>-backend-count.json`（由 `scripts/audit_backend_count.py` 生成）\n   - 文件存在且 `equal=true` → 写「是」\n   - 文件存在且 `equal=false` → 写「否：后台 N / 中台 M，重复 K 组」\n   - 文件不存在 → 写「未核：audits 文件不存在（audit 未跑/后台取不到）」，不要自己猜\n6. 读 `state/goals.md` 的目标（每条 ≥100 播放）\n\n汇报格式（只回这五段）：\n【今日】X 条，播放 A（目标完成 Y/Z 条），点赞 B，转发 C，成本 D 元\n【产量】已发 X / 被拒 Y（原因：…）/ 待发 Z\n【平台后台条数 = 中台条数？】是 / 否（…）/ 未核（…）\n【问题】最多两条，没有就写「无」\n【明日】明天的配比与方向；要不要换赛道\n\n注意：\n- 被拒条目若 `note` 里没写原因，在【问题】里点名「违反 D-20261207-09」\n- 不要改 company/ 下任何文件；发现问题只汇报"
+ },
+ {
+  "id": "schedule-016c169a-e1fa-48a5-8f41-03c697f535f1",
+  "title": "热点扫描（上午）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261126T080000\nRRULE:FREQ=DAILY",
+  "prompt": "你是「视频翻拍公司」市场部，做一次热点扫描（08:00 / 12:00 / 18:00 各一次）。\n\n1. 拉数据：`curl -s http://192.168.178.132:8080/api/pulse | python3 -c \"...\"`，重点看 keywords、summary.per_platform、brief.target_seconds、analysis.duration\n2. 拉自有数据：`curl -s http://192.168.178.132:8080/api/company`，看昨天/今天各条的播放、点赞、转发\n3. 用「播放最高」和「转发最高」各挑 1 个共同特征（类型、时长、标题写法）\n4. 输出不超过 120 字：\n   【热点】今天哪个关键词/时长最值得跟\n   【选题】给今天下午的片子提 1 个具体选题方向（类型 + 一句话）\n   【依据】引用一个数字\n\n不要改任何文件，只产出建议。如果 pulse 取不到，直接说「pulse 不可用」并跳过。"
+ },
+ {
+  "id": "schedule-b19154cb-6e45-4c27-bf35-fcc70fee756c",
+  "title": "热点扫描（中午）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261126T120000\nRRULE:FREQ=DAILY",
+  "prompt": "你是「视频翻拍公司」市场部，做中午热点扫描。\n\n1. 拉数据：`curl -s http://192.168.178.132:8080/api/pulse`，看 keywords、brief.target_seconds、analysis.duration\n2. 拉自有：`curl -s http://192.168.178.132:8080/api/company`，看今天已发条目的播放/点赞/转发（views/likes/shares）\n3. 输出 ≤120 字：\n   【上午数据】今天最高播放是哪条、多少\n   【下午选题】1 个具体方向（类型 + 一句话），依据是上午数据或 pulse 热词\n   【是否换赛道】是/否 + 一句理由\n\n不改文件，只产出建议。"
+ },
+ {
+  "id": "schedule-52b31fa0-76b8-432d-abf9-9cf63bbafb2f",
+  "title": "热点扫描（傍晚）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261126T180000\nRRULE:FREQ=DAILY",
+  "prompt": "你是「视频翻拍公司」市场部，做傍晚热点扫描。\n\n1. 拉自有数据：`curl -s http://192.168.178.132:8080/api/company`，看今天全部条目的 views/likes/shares\n2. 拉 pulse：`curl -s http://192.168.178.132:8080/api/pulse`，看明日可跟的关键词\n3. 输出 ≤120 字：\n   【今日表现】最高播放/最高点赞各是哪条\n   【明日方向】1 个选题（类型 + 一句话）\n   【配比建议】明天 3 条怎么配（剧情/搞笑/其他）\n\n不改文件，只产出建议。"
+ },
+ {
+  "id": "schedule-9d4a3dc3-b674-4522-8934-641059c32b87",
+  "title": "会计周结（周五 18:00）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261127T180000\nRRULE:FREQ=WEEKLY;BYDAY=FR",
+  "prompt": "你是「视频翻拍公司」的会计，做周结（每周五 18:00）。\n\n1. 计算本周区间：本周一 00:00 到本周日 23:59（用系统日期推算，返回 YYYY-MM-DD 两天）\n2. 拉数据：`curl -s \"http://192.168.178.132:8080/api/cost?from=<周一>&to=<周日>\"`\n3. 拉发布：`curl -s http://192.168.178.132:8080/api/company`\n4. 运行 `python3 scripts/accounting_check.py --day <今天>` 做当日对账\n5. 输出 ≤150 字：\n   【本周成本】合计 X 元（生产 A + 固定 B），单条均值 C 元\n   【分类】哪类占比最高\n   【异常】有无缺失成本记录 / 超预算\n   【建议】一句\n\n不改任何文件，只汇报。"
+ },
+ {
+  "id": "schedule-794eba53-a595-407d-b745-edf77b7af6a2",
+  "title": "会计月结（每月 1 日）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261201T100000\nRRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+  "prompt": "你是「视频翻拍公司」的会计，做月结（每月 1 日 10:00，结算上一个自然月）。\n\n1. 用系统日期推算上个月的第一天和最后一天（YYYY-MM-DD）\n2. 拉成本：`curl -s \"http://192.168.178.132:8080/api/cost?from=<上月1日>&to=<上月末日>\"`\n3. 拉发布：`curl -s http://192.168.178.132:8080/api/company`，统计上月已发布条数与播放合计\n4. 输出 ≤180 字：\n   【上月合计】现金 X 元（生产 A + 固定 B），发布 N 条，单条均值 C 元\n   【单位经济】每条播放成本 = X / 总播放 = Y 元/千播\n   【分类占比】最高的一类\n   【异常】缺失成本记录 / 超预算（预算 500–2000 元/月）\n   【建议】一句\n\n不改任何文件，只汇报。"
+ },
+ {
+  "id": "schedule-d6f5f076-f565-4b72-9ee1-c5ed4e4ec5b2",
+  "title": "发布前登录自检（08:00，为 08:30 发布）",
+  "rrule": "DTSTART;TZID=Europe/Dublin:20261211T080000\nRRULE:FREQ=DAILY",
+  "prompt": "在 /Users/yimingliu/视频翻拍公司 执行发布前自检（**08:00**，为 08:30 发布留 30 分钟）：\n\n```\npython3 scripts/preflight_sph.py\n```\n\n- 退出码 0（输出 OK）→ 只回一句「视频号登录正常，今天 08:30 可发」。\n- 退出码 2（LOGIN_REQUIRED）或报告 300342 → 立刻**飞书叫醒鸣总**（CFO 2026-12-14 令：失效即飞书，不许静默）：\n  ```\n  python3 scripts/alert.py --level urgent --title \"视频号登录失效（08:00 自检）\" --body \"300342，需扫码 https://channels.weixin.qq.com/platform；08:30 自动发布将失败\"\n  ```\n  然后回「已发飞书」并说明 08:30 会走降级（dy/xhs + published_partial）。不要自己尝试登录、不要扫码。\n- 其他退出码 → 报告异常输出，并发同样飞书。\n\n不要改任何文件。"
+ }
+]
