@@ -837,7 +837,7 @@ def main():
             _fan_txt = ("已降级发" + "+".join(_got)) if _got else "降级发布未成功"
             _miss_txt = ("；" + "+".join(_miss) + "失败") if _miss else ""
             item["status"] = "published_partial"
-            _why = ("缺视频号(ego 误判待复检；API precheck OK)" if _ego_false else "缺视频号(300342)")
+            _why = ("缺视频号(ego 重试仍败；API 复检曾 OK)" if _ego_false else "缺视频号(300342)")
             item["note"] = ((item.get("note") or "") + f"｜{_why}，{_fan_txt}{_miss_txt}，待补 sph").strip("｜")
             item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
             # 2026-12-15 补缺口：降级也要有中台行，扫后 finalize_pi 才能 PATCH（否则 FINALIZE_NO_ROW）
@@ -850,10 +850,13 @@ def main():
             try:
                 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                                 "--level", "urgent",
-                                "--subject", f"【缺视频号】{item['slug']} 已降级发布",
+                                "--subject", (f"【缺视频号·ego 重试仍败】{item['slug']} 已降级发布" if _ego_false
+                                              else f"【缺视频号】{item['slug']} 已降级发布"),
                                 "--body", (f"slot={a.slot} {item['slug']}\n"
-                                           f"视频号 300342 失效，{_fan_txt}{_miss_txt}，队列标 published_partial\n"
-                                           f"扫码后请补：python3 scripts/publish_all.py --slot {a.slot} --platforms sph")],
+                                           + ("ego 重试仍败（API 复检曾 OK；**不是登录失效**，无需鸣总操作）" if _ego_false
+                                              else "视频号 300342 失效")
+                                           + f"，{_fan_txt}{_miss_txt}，队列标 published_partial\n"
+                                           f"补 sph：python3 scripts/publish_all.py --slot {a.slot} --platforms sph")],
                                timeout=120)
             except Exception:
                 pass

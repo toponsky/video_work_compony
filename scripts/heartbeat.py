@@ -601,6 +601,17 @@ def _clear_dedup(key):
         pass
 
 
+def sph_preflight_kind(rc, out=""):
+    """2026-12-17 18:28 CFO P0：sph preflight 三态按退出码（ok/login/ego/unknown）。"""
+    if rc == 0:
+        return "ok"
+    if rc == 2 or "LOGIN_REQUIRED" in (out or ""):
+        return "login"
+    if rc == 3 or "EGO_ERR" in (out or ""):
+        return "ego"
+    return "unknown"
+
+
 def check_login(quiet):
     p = os.path.join(STATE, "platform-keepalive.log")
     if not os.path.exists(p):
@@ -625,21 +636,41 @@ def check_login(quiet):
     # → 告警前**对 sph 实时 preflight 复核**（OK 就不告警；日志旧 ≠ 现在坏）
     if real_bad:
         _still = []
+        _ego_unknown = []
         for p_ in real_bad:
             if p_ == "sph":
                 try:
                     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
                                        capture_output=True, text=True, timeout=40)
                     out = (r.stdout or "") + (r.stderr or "")
-                    if "300342" not in out and ("OK" in out or "PASS" in out or r.returncode == 0):
+                    # 2026-12-17 18:28 CFO P0：**按退出码三态**（ok/login/ego/unknown）；ego 只算"通道异常"不算失效
+                    _kind = sph_preflight_kind(r.returncode, out)
+                    if _kind == "ok":
                         say("login: sph keepalive 旧记录=AUTH_FAIL，但**实时 preflight OK** → 不告警（日志滞后）", quiet)
                         _clear_dedup("login-fail")  # 已确认 OK → 不留误报的 dedup 吞掉下次真失效
+                        continue
+                    if _kind in ("ego", "unknown"):
+                        _api_ok = False
+                        try:
+                            _pc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sph_api_precheck.py")],
+                                                 capture_output=True, text=True, timeout=60)
+                            _api_ok = "API_OK" in ((_pc.stdout or "") + (_pc.stderr or ""))
+                        except Exception:
+                            pass
+                        if _api_ok:
+                            say(f"login: sph {_kind} 通道异常，但 sph_api_precheck=API_OK → **不告警/不写扫码**（非登录失效）", quiet)
+                            _clear_dedup("login-fail")
+                            continue
+                        _ego_unknown.append(p_)
                         continue
                 except Exception:
                     pass
             _still.append(p_)
         if _still:
             alert("login-fail", f"平台登录失效：{','.join(_still)}", "需扫码；见 state/platform-keepalive.log", quiet)
+        if _ego_unknown:
+            alert("login-ego-unknown", f"平台登录通道异常（ego 不可判）：{','.join(_ego_unknown)}",
+                  "**先跑 sph_api_precheck**（API_OK=非登录失效，不叫扫码）；仍不可判见 state/platform-keepalive.log", quiet)
     else:
         # 登录正常（或仅计划内窗口）→ 清掉上次 login-fail 的 dedup（D-20261215-14 补：19:32 误报后遗留）
         _clear_dedup("login-fail")
@@ -837,7 +868,9 @@ def check_sph_skipped(quiet):
     try:
         r = _sp.run([__import__("sys").executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
                     capture_output=True, text=True, timeout=120)
-        ok = "OK" in ((r.stdout or "") + (r.stderr or "")) and "300342" not in ((r.stdout or "") + (r.stderr or ""))
+        _oc = (r.stdout or "") + (r.stderr or "")
+        # 2026-12-17 18:27：按退出码判（真 300342=exit2；ego 无判定=exit3）
+        ok = (r.returncode == 0) and "300342" not in _oc and "LOGIN_REQUIRED" not in _oc and "EGO_ERR" not in _oc
     except Exception:
         ok = False
     if ok:

@@ -40,3 +40,10 @@
   ⑥ 桩 API 失败 → 返回 False（才走降级）
   ⑦ 源码顺序断言：`EGO_FALSE_ALARM_RECOVERED`/`API_RETRY_FAIL_ALL` 均在 `SPH_SKIPPED`（降级）之前
 - owner：开发部（我）｜ETA：**12-17 18:35 已上线**（早于 12-18 08:30 要求）｜commit：f63285b + 后续
+
+## 追加：3 个调用方按新 exit 码修（2026-12-17 18:32，CFO P0）
+- `views_12h_snapshot.py`：文本判据（`"300342" in out or "ERROR" in out`）→ **`sph_state_from_rc(rc)`**：rc0 OK｜rc2 未核(sph 300342)｜rc3 未核(ego 不可用；可先 sph_api_precheck 记「ego(API_OK)」仍 SKIP)｜其他 未核；**rc!=0 一律 SKIP 不写 jsonl**
+- `heartbeat.py`：`sph_preflight_kind(rc,out)`：ok/login/ego/unknown；**ego/unknown → 先 sph_api_precheck：API_OK → 不告警（say 留痕）；API 不 OK → 告警文案「ego 异常、先 sph_api_precheck」不叫扫码**；真 login 才发「需扫码」；`check_sph_skipped` 改 `rc==0`
+- `daily_publish.py` L855：降级告警正文分因（真 300342 才写「300342 失效」；ego 重试仍败写「ego 重试仍败（API 复检曾 OK）；不是登录失效，无需鸣总操作」）
+- 桩测：`scripts/tests/test_ego_false_alarm.py` 扩到 **10 项 PASS**（⑧views_12h rc 三态 ⑨heartbeat kind 三态 ⑩旧文本判据已清）
+- owner：开发部（我）｜ETA：**18:32 已上线（< 19:00 硬线）**

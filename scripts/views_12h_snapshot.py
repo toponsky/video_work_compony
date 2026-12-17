@@ -51,6 +51,18 @@ def first_publish():
     return out
 
 
+def sph_state_from_rc(rc, out=""):
+    """2026-12-17 18:28 CFO P0：**按退出码判 sph 三态**（文本判据已过时：真登录失效=exit2 "LOGIN_REQUIRED"，ego=exit3 "EGO_ERR"）。
+    返回 (ok, note)。**凡 rc!=0 一律不算 OK**（快照 SKIP，不写 jsonl）。"""
+    if rc == 0:
+        return True, ""
+    if rc == 2:
+        return False, "sph 300342"
+    if rc == 3:
+        return False, "ego 不可用"
+    return False, "preflight 失败"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
@@ -67,9 +79,17 @@ def main():
         _r = _sp.run([os.sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
                      capture_output=True, text=True, timeout=120)
         _o = (_r.stdout or "") + (_r.stderr or "")
-        if "300342" in _o or "ERROR" in _o:
-            _sph_ok = False
-            _sph_note = "sph 300342"
+        # 2026-12-17 18:27 发布班：**按退出码判**（真 300342 → exit2 LOGIN_REQUIRED；ego 无判定 → exit3 EGO_ERR；两者都不含 "300342"/"ERROR" 文本）
+        _sph_ok, _sph_note = sph_state_from_rc(_r.returncode, _o)
+        if not _sph_ok and _r.returncode == 3:
+            # ego 不可用 → 再看 API：API_OK 仅记「ego；API_OK」，**仍不写快照**（数据不可信）
+            try:
+                _pc = _sp.run([os.sys.executable, os.path.join(ROOT, "scripts", "sph_api_precheck.py")],
+                              capture_output=True, text=True, timeout=120)
+                if "API_OK" in ((_pc.stdout or "") + (_pc.stderr or "")):
+                    _sph_note = "ego 不可用（API_OK）"
+            except Exception:
+                pass
     except Exception as e:
         _sph_ok = True
         _sph_note = f"preflight 失败（{str(e)[:40]}）"

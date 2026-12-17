@@ -71,9 +71,35 @@ def main():
     i_rec = src.find("EGO_FALSE_ALARM_RECOVERED"); i_deg = src.find("SPH_SKIPPED")
     i_fail = src.find("API_RETRY_FAIL_ALL")
     if not (0 < i_rec < i_deg and 0 < i_fail < i_deg): fails.append("⑦ retry/recover not before degrade in source")
+    # ⑧ views_12h 三态（按 rc）
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("vs", os.path.join(ROOT, "scripts", "views_12h_snapshot.py"))
+    vs = _iu.module_from_spec(_sp); _sp.loader.exec_module(vs)
+    if vs.sph_state_from_rc(0)[0] is not True: fails.append("⑧ rc0 should be OK")
+    if vs.sph_state_from_rc(2) != (False, "sph 300342"): fails.append("⑧ rc2 should be 未核 sph 300342")
+    if vs.sph_state_from_rc(3) != (False, "ego 不可用"): fails.append("⑧ rc3 should be 未核 ego")
+    if vs.sph_state_from_rc(1)[0] is not False: fails.append("⑧ rc1 should be 未核")
+    # ⑨ heartbeat 三态 kind
+    _sh = _iu.spec_from_file_location("hb", os.path.join(ROOT, "scripts", "heartbeat.py"))
+    hb = _iu.module_from_spec(_sh); _sh.loader.exec_module(hb)
+    if hb.sph_preflight_kind(0) != "ok": fails.append("⑨ rc0 should be ok")
+    if hb.sph_preflight_kind(2) != "login": fails.append("⑨ rc2 should be login")
+    if hb.sph_preflight_kind(3) != "ego": fails.append("⑨ rc3 should be ego")
+    if hb.sph_preflight_kind(1) != "unknown": fails.append("⑨ rc1 should be unknown")
+    if hb.sph_preflight_kind(99, "LOGIN_REQUIRED") != "login": fails.append("⑨ LOGIN_REQUIRED text should be login")
+    if hb.sph_preflight_kind(99, "EGO_ERR") != "ego": fails.append("⑨ EGO_ERR text should be ego")
+    # ⑩ 旧文本判据已清除 + 新判据在用
+    vsrc = open(os.path.join(ROOT, "scripts", "views_12h_snapshot.py"), encoding="utf-8").read()
+    hsrc = open(os.path.join(ROOT, "scripts", "heartbeat.py"), encoding="utf-8").read()
+    if '"300342" in _o or "ERROR" in _o' in vsrc: fails.append("⑩ old text predicate still in views_12h")
+    if "sph_state_from_rc" not in vsrc: fails.append("⑩ views_12h not using rc helper")
+    if "sph_preflight_kind" not in hsrc: fails.append("⑩ heartbeat not using kind helper")
+    if "login-ego-unknown" not in hsrc: fails.append("⑩ heartbeat lacks ego-unknown alert text")
+    dsrc = open(os.path.join(ROOT, "scripts", "daily_publish.py"), encoding="utf-8").read()
+    if "ego 重试仍败（API 复检曾 OK" not in dsrc: fails.append("⑩ daily_publish L855 lacks ego-specific text")
     if fails:
         print("FAIL"); [print(" -", f) for f in fails]; return 1
-    print("PASS ①ego→exit3/EGO_ERR/no-300342 ②300342→exit2/扫码 ③ego告警无扫码 ④真失效含请扫码 ⑤API重试桩 ok→True ⑥fail→False ⑦recover在降级前")
+    print("PASS ①ego→exit3/EGO_ERR/no-300342 ②300342→exit2/扫码 ③ego告警无扫码 ④真失效含请扫码 ⑤API重试桩 ok→True ⑥fail→False ⑦recover在降级前 ⑧views_12h rc三态 ⑨heartbeat kind三态 ⑩旧文本判据已清")
     return 0
 
 
