@@ -144,3 +144,10 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 3 Blocker：无（缺口播样本，非阻塞）。
 4 需要别人：新闻组给 1 条口播 wav + 逐句文本（可选，非阻塞）。
 5 经验：新规要写进组卡时同时写成「以后我不这样做」的禁令句——我两次失手都是步骤在文本里、执行时没人核（签后跑 strict_qc 重写 qc 那次）。
+
+## 2026-12-17 14:40 · RPPI 口播逐句可懂度表（终版）
+
+- 表：`content/output/20261217-news-rppi/vo-handoff/vo-intelligibility.md`（JSON 同名）
+- 结果：8 句 **7 句 sim=1.0**、**1 句 0.818**（vo-04「涨」被听成「掌」，数字全对）；所有数字转写正确
+- 过程：06:17 medium 逐句跑 → 8 句全 timeout（06:41 首版无效）→ 14:28 small 重跑 + vo-03 单独复跑成功 → 14:35 终版
+- 教训：**逐句单跑 whisper 每次都要重新加载模型，8 句 × 180s 超时**；正确做法是整条串联音频按小块跑（`mv_lyric_qc_chunked.py` 的做法），不是一句一个进程
