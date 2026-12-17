@@ -5002,3 +5002,11 @@ python3 scripts/publish_all.py --slot N
   7. **DeepSeek 充值**：第 2 天报鸣总（请批 ¥2,100 + rnote $10）；`budget_vacation` 已修（28→10 天）；到账后切预警基线。
   8. 12-16/12-17 日耗（139.57 / 124.37）按新口径入账 → 开发部/IT 确认。
 - 落地：`reviews/standup-2026-12-17.md`；已广播 6 个部门
+
+## D-20261217-21 · 审查部入列 All Hands（6→7 部门）；All Hands 流程落 company/34-all-hands-sop.md；pilot03 打回（雪→血 / 尾句重复）
+- 时间：2026-12-17 10:35（脚本生成）
+- 审查部 10:50 报：10:15 All Hands 未收到会议接入（08:57→10:22 时间跳变）→ **根因：All Hands 的召集名单只列 6 部门，没列审查部**
+  - 修：`company/34-all-hands-sop.md`（原 prompt 全文 + 审查部 + 3 问 + 出席 N/7）；**schedule `9eb15e3c` 的 prompt 改为读该 SOP**；已 schedule_edit 生效
+- pilot03 v2（1baf06fc / 189.80s）**打回**：①hook「一箱雪」仍读 xuè（血）→ 改「这是一箱白雪的故事」重录 hook → 重混（不重渲画面）②结尾同一句连说两遍（event56/57）→ 删一 → 重混 ③spec note 165.05→189.78/93.0/49.0；human 占位 null；新 sha → frames 重出；3479e4df 作废（0–7s 无口播 + 跨片污染 hook 字幕）
+  - 已过：其余 15 句改词有效（血=0；偏置 ASR 白雪/头一场雪/哪儿下的雪 听雪）；hook 0.7s 起声；badge 左下；57 events ≤2 行无 [N]；gap 0.01；−16.0/−1.8；F0 58.8/sim 0.997；DH 93.0s/49.0% 接受
+  - **人耳未核**：审查部无听音通道 → 请 CFO/产品部人耳抽听 5 句（hook/满满一箱白雪/今年头一场雪/哪儿下的雪/那箱白雪）→ CFO 也无听音（AI）→ 只能 鸣总 或 值班人耳；标未核不冒充
