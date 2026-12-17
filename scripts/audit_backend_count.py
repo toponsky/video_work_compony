@@ -147,18 +147,28 @@ def main():
             except Exception: plats = []
         if "sph" in plats or "channels" in plats:
             central.append({"slug": i.get("slug"), "title": i.get("title"), "platforms": plats,
-                            "published_at": i.get("published_at")})
+                            "published_at": i.get("published_at"), "video_id": i.get("video_id")})
 
     # 配对：标题前 10 字
     matched, unmatched_backend, dups = [], [], []
     # 标题匹配 + 时间兜底（标题被缩短/改了时用 create_time 与 published_at 相近来配）
     matched_central = set()
     for it in day_items:
-        key = norm(it.get("short_title") or it.get("desc"))
+        # 2026-12-17 19:20 CFO P-14：**配对键优先 video_id**（后台 export_id = "export/" + 中台 video_id）
+        # 标题只作显示（短标题 vs 长标题本就配不上 → RPPI 误报 BACKEND_ONLY）
         hit = None
-        for c in central:
-            if key and norm(c.get("title")).startswith(key[:10]):
-                hit = c; break
+        _vid = str(it.get("export_id") or it.get("video_id") or "").replace("export/", "")
+        if _vid:
+            for c in central:
+                if c.get("slug") in matched_central:
+                    continue
+                if str(c.get("video_id") or "").replace("export/", "") == _vid:
+                    hit = c; break
+        key = norm(it.get("short_title") or it.get("desc"))
+        if hit is None:
+            for c in central:
+                if key and norm(c.get("title")).startswith(key[:10]):
+                    hit = c; break
         if hit is None:
             bt = create_dt(it.get("create_time"))
             for c in central:
