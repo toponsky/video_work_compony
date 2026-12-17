@@ -23,3 +23,14 @@
 - Shorts tab（ego 手读 19:50）：**pilot02 Shorts `LMjHyrhUyTQ` 140 视**（Public 15:21 → ~4.5h）；pilot03 Shorts `b4p-Q0ACoxE` **1**；pilot01 导流 `dOicWsnjxJk` **1**；pilot01 主 `itfn2YAx_so`（2:53 Shorts 版式）**3**（Public 11:58 → ~7.9h）。
 - 时点：pilot01 主（11:58→）12h 判点 23:58 还差 ~4h；pilot02/pilot03 主 12h 在 12-18 02:11/02:03。
 - 注：`yt_metrics.py` 只读 Channel content **Videos tab**；Shorts 行需在 **Shorts tab** 另读（pilot01 主片属 Shorts tab → 23:58 需手读 Shorts tab）。
+
+### 早读段补充 · pilot02 Shorts 归因（2026-12-17 20:00；CFO D-20261217-44：Shorts 不纳入主判据、另记；参考线 Shorts 12h≥100=有信号；现 1 热 3 冷不据此判「Shorts 有量」）
+- 观察（19:50 早读）：pilot02 Shorts `LMjHyrhUyTQ` **140**（30.04s，Public 15:21 → ~4.5h）；pilot03 Shorts `b4p-Q0ACoxE` **1**（28.26s，15:40）；pilot01 导流 `dOicWsnjxJk` **1**（24.0s，12:05）；pilot01 主 `itfn2YAx_so` **3**（2:53，11:58）。
+- **pilot02 Shorts 与另三条的差异（归因假设，n=1 不结论）**：
+  1. **闭环完整**：Hook（0–6.4s「做一条 15 秒视频，AI 要多久？/3 镜，15 到 16 分钟」）→ 产线出处（dh01）→ 完整 5 工具表（ch01 14.25s，收在「后面三组数字都从这条线出来」）→ **CTA**（4.2s「评论区说说：你最想先拆哪个工具的成本？下期见。」）；另三条无 CTA、pilot01 导流还断半句/无钩子。
+  2. **CTA/互动指令**：唯一带明确评论区提问 + 下期钩子的一条。
+  3. **主题/需求**：工具实测（「15 秒视频 AI 要多久」= 问句+数字，AI 工具/教程向）vs 榜单/故事；Shorts 搜索/推荐或更吃「问题+工具清单」。
+  4. **标题/封面一致**：标题「…5 个工具 + 3 组真实数字」与首帧标题卡同构（问题+数字）；pilot03 标题无问句；pilot01 主 2:53 长 Shorts 可能不在 Shorts 主池。
+  5. **时长不是差因**：pilot03 28.26s ≈ pilot02 30.04s，却 1 视 → 更像「结构/CTA/主题」差异而非长度。
+  6. **随机性/样本**：n=1、~4.5h 读数；不据此判「Shorts 有量」、不新增放量；等 12h/48h（pilot02 Shorts 12h≈03:21、48h 12-19 15:21）再定续测。
+- **收口口径（照 CFO D-20261217-44）**：主判据不变（pilot02/03 主片 12h≥30 且 48h AVD≥60s；pilot01 主版式 Shorts 另记）；主片 12h <30 → 本轮长视频试点按 D-25/D-11 收口（停、不追投），结论+归因写周报/复盘报鸣总；若 pilot02 Shorts 12h≥100 且 48h 不崩 → 作「Shorts 方向」单独报鸣总。

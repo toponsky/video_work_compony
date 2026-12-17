@@ -50,3 +50,9 @@
 - 保存后 Content 列表 Notices 列：六条均显示 **No notices（reaching viewers and earning according to your settings）**；pilot03 两片原先的自动「AI label」提示在确认 Yes 后不再以 notice 形式出现。
 - 观众端是否显示 AI label：本轮未能从公开页核到（页面 body 未含 label 文案）→ **未核**；待 IT OAuth 恢复后 API 或人工无痕窗口复核。
 - 今后上传即设 AI use=Yes（主片+Shorts 一致）→ 已写 `UPLOAD-SOP.md`。
+
+## 早读（2026-12-17 19:46–19:50；非判点，12h 到点为准）
+- Videos tab（yt_metrics）：pilot02 主 1 视、pilot03 主 1 视。
+- Shorts tab（ego 手读）：**pilot02 Shorts 140 视**（Public 15:21→~4.5h）；pilot03 Shorts 1；pilot01 导流 1；pilot01 主（2:53 Shorts 版式）3（~7.9h）。
+- 结论（早读）：主片冷；唯一有量=pilot02 Shorts。按「主片为准」判据，主片 12h≥30 预计全不过 → 已报 CFO 请裁是否把 Shorts 纳入判定/形态结论。
+- 工具：`yt_metrics.py` 只读 Videos tab，Shorts 需 Shorts tab 手读；三条 schedule（23:58/02:03/02:11）prompt 已更新为「yt_metrics + Shorts tab 手读」。

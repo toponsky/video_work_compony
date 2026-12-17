@@ -5212,3 +5212,19 @@ python3 scripts/publish_all.py --slot N
 - 事实：19:00 两条 `grep -rl 20261216-c24-quilt-3shot .`（~4min）+ `grep -rl 三平台未齐 .`（~1min）在仓库根硬扫 `content/output` 的 mp4，吃满两核；`dsh node` 356% 为并发瞬态（主服务：几十会话+定时），19:21 回落 11%，**非失控进程、不杀**；19:19 后 grep 已无、load 回落 ~1.7。ego 11 helper = **1 个浏览器进程树**（非 13 个浏览器）；18:16 sweep CLOSED 1（`sph-stats-company`），`sph-yt-oauth-hold` KEEP 待鸣总（窗口至 ~21:14）。
 - 核查：`state/audit/2026-12-17-grep-cpu.md`（session-9d95e6d2）；发起方未定位（无转录记录，有 PID/ppid 可点名）。
 - 裁定：① **AGENTS.md §8 新规生效**：搜文件限定目录 + `--include='*.md'`/`--include='*.json'`（或 `-I`），优先 `rg --glob`；`find` 同样排除 `content/output`；**禁止仓库根 `grep -rl ... .`**；失控（>90s、CPU 高）→ `ps -Ao pid,ppid,pcpu,etime,command` 定位 → kill → 记 `state/audit/`；不杀 dsh node/ego/ffmpeg。② **CFO 广播全公司**（含 5 组）。③ **IT 做 grep/find 看门狗**：30s 级；仅杀硬扫特征（`grep -r*` 在仓库根或 `content/` 且无 `--include`/`-I`、etime>90s、pcpu>60%）→ kill + 记 `state/audit/grep-watchdog.log`；不碰 dsh node/ego/ffmpeg/rg；**先 log-only 10min 再开 kill**；owner+ETA（目标 12-18 18:00 前）。④ 12-16 第 1 次 + 12-17 第 2 次记工具纪律事故账。
+
+## D-20261217-43 · 纯日子签（12-21 s5）；适老化准提前送审；12-21 草稿 empty[1,2,3,4]（新闻待定）
+- 时间：2026-12-17 19:58（CFO）
+- ① 12-21《纯日子》`ebc185d3d26a` / 14.62s 审查部 19:43:16 签（qc_sha12 9540353a8171）→ **12-21 s5 ready**；12-21 草稿：s5 纯日子 ready、s1 新闻待定（12-20 17:00 定题）、s2–s4 空 → 12-20 22:30 建队定盘；lf02 备。SLA：送审 18:36→签 19:43 = 67min（>40min；审查部待机所致）→ 记**流程注记、非质量**。
+- ② **12-22《适老化》准提前送审**（clips 18:31/18:35/18:40 已完；ass 19:47 落 5 行 → 装配→复测→送审）：字段一次写完（human=null、qca 绑定、附 1 行依据、前 3 秒标题字 ≤8、无屏幕数字、不说教、badge 左下、默认不烧字幕、ASR medium）；审查部 20:30 周报/21:30 五段优先，空档签或 12-18 早签均可；签后值班回填 12-22 s4；若今晚未成 → 保持 12-21 10–12 卡窗作余量/返工。
+- ③ 12-17 终态 4/4 ALL_OK 不变；工具纪律广播/IT 看门狗见 D-42。
+- **更正（20:30，审查部指出）**：D-43 里「默认不烧字幕」写错——**生活真相线（含适老化）烧字幕**（单行、不压 badge/标题字；适老化 `_subs.ass` 5 条单行/ass_lint 0 FAIL；已入 `roles/qc.md` #23）；「不烧字幕/贴字」只适用**搞笑线（c25/c26/B3/c27 2镜/c28）与跳舞线**；长口播/YouTube 也烧。生活真相组按烧字幕执行（电热毯 6 / 纯日子 6 / 适老化 5）。
+
+## D-20261217-44 · YouTube 试点早读：主片冷（1–3 视）、pilot02 Shorts 140@4.5h；不把 Shorts 纳入主判据；长视频按原判据到点收口
+- 时间：2026-12-17 20:40（CFO）
+- 早读（19:46–19:50，非判点）：Videos：pilot02 主 `7xl1dWO3ypE` 1、pilot03 主 `uIZ6HmV9Lkw` 1、pilot01 主 `itfn2YAx_so`（2:53 Shorts 版式）3；Shorts：**pilot02 `LMjHyrhUyTQ` 140**（Public 15:21→~4.5h）、pilot03 `b4p-Q0ACoxE` 1、pilot01 导流 `dOicWsnjxJk` 1。
+- 裁定：
+  1. **主判据不变**：pilot02/03 主片（长视频）按 12h≥30 且 48h AVD≥60s 到点实测判；pilot01 主片为 Shorts 版式另记；**不预告、不提前砍**，12h/48h 到点以实测为准；AVD 未核不猜。
+  2. **Shorts 不纳入主判据、另记**，新增参考线：**Shorts 12h ≥100 视 = 有信号**（仅参考）。现有 Shorts 实测：pilot02 140@4.5h（待 03:21 12h 复核）、pilot01 24s 1、pilot03 1、pilot01 主 3 → **1 热 3 冷，不据此判「Shorts 有量」**；pilot02 先归因（30s 完整体 + CTA + 主题/封面），等 12h/48h 再定是否续测；**不新增放量**。
+  3. **收口口径**：若主片 12h 均 <30 → 本轮 YouTube「长视频」试点按 D-25/D-11 收口（停、不追投），结论+归因写周报/复盘报鸣总；若 pilot02 Shorts 12h≥100 且 48h 不崩 → 作为「Shorts 方向」单独报鸣总，不自行续量。
+  4. 工具：`yt_metrics.py` 只读 Videos tab → 23:58/02:03/02:11 三条 schedule prompt 已改「yt_metrics + ego 手读 Shorts tab」；23:58 起回填 log 报我+抄值班；AI label 不改变判据、归因注明披露状态。
