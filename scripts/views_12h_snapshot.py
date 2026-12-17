@@ -91,8 +91,9 @@ def main():
             except Exception:
                 pass
     except Exception as e:
-        _sph_ok = True
-        _sph_note = f"preflight 失败（{str(e)[:40]}）"
+        # 2026-12-17 18:45 CFO：**fail-open 改 fail-closed**（preflight 超时/异常绝不能被当 OK 写旧数快照）
+        _sph_ok = False
+        _sph_note = f"preflight 异常（未核）{str(e)[:40]}"
     if not _sph_ok:
         now0 = datetime.datetime.now()
         _log = os.path.join(ROOT, "state", "views-12h.log")

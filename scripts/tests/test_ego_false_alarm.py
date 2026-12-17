@@ -97,9 +97,47 @@ def main():
     if "login-ego-unknown" not in hsrc: fails.append("⑩ heartbeat lacks ego-unknown alert text")
     dsrc = open(os.path.join(ROOT, "scripts", "daily_publish.py"), encoding="utf-8").read()
     if "ego 重试仍败（API 复检曾 OK" not in dsrc: fails.append("⑩ daily_publish L855 lacks ego-specific text")
+    # ⑪ views_12h preflight 抛异常 → 不写 jsonl（fail-closed）
+    import tempfile as _tf, shutil as _sh
+    _tmp = _tf.mkdtemp(prefix="vsroot_"); os.makedirs(os.path.join(_tmp, "state"), exist_ok=True)
+    _old_root = vs.ROOT
+    _real_run = subprocess.run
+    vs.ROOT = _tmp
+    class _Boom:
+        returncode = 1
+    def _boom(*a, **k): raise RuntimeError("preflight timeout")
+    # 模块内 subprocess 是 top-level import；打桩 run
+    subprocess.run = _boom
+    _argv = sys.argv[:]; sys.argv = ["views_12h_snapshot.py"]
+    try:
+        vs.main()
+    except SystemExit:
+        pass
+    finally:
+        subprocess.run = _real_run; sys.argv = _argv; vs.ROOT = _old_root
+    if os.path.exists(os.path.join(_tmp, "state", "views-12h.jsonl")): fails.append("⑪ exception path wrote jsonl (fail-open)")
+    _lg = os.path.join(_tmp, "state", "views-12h.log")
+    if not (os.path.exists(_lg) and "UNVERIFIED" in open(_lg, encoding="utf-8").read()): fails.append("⑪ no UNVERIFIED log on exception")
+    _sh.rmtree(_tmp, ignore_errors=True)
+    # ⑫ heartbeat preflight 抛异常 → 不发登录失效/扫码告警，落 ego-unknown
+    _tmp2 = _tf.mkdtemp(prefix="hbroot_"); os.makedirs(os.path.join(_tmp2, "state"), exist_ok=True)
+    open(os.path.join(_tmp2, "state", "platform-keepalive.log"), "w", encoding="utf-8").write(
+        "2026-12-17T18:00:00+00:00 sph AUTH_FAIL exp" + chr(10) + "2026-12-17T18:00:00+00:00 douyin OK" + chr(10))
+    _old_state = hb.STATE; hb.STATE = os.path.join(_tmp2, "state")
+    alerts = []
+    _old_alert = hb.alert; _old_say = hb.say
+    hb.alert = lambda k, t, b, q: alerts.append((k, t, b)); hb.say = lambda *a, **k: None
+    subprocess.run = _boom
+    try:
+        hb.check_login(True)
+    finally:
+        subprocess.run = _real_run; hb.alert = _old_alert; hb.say = _old_say; hb.STATE = _old_state
+    _sh.rmtree(_tmp2, ignore_errors=True)
+    if any("登录失效" in t or "需扫码" in b for k, t, b in alerts): fails.append("⑫ preflight exception caused login/scan alert")
+    if not any(k == "login-ego-unknown" for k, t, b in alerts): fails.append("⑫ no login-ego-unknown alert")
     if fails:
         print("FAIL"); [print(" -", f) for f in fails]; return 1
-    print("PASS ①ego→exit3/EGO_ERR/no-300342 ②300342→exit2/扫码 ③ego告警无扫码 ④真失效含请扫码 ⑤API重试桩 ok→True ⑥fail→False ⑦recover在降级前 ⑧views_12h rc三态 ⑨heartbeat kind三态 ⑩旧文本判据已清")
+    print("PASS ①-⑩ + ⑪views_12h异常→SKIP不写jsonl ⑫heartbeat异常→不叫扫码/落ego-unknown")
     return 0
 
 

@@ -663,8 +663,22 @@ def check_login(quiet):
                             continue
                         _ego_unknown.append(p_)
                         continue
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    # 2026-12-17 18:45 CFO：**preflight 异常不落 _still**（会发「需扫码」误报）→ 走 ego/unknown 通道
+                    _api_ok = False
+                    try:
+                        _pc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sph_api_precheck.py")],
+                                             capture_output=True, text=True, timeout=60)
+                        _api_ok = "API_OK" in ((_pc.stdout or "") + (_pc.stderr or ""))
+                    except Exception:
+                        pass
+                    if _api_ok:
+                        say("login: sph preflight 异常但 sph_api_precheck=API_OK → 不告警/不写扫码（非登录失效）", quiet)
+                        _clear_dedup("login-fail")
+                        continue
+                    say(f"login: sph preflight 异常（{str(_exc)[:60]}）→ 归 ego/未知，不叫扫码", quiet)
+                    _ego_unknown.append(p_)
+                    continue
             _still.append(p_)
         if _still:
             alert("login-fail", f"平台登录失效：{','.join(_still)}", "需扫码；见 state/platform-keepalive.log", quiet)

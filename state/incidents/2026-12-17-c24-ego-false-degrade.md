@@ -47,3 +47,8 @@
 - `daily_publish.py` L855：降级告警正文分因（真 300342 才写「300342 失效」；ego 重试仍败写「ego 重试仍败（API 复检曾 OK）；不是登录失效，无需鸣总操作」）
 - 桩测：`scripts/tests/test_ego_false_alarm.py` 扩到 **10 项 PASS**（⑧views_12h rc 三态 ⑨heartbeat kind 三态 ⑩旧文本判据已清）
 - owner：开发部（我）｜ETA：**18:32 已上线（< 19:00 硬线）**
+
+## 追加：2 个 fail-open 边角补掉（2026-12-17 18:50，CFO P0）
+- `views_12h_snapshot.py` `except → _sph_ok=True` 改为 **False + note「preflight 异常（未核）」**（fail-closed；异常绝不写 jsonl）
+- `heartbeat.py` preflight `except: pass` → **不落 `_still`**：先 `sph_api_precheck`，API_OK→不告警；否则归 `_ego_unknown`（告警「登录通道异常」不叫扫码）
+- 桩测 10 → **12 项 PASS**（⑪ preflight 抛异常 → SKIP 不写 jsonl；⑫ preflight 抛异常 → 无「登录失效/扫码」告警、落 `login-ego-unknown`）
