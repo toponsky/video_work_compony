@@ -58,6 +58,31 @@ def main():
     ap.add_argument("--max-hours", type=float, default=14.0, dest="max_hours",
                     help="只抓 11.5–14h 窗口内的（真 12h 快照；更老的已不可回溯，记未核）")
     a = ap.parse_args()
+    # 2026-12-17 00:28 值班：**sph 300342 期间不要拿 /api/company 的旧数当 12h 值**（会记成 0/旧值）
+    # → 先 preflight；sph 失效 → 记「未核（sph 300342）」并跳过（不写 jsonl，避免假数据触发 <100 判）
+    _sph_ok = True
+    _sph_note = ""
+    try:
+        import subprocess as _sp
+        _r = _sp.run([os.sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                     capture_output=True, text=True, timeout=120)
+        _o = (_r.stdout or "") + (_r.stderr or "")
+        if "300342" in _o or "ERROR" in _o:
+            _sph_ok = False
+            _sph_note = "sph 300342"
+    except Exception as e:
+        _sph_ok = True
+        _sph_note = f"preflight 失败（{str(e)[:40]}）"
+    if not _sph_ok:
+        now0 = datetime.datetime.now()
+        _log = os.path.join(ROOT, "state", "views-12h.log")
+        try:
+            with open(_log, "a", encoding="utf-8") as f:
+                f.write(f"{now0.isoformat(timespec='seconds')}\tsnapped=0\twindow={a.min_hours}-{a.max_hours}h\t slugs=UNVERIFIED_SPH_DOWN({_sph_note})\n")
+        except Exception:
+            pass
+        print(f"SKIP_SPH_DOWN（{_sph_note}）→ 本轮记「未核」，不写 views-12h.jsonl（不用旧数冒充 12h）")
+        return 0
     fp = first_publish()
     try:
         comp = json.load(urllib.request.urlopen(API, timeout=20)).get("items") or []
