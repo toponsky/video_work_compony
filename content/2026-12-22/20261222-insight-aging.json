@@ -44,11 +44,14 @@
    },
    "native": true,
    "line": "这门槛得改平坡，再装个扶手。问完报价，贵得吓人，先别动！",
-   "dur": 7.08,
+   "dur": 7.292,
    "action": "One continuous action: she bends slightly, holding the yellow tape measure extended across the raised bathroom threshold and speaking; then she lifts her head, glances at the smartphone in her other hand (blank glowing screen, no readable numbers), frowns, and waves her free hand in a 'stop, don't do it' gesture while saying the last phrase; same spot, same framing, no cut.",
    "camera": "locked-off medium close-up, eye level, fixed lens, no zoom, no pan, no reframing, no push beyond 3 percent",
    "h3_prompt": "Single continuous take, locked camera, no cuts, no jump cuts, no scene change, no camera change, no reframing. Vertical 9:16, photorealistic, daylight interior. First frame: a woman in her 30s, plain face, hair in a low bun, wearing a grey t-shirt and beige apron over casual home pants, stands just outside a parents' bathroom doorway. The hallway corner is lit by strong side window light from frame left, casting soft shadows on a pale wall and warm wood floor. A frosted bathroom glass door is slightly visible behind her, with an anti-slip mat on the floor in front of the threshold. She holds a metal tape measure, the yellow blade extended across the raised bathroom threshold, the hook caught on the far edge. Her gaze is down at the measurement, lips slightly parted as if reading. At 00:00.3 (S1): <d>[Chinese] 这门槛得改平坡，再装个扶手。</d> She keeps the tape measure in place with one hand, lifts her other hand to point at the threshold as she speaks, then shifts her weight. At around 3.2 seconds she glances at a smartphone or folded paper quote she pulled from her apron pocket (the screen/paper shows no readable digits, just blurred dark shapes). Her brows furrow, eyes slightly widen then narrow; she frowns and shakes her head, releasing the tape measure's retract slowly. At 00:03.6 (S1): <d>[Chinese] 问完报价，贵得吓人，先别动！</d> Her free hand rises in a small dismissive wave, palm out, near her shoulder. She lowers the phone/paper to her side, looks back at the threshold with a resigned shake of the head, then holds her final pose. Soundscape: faint room tone, very soft echo of bathroom tile, maybe a distant refrigerator hum; no music; her voice clear and slightly dry. Camera: fixed medium close-up, eye level, 9:16 vertical, locked; no movement; natural window light constant; no text, no logos, no visible numbers. No on-screen text, no subtitles, no captions, no readable numbers, no brand logo, no second person.",
-   "seed": 86121000
+   "seed": 86121000,
+   "frames": 175,
+   "start": 0.0,
+   "end": 7.292
   },
   {
    "compose": {
@@ -60,11 +63,15 @@
    },
    "native": true,
    "line": "是没说清改哪：夜灯、防滑垫、扶手、坐凳、门槛条，二十块。",
-   "dur": 7.08,
+   "dur": 7.292,
    "action": "One continuous action: she stays crouched on the wooden floor in front of the five items, gestures along the row one by one (night light, anti-slip mat, grab bar, stool, threshold ramp) while speaking, and looks up at the camera at the end when saying the price; same spot, same framing, no cut.",
    "camera": "locked-off slightly high-angle medium-wide shot, same light as shot 1, fixed lens, no zoom, no pan, no reframing, no push beyond 3 percent",
    "h3_prompt": "Single continuous take, locked camera, no cuts, no jump cuts, no scene change, no camera change, no reframing. Vertical 9:16, photorealistic, same woman, same grey t-shirt and beige apron, same hair bun, same bathroom doorway and corridor. Daylight from the same side window, same light. She is now crouched or kneeling on the wood floor just outside the bathroom threshold, facing the camera slightly left. In front of her on the anti-slip mat she has arranged five inexpensive safety items in a row: a plug-in night light, a non-slip floor mat, a white grab bar with suction ends, a small shower stool, and a flexible threshold ramp strip. Her hands hover over the items as she begins to speak. At 00:00.3 (S1): <d>[Chinese] 是没说清改哪：夜灯、防滑垫、扶手</d> She gestures with open palm toward the row of items, then lowers her finger. She points to each item in sequence with her index finger as she names it: night light, anti-slip mat, grab bar. Her gaze moves from the items to the camera at the end. At 00:04.4 (S1): <d>[Chinese] 坐凳、门槛条，二十块。</d> She points to the shower stool and threshold ramp strip, then sits back on her heels, one hand resting on her knee, the other making a small circle toward the items. She says the final phrase with a slight shrug and a half-smile, looking directly into the lens, then holds still. The items remain clearly visible, arranged from left to right; no price tags, no logos, no readable text or digits. Soundscape: same room tone, maybe a soft creak of floor as she shifts; no music; her voice calm and matter-of-fact. Camera: fixed medium wide shot from slightly above, showing her crouched and all five items; no movement, no reframing; natural window light constant; no text overlays, no logos. No on-screen text, no subtitles, no captions, no readable numbers, no brand logo, no second person.",
-   "seed": 86121010
+   "seed": 86121010,
+   "frames": 175,
+   "start": 7.292,
+   "end": 14.584
   }
- ]
+ ],
+ "duration_target": 14.584
 }
