@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-17T11:36:22",
+ "scanned_at": "2026-12-17T12:06:24",
  "approved_total": 75,
  "buffer_items": 15,
  "backup_items": 1,
@@ -126,9 +126,9 @@
   },
   {
    "slug": "yt-pilot-01-top5",
-   "duration": 182.5,
-   "signed_by": "（作废）产品部 2026-12-16T16:01:42 旧签",
-   "signed_at": null,
+   "duration": 172.7,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-17T11:48:09",
    "published": false,
    "final": [
     "final.mp4"

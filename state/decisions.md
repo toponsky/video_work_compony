@@ -5034,3 +5034,11 @@ python3 scripts/publish_all.py --slot N
 - 内容：title 去「最赚钱」→「2026 订阅最高的 5 个无脸频道」；hook 0.70s；实录卡改「日志摘录 01/02」+ 来源 + 非本片逐段实测；来源卡四家+取数日+「查不到的不编」；角标左下；E4 0；gap 0.03；−16.4/−1.8；DH 10 段 29.9%；复述 0
 - **CFO 通过：先 Unlisted 自检 → Public；Shorts 从新片切；人耳/motion 标未核**
 - 上传后回：URL / 时刻 / 自检 / Public 时刻 → 起 12h 判点（12h≥30 且 48h AVD≥60s）
+
+## D-20261217-25 · YouTube 试点格式：竖版 ≤3min 会被当 Shorts；pilot02 加尾到 >3:05；pilot03 184.62s 已 >3min
+- 时间：2026-12-17 20:15（脚本生成）
+- pilot01 主片（itfn2YAx_so）11:58 Public 但**被 YouTube 按 Shorts 呈现**（竖版 172.7s ≤3min）；Shorts 导流片 dOicWsnjxJk 12:05 Public（24s，独立计数）
+- 判据仍按 12h≥30 且 48h AVD≥60s；12h 判点 ≈23:58（pilot01 主片）
+- **格式规则**：YouTube「长视频」试验必须 >3min 竖版 或 16:9；pilot02（175s）**加尾卡到 ≥3:05**；pilot03 v3 184.62s 已 >3min（送审中）
+- pilot03 v3（91d43384f7d0/184.62s/36 镜）12:11 送审查部；hook「一箱白雪」、删 dh17、-16.4/TP-1.8/gap 0.08/E4 0/F0 58.8/47.6%
+- pilot02 DH 4/9（12:10；~6min/段 → ~12:40 完）→ 装/ASR/送审

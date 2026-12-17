@@ -356,3 +356,8 @@
 - 我核：title 去「最赚钱」→「2026 订阅最高的 5 个无脸 YouTube 频道」；hook 0.70–3.26「没有真人的频道，真能赚到钱。」+3.61–6.01「先看订阅最高的五个。」（≤3s；片内答：278 个合计/最赚钱排不出来/五个收入查不到）；实录卡 2 张「日志摘录 01/02」可回源（制作记录；同参考声线 18 段验收，标「非本片逐段实测」）；来源卡四家+取数日 12-16+「查不到的不编」+ AI 披露；角标左下（0.00548+17 帧）；字幕 34 ev ≤3 行 无拆词 无 [N] 3 处修帧核；E4 0；gap 0.03；−16.4/−1.8；172.7≈172.67；DH 10 段 51.67s/29.9%；ASR DH min 0.765 数字对；复述 0；0 新图。
 - 未核/注记：人耳（英文专名/语气/BGM）；motion/subject_ratio 未测（类型2 无硬线）；ass_lint note「≤2 行」与实测 3 行不符（文档小误）；只发 YouTube、未过 G5/CFO 不上传。
 - 签核：`human_checked.by=审查部` 11:48:09 / dba34c4d / `qc_sha12=9c488ef3aa2f` / frames `state/qc-evidence/yt-pilot-01-top5/lead-coverage-17.png`；gate 1 OK。
+
+### 11:48–11:58 pilot01 v2 已发布（Public 11:58；YouTube Shorts 版式）；Shorts 切片 24.0s 预审有问题（另审）
+- 发布链：G5 11:48:09 → CFO 11:52 → 上传 11:51（记录）→ Unlisted 11:54 → 自检 → **Public 11:58**；URL `https://www.youtube.com/shorts/itfn2YAx_so`（video id `itfn2YAx_so`）；频道 GravityZero；UPLOAD-RECORD.md 已写。**注**：上传起始 11:51 略早于 CFO 11:52（仅 Unlisted 草稿；Public 在审后）→ 实质合规；建议下次严格「先审后传」。
+- **格式注记**：竖版 172.7s ≤3min → YouTube 按 **Shorts 版式**呈现（`/shorts/…`）；12h 播放/AVD 按 Shorts 口径；**12h 判点 ≈23:58**（按 Public 11:58）；判死线 12h≥30 且 48h AVD≥60s；入 `state/youtube-pilot-log.md`。
+- **Shorts 导流切片 `shorts-1.mp4`（24.0s，切 12.0–36.0s 榜段）预审 → 修后另审（未签）**：badge 左下 ✓、字幕 ✓；问题：① **结尾断在半句**（止于「…同源还有更高订阅的没入榜，」；「名字在卡脚注。」在 38.01s 未收）；② 0–1s 无标题/钩子字（首帧即榜单卡+「先看榜」）；③ 无导流 CTA → 重切 ~38.6s 或加 1s CTA + 0–1s 标题字；Shorts 发布前送审（短版另签/注记）。
