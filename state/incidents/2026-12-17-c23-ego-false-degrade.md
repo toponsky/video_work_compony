@@ -30,3 +30,12 @@
 - queue slot3 `published` @12:57:13；中台 id 99 `published`、3 平台；ledger 3 行 success（dy/xhs/channels）；clipKey `15078625166687145130`。
 - `verify_platforms --day 2026-12-17` = 已发布 3 / 未齐 0 / ALL_OK；`audit_backend_count` = 3=3、配对 3、重复 0。
 - 18:00 c24 计划：17:50 preflight + precheck；18:00 `--slots 4,5`（c24 发三平台、slot5 deferred 跳过）；API 直发优先，若遇同样 ego 抖动先复检/重试再决定，不自行降级；18:12 核 verify + audit。
+
+## 追加：18:00 c24 同型第 2 次（2026-12-17 18:07 CFO 报）
+- 18:00:36 发「视频号登录失效（preflight 全部失败 NO_LOGIN/AUTH_FAIL）→ 请扫码」；18:02 降级 dy+xhs（c24 partial，缺 sph）
+- 18:07:07 CFO 实跑 `sph_api_precheck.py` = **API_OK**；17:40 keepalive sph OK → **登录没失效，是 ego 瞬时失败被硬写 300342**（12:53 c23 同模式）
+- 终态：18:08 我复核 queue slot4=published、verify 4/4 三平台齐、audit 4/4/4/0（sph 补回后 published）
+- **修（18:11）**：
+  - `preflight_sph.py`：ego 无判定 → **重试 2 次**；仍无 → `EGO_ERR` **exit 3**（不写 300342、不叫扫码）
+  - `daily_publish.py`：preflight 失败分类 `_ego_only`；ego 类 → 跑 `sph_api_precheck`；**API_OK → 标 EGO_FALSE_ALARM**；告警报文改为「视频号发布通道异常（ego；API 复检 OK，非登录失效）**不叫扫码**」；降级 note 写「缺视频号(ego 误判待复检；API precheck OK)」；真 AUTH/300342 才叫扫码
+  - 事故记：本文件第 2 次

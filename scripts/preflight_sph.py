@@ -37,11 +37,20 @@ def main():
     a = ap.parse_args()
     prof = a.profile
     script = JS.replace('"Profile 2"', json.dumps(prof))
-    r = subprocess.run(["ego-browser", "nodejs"], input=script, capture_output=True, text=True, timeout=180)
-    out = (r.stdout or "") + (r.stderr or "")
-    line = next((l for l in out.splitlines() if l.startswith("PREFLIGHT:")), None)
+    # 2026-12-17 18:08 CFO：**ego 瞬时失败（SESSION_FAIL）不能写成"登录失效"**
+    # → 重试 2 次；仍拿不到判定 → `EGO_ERR`（exit 3），不写 300342、不叫扫码
+    line, out = None, ""
+    for _try in range(3):
+        r = subprocess.run(["ego-browser", "nodejs"], input=script, capture_output=True, text=True, timeout=180)
+        out = (r.stdout or "") + (r.stderr or "")
+        line = next((l for l in out.splitlines() if l.startswith("PREFLIGHT:")), None)
+        if line:
+            break
+        if _try < 2:
+            print(f"EGO_RETRY {_try+1}/2 无法判断登录态（ego 未返回判定）", file=sys.stderr)
     if not line:
-        print("ERROR 无法判断登录态"); print(out[-300:]); sys.exit(1)
+        print("EGO_ERR 无法判断登录态（ego 不可用/SESSION_FAIL；**不是登录失效**，不写 300342）")
+        print(out[-300:]); sys.exit(3)
     d = json.loads(line[len("PREFLIGHT:"):])
     err = d.get("err")
     if err == 0 and d.get("finder"):

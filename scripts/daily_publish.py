@@ -714,25 +714,47 @@ def main():
     for fb in q.get("fallback_profiles", []):
         if fb and fb not in chain: chain.append(fb)
     chosen = None
+    _ego_only = True   # 2026-12-17 18:08 CFO：**区分 ego 不可用 vs 真登录失效**（今天第 2 次误判）
     for pr in chain:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py"),
                             "--profile", pr], capture_output=True, text=True, timeout=240)
         if r.returncode == 0:
             chosen = pr; break
-        print(f"PREFLIGHT_FAIL {pr}: {r.stdout.strip()[:80]}", flush=True)
+        _o = (r.stdout or "")
+        if r.returncode == 3 or "EGO_ERR" in _o:
+            print(f"PREFLIGHT_EGO {pr}: {_o.strip()[:80]}", flush=True)
+        else:
+            _ego_only = False
+            print(f"PREFLIGHT_FAIL {pr}: {_o.strip()[:80]}", flush=True)
+    _ego_false = False
+    if not chosen and _ego_only:
+        try:
+            _pc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sph_api_precheck.py")],
+                                 capture_output=True, text=True, timeout=120)
+            if "API_OK" in ((_pc.stdout or "") + (_pc.stderr or "")):
+                _ego_false = True
+                print("EGO_FALSE_ALARM API_OK（ego 误判；API 通道可用）→ 不叫扫码、不按登录失效处理", flush=True)
+        except Exception as _e:
+            print("API_PRECHECK_ERR", str(_e)[:80], flush=True)
     if not chosen:
-        print("NO_LOGIN 所有 profile 均未登录", flush=True)
+        print("NO_LOGIN 所有 profile 均未登录" if not _ego_false else "EGO_ERR 所有 profile 的 ego 均未返回判定（API 复检 OK）", flush=True)
         # 2026-12-11：登录失效必须立刻告警（鸣总假期口径 D-20261211-09：登录失效也算叫醒条件）
         try:
             import subprocess as _sp
+            if _ego_false:
+                _sub = "【视频翻拍公司】视频号发布通道异常（ego 未返回判定；API 复检 OK，非登录失效）"
+                _body = (f"slot={a.slot} {item['slug']}：preflight 全部为 ego 失败（SESSION_FAIL/无判定），"
+                         f"`sph_api_precheck` = **API_OK** → **不是登录失效，不要叫鸣总扫码**。\n"
+                         f"试过的 profile: {chain}\n"
+                         f"处理：开发部查 ego（今日 c23 同型）；发布按降级/API 重试，登录态以 API 复检为准。")
+            else:
+                _sub = "【视频翻拍公司】视频号登录失效，发布无法进行"
+                _body = (f"slot={a.slot} {item['slug']} 发布前 preflight 全部失败（NO_LOGIN / AUTH_FAIL）。\n"
+                         f"试过的 profile: {chain}\n"
+                         f"请扫码：https://channels.weixin.qq.com/platform\n"
+                         f"扫完回一句，我立刻重跑 slot={a.slot}")
             _sp.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
-                     "--level", "urgent",
-                     "--subject", "【视频翻拍公司】视频号登录失效，发布无法进行",
-                     "--body", (f"slot={a.slot} {item['slug']} 发布前 preflight 全部失败（NO_LOGIN / AUTH_FAIL）。\n"
-                                f"试过的 profile: {chain}\n"
-                                f"请扫码：https://channels.weixin.qq.com/platform\n"
-                                f"扫完回一句，我立刻重跑 slot={a.slot}")],
-                    timeout=120)
+                     "--level", "urgent", "--subject", _sub, "--body", _body], timeout=120)
             print("AUTH_ALERT_SENT", flush=True)
         except Exception as e:
             print("告警失败:", str(e)[:80], flush=True)
@@ -746,7 +768,8 @@ def main():
         except Exception:
             _deg = False
         if _deg:
-            print("SPH_SKIPPED AUTH_FAIL 降级发 dy+xhs", flush=True)
+            print(("SPH_SKIPPED EGO_FALSE_ALARM（API 复检 OK；ego 误判）降级发 dy+xhs" if _ego_false
+                   else "SPH_SKIPPED AUTH_FAIL 降级发 dy+xhs"), flush=True)
             _fan = fanout_platforms(item, q) or {}   # 内部有 DUP 检查，不会重复发
             # 2026-12-15 修：告警/队列 note 按实际结果写（slot1 曾 xhs 失败但文案写「已发抖音+小红书」）
             _got = [n for p, n in (("douyin", "抖音"), ("xhs", "小红书")) if _fan.get(p) is True]
@@ -754,7 +777,8 @@ def main():
             _fan_txt = ("已降级发" + "+".join(_got)) if _got else "降级发布未成功"
             _miss_txt = ("；" + "+".join(_miss) + "失败") if _miss else ""
             item["status"] = "published_partial"
-            item["note"] = ((item.get("note") or "") + f"｜缺视频号(300342)，{_fan_txt}{_miss_txt}，待扫码后补 sph").strip("｜")
+            _why = ("缺视频号(ego 误判待复检；API precheck OK)" if _ego_false else "缺视频号(300342)")
+            item["note"] = ((item.get("note") or "") + f"｜{_why}，{_fan_txt}{_miss_txt}，待补 sph").strip("｜")
             item["published_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
             # 2026-12-15 补缺口：降级也要有中台行，扫后 finalize_pi 才能 PATCH（否则 FINALIZE_NO_ROW）
             try:
