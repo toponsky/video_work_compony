@@ -66,6 +66,11 @@
 - 没动：队列、ledger、中台代码/发布行、定时任务、看守、`company/`、sph-missing（由 slot 轮回填）。
 - 与并发会话约定：采集/verify/audit 由本轮统一执行；slot1 轮（2369b26a）做 Pi 行 97 元数据 + sph-missing + 审计留痕，slot2 轮（5b1d9ae6）做行 98/queue 核对；11:08 曾见一轮 audit 并发，11:19 本轮重跑已覆盖为最新。
 
+## 六、补记（11:27 复核）
+
+- 中台 id97/id98 的 `published_at` 已恢复为首发时间（RPPI 08:31:22 / wrapfilm 08:33:23；补发时曾写成 10:57:27 / 10:58:36），`note` 均写明三平台时间线；11:27 GET `/api/company` 复核两行均 `published`、`[sph,douyin,xhs]`、video_id 在、views=0（新片）。slot1 轮（2369b26a）办行 97 + sph-missing；slot2 轮（5b1d9ae6）办行 98（11:24:45 PATCH 200，写 `state/audit/2026-12-17-1128-slot2-wrapfilm-republish-success.md`）；sph-missing 待补 0。
+- 并发口径澄清：11:00–11:01 的 `verify_platforms` / `audit_backend_count` 是 slot2 轮在分工消息到达前跑的（11:01:48 的 audit JSON 即它写的）；本轮 11:19 重跑已覆盖为最新（checked_at 11:19:53Z），两轮结果一致，无冲突。slot2 轮 11:09–11:16 未跑 collect_*/sync_company。
+
 done: 核验补发终态 + 补采 05:00 缺口（118/186,872）+ verify ALL_OK + audit 2=2 equal + gap 38/35（3 旧 DUP）+ 写本审计 + alerts/login-health 闭环。
 open: 12-17 两条 views=0 待 12:00/15:30/21:50 补采刷新；c19/c29 T+24h 复核；12:30 c23、18:00 c24 正常三平台发布。
 next: 12:30 复盘读取已刷新数据；21:30 汇报读 `audits/2026-12-17-backend-count.json` 应报「是」。

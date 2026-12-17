@@ -19,15 +19,18 @@
 | 恢复/补发 | `state/sph-login-recover.log`：10:55:51 LOGIN_RECOVERED；10:57:28 SLOT1 PUBLISH rc=0；10:57:34 FINALIZE 20261217-news-rppi platforms=['sph','douyin','xhs'] status=published ok=True；10:58:37 SLOT2 PUBLISH rc=0；10:58:42 FINALIZE 20261213-insight-wrapfilm … ok=True；10:58:42 REPUBLISH_RESULT slot1=ok,slot2=ok |
 | 发布日志 | `logs/publish-all-2026-12-17-slot1.log`：`RESULT sph OK (API)`、`SUMMARY ok=['sph'] failed=[]`；`…slot2.log`：同 |
 | ledger | 12-17：`news-rppi` dy 08:31:22 / xhs 08:31:57 / channels 10:57:28；`wrapfilm` dy 08:33:23 / xhs 08:33:59 / channels 10:58:36（均 success） |
-| 中台 `/api/company` | id97 `news-rppi`：`published`、`[sph,douyin,xhs]`、published_at 已恢复 08:31:22、note 三平台时间线；id98 `wrapfilm`：`published`、`[sph,douyin,xhs]`（published_at 10:58:36 待 slot2 轮恢复 08:33:23） |
+| 中台 `/api/company` | id97 `news-rppi`：`published`、`[sph,douyin,xhs]`、published_at 已恢复 08:31:22、note 三平台时间线（本会话）；id98 `wrapfilm`：`published`、`[sph,douyin,xhs]`、published_at 已恢复 08:33:23 + 同口径 note（slot2 轮，11:2x 实测生效） |
 | 队列 | `content/queue/2026-12-17.json` slot1/2 `published`，note 追加「10:57:28 / 10:58:36 视频号补发成功…三平台齐」；slot3 c23 12:30 / slot4 c24 18:00 `ready`；slot5 deferred |
 | 缺档账 | `state/sph-missing.md` 待补 0、已补区新增 2 行（含补发时间/复核）+ 11:07 闭环状态行 |
 | 审计（owner 577bff29） | 11:06:57 `collect_retry` 完成（`/tmp/sph_stats.json`）；11:07 `SPH_GAP` 近 7 天 38/35、重复 3（12-13 旧 DUP，审计预期内）；11:08 `audit_backend_count`：backend 2 / central 2 / `equal=true` / duplicates 0（RPPI 短标题≠长标题列为 unmatched_backend，计数仍 2=2） |
 
-## 3. 采集与收尾（owner 577bff29；本会话不并发跑）
+## 3. 采集与收尾（owner 577bff29；本会话不并发跑）——已全部完成（11:21）
 
-- **11:09 `collect_video_stats.sh channels` 首轮失败**：翻到 page 5 报 `no-shadow`（ego 微前端抖动，非登录失效）；已采 79 条但未走完 6 页 → **本轮不覆盖已有数据**（`channels exit=1`），`data/channels.json` 仍 115 条 / 2026-12-16 15:33；Pi 行 97/98 仍 `views=0`（`video_id` 已写）。已提请 owner 按 09:15 采集审计建议隔 30–60s 重试一次；12:00 定时 channels 任务也会再跑（仅列表/播放 + sync，不发日报）。
-- 补齐判据：channels 成功 → `sync_company` → id97/98 `views>0` → `verify_platforms --day 2026-12-17 --no-email` = ALL_OK → `audit_backend_count --day 2026-12-17` 复核。最终数字见 `session-577bff29` 回报与后续审计。
+- **11:04 `collect_retry --days 7`**：第 1 次 ego 抖动 → 第 2 次成功（followers 59 / videos_new 4 / metrics 38 / curves 38；/tmp/sph_stats.json）；11:07 `SPH_GAP` 近 7 天 38/35、重复 3（12-13 旧 DUP，审计预期内）、中台漏 0。
+- **11:09 `collect_video_stats.sh channels` 首轮失败**：翻到 page 5 报 `no-shadow`（ego 微前端抖动，非登录失效），79/118 条未走完 6 页 → 不覆盖旧数据（channels exit=1；采集器按失败通知发了 1 封邮件）；**11:15 重试成功：118 条 / 186,872 播放 / exit 0**；`data/channels.json` updated 11:18:40Z；Pi `/api/runs` #235 run_at 11:19:01Z、videos 118、note=null；`sync_company updated 79`。
+- **核对**：`verify_platforms --day 2026-12-17 --no-email` = 已发布 2 / 未齐 0 **ALL_OK**（11:19、11:27 各一次）；`audit_backend_count --day 2026-12-17` = 后台 2 / 中台 2 / 配对 2 / 重复 0、`equal=true`、`unmatched=[]`（11:19:53，脚本 P-14 已改按 video_id 配对）。
+- **新片 views=0 属正常**：10:57/10:58 才补发、距采集约 20 分钟，视频号回读即 0；`video_id`/slug/`has_curve=1` 均已对，待 12:00/15:30/21:50 补采刷新。
+- 详见 `state/audit/2026-12-17-1121-login-recovered-collect-verify.md`、`state/audit/2026-12-17-1128-slot2-wrapfilm-republish-success.md`。
 
 ## 4. 后续影响
 
