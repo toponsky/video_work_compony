@@ -49,13 +49,13 @@ def main():
         if _try < 2:
             print(f"EGO_RETRY {_try+1}/2 无法判断登录态（ego 未返回判定）", file=sys.stderr)
     if not line:
-        print("EGO_ERR 无法判断登录态（ego 不可用/SESSION_FAIL；**不是登录失效**，不写 300342）")
+        print("EGO_ERR 无法判断登录态（ego 不可用/SESSION_FAIL；**不是登录失效**，不写登录失效码）")
         print(out[-300:]); sys.exit(3)
     d = json.loads(line[len("PREFLIGHT:"):])
     err = d.get("err")
     if err == 0 and d.get("finder"):
         print("OK 视频号已登录（明天无云）"); sys.exit(0)
-    if err in (300333, 300334):
+    if err in (300333, 300334, 300342):   # 2026-12-17 CFO：**真 300342 = 登录失效 → exit 2 + 扫码文案**
         print("LOGIN_REQUIRED 视频号登录态失效，需要扫码"); sys.exit(2)
     print(f"ERROR 自检接口返回 {err} {str(d.get('error') or '')[:120]}"); sys.exit(1)
 

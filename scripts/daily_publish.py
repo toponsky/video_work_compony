@@ -470,6 +470,48 @@ def precheck(qpath):
         print("WARN_SLOT4 队列里有 slot 4；2026-12-09 起 slot4 = MV，18:00 发（旧文案「21:00 档已取消」已作废）")
     print("PRECHECK_OK")
 
+def _ego_api_retry(item, q, qpath, root, tries=None, wait=None):
+    """2026-12-17 18:25 CFO P0：ego 误判（API_OK）→ 等 20–30s 直发 API 重试 1–2 次。
+    返回 (ok, last_output)。可用环境变量 PUBLISH_SPH_API_BIN / EGO_RETRY_TRIES / EGO_RETRY_WAIT 做桩测。"""
+    import time as _time
+    tries = int(os.environ.get("EGO_RETRY_TRIES", tries or 2))
+    wait = float(os.environ.get("EGO_RETRY_WAIT", wait if wait is not None else 25))
+    api = os.environ.get("PUBLISH_SPH_API_BIN") or os.path.join(root, "scripts", "publish_sph_api.py")
+    prof0 = q.get("profile") or item.get("profile") or "Profile 2"
+    out = ""
+    for i in range(max(1, tries)):
+        if i:
+            _time.sleep(wait)
+        r = subprocess.run([sys.executable, api,
+                            "--file", os.path.join(root, item["file"]),
+                            "--title", item["title"], "--desc", item["desc"],
+                            "--space", "sph-publish-" + str(prof0).replace(" ", ""),
+                            "--profile", str(prof0),
+                            "--queue", qpath, "--slug", item["slug"], "--day", q.get("day", ""),
+                            "--short", str(item.get("short") or q.get("short") or "")],
+                           capture_output=True, text=True, timeout=1200)
+        out = (r.stdout or "") + (r.stderr or "")
+        if r.returncode == 0 and '"ok": true' in out:
+            return True, out
+        print(f"API_RETRY_FAIL {i+1}/{tries}", out[-300:], flush=True)
+    return False, out
+
+
+def _degrade_alert_text(slot, slug, chain, ego_false):
+    """2026-12-17 18:08 CFO：distinguish ego-misjudge vs real login loss (text testable)."""
+    if ego_false:
+        return ("【视频翻拍公司】视频号发布通道异常（ego 未返回判定；API 复检 OK，非登录失效）",
+                f"slot={slot} {slug}：preflight 全部为 ego 失败（SESSION_FAIL/无判定），"
+                f"`sph_api_precheck` = API_OK → **不是登录失效，无需鸣总操作**。\n"
+                f"试过的 profile: {chain}\n"
+                f"处理：开发部查 ego（今日 c23 同型）；发布按降级/API 重试，登录态以 API 复检为准。")
+    return ("【视频翻拍公司】视频号登录失效，发布无法进行",
+            f"slot={slot} {slug} 发布前 preflight 全部失败（NO_LOGIN / AUTH_FAIL）。\n"
+            f"试过的 profile: {chain}\n"
+            f"请扫码：https://channels.weixin.qq.com/platform\n"
+            f"扫完回一句，我立刻重跑 slot={slot}")
+
+
 def last_publish_utc(root, channels=None):
     """读 state/publish-channels.log 里最近一条发布时刻（UTC）。
     channels 给定时只算这些渠道（跨平台不该互相卡 2 小时间隔）。"""
@@ -736,23 +778,41 @@ def main():
                 print("EGO_FALSE_ALARM API_OK（ego 误判；API 通道可用）→ 不叫扫码、不按登录失效处理", flush=True)
         except Exception as _e:
             print("API_PRECHECK_ERR", str(_e)[:80], flush=True)
+    if not chosen and _ego_false and not a.dry:
+        # 2026-12-17 18:25 CFO P0：**ego 误判（API_OK）→ 等 20–30s 直发重试 1–2 次；成功不降级**
+        _ok_retry, _o2 = False, ""
+        try:
+            _ok_retry, _o2 = _ego_api_retry(item, q, qpath, ROOT)
+        except Exception as _e5:
+            print("API_RETRY_ERR", str(_e5)[:120], flush=True)
+        if _ok_retry:
+            try:
+                print("OK_API_RETRY", item["slug"], flush=True)
+                _log_channel(ROOT, item["slug"], "api")
+                try:
+                    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "record_publish.py"),
+                                    "--slug", item["slug"], "--platform", "sph", "--status", "success",
+                                    "--title", item.get("title", ""), "--day", q.get("day", "")],
+                                   capture_output=True, text=True, timeout=120)
+                except Exception as _e3:
+                    print("LEDGER_RECORD_WARN", str(_e3)[:80], flush=True)
+                try:
+                    fanout_platforms(item, q)
+                except Exception as _e4:
+                    print("FANOUT_WARN", str(_e4)[:80], flush=True)
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
+                               capture_output=True, text=True, timeout=180)
+                print("EGO_FALSE_ALARM_RECOVERED 未降级（API 重试成功）", flush=True)
+                return
+            except Exception as _e6:
+                print("RECOVER_ERR", str(_e6)[:100], flush=True)
+        print("API_RETRY_FAIL_ALL", _o2[-300:], flush=True)
     if not chosen:
         print("NO_LOGIN 所有 profile 均未登录" if not _ego_false else "EGO_ERR 所有 profile 的 ego 均未返回判定（API 复检 OK）", flush=True)
         # 2026-12-11：登录失效必须立刻告警（鸣总假期口径 D-20261211-09：登录失效也算叫醒条件）
         try:
             import subprocess as _sp
-            if _ego_false:
-                _sub = "【视频翻拍公司】视频号发布通道异常（ego 未返回判定；API 复检 OK，非登录失效）"
-                _body = (f"slot={a.slot} {item['slug']}：preflight 全部为 ego 失败（SESSION_FAIL/无判定），"
-                         f"`sph_api_precheck` = **API_OK** → **不是登录失效，不要叫鸣总扫码**。\n"
-                         f"试过的 profile: {chain}\n"
-                         f"处理：开发部查 ego（今日 c23 同型）；发布按降级/API 重试，登录态以 API 复检为准。")
-            else:
-                _sub = "【视频翻拍公司】视频号登录失效，发布无法进行"
-                _body = (f"slot={a.slot} {item['slug']} 发布前 preflight 全部失败（NO_LOGIN / AUTH_FAIL）。\n"
-                         f"试过的 profile: {chain}\n"
-                         f"请扫码：https://channels.weixin.qq.com/platform\n"
-                         f"扫完回一句，我立刻重跑 slot={a.slot}")
+            _sub, _body = _degrade_alert_text(a.slot, item["slug"], chain, _ego_false)
             _sp.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"),
                      "--level", "urgent", "--subject", _sub, "--body", _body], timeout=120)
             print("AUTH_ALERT_SENT", flush=True)

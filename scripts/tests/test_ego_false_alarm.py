@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""2026-12-17 CFO 要求的口说无凭验证：
+ ① ego 无判定 → preflight exit 3 + EGO_ERR，且**不出现 300342**
+ ② 真 300342 → exit 2 + 扫码文案
+ ③ API_OK 的 ego 误判告警文本**不含「扫码」**（且不含 300342）
+ ④ 真登录失效告警文本含「请扫码」
+用法：python3 scripts/tests/test_ego_false_alarm.py
+"""
+import importlib.util, os, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _fake_ego(out_line):
+    d = tempfile.mkdtemp(prefix="fakeego_")
+    p = os.path.join(d, "ego-browser")
+    open(p, "w", encoding="utf-8").write(
+        "#!/bin/sh\ncat >/dev/null\necho '" + out_line + "'\n")
+    os.chmod(p, 0o755)
+    return d
+
+
+def run_preflight(fake_dir):
+    env = dict(os.environ); env["PATH"] = fake_dir + ":" + env["PATH"]
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                       capture_output=True, text=True, env=env, timeout=120)
+    return r
+
+
+def main():
+    fails = []
+    # ① ego 无判定（SESSION_FAIL）
+    d = _fake_ego("SESSION_FAIL :15) at async createTaskSpaceResolution")
+    r = run_preflight(d)
+    out = (r.stdout or "") + (r.stderr or "")
+    if r.returncode != 3: fails.append(f"① expect exit3 got {r.returncode}")
+    if "EGO_ERR" not in out: fails.append("① no EGO_ERR marker")
+    if "300342" in out: fails.append("① 300342 leaked on ego failure")
+    # ② 真 300342
+    d2 = _fake_ego('PREFLIGHT:{"err":300342,"finder":"","hasList":false}')
+    r2 = run_preflight(d2)
+    out2 = (r2.stdout or "") + (r2.stderr or "")
+    if r2.returncode != 2: fails.append(f"② expect exit2 got {r2.returncode}")
+    if "扫码" not in out2 or "LOGIN_REQUIRED" not in out2: fails.append("② no login/scan text")
+    # ③④ 告警文本
+    spec = importlib.util.spec_from_file_location("dp", os.path.join(ROOT, "scripts", "daily_publish.py"))
+    dp = importlib.util.module_from_spec(spec); spec.loader.exec_module(dp)
+    s3, b3 = dp._degrade_alert_text(4, "20261216-c24-quilt-3shot", ["Profile 2"], True)
+    if "扫码" in (s3 + b3) or "300342" in (s3 + b3): fails.append("③ ego alert text contains 扫码/300342")
+    if "API_OK" not in b3: fails.append("③ ego alert lacks API_OK evidence")
+    # ⑤⑥ API 直发重试（桩）：成功 → True（不降级）；失败 → False（才降级）
+    fake_ok = os.path.join(tempfile.mkdtemp(prefix="fakeapi_ok_"), "api.py")
+    open(fake_ok, "w", encoding="utf-8").write("import sys;print('{\"ok\": true}');sys.exit(0)\n")
+    fake_bad = os.path.join(tempfile.mkdtemp(prefix="fakeapi_bad_"), "api.py")
+    open(fake_bad, "w", encoding="utf-8").write("import sys;print('SESSION_FAIL');sys.exit(1)\n")
+    _it = {"slug": "20261216-c24-quilt-3shot", "file": "x.mp4", "title": "t", "desc": "d", "short": "s"}
+    _q = {"profile": "Profile 2", "day": "2026-12-17"}
+    os.environ["EGO_RETRY_TRIES"] = "1"; os.environ["EGO_RETRY_WAIT"] = "0"
+    os.environ["PUBLISH_SPH_API_BIN"] = fake_ok
+    ok1, _ = dp._ego_api_retry(_it, _q, "q.json", ROOT)
+    if not ok1: fails.append("⑤ API stub ok but retry returned False")
+    os.environ["PUBLISH_SPH_API_BIN"] = fake_bad
+    ok2, _ = dp._ego_api_retry(_it, _q, "q.json", ROOT)
+    if ok2: fails.append("⑥ API stub fail but retry returned True")
+    del os.environ["PUBLISH_SPH_API_BIN"]; del os.environ["EGO_RETRY_TRIES"]; del os.environ["EGO_RETRY_WAIT"]
+    s4, b4 = dp._degrade_alert_text(4, "x", ["Profile 2"], False)
+    if "请扫码" not in b4: fails.append("④ real-login alert lacks 请扫码")
+    if "300342" in (s3 + b3): fails.append("⑤ ego alert leaks 300342")
+    # ⑦ 代码路径顺序：API 重试恢复/失败日志 必须出现在降级打印之前（成功即 return → 不写 partial）
+    src = open(os.path.join(ROOT, "scripts", "daily_publish.py"), encoding="utf-8").read()
+    i_rec = src.find("EGO_FALSE_ALARM_RECOVERED"); i_deg = src.find("SPH_SKIPPED")
+    i_fail = src.find("API_RETRY_FAIL_ALL")
+    if not (0 < i_rec < i_deg and 0 < i_fail < i_deg): fails.append("⑦ retry/recover not before degrade in source")
+    if fails:
+        print("FAIL"); [print(" -", f) for f in fails]; return 1
+    print("PASS ①ego→exit3/EGO_ERR/no-300342 ②300342→exit2/扫码 ③ego告警无扫码 ④真失效含请扫码 ⑤API重试桩 ok→True ⑥fail→False ⑦recover在降级前")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

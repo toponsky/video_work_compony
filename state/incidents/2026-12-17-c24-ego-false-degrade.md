@@ -28,3 +28,15 @@
 - 开发部：按 c23+c24 两次事故修「ego 误判降级」（建议见 c23 incident §三）；
 - 18:45 终核（`schedule-23b56145`）复跑 verify/audit 报新 CFO；
 - 12h 判点：RPPI 22:57 / wrapfilm 22:58 / c23 00:57 / **c24 06:05:55**。
+
+## 追加：P0 修（2026-12-17 18:30，开发部/我）—— ego 误判不再先降级
+- CFO D-20261217-40：`EGO_FALSE_ALARM + API_OK` → 等 20–30s，`publish_sph_api` 直发重试 **1–2 次**（`_ego_api_retry`，tries=2/wait=25s）→ 成功 → `EGO_FALSE_ALARM_RECOVERED` **不写 partial、不降级、不发扫码告警**；API 不 OK 或重试仍败 → 才降级 + 扫码告警
+- 桩测（`scripts/tests/test_ego_false_alarm.py`，全 PASS）：
+  ① 假 ego 无判定 → preflight **exit 3**、输出含 `EGO_ERR`、**不含 300342**（重试 2 次）
+  ② 假 ego 返回 `300342` → **exit 2** + `LOGIN_REQUIRED`/扫码文案
+  ③ ego 误判告警文本 → **不含「扫码」**、含 `API_OK` 证据
+  ④ 真登录失效告警 → 含「请扫码」
+  ⑤ 桩 API 成功 → `_ego_api_retry` 返回 True（主流程 return → 不降级）
+  ⑥ 桩 API 失败 → 返回 False（才走降级）
+  ⑦ 源码顺序断言：`EGO_FALSE_ALARM_RECOVERED`/`API_RETRY_FAIL_ALL` 均在 `SPH_SKIPPED`（降级）之前
+- owner：开发部（我）｜ETA：**12-17 18:35 已上线**（早于 12-18 08:30 要求）｜commit：f63285b + 后续
