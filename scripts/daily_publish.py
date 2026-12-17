@@ -166,6 +166,11 @@ def ensure_company_partial(q, item, platforms):
             body["platforms"] = plats + miss
         if row.get("status") != "published_partial":
             body["status"] = "published_partial"
+            # 2026-12-17 CFO：降级 partial 时**中台 note 要写清「sph 300342→dy+xhs partial，待补 sph」**（别只改 status）
+            _pn = "sph 300342→dy+xhs partial，待补 sph"
+            _old = str(row.get("note") or "")
+            if _pn not in _old:
+                body["note"] = (_old + "｜" if _old else "") + _pn
         if body:
             r = patch_pi(item["slug"], body)
             print(f"COMPANY_ROW_PATCH {item['slug']} {body} -> {r}", flush=True)
@@ -185,7 +190,8 @@ def ensure_company_partial(q, item, platforms):
             "platforms": list(platforms), "status": "published_partial",
             "published_at": item.get("published_at"), "video_path": vpath,
             "made_by": "volc" if "volc" in vpath else "local",
-            "note": item.get("note", "")}
+            "note": (item.get("note", "") + "｜" if item.get("note") else "")
+                    + "sph 300342→dy+xhs partial，待补 sph"}
     try:
         _req("POST", PI, body)
         print(f"COMPANY_ROW_INSERT {item['slug']} platforms={platforms}", flush=True)
