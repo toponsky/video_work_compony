@@ -367,3 +367,28 @@
 - **仍剩**：**结尾 CTA「你妈最近给你寄了什么？」连说两遍**——dh16（170.74–175.90「所以，你妈最近给你寄了什么？」）+ ch07（175.91–178.62「你妈最近给你寄了什么？评论区说说。」）；我 165–184s ASR 实听「…寄了什么?**你妈最近给你寄了什么?**评论区说说。」；ass e55 行2 + e56 行1。→ 二选一：A 删 dh16（−5.17s→~179.4s；ch07 独问）或 B 重录 ch07=「评论区说说。」；重混 → 新 sha。
 - 同步：spec note 仍 37 镜/18 段/59.7s/36.2%/165.05 → 改 36 镜/16 段/87.83s/47.6%/184.62；qc human 占位→null；frames/g4 随新 sha 重出；shorts-1 重切后附（另审）。
 - 已核过：hook 白雪 ✓、删 dh17 ✓、47.6%、badge、gap、E4、subs 56、36 镜、184.62s；人耳（「你妈」ASR 听成「你啊/拉」）未核。
+
+### 13:10 c23 补 sph → 12-17 ALL_OK；pilot02 v2 打回 1 处；12-20 gate 2 OK
+- **c23**：12:30 档手动重跑 dy 12:53:51 / xhs 12:54:29；sph 因 ego SESSION_FAIL 跳过 → partial；12:55 preflight 恢复 OK → 12:57:13 补发 sph → queue **published**；verify = **已发布 3 条 / 未齐 0 → ALL_OK**；audit 后台 3 / 中台 3 / **配对 3** / 重复 0 OK；日志 `publish-all-2026-12-17-slot3-sph-backfill.log`。**12h 时点**：c23 **≈00:57**（sph 12:57:13+12h）；RPPI/wrapfilm 23:05；pilot01 23:58；c24 06:05。12-17 = 4 条全三平台 + slot5 空。
+- **pilot02 v2（e6612477 / 187.6s / 19 镜 / DH 9 段 46.5s / 8 旁白卡）→ 打回 1 处**：t2 卡「日志摘录：补锚前后」行标签「第一版/第二版」与 s1/s2 文字重叠（`make_cards.py` L110：v x=70、m x=110 压字 → 画面读作「第s1版/第s2版」）→ 重出 t2 卡 + 重烧 → 新 sha。**其余全核过**：hook 问答（做一条 15 秒视频 AI 要多久？→3 镜 15–16 分钟）；561→294–320（本片日志）；2.7× 单列 12-07 A/B 且「本片没跑 tela」；4.5→4.0、7.6 中间版、「不是本片测的（另一条长片 18 段验证）」；30 秒样本 17.76s/0.21；$0.0444≈¥0.32/$0.02 次/0.22 元（单价不含电费网费折旧）；c23 25.5s、0 锚→5/4 锚、0.14/0.13→0.939/0.851、无 `<d>`；尾卡 CTA（vo/cta.wav + 卡，ASR 168–188 ✓ 无幻听）；subs 53 events ≤2 行 无 [N] 无拆词；badge 0.00618；E4 0；gap 0.01；−16.2/−1.7；WER 5.4%；0 新图；sources 10 项带文件:行。Shorts-1（25.9s）另审（hook/badge/字幕 ✓；结尾停在「后面三组数字都从这条线出来。」可接受；建议加 CTA）。
+- **12-20**：s3 c26 f56a76ca + s5 lf04 20a4c5cb799f（gate 2 OK 已见）+ empty[1,2,4]（建队 12-19 22:30 定盘）。
+- **pilot03 v3（91d43384 / 184.62s）**：仍打回（结尾 CTA 两遍：dh16 170.7–175.9 + ch07 175.9–178.6）；R&D 修（删 dh16 或重录 ch07）→ 新 sha；spec note 改 36 镜/16 段/47.6%/184.62；qc human→null。
+
+### 13:20 c23 12:30 档「应发未发 24–27min + 临时 partial」事故（2 根因；终态 ALL_OK）
+- **根因①（调度闸误伤）**：`daily_publish --slot 3` 12:30:11 被 2h 间隔硬闸 `REFUSE_TOO_SOON` 拒（把早晨 sph 补发 10:58:36 当「上一次计划发布」，距 12:30 仅 1.53h）→ exit 5、无告警；heartbeat 12:50:32 检「12:30 档 slot3 应发未发」；开发部 12:50:42 `79996b6` 修：`last_publish_utc` 只认计划时点 08:30/12:30/18:00±10min（补发/手动不算）+ heartbeat `check_publish_due`。
+- **根因②（ego 瞬时失败误判 NO_LOGIN）**：12:52:44 手动重跑 → sph `SESSION_FAIL`(ego nodejs exit) → 回退 preflight `ERROR 无法判断登录态` → 脚本打印 NO_LOGIN → 降级 dy+xhs（**非 300342**；12:42/12:54/12:55 preflight 均 OK）→ 12:57:13 `publish_all --platforms sph` API 直发成功；`21f9a5a` 修 union 已有平台 + `check_sph_skipped`。详见 `state/incidents/2026-12-17-c23-ego-false-degrade.md`、`state/audit/2026-12-17-1310-slot3-c23-missed-refuse-close.md`。
+- **终态**：queue slot3 published @12:57:13；中台 3 平台；verify 3/0 ALL_OK；audit 3/3/配对3/重复0；**c23 12h 从 sph 12:57:13 起算 → 00:57（12-18）**；无重复发布。
+- **记周报**：基础设施/流程事故 +1：c23 12:30 档延迟 24–27min + 临时 partial（2 根因：补发被当 2h 锚 + ego 误判 NO_LOGIN）；已修（79996b6/21f9a5a）；**与 sph 300342 15.3h 分开记**；其余 4 条（RPPI/wrapfilm/c23/c24）终态应全三平台（c24 18:00 待）。
+- **待**：pilot02 t2 卡重叠 + pilot03 结尾 CTA 两遍 → 修后送审（13:19 实查未动）。
+
+### 13:47 pilot02 v2（b6b790dc7eb4 / 187.58s）→ **G5 终签（过，条件注记）**（13:47:08 re-sign；`qc_sha12=3beb962f0b39`；gate 1 OK）
+- 版本链：a7fcd92d（打回）→ e6612477（12:55：t2 卡行标签重叠+e5 21 字）→ **b6b790dc（13:37）**：t2 卡 m x=110→240（第一版 s1/s2、第二版 s1/s2）；e5「VoxCPM和IndexTTS配音，」18 字；finalize 重烧（−16.3/−1.5；ASR 40 segs）。
+- **流程注**：送审 qc 缺 `qc_assembly` → 我第一次签 13:42:02 后 gate `QC_STALE_SHA`（签无效）→ 生产补 qc_assembly.final（64 位 sha/size/mtime）→ **13:47:08 re-sign** → gate 1 OK。**教训：pilot 系列 qc 也必须带 `qc_assembly.final`（pilot03 同坑已提醒）。**
+- 已核：hook 0.7s 问答；561→294–320；2.7× 单列+「本片没跑 tela」；4.5→4.0/7.6 中间版/不是本片测的；锚 0→5/4、0.14/0.13→0.939/0.851、无 `<d>`；$0.0444≈¥0.32/$0.02 次/0.22；日志摘录卡 3 张（原始记录/QC 原文整理）；尾卡 CTA（vo/cta.wav+卡，ASR 168–188 ✓）；subs 53 ev ≤2 行 无拆词 无 [N]；badge 0.00676+20 帧；E4 0；gap 0.01；187.58s（3:07 长视频）；0 新图；sources 10 项。
+- 未核/注记：人耳（英文专名/语气/BGM）；motion/subject_ratio 未测；Shorts-1（25.9s）另审先别发；只发 YouTube。
+
+### 13:52 pilot03 v4（e6761eb0e5e8 / 185.46s / 35 镜）→ **G5 终签（过，条件注记）**（13:52:33；`qc_sha12=ec848c6dab41`；gate 1 OK）
+- 版本链：70bbd10a → 1baf06fc（打回：hook 读血/结尾两遍）→ 91d43384（打回：CTA 两遍）→ 3479e4df（作废：无口播+pilot01 旧 hook 字幕）→ **e6761eb0（删 dh16 + s9 6→12s；音频 +0.6dB→−16.0/−1.7）**。
+- 我核：hook 0.80/2.43「你妈给你寄过什么？」/「这是一箱白雪的故事。」（ASR ✓）；删 dh16 → 尾问只一次（ch07；ASR 160–186 ✓）；s9 12s → 185.5s（3:05.5 长视频）；35 镜/DH **16 段** 82.67s/44.6%（spec note/qc note 笔误已改 16 段；drift 注记 17 段复测沿用）；badge 0.00526+10 帧；subs 55 ev ≤2 行 无 [N]；E4 0；gap 0.05；−16.0/−1.7；qc_assembly 64 位；ASR 35 段；0 新图。
+- 未核/注记：人耳（「你妈」读音/英文/语气/BGM；建议抽听 5 句含雪句）；shorts-1（23s）另审先别发；只发 YouTube。
+- 签核：`human_checked.by=审查部` 13:52:33 / e6761eb0e5e8 / `qc_sha12=ec848c6dab41` / frames `state/qc-evidence/yt-pilot-03-snow/lead-coverage-v4.png`；gate 1 OK。

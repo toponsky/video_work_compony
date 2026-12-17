@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """longform-02 A′ spec：3.0min / DH ≤18 段 / 每段 ≤24 字(≤5s) / DH 80–90s；其余图表旁白。"""
 import json, re
-SRC='content/2026-12-17/longform-03-3min-script.md'; OUT='content/2026-12-17/20261217-longform-03.json'
+SRC='content/2026-12-17/longform-03-3min-script-v2.md'; OUT='content/2026-12-17/20261217-longform-03.json'
 FF='assets/characters/anchor-news-f.png'
 CARD={'开场':'cards/s1-open.png','原因1':'cards/s2-face.png','原因2':'cards/s3-prop.png',
       '原因3':'cards/s4-digit.png','原因4':'cards/s5-text.png','原因5':'cards/s6-license.png'}
@@ -63,7 +63,7 @@ spec={'type':'news','slug':'20261217-longform-03','version':'v1',
  'duration_target':round(t,3),'purpose':'长口播 3 分钟主力第一条（C 音源，A′：DH ≤18 段 / 每段 ≤24 字 ≤5s）',
  'dh_ratio':round(dh_s/t,4),'dh_seconds':round(dh_s,3),'shared_first_frame':FF,'render_first_frame':FF,'shared_seed':20261216,
  'demand':{'signal':'小红书「AI绘画」搜索 21,832（30 日 +11.4%）、阅读 1.48 亿（+34.5%）','evidence':'L1：rnote 关键词指数，查询日 2026-12-14（research/market/longform-topics.md #3）','evidence_level':'L1','test_only':False},
- 'source_script':'content/2026-12-17/longform-03-3min-script.md',
+ 'source_script':'content/2026-12-17/longform-03-3min-script-v2.md',
  'charts':[{'file':'cards/c1-asr.png','name':'c23 补锚前后 ASR','labels':['v1镜1','v1镜2','v2镜1','v2镜2'],'values':[0.14,0.13,0.939,0.851],'note':'v1 0 锚→0.14/0.13 FAIL；v2 5/4 锚→0.939/0.851 PASS'}],
  'shots':shots,
  'note':(f'A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。'

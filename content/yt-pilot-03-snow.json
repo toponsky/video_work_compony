@@ -3,10 +3,10 @@
  "slug": "yt-pilot-03-snow",
  "version": "v2",
  "title": "我妈寄来一箱雪：一个农村家庭的快递",
- "duration_target": 184.617,
+ "duration_target": 185.45,
  "purpose": "YouTube 新类型试点 03（类型 2 无脸故事 · c21 15 秒→3 分钟完整版 / doc 参考 VoxCPM clone / 2 张新图 / 只发 YouTube，不进五档）",
- "dh_ratio": 0.4758,
- "dh_seconds": 87.833,
+ "dh_ratio": 0.4458,
+ "dh_seconds": 82.667,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -479,19 +479,6 @@
    "frames": 77
   },
   {
-   "n": "dh16",
-   "seg": "dh16",
-   "dur": 5.167,
-   "line": "所以，你妈最近给你寄了什么？",
-   "sec": "收尾",
-   "kind": "dh",
-   "audio": "vo/dh16.wav",
-   "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 170.742,
-   "end": 175.908,
-   "frames": 124
-  },
-  {
    "n": "ch07",
    "seg": "ch07",
    "dur": 2.708,
@@ -500,28 +487,28 @@
    "kind": "chart",
    "audio": "vo/ch07.wav",
    "card": "cards/c7-question.png",
-   "start": 175.908,
-   "end": 178.617,
+   "start": 170.742,
+   "end": 173.45,
    "frames": 65
   },
   {
    "n": "s9",
    "seg": "s9",
-   "dur": 6.0,
+   "dur": 12.0,
    "line": "",
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 178.617,
-   "end": 184.617,
+   "start": 173.45,
+   "end": 185.45,
    "frames": 144
   }
  ],
- "note": "37 镜：片头 7.0s + DH 18 段 59.7s（36.2%）+ 图表/故事卡 17 段 92.3s + 片尾 6.0s；总 165.05s = 2.75 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref+seed 20261216；dh09→20261218、dh17→20261217 修音高）；首帧 anchor-news-f.png；2 张新图（LinSeek $0.0888，snow-box/snow-village）+ 15 张 PIL/抽帧卡。v2 修：雪→血 15 句改词、subs v2、去页脚、左下角标。",
+ "note": "35 镜：片头 7s（hook1「你妈给你寄过什么？」+ hook2「这是一箱白雪的故事。」）+ DH 16 段 82.67s（44.6%）+ 图表 17 段 83.78s + 片尾 12s；总 185.45s（3:05）。2026-12-17 13:41 删 dh16（与 ch07 CTA 重复）+ s9 6.0→12.0s（保 ≥3:05 长视频，不被当 Shorts）；hook2 改「一箱白雪」；title「我妈寄来一箱雪：一个农村家庭的快递」；DH 占比按实测 44.6%（原估 36.2% 已作废）。",
  "backfill": {
-  "final": 184.617,
-  "dh_actual": 87.833,
-  "dh_ratio": 0.4758,
+  "final": 185.45,
+  "dh_actual": 82.667,
+  "dh_ratio": 0.4458,
   "chart_actual": 83.783,
   "note": "按实际 clip 时长回填（含 h3 exact 最小 119/124 帧）",
   "dh_parts": [
@@ -587,10 +574,6 @@
    ],
    [
     "dh18",
-    5.17
-   ],
-   [
-    "dh16",
     5.17
    ]
   ]

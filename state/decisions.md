@@ -5064,3 +5064,11 @@ python3 scripts/publish_all.py --slot N
 - ③ 体检：heartbeat.check_sph_skipped（preflight OK 但当天已发缺 sph → ALERT）+ check_publish_due（到点+10min 应发未发）实测正常
 - ④ 18:00 c24：API 直发优先 + 17:50 preflight + 17:55 预核；ego 不稳仍是变量（API 失败会再 partial）
 - 今天 publish 侧 4 个坑：补发被当上次发布 / ego SESSION_FAIL 降级 / upsert 覆盖平台 / sph 15.3h 断线 → 记事故账
+
+## D-20261217-28 · 三条 YouTube 试点全部上线（pilot01 Shorts / pilot02、03 长视频）
+- 时间：2026-12-17 14:15（脚本生成）
+- pilot01 itfn2YAx_so（Public 11:58，Shorts 版式；导流 dOicWsnjxJk 12:05）→ 12h 判点 23:58
+- **pilot02** 7xl1dWO3ypE（b6b790dc / 187.58s=3:07；Public **14:11**）→ 12h 判点 **12-18 02:11**
+- **pilot03** uIZ6HmV9Lkw（e6761eb0 / 185.46s=3:05；Public **14:03**）→ 12h 判点 **12-18 02:03**
+- 两条 >3min 竖版 = 长视频 ✓；自检过（可播/无黑屏/标题描述一致/角标左下）；Shorts 切片先不发（pilot01 重切 0–26.25s 已备；pilot02 待加 CTA 再送审）
+- 判据：首轮 12h≥30 且 48h AVD≥60s（pilot01 为 Shorts 口径，另记；pilot02/03 为长视频口径）
