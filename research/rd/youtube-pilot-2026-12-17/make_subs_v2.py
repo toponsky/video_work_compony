@@ -181,13 +181,14 @@ def main():
         return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip())
     events=[]
     s0=s['shots'][0]
+    h1=(s0.get('hook_text1') or a.hook_text1); h2=(s0.get('hook_text2') or a.hook_text2)
     # 标题卡 hook
     if a.hook1 and a.hook2:
         d1=dur(a.hook1); d2=dur(a.hook2)
         t=0.70; t1=t+d1
-        events += events_for_shot(s0, a.hook_text1, t, min(t1,7.6))
+        events += events_for_shot(s0, h1, t, min(t1,7.6))
         t2=t1+0.35; t3=min(t2+d2,7.75)
-        events += events_for_shot(s0, a.hook_text2, t2, t3)
+        events += events_for_shot(s0, h2, t2, t3)
     for sh in s['shots']:
         if sh is s0: continue
         ev=events_for_shot(sh)

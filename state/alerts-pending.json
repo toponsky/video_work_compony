@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "key": "login-fail",
+  "title": "平台登录失效：sph",
+  "body": "需扫码；见 state/platform-keepalive.log",
+  "tries": 1,
+  "at": "2026-12-17T10:20:20+00:00"
+ }
+]

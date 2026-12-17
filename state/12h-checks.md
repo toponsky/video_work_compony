@@ -29,3 +29,8 @@
 - **c29（06:10）预计同**：sph 未恢复 → 未核；Pi 原始 DB 可查 T+3h。
 - **P-11 已修**：`scripts/check_12h.py`（01:28）——`UNVERIFIED_SPH_DOWN` → 写「未核（数据缺：UNVERIFIED_SPH_DOWN；0 为占位）」；真 0（已采到且=0）才判异常；基线 n=0 不默认正常；输出 `[snap=…]`。changelog `state/changelog-check-12h-p11-20261217.md`。
 - **P-12**（sync_company 标题匹配漏配记 0 → 修匹配 + 回补）/ **P-13**（12h/48h 判点表加 `data_ok`/`match_method`/`raw_views`）→ 已转开发部。
+
+## 2026-12-17 06:13 GMT 12h 判点
+- 就尝一只（20261214-c29-onebite / c29 / 发布 2026-12-16 18:09 UTC / 12.1h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c29, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据缺：UNVERIFIED_SPH_DOWN；sph 300342 未采到，0 为占位）（完播/AVG 未采到）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
+
+本轮 1 条，异常 0 条

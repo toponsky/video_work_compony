@@ -1,0 +1,37 @@
+{
+ "captured_at": "2026-12-17T09:14:00+00:00",
+ "rows": {
+  "20261217-news-rppi": {
+   "status": "published_partial",
+   "platforms": [
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T08:31:58.659670+00:00",
+   "note": "【19:36 协调员回填】RPPI v3（补全片 AI 角标版，sha **c48487d1e5a7** / 50.333s / 16,868,393B / 19:17:21）→ 审查部复签 **19:29:27** → 12-17 slot1 ready。v1 55efdf69 / v2 3c5b7fca 留档；18:00 打回项全修：图卡重排（s5=c1-deal 成交 / s6=c2-region 房屋涨幅 / s7=c3-index 指数）+ E4 15.25（dh-s3 重渲 seed 20261291）+ 补 sources 480k/485k + 角标左下全片 + short 16 字；ASR 8/8=1.0；audio_gap 0.01。发布位 12-17 08:30 slot1（事件 12-16 11:00 → 12-17 08:30 = 21.5h ≤24h）。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph｜sph 300342→dy+xhs partial，待补 sph",
+   "views": 0,
+   "likes": 0,
+   "shares": 0,
+   "comments": 0,
+   "video_id": null,
+   "video_path": "content/output/pub/20261217-news-rppi.mp4",
+   "type": "news"
+  },
+  "20261213-insight-wrapfilm": {
+   "status": "published_partial",
+   "platforms": [
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T08:34:00.211234+00:00",
+   "note": "【18:31 协调员修】slot2 原 slug=wrapfilm 但 file/qc/title/sha/dur=ricepot（ricepot 已被审查部打回：镜1 2.2s 乱码）→ 字段已全部改为 wrapfilm（final 12-13 19:45 / 2a33d736 / 15.42s）；**重烧 1 行（6.5–10.1s「菜/里」）→ 新 final sha → 新 qc → 审查部 08:00 前复签**；重烧未成 → slot2 空 + 报备。 ｜12-17 值班 19:08 更新：sha 2a33d736 → **8b0dfca2**（审查部 17:35 预审仅 1 处 subs 不过 → 只重烧 1 行 event2「一掀开保鲜膜，\\N水珠全顺着膜滴进菜里」，18:57:12 / 17,346,312B / 15.42s；旧 2a33d736 留档 final-v1-subwrap；新 qc 18:58 fails[] / ASR 0.812/1.000/0.970 / −15.02 / audio_gap 0.11 / assemble_check OK；human 空 留 审查部；已送 审查部 复签 → 复签后 status=ready + 复跑）；file/qc/title/short 已 指向 wrapfilm（协调员 18:31 修） ｜**12-16 19:16 生活真相组回填 ready**：审查部复签 2026-12-16T19:14:23（sha 8b0dfca2；六项；gate_align 1 OK/0 FAIL；06-qc.md 已写）；重烧版 final 8b0dfca2 / 15.42s / qc 19:03；合规拼图 audit-frames-16.png + asr-medium.json + g5-evidence §6 在片目录。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph｜sph 300342→dy+xhs partial，待补 sph",
+   "views": 0,
+   "likes": 0,
+   "shares": 0,
+   "comments": 0,
+   "video_id": null,
+   "video_path": "content/output/pub/20261213-insight-wrapfilm.mp4",
+   "type": "insight"
+  }
+ }
+}

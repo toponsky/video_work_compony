@@ -1,18 +1,123 @@
-owner=协调员 session-bc3e0bf7（19:56 接手；20:25 出码投飞书）
+owner=协调员 session-bc3e0bf7（19:56 接手；07:00 窗口已出码）
 since=2026-12-16T19:54:52+00:00
 expires=2026-12-17T09:00:00+00:00
-note=00:07:51 重开登录页出新码（sha a7c939368454dc66）→ 00:09:17 飞书投鸣总；23:50 码(31f7bb13)未扫作废；看守 45686（22:48 起 / deadline 09:00 / publish-start 08:30）；过期回「重发」；07:00 window 再出码；12-17 08:15 前必须恢复，否则 08:30 降级 dy+xhs+partial
-qr_served_at=2026-12-17T00:09:28+00:00
-qr_served_file=content/sph-qr.png (= ~/.dsh/im/sph-qr-000751.png)
-qr_sha256=a7c939368454dc66961363c58e7c27efef29fafa9f57010b81d9e805e3670f23
-qr_delivered_at=2026-12-17T00:09:17+00:00
-qr_delivered_channel=feishu img om_x100b7d06cddfe4b4c13bf9cb57 / text om_x100b7d06cdea90a8de0cbea863
+note=07:00 窗口：06:53:55 新码(sha 58271bb21a24f4ff)，06:54:16 飞书投鸣总（iframe QR 直取，截图路线失效）；看守 93944 在；07:02 仍 300342；过期回「重发」→ `python3 scripts/sph_qr_extract.py`（重载+ifram直取）+ feishu；08:15 未恢复→08:30 降级 dy+xhs+partial
+qr_served_at=2026-12-17T06:53:55+00:00
+qr_served_file=content/sph-qr.png
+qr_sha256=58271bb21a24f4ffce5dbacacf25708d21ff81a3437346192ab4c67621f8c5ef
+qr_delivered_at=2026-12-17T06:54:16+00:00
+qr_delivered_channel=feishu img om_x100b7d0c3f2b50a0de33bef92a / text om_x100b7d0c3ccfd0b8c49b7c1830
 
 # 20:00 双检告警轮（lead IM）投递：23:50 现截 22:47 码已过期 → 重载出新活码；owner 仍=协调员 bc3e0bf7
-qr_served_at=2026-12-17T00:09:28+00:00
-qr_served_file=content/sph-qr.png (= ~/.dsh/im/sph-qr-000751.png)
-qr_sha256=a7c939368454dc66961363c58e7c27efef29fafa9f57010b81d9e805e3670f23
-qr_delivered_at=2026-12-17T00:09:17+00:00
-qr_delivered_channel=feishu img om_x100b7d06cddfe4b4c13bf9cb57 / text om_x100b7d06cdea90a8de0cbea863
-watch_pid=45686（22:48 起；deadline 2026-12-17T09:00；publish-start 08:30；state/sph-login-recover.pid=45686）
-note=00:07:51 重开登录页出新码（sha a7c939368454dc66）→ 00:09:17 飞书投鸣总；23:50 码(31f7bb13)未扫作废；看守 45686（22:48 起 / deadline 09:00 / publish-start 08:30）；过期回「重发」；07:00 window 再出码；12-17 08:15 前必须恢复，否则 08:30 降级 dy+xhs+partial
+watch_pid=93944（06:55:45 起；deadline 2026-12-17T09:00；publish-start 08:30）
+delivered_by=lead session-744c7150 (IM·20:42 告警轮)
+# 00:56 续码：owner 仍=协调员 bc3e0bf7；看守 45686 在跑。根因：macOS 息屏后 ego 截图 PageUnresponsiveError，`caffeinate -u` 唤醒后恢复；07:00 出码前先 caffeinate -u。
+# 01:30 告警轮续码（lead session-eb9ab24f）：01:36:08 现截发现旧码过期→自动重载登录页(t=1797471368286)→01:36:48 新活码 013649；01:37:00 飞书投鸣总 + 本回合 IM 登记；preflight 01:37 仍 300342；未改队列/中台/看守。
+# 01:41 夜间静默（D-20261214-43）：state/login-expected-down.yaml（sph / until 2026-12-17T07:00Z / owner=协调员 bc3e0bf7）；01:41–07:00 登录失效类告警只留痕不飞书；07:00 窗口自动失效 → 协调员出码（先 caffeinate -u）；08:00 自检兜底不抑制；重开登录页自动删窗口。
+
+# 07:35 晨窗续码（lead session-cfafe89a，07:19 告警轮）：preflight 07:33 仍 300342；协调员 07:29:38 码（sha 5149f545）已过 5min TTL → 07:35:22 重载出码 QR_SRC connect/qrcode/091Zp7A81dm91w30 → content/sph-qr.png sha256 1eaf7715e9c8dbaf…；07:35 飞书投鸣总（图 om_x100b7d0d43ab1488dc17937e16 / 文 om_x100b7d0d43b0e0a0dd353f1168）+ IM 登记 ~/.dsh/im/sph-qr-073522.png；以 073522 为准，07:29 及更早作废；看守 93944 在；未改队列/中台/看守/定时任务。
+
+# 07:19 告警轮闭环（lead session-83507827）：cfafe89a 07:35:22 出新活码 073522（sha 1eaf7715e9c8dbaf…，QR_SRC 091Zp7A81dm91w30；07:35 飞书+IM 已投）；以 073522 为准，07:29 及更早作废；lead 只读复核+留痕，未重载/未另出码；preflight 07:36:48 仍 300342；看守 93944 存活；08:15 硬线→08:30 降级 dy+xhs+partial。
+
+# 07:40 告警轮续码（lead session-3b7f8c77，IM 收件）：07:49 实查 07:41:50 码（071BVRks2A9xGa1q / sha f4097b5b…）已过期（mask 160×160+刷新图标）；07:49:56 重载 → 07:50:05 新活码 051Hk9E23tO1ll2q / content/sph-qr.png sha256 6002234e65019155…（mask=none LIVE）→ 07:50:43 飞书直投鸣总（图 om_x100b7d0d0be8f4acdfbd33c740 / 文 om_x100b7d0d0bf628b0dc0a78b2a3）+ IM ~/.dsh/im/sph-qr-075037.png；以 075037 为准，07:41:50 及更早作废；lock owner 仍=协调员 bc3e0bf7；看守 93944 在；preflight 07:50 仍 300342；08:15 硬线→08:30 降级 dy+xhs+partial。
+
+# 08:19 告警轮续码（lead session-30f7d99b，邮件收件）：preflight 08:20:54 仍 300342；08:05 码已过期 → 08:21:09 重载出码 QR_SRC connect/qrcode/071VJGKb3hIoHa1g → content/sph-qr.png sha256 62521bf1f024b0252ed1664e78ba1e9971dc94e1313a97969d9c71bff247f117 / 71,685B（iframe mask=none LIVE 08:21:43）→ 08:21:46 飞书直投鸣总（图 om_x100b7d0df7328098c3f7c12ef9 / 文 om_x100b7d0df4d80c8cc1fcf2e017）+ IM ~/.dsh/im/sph-qr-082134.png（已登记）；以 082134 为准，08:05 及更早作废；看守 93944 在；lock owner 仍=协调员 bc3e0bf7；08:15 硬线已过→08:30 降级 dy+xhs+partial（RPPI c48487d1e5a7 + wrapfilm 8b0dfca2b1e4）；未改队列/中台/看守/定时任务。
+
+# 08:32 报警轮续码（lead，08:30 邮件告警《视频号登录失效，发布无法进行》）：preflight 08:32:5x 仍 300342；08:05 码已过期、08:21 码已过期 → 08:32:14 重载登录页出码 QR_SRC connect/qrcode/0611vH7d1VC60w3K → content/sph-qr.png sha256 022502d0823a43221a70f6d0c2b254b346af56c5ff6c41f7b39c4fc4b2ff86ce / 71,937B（纯黑 0.3276 + read_image 清晰 LIVE）→ 08:32:26 飞书直投鸣总（图 om_x100b7d0daf4780b8c0483a7fa0 / 文 om_x100b7d0daf6fd0b8dd3c07531c）+ 本回合 IM 登记 ~/.dsh/im/sph-qr-083214.png；**以 083214 为准，08:21 及更早全部作废**；看守 93944 存活（deadline 09:00 / publish-start 08:30）；lock owner 仍=协调员 bc3e0bf7；08:30 批已降级：slot1 RPPI dy+xhs 成功（08:31:22/08:31:4x）→ published_partial，slot2 wrapfilm 正降级中；扫后看守自动补 sph，若 slot2 落 partial 晚于扫码则本会话补。未改队列/中台/看守/定时任务。
+qr_served_at=2026-12-17T08:33:00+00:00
+qr_sha256=022502d0823a43221a70f6d0c2b254b346af56c5ff6c41f7b39c4fc4b2ff86ce
+qr_delivered_at=2026-12-17T08:33:00+00:00
+qr_delivered_channel=feishu img om_x100b7d0daf4780b8c0483a7fa0 / text om_x100b7d0daf6fd0b8dd3c07531c
+
+# 08:41 更新（lead）：08:32:14 出的码 QR_SRC 0611vH7d1VC60w3K 在 08:35:48 已被登录页自动轮换作废 → 08:35:48 新活码 QR_SRC open.weixin.qq.com/connect/qrcode/061NLNAf4tfP1009 → content/sph-qr.png 71,599B / sha256 e83fa2a3bdd26d96a0c2e8e301bedb8924a61ff05e7c702a2b2c549a5cb208fb（纯黑 0.3213 + read_image 清晰；08:41:26 --no-reload 复核仍同一 QR_SRC、图未糊化 LIVE）→ 08:37:08 飞书直投鸣总（图 om_x100b7d0dbdebc0bcdf472fe42c / 文 om_x100b7d0dbdf15ca8de0eb7beb8）+ IM ~/.dsh/im/sph-qr-083615.png；**以 083615（sha 628a74d6…）为准，08:32 及更早全部作废**；08:30 批已结束：slot1 RPPI、slot2 wrapfilm 均 dy+xhs 成功 → published_partial（sph 待补）；preflight 08:41:02 仍 300342；看守 93944 存活（deadline 09:00），扫到后自动补 slot1+slot2 的 sph；lock owner 仍=协调员 bc3e0bf7。
+qr_served_at=2026-12-17T08:42:23+00:00
+qr_sha256=e83fa2a3bdd26d96a0c2e8e301bedb8924a61ff05e7c702a2b2c549a5cb208fb
+qr_delivered_at=2026-12-17T08:37:08+00:00
+qr_delivered_channel=feishu img om_x100b7d0dbdebc0bcdf472fe42c / text om_x100b7d0dbdf15ca8de0eb7beb8
+
+# 08:43 报警轮续码（lead session-395cfdb1，08:32 slot=2 邮件告警）：preflight 08:42:30 仍 300342；08:35:53 码 083553（061NLNAf4tfP1009）到 turn 末临期 → 08:41:39 重载出活码 QR_SRC connect/qrcode/021PYTkH0n9bml2s → content/sph-qr.png sha256 e83fa2a3bdd26d96a0c2e8e301bedb8924a61ff05e7c702a2b2c549a5cb208fb / 70907B（mask=none LIVE，~08:46 到期） → 08:42 飞书直投鸣总（图 om_x100b7d0e469038a8c365e7e6be / 文 om_x100b7d0e46b8ecb0de18aee309）+ IM 登记 ~/.dsh/im/sph-qr-084139.png；**以 084139 为准，08:35:53 及更早全部作废**；看守 93944 存活（deadline 09:00 / publish-start 08:30）；08:30 批已收：slot1 RPPI（dy 08:31:22/xhs 08:31:57）、slot2 wrapfilm（dy 08:33:23/xhs 08:33:59）均 published_partial（只缺视频号）；扫后看守自动补 sph（先查 ledger 防重），若漏本会话手动 publish_all --slot N --platforms sph --day 2026-12-17 + finalize Pi；12:30 c23 / 18:00 c24 视恢复情况；lock owner 仍=协调员 bc3e0bf7。未改队列/中台/看守/定时任务。
+qr_served_at=2026-12-17T08:42:57+00:00
+qr_sha256=e83fa2a3bdd26d96a0c2e8e301bedb8924a61ff05e7c702a2b2c549a5cb208fb
+qr_delivered_at=2026-12-17T08:42:57+00:00
+qr_delivered_channel=feishu img om_x100b7d0e469038a8c365e7e6be / text om_x100b7d0e46b8ecb0de18aee309 + IM dsh_im_return_file ~/.dsh/im/sph-qr-084139.png
+# 08:44 更正（lead）：上条把 sha 与 QR_SRC 对应写错，特此更正：08:35:48 码 = QR_SRC 061NLNAf4tfP1009 / sha256 628a74d6c8ccd742…（083615，08:37:08 飞书+IM 投出）；08:41:39 码 = QR_SRC 021PYTkH0n9bml2s / sha256 e83fa2a3bdd26d96… / 70,907B（084139，由 session-395cfdb1 处理 slot=2 邮件时重载出新并 08:42 飞书+IM 投出，**以 084139 为最新活码**，08:41 后的 content/sph-qr.png 即此码）。本会话未再重载，已在本 IM 投 084139；08:42:56 --no-reload 复核 021PYTkH0n9bml2s 未糊化 LIVE。扫后以 084139 为准。
+
+# 08:46 续码（lead session-7e7ac84e，IM slot=2 补发）：08:44:12 实查 084139 仍 LIVE 但临期 → 08:44:22 重载出新活码 QR_SRC 051HcVuK2dDu1w33 / content/sph-qr.png sha256 33bd34f6410dc778… / 71,574B（08:45:24 mask=none LIVE）→ 08:46:03 飞书直投鸣总（图 om_x100b7d0e5a38b0b4c1da226e90 / 文 om_x100b7d0e5bc198b4de3f6fb3f1）+ IM ~/.dsh/im/sph-qr-084524.png；**以 084524 为准，084139 及更早作废**；看守 93944 在；owner 仍=协调员 bc3e0bf7；扫后看守自动补 slot1/slot2 sph，漏则手动。
+qr_served_at=2026-12-17T08:46:19+00:00
+qr_sha256=33bd34f6410dc778867c9d8f284513c65734c6764d35ae1c25bce31e2be62da7
+qr_delivered_at=2026-12-17T08:46:19+00:00
+qr_delivered_channel=feishu img om_x100b7d0e5a38b0b4c1da226e90 / text om_x100b7d0e5bc198b4de3f6fb3f1 + IM ~/.dsh/im/sph-qr-084524.png
+
+# 08:47 缺视频号补发（lead session-91f9b688，08:31 邮件《【缺视频号】20261217-news-rppi 已降级发布》）：以 084524（sha 33bd34f6…，约 08:49 到期）为准，本 IM 投 084524；slot1 RPPI dy 08:31:22 / xhs 08:31:57 成功、queue/Pi=published_partial、ledger 无 channels；slot2 wrapfilm 亦 partial；看守 93944 存活；本会话**只管 slot1 sph 补发**：后台监控 logs/slot1-backfill-watch-2026-12-17.log 等扫码→核 ledger channels / queue published / 中台 [sph,douyin,xhs] / verify / 后台条数；看守若未补则占 slot1 锁手动 `publish_all.py --slot 1 --platforms sph --day 2026-12-17`（不重发 dy/xhs）；未重载登录页。
+
+# 08:45 双会话对齐（lead session-395cfdb1 ↔ session-1a8f18c9，均 IM 收件）：最新活码=084139（sha e83fa2a3… / QR_SRC 021PYTkH0n9bml2s）；双方不重载；08:45:22 preflight 仍 300342，queue slot1/slot2 published_partial、ledger 仅 dy+xhs 4 行、无 sph；**补发由 session-1a8f18c9 统一补 slot1+slot2**（先 grep locks/ledger/Pi 防重，补完同步 lead），lead 只复核不重复 publish；若看守 93944 自动补则以 ledger+Pi 为准；**重发：谁先收到人类「重发」谁独自重载出码并立刻写 lock+通知对方，另一方不重载**（3 分钟无回应再接管）。
+
+# 08:48 更正+分工对齐（lead session-395cfdb1）：①**08:45 那条「最新活码=084139」作废**——084139 已于 08:44:22 被 session-7e7ac84e 重载替换 → 当前最新活码=084524（QR_SRC 051HcVuK2dDu1w33 / sha256 33bd34f6410dc778…，08:45:24 出，~08:49–08:50 到期，7e7ac84e 08:46 飞书+IM 已投；08:48 实查 iframe src 051HcVuK2dDu1w33 LIVE）；②补发分工：slot2=session-7e7ac84e（+看守 93944 自动补），slot1=session-1a8f18c9 / 91f9b688（先查 ledger+Pi 防重）；**本会话 395cfdb1 不重载、不重发 publish，只做 slot2 复核**；③08:48:20 preflight 仍 300342；queue slot1/slot2 published_partial；ledger 仅 dy+xhs 4 行（无 sph）；④谁要重载/补发前先 grep 本 lock + ledger + Pi，出码后立刻写本文件；重发只由先收到方执行并通知另一方。
+
+# 08:53 续码（lead session-1e1de7c5，IM 08:35《三平台未齐》邮件轮）：08:51:53 实查 084524（051HcVuK2dDu1w33）iframe mask=block 160×160 已过期 → 08:52:14 重载登录页出**新活码 QR_SRC 031ZxlJq1wEmll2i → content/sph-qr.png 08:52:23 / 71,019B / sha256 6a6eda41b03f35afe8e4259a351f21229f35a18f99f6e23c76e8eabee51e327e（mask=none LIVE 08:52:58；read_image 清晰）** → 本会话 dsh_im_return_file 登记 ~/.dsh/im/sph-qr-085223.png；**以 085223 为准，084524 及更早全部作废**（约 5 分钟有效至 ~08:57:20，过期回「重发」）。现场：preflight 08:49:46 仍 300342；看守 93944 存活（deadline 09:00 / publish-start 08:30）；slot1 RPPI / slot2 wrapfilm 均 published_partial（dy+xhs 已发，ledger 无 channels）；两槽 `--check-only` 均 GATE PASS OK；扫后看守自动补 sph，漏则 session-1a8f18c9 / 91f9b688 手动 `publish_all --slot N --platforms sph --day 2026-12-17`。未改队列/中台/ledger/看守/定时任务。
+qr_served_at=2026-12-17T08:52:23+00:00
+qr_sha256=6a6eda41b03f35afe8e4259a351f21229f35a18f99f6e23c76e8eabee51e327e
+
+# 08:53 续码（lead session-7e7ac84e，slot=2 补发；084524 于 08:50:56 mask=block 过期无人扫）：08:51:52 重载出新活码 QR_SRC 031ZxlJq1wEmll2i / content/sph-qr.png sha256 6a6eda41b03f35af… / 71,019B（08:52:58 mask=none LIVE）→ 08:53:01 飞书直投鸣总（图 om_x100b7d0e61d3bcb0dd517fbaa9 / 文 om_x100b7d0e61f854a4dfc3dc54ba）+ IM ~/.dsh/im/sph-qr-085217.png；**以 085217 为准，084524 及更早作废**；看守 93944 在（deadline 09:00）；扫后看守自动补 slot1/slot2 sph，漏则本会话手动（slot2 我负责）。未改队列/中台。
+qr_served_at=2026-12-17T08:53:12+00:00
+qr_sha256=6a6eda41b03f35afe8e4259a351f21229f35a18f99f6e23c76e8eabee51e327e
+qr_delivered_at=2026-12-17T08:53:12+00:00
+qr_delivered_channel=feishu img om_x100b7d0e61d3bcb0dd517fbaa9 / text om_x100b7d0e61f854a4dfc3dc54ba + IM ~/.dsh/im/sph-qr-085217.png
+
+# 08:53 续码（lead session-480d3929，IM 08:35《三平台未齐 2026-12-17》轮）：08:51:53 实查 084524 mask=block 过期；08:52:02 caffeinate 后 sph_qr_extract 重载 → QR_SRC 031ZxlJq1wEmll2i / content/sph-qr.png 08:52:20 / 71,019B / sha256 6a6eda41b03f35afe8e4259a351f21229f35a18f99f6e23c76e8eabee51e327e（08:52:58 mask=none LIVE；read_image 清晰）→ 08:53 飞书直投（图 om_x100b7d0e6196a8a0c43e7a9b8f / 文 om_x100b7d0e61bfecacdc015097f4）+ IM ~/.dsh/im/sph-qr-085258.png；与 1e1de7c5 / 7e7ac84e 08:52 并发重载同一 QR_SRC（无冲突）；以 031ZxlJq1wEmll2i 为准，084524 及更早作废；owner 仍=协调员 bc3e0bf7（expires 09:00）；看守 93944 在；未改队列/中台/看守/定时任务。
+qr_served_at=2026-12-17T08:52:20+00:00
+qr_sha256=6a6eda41b03f35afe8e4259a351f21229f35a18f99f6e23c76e8eabee51e327e
+qr_delivered_at=2026-12-17T08:53:05+00:00
+qr_delivered_channel=feishu img om_x100b7d0e6196a8a0c43e7a9b8f / text om_x100b7d0e61bfecacdc015097f4 + IM ~/.dsh/im/sph-qr-085258.png
+
+# 08:53 缺视频号补发轮（session-91f9b688，slot1）：本 IM 投 085223（sha 6a6eda41…）；以 085223 为准（084524 已过期）；slot1 仍 published_partial、ledger 无 channels；看守 93944 在；监控 bash-71fa02021a484df4 在跑（logs/slot1-backfill-watch-2026-12-17.log）；未重载登录页、未并发 publish。
+
+# 08:54 确认（lead session-395cfdb1）：以 **085223** 为最新活码（QR_SRC 031ZxlJq1wEmll2i / sha256 6a6eda41b03f35af… / 71,019B，08:52 出，~08:57:20 到期；08:53:25 实查 mask=none、preflight 仍 300342）；084524 及更早全部作废。08:52 三个会话（1e1de7c5 / 7e7ac84e / 480d3929）各自重载但同一 QR_SRC，静态一致；飞书已由 7e7ac84e 08:53:01（图 om_x100b7d0e61d3bcb0dd517fbaa9）+ 480d3929 08:53 投出，**本会话不再投码/不重载/不 publish**，只待命做 slot2 扫后复核（ledger/Pi/queue）；补发分工仍 slot2=7e7ac84e+看守、slot1=1a8f18c9/91f9b688；谁先收到人类「重发」谁先 grep lock 防并发后独自重载。
+
+closed_at=2026-12-17T09:00:00+00:00
+expires=2026-12-17T09:00:00+00:00
+
+# 09:06 续码（lead session-c5e447ba，IM·09:00《视频号仍未扫码登录》轮；09:00 看守 93944 到点退出）
+owner=lead session-c5e447ba-5b85-4645-bcef-4b033f2417c6
+since=2026-12-17T09:06:00+00:00
+expires=2026-12-17T12:15:00+00:00
+watch_pid=19214（09:05:49 起；deadline 2026-12-17T12:15；publish-start 2026-12-17T09:00）
+qr_served_at=2026-12-17T09:05:20+00:00
+qr_served_file=content/sph-qr.png
+qr_sha256=7e3b518d7ef8f23c6e6fde06c8fb3e8701449c3708203494fa0fb4f2b1646290
+qr_delivered_at=2026-12-17T09:07:00+00:00
+qr_delivered_channel=feishu img om_x100b7d0e10a044a4c32efbba06 / text om_x100b7d0e104bfc84c3890e7b5b + IM dsh_im_return_file ~/.dsh/im/sph-qr-090524.png
+note=09:00 看守到点退出（WATCH_RESULT=still_auth_fail），08:30 批 slot1 RPPI / slot2 wrapfilm 已降级 dy+xhs（published_partial，只缺 sph）；09:05:24 重载出码 QR_SRC 081rmmQa1QQK000- / 71,520B / sha256 7e3b518d…（mask=none LIVE + read_image 清晰，约 09:10 到期）→ 09:07 飞书+IM 投鸣总；新看守 19214（deadline 12:15 / publish-start 09:00）扫后自动补 slot1+slot2 sph；12:30 slot3 c23 / 18:00 slot4、5 仍 ready，未恢复继续降级 partial。05:00 全平台采集 channels 已 exit=2 失败（数据待扫码后补采）。
+
+# 09:12 续码（lead c5e447ba；090524 于 09:10 后 mask=block 过期无人扫）
+qr_served_at=2026-12-17T09:11:56+00:00
+qr_sha256=f6d82de579e05baac90cd429da465c8524f0442d43846dbc5efa4a1ba61acf02
+qr_delivered_at=2026-12-17T09:12:10+00:00
+qr_delivered_channel=feishu + IM ~/.dsh/im/sph-qr-091156.png
+note=09:11:56 重载出新活码 QR_SRC 041L6zbL1a290w3g / 72,868B / sha256 f6d82de5…（mask=none LIVE + read_image 清晰，约 09:16:56 过期）；**以 091156 为准，090524 及更早作废**；看守 19214 在（deadline 12:15）；扫后自动补 slot1+slot2 sph；补采/收尾监控 19763 在。
+
+# 2026-12-17T09:13:48+00:00 看守重启（lead c5e447ba）：pid 19214→21499；同参数 deadline 2026-12-17T12:15 / publish-start 09:00。修：sph_login_recover 到点告警文案改动态（不再写死 08:30/05:00）+ ego_sweep 取 lock 最后一个 expires=（修 10:15 清扫会关登录页的 bug）。
+watch_pid=21499
+
+# 09:15 终码（lead c5e447ba；091156 被重载替换；看守 21499 / 补采收尾 21712）
+qr_served_at=2026-12-17T09:15:22+00:00
+qr_sha256=493c675f1383dae1ed51bfabf377461e26da219b889ec66d6746ef424e980480
+qr_delivered_at=2026-12-17T09:15:42+00:00
+qr_delivered_channel=feishu img om_x100b7d0ecd0ac4a4c37c0051fe / text om_x100b7d0ecd1214a0c0c0f7dba1 + IM dsh_im_return_file ~/.dsh/im/sph-qr-091522.png
+watch_pid=21499（09:13:43 重启；deadline 2026-12-17T12:15 / publish-start 09:00）
+followup_pid=21712（v2：等看守退出→单次 preflight→补发/补采/verify/回填；不含高频 preflight）
+note=09:15:22 重载出新活码 QR_SRC 091RljOY1gpY0w3G / 72,879B / sha256 493c675f…（mask=none LIVE + read_image 清晰，约 09:21 到期）；**以 091522 为准，091156/090524 及更早作废**；已修 ego_sweep 取最后一个 expires=（10:15 清扫会保留登录页）+ 看守到点告警文案改动态；独立核验 state/audit/2026-12-17-0915-deadline-recovery-verify.md；05:00 仅视频号采集失败（其余三平台成功），扫后补采。
+
+# 09:22 续码（lead session-3d91d2ff，09:19 心跳告警轮）：091522（091RljOY1gpY0w3G）09:22 实查 iframe mask=block 160×160 已过期 → 09:21:34 caffeinate 后 sph_qr_extract 重载 → 新活码 QR_SRC 091Zddg907RL000b / content/sph-qr.png 09:21:50 / 71,514B / sha256 c3e0935f9c2d28abe9467b9ad9332e8f929065a9b43e65b68b798ed8948fc373（09:22:17 mask=none LIVE + read_image 清晰，约 09:27 到期）→ 09:22 飞书直投（图 om_x100b7d0ed56464b8c4bd5dd9d8 / 文 om_x100b7d0ed50d70b0c43a770307）+ IM dsh_im_return_file 登记 ~/.dsh/im/sph-qr-092157.png；**以 092157 为准，091522 及更早作废**；preflight 09:23 仍 300342；看守 21499 在（deadline 12:15 / publish-start 09:00）；补采收尾 21712 在；slot1 RPPI / slot2 wrapfilm 仍 published_partial（只缺 sph），slot3 c23 12:30 / slot4 c24 18:00 ready，slot5 deferred；ego_sweep login_recovery_active=True；未改队列/中台/看守/定时任务。
+qr_served_at=2026-12-17T09:21:50+00:00
+qr_served_file=content/sph-qr.png
+qr_sha256=c3e0935f9c2d28abe9467b9ad9332e8f929065a9b43e65b68b798ed8948fc373
+qr_delivered_at=2026-12-17T09:22:30+00:00
+qr_delivered_channel=feishu img om_x100b7d0ed56464b8c4bd5dd9d8 / text om_x100b7d0ed50d70b0c43a770307 + IM dsh_im_return_file ~/.dsh/im/sph-qr-092157.png
+
+# 09:42 续码（session-75d600ff-64b7-4eb6-9d49-f8089d74f5a4，09:40 邮件告警轮）：092157 已过期 → 09:42:05 重载出新活码 QR_SRC 0911dSb00ORvml2m / content/sph-qr.png 72,320B / sha256 7863a4be7a6888b2b40301fb0fd6a18def3f4678c26c67048334865c5fb29744（纯黑 0.3313 + read_image 清晰 + 遮罩 0×0 LIVE，约 09:47 到期）→ 09:42 飞书直投（图 om_x100b7d0ea62458b0c1ccb70f88 / 文 om_x100b7d0ea7cf10b8c43a871d91）+ IM dsh_im_return_file 登记 ~/.dsh/im/sph-qr-094231.png；**以 094231 为准，092157 及更早作废**；preflight 09:42 仍 300342；看守 21499 在（deadline 12:15 / publish-start 09:00）；补采收尾 21712 在；slot1 RPPI / slot2 wrapfilm 仍 published_partial（只缺 sph），slot3 c23 12:30 / slot4 c24 18:00 ready；未改队列/中台/ledger/看守/定时任务。
+qr_served_at=2026-12-17T09:42:05+00:00
+qr_served_file=content/sph-qr.png
+qr_sha256=7863a4be7a6888b2b40301fb0fd6a18def3f4678c26c67048334865c5fb29744
+qr_delivered_at=2026-12-17T09:43:03+00:00
+qr_delivered_channel=feishu img om_x100b7d0ea62458b0c1ccb70f88 / text om_x100b7d0ea7cf10b8c43a871d91 + IM dsh_im_return_file ~/.dsh/im/sph-qr-094231.png

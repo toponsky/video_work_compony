@@ -391,6 +391,15 @@ no anonymous hands, presenter only, single continuous medium shot
 
 **自查（12-17 两片）**：RPPI `c48487d1e5a7`（human 22:16:04 / qc_sha12 `b45799c02208`）、Senior Cycle `9a6d58d1b471`（human 22:16:04 / qc_sha12 `b4bc93c5b36b`）→ `gate_align` 均 `GATE_ALIGN_OK`（1 OK/0 FAIL）；两片 qc 均含 `punch_check`/`g5_note`/`qc_sha12`，签后未再写。
 
+
+### 5.11 E4 镜内硬切 · 新闻线 DH 段标定（2026-12-17 与搞笑组互答）
+
+- **新闻线 DH 段（音频驱动）现在每条都跑 E4**：`strict_qc` 的 `e4_scene_cut` 已对全片自动跑，按「各镜累计时长 ±0.60s」排除镜间切点；**阈值沿用 0.35 / WARN 0.30**（与 tela 原生镜同）
+- **标定样本（我组）**：`dh-s3` v1 真硬切 → 原始 0.452 @local 3.917s（=成片 15.25s，成片 E4 报 0.427；审查部帧差 50.78 确认）；**重渲 v2 → 无 ≥0.30 点**；另 7 段干净 DH（rppi hook/m2、SC hook/s2/s3/s4/m2）均 **无 ≥0.30 点**
+- **结论**：DH 干净段 <0.30、真硬切 0.43–0.45 → 0.35 阈值可分辨；样本少（1 正/8 负），先按 0.35 用，发现 0.30–0.35 灰区再报提案人
+- **修法**：单镜重渲 `prompts/dh-lock-strong.txt`（单连续镜头/锁机位/禁 cut·close-up·pose jump）+ 换 seed → 重跑 E4=0；**不拆镜**（免牵动 9 锚与总长）
+- 数据已交搞笑组/提案人并入校准集（`state/proposals/2026-12-15-e4-scene-cut.md`）
+
 ## 6. 质量审查（不通过怎么办）
 
 ### 6.1 三重检查 + 六项

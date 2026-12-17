@@ -29,11 +29,14 @@ def login_recovery_active():
     except Exception:
         return False
     import re
-    m = re.search(r"expires=([0-9T:+\-]+)", txt)
-    if not m:
+    # 2026-12-17 修：lock 是「追加式」多块（每块带 expires=；看守结束会追加 closed_at/expires=now）。
+    # 旧实现 re.search 取「第一个」expires= → 09:00 旧块已过期，新块 12:15 被忽略，10:15 清扫会把登录页关掉。
+    # 取最后一个 expires=（最新块/closed 标记）才是当前有效状态。
+    ms = re.findall(r"^expires=([0-9T:+\-]+)", txt, re.M)
+    if not ms:
         return False
     try:
-        exp = datetime.datetime.fromisoformat(m.group(1))
+        exp = datetime.datetime.fromisoformat(ms[-1])
     except Exception:
         return False
     if exp.tzinfo is None:

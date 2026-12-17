@@ -33,7 +33,7 @@
    "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
    "short": "爱尔兰房价涨4.4% 中位40万",
    "desc": "CSO 10 月住宅物业价格指数：全国同比 +4.4%（前值 4.7%）；都柏林 +3.3%、都柏林外 +5.3%；中位 €403,000（都柏林 €500,000；DLR €684,411 最高 / Longford €205,000 最低）；10 月成交 4,788 笔 / €2.23bn（+5.2% yoy）；Border +8.1%、SE +8.0% 最强；指数 211.1（比 2007 峰值 +29.0%）。本视频由 AI 生成。#爱尔兰 #房价 #CSO #RPPI #AI生成",
-   "status": "ready",
+   "status": "published_partial",
    "platform": "sph",
    "line": "新闻",
    "gate": "ready",
@@ -43,9 +43,10 @@
    "duration": 50.33,
    "qcheck": "二查过（2026-12-16 19:36 协调员）：审查部 G5 **19:29:27**（sha c48487d1e5a7）；qc.json 19:29 fails=[]；duration 50.33；audio_gap 0.01；ASR 8/8=1.0；E4 hits=[]；badge 全片左下（10 帧核）；图卡对位（24.0 成交/30.0 房屋涨幅/36.0 指数）；gate_align --slug **1 OK/0 FAIL**；short 16 字 ✓；sources 480k/485k 已补。",
    "pending_reason": "",
-   "note": "【19:36 协调员回填】RPPI v3（补全片 AI 角标版，sha **c48487d1e5a7** / 50.333s / 16,868,393B / 19:17:21）→ 审查部复签 **19:29:27** → 12-17 slot1 ready。v1 55efdf69 / v2 3c5b7fca 留档；18:00 打回项全修：图卡重排（s5=c1-deal 成交 / s6=c2-region 房屋涨幅 / s7=c3-index 指数）+ E4 15.25（dh-s3 重渲 seed 20261291）+ 补 sources 480k/485k + 角标左下全片 + short 16 字；ASR 8/8=1.0；audio_gap 0.01。发布位 12-17 08:30 slot1（事件 12-16 11:00 → 12-17 08:30 = 21.5h ≤24h）。",
+   "note": "【19:36 协调员回填】RPPI v3（补全片 AI 角标版，sha **c48487d1e5a7** / 50.333s / 16,868,393B / 19:17:21）→ 审查部复签 **19:29:27** → 12-17 slot1 ready。v1 55efdf69 / v2 3c5b7fca 留档；18:00 打回项全修：图卡重排（s5=c1-deal 成交 / s6=c2-region 房屋涨幅 / s7=c3-index 指数）+ E4 15.25（dh-s3 重渲 seed 20261291）+ 补 sources 480k/485k + 角标左下全片 + short 16 字；ASR 8/8=1.0；audio_gap 0.01。发布位 12-17 08:30 slot1（事件 12-16 11:00 → 12-17 08:30 = 21.5h ≤24h）。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph",
    "sha": "c48487d1e5a7",
-   "file": "content/output/20261217-news-rppi/final.mp4"
+   "file": "content/output/20261217-news-rppi/final.mp4",
+   "published_at": "2026-12-17T08:31:58.659670+00:00"
   },
   {
    "slot": 2,
@@ -54,7 +55,7 @@
    "title": "保鲜膜别直接盖热菜",
    "short": "保鲜膜别直接盖热菜",
    "desc": "保鲜膜别直接盖热菜。左碗保鲜膜塌了、右碗盖盘子干爽；一掀开保鲜膜，水珠全顺着膜滴进菜里——换盘子盖。转给那个热菜直接盖保鲜膜的。本视频由 AI 生成。#生活小妙招 #保鲜膜 #热菜 #AI生成",
-   "status": "ready",
+   "status": "published_partial",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -63,7 +64,7 @@
    "sha256": "8b0dfca2b1e4634715609be1b8ca0beef98727f4809bddef7fe1f57ab0af6103",
    "duration": 15.42,
    "qcheck": "四查全过（2026-12-16 19:16 生活真相组回填）：qc 19:03 > final 18:57；fails=[]；human_checked **审查部** 2026-12-16T19:14:23 六项 + sha256_12=8b0dfca2b1e4（旧签 生活真相组 12-13 19:58:11 记 prev_*，仅对 12-16 前发布有效）；qca=8b0dfca2b1e4 与成片实测一致；gate_align 1 OK/0 FAIL（实跑 GATE_ALIGN_OK）；audio_gap OK 0.11s（15.42/15.31）；15.42s / 1080×1920 / --no-bgm / ASR 0.812·1.000·0.970 / −15.02 LUFS / E4 0；重烧字幕 event2 后 event1/3/4 未动；未发",
-   "note": "【18:31 协调员修】slot2 原 slug=wrapfilm 但 file/qc/title/sha/dur=ricepot（ricepot 已被审查部打回：镜1 2.2s 乱码）→ 字段已全部改为 wrapfilm（final 12-13 19:45 / 2a33d736 / 15.42s）；**重烧 1 行（6.5–10.1s「菜/里」）→ 新 final sha → 新 qc → 审查部 08:00 前复签**；重烧未成 → slot2 空 + 报备。 ｜12-17 值班 19:08 更新：sha 2a33d736 → **8b0dfca2**（审查部 17:35 预审仅 1 处 subs 不过 → 只重烧 1 行 event2「一掀开保鲜膜，\\N水珠全顺着膜滴进菜里」，18:57:12 / 17,346,312B / 15.42s；旧 2a33d736 留档 final-v1-subwrap；新 qc 18:58 fails[] / ASR 0.812/1.000/0.970 / −15.02 / audio_gap 0.11 / assemble_check OK；human 空 留 审查部；已送 审查部 复签 → 复签后 status=ready + 复跑）；file/qc/title/short 已 指向 wrapfilm（协调员 18:31 修） ｜**12-16 19:16 生活真相组回填 ready**：审查部复签 2026-12-16T19:14:23（sha 8b0dfca2；六项；gate_align 1 OK/0 FAIL；06-qc.md 已写）；重烧版 final 8b0dfca2 / 15.42s / qc 19:03；合规拼图 audit-frames-16.png + asr-medium.json + g5-evidence §6 在片目录。",
+   "note": "【18:31 协调员修】slot2 原 slug=wrapfilm 但 file/qc/title/sha/dur=ricepot（ricepot 已被审查部打回：镜1 2.2s 乱码）→ 字段已全部改为 wrapfilm（final 12-13 19:45 / 2a33d736 / 15.42s）；**重烧 1 行（6.5–10.1s「菜/里」）→ 新 final sha → 新 qc → 审查部 08:00 前复签**；重烧未成 → slot2 空 + 报备。 ｜12-17 值班 19:08 更新：sha 2a33d736 → **8b0dfca2**（审查部 17:35 预审仅 1 处 subs 不过 → 只重烧 1 行 event2「一掀开保鲜膜，\\N水珠全顺着膜滴进菜里」，18:57:12 / 17,346,312B / 15.42s；旧 2a33d736 留档 final-v1-subwrap；新 qc 18:58 fails[] / ASR 0.812/1.000/0.970 / −15.02 / audio_gap 0.11 / assemble_check OK；human 空 留 审查部；已送 审查部 复签 → 复签后 status=ready + 复跑）；file/qc/title/short 已 指向 wrapfilm（协调员 18:31 修） ｜**12-16 19:16 生活真相组回填 ready**：审查部复签 2026-12-16T19:14:23（sha 8b0dfca2；六项；gate_align 1 OK/0 FAIL；06-qc.md 已写）；重烧版 final 8b0dfca2 / 15.42s / qc 19:03；合规拼图 audit-frames-16.png + asr-medium.json + g5-evidence §6 在片目录。｜缺视频号(300342)，已降级发抖音+小红书，待扫码后补 sph",
    "backup": {
     "slug": "20261213-insight-wrapfilm",
     "file": "content/output/20261213-insight-wrapfilm/final.mp4",
@@ -73,7 +74,8 @@
     "qcheck": "四查全过（2026-12-15 23:54 实查）：qc 18:05:25 / fails=[] / human_checked 生活真相组 2026-12-13T19:58:11 六项齐 / qc 新于 final；15.42s / 1080×1920；sha 2a33d7365522；gate_align 1 OK/0 FAIL；未发布。",
     "note": "B1：ricepot 文件/QC 异常 → 顶 12-17 slot2；顶上后仍须过发布闸。"
    },
-   "pending_reason": "wrapfilm 待重烧字幕 1 行（6.5–10.1s）→ 新 final/qc → 审查部复签（08:00 前）；未成 → 空槽报备。"
+   "pending_reason": "wrapfilm 待重烧字幕 1 行（6.5–10.1s）→ 新 final/qc → 审查部复签（08:00 前）；未成 → 空槽报备。",
+   "published_at": "2026-12-17T08:34:00.211234+00:00"
   },
   {
    "slot": 3,
@@ -348,5 +350,25 @@
  "top_updated_at": "2026-12-16T19:22:42+00:00",
  "top_updated_by": "协调员 session-bc3e0bf7（19:25；生产班 19:21 请求；值班 19:22 复核保留）",
  "pending_production": [],
- "sph_note": "sph 300342（12-15 19:00 扫码 24h 到期；19:17 复检）；值班 19:23–19:55 出码/飞书 4 次（19:40:43、19:51:16 清晰码 已发 鸣总，2min 内未扫过期；19:31/19:53 误发过期码各1次已说明）；19:56 让出 owner=协调员 bc3e0bf7；看守 16622 在；12-17 08:15 前 未恢复 → 08:30 降级 dy+xhs+partial+报备；07:00 再出码 window 备选。"
+ "sph_note": "sph 300342（12-15 19:00 扫码 24h 到期；19:17 复检）；值班 19:23–19:55 出码/飞书 4 次（19:40:43、19:51:16 清晰码 已发 鸣总，2min 内未扫过期；19:31/19:53 误发过期码各1次已说明）；19:56 让出 owner=协调员 bc3e0bf7；看守 16622 在；12-17 08:15 前 未恢复 → 08:30 降级 dy+xhs+partial+报备；07:00 再出码 window 备选。",
+ "slots_locked_at": "2026-12-17T07:57:35+00:00",
+ "slots_locked_by": "协调员 session-bc3e0bf7（12-17 08:00 值守；D-11 ③）",
+ "slots_locked": {
+  "08:30": [
+   "20261217-news-rppi",
+   "20261213-insight-wrapfilm"
+  ],
+  "12:30": [
+   "20261216-c23-sausage-3shot"
+  ],
+  "18:00": [
+   "20261216-c24-quilt-3shot"
+  ],
+  "deferred": [
+   "20261217-longform-03"
+  ],
+  "empty": [
+   5
+  ]
+ }
 }

@@ -462,7 +462,20 @@ def main():
         return 0
     log("WATCH_RESULT=still_auth_fail（到点仍未扫码，未补发；登录页保持打开）")
     expire_lock()
-    alert("urgent", "视频号仍未扫码登录", "看守到点仍未恢复，08:30/05:00 的发布与采集会失败，需人工扫码。")
+    # 2026-12-17 修文案：旧文案硬编码「08:30/05:00 会失败」与事实不符（08:30 已降级发 dy+xhs，
+    # 05:00 已失败）。改为按当前未补条目与下一批发布动态说明，避免告警误导。
+    _pend = []
+    try:
+        _day = load_day()
+        _pend = pending_slots(_day)
+        _ptxt = "、".join(f"slot{s} {slug}" for s, slug in _pend) or "无 published_partial 待补"
+        _dlt = datetime.datetime.fromtimestamp(deadline).strftime("%H:%M")
+    except Exception:
+        _ptxt, _dlt = "待补清单读取失败", "?"
+    alert("urgent", "视频号仍未扫码登录",
+          f"看守到点（{_dlt}）仍未恢复（300342）；待补 {len(_pend)} 条：{_ptxt}。"
+          "后续发布（12:30/18:00）与当日视频号采集会受影响，需人工扫码：\n"
+          "过期二维码不可用，回「重发」出新码；扫完回一句「已扫」。")
     return 3
 
 

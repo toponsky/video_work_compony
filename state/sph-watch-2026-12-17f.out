@@ -1,0 +1,68 @@
+2026-12-17T09:05:49 ===== recover watch start deadline=2026-12-17 12:15:00 =====
+2026-12-17T09:05:56 #1 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:07:39 #6 看守中 url=login
+2026-12-17T09:09:09 #10 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:09:50 #12 看守中 url=login
+2026-12-17T09:11:52 #18 看守中 url=login
+2026-12-17T09:12:21 #19 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:13:43 ===== recover watch start deadline=2026-12-17 12:15:00 =====
+2026-12-17T09:14:47 #1 preflight rc=1 ERROR 自检接口返回 -1 TypeError: Failed to fetch url=login
+2026-12-17T09:16:29 #6 看守中 url=login
+2026-12-17T09:16:56 #7 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:18:38 #12 看守中 url=login
+2026-12-17T09:20:07 #16 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:20:48 #18 看守中 url=login
+2026-12-17T09:22:51 #24 看守中 url=login
+2026-12-17T09:23:17 #25 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:24:59 #30 看守中 url=login
+2026-12-17T09:26:28 #34 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:27:09 #36 看守中 url=login
+2026-12-17T09:29:11 #42 看守中 url=login
+2026-12-17T09:29:38 #43 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:31:20 #48 看守中 url=login
+2026-12-17T09:32:49 #52 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:33:30 #54 看守中 url=login
+2026-12-17T09:35:32 #60 看守中 url=login
+2026-12-17T09:36:00 #61 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:37:42 #66 看守中 url=login
+2026-12-17T09:39:10 #70 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:39:51 #72 看守中 url=login
+2026-12-17T09:41:53 #78 看守中 url=login
+2026-12-17T09:42:20 #79 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:44:02 #84 看守中 url=login
+2026-12-17T09:45:31 #88 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:46:11 #90 看守中 url=login
+2026-12-17T09:48:14 #96 看守中 url=login
+2026-12-17T09:48:42 #97 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:50:24 #102 看守中 url=login
+2026-12-17T09:51:53 #106 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:52:33 #108 看守中 url=login
+2026-12-17T09:54:36 #114 看守中 url=login
+2026-12-17T09:55:02 #115 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:56:44 #120 看守中 url=login
+2026-12-17T09:58:13 #124 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T09:58:53 #126 看守中 url=login
+2026-12-17T10:00:56 #132 看守中 url=login
+2026-12-17T10:01:24 #133 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:03:06 #138 看守中 url=login
+2026-12-17T10:04:36 #142 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:05:16 #144 看守中 url=login
+2026-12-17T10:07:19 #150 看守中 url=login
+2026-12-17T10:07:47 #151 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:09:28 #156 看守中 url=login
+2026-12-17T10:10:57 #160 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:11:38 #162 看守中 url=login
+2026-12-17T10:13:40 #168 看守中 url=login
+2026-12-17T10:14:09 #169 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:15:51 #174 看守中 url=login
+2026-12-17T10:17:19 #178 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:18:00 #180 看守中 url=login
+2026-12-17T10:20:02 #186 看守中 url=login
+2026-12-17T10:20:32 #187 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:22:14 #192 看守中 url=login
+2026-12-17T10:23:42 #196 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:24:23 #198 看守中 url=login
+2026-12-17T10:26:25 #204 看守中 url=login
+2026-12-17T10:26:53 #205 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:28:35 #210 看守中 url=login
+2026-12-17T10:30:05 #214 preflight rc=1 ERROR 自检接口返回 300342 url=login

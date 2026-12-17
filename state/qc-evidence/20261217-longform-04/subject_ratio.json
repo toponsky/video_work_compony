@@ -1,0 +1,75 @@
+{
+ "file": "content/output/20261217-longform-04/final.mp4",
+ "samples": [
+  {
+   "at": 10.58,
+   "ratio_pct": 16.86
+  },
+  {
+   "at": 17.83,
+   "ratio_pct": 16.79
+  },
+  {
+   "at": 37.87,
+   "ratio_pct": 16.85
+  },
+  {
+   "at": 43.04,
+   "ratio_pct": 16.83
+  },
+  {
+   "at": 48.2,
+   "ratio_pct": 16.83
+  },
+  {
+   "at": 53.37,
+   "ratio_pct": 16.84
+  },
+  {
+   "at": 58.89,
+   "ratio_pct": 16.76
+  },
+  {
+   "at": 64.41,
+   "ratio_pct": 16.83
+  },
+  {
+   "at": 69.58,
+   "ratio_pct": 16.86
+  },
+  {
+   "at": 83.54,
+   "ratio_pct": 16.8
+  },
+  {
+   "at": 88.7,
+   "ratio_pct": 16.81
+  },
+  {
+   "at": 93.87,
+   "ratio_pct": 16.84
+  },
+  {
+   "at": 99.04,
+   "ratio_pct": 16.86
+  },
+  {
+   "at": 104.2,
+   "ratio_pct": 16.83
+  },
+  {
+   "at": 109.37,
+   "ratio_pct": 16.85
+  },
+  {
+   "at": 114.54,
+   "ratio_pct": 16.85
+  },
+  {
+   "at": 123.89,
+   "ratio_pct": 16.83
+  }
+ ],
+ "max_pct": 16.86,
+ "min_pct": 16.76
+}

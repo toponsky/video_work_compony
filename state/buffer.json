@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-17T00:45:17",
- "approved_total": 71,
- "buffer_items": 14,
+ "scanned_at": "2026-12-17T10:19:35",
+ "approved_total": 74,
+ "buffer_items": 15,
  "backup_items": 1,
  "items": [
   {
@@ -69,6 +69,16 @@
    "duration": 16.25,
    "signed_by": "生活真相组",
    "signed_at": "2026-12-12T16:17:19",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261217-longform-04",
+   "duration": 178.74,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-17T07:22:05",
    "published": false,
    "final": [
     "final.mp4"

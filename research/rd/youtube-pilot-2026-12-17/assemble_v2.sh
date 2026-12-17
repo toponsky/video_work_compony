@@ -27,6 +27,6 @@ ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i $V/build/concat.txt 
 # 4a) 音轨单独编码 m4a（分开编码避免单命令混流截断；实测解码 182.47s）
 ffmpeg -y -hide_banner -loglevel error -i $V/build/audio_clean.wav -i $V/build/bed.wav -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.5:LRA=11[a]" -map "[a]" -c:a aac -b:a 192k -ar 48000 -ac 2 $V/build/audio_mix_v2.m4a
 # 4b) 视频烧字幕/角标（重编码）+ 音频 copy 混流
-ffmpeg -y -hide_banner -loglevel error -i $V/build/raw_video.mp4 -i $V/build/audio_mix_v2.m4a -filter_complex "[0:v]ass=$V/build/pilot.ass,drawtext=fontfile='/System/Library/Fonts/STHeiti Medium.ttc':text='AI 生成':fontcolor=white@0.85:fontsize=30:box=1:boxcolor=black@0.38:boxborderw=8:x=40:y=56[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 20 -threads 4 -pix_fmt yuv420p -c:a copy -movflags +faststart $V/final.mp4
+ffmpeg -y -hide_banner -loglevel error -i $V/build/raw_video.mp4 -i $V/build/audio_mix_v2.m4a -filter_complex "[0:v]ass=$V/build/pilot.ass,drawtext=fontfile='/System/Library/Fonts/STHeiti Medium.ttc':text='AI 生成':fontcolor=white@0.85:fontsize=30:box=1:boxcolor=black@0.38:boxborderw=8:x=40:y=h-th-40[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 20 -threads 4 -pix_fmt yuv420p -c:a copy -movflags +faststart $V/final.mp4
 ffprobe -v error -show_entries format=duration -of csv=p=0 $V/final.mp4
 echo ASSEMBLE_V2_DONE

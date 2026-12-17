@@ -2,11 +2,11 @@
  "type": "news",
  "slug": "yt-pilot-03-snow",
  "version": "v2",
- "title": "一箱雪（完整版）：15 秒两万六千播放，完整故事三分钟",
- "duration_target": 187.6,
- "purpose": "YouTube 长版试点 03（c21《一箱雪》15 秒 → 3 分钟完整版；故事延展 + 复盘；A 修 doc 声；0 新图；只发 YouTube，不进五档）",
- "dh_ratio": 0.4958,
- "dh_seconds": 93.006,
+ "title": "我妈寄来一箱雪：一个农村家庭的快递",
+ "duration_target": 189.783,
+ "purpose": "YouTube 新类型试点 03（类型 2 无脸故事 · c21 15 秒→3 分钟完整版 / doc 参考 VoxCPM clone / 2 张新图 / 只发 YouTube，不进五档）",
+ "dh_ratio": 0.49,
+ "dh_seconds": 93.0,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -14,12 +14,12 @@
   "engine": "VoxCPM2 clone",
   "ref": "research/rd/youtube-longform-01/audio/online/ref-doc-12s.wav",
   "seed": 20261216,
-  "name": "A修 doc"
+  "name": "doc 参考 clone（ref-doc-12s + seed 20261216）"
  },
  "demand": {
   "signal": "妈妈寄来的东西永远超出想象（本线唯一被数据验证的母题）→ 长版延展：c21《一箱雪》15 秒原片 12h 26,718 播放 / 完播 58.3%",
   "evidence": "c21《一箱雪》15 秒（12-14）：12 小时 26,718 播放、完播 58.3%（c21 复盘）；类目搞笑 n=40 倍率 1.24（取数日 2026-12-13，/api/pulse）",
-  "evidence_level": "L1",
+  "evidence_level": "L1-内部数据（+ 第三方类目倍率）",
   "test_only": false
  },
  "source_script": "research/market/youtube-pilot-2026-12-17-scripts.md",
@@ -104,15 +104,15 @@
   {
    "n": "ch01",
    "seg": "ch01",
-   "dur": 8.64,
-   "line": "这是原片：十五秒，十二小时，两万六千七百一十八播放。没有明星，没有反转，就是一箱雪。",
+   "dur": 9.28,
+   "line": "这是原片：十五秒，十二小时，两万六千七百一十八播放。没有明星，没有反转，就是满满一箱白雪。",
    "sec": "原片",
    "kind": "chart",
    "audio": "vo/ch01.wav",
    "card": "cards/c21-frame1.png",
    "start": 22.5,
-   "end": 31.14,
-   "frames": 207
+   "end": 31.78,
+   "frames": 223
   },
   {
    "n": "ch11",
@@ -123,47 +123,47 @@
    "kind": "chart",
    "audio": "vo/ch11.wav",
    "card": "cards/c11-data.png",
-   "start": 31.14,
-   "end": 36.58,
+   "start": 31.78,
+   "end": 37.22,
    "frames": 131
   },
   {
    "n": "ch02",
    "seg": "ch02",
-   "dur": 4.64,
-   "line": "评论区问得最多的一句是：这是哪儿的雪？还有人说，想家了。",
+   "dur": 5.92,
+   "line": "评论区问得最多的一句是：这是哪儿下的雪？还有人说，想家了。",
    "sec": "原片",
    "kind": "chart",
    "audio": "vo/ch02.wav",
    "card": "cards/c21-frame2.png",
-   "start": 36.58,
-   "end": 41.22,
-   "frames": 111
+   "start": 37.22,
+   "end": 43.14,
+   "frames": 142
   },
   {
    "n": "ch10",
    "seg": "ch10",
-   "dur": 4.8,
+   "dur": 4.792,
    "line": "评论区里，有人收到冻梨，有人收到酸菜，还有人收到一床被子。",
    "sec": "原片",
    "kind": "chart",
    "audio": "vo/ch10.wav",
    "card": "cards/c10-others.png",
-   "start": 41.22,
-   "end": 46.02,
+   "start": 43.14,
+   "end": 47.932,
    "frames": 115
   },
   {
    "n": "dh04",
    "seg": "dh04",
    "dur": 5.167,
-   "line": "那是一箱雪，从老家到我这儿，走了整整三天。",
+   "line": "那是一箱白雪，从老家到我这儿，走了整整三天。",
    "sec": "开箱",
    "kind": "dh",
    "audio": "vo/dh04.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 46.02,
-   "end": 51.187,
+   "start": 47.932,
+   "end": 53.098,
    "frames": 124
   },
   {
@@ -175,8 +175,8 @@
    "kind": "dh",
    "audio": "vo/dh05.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 51.187,
-   "end": 56.353,
+   "start": 53.098,
+   "end": 58.265,
    "frames": 124
   },
   {
@@ -188,60 +188,60 @@
    "kind": "dh",
    "audio": "vo/dh06.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 56.353,
-   "end": 61.52,
+   "start": 58.265,
+   "end": 63.432,
    "frames": 124
   },
   {
    "n": "dh07",
    "seg": "dh07",
    "dur": 5.167,
-   "line": "打开一看，满满一箱雪。",
+   "line": "打开一看，满满一箱白雪。",
    "sec": "开箱",
    "kind": "dh",
    "audio": "vo/dh07.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 61.52,
-   "end": 66.687,
+   "start": 63.432,
+   "end": 68.598,
    "frames": 124
   },
   {
    "n": "ch03",
    "seg": "ch03",
    "dur": 5.76,
-   "line": "泡沫箱里，是雪。从老家到城里，走了三天，到的时候还带着凉气。",
+   "line": "泡沫箱里，是白雪。从老家到城里，走了三天，到的时候还带着凉气。",
    "sec": "开箱",
    "kind": "chart",
    "audio": "vo/ch03.wav",
    "card": "cards/snow-box.png",
-   "start": 66.687,
-   "end": 72.447,
+   "start": 68.598,
+   "end": 74.358,
    "frames": 138
   },
   {
    "n": "dh08",
    "seg": "dh08",
    "dur": 5.167,
-   "line": "我打电话问她：妈，你寄雪干什么？",
+   "line": "我打电话问她：妈，你寄这个干什么？",
    "sec": "反转",
    "kind": "dh",
    "audio": "vo/dh08.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 72.447,
-   "end": 77.613,
+   "start": 74.358,
+   "end": 79.525,
    "frames": 124
   },
   {
    "n": "dh09",
    "seg": "dh09",
    "dur": 5.167,
-   "line": "她在电话那头笑：这是咱家头一场雪。",
+   "line": "她在电话那头笑：这是咱家今年头一场雪。",
    "sec": "反转",
    "kind": "dh",
    "audio": "vo/dh09.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 77.613,
-   "end": 82.78,
+   "start": 79.525,
+   "end": 84.692,
    "frames": 124
   },
   {
@@ -253,35 +253,35 @@
    "kind": "dh",
    "audio": "vo/dh10.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 82.78,
-   "end": 87.947,
+   "start": 84.692,
+   "end": 89.858,
    "frames": 124
   },
   {
    "n": "ch14",
    "seg": "ch14",
    "dur": 6.72,
-   "line": "原片里没有哭，也没有拥抱。就是一箱雪，和一句「头一场雪」。",
+   "line": "原片里没有哭，也没有拥抱。就是一箱白雪，和一句「头一场的雪」。",
    "sec": "底牌",
    "kind": "chart",
    "audio": "vo/ch14.wav",
    "card": "cards/c21-frame3.png",
-   "start": 87.947,
-   "end": 94.667,
+   "start": 89.858,
+   "end": 96.578,
    "frames": 161
   },
   {
    "n": "ch04",
    "seg": "ch04",
-   "dur": 4.0,
-   "line": "我妈在电话里说：这是咱家头一场雪。你那儿看不见。",
+   "dur": 4.8,
+   "line": "我妈在电话里说：这是咱家今年头一场雪。你那儿看不见。",
    "sec": "底牌",
    "kind": "chart",
    "audio": "vo/ch04.wav",
    "card": "cards/snow-village.png",
-   "start": 94.667,
-   "end": 98.667,
-   "frames": 96
+   "start": 96.578,
+   "end": 101.378,
+   "frames": 115
   },
   {
    "n": "ch12",
@@ -292,21 +292,21 @@
    "kind": "chart",
    "audio": "vo/ch12.wav",
    "card": "cards/c12-home.png",
-   "start": 98.667,
-   "end": 104.107,
+   "start": 101.378,
+   "end": 106.818,
    "frames": 131
   },
   {
    "n": "dh11",
    "seg": "dh11",
    "dur": 5.167,
-   "line": "她不是觉得雪稀罕。",
+   "line": "她不是觉得白雪稀罕。",
    "sec": "底牌",
    "kind": "dh",
    "audio": "vo/dh11.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 104.107,
-   "end": 109.273,
+   "start": 106.818,
+   "end": 111.985,
    "frames": 124
   },
   {
@@ -318,60 +318,60 @@
    "kind": "dh",
    "audio": "vo/dh12.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 109.273,
-   "end": 114.44,
+   "start": 111.985,
+   "end": 117.152,
    "frames": 124
   },
   {
    "n": "ch05",
    "seg": "ch05",
-   "dur": 3.36,
-   "line": "她不是觉得雪稀罕。她是想让我看见家里。",
+   "dur": 3.68,
+   "line": "她不是觉得白雪稀罕。她是想让我看见家里。",
    "sec": "底牌",
    "kind": "chart",
    "audio": "vo/ch05.wav",
    "card": "cards/c5-truth.png",
-   "start": 114.44,
-   "end": 117.8,
-   "frames": 81
+   "start": 117.152,
+   "end": 120.832,
+   "frames": 88
   },
   {
    "n": "ch08",
    "seg": "ch08",
-   "dur": 6.56,
-   "line": "从老家到城里，三天两夜，一千多公里。她挑了最厚的泡沫箱，塞满了雪。",
+   "dur": 7.04,
+   "line": "从老家到城里，三天两夜，一千多公里。她挑了最厚的泡沫箱，塞满了白雪。",
    "sec": "延伸",
    "kind": "chart",
    "audio": "vo/ch08.wav",
    "card": "cards/c8-timeline.png",
-   "start": 117.8,
-   "end": 124.36,
-   "frames": 157
+   "start": 120.832,
+   "end": 127.872,
+   "frames": 169
   },
   {
    "n": "dh13",
    "seg": "dh13",
    "dur": 5.167,
-   "line": "你在城里，看不到咱家的雪。",
+   "line": "你在城里，看不到咱家的白雪。",
    "sec": "延伸",
    "kind": "dh",
    "audio": "vo/dh13.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 124.36,
-   "end": 129.527,
+   "start": 127.872,
+   "end": 133.038,
    "frames": 124
   },
   {
    "n": "dh14",
    "seg": "dh14",
    "dur": 5.167,
-   "line": "那箱雪最后化成了水，我留了一小盒。",
+   "line": "那箱白雪最后化成了水，我留了一小盒。",
    "sec": "延伸",
    "kind": "dh",
    "audio": "vo/dh14.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 129.527,
-   "end": 134.693,
+   "start": 133.038,
+   "end": 138.205,
    "frames": 124
   },
   {
@@ -383,8 +383,8 @@
    "kind": "dh",
    "audio": "vo/dh17.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 134.693,
-   "end": 139.86,
+   "start": 138.205,
+   "end": 143.372,
    "frames": 124
   },
   {
@@ -396,47 +396,47 @@
    "kind": "dh",
    "audio": "vo/dh15.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 139.86,
-   "end": 145.027,
+   "start": 143.372,
+   "end": 148.538,
    "frames": 124
   },
   {
    "n": "ch06",
    "seg": "ch06",
-   "dur": 4.96,
+   "dur": 3.68,
    "line": "塞得进去，就寄。这大概就是父母的算法。",
    "sec": "延伸",
    "kind": "chart",
    "audio": "vo/ch06.wav",
    "card": "cards/c6-parents.png",
-   "start": 145.027,
-   "end": 149.987,
-   "frames": 119
+   "start": 148.538,
+   "end": 152.218,
+   "frames": 88
   },
   {
    "n": "dh18",
    "seg": "dh18",
    "dur": 5.167,
-   "line": "那箱雪，我一直没舍得扔。",
+   "line": "那箱白雪，我一直没舍得扔。",
    "sec": "收尾",
    "kind": "dh",
    "audio": "vo/dh18.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 149.987,
-   "end": 155.153,
+   "start": 152.218,
+   "end": 157.385,
    "frames": 124
   },
   {
    "n": "ch09",
    "seg": "ch09",
-   "dur": 5.6,
+   "dur": 5.583,
    "line": "她没说想我。她只说，家里下雪了。这大概就是父母的话。",
    "sec": "收尾",
    "kind": "chart",
    "audio": "vo/ch09.wav",
    "card": "cards/c9-last.png",
-   "start": 155.153,
-   "end": 160.753,
+   "start": 157.385,
+   "end": 162.968,
    "frames": 134
   },
   {
@@ -448,21 +448,21 @@
    "kind": "chart",
    "audio": "vo/ch15.wav",
    "card": "cards/c14-ask.png",
-   "start": 160.753,
-   "end": 164.753,
+   "start": 162.968,
+   "end": 166.968,
    "frames": 96
   },
   {
    "n": "ch16",
    "seg": "ch16",
-   "dur": 3.52,
+   "dur": 3.5,
    "line": "我说有。她哦了一声，没再说什么。",
    "sec": "收尾",
    "kind": "chart",
    "audio": "vo/ch16.wav",
    "card": "cards/c15-oh.png",
-   "start": 164.753,
-   "end": 168.273,
+   "start": 166.968,
+   "end": 170.468,
    "frames": 84
   },
   {
@@ -474,8 +474,8 @@
    "kind": "chart",
    "audio": "vo/ch17.wav",
    "card": "cards/c16-her.png",
-   "start": 168.273,
-   "end": 170.513,
+   "start": 170.468,
+   "end": 172.708,
    "frames": 54
   },
   {
@@ -487,8 +487,8 @@
    "kind": "chart",
    "audio": "vo/ch13.wav",
    "card": "cards/c13-next.png",
-   "start": 170.513,
-   "end": 173.713,
+   "start": 172.708,
+   "end": 175.908,
    "frames": 77
   },
   {
@@ -500,21 +500,21 @@
    "kind": "dh",
    "audio": "vo/dh16.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 173.713,
-   "end": 178.88,
+   "start": 175.908,
+   "end": 181.075,
    "frames": 124
   },
   {
    "n": "ch07",
    "seg": "ch07",
-   "dur": 2.72,
+   "dur": 2.708,
    "line": "你妈最近给你寄了什么？评论区说说。",
    "sec": "收尾",
    "kind": "chart",
    "audio": "vo/ch07.wav",
    "card": "cards/c7-question.png",
-   "start": 178.88,
-   "end": 181.6,
+   "start": 181.075,
+   "end": 183.783,
    "frames": 65
   },
   {
@@ -525,10 +525,91 @@
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 181.6,
-   "end": 187.6,
+   "start": 183.783,
+   "end": 189.783,
    "frames": 144
   }
  ],
- "note": "37 镜：片头 7s（**hook 口播：你妈给你寄过什么？/这是一箱雪的故事。**）+ DH 18 段 + 图表旁白 17 段 + 片尾；总~158s（回填值见 duration_target）。DH 语速 4.6 字/秒、A 修 doc 声（ref+seed 20261216）；首帧 canonical anchor-news-f.png；0 新图（全 matplotlib 卡片）。2026-12-17 修：s0 接 hook1+hook2（vo/hook.wav，7.0s）；title/purpose/note/demand 清 pilot01 污染（按 c21 一箱雪口径）。"
+ "note": "37 镜：片头 7.0s + DH 18 段 59.7s（36.2%）+ 图表/故事卡 17 段 92.3s + 片尾 6.0s；总 165.05s = 2.75 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref+seed 20261216；dh09→20261218、dh17→20261217 修音高）；首帧 anchor-news-f.png；2 张新图（LinSeek $0.0888，snow-box/snow-village）+ 15 张 PIL/抽帧卡。v2 修：雪→血 15 句改词、subs v2、去页脚、左下角标。",
+ "backfill": {
+  "final": 189.783,
+  "dh_actual": 93.0,
+  "dh_ratio": 0.49,
+  "chart_actual": 83.783,
+  "note": "按实际 clip 时长回填（含 h3 exact 最小 119/124 帧）",
+  "dh_parts": [
+   [
+    "dh01",
+    5.17
+   ],
+   [
+    "dh02",
+    5.17
+   ],
+   [
+    "dh03",
+    5.17
+   ],
+   [
+    "dh04",
+    5.17
+   ],
+   [
+    "dh05",
+    5.17
+   ],
+   [
+    "dh06",
+    5.17
+   ],
+   [
+    "dh07",
+    5.17
+   ],
+   [
+    "dh08",
+    5.17
+   ],
+   [
+    "dh09",
+    5.17
+   ],
+   [
+    "dh10",
+    5.17
+   ],
+   [
+    "dh11",
+    5.17
+   ],
+   [
+    "dh12",
+    5.17
+   ],
+   [
+    "dh13",
+    5.17
+   ],
+   [
+    "dh14",
+    5.17
+   ],
+   [
+    "dh17",
+    5.17
+   ],
+   [
+    "dh15",
+    5.17
+   ],
+   [
+    "dh18",
+    5.17
+   ],
+   [
+    "dh16",
+    5.17
+   ]
+  ]
+ }
 }

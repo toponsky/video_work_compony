@@ -623,6 +623,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-16T18:10:52"
+  },
+  "20261217-news-rppi|2026-12-17|douyin": {
+   "slug": "20261217-news-rppi",
+   "day": "2026-12-17",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T08:31:22"
+  },
+  "20261217-news-rppi|2026-12-17|xhs": {
+   "slug": "20261217-news-rppi",
+   "day": "2026-12-17",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T08:31:57"
+  },
+  "20261213-insight-wrapfilm|2026-12-17|douyin": {
+   "slug": "20261213-insight-wrapfilm",
+   "day": "2026-12-17",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T08:33:23"
+  },
+  "20261213-insight-wrapfilm|2026-12-17|xhs": {
+   "slug": "20261213-insight-wrapfilm",
+   "day": "2026-12-17",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T08:33:59"
   }
  }
 }
