@@ -1,0 +1,30 @@
+# 12-17 c24 事故：ego 瞬时失败被误判 NO_LOGIN → 走降级（视频号缺）；API 补 sph 成功（ego 误判第 2 次，分开于 300342）
+
+> 记录：发布班 8ae86b4b｜2026-12-17 18:14 UTC｜同案：`state/incidents/2026-12-17-c23-ego-false-degrade.md`｜决策：`state/decisions.md` D-20261217-39｜日志：`logs/publish-all-2026-12-17-slot4-sph-backfill.log`、`state/publish-channels.log`
+
+## 一、时间线（UTC）
+- **17:48** 双路预核：`preflight_sph` OK；`sph_api_precheck` = `API_OK`（authKey=yes/uin=1420403308）；precheck 1 可发/0 坏；gate_align 1 OK/0 FAIL；c24 闸 OK（审查部 22:16:02、sha `7232abc6cde6`）。
+- **18:00:36** 18:00 档 `--slots 4,5` 首发：preflight 全部失败（`NO_LOGIN / AUTH_FAIL`；实际 ego 瞬时失败误判，非 300342）→ 告警「视频号登录失效，发布无法进行」→ 降级分支。
+- **18:01:42 / 18:02:21 / 18:02:22** dy / xhs 成功；queue slot4 = `published_partial`（pub_at 18:02:22）；中台 id 100 partial（platforms=[douyin,xhs]）；告警「【缺视频号】…已降级发布」（文案硬写 300342，误）。
+- **18:02/18:03/18:07 / 18:04:14** preflight 复检 OK；CFO 18:07:07 `sph_api_precheck` = API_OK；17:40 keepalive sph OK → 证明登录正常（ego 误判）。
+- **18:04:41–18:05:55** 发布班 `publish_all.py --slot 4 --day 2026-12-17 --platforms sph`（API 直发）→ **sph 成功 18:05:55**，clipKey `15078780541639396545`。
+- **18:05:54** queue slot4 → `published` @18:05:54；ledger `c24|2026-12-17|channels success`；中台 id 100 → `published`、platforms union `[sph,douyin,xhs]`（PATCH merge）。
+- **18:06–18:08** `verify_platforms --day 2026-12-17 --no-email` = **4 已发 / 0 未齐 / ALL_OK**；`audit_backend_count --day 2026-12-17 --no-email` = **后台 4 = 中台 4 / 配对 4 / 重复 0**（首次 audit 遇 ego nodejs 退出，清 space 后重试通过）。
+- **18:09:03** 更正告警已入 `state/alerts.log`：「【更正】c24 视频号已补发成功（18:05:55）——18:00 告警系 ego 误判，无需扫码」（内容含 actual sph at、API_OK、preflight 18:02/18:03/18:07 OK）。
+- **18:14** 12h 时点：c24 从 sph **18:05:55** 起算 → **12-18 06:05:55**（≈06:06）。
+
+## 二、根因（与 300342 分开记；同 c23）
+1. **ego 瞬时失败被误判 NO_LOGIN**：18:00 首发 `daily_publish` 的 API 尝试/preflight 遇 ego nodejs 抖动 → 打印 `NO_LOGIN 所有 profile 均未登录` → 直接降级；真实登录态 18:02–18:07 全程 OK，18:05:55 API 补发一次成功。
+2. **告警/note 硬写 300342**：降级文案「视频号 300342 失效」与实际不符（本次仍是 ego 误判）。
+3. **诱因**：18:00 窗口与 YouTube 上传/AI label 操作抢 ego（CFO D-20261217-38 已记：pilot03 AI use 点击时 ego 空间被 `sph-publish-Profile2` 占用）；与 12:53 c23 同模式，属第 2 次。
+
+## 三、处置/教训
+- 已补 sph（API 直发，不碰 ego）；只补 sph，未重发 dy/xhs（ledger 去重）。
+- 教训：**发布日 18:00 窗口优先，其他 ego 任务（YouTube 上传/AI label、告警轮、保活）让路**；发布前 17:50 双路预核（preflight + API）保留。
+- 修法同 c23 incident：ego 错误不直接降级（等待 20–30s 重试 1 次 + preflight 复检）；`preflight_sph.py` 给 EGO_ERR 独立退出码；降级文案按实际原因写，不硬编码 300342；ego 探测/操作串行。
+- 12-17 终态：4 条全三平台齐 + slot5 空（lf03 deferred）。
+
+## 四、待办
+- 开发部：按 c23+c24 两次事故修「ego 误判降级」（建议见 c23 incident §三）；
+- 18:45 终核（`schedule-23b56145`）复跑 verify/audit 报新 CFO；
+- 12h 判点：RPPI 22:57 / wrapfilm 22:58 / c23 00:57 / **c24 06:05:55**。
