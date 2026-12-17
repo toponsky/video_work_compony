@@ -7,10 +7,9 @@
 
 | 日期 | 队列槽 | slug | 标题 | 已发平台 | 缺 | 原因码 | 记录时间 |
 |---|---|---|---|---|---|---|---|
-| 2026-12-17 | 1 | `20261217-news-rppi` | 爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万 | dy+xhs（08:31–08:32） | 视频号 | `300342` | 2026-12-17 08:34 |
-| 2026-12-17 | 2 | `20261213-insight-wrapfilm` | 保鲜膜别直接盖热菜 | dy+xhs（08:33–08:34） | 视频号 | `300342` | 2026-12-17 08:34 |
+| — | — | — | — | — | — | — | — |
 
-**合计待补：2 条**（均 2026-12-17 08:30 批降级发 dy+xhs；只缺视频号，待扫码恢复后补）
+**合计待补：0 条**（2026-12-17 两条已于 10:57/10:58 视频号补发成功，移入「已补」区；2026-12-13 两条此前已补）
 
 > 2026-12-17 09:43 状态：视频号登录 300342 仍未恢复；**看守 pid 21499**（09:13:43 起；deadline 12:15 / publish-start 09:00）在跑；当前活码 `~/.dsh/im/sph-qr-094231.png` = `content/sph-qr.png`（QR_SRC `0911dSb00ORvml2m`，sha256 `7863a4be…`，72,320B，09:42:05 出，约 09:47 到期；已飞书直投+IM 投递；**以 094231 为准，092157 及更早作废**）。扫后看守自动补 slot1+slot2 sph 并 finalize 中台；后台监控 **pid 21712** 负责补采 05:00/05:10 缺口、verify、把队列置 published 并回填本表；**12:15 前未恢复 → 12:30 c23 / 18:00 c24 按同法降级 partial**（slot5 deferred）。已修 ego_sweep lock 解析（10:15 清扫保留登录页）与看守到点文案。
 
@@ -20,6 +19,8 @@
 |---|---|---|---|---|---|---|
 | 2026-12-13 | `20261213-c17-proof` | **sph 22:03:20** | sph + douyin + xhs | ✅ 中台 `platforms` 三平台齐 |
 | 2026-12-13 | `20261213-dance-rabbit-mei-v10` | **sph 22:05:10**（首次 22:03:52 ego 页面异常，重试成功） | sph + douyin + xhs | ✅ 中台 `platforms` 三平台齐 |
+| 2026-12-17 | `20261217-news-rppi` | **sph 10:57:28**（API 直发；首发 dy 08:31:22 / xhs 08:31:57） | sph + douyin + xhs | ✅ 中台 id97 `published` 三平台齐；ledger `channels` success；queue `published` |
+| 2026-12-17 | `20261213-insight-wrapfilm` | **sph 10:58:36**（ledger；RESULT 10:58:37；API 直发；首发 dy 08:33:23 / xhs 08:33:59） | sph + douyin + xhs | ✅ 中台 id98 `published` 三平台齐；ledger `channels` success；queue `published` |
 
 ## 补发规程（不许跳步）
 
@@ -43,3 +44,7 @@
 - **08:30 批实况**：slot1 RPPI dy 08:31:22/xhs 08:31:57；slot2 wrapfilm dy 08:33:23/xhs 08:33:59 → dy+xhs 4/4 ✓；缺 sph → `published_partial`（ledger 4 行；中台 2 行 platforms=['douyin','xhs']；verify PARTIAL 2；**audit_backend_count 12-17 = BACKEND_UNAVAILABLE → 后台条数未核**）。
 - **扫后必做**：补 slot1+slot2 sph（先查 ledger；只补 sph）→ 中台 platforms 补 sph → `verify_platforms --day 2026-12-17` + **`audit_backend_count --day 2026-12-17` 重跑** → queue slot1/2 → published → 补采（channels + collect_retry）。
 - **12:15 后**：12:30 `[c23-3shot]`、18:00 `[c24-3shot]` 未恢复同法 partial；`slots_locked_at=2026-12-17T07:57:35`。留痕：`state/audit/2026-12-17-0830-degrade-postcheck.md`。
+
+> 2026-12-17 10:49 状态：视频号登录 300342 仍未恢复；ego lite 10:40:05 重启导致 10:37 码作废；**10:46:31 新活码** `~/.dsh/im/sph-qr-104718.png` = `content/sph-qr.png`（QR_SRC `061c0zu42dCtll2D`，sha256 `6ee12c62…`，71,809B，纯黑 0.3326，约 10:51 到期；飞书+IM 已投）。看守 **pid 33788**（10:47:50 起；deadline 23:30 / publish-start 08:30）在跑；扫后自动补 slot1+slot2 sph 并 finalize 中台。12:15 前未恢复 → 12:30 c23 降级 partial；17:45 前未恢复 → 18:00 c24 降级。
+
+> 2026-12-17 11:07 状态（**已闭环，待补 0 条**）：10:55:44 鸣总扫码成功 → 10:55:51 `LOGIN_RECOVERED`；看守 pid 33788 自动补发：slot1 `20261217-news-rppi` 视频号 **10:57:28** 成功（FINALIZE 10:57:34 → 中台 id97 `published` `[sph,douyin,xhs]`）、slot2 `20261213-insight-wrapfilm` 视频号 **10:58:36** 成功（FINALIZE 10:58:42 → 中台 id98 `published` `[sph,douyin,xhs]`）；`REPUBLISH_RESULT slot1=ok,slot2=ok`，看守退出（LOCK expired）。ledger 12-17 共 6 行全 success（channels ×2）；queue slot1/2 已 `published`；Pi 行 97 `published_at` 已恢复首发 08:31:22 + note 三平台时间线（行 98 待 slot2 轮恢复 08:33:23）。10:57:28 / 10:58:37 两封「补发成功」邮件里的 GAP（缺视频号 / 缺抖音小红书）是补发过程中间态（`publish_sph_api` 先覆盖 platforms 为 `[sph]`，约 6s 后 `finalize` 才 merge 回三平台），**终态已齐**。05:00/05:10 视频号采集缺口、`verify_platforms`、`audit_backend_count` 由登录恢复轮 `session-577bff29` 统一补采与复核；12:30 c23、18:00 c24 登录已恢复，按正常三平台发布。

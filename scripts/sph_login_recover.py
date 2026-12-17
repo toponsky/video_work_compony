@@ -79,14 +79,36 @@ def page_url():
 
 
 def reopen_login():
-    """重开登录页并截一张码；页面保持打开（扫码后要它在线才能落 cookie）。"""
-    import relogin_sph
-    url = relogin_sph.shot(True)
+    """重开登录页并出码；页面保持打开（扫码后要它在线才能落 cookie）。
+
+    2026-12-17：登录页 Page.captureScreenshot 反复报 PageUnresponsiveError（截不到图），
+    截图路线会让看守直接退出（10:37 重开时即因此挂掉）。改为：确保 sph-login-qr(Profile 2)
+    打开登录页 → 用 sph_qr_extract.py 直取 iframe 二维码（不依赖截图，也不调 relogin_sph.shot）。
+    """
+    open_js = '''(async () => {
+      let task = null;
+      try {
+        const list = await listTaskSpaces();
+        const arr = Array.isArray(list) ? list : (list?.spaces ?? []);
+        const s = arr.find(x => x.name === "sph-login-qr");
+        if (s) task = await taskSpace(s.id ?? s.taskId);
+      } catch (e) {}
+      if (!task) task = await taskSpace("sph-login-qr", { profileId: "Profile 2" });
+      const p = (await task.pages())[0] ?? (await task.newPage());
+      await p.goto("https://channels.weixin.qq.com/login.html?t=" + Date.now(), { waitUntil: "load", timeout: 60000 }).catch(() => {});
+      console.log("URL:" + (await p.url()));
+    })().catch(e => console.log("OPEN_ERR:" + String(e).slice(0, 160)));
+    '''
+    out = _ego(open_js, timeout=120)
+    url = next((l[4:] for l in out.splitlines() if l.startswith("URL:")), "")
     if "login" in url:
-        relogin_sph.crop_qr()
-        log("REOPEN 登录页已重开并出码 " + url[:90])
+        r = subprocess.run([PY, os.path.join(PROJ, "scripts", "sph_qr_extract.py")],
+                           capture_output=True, text=True, timeout=300, cwd=PROJ)
+        tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+        log("REOPEN 登录页已重开；iframe 直取出码 rc=%s %s" % (r.returncode, (tail[-1] if tail else "")[:120]))
     else:
-        log("REOPEN 打开后不是登录页（可能刚恢复）：" + url[:90])
+        why = (url or (out.strip().splitlines()[-1] if out.strip() else "空输出"))[:100]
+        log("REOPEN 未确认登录页：" + why)
     # D-20261214-43：页面重开 = 可以扫码了 → 结束「计划内登录失效窗口」静默，告警恢复正常
     try:
         exp = os.path.join(PROJ, "state", "login-expected-down.yaml")

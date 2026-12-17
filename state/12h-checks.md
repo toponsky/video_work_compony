@@ -34,3 +34,15 @@
 - 就尝一只（20261214-c29-onebite / c29 / 发布 2026-12-16 18:09 UTC / 12.1h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c29, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据缺：UNVERIFIED_SPH_DOWN；sph 300342 未采到，0 为占位）（完播/AVG 未采到）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
 
 本轮 1 条，异常 0 条
+
+## 2026-12-17 11:19 GMT 12h 判点
+- 就尝一只（20261214-c29-onebite / c29 / 发布 2026-12-16 18:09 UTC / 17.2h）：播放 1098，完播率 0.3418，AVG 13.4s，点赞 0，评论 0，转发 0；基线（近7日c29, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title
+- 先交押金（20261213-c19-deposit / c19 / 发布 2026-12-16 12:31 UTC / 22.8h）：播放 1485，完播率 0.402，AVG 11.8s，点赞 0，评论 0，转发 0；基线（近7日c19, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title
+
+本轮 2 条，异常 0 条
+
+## 2026-12-17 11:19 GMT 12h 判点
+- 就尝一只（20261214-c29-onebite / c29 / 发布 2026-12-16 18:09 UTC / 17.2h）：播放 1098，完播率 0.3418，AVG 13.4s，点赞 0，评论 0，转发 0；基线（近7日c29, n=12）中位：播放 2841.5，完播 0.5263，AVG 13.4s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+- 先交押金（20261213-c19-deposit / c19 / 发布 2026-12-16 12:31 UTC / 22.8h）：播放 1485，完播率 0.402，AVG 11.8s，点赞 0，评论 0，转发 0；基线（近7日c19, n=12）中位：播放 2841.5，完播 0.5263，AVG 13.4s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 2 条，异常 2 条

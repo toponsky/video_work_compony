@@ -3,10 +3,10 @@
  "slug": "yt-pilot-01-top5",
  "version": "v2",
  "title": "2026 订阅最高的 5 个无脸 YouTube 频道｜没有一个真人出镜",
- "duration_target": 159.916,
+ "duration_target": 172.667,
  "purpose": "YouTube 新类型试点 01（类型 3 榜单 Top5 · 改稿 v2：订阅口径/hook 陈述+答/复述 0/日志摘录卡 / 3min 形态 / doc 参考 VoxCPM clone / 0 新图；只发 YouTube，不进五档）",
- "dh_ratio": 0.2434,
- "dh_seconds": 38.916,
+ "dh_ratio": 0.2992,
+ "dh_seconds": 51.667,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -65,53 +65,53 @@
   {
    "n": "dh01",
    "seg": "dh01",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "至少三个是动画或卡通，不是旁白加图卡。",
    "sec": "开场",
    "kind": "dh",
    "audio": "vo/dh01.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
    "start": 6.5,
-   "end": 10.25,
-   "frames": 90
+   "end": 11.667,
+   "frames": 124
   },
   {
    "n": "c1",
    "seg": "c1",
-   "dur": 14.58,
+   "dur": 14.583,
    "line": "先看榜。无脸 YouTube 频道订阅前五：WatchMojo 1 亿，科普动画 2300 万，信息图 1400 万。心理 1300 万，故事 665 万。",
    "sec": "榜单",
    "kind": "chart",
    "audio": "vo/c1.wav",
    "card": "cards/c1-top5.png",
-   "start": 10.25,
-   "end": 24.83,
+   "start": 11.667,
+   "end": 26.25,
    "frames": 350
   },
   {
    "n": "dh02",
    "seg": "dh02",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "先别急着叫它榜单：它是三家第三方来源拼的。",
    "sec": "榜单",
    "kind": "dh",
    "audio": "vo/dh02.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 24.83,
-   "end": 29.288,
-   "frames": 107
+   "start": 26.25,
+   "end": 31.417,
+   "frames": 124
   },
   {
    "n": "c1b",
    "seg": "c1b",
-   "dur": 7.86,
+   "dur": 7.875,
    "line": "这张榜不是现成的：三家来源拼的，不是全站排名。同源还有更高订阅的没入榜，名字在卡脚注。",
    "sec": "榜单",
    "kind": "chart",
    "audio": "vo/c1b.wav",
    "card": "cards/c1b-scope.png",
-   "start": 29.288,
-   "end": 37.148,
+   "start": 31.417,
+   "end": 39.292,
    "frames": 189
   },
   {
@@ -123,230 +123,230 @@
    "kind": "chart",
    "audio": "vo/c2.wav",
    "card": "cards/c2-slop.png",
-   "start": 37.148,
-   "end": 45.648,
+   "start": 39.292,
+   "end": 47.792,
    "frames": 204
   },
   {
    "n": "c2b",
    "seg": "c2b",
-   "dur": 6.58,
+   "dur": 6.583,
    "line": "它们 2.21 亿订阅，一年约 1.17 亿美元——第三方估算，不是 YouTube 官方。",
    "sec": "数据",
    "kind": "chart",
    "audio": "vo/c2b.wav",
    "card": "cards/c2b-eco.png",
-   "start": 45.648,
-   "end": 52.228,
+   "start": 47.792,
+   "end": 54.375,
    "frames": 158
   },
   {
    "n": "dh03",
    "seg": "dh03",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "能赚到钱；但这是二百七十八个频道的合计。",
    "sec": "数据",
    "kind": "dh",
    "audio": "vo/dh03.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 52.228,
-   "end": 55.978,
-   "frames": 90
+   "start": 54.375,
+   "end": 59.542,
+   "frames": 124
   },
   {
    "n": "c2c",
    "seg": "c2c",
-   "dur": 7.38,
+   "dur": 7.375,
    "line": "新用户刷到的视频，超过两成是 AI 垃圾内容。AI 垃圾不是没人看，是已经挤进推荐流。",
    "sec": "数据",
    "kind": "chart",
    "audio": "vo/c2c.wav",
    "card": "cards/c2c-reach.png",
-   "start": 55.978,
-   "end": 63.358,
+   "start": 59.542,
+   "end": 66.917,
    "frames": 177
   },
   {
    "n": "c3",
    "seg": "c3",
-   "dur": 8.34,
+   "dur": 8.333,
    "line": "钱从哪来？广告主千次展示 8 到 20 美元，第三方估算。这是广告主口径，不是到手；五个收入查不到。",
    "sec": "变现",
    "kind": "chart",
    "audio": "vo/c3.wav",
    "card": "cards/c3-money.png",
-   "start": 63.358,
-   "end": 71.698,
+   "start": 66.917,
+   "end": 75.25,
    "frames": 200
   },
   {
    "n": "dh04",
    "seg": "dh04",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "所以「最赚钱」排不出来，这榜只排得出订阅。",
    "sec": "变现",
    "kind": "dh",
    "audio": "vo/dh04.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 71.698,
-   "end": 75.448,
-   "frames": 90
+   "start": 75.25,
+   "end": 80.417,
+   "frames": 124
   },
   {
    "n": "c4",
    "seg": "c4",
-   "dur": 10.9,
+   "dur": 10.917,
    "line": "五个频道，五种活法：榜单、科普动画、信息图、心理、故事。共同点是都能稳定重复——本片判断。",
    "sec": "五种活法",
    "kind": "chart",
    "audio": "vo/c4.wav",
    "card": "cards/c4-fiveways.png",
-   "start": 75.448,
-   "end": 86.348,
+   "start": 80.417,
+   "end": 91.333,
    "frames": 262
   },
   {
    "n": "dh05",
    "seg": "dh05",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "下一个问题：护城河到底是那张脸，还是别的？",
    "sec": "结论",
    "kind": "dh",
    "audio": "vo/dh05.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 86.348,
-   "end": 90.098,
-   "frames": 90
+   "start": 91.333,
+   "end": 96.5,
+   "frames": 124
   },
   {
    "n": "c5",
    "seg": "c5",
-   "dur": 8.02,
+   "dur": 8.0,
    "line": "护城河不是那张脸，是选题和结构。AI 最能帮上忙的正是这两样——本片判断，不是数据。",
    "sec": "结论",
    "kind": "chart",
    "audio": "vo/c5.wav",
    "card": "cards/c5-moat.png",
-   "start": 90.098,
-   "end": 98.118,
+   "start": 96.5,
+   "end": 104.5,
    "frames": 192
   },
   {
    "n": "dh06",
    "seg": "dh06",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "所以我们也下场，用 AI 做三分钟长视频。",
    "sec": "我们",
    "kind": "dh",
    "audio": "vo/dh06.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 98.118,
-   "end": 101.868,
-   "frames": 90
+   "start": 104.5,
+   "end": 109.667,
+   "frames": 124
   },
   {
    "n": "c6",
    "seg": "c6",
-   "dur": 9.62,
+   "dur": 9.625,
    "line": "我们也在做同样的事：三分钟，AI 口播加图表，零张新图。没有真人出镜，数据与做法都留下记录。",
    "sec": "我们",
    "kind": "chart",
    "audio": "vo/c6.wav",
    "card": "cards/c6-us.png",
-   "start": 101.868,
-   "end": 111.488,
+   "start": 109.667,
+   "end": 119.292,
    "frames": 231
   },
   {
    "n": "dh07",
    "seg": "dh07",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "这条片子怎么做出来的？看两张日志摘录。",
    "sec": "我们",
    "kind": "dh",
    "audio": "vo/dh07.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 111.488,
-   "end": 115.238,
-   "frames": 90
+   "start": 119.292,
+   "end": 124.458,
+   "frames": 124
   },
   {
    "n": "t1",
    "seg": "t1",
-   "dur": 9.3,
+   "dur": 9.292,
    "line": "制作日志：二十四镜，十段口播，十二张卡，零张新图。首帧沿用旧图，配音沿用同一条声线。",
    "sec": "我们",
    "kind": "chart",
    "audio": "vo/t1.wav",
    "card": "cards/t1-log.png",
-   "start": 115.238,
-   "end": 124.538,
+   "start": 124.458,
+   "end": 133.75,
    "frames": 223
   },
   {
    "n": "dh08",
    "seg": "dh08",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "声音这一项，我们只敢用验收过的声线。",
    "sec": "我们",
    "kind": "dh",
    "audio": "vo/dh08.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 124.538,
-   "end": 128.288,
-   "frames": 90
+   "start": 133.75,
+   "end": 138.917,
+   "frames": 124
   },
   {
    "n": "t2",
    "seg": "t2",
-   "dur": 9.3,
+   "dur": 9.292,
    "line": "同一套参考声线，十八段验收：转写错误率 4%，音高漂移 48.9 赫兹。产线实测，不是估计。",
    "sec": "我们",
    "kind": "chart",
    "audio": "vo/t2.wav",
    "card": "cards/t2-log.png",
-   "start": 128.288,
-   "end": 137.588,
+   "start": 138.917,
+   "end": 148.208,
    "frames": 223
   },
   {
    "n": "dh09",
    "seg": "dh09",
-   "dur": 3.75,
+   "dur": 5.167,
    "line": "这条片子里的每个数，都能顺着来源查回去。",
    "sec": "我们",
    "kind": "dh",
    "audio": "vo/dh09.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 137.588,
-   "end": 141.338,
-   "frames": 90
+   "start": 148.208,
+   "end": 153.375,
+   "frames": 124
   },
   {
    "n": "c7",
    "seg": "c7",
-   "dur": 9.62,
+   "dur": 9.625,
    "line": "数字来自四家：两家 2026 榜单、一份样本、一篇《卫报》报道。都是第三方，查不到的不编。",
    "sec": "来源",
    "kind": "chart",
    "audio": "vo/c7.wav",
    "card": "cards/c7-sources.png",
-   "start": 141.338,
-   "end": 150.958,
+   "start": 153.375,
+   "end": 163.0,
    "frames": 231
   },
   {
    "n": "dh10",
    "seg": "dh10",
-   "dur": 4.458,
+   "dur": 5.167,
    "line": "下期拆账本：这条片子一条到底花多少钱。",
    "sec": "收尾",
    "kind": "dh",
    "audio": "vo/dh10.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 150.958,
-   "end": 155.416,
-   "frames": 107
+   "start": 163.0,
+   "end": 168.167,
+   "frames": 124
   },
   {
    "n": "s9",
@@ -356,10 +356,59 @@
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 155.416,
-   "end": 159.916,
+   "start": 168.167,
+   "end": 172.667,
    "frames": 108
   }
  ],
- "note": "24 镜：片头 6.5s + DH 10 段 38.9s（24.3%）+ 图表/日志卡 12 段 110.0s + 片尾 4.5s；总 159.92s = 2.67 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref-doc-12s + seed 20261216）；首帧 anchor-news-f.png；0 新图（12 张 PIL 卡 + 2 张日志摘录卡）。角标左下；字幕 v2。v1 旧版 01493ea4 作废（审查部打回）。"
+ "note": "24 镜：片头 6.5s + DH 10 段 38.9s（24.3%）+ 图表/日志卡 12 段 110.0s + 片尾 4.5s；总 159.92s = 2.67 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref-doc-12s + seed 20261216）；首帧 anchor-news-f.png；0 新图（12 张 PIL 卡 + 2 张日志摘录卡）。角标左下；字幕 v2。v1 旧版 01493ea4 作废（审查部打回）。",
+ "backfill": {
+  "final": 172.667,
+  "dh_actual": 51.667,
+  "dh_ratio": 0.2992,
+  "chart_actual": 110.0,
+  "note": "按实际 clip 时长回填（含 h3 exact 最小 119/124 帧）",
+  "dh_parts": [
+   [
+    "dh01",
+    5.17
+   ],
+   [
+    "dh02",
+    5.17
+   ],
+   [
+    "dh03",
+    5.17
+   ],
+   [
+    "dh04",
+    5.17
+   ],
+   [
+    "dh05",
+    5.17
+   ],
+   [
+    "dh06",
+    5.17
+   ],
+   [
+    "dh07",
+    5.17
+   ],
+   [
+    "dh08",
+    5.17
+   ],
+   [
+    "dh09",
+    5.17
+   ],
+   [
+    "dh10",
+    5.17
+   ]
+  ]
+ }
 }

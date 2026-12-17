@@ -121,3 +121,12 @@ qr_served_file=content/sph-qr.png
 qr_sha256=7863a4be7a6888b2b40301fb0fd6a18def3f4678c26c67048334865c5fb29744
 qr_delivered_at=2026-12-17T09:43:03+00:00
 qr_delivered_channel=feishu img om_x100b7d0ea62458b0c1ccb70f88 / text om_x100b7d0ea7cf10b8c43a871d91 + IM dsh_im_return_file ~/.dsh/im/sph-qr-094231.png
+
+# 10:48 续码（lead IM·10:40 邮件告警轮，session-c52863f7）：ego lite 10:40:05 重启→10:37 码作废；10:46:31 新活码 QR_SRC 061c0zu42dCtll2D / sha 6ee12c62…
+owner=lead session-c52863f7（10:40 邮件告警轮）
+since=2026-12-17T10:47:18+00:00
+expires=2026-12-17T23:30:00+00:00
+note=10:46:31 sph_qr_extract 出码（iframe 直取 061c0zu42dCtll2D / sha 6ee12c62…）；看守重启（deadline 23:30，publish-start 08:30）；扫后自动复检+补 12-17 partial(slot1 news-rppi / slot2 wrapfilm)的 sph；12:30 c23 / 18:00 c24 未恢复则降级 partial
+
+closed_at=2026-12-17T10:58:42+00:00
+expires=2026-12-17T10:58:42+00:00

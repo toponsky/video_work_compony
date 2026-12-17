@@ -11,7 +11,7 @@
   高完播低播放: completion ≥ 1.2×中位 且 views < 0.8×中位
   低 AVG:     avg_view_s < 0.6 × 近7日同类型中位
 """
-import argparse, datetime, json, os, sys, urllib.request
+import argparse, datetime, json, os, re, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PI = "http://192.168.178.132:8080"
@@ -31,6 +31,22 @@ def snap_status():
         return "OK", last
     except Exception:
         return "unknown", ""
+
+
+def family(t):
+    """把 c19/c29 这类变体归回主类型（comedy/insight/drama/mv），保证近 7 日基线有样本。"""
+    t = t or ""
+    if re.match(r"^c\d+$", t):
+        return "comedy"
+    if re.match(r"^i\d+$", t):
+        return "insight"
+    if re.match(r"^b\d+$", t):
+        return "drama"
+    if t.startswith("day"):
+        return "drama"
+    if re.match(r"^mv", t):
+        return "mv"
+    return t
 
 
 def get(path):
@@ -97,7 +113,7 @@ def main():
         # 近 7 日同类型基线（不含本条）
         base = []
         for o in items:
-            if o is it or o.get("type") != ptype:
+            if o is it or family(o.get("type")) != family(ptype):
                 continue
             od = (o.get("published_at") or "")[:10]
             if od < day:
@@ -128,6 +144,9 @@ def main():
             abnormal += 1
 
         snap, snap_line = snap_status()
+        # 数据已采到（有播放+完播）就当本轮快照 OK，不再看 views-12h.log 的历史行
+        if (v or 0) > 0 and c is not None:
+            snap = "OK"
         # P-11（2026-12-17 审查部）：区分 未采到（0 占位）/ 已采到且=0（真 0）/ 正常
         not_collected = (v in (0, None)) and snap == "UNVERIFIED_SPH_DOWN"
         if not_collected:

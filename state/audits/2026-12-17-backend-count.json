@@ -1,7 +1,50 @@
 {
  "day": "2026-12-17",
- "status": "unavailable",
- "equal": null,
- "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-17T08:34:43+00:00"
+ "checked_at": "2026-12-17T11:19:53+00:00",
+ "backend_count": 2,
+ "central_count": 2,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 2,
+ "central": [
+  {
+   "slug": "20261213-insight-wrapfilm",
+   "title": "保鲜膜别直接盖热菜",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T10:58:36+00:00",
+   "video_id": "UzFfBgAAxNWTWAYuGS7FkszT4DCa2iDhrh5qr5LKouC1bU5wrw"
+  },
+  {
+   "slug": "20261217-news-rppi",
+   "title": "爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T08:31:22+00:00",
+   "video_id": "UzFfBgAAxPWTTH0YDi7FkszT4DCa5oPOKamPE00tsA9UeDpCGg"
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15078565762682195969",
+   "short_title": "保鲜膜别直接盖热菜",
+   "create_time": 1797505112,
+   "_iso": "2026-12-17T10:58:32+00:00",
+   "desc": "保鲜膜别直接盖热菜。左碗保鲜膜塌了、右碗盖盘子干爽；一掀开保鲜膜，水珠全顺着膜滴进菜里——换盘子盖。转给那个热菜直接盖保鲜膜的。本视频由 AI 生成。#生活小妙招 #保鲜膜 #热菜 #AI生成"
+  },
+  {
+   "object_id": "15078565095375048737",
+   "short_title": "爱尔兰房价涨4.4% 中位40万",
+   "create_time": 1797505032,
+   "_iso": "2026-12-17T10:57:12+00:00",
+   "desc": "CSO 10 月住宅物业价格指数：全国同比 +4.4%（前值 4.7%）；都柏林 +3.3%、都柏林外 +5.3%；中位 €403,000（都柏林 €500,000；DLR €684,411 最高 / Longford €205,000 最低）；10 月成交 4,788 笔 / €2.23bn（+5.2% yoy）；Border +8.1%、SE +8.0% 最强；指数 211.1（比 2007 峰值 +29.0%）。本视频由 AI 生成。#爱尔兰 #房价 #CSO #RPPI #AI生成"
+  }
+ ]
 }

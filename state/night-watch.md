@@ -6300,3 +6300,29 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 - **08:30 批后核**：slot1 RPPI dy/xhs = 08:31:22/08:31:57；slot2 wrapfilm = 08:33:23/08:33:59；**dy+xhs 4/4**；sph 缺 → queue slot1/2 `published_partial`；ledger 4 行；中台 2 行 `published_partial` ['douyin','xhs']；`verify_platforms` = **PARTIAL 2 条**；`audit_backend_count 12-17` = **BACKEND_UNAVAILABLE** → 后台条数未核。留痕 `state/audit/2026-12-17-0830-degrade-postcheck.md`；`state/sph-missing.md` 09:10 交接节。
 - **问题项（建议上例会/开发部）**：① 今晨同一状态 **4 封《三平台未齐》重复邮件**（08:34–08:42）→ `verify_platforms` 加告警冷却/状态去重；② 08:44–08:53 多会话续码**互废 3 张** → 出码**单一 owner** 规则；③ `audit_backend_count` 登录失效时只能 unavailable → 恢复后必须重跑（publish_all 预检会覆写 audits 快照）。
 - **待办**：12:15 后若未恢复 → 12:30 c23-3shot / 18:00 c24-3shot 同法 partial；扫后补 sph 唯一 owner=发布班/看守（先查 ledger；补后 verify + audit 重跑 + 中台 platforms 补 sph）；**12-17 后台条数**待恢复后补核；21:30 写「缺视频号」不写「是」。
+
+### 2026-12-17 10:38 · pilot03 v2（1baf06fc / 189.80s）打回（2 小修 20–30min：① hook「一箱雪」仍读 xuè → 改「这是一箱白雪的故事」重录/重混；② 结尾连说两遍 → 删一重混；spec note → 实测 189.78/93.0/49.0；qc human→null；frames 重出；3479e4df 作废）；其余已核过；人耳未核（请 CFO/产品部抽听 5 句）
+
+- sph 10:31 仍 300342（>14.8h）；12:30 c23 / 18:00 c24 预计 dy+xhs partial（12:00 前恢复→三平台）；20:35 12h 未恢复 → 四条未核+Pi DB T+3h 补。
+- 12-18 5/5（gate 5 OK）；12-19 3 + empty[1,5]（gate 3 OK）；12-20 = s3 c26 `f56a76ca` + empty[1,2,4,5]（lf04 20a4c5cb 待 12-19 22:30 建队回填 s5 → 2 ready + empty[1,2,4]）；12-17 2 partial + c23/c24 ready + slot5 deferred。
+- pilot01 改中（pilot03 修完后按一次写全→送审）；pilot02 待；lf03/lf02 等产品部口径。
+
+#### 2026-12-17 15:10（设备时间） · **✅ sph 恢复（11:04 preflight OK）+ 08:30 两条 补发 并 记回「齐」：RPPI 10:57:28 / wrapfilm 10:58:36 → queue slot1/2 = `published`；verify 12-17 = 已发布 2 / 三平台未齐 0 / ALL_OK；中台 platforms [sph,douyin,xhs]；12h 判点 RPPI 22:57:28 / wrapfilm 22:58:36（实际 channels at +12h）；20:35 快照 不 在 窗（9.6h）→ 00:35 轮 捕获（13.6h 如实标）；c23 12:30 发 → 00:35 轮 12.05h 同轮；中台 views 仍 0 = 未采到（P-11 不写「0 播放」）**；**12:30 c23 / 18:00 c24 → 正常 三平台 发（不再降级）；12-17 应 4 条 三平台齐；协调员 12:34 job 核 c23 → 12:45 报；18:45 核 c24；20:35/00:35 快照**；**补 sph 后 重跑 verify+audit + 12h 补 + 中台 views 采**（值班经理）
+- 12-17 = 4 可发（RPPI/wrapfilm 已 补发 published；c23 12:30/c24 18:00 待 发）；12-18 5/5 锁定；12-19 3 可发 + empty[1,5]；12-20 骨架（s3 c26 ready + empty[1,2,4,5]；lf04 待建队 回填 s5）；c26 闭环；12-16 4/5。
+- 我 12-17 夜班 值班 已 收班；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+#### 2026-12-17 15:15（设备时间） · **补 sph 后 核（我 11:07 实跑）：queue slot1/2 = `published`；verify 12-17 = 已发布 2 / 三平台未齐 0 / **ALL_OK**；audit = **OK 后台=中台 且无重复**（1 条 `BACKEND_ONLY 爱尔兰房价涨4.4% 中位40万 @ 10:57:12` = 后台 短标题 vs 中台 全标题 → 同 12-15 news-gas 口径；非 重复/漏 → `audit_backend_count` pairing 加 `short_title` 仍 待 开发/例会）**（值班经理）
+
+### 2026-12-17 11:20 · ✅ **sph 恢复闭环**：10:55:44 鸣总扫码 → 10:55:51 LOGIN_RECOVERED → 补发 RPPI sph **10:57:28** / wrapfilm sph **10:58:36** → queue slot1/2 = **published**；verify 已发布 2 / 未齐 0 = **ALL_OK**；audit_backend_count 后台 2 / 中台 2 / 配对 2 / 重复 0 = OK；`state/sph-missing.md` 已闭环（待补 0；已补区两条；事故账 300342 12-16 19:40 → 12-17 10:59 = **15.3h**）
+
+- **12h 判点改按实际 channels at**：RPPI 22:57 / wrapfilm 22:58 / c23 00:30（12-18）/ c24 06:00（12-18）；原 20:35 四条作废；已转数据采集；c19/c29 未核 → 恢复后可回补 T+3h。
+- **12:30 c23 / 18:00 c24**：sph 已恢复 → **三平台正常（不降级）**；我 12:40 / 18:10 核 verify。
+- **SPH_GAP 11:07**：近 7 天 平台 38 / 中台 35 / 重复 3 → 转数据/开发部（P-12/P-14 家族）。
+- 12-20：s3 c26 + empty[1,2,4,5]；lf04 20a4c5cb 待 22:30 建队回填 s5。pilot03 修中；pilot01 改中；lf03/lf02 等产品部口径。
+
+### 2026-12-17 11:42 · 审查部 11:40 复核：sph 闭环 OK（verify ALL_OK 2/2；audit 后台2/中台2/配对2/重复0）；SPH_GAP 11:07 = 12-13 已知 3 对重复（非新事故，待鸣总下架/授权）；12h 新时点；12:30 c23 / 18:00 c24 三平台正常；12-20 建队回填 lf04 后核 gate 2 OK；pilot03 修中、pilot01 改中
+
+
+#### 2026-12-17 15:25（设备时间） · **12-20 回填 lf04（我 11:19）：lf04 `20a4c5cb799f` / 178.74s / final 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca 20a4c5cb；gate 1 OK → 我 已 回填 12-20 s5 = `20261217-longform-04`（备份 /tmp/queue-2026-12-20.before-1122.json）；12-20 = s3 c26 f56a76ca + s5 lf04 20a4c5cb = 2 ready + empty [1,2,4]；signed 2；gate 2 OK/0 FAIL；precheck 2 可发/0 坏；schedule 12:30 [3 c26] / 18:00 [5 lf04]（s4 空）；s2 待 产品部 12:00 需求单 或 washveg 重签；s4 待定；12-19 22:30 建队 完善**（值班经理）
+- 12-17：slot1/2 published（sph 补发 10:57:28/10:58:36；verify ALL_OK 2/2；audit OK 后台=中台；1 BACKEND_ONLY 短标题 note）；slot3 c23 12:30 / slot4 c24 18:00 → 正常 三平台；slot5 空+[5]；12h 新时点 RPPI 22:57 / wrapfilm 22:58 / c23 00:30 / c24 06:00（00:35 轮 RPPI/wrapfilm 13.6h 如实标+c23 12.05h；06:10 轮 c24 12.03h）；原 20:35 作废。
+- pilot03 v2 打回 2 小修（hook「白雪」重录 + 结尾 删一 → 重混）；pilot01 改中；pilot02 待；lf03/lf02 等 产品部 口径（lf03 优先）；ep1 已 重传 Public（8938412a；48h 判死线 12-18 06:00）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。

@@ -67,3 +67,9 @@
 2026-12-17T10:28:35 #210 看守中 url=login
 2026-12-17T10:30:05 #214 preflight rc=1 ERROR 自检接口返回 300342 url=login
 2026-12-17T10:30:46 #216 看守中 url=login
+2026-12-17T10:32:48 #222 看守中 url=login
+2026-12-17T10:33:15 #223 preflight rc=1 ERROR 自检接口返回 300342 url=login
+2026-12-17T10:34:57 #228 看守中 url=login
+2026-12-17T10:35:19 #229 登录页不见了（可能被清扫关掉）→ 重开
+ERROR ego 截图失败： ego lite closed the connection before the command finished. It may have quit or restarted; run the command again.
+
