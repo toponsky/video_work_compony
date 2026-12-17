@@ -73,6 +73,23 @@ def main():
                 win = 21600 if pid == "channels" else 900
                 if d <= win and same >= 3 and (best is None or d < best[0]):
                     best = (d, views, likes, shares, comments, title, vid, comp_r, avg, recs, fols)
+        # 2026-12-17 01:28 审查部 P-12：**短标题匹配失败**（公司短标题「先交押金」 vs 频道长标题 → 仅 1 字重合 → 漏配 → c19 中台显示 0 / Pi 原始 1,203）
+        # 兜底：按**发布时间紧窗**匹配（sph API 直发时刻精确 → ±30min；唯一性或标题重合择优），打印 MATCH_FALLBACK_TIME
+        if best is None:
+            for pid, title, views, likes, shares, comments, pub, vid, comp_r, avg, recs, fols in db:
+                if pid not in plats: continue
+                if "channels" in plats and pid != "channels": continue
+                if vid in used: continue
+                try:
+                    t1 = datetime.datetime.fromisoformat(str(pub).replace("Z", "+00:00"))
+                    if t1.tzinfo is None: t1 = t1.replace(tzinfo=datetime.timezone.utc)
+                except Exception:
+                    continue
+                d = abs((t1 - t0).total_seconds())
+                if d <= 1800 and (best is None or d < best[0]):
+                    best = (d, views, likes, shares, comments, title, vid, comp_r, avg, recs, fols)
+            if best:
+                print(f"MATCH_FALLBACK_TIME {item['slug']} d={best[0]:.0f}s title={(best[5] or '')[:24]}")
         if not best: continue
         if best[6]: used.add(best[6])
         body = {"views": int(best[1] or 0), "likes": int(best[2] or 0),

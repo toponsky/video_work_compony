@@ -16,6 +16,21 @@ import argparse, datetime, json, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PI = "http://192.168.178.132:8080"
 LEDGER = os.path.join(ROOT, "state", "12h-checks.md")
+VIEWS_LOG = os.path.join(ROOT, "state", "views-12h.log")
+
+
+def snap_status():
+    """返回最近一次 views-12h 快照状态：UNVERIFIED_SPH_DOWN / OK / unknown（P-11：未采到 ≠ 0 播放）"""
+    try:
+        lines = [l for l in open(VIEWS_LOG, encoding="utf-8").read().splitlines() if l.strip()]
+        last = lines[-1] if lines else ""
+        if "UNVERIFIED_SPH_DOWN" in last:
+            return "UNVERIFIED_SPH_DOWN", last
+        if "snapped=0" in last and "NO_NEW" in last:
+            return "NO_NEW", last
+        return "OK", last
+    except Exception:
+        return "unknown", ""
 
 
 def get(path):
@@ -112,14 +127,33 @@ def main():
         if not ok:
             abnormal += 1
 
-        bad = [x for x in flags if x != "完播/AVG 未采到"]
-        verdict = ("正常" if not bad else "异常: " + "、".join(bad)) + ("（完播/AVG 未采到）" if "完播/AVG 未采到" in flags else "")
+        snap, snap_line = snap_status()
+        # P-11（2026-12-17 审查部）：区分 未采到（0 占位）/ 已采到且=0（真 0）/ 正常
+        not_collected = (v in (0, None)) and snap == "UNVERIFIED_SPH_DOWN"
+        if not_collected:
+            flags.append("未核（数据缺：UNVERIFIED_SPH_DOWN）")
+        elif v in (0, None):
+            flags.append("数据缺失/无基线，不可判定")
+        bad = [x for x in flags if x not in ("完播/AVG 未采到", "数据缺失/无基线，不可判定", "未核（数据缺：UNVERIFIED_SPH_DOWN）")]
+        if not_collected:
+            verdict = "未核（数据缺：UNVERIFIED_SPH_DOWN；sph 300342 未采到，0 为占位）"
+        elif v == 0 and base:
+            verdict = "异常: 真 0 播放（已采到且=0，需复看内容+发布）"
+            abnormal += 1
+        elif v in (0, None) or not base:
+            verdict = "不可判定（数据缺失/无同类基线）"
+        elif bad:
+            verdict = "异常: " + "、".join(bad)
+        else:
+            verdict = "正常"
+        if "完播/AVG 未采到" in flags:
+            verdict += "（完播/AVG 未采到）"
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
             f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
             f"点赞 {it.get('likes')}，评论 {it.get('comments')}，转发 {it.get('shares')}；"
             f"基线（近7日{ptype}, n={len(base)}）中位：播放 {mv}，完播 {None if mc is None else round(mc, 4)}，AVG {None if ma is None else round(ma, 1)}s"
-            f" → {verdict}"
+            f" → {verdict}  [snap={snap}]｜data_ok={'true' if (snap != 'UNVERIFIED_SPH_DOWN') else 'false'}｜reason={snap}｜match=title"
         )
         print(line)
         out_lines.append(line + ("  " + "、".join(flags) if flags else ""))
