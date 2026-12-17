@@ -3,10 +3,10 @@
  "slug": "20261217-longform-03",
  "version": "v1",
  "title": "长口播 12-17《AI 绘画接不了单的 5 个原因——我们踩过的坑》",
- "duration_target": 198.02,
+ "duration_target": 200.129,
  "purpose": "长口播 3 分钟主力第一条（C 音源，A′：DH ≤18 段 / 每段 ≤24 字 ≤5s）",
- "dh_ratio": 0.4507,
- "dh_seconds": 89.255,
+ "dh_ratio": 0.4424,
+ "dh_seconds": 88.547,
  "shared_first_frame": "assets/characters/anchor-news-f.png",
  "render_first_frame": "assets/characters/anchor-news-f.png",
  "shared_seed": 20261216,
@@ -191,7 +191,7 @@
    "audio": "vo/dh09.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
    "start": 61.917,
-   "end": 67.083,
+   "end": 67.084,
    "frames": 124
   },
   {
@@ -203,8 +203,8 @@
    "kind": "chart",
    "audio": "vo/ch03.wav",
    "card": "cards/s3-prop.png",
-   "start": 67.083,
-   "end": 75.973,
+   "start": 67.084,
+   "end": 75.974,
    "frames": 213
   },
   {
@@ -216,22 +216,22 @@
    "kind": "dh",
    "audio": "vo/dh10.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 75.973,
+   "start": 75.974,
    "end": 81.14,
    "frames": 124
   },
   {
    "n": "dh11",
    "seg": "dh11",
-   "dur": 5.875,
+   "dur": 5.167,
    "line": "这种硬伤客户一看到就觉得整体很不专业。",
    "sec": "原因2",
    "kind": "dh",
    "audio": "vo/dh11.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
    "start": 81.14,
-   "end": 87.015,
-   "frames": 141
+   "end": 86.307,
+   "frames": 124
   },
   {
    "n": "dh12",
@@ -242,8 +242,8 @@
    "kind": "dh",
    "audio": "vo/dh12.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 87.015,
-   "end": 92.182,
+   "start": 86.307,
+   "end": 91.474,
    "frames": 124
   },
   {
@@ -255,8 +255,8 @@
    "kind": "dh",
    "audio": "vo/dh13.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 92.182,
-   "end": 97.348,
+   "start": 91.474,
+   "end": 96.64,
    "frames": 124
   },
   {
@@ -268,8 +268,8 @@
    "kind": "dh",
    "audio": "vo/dh14.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 97.348,
-   "end": 102.515,
+   "start": 96.64,
+   "end": 101.807,
    "frames": 124
   },
   {
@@ -281,8 +281,8 @@
    "kind": "dh",
    "audio": "vo/dh15.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 102.515,
-   "end": 107.682,
+   "start": 101.807,
+   "end": 106.974,
    "frames": 124
   },
   {
@@ -294,8 +294,8 @@
    "kind": "dh",
    "audio": "vo/dh16.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 107.682,
-   "end": 112.848,
+   "start": 106.974,
+   "end": 112.14,
    "frames": 124
   },
   {
@@ -307,8 +307,8 @@
    "kind": "dh",
    "audio": "vo/dh17.wav",
    "first_frame": "assets/characters/anchor-news-f.png",
-   "start": 112.848,
-   "end": 118.015,
+   "start": 112.14,
+   "end": 117.307,
    "frames": 124
   },
   {
@@ -319,23 +319,23 @@
    "sec": "原因3",
    "kind": "chart",
    "audio": "vo/ch12.wav",
-   "start": 118.015,
-   "end": 121.945,
+   "start": 117.307,
+   "end": 121.237,
    "frames": 94,
    "card": "cards/s3-prop.png"
   },
   {
    "n": "ch04",
    "seg": "ch04",
-   "dur": 8.25,
+   "dur": 8.89,
    "line": "第四个坑是手和文字都特别容易出现大问题。手指有时会莫名多出一根有时又少了一根。",
    "sec": "原因4",
    "kind": "chart",
    "audio": "vo/ch04.wav",
    "card": "cards/s5-text.png",
-   "start": 121.945,
-   "end": 130.195,
-   "frames": 198
+   "start": 121.237,
+   "end": 130.127,
+   "frames": 213
   },
   {
    "n": "ch05",
@@ -346,8 +346,8 @@
    "kind": "chart",
    "audio": "vo/ch05.wav",
    "card": "cards/s5-text.png",
-   "start": 130.195,
-   "end": 140.045,
+   "start": 130.127,
+   "end": 139.977,
    "frames": 236
   },
   {
@@ -359,22 +359,22 @@
    "kind": "chart",
    "audio": "vo/ch06.wav",
    "card": "cards/s5-text.png",
-   "start": 140.045,
-   "end": 149.095,
+   "start": 139.977,
+   "end": 149.027,
    "frames": 217
   },
   {
    "n": "ch07",
    "seg": "ch07",
-   "dur": 8.042,
+   "dur": 9.05,
    "line": "版权和标识这两件事，比画得好不好更先被看。第五个坑是能出片不等于能拿来直接商用。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch07.wav",
    "card": "cards/s6-license.png",
-   "start": 149.095,
-   "end": 157.137,
-   "frames": 193
+   "start": 149.027,
+   "end": 158.077,
+   "frames": 217
   },
   {
    "n": "ch08",
@@ -385,8 +385,8 @@
    "kind": "chart",
    "audio": "vo/ch08.wav",
    "card": "cards/s6-license.png",
-   "start": 157.137,
-   "end": 165.227,
+   "start": 158.077,
+   "end": 166.167,
    "frames": 194
   },
   {
@@ -398,8 +398,8 @@
    "kind": "chart",
    "audio": "vo/ch09.wav",
    "card": "cards/s6-license.png",
-   "start": 165.227,
-   "end": 174.768,
+   "start": 166.167,
+   "end": 175.709,
    "frames": 229
   },
   {
@@ -411,22 +411,22 @@
    "kind": "chart",
    "audio": "vo/ch10.wav",
    "card": "cards/s6-license.png",
-   "start": 174.768,
-   "end": 183.978,
+   "start": 175.709,
+   "end": 184.919,
    "frames": 221
   },
   {
    "n": "ch11",
    "seg": "ch11",
-   "dur": 8.042,
+   "dur": 9.21,
    "line": "这五个坑让我们从出片兴奋变成交付很谨慎。下一期我们拆解一条爆款的完整制作过程。",
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch11.wav",
    "card": "cards/s6-license.png",
-   "start": 183.978,
-   "end": 192.02,
-   "frames": 193
+   "start": 184.919,
+   "end": 194.129,
+   "frames": 221
   },
   {
    "n": "s9",
@@ -436,8 +436,8 @@
    "sec": "收尾",
    "kind": "card",
    "card": "cards/s9-end.png",
-   "start": 192.02,
-   "end": 198.02,
+   "start": 194.129,
+   "end": 200.129,
    "frames": 144
   }
  ],
