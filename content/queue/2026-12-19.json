@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T22:20:01Z",
  "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
  "built_actual_at": "2026-12-16T22:20:01Z",
- "note": "12-19（00:15 值班 定盘）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4（顶 c26）/ s4 c28 e2baf51c = 3 ready（全 审查部 签）+ empty [1,5] → 08:30 [2]（s1 未成）/ 12:30 [3] / 18:00 [4]；c26 v4 4c443465 motion 0.9 FAIL → 12-20 三修（v4/314d58ca/67ddbdf0 留档）；s1 新闻 12-17 白定题；gate 3 OK/0 FAIL；precheck 3 可发/0 坏。｜00:59 协调员：slot3=c27 2镜 7d9fdde4（c26 v2 motion 0.9 FAIL → 12-20 候选）；empty=[1,5]；12-19 3 可发（down/c27 2镜/c28）。 ｜13:35 值班 记：s5 留 lf03（过审即填；未过空报备）。",
+ "note": "12-19（18:10 值班 修顶层）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28 e2baf51c / s5 lf03 b0045fe4d1ae（200.17s；审查部 16:07:01 复签；v5）= 4 ready + empty [1] → 08:30 只发 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；c26 v4 motion 0.9 FAIL → 12-20 三修（已 v6 f56a76ca 12-20 s3）。",
  "schedule": {
   "08:30": [
    1,
@@ -19,16 +19,15 @@
    5
   ]
  },
- "schedule_note": "12-19：08:30 若 s1 未成 → 只发 [2 羽绒服]；12:30 [3 c27 2镜 25.5s]（c26 v4 motion 0.9 FAIL → 12-20 三修）；18:00 只发 [4 c28-sweater]；空槽 [1,5] 报备（不硬凑）；s1 新闻 12-17 白定题（若成 → 补 [1]）。",
+ "schedule_note": "12-19：08:30 若 s1 未成 → 只发 [2 羽绒服]；12:30 [3 c27 2镜 25.5s]；18:00 [4 c28-sweater 16.29s + 5 lf03 200.17s]；空槽 [1] 报备；s1 新闻 12-21 才 有（12-19 周六 空档）。",
  "profile": "Profile 2",
  "empty_slots": [
-  1,
-  5
+  1
  ],
- "empty_slots_note": "[1,5]（s1 新闻 待 12-17 定题；s5 空）；s2 羽绒服 35de9b3e（审查部 23:10:05）、s3 c27 2镜 7d9fdde4（审查部 22:16:03）、s4 c28-sweater e2baf51c（审查部 21:54:04）ready；c26 v4 motion 0.9 FAIL → 12-20 三修。",
+ "empty_slots_note": "[1]（s1 新闻 空：12-21 才 有 新闻；12-19 周六 不排新闻 空档 报备）；s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28-sweater e2baf51c / s5 lf03 **b0045fe4d1ae**（200.17s；审查部 16:07:01）= 4 ready；08:30 只发 [2 羽绒服]；12:30 [3 c27 2镜]；18:00 [4 c28 + 5 lf03]。",
  "gate_state": {
-  "signed_ready_now": 3,
-  "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）；slot1/slot5 空（empty [1,5]）"
+  "signed_ready_now": 4,
+  "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）、slot5 lf03 b0045fe4d1ae（审查部 16:07:01 复签；200.17s）；slot1 空（empty[1]）"
  },
  "owner_decisions_needed": [
   "s1 新闻 题（12-17 定题）",
@@ -108,6 +107,27 @@
    "duration": 16.29,
    "qcheck": "四查（22:20 值班 建队）：fails=[]；human 审查部 21:54:04 六项+sha；gate_align 1 OK（legacy warn 不挡）；audio_gap OK；badge OK；审查部 终签",
    "sha": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb"
+  },
+  {
+   "slot": 5,
+   "slug": "20261217-longform-03",
+   "file": "content/output/20261217-longform-03/final.mp4",
+   "title": "AI 绘画接不了单的 5 个原因——我们踩过的坑",
+   "short": "AI绘画接不了单的5个原因",
+   "desc": "AI 绘画接不了单的 5 个原因：跨镜换脸、道具数量对不上、屏幕数字画不出、手和文字易崩、能出片不等于能商用。3 分钟主力第 2 条。本视频由 AI 生成。#AI绘画 #AI视频 #副业 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "长口播",
+   "gate": "ready",
+   "type": "long",
+   "spec": "content/2026-12-17/20261217-longform-03.json",
+   "qc": "content/output/20261217-longform-03/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "b0045fe4d1aea7d66a69c0d1fa597394a605cfad0729db568f5a0f7bef24c0b9",
+   "duration": 200.17,
+   "qcheck": "四查全过（2026-12-17 16:17 协调员回填）：审查部 G5 **2026-12-17T16:07:01**（六项；qc_sha12=fd553ff1e23b；sha b0045fe4d1ae 未变）；qc fails=[]；qca=b0045fe4d1ae=实算；E4 0；gap 0.07；−16.0 LUFS / TP −1.7；badge 0.00533；ass_lint 35 ev 0 FAIL（无拆词/无 [N]）；ASR medium DH min 0.85；图表 min 0.571；ratio 16.8；200.17s / 26,769,379B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【16:17 协调员回填】12-19 slot5 = **lf03 v5 `b0045fe4d1ae`**（200.17s / 26,769,379B / 16:00:16）——审查部复签 **16:07:01**（qc_sha12=fd553ff1e23b；gate 1 OK；06-qc）；改动：ch12→s4-digit、ch10→s7-cost（算账）、ch11→s8-end；留档 6ea3c64e(v1)/e32f278d(15:05)/163f5d0f/dab15c6f/b0045fe4；12-19 发布档 = 08:30 [down] + 12:30 [c27 2镜] + 18:00 [c28 + lf03 s5] → 4 条 + empty[1]。"
   }
  ],
  "fallback_pool": {
@@ -121,7 +141,7 @@
   "state/night-watch.md 03:05–03:20"
  ],
  "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）",
- "reviewed_by": "值班经理 db051b1d 2026-12-17T00:15 裁 B 并 落盘 12-19 s3 = c27 2镜（c26 v4 motion 0.9 FAIL → 12-20 三修）+ 复跑",
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T18:10 修顶层（signed 3→4；empty[1]；s5 lf03 b0045fe4d1ae；notes）+ 复跑",
  "reserved_slots": {
   "5": "20261217-longform-03（lf03 返工 v2；产品部口径 13:30 到；执行会话 13:35 起 改/重录/重装 → 送审 → 审查部 30min 签；过审 即填 s5 → 4 可发 + empty[1]；未过 → s5 空 + empty[1,5] + 报备；不写未过审片）"
  }

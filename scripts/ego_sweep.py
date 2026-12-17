@@ -65,9 +65,21 @@ def main():
         return 0
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"), "--close"]
     keep_note = ""
+    keeps = []
     if login_recovery_active():
-        cmd += ["--keep", LOGIN_SPACE]
+        keeps.append(LOGIN_SPACE)
         keep_note = f" KEEP={LOGIN_SPACE}"
+    # 2026-12-17 CFO：OAuth 授权窗（等鸣总通行密钥验证）不许被清扫关掉；yt-oauth 进程在就保留
+    try:
+        if subprocess.run(["pgrep", "-f", "yt-oauth.mjs"], capture_output=True).returncode == 0:
+            keeps.append("sph-yt-oauth-hold")
+            keep_note += " KEEP=sph-yt-oauth-hold"
+    except Exception:
+        pass
+    # 2026-12-17 CFO：R&D 的 yt-pilot-02 上传 space 不许动
+    keeps.append("yt-pilot-02 shorts upload")
+    if keeps:
+        cmd += ["--keep", ",".join(keeps)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
     out = (r.stdout or "") + (r.stderr or "")
     line = next((l for l in out.splitlines() if l.startswith("CLOSED")), out.strip()[-120:])

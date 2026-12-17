@@ -33,3 +33,20 @@
   - pilot02 02:11 → `schedule-205bffa1-2b4a-49ed-ae99-8ea1aec0f0e3`
 - ego 窗口：值班 17:50–18:00/18:10/18:45（c24 预核/核验）→ R&D 12h 在 23:58/02:03/02:11，无冲突；R&D 不跑平台侧 12h（RPPI/wrapfilm 23:05、c23 00:57、c24 06:05）。
 - Shorts 不进发布队列 ✓（pilot01 0–26.25s 备；pilot02 25.9s 待 CFO；pilot03 旧 23s 待重核）。
+
+## Shorts 上线（2026-12-17 15:21 / 15:40；审查部 15:05 另审签 → CFO 15:16 可发）
+- pilot02 Shorts：`LMjHyrhUyTQ`（30.04s，`6c35d61f225a`）https://www.youtube.com/shorts/LMjHyrhUyTQ ｜ Public **15:21**
+- pilot03 Shorts：`b4p-Q0ACoxE`（28.26s，`015426a98f73`）https://www.youtube.com/shorts/b4p-Q0ACoxE ｜ Public **15:40**；⚠️ Notices 列 `Other notices`，内容未核（已请审查部复核）
+- pilot01：24s `dOicWsnjxJk` 在架（12:05）；重切 26.25s `fd5b2d78294e` 备审不发（CFO：不换不发）
+- 下条 Shorts 规则：0–7s 静态标题卡偏长 → ≤3s 或直接进画面；desc 必带主片链接 + 完整版见主页 + CTA 问句 + AI 披露 + 来源 + #Shorts
+
+## pilot03「Other notices」已核（2026-12-17 17:58）
+- Studio Notices 列 tooltip 原文：「This video has an AI label — Based on available info, an AI label has been applied for this video. Review the disclosure to verify.」
+- 六条核对：pilot01 主/导流、pilot02 主/Shorts = **No notices**；**pilot03 主（uIZ6HmV9Lkw）+ Shorts（b4p-Q0ACoxE）= AI label**（自动合成内容披露，非触达/收益/功能限制）；与 desc/片内「本视频含 AI 生成内容」一致；不追溯不删；建议 Studio「Review the disclosure」确认一次。
+- 三路收口：Studio 已核；IT OAuth 修复后 API 可复核；12h 数据观察（播放 0/不进 Shorts 流/邮件 → 立报 CFO）。
+
+## AI use 披露统一（2026-12-17 18:40；CFO D-20261217-38）
+- 六条全部在 Studio「AI use」问题答 **Yes**（已逐条在编辑页核对 `Yes aria-checked=true`）：pilot01 主 `itfn2YAx_so` + 导流 `dOicWsnjxJk`；pilot02 主 `7xl1dWO3ypE` + Shorts `LMjHyrhUyTQ`；pilot03 主 `uIZ6HmV9Lkw` + Shorts `b4p-Q0ACoxE`。
+- 保存后 Content 列表 Notices 列：六条均显示 **No notices（reaching viewers and earning according to your settings）**；pilot03 两片原先的自动「AI label」提示在确认 Yes 后不再以 notice 形式出现。
+- 观众端是否显示 AI label：本轮未能从公开页核到（页面 body 未含 label 文案）→ **未核**；待 IT OAuth 恢复后 API 或人工无痕窗口复核。
+- 今后上传即设 AI use=Yes（主片+Shorts 一致）→ 已写 `UPLOAD-SOP.md`。

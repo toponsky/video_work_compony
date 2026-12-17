@@ -200,3 +200,9 @@
 - 流程注：pilot02 首签 13:42:02 后 gate `QC_STALE_SHA`（缺 qc_assembly）→ 补后 re-sign；**pilot 系列 qc 必须带 qc_assembly.final（64 位 sha）**。
 - lf03：产品部 v2 13:31 + exec 14:00 起 → 目标送审 ≤17:00 → 12-19 s5；lf02 v2 13:44 → 12-20。
 - c24 18:00（17:55/18:10/18:45 核）；12h 表 23:05/23:58/00:57/06:05。
+
+
+### 8) 17:00 追加：lf03 v5 签 16:07:01 / Shorts 两片 Public
+- lf03 v5 `b0045fe4d1ae` / 200.17s / 31 镜 / DH 17 段 44.2% / `qc_sha12=fd553ff1e23b`；打回 2 处图文对位（ch12→s4-digit；ch10→s7-cost、ch11→s8-end）→ 修后签；12-19 s5；12h 12-20 06:00。
+- Shorts：pilot02 `LMjHyrhUyTQ` 15:21（30.04s）；pilot03 `b4p-Q0ACoxE` 15:40（28.26s）；pilot03「Other notices」未核；pilot01 新版备审不发。
+- 累计：签 18｜打回 18（+lf03 dab15c6f）｜12h 回看异常 3（c19/c29/毛衣）。

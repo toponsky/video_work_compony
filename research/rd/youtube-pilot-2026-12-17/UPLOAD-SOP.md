@@ -61,3 +61,10 @@ python3 scripts/publish_youtube.py --file <mp4> --title "<标题>" --desc "<简�
 
 1. 是否安排 Owner/IT 修 sau（方案 A）？不修则试点期全部走方案 B（我可代操作）
 2. 3 分钟试点与 `policy.yaml`「only ≥8 分钟」冲突 → 需一句授权改 policy 或给试点例外
+
+## 2026-12-17 追加硬项（CFO D-20261217-38 等）
+- **上传即设 AI use=Yes**（Studio → Details → Show more → 「AI use」→「Was AI used to generate or edit your content…」→ Yes）；**主片 + Shorts 一致**；与片内角标/desc「本视频含 AI 生成内容」一致；不删、不重传（改披露设置）。
+- **等对话框 "Checks complete / No issues found" 再点 Next/Save**（否则上传未处理完 → 列表 Draft；`Resume upload` 可救，pilot03 遇过）。
+- **Shorts 先审后发**：切片重切 → 送审查部另审（≤15min）→ 签后 Unlisted 自检 → Public；pilot01 24s 已发不追溯；`0–7s 静态标题卡偏长 → 下条 ≤3s 或直接进画面`。desc 必带：主片链接 +「完整版见主页」+ CTA 问句 + AI 披露 + 来源 + `#Shorts`。
+- **长视频格式**：>3min 竖版 或 16:9（≤3min 竖版=Shorts）。
+- **上传后**：Content 列表核 `Public | Published`；记 UPLOAD-RECORD（URL/时刻/自检）；报 CFO；ego `finish({keep:[]})` 关 tab。

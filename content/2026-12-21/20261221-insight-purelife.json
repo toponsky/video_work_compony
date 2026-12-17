@@ -1,0 +1,77 @@
+{
+ "slug": "20261221-insight-purelife",
+ "type": "insight",
+ "badge": "生活真相",
+ "native_audio": true,
+ "hook": "纯过日子别硬省",
+ "hook_sec": 3.0,
+ "hook_line": "这盆洗菜水留着冲厕所，能省水费！",
+ "reveal_line": "不是我省，是我妈那套",
+ "end_hook": "我妈要骂我了",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "「纯过日子」话题热度高（近 30 天笔记互动 +893%）；有家务/开支压力的家庭，月底算账场景——「我妈那些纯过日子的做法，有些真能省，有些是白费」",
+  "evidence": "小红书话题「纯过日子」**话题热度超千万**（外采原文写「超千万」，未给具体量级；源：小红书 Q3 热点解读 itopmarketing，外采 2026-12-14）、近 30 天笔记互动 **+893%**（`research/market/2026-12-14-external-demand.md`；**取数日 2026-12-14**）；辅助：「生活技巧」搜索 7,508（+7.4%）、阅读 2.40 亿（+44.1%）（rnote 2026-12-14）→ L1 四项过（热度>千万 / +893% 为正 / 阅读讨论>1 亿 / 我们能做）→ test_only:false；**按「话题热度」表述，不写成 rnote「搜索指数」**",
+  "test_only": false
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "反转/故事型：**不做 0s 证据卡**（本条非证据先行型）；**前 3 秒上屏标题字「纯过日子别硬省」**（`hook_sec` 3.0；D-20261217-31）；反转落点=镜2 开头「不是我省，是我妈那套」（甩锅上一代）+ 结尾自嘲「我妈要骂我了」。`evidence_on_screen_s` 按 D-05 未实测写 null（成片如实回填/或注「本条无 0s 证据卡」）；**240px 可辨**：镜1 盆水浑浊/她捂鼻皱眉；静帧 subject_ratio ≥10%；台词占比告警清零（30/30 字）。",
+ "source_structure": "**反转/故事型（D-20261217-31；说教型停发）**：镜1 立 flag（她得意留着洗菜水冲厕所「能省水费」）→ **破**（放了两天、都臭了 → 捂鼻皱眉「白省了」）；镜2 **甩锅反转**「不是我省，是我妈那套」→ 真省的 2 件（旧衣当抹布、玻璃罐存粮）→ 自嘲结尾「我妈要骂我了」。**无「记住…」说教、无关注 CTA**。依据 1 行：`外采话题热度`——小红书话题「纯过日子」热度超千万、近 30 天笔记互动 +893%（取数日 2026-12-14；按话题热度表述）。",
+ "scene_note": "实景=明亮厨房（暖侧光；浅灰墙/木地板/白色台面）；compose.scene 用 insight-kitchen.png 占位（需求单：复用本线 insight-kitchen/host-b）；**新静帧 2 张**（LinSeek --ref insight-host-b；需求单「新图 ≤2 张」）",
+ "note": "《生活里的小真相》12-21《我妈的「纯过日子」哲学》**2 镜 × 7.292s = 14.584s / 成片 14.62s**（反转/故事型；说教型停发；实测：tela_shot 170 帧 → 实际 clip 7.292s/镜（175 帧尾帧对齐）；spec 两镜 dur=7.292，成片 14.62s，+0.04）；**新图 2 张**；**前 3 秒标题字 `hook`=「纯过日子别硬省」（7 字 ≤8；`hook_sec`=3.0）**；镜1 立+破：她得意留着洗菜水冲厕所→放两天臭了捂鼻（「白省了」）；镜2 甩锅+反转：「不是我省，是我妈那套」→ 真省 2 件（旧衣当抹布、玻璃罐存粮）→ 自嘲「我妈要骂我了」（end_hook）。台词 28/29 字；锚 3/3（0.3/2.9/4.1｜0.3/2.8/5.35）；h3 1827/1739 字；**7.292s 镜长**（实测 clip；成片 14.62s）；**红线**：不涉医疗/健康结论；不点名品牌；无屏幕数字/价签/logo/标签字/第二人；无关注 CTA；不涉家庭矛盾题材；**容量注记**：需求单承诺「只讲 5 件能立刻照做的」——2 镜×7.292s 口播容量下本片精选 **2 件**（旧衣当抹布、玻璃罐存粮，均画面可见）；如需 5 件 → 须改 3 镜/延长，请产品部提前说。需求 L1：外采话题「纯过日子」热度超千万、近 30 天笔记互动 +893%（2026-12-14；按话题热度表述、不写搜索指数）→ test_only:false；**依据 1 行随送审附**。验收线：LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5；静音 gate 无 ≥1.5s（7.292s 镜长；若尾静音 >1.2s 加 −22dB 床垫）；ASR medium；E4 0；audio_gap；assemble_check；subject_ratio ≥10%；**前 3 秒标题字**；badge 全片左下；**烧字幕 8 条内单行**（`--subs`）；G5=审查部；签后不写 qc；2026-12-21 18:00 档。 ｜**G0 返工 s02 v2（2026-12-17 16:0x）**：首版 s02 玻璃罐只在左缘半截（口播「玻璃罐存粮」对位不足）→ 改「前景台面清楚可见：玻璃罐装杂粮 + 折叠旧抹布」（口播 2 件=画面对位）；s01 首版过（盆里浑浊菜水+得意）。",
+ "asset_status": "SIGNED-2026-12-17T19:43:16：审查部 G5 签（sha ebc185d3d26a / 14.62s / qc_sha12 9540353a8171 / gate 1 OK / 06-qc 19:43+）；spec note 已改实测 7.292×2=14.584 / 成片 14.62（spec 非 qc）；待 12-21 s5 ready 回填（12-21 queue 12-20 22:30 建）",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "compose": "prompts/s01.compose.txt"
+  },
+  {
+   "file": "stills/s02.png",
+   "compose": "prompts/s02.compose.txt"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. A bright kitchen in daytime, warm side daylight from a large window at the LEFT, light grey wall, wooden floor, white counter; strong light and soft shadows. The same ordinary Chinese woman in her thirties (reference person: no makeup, hair in a neat low bun, grey cotton T-shirt, beige apron, casual house pants) stands behind the counter, holding a translucent plastic basin filled with cloudy, slightly greenish washing water, looking down at the basin with a proud, self-satisfied smile. On the counter beside her a fresh vegetable/leaves hint at washing vegetables. Clean composition, one person only; no readable text, no logo, no watermark, no subtitles, no price tag, no second person.",
+    "scene_note": "实景=明亮厨房；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "这盆洗菜水留着冲厕所，能省水费！放两天，都臭了，白省了。",
+   "dur": 7.292,
+   "action": "One continuous action: she holds the basin of cloudy washing water and speaks proudly; then she leans in, sniffs the water, frowns and wrinkles her nose, covering her nose with her free hand, shaking her head slightly; she stays in the same spot, basin stays in her hands; no cut, no change of framing.",
+   "camera": "locked-off medium close-up, slightly high angle, fixed lens, no zoom, no pan, no reframing, no push beyond 3 percent",
+   "h3_prompt": "Vertical 9:16 photorealistic, single continuous take in a bright kitchen with warm side daylight from large window at frame left, light gray wall, wooden floor, white counter. Camera locked static medium close-up, no cuts, no jump cuts, no scene change, no camera change, no reframing. The only person is a woman, late 20s, no makeup, gray t-shirt, beige apron tied at waist, hair in a neat low bun, house pants. She stands behind the counter, holding a slightly translucent plastic basin filled with two-day-old water that has turned cloudy and has a faint film on surface; the water does not move much except small ripples. First frame: she looks down at the basin with a proud, self-satisfied smile, chin slightly lifted, eyes on the water, lips parted as if about to speak. Her left hand supports the basin from below, right hand points at the water. The lighting is bright but soft, with strong side key from left creating gentle shadows on her face and on the counter; the background is softly blurred, showing simple kitchen shelves with no readable text or logos. Soundscape: only her voice, slight room tone, faint refrigerator hum, no music. At 00:00.3 (S1): <d>[Chinese] 这盆洗菜水留着冲厕所，</d> She says this with pride, head nod. She glances at the water, then leans forward slightly to inspect it. At 00:02.9 (S1): <d>[Chinese] 能省水费！</d> At 00:04.1 (S1): <d>[Chinese] 放两天，都臭了，白省了。</d> As she says this, her nose wrinkles, she pulls her head back, frowns, covers her nose and mouth with her right hand; her eyes squint in disgust; the camera does not move. She shakes her head once, sloshing the water a little. No second person, no graphic, no text overlay, no logo. She delivers the second line in one clear phrase, ending well before the end of the shot. No on-screen text, no subtitles, no captions, no brand logo, no readable label, no second person.",
+   "seed": 86120900,
+   "frames": 175,
+   "start": 0.0,
+   "end": 7.292
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. SAME bright kitchen, SAME warm side daylight from the window at the LEFT, SAME light grey wall, wooden floor and white counter. The same ordinary Chinese woman in her thirties (no makeup, low bun, grey cotton T-shirt, beige apron, house pants) stands at the sink, tilting a translucent basin and pouring cloudy washing water into the sink; her expression is a wry, self-deprecating smile, looking toward the camera. Clearly visible in the FOREGROUND on the counter beside the sink: a clear old GLASS JAR filled with grains/beans (lid off, grains clearly visible) and a folded worn grey cloth (an old T-shirt rag) — both in focus and unobstructed. No readable text, no logo, no watermark, no subtitles, no price tag, no second person.",
+    "scene_note": "实景=明亮厨房；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "不是我省，是我妈那套。旧衣抹布，玻璃罐存粮。我妈要骂我了。",
+   "dur": 7.292,
+   "action": "One continuous action: she tilts the basin and pours the cloudy water into the sink, sets the basin down, looks at the camera, gestures toward the glass jar with grains and the old cloth on the counter, and ends with a self-deprecating shrug; no cut, no change of framing.",
+   "camera": "locked-off medium shot, same position/light as shot 1, fixed lens, no zoom, no pan, no reframing, no push beyond 3 percent",
+   "h3_prompt": "Vertical 9:16 photorealistic, same continuous take aesthetic but as a second shot, no cuts within this shot, locked camera, static medium shot, same kitchen, same warm side daylight from left, light gray wall, wooden floor, white counter. The same woman, gray t-shirt, beige apron, hair in low bun, no makeup, now stands at the same spot, holding the basin with cloudy water with both hands over the sink. First frame: she looks at the basin with a mix of annoyance and amusement, eyes slightly rolled, mouth pressed, ready to dump it. She tilts the basin and pours the water slowly into the sink, watching it drain; then she sets the basin down on the counter with a small clatter. She turns her face toward the camera with a knowing, half-smile, points to her right at an old glass jar filled with dried grains and a folded old cloth beside it on the counter. Soundscape: her voice, water pouring and draining for a couple seconds, soft room tone, no music. At 00:00.3 (S1): <d>[Chinese] 不是我省，是我妈那套。</d> She says this with a shrug, one hand gesturing outward. At 00:02.8 (S1): <d>[Chinese] 旧衣抹布，玻璃罐存粮。</d> She points at the glass jar and cloth, then makes a small sweeping gesture, her expression practical and slightly ironic. At 00:05.35 (S1): <d>[Chinese] 我妈要骂我了。</d> She finishes with a playful grimace, raises her eyebrows, looks directly into the lens, then breaks into a small laugh, shaking her head. No jump cuts, no scene change, no camera change, no reframing, no second person, no readable text, no brand, no logo, no on-screen graphics. She delivers the final line in one clear phrase, ending well before the end of the shot. No on-screen text, no subtitles, no captions, no brand logo, no readable label, no second person.",
+   "seed": 86120910,
+   "frames": 175,
+   "start": 7.292,
+   "end": 14.584
+  }
+ ],
+ "evidence_basis": "**L1 依据行（送审附，D-31）**：① **外采话题**「纯过日子」**话题热度超千万**（外采原文写「超千万」、**未给具体量级数**）、近 30 天笔记互动 **+893%**（外采 2026-12-14，`research/market/2026-12-14-external-demand.md`，源：小红书 Q3 热点解读 itopmarketing；**取数日 2026-12-14**；按「**话题热度**」表述、不写搜索指数）→ 主证据；② 辅助「生活技巧」搜索 7,508（+7.4%）、阅读 2.40 亿（+44.1%）（rnote 2026-12-14）；③ 常识口径：无（生活观察/故事型；不涉医疗健康/无品牌/无数字）；④ 取数日 2026-12-14；⑤ `test_only:false`；承诺 5→2 件（需求单 v2）。",
+ "duration_target": 14.584
+}

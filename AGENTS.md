@@ -110,3 +110,4 @@ next: <一个动作，或卡点>
 
 - **ego lite：每次用完必须关闭本次打开的 tab**（结束 task space，`keep: []`）；尤其 Owner 休假期间，不许把浏览器窗口/页面挂着。
 - 浏览器级只读采集（X 雷达等）须遵守 `research/rd/x-radar/README.md` 的频次/条数/禁用约束。
+- **搜文件不许全目录硬扫**：`grep -rl <词> .` 会扫进 `content/output` 的 mp4（几 GB），单核打满数分钟、拖慢所有会话（12-16、12-17 两次，2026-12-17 加）。一律限定目录并带 `--include='*.md'`/`--include='*.json'`（或 `-I`），优先 `rg`；`find` 同理排除 `content/output`。发现失控 grep/find（>2 分钟、CPU 高）：`ps -Ao pid,ppid,pcpu,etime,command` 定位后 `kill`，记 `state/audit/`。

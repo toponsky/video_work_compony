@@ -400,6 +400,16 @@ no anonymous hands, presenter only, single continuous medium shot
 - **修法**：单镜重渲 `prompts/dh-lock-strong.txt`（单连续镜头/锁机位/禁 cut·close-up·pose jump）+ 换 seed → 重跑 E4=0；**不拆镜**（免牵动 9 锚与总长）
 - 数据已交搞笑组/提案人并入校准集（`state/proposals/2026-12-15-e4-scene-cut.md`）
 
+
+### 5.12 搜文件/巡检纪律（2026-12-17 D-20261217-42；AGENTS §8）
+
+- **禁止仓库根 `grep -rl <词> .`**（会扫 `content/output` 的 mp4 → CPU 打满；12-16/12-17 两次）
+- 一律：**限定目录 + `--include='*.md'`/`'*.json'`（或 `-I`）**；优先 `rg --glob '*.md' --glob '*.json'`；`find` 排除 `content/output`
+- 新闻线查源用 `curl … | grep`（只作用在网页文本/指定日志文件），不落全目录扫描；日志检索 `grep … state/xxx.log`（指定文件）
+- 巡检/自写脚本同规；发现失控 grep/find（>90s、CPU 高）：`ps -Ao pid,ppid,pcpu,etime,command` → kill → 记 `state/audit/`
+- **不杀** dsh node / ego / ffmpeg（主服务瞬态）
+- 本组自查（12-17 19:55）：无全目录硬扫；已用检索仅 `scripts/*.py`、指定 `state/*.log`、`content/queue/*.json`、`company/*.md`；`find` 未用（`glob`/`ls` 指定目录）
+
 ## 6. 质量审查（不通过怎么办）
 
 ### 6.1 三重检查 + 六项

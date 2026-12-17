@@ -151,3 +151,10 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 - 结果：8 句 **7 句 sim=1.0**、**1 句 0.818**（vo-04「涨」被听成「掌」，数字全对）；所有数字转写正确
 - 过程：06:17 medium 逐句跑 → 8 句全 timeout（06:41 首版无效）→ 14:28 small 重跑 + vo-03 单独复跑成功 → 14:35 终版
 - 教训：**逐句单跑 whisper 每次都要重新加载模型，8 句 × 180s 超时**；正确做法是整条串联音频按小块跑（`mv_lyric_qc_chunked.py` 的做法），不是一句一个进程
+
+## 2026-12-17 19:50 · 收到 D-20261217-42（禁根目录硬扫）+ 自查
+
+- 自查：**当前无我发起的 grep/find 在跑**（`ps` 只有 DSH node / ego / 一个他方 `/tmp/grep-watch-test` 测试夹具，均非我起、未动）
+- 历史违规认账：12-09 我跑过 `grep -rl "明天会更好吗" content/ demands/ state/`（无 `--include`，60s 未回被转后台）——正是本条要禁的形态
+- 以后：只查限定目录 + `--include='*.md'/'*.json'` 或 `-I`；`find` 带 `-maxdepth` 且排除 `content/output`；自写脚本里的 glob 也遵守
+- 不杀 dsh node / ego / ffmpeg（356% 瞬态）

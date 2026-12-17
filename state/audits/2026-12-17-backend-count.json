@@ -1,13 +1,24 @@
 {
  "day": "2026-12-17",
- "checked_at": "2026-12-17T13:09:22+00:00",
- "backend_count": 3,
- "central_count": 3,
+ "checked_at": "2026-12-17T19:41:51+00:00",
+ "backend_count": 4,
+ "central_count": 4,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 3,
+ "matched": 4,
  "central": [
+  {
+   "slug": "20261216-c24-quilt-3shot",
+   "title": "我妈寄了一床棉被",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T18:05:54+00:00",
+   "video_id": "UzFfBgAAxPWTXEQsUFjEkszT4DCaTrt6BvlnWUNdsWoBs48ROw"
+  },
   {
    "slug": "20261216-c23-sausage-3shot",
    "title": "我妈寄了二十斤腊肠",
@@ -17,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-17T12:57:13+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxPWTXEQsUFjEkszT4DCaTrt6BvlnWUNdsWoBs48ROw"
   },
   {
    "slug": "20261213-insight-wrapfilm",
@@ -43,6 +54,13 @@
   }
  ],
  "backend": [
+  {
+   "object_id": "15078780748132847624",
+   "short_title": "我妈寄了一床棉被",
+   "create_time": 1797530740,
+   "_iso": "2026-12-17T18:05:40+00:00",
+   "desc": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
   {
    "object_id": "15078625376429871137",
    "short_title": "我妈寄了二十斤腊肠",

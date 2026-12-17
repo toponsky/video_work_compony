@@ -418,3 +418,54 @@
 - **pilot03 Shorts** 015426a98f73 / 28.26s → **通过（可发，条件注记）**：hook「你妈给你寄过什么？/这是一箱白雪的故事」+ 标题卡（15 秒/26,718）+ dh07→ch03→dh08→dh09（收「这是咱家今年头一场雪。」整句）；badge/字幕 ✓；gap 0.0；**注记**：无 CTA → desc 必带主片 `uIZ6HmV9Lkw` +「完整版见主页」+「评论区说说：你妈最近给你寄了什么？」+ AI 披露；0–7s 静态标题卡偏长（下条 ≤3s）；如需 CTA 可重切 ch07 2.7s（我 10min 复审）。
 - **pilot01 Shorts 备审（新版 26.25s）** fd5b2d78294e → **备审通过、不主动发**：0–26.25（hook+dh01+完整 Top5 榜，收「故事 665 万。」整句）；修复旧 24s 断半句/无钩子；但同片已有 24s 在架（dOicWsnjxJk，12:05，不追溯）→ **同片不发两条**；若要替换：先下架旧 24s 再发新。
 - 签核记录：各片 `content/output/<slug>/shorts-sign.md`（Shorts 为衍生片，不写主片 qc.json/human）；上传：Unlisted 自检→Public 后回 URL/时刻；12h/48h 按 Shorts 口径读。
+
+### 15:52 lf03 dab15c6fb58b（15:30 / 200.17s / 31 镜 / DH 17 段 88.55s 44.2%）→ **打回（2 处图文对位）**
+- 已核过（勿动）：口播=稿=字幕=卡（除 2 处）：三毛二(dh01)/21,832·1.48亿(s1-open)/58 条(dh03)/300 秒左右(ch02+s2-face「561 已作废」)/两毛二·57%·三条(ch10 口播)/取数日 12-14/「我们遇到过的」+AI 生成；**DH 重映射后 ASR=字幕 ✓**（我抽 56–70s、75–118s 核 dh08–dh17 对）；hook 0.50；字幕 35 ev 无拆词 无 [N]；badge 0.00533+21 帧；E4 0；gap 0.07；I −16.0/−1.7；ASR DH min 0.85；qc_assembly 64 位/human null/gate QC_UNSIGNED；spec note 实测 ✓。
+- **打回①**：**ch12（117.31–121.24，4s）错卡**——口播「所以遇到电子屏我们就会先提前解释风险。」画面 = `s3-prop`（第二个坑：道具数量/外卖盒 2→3）→ 应 `s4-digit`（第三个坑：电子屏数字/「无法识别」/→电子屏进画面先提前解释风险）；**s4-digit 已做但全片未挂 shot** → 映射错。
+- **打回②**：**ch10+ch11（175.71–194.13，18.4s）**——口播「单条现金两毛二…30 天 100+ 条…爆款三条」+「这五个坑…/下一期拆解…」仍挂 `s6-license`（版权与标识/授权）→ 钱/产出/收尾无对应画面（v1 review P2 41.9s 单卡只改善到 18.4s）→ ch10 换「算账」新卡（0.22 元/100+ 条/爆款 3 条 26,718·15,109·13,248/取数 12-16）；ch11 换收尾卡或 s9-end。
+- 已发执行会话修（2 卡+重装 ~15–20min）→ 16:20 前送审 → 我 15min 内签 → 18:30 前值班回填 12-19 s5；**17:00 前修不完 → 不追 12-19（保持 3+empty[1,5]）**。
+
+### 15:21–15:40 Shorts 两片已上传 Public；pilot03 Shorts「Other notices」= 未核
+- **pilot02 Shorts**（6c35d61f225a / 30.04s）：Unlisted 15:15 → 自检 → **Public 15:21**｜https://www.youtube.com/shorts/LMjHyrhUyTQ｜desc 带主片 `7xl1dWO3ypE` +「完整版见主页」+ AI 披露 + 来源 + #Shorts；自检 readyState=4/可播。12h ≈ **12-18 03:21**；48h 12-19 15:21。
+- **pilot03 Shorts**（015426a98f73 / 28.26s）：Unlisted 15:35 → 自检 → **Public 15:40**｜https://www.youtube.com/shorts/b4p-Q0ACoxE｜desc 带主片 `uIZ6HmV9Lkw` +「完整版见主页」+「评论区说说：你妈最近给你寄了什么？」+ AI 披露 + 来源 + #Shorts；自检 ✓（15:41 1 view）。12h ≈ **12-18 03:40**；48h 12-19 15:40。
+- **pilot03 Shorts「Other notices」**：Studio 列表 Notices 列显示 `Other notices`（pilot02 无）；R&D 多次未能展开 → **未核**（可能=AI 披露/合成内容提示/版权/年龄/其他；非阻断：Public 可播、1 view）。我侧：ego 仅开 Profile 2（视频号）；YouTube 为另一 profile + OAuth 12-09 过期 → 我无法 API/Studio 读；**交 R&D（Studio 视频详情页 Checks/Show more）+ IT（OAuth 修复后 videos.list status/contentDetails）+ 12h/48h 数据观察**；**若出现实质限制（播放 0/不进 Shorts 流/邮件通知）→ 立刻报 CFO**。pilot01 新版 Shorts 备审不发（CFO：不换）。
+
+### 16:05 lf03 v5 `1dc5d114455c`（15:58 / 200.17s）：图文对位 2 处已修好 ✓；LUFS 回退 −16.9 → 退回配平
+- 抽帧核：117.5–121.0 = s4-digit（第三个坑：电子屏数字/「无法识别」/→电子屏进画面，先提前解释风险）+ 字幕「所以遇到电子屏我们就会先提前解释风险。」✓；175.8–184.0 = s7-cost（算账：单条现金 0.22 元 / 30 天 100+ 条 / 爆款 3 条 26,718·15,109·13,248 / 含模型接口现金不含电费网费折旧 / 取数 12-16）✓；186.0–192.0 = s8-end（五个坑，一回说清 / 先清授权·再进正式制作 / 下一期 拆解一条爆款 的完整制作过程）✓；194.5–199.8 s9-end ✓；badge 左下 ✓；gap 0.07 ✓；200.17s。
+- **不过**：**I −16.9 / Peak −2.0**（v4 dab15c6f −16.0/−1.7 → 重装回退）→ 需 +0.9dB 配平 → 新 sha→qc→送审；**16:30 前送审我 15min 签**；17:00 硬线；未成 → 12-19 保持 3+empty[1,5]。
+
+### 16:07 lf03 v5（b0045fe4d1ae / 200.17s / 31 镜）→ **G5 终签（过，条件注记）**；16:30 打回 2 处图文对位已修
+- 版本链：e32f278d(15:05 旧 VO 错位)→163f5d0f→dab15c6f(15:30 VO/卡/字幕同版；**16:30 打回 2 处图文对位**)→1dc5d114(15:58 图文对位修好；−16.9 回退)→**b0045fe4(16:00 +0.9dB → −16.0/−1.7；视频流=1dc5d114，md5 4 帧一致)**。
+- 打回 2 处已修：ch12 117.31–121.24→**s4-digit**（电子屏数字/无法识别/→电子屏进画面先提前解释风险）；ch10 175.71–184.92→**s7-cost**（算账：0.22 元/30 天 100+ 条/爆款 3 条 26,718·15,109·13,248/取数 12-16）；ch11 184.92–194.13→**s8-end**（五个坑一回说清/先清授权·再进正式制作/下一期 拆解一条爆款 的完整制作过程）；s9 194.13–200.17。
+- 已核：稿/口播/字幕/卡同版（ASR 抽 0/117/174s ✓；DH min 0.85）；三毛二/21,832/1.48亿/58/300秒/两毛二/57%/三条/取数 12-14；删 30%·三只拖鞋·五张里·四毛四·561/[N]；字幕 35 ev ≤3 行 无拆词；badge 0.00533+21 帧；E4 0；gap 0.07；−16.0/−1.7；200.17s/31 镜/DH 17 段 44.2%；qc_assembly 64 位；human null；gate 1 OK。
+- 签核：`human_checked.by=审查部` 16:07:01 / b0045fe4d1ae / `qc_sha12=fd553ff1e23b` / frames `state/qc-evidence/20261217-longform-03/lead-coverage-v5.png`+`lead-coverage-dab15c6f.png`；gate 1 OK。
+- 后续：值班回填 **12-19 s5**（b0045fe4d1ae / 200.17s / title「AI 绘画接不了单的 5 个原因——我们踩过的坑」）；CFO 审；未核：人耳/图表 ASR 0.571。**12h 判点：12-19 18:00 发布 → 12-20 06:00（按实际 channel at +12h）**。
+
+### 17:00 电热毯（12-20 s2）送审 689bf1567ab7 / 15.54s → **预审过；按约「待 CFO override」不签**
+- 版本：7e117c02(16:51, −15.0) → **689bf156(16:51:30, −14.75/TP −2.5, 9,025,963B；音频 −1.0dB 重混，视频流同 7e117c02：md5 7 帧一致)**。
+- 我核：0–3.0s 标题字「电热毯别折叠」6 字（0.0–2.9 帧 + 抽帧）✓；6 条字幕单行（`_subs.ass` 0.50–15.50；不拆词；不压 badge）✓；反转/冲突（0s 两毯并排 → 折痕 vs 平铺 → 发热丝折痕/局部过热/不暖 → 「平铺，卷收。转给那个把电热毯折成方块的。」）✓；无「记住…」✓；不说「会起火」✓；13.5/14.5 帧尾句；badge ok（0.00668）；E4 0（qc hits=[]；boundaries 5.17/10.33；gt0.30 一处 10.375 为镜间边界、<0.35 非命中）；gap 0.0；LUFS qc −14.75 / 我 ebur128 −15.0（均 [−15.5,−14.5]）；TP −2.5；ratio 15.20–15.53；evidence 0.0；ASR 1.0/1.0/1.0 + medium 末句完整；依据行（类目词 838,414/+25.0%/1.44亿/24,199；形态级 978/+116.5% 仅辅助；常识口径；取数日 12-17）✓；qca 64 位；human null；gate 仅 QC_UNSIGNED。
+- **不签原因（程序）**：`test_only` 未明（spec test_only:None/cfo_override:None）→ 按 17:35 口径「待 CFO override」不硬签。**12-18 中午前 CFO 一句**：override（test_only:true+cfo_override+记录）→ 即时签；裁维持 false（类目词主证据）→ 按 false 签注明；无 → 12-20 s2 空槽报备（s3 c26 + s5 lf04 + empty[1,2,4]）。
+
+### 17:52 电热毯（12-20 s2）689bf1567ab7 / 15.54s → **G5 终签（过，条件注记）**（CFO D-20261217-36：维持 test_only:false、无 override）
+- 签核：`human_checked.by=审查部` 17:52:13 / 689bf1567ab7 / `qc_sha12=5e6704168701` / frames `state/qc-evidence/20261220-insight-blanket/lead-coverage-17.png`；gate 1 OK；签后未改 qc；CFO 裁 D-36（需求单 10:35 落 false：类目词 838,414/+25.0% 过四判；形态级 978/+116.5% 仅辅助；不追溯）→ 按此签。
+- 已核：0–3.0s 标题字「电热毯别折叠」6 字（hook_sec 3.0）；反转/冲突（0s 两毯并排→折痕 vs 平铺→reveal→「平铺，卷收。转给那个把电热毯折成方块的。」）；无「记住…」；不说起火；6 条字幕单行（`_subs.ass` 0.50–15.50）；badge 0.00668；E4 0（10.375 gt0.30 警告<0.35）；gap 0.0；LUFS qc −14.75/我 −15.0（均在线）；TP −2.5；ratio 15.20–15.53；evidence 0.0；ASR 1.0×3+medium 末句完整；依据行；qca 64 位；human null→签；3 新图；0 旧片复用。
+- 未核：人耳（语气/BGM）；subject_ratio 仅四点；分发未核。
+- 后续：**12-20 s2 回填 ready ≤12-19 20:00**（生活真相组/建队 12-19 22:30 落盘）；12h 12-20 20:30 左右。
+
+### 18:00 pilot03「Other notices」核到 = YouTube 自动 AI label（合成内容披露，非限制）
+- R&D 读 Studio tooltip 原文：「This video has an AI label — Based on available info, an AI label has been applied for this video. Review the disclosure to verify.」→ **是 AI label（合成内容披露），不是触达/收益/功能限制**。
+- 六条逐一核（Videos+Shorts）：pilot01 主 `itfn2YAx_so` / 导流 `dOicWsnjxJk` = No notices；pilot02 主 `7xl1dWO3ypE` / Shorts `LMjHyrhUyTQ` = No notices；**pilot03 主 `uIZ6HmV9Lkw` + Shorts `b4p-Q0ACoxE` = AI label**。
+- 与片内/desc「本视频含 AI 生成内容（画面与配音）」一致 → **核过（未核→已核）；非实质限制；不追溯不删**；建议 Studio 点「Review the disclosure / View details」确认一次；无需报事故。
+
+### 18:07 12-17 终态核（我实跑）：4/4 全三平台 + slot5 空 → ALL_OK
+- queue：RPPI 10:57:27 / wrapfilm 10:58:36 / c23 12:57:13 / **c24 18:05:54**（dy 18:01:42/xhs 18:02:21/sph 18:05:55，API 直发补）→ published；slot5 deferred（lf03 已 12-19 s5）；`verify --day 2026-12-17 --no-email` = **已发布 4 / 未齐 0 → ALL_OK**；`audit_backend_count` = **后台 4 / 中台 4 / 配对 4 / 重复 0 → OK**；Pi 12-17 四条 platforms 均 `['sph','douyin','xhs']`；ledger c24 = douyin/xhs/channels。
+- **c24 事故（同 c23 家族）**：18:00 首发 sph preflight 报 NO_LOGIN/AUTH_FAIL = **ego 瞬时误判**（18:02/18:03 复检 OK）→ 降级 dy+xhs（18:01:42/18:02:21）→ 18:05:55 API 补 sph → 终态齐；note 已改「ego 瞬时失败误判 NO_LOGIN（非 300342）」；**c23/c24 两次 ego 误判 → 基础设施/流程事故 +1**（与 sph 300342 15.3h 分开）；建议 preflight 失败重试 2 次+90s 复检再降级。
+- **T+~7h 早读（12h 前，非判点）**：wrapfilm **2,295 播 / 23.26% / 7.42s**（insight 中位 412/22.25%/9.3s → 播放 5.6×、完播≈中位，强）；RPPI **180 播 / 0.0% / 1.9s**（news 中位 271/4.23%/17.2s → 完播/AVG 极低，**12h 22:57 重点复看**；也可能数据未采全，22:57 再核）；c23 173（T+5h）；c24 0（刚发，未采到）。**12h 判点 22:57/22:58/00:57/06:05**。
+
+### 19:43 纯日子（12-21 s5）ebc185d3d26a / 14.62s → **G5 终签（过，条件注记）**；18:45 c24 终核 OK
+- **12-17 终态（19:41 复核）**：verify 4 已发布/未齐 0 → ALL_OK；audit 4/4/配对4/重复0；queue 4 published + slot5 deferred ✓。
+- **纯日子签核**：`human_checked.by=审查部` 19:43:16 / ebc185d3d26a / `qc_sha12=9540353a8171` / frames `state/qc-evidence/20261221-insight-purelife/lead-coverage-17.png`；gate 1 OK；签后未改 qc。
+- 已核：0–3.0s 标题字「纯过日子别硬省」7 字（0.0–2.9 帧）；反转/故事（洗菜水→臭了→不是我省是我妈那套→旧衣抹布/玻璃罐存粮→我妈要骂我了）；无「记住…」/无关注 CTA/无屏幕数字；6 条字幕单行（0.30–14.55）；badge 30/30；E4 0（boundaries 7.29）；gap 0.0；−14.7/TP −3.9；ratio 14.04–15.34；evidence null；ASR 1.000/0.958（旧衣抹布→旧衣妈布 同音）；依据行（外采超千万+893%；test_only:false）；qca 64 位；2 新图。
+- **注**：spec note 仍 7.08/14.17 → 请 R&D 改实测 7.292/14.584/14.62（非 qc）；**送审 18:36 → 签 19:43 = 67min（超 40min SLA，我待机所致；记流程）**；未核：人耳/分发。
+- **排期**：12-21 s5 回填 ready ≤12-21 15:00 → 18:00；12-21 queue 12-20 22:30 建；适老化 12-21 10:00–12:00 卡窗 → 12:30–13:00 送审 → 40min 签 → ready 13:30 → 12-22 s4；v16 16:40 送审 → 17:30 前签 → 12-22 s5；**适老化可提前装/测/送审（若 12-18 空档）→ 我 40min 内签（需 CFO/值班一句）**。
+- **AI disclosure（D-38）**：六条 Studio「AI use=Yes」→ Notices 均 No notices；**观众端是否显示 AI label 未核**（待 IT OAuth/无痕复核）；不删不重传。

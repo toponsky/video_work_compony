@@ -20,8 +20,8 @@
  "evidence_plan": "**证据 0s 上屏**：首帧两条同款电热毯并排（左：折叠有折痕、折痕处发白发硬；右：平铺无折痕）；**240px 宽缩略图可辨**；口播首句 0.5s 起（0–1s 内）；`evidence_on_screen_s` 按 D-05 未实测写 null，成片实测回填 0.0。台词占比告警清零（20/20/20 字）；subject_ratio 官方 ≥10%（目标 ≥13%：两毯填满≥70%+强侧光深阴影+镜锁定不拉远）；**前 3 秒上屏标题字「电热毯别折叠」**（D-20261217-31：hook_sec=3.0）。",
  "source_structure": "**反转/冲突型（D-20261217-31：12-20 起生活真相新片不做纯说教）**：立 flag（她拿着折叠成方块的电热毯）→ **0s 证据两件并排 + 折痕 vs 平铺冲突** → 破功（指折痕/按平铺；reveal=发热丝折痕处弯折→局部过热→越用越不暖）→ 收尾（平铺、卷收；「转给那个把电热毯折成方块的」）。**无「记住…」式说教结语**。依据（审查部条件注记：下条起送审附 1 行）：`常识口径`——电热毯发热丝在折痕处反复弯折会局部过热、越用越不暖（需求单 `demands/2026-12-20-insight-spec.md` §事实；不写「会起火」绝对化断言）。",
  "scene_note": "实景=卧室床边（日间强侧光；浅色墙/深色床品/木地板/床头柜虚化）；compose.scene 用 insight-kitchen.png 仅占位（与毛衣/羽绒服同做法）；新静帧 3 张（LinSeek --ref insight-host-b，约 $0.133）",
- "note": "《生活里的小真相》12-20《电热毯别折叠着用》15.0s（5.0/5.0/5.0）/ 3 镜 / 新静帧 3 张（同人同装同景：灰T+米色围裙）。**D-20261217-31**：**前 3 秒上屏标题字 `hook`=「电热毯别折叠」（6 字 ≤8；`hook_sec=3.0`）**；反转型/冲突型（不做纯说教/「记住…」）：立 flag→0s 证据两件并排→折痕 vs 平铺冲突→收尾「转给那个把电热毯折成方块的」；台词 20/20/20 字（≥19；占比 76%/76%/76%）；锚 2/2/2（0.5/2.5｜0.3/2.2｜0.3/1.7）；h3 1570/1435/1202 字（≥950）；**红线**：只说「折痕、发白发硬、局部过热、不暖」；**不说「会起火」「一定会坏」等绝对化安全断言**；不涉健康/医疗；不念关注 CTA；不涉家庭矛盾题材；无品牌 logo/屏幕数字/价签/标签可读文字/第二人；需求 L1（电热毯 838,414/+25.0%；阅读 1.44 亿/−19.6%；笔记 24,199/+28.3%，rnote 2026-12-17）→ test_only:false；**依据 1 行：`常识口径`（需求单 §事实；不写「会起火」）**；验收线：LUFS ∈ [−15.5,−14.5] / TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 成片音轨；E4 0 命中；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；evidence 0.0s；**badge 全片左下常驻**；字幕 ≤2 行不拆词；**前 3 秒标题字必在（G5 无此→打回）**；G5 终签=审查部；**签后不写 qc**。",
- "asset_status": "PENDING-2026-12-17 15:0x：3 张新静帧待出（LinSeek）；G0 待签",
+ "note": "《生活里的小真相》12-20《电热毯别折叠着用》15.0s（5.0/5.0/5.0）/ 3 镜 / 新静帧 3 张（同人同装同景：灰T+米色围裙）。**D-20261217-31**：**前 3 秒上屏标题字 `hook`=「电热毯别折叠」（6 字 ≤8；`hook_sec=3.0`）**；反转型/冲突型（不做纯说教/「记住…」）：立 flag→0s 证据两件并排→折痕 vs 平铺冲突→收尾「转给那个把电热毯折成方块的」；台词 20/20/20 字（≥19；占比 76%/76%/76%）；锚 2/2/2（0.5/2.5｜0.3/2.2｜0.3/1.7）；h3 1570/1435/1202 字（≥950）；**红线**：只说「折痕、发白发硬、局部过热、不暖」；**不说「会起火」「一定会坏」等绝对化安全断言**；不涉健康/医疗；不念关注 CTA；不涉家庭矛盾题材；无品牌 logo/屏幕数字/价签/标签可读文字/第二人；需求 L1（电热毯 838,414/+25.0%；阅读 1.44 亿/−19.6%；笔记 24,199/+28.3%，rnote 2026-12-17）→ test_only:false；**依据 1 行：`常识口径`（需求单 §事实；不写「会起火」）**；验收线：LUFS ∈ [−15.5,−14.5] / TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 成片音轨；E4 0 命中；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；evidence 0.0s；**badge 全片左下常驻**；字幕 ≤2 行不拆词；**前 3 秒标题字必在（G5 无此→打回）**；G5 终签=审查部；**签后不写 qc**。 ｜**G0 返工 s03 v2（2026-12-17 15:1x）**：首版 s03 背景折叠毯偏白（与 s01/s02 浅灰不同色，道具漂移；且 s03 静帧 ratio 12.47% 偏低）→ v2「背景折叠毯=同一条浅灰、白折痕线；前景卷毯占满下半画面」；v2 床品变米白（s01/s02 深灰床品）仍漂移 → **v3 明确深灰床品 + 背景折叠浅灰带白折痕 + 前景卷毯**；s01/s02 首版过。",
+ "asset_status": "READY-2026-12-17 15:19：3 张新静帧已出（s03 返工 v3：深灰床品+同色折叠毯；图账 5 张 $0.222）+ G0 已签（2026-12-17T15:19:43）；check_spec PASS（3 条无-end 警告）→ 待渲 → 送审查部",
  "stills_plan": [
   {
    "file": "stills/s01.png",
@@ -47,11 +47,14 @@
    },
    "native": true,
    "line": "电热毯别折成方块，折痕那几条线最容易坏。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "She keeps standing at the bedside, both blankets stay in the same positions; she gently lifts the edge of the folded blanket about 8 cm to show the crease and holds it still while speaking; eyes on the lens.",
    "camera": "locked-off medium shot, eye-level, fixed 35mm lens, no zoom, no pan, no reframing, no push beyond 3 percent",
    "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Locked-off medium shot, vertical 9:16, eye-level, fixed 35mm equivalent lens, no zoom, no push beyond 3%, locked tripod. Fixed lighting: strong side window light from left raking across bed, creating deep shadows and high contrast on folded creases, no flicker, no exposure change. Soundscape: quiet bedroom room tone, faint distant traffic, no music, no offscreen voice. First frame shows two identical light gray electric blankets side by side on dark charcoal bedspread, left one folded with hardened white crease lines and stiff fold edges, right one flat and smooth; the woman stands at bedside, plain face, hair in low bun, gray T-shirt, beige apron, looking directly into lens with concerned but matter-of-fact expression, right hand holding lifted edge of folded blanket near the crease, feet planted, body still. Her action is one continuous small movement: she gently raises the folded blanket edge about 8 cm to reveal the white hardened crease, then holds it still while speaking; no walking, no turning, no second hand movement. The two blankets remain in same positions, evidence on screen from first frame, filling 70 percent width. At 00:00.5 (S1): <d>[Chinese] 电热毯别折成方块，</d> At 00:02.5 (S1): <d>[Chinese] 折痕那几条线最容易坏。</d> She delivers the line naturally, pacing as timepoints, emphasizing zhehen and huai, mouth visible, no subtitle, no text overlay, no graphics, no brand logo, no readable labels, no price tag. No third person, no subtitles, no captions.",
-   "seed": 86120800
+   "seed": 86120800,
+   "frames": 124,
+   "start": 0.0,
+   "end": 5.167
   },
   {
    "compose": {
@@ -63,27 +66,36 @@
    },
    "native": true,
    "line": "发热丝折痕处弯折，局部过热，越用越不暖。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "One continuous slow motion: she traces her index finger along the stiff white crease of the folded blanket from top to bottom, then without lifting her hand glides it to the right and pats the flat blanket twice, ending with a small point at it.",
    "camera": "locked-off medium shot, same camera position and lens as shot 1, fixed tripod, no zoom, no pan, no reframing, no push beyond 3 percent",
    "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Locked-off medium shot, vertical 9:16, same camera position as shot 1, same 35mm lens, fixed tripod, no zoom, no push beyond 3 percent. Fixed lighting: strong side window light from left raking across bed, deep shadows, high contrast, no flicker. Soundscape: quiet room tone, no music, no offscreen voice. First frame shows same woman, same clothes, same hair, same expression now slightly more serious, looking at camera while right index finger touches the white hardened crease on the folded left blanket; left hand rests near the flat right blanket. Her action is one continuous slow motion: she traces her index finger along the stiff crease line on the folded blanket from top to bottom, then without lifting her hand, glides it to the right and pats the flat blanket twice, finally pointing at it; the entire gesture is smooth, continuous, no cuts, no stop, no camera change, no reframing. The folded blanket remains in place, its creases prominent; the flat blanket lies smooth; both blankets side by side, filling 70 percent width, evidence clear. At 00:00.3 (S1): <d>[Chinese] 发热丝折痕处弯折，</d> At 00:02.2 (S1): <d>[Chinese] 局部过热，越用越不暖。</d> She speaks clearly, pausing slightly after guore, mouth visible. No text overlay, no graphics, no brand logo, no readable labels, no price tag. No third person, no subtitles, no captions.",
-   "seed": 86120810
+   "seed": 86120810,
+   "frames": 124,
+   "start": 5.167,
+   "end": 10.334
   },
   {
    "compose": {
     "scene": "assets/scenes/insight-kitchen.png",
     "char": "assets/characters/insight-host-b.png",
     "prop": "",
-    "prompt": "Vertical 9:16 photorealistic film still, high detail. SAME bedroom bedside, SAME strong window light from the LEFT and deep shadows, SAME plain light wall and dark wooden floor. The same ordinary Chinese woman in her thirties (no makeup, low bun, grey cotton T-shirt, beige apron, home pants) is reaching with both hands for the edge of the FLAT light-grey electric blanket on the dark charcoal bedspread, about to roll it up; the folded left blanket (white hardened creases, square block) remains on the bed beside it as visible evidence; she looks down at the blanket with a calm, confident expression. No readable labels, no text, no logo, no watermark, no subtitles, no price tag, no second person.",
+    "prompt": "Vertical 9:16 photorealistic film still, high detail. SAME bedroom bedside as the previous shots, SAME strong window light from the LEFT and deep shadows, SAME plain light wall, wooden floor and wooden headboard at the left, and the SAME DARK CHARCOAL bedspread (dark grey, NOT white, NOT cream). The same ordinary Chinese woman in her thirties (no makeup, low bun, grey cotton T-shirt, beige apron, home pants) is rolling up the FLAT light-grey electric blanket with both hands into a thick cylinder; the half-rolled grey cylinder fills the lower foreground and most of the frame width. On the dark charcoal bedspread at the LEFT behind it lies the OTHER blanket in its FOLDED square form — the SAME light-grey colour, with visible WHITE crease lines on its folds, remaining there as visible evidence. Both blankets are light grey. She looks down at the blanket with a calm, confident expression. No readable labels, no text, no logo, no watermark, no subtitles, no price tag, no second person.",
     "scene_note": "实景=卧室床边；compose.scene 仅占位"
    },
    "native": true,
    "line": "平铺，卷收。转给那个把电热毯折成方块的。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "One continuous motion: she lifts the edge of the flat blanket and rolls it into a tight even cylinder, finishing with the rolled blanket held in her arms; the folded blanket stays on the bed as evidence; she looks into the lens at the end.",
    "camera": "locked-off medium shot, same camera position and lens as shot 1, fixed tripod, no zoom, no pan, no reframing, no push beyond 3 percent",
    "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Locked-off medium shot, vertical 9:16, same camera position, same lens, fixed tripod, no zoom, no push beyond 3 percent. Fixed lighting: strong side window light from left raking across bed, deep shadows, consistent. Soundscape: soft rustle of fabric as she rolls blanket, quiet room tone, no music. First frame shows same woman, same clothes, hair bun, now reaching for the flat right electric blanket with both hands; folded left blanket remains folded on the bed, creases visible. Her action is one continuous motion: she lifts the edge of the flat blanket, begins rolling it into a tight cylinder away from her body, keeping the roll even, and finishes with the rolled blanket held in her arms; she does not stop or adjust the folded blanket, does not change camera, no cuts. The folded left blanket remains as evidence. At 00:00.3 (S1): <d>[Chinese] 平铺，卷收。</d> At 00:01.7 (S1): <d>[Chinese] 转给那个把电热毯折成方块的。</d> She delivers line while rolling, looking into lens once at end. No text overlay, no graphics, no brand logo, no readable labels, no price tag. She delivers the final sentence in one uninterrupted phrase and does not cut the last word; the sentence ends well before the end of the shot. No third person, no subtitles, no captions.",
-   "seed": 86120820
+   "seed": 86120820,
+   "frames": 124,
+   "start": 10.334,
+   "end": 15.501
   }
- ]
+ ],
+ "evidence_basis": "**L1 依据行（送审附，D-31）**：① **类目词**「电热毯」搜索 838,414 / 30 日 +25.0% / 阅读 1.44 亿（−19.6%）/ 笔记 24,199（+28.3%）（rnote keyword，**取数日 2026-12-17**）→ 主证据；② **形态级**「电热毯 折叠」978 / +116.5%（搜索 <2,000 不够，**仅作辅助**）；③ **常识口径**：电热毯发热丝在折痕处反复弯折→局部过热、越用越不暖（需求单 `demands/2026-12-20-insight-spec.md` §事实；**不写「会起火」**）；④ 取数日 2026-12-17；⑤ **test_only 状态（已裁，CFO D-20261217-36）**：**维持 `test_only:false`、不给 override**（需求单 10:35 已按 L1 原四判落 false；D-32 两行写法自 12-18 新单生效、不追溯 12-20/21/22；形态级 978 仅辅助、不占 test_only 窗）。",
+ "duration_target": 15.501,
+ "cfo_ruling": "**CFO D-20261217-36（2026-12-17 17:5x）**：12-20 电热毯 **维持 `test_only:false`，不给 override**。理由：需求单 10:35 已按 L1 原四判落 false（搜索 838,414>5,000｜30 日 +25.0% 为正｜阅读 1.44 亿>1 亿｜我们能做）；D-32「类目+形态级两行」**自 12-18 起新写需求单生效、不追溯已写好的 12-20/21/22 三单**；形态级「电热毯折叠」978/+116.5% 仅辅助、写进依据/自检；不占 test_only 窗、不增特批（本周特批已 CC + 12-22 舞 2 条）。操作：spec demand 保持 false 不改；送审按 false + 附 1 行依据（主证据类目词 838,414/+25.0% + 形态级 978 辅助；稿里按「安全常识/话题」、不写搜索指数）；审查部按此签。判据照需求单（完播≥35% / 3 秒≥55% / 5→8s 掉幅≤6pp / 播放≥800 / 转发≥1）；**不达 → 安全常识/证据型停产复评**。"
 }

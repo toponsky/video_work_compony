@@ -322,7 +322,7 @@
    "start": 117.307,
    "end": 121.237,
    "frames": 94,
-   "card": "cards/s3-prop.png"
+   "card": "cards/s4-digit.png"
   },
   {
    "n": "ch04",
@@ -410,7 +410,7 @@
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch10.wav",
-   "card": "cards/s6-license.png",
+   "card": "cards/s7-cost.png",
    "start": 175.709,
    "end": 184.919,
    "frames": 221
@@ -423,7 +423,7 @@
    "sec": "原因5",
    "kind": "chart",
    "audio": "vo/ch11.wav",
-   "card": "cards/s6-license.png",
+   "card": "cards/s8-end.png",
    "start": 184.919,
    "end": 194.129,
    "frames": 221
@@ -441,5 +441,5 @@
    "frames": 144
   }
  ],
- "note": "A′（主管 17:36）：3.0min / DH ≤18 段 / 每段 ≤24 字（≤5s）/ DH 80–90s；其余图表旁白。本 spec：31 镜，片头 8s + DH 18 段 73.2s（45.7%）/ 337 字 + 图表旁白 11 段 + 片尾 6s；总 160.07s = 2.67 分钟。时长按 DH 4.6 字/秒、图表 4.6 字/秒估算，TTS 后按 wav 实测重排。首帧 canonical anchor-news-f.png。 ｜2026-12-17 13:56 执行会话：dh03 52→58 条、s0 接 hook 口播（vo/hook.wav 2.72s，0.5s 起）；卡改（取数日 12-14/删三只拖鞋/删五张里/平台标注改「我们遇到的」/新增 s2-face 单镜 300 秒级）；[N] 不上屏；subs_wrap；左下角标。"
+ "note": "31 镜：片头 8s（hook 口播 vo/hook.wav 2.72s，0.5s 起）+ **DH 17 段 88.55s（44.2%）** + 图表 12 段 + 片尾 6s；总 **200.13s（3:20）**。2026-12-17 返工（产品部口径）：三毛二/58 条/爆款 3 条/300 秒级/删 30%·三只拖鞋·五张里·四毛四·561/[N]；取数日 12-14；s2-face 新卡；hook 字幕；[N] 不上屏；subs_wrap + 9 override；左下角标。⚠️ 14:20 发现 VO/drv 与 v2 稿错位 → 重录 17 条 + 重渲 5 段 DH + DH 段按音频重映射 + 12 卡 clip 重出（见 qc.note）。"
 }

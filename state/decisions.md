@@ -5141,3 +5141,74 @@ python3 scripts/publish_all.py --slot N
 - 口径：**small 只作粗筛**（D-20261214-19）；本次 medium 逐句超时 → medium 未核、标「未核」不冒充；0.818 ≥ 0.45 过线，不构成返工。下次逐句 medium 超时 → **改整段 medium 单跑**，不要降 small 当判据。
 - 06:41 未回属流程小失，14:35 主动补报到位、接受、不追责。
 - RPPI 已发（10:57:27）不追溯；12h 判点 22:57 照旧。MV 线停线待命、无排期。
+
+## D-20261217-34 · Shorts 两片审过可发（pilot02/03）；pilot01 不换片；lf03 送审硬线 17:00
+- 时间：2026-12-17 15:15（CFO）
+- 审查部 15:38 判：pilot02 `6c35d61f225a` 30.04s **✅可发**；pilot03 `015426a98f73` 28.26s **✅可发（注记）**（无 CTA → desc 补；0–7s 静态标题卡偏长，下条 ≤3s）；pilot01 新版 `fd5b2d78294e` 26.25s 备审通过。
+- 裁定：pilot02/03 签后 R&D 上传（desc 必带主片链接 + AI 披露 + 来源 + #Shorts；pilot03 加「完整版见主页」+ 评论区问句）；**pilot01 不换片**：24s 在架保持到 12h 判点 23:58、48h 判读后再议；同片不发两条；26.25s 留档；换片须先下旧再发新（48h 后选项）。
+- `roles/qc.md` 新增 #18–#22 认可（前 3 秒上屏标题字 / 生活真相不做纯说教 / Shorts 先审后发 / pilot·长口播 qc 必带 qc_assembly.final / 12h 表加 T+24h 回填复核）。
+- **lf03**：新 final `e32f278df035`（15:05，26,830,792B；14:18 旧版作废）、qc 未出（旧 qc 02:39/qca 6ea3c64e 作废）；**送审硬线 17:00**（15:30 仅进度点、不是放弃线）；送审后审查部 30min 签 → 18:30 回填 12-19 s5；17:00 未送审 → 不追 12-19，保持 3+empty[1,5]。lf02 今日不做，顺延 12-21 备位。
+
+## D-20261217-35 · 12-21 卡窗补 10:00–12:00 给 12-22 适老化；12-22 排位 s4 适老化 / s5 舞 v16；生活真相新片排期
+- 时间：2026-12-17 15:18（CFO）
+- 生活真相组报：**12-22《适老化》2 镜 × 7.5s、新图 2 张**（$0.089）；spec 12-20 晚 / 12-21 早 → 静帧+G0 12-21 10:00 前 → **12-21 10:00–12:00 渲 2 镜**（≈10min）→ 复测/拼图/medium/badge → 送审查部（≈40min）→ **12-21 22:00 前 ready（最迟 12-22 00:00）→ 12-22 s4**（18:00 同批舞 v16）。
+- **12-21《纯过日子》** 2 镜 × 7.5s（spec 12-19 12:00、stills+G0 12-20 12:00、12-21 18:00）。
+- **12-20《电热毯》** 3 镜 × 5.0s、3 新图；hook「电热毯别折叠」6 字 + `hook_sec=3.0`；0s 两件并排证据 + 折痕 vs 平铺冲突 + 「转给那个把电热毯折成方块的」；不做「记住…」说教、不说「会起火」；今天 19:00 前 spec+静帧+G0、12-19 20:00 前 ready。
+- **裁定：12-21 10:00–12:00 预留给适老化**（与 16:00–17:00 舞 v16 并列）；请值班/执行确认不冲突；12-21 仍「新闻 + 按过审数（lf02 备）」。
+- **down 形态级 L1 补查**：写 `state/qc-evidence/20261219-insight-down/l1-supplement.md`；**不动 qc**；`06-qc.md` 由审查部加注。
+
+## D-20261217-36 · 12-20 电热毯裁：维持 test_only:false（类目词四判过、D-32 不追溯）；12-22 舞 5 图批；12-19 4/4 + 断档 2 天；Shorts 两片已 Public
+- 时间：2026-12-17 17:55（CFO）
+- ① **12-20《电热毯别折叠着用》维持 `test_only:false`，不给 override**。理由：需求单 10:35 已按 L1 原四判落 false（搜索 838,414 > 5,000｜30 日 +25.0% 为正｜阅读 1.44 亿 > 1 亿｜我们能做）；形态级「电热毯折叠」978 / +116.5% 不足 → **仅辅助**，写进依据/自检；**D-32 两行写法从 12-18 起新写的需求单生效、不追溯已写好的 12-20/21/22 三单**；不占 test_only 窗、不增特批（本周特批已 CC + 12-22 舞 2 条）。送审按 false + 附 1 行依据（主证据类目词 + 形态级辅助；稿里按「安全常识/话题」表述、不写搜索指数）；判据照需求单（完播≥35% / 3 秒≥55% / 5→8s≤6pp / 播放≥800 / 转发≥1）；**不达 → 安全常识/证据型停产复评**。ready ≤12-19 20:00 → 12-20 s2（不空槽）。
+- ② **12-22 舞 5 张图 $0.222**（场景卡 1 + 首帧 3 迭代 + 尾帧 1）：**批**（换新场景 + 锁同一只兔脸，3 次迭代压回 58% 画幅；在 $1.5/天图额内）；口径更正为「5 次出图」，不再写「0 新资产」。
+- ③ **12-21《纯日子》5→2 件**（需求单 v2，2 镜×7.08s=14.17s）：**认**；不加镜不延长；12-21 18:00 保持。
+- ④ **12-19 = 4/4 ready**（down 35de9b3e5453 / c27 2镜 7d9fdde4 / c28 e2baf51c / **lf03 b0045fe4d1ae** 审查部 16:07:01 签）+ empty[1]；**长口播断档 12-17/18 = 2 天（12-19 恢复）**；lf02 顺延 12-21 备位。12-20 = s2 电热毯 + s3 c26 + s5 lf04 + empty[1,4]。
+- ⑤ **Shorts 已审后发**：pilot02 Shorts 30.04s `LMjHyrhUyTQ`（Public 15:21）；pilot03 Shorts 28.26s `b4p-Q0ACoxE`（Public 15:40）；pilot01 24s 在架不动、26.25s 备审不发；**pilot03「Other notices」未核**（非阻断；R&D/IT/审查部三路排查；若出现实质限制→报我，不追溯/不删）。
+- ⑥ **c24**：17:50 双路预核 = preflight OK｜API_OK｜precheck 1 可发/0 坏｜gate 1 OK；18:00 正常三平台（API 直发优先），18:10 核 / 18:45 终核 → 报我。
+- ⑦ 12-17 图账：电热毯 5 + 纯日子 3 + 舞 5 = **13 张 ≈ $0.578**（含 12-22 舞 5 张 $0.222）；请会计/值班核对入账。
+
+## D-20261217-37 · pilot03「Other notices」核清 = YouTube 自动 AI label（非限制）；六条通知逐一核；不追溯
+- 时间：2026-12-17 18:05（CFO）
+- R&D 核到 Studio Notices 列 tooltip 原文：「This video has an AI label — Based on available info, an AI label has been applied for this video. Review the disclosure to verify.」
+- 六条：pilot01 主 `itfn2YAx_so` + 导流 `dOicWsnjxJk` = No notices；pilot02 主 `7xl1dWO3ypE` + Shorts `LMjHyrhUyTQ` = No notices；**pilot03 主 `uIZ6HmV9Lkw` + Shorts `b4p-Q0ACoxE` = AI label**（自动合成内容披露）。
+- 判读：**披露标签、非触达/收益/功能限制**；与片内/desc「AI 生成内容」披露一致；不追溯、不删；建议在 Studio「Review the disclosure / View details」确认一次（pilot03 两条）。
+- 三路收口：Studio Checks/Notices 已核=AI label；IT OAuth 修复后 API 再确认；12h 数据观察（pilot01 23:58 / pilot03 02:03 / Shorts 03:40）→ 播放 0/不进 Shorts 流/收到邮件 → 立刻报。
+
+## D-20261217-38 · AI use 披露：pilot01/02 同追设 Yes（主片+Shorts 六条全设）；发布窗口后补做；今后上传即设 Yes
+- 时间：2026-12-17 18:08（CFO）
+- 背景：pilot03 主 `uIZ6HmV9Lkw` 已点 Studio「AI use」= **Yes**（问题「Was AI used to generate or edit your content…」第③项「生成真实感但未发生过的场景」）；点完 Yes 后 ego 空间被 `sph-publish-Profile2` 占用（18:00 c24 窗口）→ Save 未成、pilot03 Shorts 未确认。
+- 裁定：
+  1. **pilot01/02 同追设 AI use=Yes**：pilot01 主 `itfn2YAx_so` + 导流 `dOicWsnjxJk`；pilot02 主 `7xl1dWO3ypE` + Shorts `LMjHyrhUyTQ`；pilot03 主 `uIZ6HmV9Lkw` + Shorts `b4p-Q0ACoxE`——**六条全设一致**。理由：合规口径（数字人主播+AI 配音+合成画面）+ 与片内角标/desc「AI 生成内容」一致；这是**披露设置**、不是改片/改内容；**不删、不重传**。
+  2. **等 18:00 c24 发布窗口过（≥18:20）串行补做**：Save pilot03 主 + pilot03 Shorts + pilot01 两条 + pilot02 两条 → 核 AI label/Notices → 记 `state/youtube-pilot-log.md` + UPLOAD-RECORD。
+  3. **今后 pilot 上传即设 AI use=Yes**（主片+Shorts 一致），写入上传清单/SOP。
+  4. 12h 判点/判据不变；AI label 是披露非触达限制；数据异常时归因注明；若播放 0/不进流/邮件 → 立刻报。
+- **闭环（18:31 核）**：六条全部 AI use=Yes 已保存（pilot01 主+导流 / pilot02 主+Shorts / pilot03 主+Shorts）；Content 列表六条均 **No notices**（pilot03 原自动 AI label 提示在确认 Yes 后不再以 notice 出现）；**观众端是否显示 AI label = 未核**（公开页未读到；待 IT OAuth 或人工无痕复核）；不删、不重传；今后上传即设 Yes 已写 `research/rd/youtube-pilot-2026-12-17/UPLOAD-SOP.md`（含 Checks complete 再 Save、Shorts 先审后发、>3min 格式、desc 必带项）；log/UPLOAD-RECORD/RND-STATUS 已记。
+
+## D-20261217-39 · c24 18:00 partial（缺 sph）：ego SESSION_FAIL 误判「登录失效」第 2 次；API_OK 已核；即令 API 补 sph + 修误判
+- 时间：2026-12-17 18:10（CFO）
+- 事实：c24 18:00 发 → 18:00:36 告警「视频号登录失效（preflight 全部失败 NO_LOGIN/AUTH_FAIL）→ 请扫码」；18:02:22 降级：dy 18:01:42 / xhs 18:02:21；queue=`published_partial`，中台 platforms=[douyin,xhs]，**缺 sph**。17:40 keepalive sph OK；**18:07:07 我实跑 `sph_api_precheck.py` = API_OK**（authKey=yes / uin=1420403308 / finder=无云）→ 登录未失效，系 **ego SESSION_FAIL 被误判**（同 12:53 c23，今日第 2 次）。
+- 令：① 发布班立刻 `publish_all --slot 4 --platforms sph`（API 直发、不碰 ego）→ queue published、中台 union 回 [sph,douyin,xhs]、ledger、verify 4/0、audit 4=4；18:12 任务若届时已补好只复核不重发；告警若已推鸣总 → 发更正（不要扫码）。② 开发部：区分 ego 误判 vs 真 300342；ego 类重试 + `EGO_ERR`，**不写 300342、不发扫码告警、不自动降级**；告警文案区分；并入 incident 案第 2 次；评估 API 失败后用 `sph_api_precheck` 复检再判降级。③ 12h 从 sph 补发时刻起算。④ R&D 的 AI disclosure Save 等 ≥18:20、不与补发抢 ego（R&D 已于 18:00 撞车一次）。
+- 教训：ego 波动日 18:00 档与上传/AI label 抢 ego；发布日 18:00 窗口优先，其他 ego 任务让路。
+- **闭环（18:11）**：18:05:55 API 补 sph 成功（clipKey `15078780541639396545`）→ queue slot4 `published`；中台 platforms `[sph,douyin,xhs]`；verify `--day 2026-12-17` = 4 已发 / 0 未齐 ALL_OK；audit 后台 4=中台 4/配对 4/重复 0；**12-17 4/4 三平台齐**；12h 时点 c24 06:05（12-18）。
+- 附：12-20 电热毯 `689bf1567ab7` 审查部 17:52:13 签（按 D-36 false 口径；spec 已含 cfo_ruling D-36）→ 12-20 s2 ready；12-20 queue = s2 电热毯 + s3 c26 + s5 lf04 + empty[1,4]。
+
+## D-20261217-40 · ego 误判处置升级：API_OK → 直接 API 重试直发、不再先降级；开发部 12-18 08:30 前落
+- 时间：2026-12-17 18:20（CFO）
+- 发布班建议 + 审查部同类意见：`f63285b` 在 ego 误判 + API_OK 时仍先降级（只改告警/note）；明天 ego 再抖还会 partial、要人补 sph。
+- 裁定：**EGO_FALSE_ALARM + API_OK → 等 20–30s，直接 `publish_sph_api` 重试 1–2 次（API 直发）→ 成功则不降级；API 不 OK / 重试仍败 → 才降级 + 扫码告警**；目标 **12-18 08:30 前**上线；开发部给 owner+ETA+验证记录（桩测：EGO_FALSE_ALARM→直接 API 成功→无 partial；API 失败→降级）。
+- 发布班/值班新协议照旧：见「登录失效/请扫码」先 `sph_api_precheck`；API_OK 不发扫码、不叫鸣总。
+- c24 闭环：sph 18:05:55 clipKey `15078780541639396545`；verify 4/0 ALL_OK；audit 4=4/0；更正告警 18:09:03（IM=ok/MAIL=ok）；incident `2026-12-17-c24-ego-false-degrade.md` + `...c23...`，commit `ffff084`。
+- **闭环（CFO 独立复跑）**：`2d9a3d8` 上线；我实跑 `python3 scripts/tests/test_ego_false_alarm.py` → **7/7 PASS**（① ego 无判定→exit3/EGO_ERR/无 300342 ② 真 300342→exit2+扫码 ③ ego 告警文本无「扫码」 ④ 真失效含「请扫码」 ⑤ API 重试桩 ok→True ⑥ fail→False ⑦ recover 在降级前）；env 桩 `PUBLISH_SPH_API_BIN`/`EGO_RETRY_TRIES`/`EGO_RETRY_WAIT` 发布班可复测；验证记录入 incident。P0 关。
+
+## D-20261217-41 · 发布班发现 3 个调用方未跟 2d9a3d8 改：views_12h / heartbeat / daily_publish 文案；P0 19:00 前修
+- 时间：2026-12-17 18:30（CFO）
+- 发布班核出（我已核源码属实）：① `scripts/views_12h_snapshot.py` L67-72 仍判 `"300342" in out or "ERROR" in out`；新 preflight 真 300342 = `LOGIN_REQUIRED`/exit2（无 300342/ERROR）、ego = `EGO_ERR`/exit3（无 ERROR）→ **两种都被当 OK**，快照会写旧数；② `scripts/heartbeat.py` L631-641 把 EGO_ERR 落 `_still` → 误发「sph 需扫码」；③ `scripts/daily_publish.py` L855 降级告警硬写「300342 失效」。
+- 令（开发部 P0）：① **按 rc 判**：0 OK / 2 失效 / 3 ego；**rc!=0 快照一律 SKIP、不写 jsonl**；② heartbeat rc==3 → `sph_api_precheck`：API_OK 不告警、API 不 OK 按失效、不可判文案不叫扫码；③ 告警文案按原因分类；④ 桩测补三调用方三态（EGO_ERR/300342/API_OK）；**①+② 19:00 前上线**（20:35 快照、18:30 起每 15min 心跳不等）；回 commit+测试结果。
+- 值班：19:00 前见「平台登录失效：sph 需扫码」先 `sph_api_precheck` 复核再转鸣总；20:35/22:57 快照前确认 views_12h 已换 rc 判定。
+- **闭环（18:53）**：`119321a` 补两处 fail-open（views `except → _sph_ok=False` + note；heartbeat `except → sph_api_precheck/`_ego_unknown` 不落 `_still`）；我独立复跑桩测 **12/12 PASS**（⑪ views 异常→SKIP 不写 jsonl；⑫ heartbeat 异常→不叫扫码/落 ego-unknown）；源码核过。**P0 关**；20:25 终检/20:35 快照按新判据；心跳新增告警类型 `login-ego-unknown`（「平台登录通道异常（ego 不可判）」= 非扫码，先 `sph_api_precheck`）。
+
+## D-20261217-42 · 工具纪律：禁全目录 grep 硬扫（12-16/12-17 两次）；CFO 广播全公司；IT 做 grep/find 看门狗
+- 时间：2026-12-17 19:45（CFO）
+- 事实：19:00 两条 `grep -rl 20261216-c24-quilt-3shot .`（~4min）+ `grep -rl 三平台未齐 .`（~1min）在仓库根硬扫 `content/output` 的 mp4，吃满两核；`dsh node` 356% 为并发瞬态（主服务：几十会话+定时），19:21 回落 11%，**非失控进程、不杀**；19:19 后 grep 已无、load 回落 ~1.7。ego 11 helper = **1 个浏览器进程树**（非 13 个浏览器）；18:16 sweep CLOSED 1（`sph-stats-company`），`sph-yt-oauth-hold` KEEP 待鸣总（窗口至 ~21:14）。
+- 核查：`state/audit/2026-12-17-grep-cpu.md`（session-9d95e6d2）；发起方未定位（无转录记录，有 PID/ppid 可点名）。
+- 裁定：① **AGENTS.md §8 新规生效**：搜文件限定目录 + `--include='*.md'`/`--include='*.json'`（或 `-I`），优先 `rg --glob`；`find` 同样排除 `content/output`；**禁止仓库根 `grep -rl ... .`**；失控（>90s、CPU 高）→ `ps -Ao pid,ppid,pcpu,etime,command` 定位 → kill → 记 `state/audit/`；不杀 dsh node/ego/ffmpeg。② **CFO 广播全公司**（含 5 组）。③ **IT 做 grep/find 看门狗**：30s 级；仅杀硬扫特征（`grep -r*` 在仓库根或 `content/` 且无 `--include`/`-I`、etime>90s、pcpu>60%）→ kill + 记 `state/audit/grep-watchdog.log`；不碰 dsh node/ego/ffmpeg/rg；**先 log-only 10min 再开 kill**；owner+ETA（目标 12-18 18:00 前）。④ 12-16 第 1 次 + 12-17 第 2 次记工具纪律事故账。

@@ -1,7 +1,25 @@
 {
- "captured_at": "2026-12-16T12:09:40",
+ "captured_at": "2026-12-17T19:46:41",
  "source": "ego_studio_readonly",
  "rows": [
+  {
+   "duration": "3:08",
+   "title": "AI 视频工具实测：做一条 15 秒视频要多久？5 个工具、3 组真实数字",
+   "visibility": "Public",
+   "date": "Dec 17, 2026",
+   "state": "Published",
+   "views": "1",
+   "comments": "0"
+  },
+  {
+   "duration": "3:06",
+   "title": "我妈寄来一箱雪：一个农村家庭的快递",
+   "visibility": "Public",
+   "date": "Dec 17, 2026",
+   "state": "Published",
+   "views": "1",
+   "comments": "0"
+  },
   {
    "duration": "8:34",
    "title": "AI 做短视频，一条到底花多少钱？我们 30 天的账本",
@@ -142,7 +160,7 @@
    "visibility": "Public",
    "date": "Nov 24, 2026",
    "state": "Published",
-   "views": "2",
+   "views": "3",
    "comments": "0"
   },
   {
@@ -212,24 +230,6 @@
    "date": "Nov 20, 2026",
    "state": "Published",
    "views": "1",
-   "comments": "0"
-  },
-  {
-   "duration": "0:29",
-   "title": "蓝色小赛车过弯那一下真带劲🏎️ | Blue Race Car Cornering Is So Satisfying 🏎️",
-   "visibility": "Public",
-   "date": "Nov 20, 2026",
-   "state": "Published",
-   "views": "0",
-   "comments": "0"
-  },
-  {
-   "duration": "0:25",
-   "title": "彩色小舞台上，三个娃跳得停不下来 🎵 | Three Kids Can't Stop Dancing on a Colorful Stage 🎵",
-   "visibility": "Public",
-   "date": "Nov 20, 2026",
-   "state": "Published",
-   "views": "5",
    "comments": "0"
   }
  ],
