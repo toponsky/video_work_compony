@@ -3312,5 +3312,17 @@
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-17T15:07:42",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "48b6e13ad7d8f0a3",
+  "wallet_before": 62.112673,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
  }
 ]
