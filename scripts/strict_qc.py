@@ -571,8 +571,22 @@ def main():
 
     frames = os.path.join(os.path.dirname(os.path.abspath(a.out)),
                           os.path.splitext(os.path.basename(a.video))[0] + "-frames.png")
+    # 2026-12-17 审查部 d)：**自动拼图必须覆盖全片**——旧实现 4x3@1fps 只盖 0–11s（>12s 片后半看不到）
+    #   新：≤12s 仍 12 格；**>12s → 24 格（4x6）按全片时长均匀抽**（含 t≈0 与结尾；0–2s 首格可看）
+    _fps_f, _tile = 1, "4x3"
+    try:
+        _d = float(info.get("duration") or 0)
+        if _d > 12:
+            _fps_f = max(0.05, 24.0 / _d)
+            _tile = "4x6"
+            info["frames_sheet_n"] = 24
+        else:
+            info["frames_sheet_n"] = 12
+    except Exception:
+        pass
     sh(["ffmpeg", "-v", "error", "-y", "-i", a.video,
-        "-vf", "fps=1,scale=240:-2,tile=4x3", "-frames:v", "1", frames])
+        "-vf", f"fps={_fps_f:.4f},scale=240:-2,tile={_tile}", "-frames:v", "1", frames])
+    info["frames_sheet_cover"] = "4x6 全片均匀(24格,含0s与结尾)" if _tile == "4x6" else "4x3 0–11s"
     info["frames_sheet_auto"] = frames
     # 签核时以「实际看过的那张图」为准（2026-12-08：自动图只盖 11s，漏了镜3 笑点 → 判无效签）
     info["frames_sheet"] = a.frames if (a.frames and os.path.exists(a.frames)) else frames
