@@ -490,6 +490,18 @@ def last_publish_utc(root, channels=None):
         ch = parts[2] if len(parts) > 2 else ""
         if channels and ch not in channels:
             continue
+        # 2026-12-17 20:48 CFO P0：**补发（离线恢复后补 sph）不算"上一次发布"**——
+        # 12:30 定时任务被 10:58 的补发当成最近发布 → REFUSE_TOO_SOON 1.53h<2h → c23 没发
+        # 判据：**只有「计划时点 ±10min 内」的发布才算 2h 间隔锚点**（08:30/12:30/18:00；补发/手动不在时点内）
+        try:
+            _loc = t.astimezone(datetime.timezone(datetime.timedelta(hours=0)))  # 都柏林冬令 = UTC
+            _mins = _loc.hour * 60 + _loc.minute
+            _slots = (8 * 60 + 30, 12 * 60 + 30, 18 * 60)
+            _near = any(abs(_mins - m) <= 10 or abs(_mins + 1440 - m) <= 10 for m in _slots)
+            if not _near:
+                continue   # 不在计划时点附近 → 视为补发/手动，不作 2h 锚
+        except Exception:
+            pass
         if last is None or t > last:
             last = t
     return last

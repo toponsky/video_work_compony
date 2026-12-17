@@ -776,6 +776,42 @@ def check_publish_fail(quiet):
     elif not healed:
         say("publish: 最近 2 小时无失败记录", quiet)
 
+def check_publish_due(quiet):
+    """2026-12-17 20:48 CFO P0：**到点 +10min 队列应 published 却没有 → 告警**。
+    （check_publish_fail 只看「失败」→ 无发布动作时静默；12:30 c23 被 REFUSE_TOO_SOON 拒了没人知道）"""
+    import json as _j
+    tz = datetime.timezone(datetime.timedelta(hours=0))
+    nowu = datetime.datetime.now(tz)
+    qp = os.path.join(ROOT, "content", "queue", f"{nowu.date().isoformat()}.json")
+    if not os.path.exists(qp):
+        return
+    try:
+        q = _j.load(open(qp, encoding="utf-8"))
+    except Exception:
+        return
+    sched = q.get("schedule") or {}
+    items = {it.get("slot"): it for it in (q.get("items") or [])}
+    for hhmm, slots in sched.items():
+        try:
+            h, m = [int(x) for x in hhmm.split(":")]
+            due = nowu.replace(hour=h, minute=m, second=0, microsecond=0)
+        except Exception:
+            continue
+        if not (due + datetime.timedelta(minutes=10) <= nowu <= due + datetime.timedelta(hours=3)):
+            continue
+        for sl in slots:
+            it = items.get(sl)
+            if not it:
+                continue
+            if it.get("status") in ("published", "published_partial", "deferred", "rejected", "cancelled", "blocked"):
+                continue
+            alert(f"publish-missed-{hhmm}-{sl}",
+                  f"{hhmm} 档 slot{sl} 应发未发",
+                  f"{hhmm} 已过 {int((nowu - due).total_seconds() // 60)} 分钟，队列 slot{sl} "
+                  f"{it.get('slug')} 仍为 {it.get('status')}（应 published）｜queue={qp}", quiet)
+    say("publish-due: 已核（到点+10min 应发未发检测）", quiet)
+
+
 def check_schedules(quiet):
     p = os.path.expanduser("~/.dsh/storages/schedule.json")
     if not os.path.exists(p):
@@ -841,7 +877,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
