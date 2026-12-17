@@ -28,3 +28,9 @@
 - 临时转 dry-run：删 plist 里 `<string>--kill</string>` → `launchctl unload && launchctl load -w …`（或直接 `launchctl bootout gui/$(id -u)/ai.videostats.grep-watch` 停掉）
 - 手工单轮：`python3 scripts/grep_watch.py --once`（dry）/ `--once --kill`（真杀）
 - 误杀申诉：看 `state/audit/grep-watchdog.log` 的 `KILLED` 行（含 ppid/父命令），可按 pid 追发起方（已解决 12-17 审计里「未定位发起方」的问题）
+
+## rg 已装（2026-12-17 20:51）
+- 路径：`/usr/local/bin/rg`，版本 **ripgrep 14.1.1**（rev 4649aa9700）；`rg --version` 正常
+- 安装方式：`brew install ripgrep` 被另一条 brew（python 编译）占锁，改为官方 release 二进制 `ripgrep-14.1.1-x86_64-apple-darwin` 解压放到 `/usr/local/bin/rg`（brew 版本同源，稍后 brew 空闲可再 `brew install ripgrep` 覆盖）
+- AGENTS.md §8 的「优先 rg」现在可用；rg 默认跳过二进制、速度远快于 grep，正是防硬扫所需
+- 验证：`rg -l '20261216-c24-quilt-3shot' . --glob '*.md'` 毫秒级返回；rg 不在 grep 看门猫的 kill 名单内

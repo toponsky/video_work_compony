@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T22:20:01Z",
  "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
  "built_actual_at": "2026-12-16T22:20:01Z",
- "note": "12-19（18:10 值班 修顶层）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28 e2baf51c / s5 lf03 b0045fe4d1ae（200.17s；审查部 16:07:01 复签；v5）= 4 ready + empty [1] → 08:30 只发 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；c26 v4 motion 0.9 FAIL → 12-20 三修（已 v6 f56a76ca 12-20 s3）。",
+ "note": "12-19（18:10 值班 修顶层）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28 e2baf51c / s5 lf03 b0045fe4d1ae（200.17s；审查部 16:07:01 复签；v5）= 4 ready + empty [1] → 08:30 只发 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；c26 v4 motion 0.9 FAIL → 12-20 三修（已 v6 f56a76ca 12-20 s3）。 ｜20:25 值班 按 CFO D-20261217-46：s4 c28-sweater line 改「搞笑」（spec type=comedy）。",
  "schedule": {
   "08:30": [
    1,
@@ -94,7 +94,7 @@
    "desc": "生活真相：毛衣里掉出钱（2 镜 16.29s；12-19 备货；审查部 21:54:04 复签）",
    "status": "ready",
    "platform": "sph",
-   "line": "生活真相",
+   "line": "搞笑",
    "gate": "ready",
    "type": "short",
    "spec": "content/2026-12-14/20261214-c28-sweater.json",
