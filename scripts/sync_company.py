@@ -31,6 +31,7 @@ def main():
     db = rows()
     comp = json.load(urllib.request.urlopen(PI + "/api/company", timeout=20))
     updated = 0
+    missed = []
     used = set()
     for item in comp["items"]:
         if not item.get("published_at"): continue
@@ -90,7 +91,13 @@ def main():
                     best = (d, views, likes, shares, comments, title, vid, comp_r, avg, recs, fols)
             if best:
                 print(f"MATCH_FALLBACK_TIME {item['slug']} d={best[0]:.0f}s title={(best[5] or '')[:24]}")
-        if not best: continue
+        if not best:
+            # 2026-12-17 01:40 审查部：**无匹配必须告警（别静默记 0）**——P-12 兜底仍可能漏（0 字重合/跨日）
+            try:
+                missed.append(item.get("slug"))
+            except Exception:
+                pass
+            continue
         if best[6]: used.add(best[6])
         body = {"views": int(best[1] or 0), "likes": int(best[2] or 0),
                 "shares": int(best[3] or 0), "comments": int(best[4] or 0), "video_id": (best[6] or "").replace("export/","") or None}
@@ -111,6 +118,16 @@ def main():
         except Exception as e:
             print("FAIL", item["slug"], e)
     print("updated", updated)
+    # 2026-12-17：无匹配告警（日志 + 终端；最近 3 天内发布的更显眼）
+    try:
+        import time as _t
+        _log = os.path.join(ROOT, "state", "sync-company-unmatched.log")
+        with open(_log, "a", encoding="utf-8") as f:
+            f.write(f"{_t.strftime('%Y-%m-%dT%H:%M:%S')}\tunmatched={len(missed)}\t{','.join(missed[:30])}\n")
+        if missed:
+            print(f"UNMATCHED_WARN {len(missed)} 条无匹配（views 可能停旧/为 0）：" + ",".join(missed[:12]))
+    except Exception as _e:
+        print("UNMATCHED_LOG_FAIL", str(_e)[:80])
 
 if __name__ == "__main__":
     main()
