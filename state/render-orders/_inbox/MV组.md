@@ -132,3 +132,7 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 - 新片一律**全片任何时刻**左下角标（DH 镜/图卡/片尾都算）；补 overlay 不重渲；重 mux 后 sha 变 → 更新 queue sha；**旧片不追溯**
 - **MV 组现状**：MV 线停线（D-20261213-37），**无在产/待发片**（12-16/17 队列无 MV 组条）→ 无需补
 - 将来产出（长口播/3D 支持）交付前：**抽帧看 DH/人物段左下**，逐段确认角标在
+
+## 2026-12-16 23:35 · 收到：签后不得写 qc.json（CFO 07:38 第 2 次）
+
+已写进 `roles/teams/3-mv.md`「送审 SOP」：送审前一次写完 qc 字段（punch_check/ASR/motion/audio_gap/g5_note + --frames）→ 送审审查部 → **签后任何人不得再写 qc.json**（补字段要重签；注记/prev/证据只写 `06-qc.md`）→ 换片必重签（sha）→ 脚本写 qc 要带 `qc_writer="MV组/<脚本名>"`，签后不跑 strict_qc。

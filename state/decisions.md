@@ -4971,3 +4971,12 @@ python3 scripts/publish_all.py --slot N
 - 12-19：down 35de9b3e5453 + c28 e2baf51cfcba（gate 2 OK）+ 可选 c27 2镜/c26 重渲 → 2–3 可发
 - 已签 11 条；周报：事实类 4 片（lf02/lf03/lf04/pilot02）+ 依据缺失 1 片（down）
 - 12-18 slot5 空（v15 待出）
+
+## D-20261217-19 · 旧签全量体检：18 条已发（12-13~12-16）14 OK/4 FAIL；旧签缺陷分类入周报
+- 时间：2026-12-17 08:05（脚本生成）
+- 审查部 00:20 旧签全量 gate 体检：
+  - 4 FAIL（已发、不追溯）：gas（QC_SIG_UNBOUND + QC_SIG_BEFORE_FINAL 签早 final 9s）｜naturalisation-timeline（签早 16s + SHORT_TITLE_BAD_CHARS「、」）｜insight-grease（short 含「，」）｜dance-rabbit-mei-v13（qc 缺 qc_assembly.final.sha）
+  - 14 OK 但全带 legacy warn（无指纹；qc mtime>签时：12-16 18:05 批量回填）
+  - **定性：旧签不只是内容漏检，连"签的是哪一版"都说不清**
+- 处置：① 已发不追溯、不补签 ② **旧片复用（Shorts/二创/转载）前须重签拿指纹** ③ 新片 gate 硬判（QC_SIG_UNBOUND/QC_SIG_BEFORE_FINAL/QC_SIGN_MODIFIED/QC_STALE_SHA）④ 已给 sweater/whiteshoes 补 06-qc.md 注记 ⑤ 周报「旧签缺陷」表增列
+- All Hands 一句话：旧流程两个洞 = **签核不绑 sha**（签完 9–16s final 又变）+ **签后随便改 qc** → 现都被 gate 硬判

@@ -7,3 +7,12 @@ qr_served_file=content/sph-qr.png
 qr_sha256=36618b954782bfd0239b3279b9a9aed2224691585525c6806f6ba6c7170a11e3
 qr_delivered_at=2026-12-16T20:25:23+00:00
 qr_delivered_channel=feishu om_x100b7d1b75bac4a0c487d6fb84 / om_x100b7d1b754608a0c4a904d3c6
+
+# 20:00 双检告警轮（lead IM）投递：23:50 现截 22:47 码已过期 → 重载出新活码；owner 仍=协调员 bc3e0bf7
+qr_served_at=2026-12-16T23:50:40+00:00
+qr_served_file=~/.dsh/im/sph-qr-235040.png (= content/sph-qr.png)
+qr_sha256=31f7bb13ffac713c849435eac53b61a8bb327adf2f313ac9f86db7a32332e679
+qr_delivered_at=2026-12-16T23:51:42+00:00
+qr_delivered_channel=feishu img om_x100b7d060e1f3d3cc3da4af7e2 / text om_x100b7d060e2b7cb4dfb3916a1e（IM consumer 不在，dsh_im_return_file 未投出）
+watch_pid=45686（22:48 起；deadline 2026-12-17T09:00；publish-start 08:30；state/sph-login-recover.pid=45686）
+note=lead(20:00 双检告警轮) 23:50 现截发现 22:47 码已过期 → 重载登录页出新活码；preflight 23:51:32 仍 300342；20:25 码 / 22:48 码均未扫、作废；以 235040 为准；过期回「重发」；扫后看守自动补发；12-17 08:15 前必须恢复，否则 08:30 降级 dy/xhs

@@ -105,3 +105,11 @@
 - 事实类主张（如「干洗剂带走羽绒油脂→结块」）**送审包须附 1 行依据**（来源 URL，或明确写「常识口径」）；写进 `sources`/`g5-evidence.md` §依据，不进画面/口播（不上屏、不念来源）。
 - 本次羽绒服（35de9b3e）为 `常识口径`（审查部外部常识核通过）；**下条起不附依据 = 退回补**。
 - 同时保留：时长贴边（+0.54）如实报；「转给…」end_hook 作为转发 CTA 允许（不念关注 CTA）。
+
+**送审/签后 qc 纪律（CFO 2026-12-17 07:38 硬 SOP，第 2 次；即日执行）**
+1. **送审前一次写完 qc 字段**：`strict_qc`（punch_check/ASR/motion/E4/audio_gap/vo_qc/静音）+ 我组补的 `subject_ratio`/`evidence_on_screen_s`/`asr_medium`/`silence_measured`/`badge_check`/`subs_check`/`first_voice_start_s`/`note`/`g5_note`/`evidence_note` **全部在写送审单之前完成**；送审单记 `sha256_12` + `qc_sha12`。
+2. **审查部签后 → 任何人不得写 `qc.json`**：不补字段、不跑 `strict_qc` 重写；要补字段 → **先告知审查部，由审查部重签**；注记/prev/证据**只写 `content/output/<slug>/06-qc.md`**。
+3. **换片必重签**（sha 变 → `QC_STALE_SHA`）；**签后改 qc → 签核作废**（`QC_SIGN_MODIFIED` / `QC_STALE_SIGN`，gate 列 changed 字段+时间+`_qc_writer`）。
+4. **脚本重写 qc 写 `qc_writer="生活真相组/<script>"`**；**别在签后跑 `strict_qc` 重写**。
+5. **自查**：`gate_align --slug <slug>` 应 `GATE_ALIGN_OK` **且无 `~` 警告**；送审前跑一次确认。
+- **旧账如实（已报 CFO/审查部/值班）**：毛衣 2026-12-15T15:11:15 签后我 15:13–15:14 补写 `gate_align`/`silence_measured` 两字段（legacy 旧签无 `qc_sha12` → gate 仅 `~ QC_STALE_SIGN` 警告；12-16 08:30 已发，不追溯）；白鞋 12-15 18:05 的改动是 `sha256_12_backfilled`（非我组改，同 legacy 警告）；**CC/wrapfilm 审查部 12-16 22:16 重签带指纹（干净）**；**羽绒服 2026-12-16T23:10:05 签前写完、签后未动（干净，1 OK/0 FAIL 无警告）**。

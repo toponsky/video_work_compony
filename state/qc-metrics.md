@@ -83,7 +83,18 @@
 | **新闻线 DH 主播镜/双主播镜无「AI 生成」角标**（仅图卡/旧片尾字幕有；旧签「badge 通过」实际不满足 §3） | **sppi**（12-16 已发）、**gas**（12-15 已发）；seniorcycle v3（已打回重做）；RPPI v1/v2（新片→打回补标） | 旧片不追溯（CFO 03:38）；新片一律全片常驻左下；记周报「旧签缺陷（已发）」 | 2.0s 全帧（sppi/gas）、0.6/6.5/38.5/44.5s（seniorcycle）、0.5/6.5/21/41.5s（RPPI）全无角标；见 `state/qc-audit.md` 19:30 §A |
 | c29-onebite background 切镜左右布局翻转（同房同光位，WARN） | c29（12-16 发） | 旧签不追溯、已放行；记 WARN | 帧 7.70 vs 8.30 |
 
+### 旧签缺陷 · 00:10 全量 gate 体检（18 条已发，回测；不追溯）
+| 缺陷 | 涉及片 | 证据 |
+|---|---|---|
+| **签核未绑 sha + 签在 final 前**（签的不是最终版） | **gas**（12-15 发；签早 9s）｜**naturalisation-timeline**（12-14 发；签早 16s） | `gate_align --slug`：QC_SIG_UNBOUND + QC_SIG_BEFORE_FINAL |
+| **short 标题含禁用标点** | naturalisation-timeline（「、」）｜grease（「，」） | SHORT_TITLE_BAD_CHARS |
+| **qc 缺 qc_assembly.final.sha**（与 final 绑定无法验证） | dance-rabbit-mei-v13（12-14 发） | QC_STALE_SHA |
+| **旧签后 qc 被改 / 无指纹**（通病） | 14 条 OK 件均 1–2 warn（sppi 1；其余 2；含 sweater 15:14 补 gate_align/silence；12-16 18:05 批量回填） | QC_STALE_SIGN / QC_SIGN_NO_FINGERPRINT |
+> 处置：**已发不追溯、不补签**；记周报「旧签缺陷」；旧片复用（Shorts/二创/转载）前须重签拿指纹；新片 gate 硬判。sweater/whiteshoes 等 legacy 警告属旧流程痕迹、非内容问题。
+
 > 口径：**漏检**=已签未发、被审查部拦下（旧签漏检 5 条）；**旧签缺陷（已发）**=已发片事后发现不满足现行标准、不追溯（本表）；**已发被打脸**=数据/观众证明内容失败（当前 0 确认/未核）。
+
+**发布后回看（12-16 已发 3 条 + 12-17 4 条）**：sppi **509**（T+7h；news 中位 271）正常｜sweater **339**（T+7h；insight 中位 412）正常偏低 → **2 条播放侧正常**；**12h 时点未采到（视频号登录失效 exit=2；15:33 数据=T+7h）**；**完播/AVG 未采 → 未核**；T+24h/48h 补。c19 00:35 / c29 06:10 / RPPI·wrapfilm·c23·c24 20:35 待判。
 
 **新增检查项 P-20261216-09**：badge 机检（抽 DH 帧左下区域 OCR/像素块检测「AI 生成」，全片多点；先人工抽检；报开发部排期）。
 

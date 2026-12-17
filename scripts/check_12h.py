@@ -112,12 +112,14 @@ def main():
         if not ok:
             abnormal += 1
 
+        bad = [x for x in flags if x != "完播/AVG 未采到"]
+        verdict = ("正常" if not bad else "异常: " + "、".join(bad)) + ("（完播/AVG 未采到）" if "完播/AVG 未采到" in flags else "")
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
-            f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {\"None\" if av is None else round(av, 1)}s，"
+            f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
             f"点赞 {it.get('likes')}，评论 {it.get('comments')}，转发 {it.get('shares')}；"
             f"基线（近7日{ptype}, n={len(base)}）中位：播放 {mv}，完播 {None if mc is None else round(mc, 4)}，AVG {None if ma is None else round(ma, 1)}s"
-            f" → {(('正常' if not [x for x in flags if x != '完播/AVG 未采到'] else '异常: ' + '、'.join([x for x in flags if x != '完播/AVG 未采到']))) }{'（完播/AVG 未采到）' if '完播/AVG 未采到' in flags else ''}"
+            f" → {verdict}"
         )
         print(line)
         out_lines.append(line + ("  " + "、".join(flags) if flags else ""))

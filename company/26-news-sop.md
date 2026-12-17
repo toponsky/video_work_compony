@@ -374,6 +374,23 @@ no anonymous hands, presenter only, single continuous medium shot
 
 **规则**：改完 `v1/sources.md` 后再 `cp -p v1/sources.md sources.md`，并 `grep` 关键串（`62.2h`、`给更多时间`、4 条引文）确认；**根目录文件以最后一次 cp 为准**；交付前 `grep -c` 自检。
 
+
+### 5.10 送审一次写完 · **签后任何人不得写 qc.json**（2026-12-16 定；CFO 12-17 03:38 第 2 次硬 SOP）
+
+**背景**：12-16/17 两次「签后写 qc」（补字段/补 note）→ 签核与 qc 内容/mtime 脱钩。CFO 定死：**送审前写完字段；审查部签后任何人不得写 `qc.json`**。
+
+**规则（新闻线执行）**：
+1. **送审前一次写完所有字段**：`human_checked` 留空（给审查部）；其余全部就位 —— `fails` / `asr`（成片音轨 medium）/ `motion` / `e4` / `punch_check` / `subs_residual` / `audio_gap` / `vo_qc` / `subject_ratio` / `anchors` / `badge` / `qc_assembly.final{path,sha256,size,mtime}` / `g5_note`（组名一句话，非签核）/ `qc_writer`
+2. **审查部签后 → 谁都不改 `qc.json`**（不补字段、不改 note、不重跑 `strict_qc --out qc.json`）
+   - 要补注记/证据/复盘 → **只写 `06-qc.md`**（或 `g5-evidence.md`）
+   - 确需补字段 → **先告知审查部重签**（新 `human_checked` + 新 `qc_sha12`）
+3. **换片必重签**：final 换 sha → qc 必须对新 sha 重出/重跑，旧签作废（gate: `QC_STALE_SHA`）
+4. **签后改 qc = 签核作废**：gate 查 `human_checked.qc_sha12`（qc 去掉 human_checked 后的 sha12）与 mtime → `QC_SIGN_MODIFIED` / `QC_STALE_SIGN`，并列出 changed 字段 + 时间 + `_qc_writer`
+5. **脚本写 qc 的约定**：程序性写入（strict_qc/装配脚本）落 `qc_writer="组名/脚本"`，若属签后覆写必须写 `_qc_writer={"tool":"...","uid":"...","at":"..."}`（便于 gate 追溯）；**禁止在签后跑 strict_qc 重写 qc**
+6. **本组 checklist**：`state/render-orders/新闻组-送审清单.md`（送审前逐项打勾；交接单引用）
+
+**自查（12-17 两片）**：RPPI `c48487d1e5a7`（human 22:16:04 / qc_sha12 `b45799c02208`）、Senior Cycle `9a6d58d1b471`（human 22:16:04 / qc_sha12 `b4bc93c5b36b`）→ `gate_align` 均 `GATE_ALIGN_OK`（1 OK/0 FAIL）；两片 qc 均含 `punch_check`/`g5_note`/`qc_sha12`，签后未再写。
+
 ## 6. 质量审查（不通过怎么办）
 
 ### 6.1 三重检查 + 六项
