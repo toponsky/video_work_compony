@@ -1,13 +1,24 @@
 {
  "day": "2026-12-17",
- "checked_at": "2026-12-17T11:19:53+00:00",
- "backend_count": 2,
- "central_count": 2,
+ "checked_at": "2026-12-17T13:00:08+00:00",
+ "backend_count": 3,
+ "central_count": 3,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 2,
+ "matched": 3,
  "central": [
+  {
+   "slug": "20261216-c23-sausage-3shot",
+   "title": "我妈寄了二十斤腊肠",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-17T12:57:13+00:00",
+   "video_id": null
+  },
   {
    "slug": "20261213-insight-wrapfilm",
    "title": "保鲜膜别直接盖热菜",
@@ -16,7 +27,7 @@
     "douyin",
     "xhs"
    ],
-   "published_at": "2026-12-17T10:58:36+00:00",
+   "published_at": "2026-12-17T08:33:23+00:00",
    "video_id": "UzFfBgAAxNWTWAYuGS7FkszT4DCa2iDhrh5qr5LKouC1bU5wrw"
   },
   {
@@ -32,6 +43,13 @@
   }
  ],
  "backend": [
+  {
+   "object_id": "15078625376429871137",
+   "short_title": "我妈寄了二十斤腊肠",
+   "create_time": 1797512218,
+   "_iso": "2026-12-17T12:56:58+00:00",
+   "desc": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
   {
    "object_id": "15078565762682195969",
    "short_title": "保鲜膜别直接盖热菜",

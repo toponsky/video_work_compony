@@ -671,6 +671,30 @@
    "status": "success",
    "error": "",
    "at": "2026-12-17T10:58:36"
+  },
+  "20261216-c23-sausage-3shot|2026-12-17|douyin": {
+   "slug": "20261216-c23-sausage-3shot",
+   "day": "2026-12-17",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T12:53:51"
+  },
+  "20261216-c23-sausage-3shot|2026-12-17|xhs": {
+   "slug": "20261216-c23-sausage-3shot",
+   "day": "2026-12-17",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T12:54:29"
+  },
+  "20261216-c23-sausage-3shot|2026-12-17|channels": {
+   "slug": "20261216-c23-sausage-3shot",
+   "day": "2026-12-17",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-17T12:57:13"
   }
  }
 }

@@ -293,7 +293,8 @@
    "card": "cards/s9-end.png",
    "start": 177.583,
    "end": 187.583,
-   "frames": 115
+   "frames": 115,
+   "audio": "vo/cta.wav"
   }
  ],
  "note": "19 镜：片头 6.4s + DH 9 段 39.4s（22.5%）+ 图表/日志摘录 8 段 124.6s + 片尾 4.8s；总 175.26s = 2.92 分钟。DH 语速 4.6 字/秒、doc 参考 clone（ref+seed 20261216）；首帧 anchor-news-f.png；0 新图（10 张 PIL 卡）。v1 旧版 a7fcd92d 作废。",

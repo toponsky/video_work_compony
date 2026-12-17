@@ -5056,3 +5056,11 @@ python3 scripts/publish_all.py --slot N
   4 18:00 c24 同一闸；补发痕迹若在，别再被拦
   ```
 - 已通知开发部（修+体检）与发布班（手动发）
+
+## D-20261217-27 · c23 三链条查清：ego SESSION_FAIL→SPH_SKIPPED；补 sph 的 upsert 覆盖平台（已修）；c23 现 ALL_OK
+- 时间：2026-12-17 13:05（脚本生成）
+- ① 12:53 --slot 3 跳过 sph 的实际分支：PUBLISH_API → API_FAIL 回退浏览器 → **SESSION_FAIL（ego 不稳）** → PREFLIGHT_FAIL「无法判断登录态」→ NO_LOGIN → SPH_SKIPPED AUTH_FAIL 降级 dy+xhs（不是沿用 300342 旧状态）
+- ② 补 sph 后中台 platforms 变 ['sph']（publish_sph_api 直发 upsert 覆盖）→ verify 报缺抖音/小红书 → 修 publish_sph_api：补 sph 时 union 已有平台（21f9a5a）+ c23 行 PATCH 回 [sph,douyin,xhs] → verify 12-17 = 3/0/ALL_OK
+- ③ 体检：heartbeat.check_sph_skipped（preflight OK 但当天已发缺 sph → ALERT）+ check_publish_due（到点+10min 应发未发）实测正常
+- ④ 18:00 c24：API 直发优先 + 17:50 preflight + 17:55 预核；ego 不稳仍是变量（API 失败会再 partial）
+- 今天 publish 侧 4 个坑：补发被当上次发布 / ego SESSION_FAIL 降级 / upsert 覆盖平台 / sph 15.3h 断线 → 记事故账
