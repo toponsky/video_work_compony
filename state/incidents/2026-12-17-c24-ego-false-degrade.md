@@ -52,3 +52,4 @@
 - `views_12h_snapshot.py` `except → _sph_ok=True` 改为 **False + note「preflight 异常（未核）」**（fail-closed；异常绝不写 jsonl）
 - `heartbeat.py` preflight `except: pass` → **不落 `_still`**：先 `sph_api_precheck`，API_OK→不告警；否则归 `_ego_unknown`（告警「登录通道异常」不叫扫码）
 - 桩测 10 → **12 项 PASS**（⑪ preflight 抛异常 → SKIP 不写 jsonl；⑫ preflight 抛异常 → 无「登录失效/扫码」告警、落 `login-ego-unknown`）
+- **P0 关（2026-12-17 18:55 CFO 复核）**：`119321a` 两处 fail-open 复核源码 + 独立复跑桩测 **12/12 PASS**；D-40（ego 误判不先降级）/ D-41（3 调用方按 rc）全关；20:35 快照按新判据；12-18 08:30 起新路径
