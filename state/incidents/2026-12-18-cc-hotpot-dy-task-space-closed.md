@@ -88,7 +88,7 @@
   1. `state/incidents/2026-12-18-0830-degrade-300333.md` §二.3 原写「CC dy 首试 ego 瞬时失败」，建议按本文件改为「并发 precheck 全量清场」；已在本文件留权威记录。
   2. 发布班/值班 09:05 复核：若 sph 已扫成，补 slot1/slot2 的 sph 后 `verify`/`audit`/中台 platforms 收口（`sph-missing.md` 由 d9f5cae4 / ac32c7ab 分工登账）。
   3. 其他调用方或会话如再写 `ego_spaces.py --close`：优先带 `--prefix`；全局 `--close` 现已自动保护在飞前缀，但 `--keep sph-login-qr` 仍须显式带。
-- **告警留痕**：`state/alerts.log` 08:33:05 为原始告警；本会话追加闭环行并发送 1 封更正（dy 已成功，当前只缺视频号），不重复发「缺视频号」告警。
+- **告警留痕**：`state/alerts.log` 08:33:05 为原始告警；本会话追加闭环行并发送 1 封更正（dy 已成功，当前只缺视频号），不重复发「缺视频号」告警。更正告警原传 `--level normal`，因正文含「扫码」被 `alert.py` 的 `URGENT_WORDS` 自动升为 `urgent` 发出（`alerts.log` 08:50:32 记 urgent；IM=ok/MAIL=ok），内容与结论不变。
 
 ## 6. 附：原始证据摘录
 
