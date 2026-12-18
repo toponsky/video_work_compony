@@ -225,6 +225,45 @@ def deepseek_cap_gate(today, dry_run=False):
     return total, cap
 
 
+def deepseek_balance_gate(today, dry_run=False):
+    """DeepSeek 余额阈值（CFO 2026-12-18 20:xx）：<200 normal 告 CFO+值班；<100 urgent 告鸣总+CFO。"""
+    try:
+        d = get("/api/balances")
+        bal = None
+        for it in d.get("items") or []:
+            if it.get("service") == "deepseek":
+                bal = float(it.get("balance"))
+                break
+    except Exception as e:
+        print(f"[deepseek-bal] 取余额失败：{e}")
+        return None
+    if bal is None:
+        return None
+    level = "urgent" if bal < 100 else ("normal" if bal < 200 else None)
+    print(f"[deepseek-bal] 余额 ¥{bal:.2f}" + (f" → {level} 告警" if level else "（正常）"))
+    if not level:
+        return bal
+    st = {}
+    try:
+        st = json.load(open(CAP_STATE, encoding="utf-8"))
+    except Exception:
+        pass
+    key = f"balance_{level}"
+    if st.get(key) != today.isoformat():
+        if not dry_run:
+            title = (f"DeepSeek 余额仅 ¥{bal:.2f}（<100，urgent）" if level == "urgent"
+                     else f"DeepSeek 余额 ¥{bal:.2f}（<200，提醒）")
+            notify(level, title,
+                   f"DeepSeek 余额 ¥{bal:.2f}（{today}）。阈值：<200 提醒 CFO+值班，<100 告鸣总+CFO。"
+                   f"请评估充值/停非必要生产。")
+            st[key] = today.isoformat()
+            json.dump(st, open(CAP_STATE, "w", encoding="utf-8"))
+        print(f"[deepseek-bal] 已发 {level}（dry-run 未发）")
+    else:
+        print(f"[deepseek-bal] 今日 {level} 已告警，不重复发")
+    return bal
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="只算不发、不写状态")
@@ -238,6 +277,7 @@ def main():
 
     today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
     ds_total, ds_cap = deepseek_cap_gate(today, dry_run=a.dry_run)
+    deepseek_balance_gate(today, dry_run=a.dry_run)
     if a.deepseek_only:
         print(f"DeepSeek 今日 ¥{ds_total if ds_total is not None else '?'} / 上限 ¥{ds_cap:.0f}"
               f"（{'未生效，12-19 起' if today < DEEPSEEK_CAP_FROM else ('超限' if (ds_total or 0) > ds_cap else '正常')}）")
