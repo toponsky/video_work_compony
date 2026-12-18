@@ -8,6 +8,11 @@
   python3 scripts/ego_spaces.py --close --keep sph-login-qr   # 保留指定 space（扫码登录恢复用）
   python3 scripts/ego_spaces.py --close --prefix dy-pub-      # 只关指定前缀（发布/预核清理请用这个）
 
+R&D 手读保护（2026-12-18 CFO / D-20261218-0x）：
+  `youtube-*` / `yt-*` 前缀的 space = R&D 手读（含 yt-pilot-02 shorts upload），**--close 一律跳过**（含 --force）；
+  只有显式 `--include-rd` 才会清。发布/采集自动化前缀（sph-*/sph-api-*/sph-publish-*/sph-check-*/sph-apipre-*/
+  dy-pub-*/xhs-*/ka-*/videostats-*/pf-*/sph-stats-company）照旧可清。
+
 保护规则（2026-12-18 事故）：
   不带 --prefix 的全局 --close 在检测到发布/采集进程在跑时，**自动跳过这些进程正在用的 space 前缀**
   （dy-pub- / xhs-publish / sph-publish- / sph-api- / sph-apipre- / sph-check- / ka- / videostats- / pf-），
@@ -33,12 +38,14 @@ CLOSE_JS = '''(async () => {
   const PREFIX = "__PREFIX__";
   const KEEP = __KEEP__;   // 扫码登录恢复期间不许关掉登录页（关了扫了也不落 cookie）
   const ACTIVE = __ACTIVE__;   // 2026-12-18：无 --prefix 时，正在跑的发布/采集占用的前缀一律不关
+  const PROTECT = __PROTECT__;   // 2026-12-18 CFO：R&D 手读 space（youtube-/yt-）永不清；除非 --include-rd
   const name = (s) => String(s.name || "");
   const agentOwned = (s) => (s.createdBy === "agent" || s.createdBy == null);
   const inScope = (s) => (!PREFIX || name(s).startsWith(PREFIX));
   const keptByActive = (s) => !PREFIX && ACTIVE.some(p => name(s).startsWith(p));
-  const mine = arr.filter(s => agentOwned(s) && inScope(s) && !KEEP.includes(name(s)) && !keptByActive(s));
-  const skipped = arr.filter(s => agentOwned(s) && inScope(s) && !KEEP.includes(name(s)) && keptByActive(s));
+  const keptByProtect = (s) => PROTECT.some(p => name(s).startsWith(p));
+  const mine = arr.filter(s => agentOwned(s) && inScope(s) && !KEEP.includes(name(s)) && !keptByActive(s) && !keptByProtect(s));
+  const skipped = arr.filter(s => agentOwned(s) && inScope(s) && !KEEP.includes(name(s)) && (keptByActive(s) || keptByProtect(s)));
   const done = [];
   for (const s of mine) {
     try { await completeTaskSpace(s.id ?? s.taskId, { keep: false }); done.push(name(s)); }
@@ -85,10 +92,14 @@ def run(js, timeout=120):
     return (r.stdout or "") + (r.stderr or "")
 
 
+RD_PROTECT = ["youtube-", "yt-", "yt_"]
+
+
 def main():
     prefix = ""
     keep = []
     force = "--force" in sys.argv
+    rd_protect = [] if "--include-rd" in sys.argv else RD_PROTECT
     for i, a in enumerate(sys.argv):
         if a == "--prefix" and i + 1 < len(sys.argv):
             prefix = sys.argv[i + 1]
@@ -98,7 +109,8 @@ def main():
         active = [] if (force or prefix) else _active_prefixes()
         js = (CLOSE_JS.replace("__PREFIX__", prefix)
                       .replace("__KEEP__", json.dumps(keep, ensure_ascii=False))
-                      .replace("__ACTIVE__", json.dumps(active, ensure_ascii=False)))
+                      .replace("__ACTIVE__", json.dumps(active, ensure_ascii=False))
+                      .replace("__PROTECT__", json.dumps(rd_protect, ensure_ascii=False)))
     else:
         js = JS
     out = run(js)
