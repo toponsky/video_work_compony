@@ -517,3 +517,7 @@
 - **周报 v1.2** `reviews/qc-weekly-2026-12-17.md`（12h 未核段 + YouTube 收口 + 12-18 5/5 + 25 签/18 打回/0 误杀 + ASR 提案）；**All Hands 3 问** `state/qc-all-hands-2026-12-18.md`（v1.2）；已报新 CFO + 值班。
 - **签核 25**（12-17 签 14：v15/c26/lf04/pilot01/pilot02/pilot03/lf03/电热毯/纯日子/适老化/v16 + 3 重签）；**打回 18**；**误杀 0/25**；**12h 回看异常 3（c19/c29/毛衣）+ RPPI 待补采**。
 - **待**：08:30 发布 → 08:45 核；10:15 All Hands；sph 恢复后补采 12-17 四片 12h 重判 + 12-18 12h（20:30/00:35/06:10）；CC/v15 12h 复看。
+
+### 12-18 08:05 ep1 48h → 长视频全收口（CFO D-20261218-02）
+- ep1 48h（R&D 手读 T+49.4h）：views 3｜AVD 0:44（8%）｜Impressions 247｜CTR 0.8%｜Suggested 66%/Channel pages 33%｜retention Not enough data → D-16-01 AVD<60 → 停；**长视频全收口**（ep1 + pilot 主片；停/不追投/不删）；n=3/AVD 弱/曝光 247/CTR 0.8% 照实标（不写成内容定论）；周报 v1.3 加 ep1 48h 段 + 12-17 四片 12h 重判（待恢复首采）。
+- 08:00 自检 LOGIN_REQUIRED（真 300333）；08:15 硬线；未扫 → 08:30 [SC+CC] 降级 dy+xhs partial×2 + 报备；08:45 我核。

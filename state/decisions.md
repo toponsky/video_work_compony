@@ -5257,3 +5257,11 @@ python3 scripts/publish_all.py --slot N
 - ③ **YouTube**：主片 12h<30 成立（pilot01 3 / pilot02 4 / pilot03 4；按播放单调不减 + T+17~19h 读数推断，无猜测）→ **长视频试点按 D-44/D-25/D-11 收口：停、不追投、不删**；pilot02 Shorts 166（≥100 有信号，另记）→ 等 48h（12-19 15:21）不崩 → 单独报「Shorts 方向」；不新增放量；48h AVD 12-19 15:45 / 12-20 00:10 手读，未核不猜；结论+归因入周报/复盘报鸣总。
 - ④ **ep1 48h 判死线**（12-18 06:00 到点）：照 D-20261216-01（AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停）；由 R&D 手读 Studio Analytics（views+AVD），读不到写未核、不猜；市场部出内容归因；12:00 前报 CFO/值班。
 - ⑤ **采集链/调度整改**：① views_12h/check_12h 数据过期 >2h → 直接「未核」+ 告警；② overnight 调度延迟告警 + 关键档位双保险；③ sph 登录健康检查（已有 watch）；④ ego 窗口错峰（R&D 读 vs 采集/发布）。owner：IT（调度/采集）+ 开发部（检查/错峰）；09:00 前初判。
+
+## D-20261218-02 · ep1 48h：views 3 / AVD 44s(8%) / 曝光 247 / CTR 0.8% → AVD<60s 按 D-20261216-01「停」；长视频全收口；Shorts 是唯一信号
+- 时间：2026-12-18 08:05（CFO）
+- 读数（R&D Studio 手读 07:26–07:27，T+49.4h；早于 12:00 期限）：**views 3｜AVD 0:44（8%）｜Impressions 247｜CTR 0.8%｜Watch time 0.0h｜流量 Suggested 66% / Channel pages 33%（无 Browse/Shorts/搜索）｜retention Not enough data**。证据：`state/publish-notes/ep1-48h-read-20261218.md` + 截图。
+- **裁定**：按 D-20261216-01（AVD ≥90s 继续 / 60–90 改 3 分钟 / **<60 停**）→ **AVD 44s < 60 → ep1 停**；views 3 亦远低基线；n=3、AVD 代表性弱、曝光 247/CTR 0.8% 照实标（不写成「内容定论」）。**长视频全收口**（ep1 + pilot01/02/03 主片）：停、不追投、不删；结论文入周报/复盘报鸣总。
+- **归因（市场部 `research/market/2026-12-18-youtube-ep1-attribution.md` 收）**：不是「分发为 0」，是**曝光 247 + CTR 0.8%** 两条独立失败点（新频道冷启动 + 题目主语「我们」不是「我」）；改题目/封面比换类型更可能动 CTR；**唯一有量对照 = pilot02 Shorts 166**（Shorts 池给曝光 + 问句数字标题 + 30s 闭环 CTA）；不写「观众不喜欢 AI」（无证据）。
+- 待：pilot 48h（12-19 15:45 / 12-20 00:10）手读；pilot02 Shorts 48h（12-19 15:21）不崩 → 单独报「Shorts 方向」；不新增放量；AVD 未核不猜。
+- 08:00 自检：sph 仍 LOGIN_REQUIRED（rc=2，真 300333）；已发飞书（IM=ok/MAIL=ok）；QR 07:31（协调员 07:32 投；08:03 已 ~30min 可能过期，需重出）；08:15 硬线；08:30 未恢复 → [SC+CC] 降级 dy+xhs + partial×2 + 报备，扫后补 sph。

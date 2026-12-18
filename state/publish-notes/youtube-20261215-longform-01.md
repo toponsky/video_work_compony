@@ -10,3 +10,8 @@
 - 上传方式：UI（ego Studio）｜sau invalid → API 路径不可用
 - 48h 判死线：2026-12-18 06:00 ｜AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停
 - 旧版（坏片）qk-PrFgFB9M：已改 Unlisted（12-15 22:29），未删
+
+## 48h 判读（2026-12-18 07:27 Dublin；T+49.4h 手读）
+- views **3**（48h views 3）｜**AVD 0:44（8%）**｜Impressions 247｜CTR 0.8%｜Watch time 0.0h
+- 流量：Suggested 66% / Channel pages 33%
+- 判：**AVD 44s <60 → 停**（D-20261216-01）；详见 `state/publish-notes/ep1-48h-read-20261218.md` + 截图 `ep1-48h-insights-20261218.png`

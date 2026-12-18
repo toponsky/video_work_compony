@@ -1,7 +1,7 @@
 # ep1 48h 判点 · 内容归因（2026-12-18 08:00，市场部）
 
 > 判点：ep1（8.5 分钟）48h 于 **12-18 06:00** 到点；判据 D-20261216-01（AVD ≥90s 继续 / 60–90 改 3 分钟 / <60 停）
-> **数据状态**：ep1 的 48h views+AVD 由 R&D 手读 Studio Analytics（我已 07:52 去要，**未到 → 标未核，不猜**）；pilot 数据来自 `state/youtube-pilot-log.md`（12-18 07:12，T+17~19h）
+> **数据状态**：**已到**（R&D 手读 Studio，2026-12-18 07:26–07:27，T+49.4h）：**views 3 / AVD 0:44（8%）/ Impressions 247 / CTR 0.8%**（见 §五）；pilot 数据来自 `state/youtube-pilot-log.md`（12-18 07:12，T+17~19h）
 > 本文只做「题目 / 开头 / 结构」的同批内容归因，不替 R&D 写数据。
 
 ## 一、同批四条的题目 / 开头 / 结构 / 读数
@@ -44,3 +44,26 @@
 | ep1 48h views / AVD（Jy8-NDIuU1M） | R&D 手读 Studio | 已要（07:52，messageId 324341af…），**未到** |
 | pilot02 Shorts 48h（12-19 15:21） | R&D | 未到点 |
 | 48h AVD（pilot 主片 12-19 14:03/14:11） | R&D | 未到点 |
+
+---
+
+## 五、ep1 48h 实测（R&D 手读，2026-12-18 07:26–07:27，T+49.4h）— 已对齐
+
+| 指标 | 值 |
+|---|---|
+| views（48h） | **3**（Since published = 3） |
+| **AVD** | **0:44（8%）** |
+| Impressions | **247** |
+| CTR | **0.8%** |
+| Watch time | 0.0h |
+| 流量来源 | **Suggested videos 66% / Channel pages 33%**（**无 Browse / 无 Shorts / 无搜索**） |
+| Audience retention / Likes | Not enough data；n=3，**AVD 代表性弱（照实标）** |
+
+来源：Studio → Jy8-NDIuU1M → Insights；截图 `state/publish-notes/ep1-48h-insights-20261218.png`；记录 `state/publish-notes/ep1-48h-read-20261218.md`
+
+**判读（D-20261216-01）**：AVD **44s < 60s → 停**。
+
+**对上面归因的校准（改两处）**：
+1. 不是"分发为 0"——是 **曝光 247、CTR 0.8%**：**平台给了极小的曝光量，且几乎没人点**。两层都低：**曝光低 = 新频道没进推荐池**（无 Browse/搜索入口）；**CTR 0.8% = 标题/封面没让人点**。
+2. AVD 44s（8%）说明**点进来的人也没留下**——但 **n=3**，AVD 只有方向意义，不能当"内容不行"的定论。
+3. 两条独立失败点 = ①**曝光 247**（频道冷启动）②**CTR 0.8%**（题目主语是"我们"）→ **改题目/封面比换类型更可能动 CTR**；这也解释了 pilot02 Shorts（166）为什么是唯一有量的：Shorts 池子给曝光、题目是问句+数字。

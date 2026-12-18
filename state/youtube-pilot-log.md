@@ -50,3 +50,12 @@
 
 ### 工具状态注记（2026-12-18 07:19）
 - `state/youtube-metrics.json` 现为 error 状态（07:11/07:13 两次 `yt_metrics.py` 均 rows=0：ego 被 `videostats-youtube`/`sph-check`/`sph-apipre` 采集/发布 space 占用，R&D 的 space 被结束）；**本日 12h 补采数据以 `state/youtube-pilot-12h-late-20261218.json` + 本 log 为准**；待 ego 空闲后重跑 `yt_metrics.py` 恢复正常文件。
+
+## 早读 2（2026-12-18 08:04–08:05，T+18h；非 48h 判点，AVD 为早读数）
+- **Insights AVD 读法验证**：`https://studio.youtube.com/video/<id>/analytics/hub_overview` → 页面文本「Average view duration · Since published」；**主片（Videos tab）有 AVD；Shorts（pilot01 主 2:53、导流、pilot02 Shorts、pilot03 Shorts）Insights 无 AVD 字段**（只有 Views/engaged）→ Shorts AVD 记「未核（Shorts 无 AVD 字段）」；Shorts「48h 不崩」以 views 轨迹判（pilot02 Shorts 166@T+15.9h → 12-19 15:21 复核）。
+- 早读（08:04–08:05）：
+  - pilot02 主 `7xl1dWO3ypE`：views **4**，**AVD 0:52（27%）**（T+17.9h）
+  - pilot03 主 `uIZ6HmV9Lkw`：views **4**，**AVD 1:10（37%）**（T+18.0h）
+  - pilot01 主 `itfn2YAx_so`（2:53 Shorts）：views 3，AVD n/a；导流 `dOicWsnjxJk`：views 1，AVD n/a
+  - pilot02 Shorts `LMjHyrhUyTQ`：views **166**，AVD n/a；pilot03 Shorts `b4p-Q0ACoxE`：views 1
+- 说明：**早读不作 48h 判**；48h 点（12-19 14:03/14:11/15:21/23:58；12-20 00:05 导流）按 schedule `12-19 15:45` / `12-20 00:10` 复读 AVD+views 并判（主片 12h 已不达 → 48h 仅补 AVD/归因；AVD 未核不猜）。

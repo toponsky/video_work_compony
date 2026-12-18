@@ -44,3 +44,14 @@ Shorts 另记（参考线 12h≥100）：
 - **Shorts 另记**：pilot02 Shorts **166@T+15.9h**（4.5h 已 140 → 12h≥100 成立）；pilot03 Shorts 1、pilot01 导流 1、pilot01 主 3 → 冷。→ **pilot02 Shorts 待 48h（12-19 15:21）不崩 → 单独报「Shorts 方向」**；不新增放量。
 - **归因（主片）**：0 订阅频道 + 3min 竖版长视频分发弱（早读 1–3 视，T+17–19h 仍 3–4 视）；同频道 lf01/lf02 8:34 也仅 3 视 → 频道基础问题 + 3min 形态在 Shorts 主导的推荐里弱势。
 - **流程事故**：12h 判点 schedule（23:58/02:03/02:11）**未在点触发**，07:10 才批量送达；12h 快照未采（用 T+17~19h 单调上界判定不达）；`yt_metrics.py` 因 ego 被采集会话占用两次 rows=0。→ 报值班/CFO：12h 判点 schedule 需检查；ego 采集窗口与 R&D 读取需错峰。
+
+## 六、同批对照：ep1（8:34 长口播，YouTube `Jy8-NDIuU1M`）48h（2026-12-18 07:27 手读；T+49.4h）
+- views **3**（48h views 3）｜**AVD 0:44（8%）**｜Impressions **247**｜CTR **0.8%**｜Watch time 0.0h｜流量 Suggested 66% / Channel pages 33%（无 Browse/Shorts/搜索）；Audience retention = Not enough data。
+- 判（D-20261216-01）：**AVD 44s <60 → 停**。
+- 与 pilot 长视频同向：频道基础≈0 + 长视频在 Shorts 主导推荐里几乎无曝光（247 曝光 / CTR 0.8%）；**唯一例外是 pilot02 Shorts（30s 闭环+CTA）166 视** → 归因指向「短、闭环、问题+数字标题、CTA」而非时长/题材本身。
+- 证据：`state/publish-notes/ep1-48h-read-20261218.md`、`ep1-48h-insights-20261218.png`。
+
+## 七、48h AVD 早读（2026-12-18 08:05，T+18h；非判点，48h 点复读）
+- pilot02 主：views 4｜**AVD 0:52（27%）**；pilot03 主：views 4｜**AVD 1:10（37%）**；pilot01 主（2:53 Shorts）/导流/Shorts：**Insights 无 AVD 字段 → 未核**（Shorts 用 views 轨迹）。
+- 判读提示：pilot03 主 AVD 早读 70s（≥60s）但 12h<30 已不达 → 仍停；pilot02 主早读 52s（<60s）→ 亦停。→ **48h 补齐后结论不变：长视频全收口（停/不追投/不删）**；唯一待验：pilot02 Shorts 48h views 不崩 → 「Shorts 方向」。
+- 读法：`/video/<id>/analytics/hub_overview` → 「Average view duration · Since published」；Shorts 无该字段。

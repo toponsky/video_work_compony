@@ -56,3 +56,7 @@
 - Shorts tab（ego 手读）：**pilot02 Shorts 140 视**（Public 15:21→~4.5h）；pilot03 Shorts 1；pilot01 导流 1；pilot01 主（2:53 Shorts 版式）3（~7.9h）。
 - 结论（早读）：主片冷；唯一有量=pilot02 Shorts。按「主片为准」判据，主片 12h≥30 预计全不过 → 已报 CFO 请裁是否把 Shorts 纳入判定/形态结论。
 - 工具：`yt_metrics.py` 只读 Videos tab，Shorts 需 Shorts tab 手读；三条 schedule（23:58/02:03/02:11）prompt 已更新为「yt_metrics + Shorts tab 手读」。
+
+## ep1 48h 判读（2026-12-18 07:27；同批 YouTube 长视频对照）
+- `Jy8-NDIuU1M`（8:33，Public 12-16 05:57/06:00）：views **3**｜AVD **0:44（8%）**｜Impressions 247｜CTR 0.8%｜Suggested 66%/Channel 33%。
+- 判（D-20261216-01）：**AVD<60 → 停**；已报 CFO+值班+市场部（市场部内容归因用）。记录 `state/publish-notes/ep1-48h-read-20261218.md`。
