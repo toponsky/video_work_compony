@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>ai.videostats.job.linseek-0005</string>
+<key>ProgramArguments</key><array>
+<string>/usr/local/bin/python3</string>
+<string>/Users/yimingliu/视频翻拍公司/scripts/launchd_job.py</string>
+<string>linseek-0005</string>
+</array>
+<key>WorkingDirectory</key><string>/Users/yimingliu/视频翻拍公司</string>
+<key>EnvironmentVariables</key><dict>
+<key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+<key>HOME</key><string>/Users/yimingliu</string>
+<key>LANG</key><string>en_US.UTF-8</string>
+</dict>
+<key>StartCalendarInterval</key><array><dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>5</integer></dict></array>
+<key>RunAtLoad</key><false/>
+<key>StandardOutPath</key><string>/Users/yimingliu/.dsh/logs/launchd-it-linseek-0005.log</string>
+<key>StandardErrorPath</key><string>/Users/yimingliu/.dsh/logs/launchd-it-linseek-0005.err.log</string>
+</dict></plist>
