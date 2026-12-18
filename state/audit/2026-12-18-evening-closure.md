@@ -67,3 +67,10 @@
 - **22:04–22:19 自动窗保留作后备**（若 21:00 未成）；脚本已加：**restart.log 若已有今天 21:00 之后的 start → 22:04 job 自跳并把 2059/2205 两个 label 都 bootout**（21:00 成功后自动停）。
 - 22:10 核验 prompt 已改：查「今天 21:00 之后（若未成则 22:04 之后）的 start + 4096 + armed + launchd 26 在册」；仍**不调 list_sessions**；22:40 L1 若 RSS≤2.4 → 记「未触线」可接受。
 - 12-19 12:00 preflight：CFO 20:00 清单要求 08:00/12:00/17:30 → 已补 `ai.videostats.job.preflight-1200`（launchd，零会话；08:00 含 sph_api_precheck+precheck+gate_align；17:30、21:40 已在）→ 现 **27 个 launchd job**。
+
+## 追加 4（21:37，21:00 重启已发生 + 22:04 窗已停）
+- **20:57:26 重启发生**：新 pid **70539**（`--max-old-space-size=4096`），restart.log `2026-12-18T20:57:26Z start-dsh.sh (launchd) start`，dsh_watch 20:58:27 `restart detected 51801->70539`；RSS 21:33=1924MB 回落；preflight 21:36 `OK 视频号已登录（明天无云）`。
+- **22:04–22:19 自动窗已停**：`launchctl bootout gui/502/ai.videostats.dsh-restart-2205` + 删除 plist（`launchctl list` 无 `dsh-restart-*`）；无需 done flag。
+- **22:10 核验 prompt**：改为核「20:57:26（或更晚）start + pid 70539 + 4096 + 22:30 建队/00:35/06:10/12-19 06:10·08:30·12:30·复盘 armed + 27 launchd + preflight」；**22:40 L1**：RSS≤2.4 → 记「未触线（可接受）」，RSS>2.4 → 应抛 RSS_GUARD；**均不调低 RSS 的 list_sessions**。
+- **外部重开（非我）**：12-19 `08:15 发布班 preflight+API 预核+队列闸`（1a369b35，COUNT=1）被恢复 active（我 preflight-0800 已并入同样检查，留在 launchd；重复只读无副作用）；财务 DeepSeek 12:00/20:00、财务 21:00 核对（3 条 session）恢复 active（我 `budget-deepseek` launchd 仍跑脚本部分，重复幂等）。
+- **12-19 上午 fires 实测（21:37 active）**：00:35 12h 快照、01:45 12h 快照一次性（SC/CC）、06:10 12h、08:00 ComfyUI 新闻日报、08:15 发布班预核、08:30 发布 = **6 条 session**；active 总计 **new 3 / sess 21；fires/日 new 3 / sess 22**（若要把 08:15 与财务 3 条算回迁移降本，需 CFO/开发部定；我未擅停）。
