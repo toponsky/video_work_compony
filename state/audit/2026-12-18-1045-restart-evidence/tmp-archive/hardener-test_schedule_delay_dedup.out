@@ -1,0 +1,7 @@
+PASS 0: on-time -> no alert
+PASS 1: first batch alerts once: 调度投递延迟：新增 2 项 >10min（最大 549.4min）
+PASS 2: same batch silent: schedule-delay: 0 新增；历史积压 2 项已告警过（最大 549.4min，不重发）
+PASS 3: new batch alerts only new item: 调度投递延迟：新增 1 项 >10min（最大 31.7min）；历史积压 2 项已告警
+PASS 4: legacy audit auto-seeded, no duplicate alert
+PASS 5: failed alert retried next cycle: 调度投递延迟：新增 1 项 >10min（最大 31.7min）
+ALL SCHEDULE_DELAY DEDUP TESTS PASSED

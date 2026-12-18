@@ -1,0 +1,14 @@
+pid=100 etime=00:53 rss=1000.0MB alerts=1
+PASS 1: pid change alerts once: [('urgent', 'DSH web 重启了（pid 90 → 100）')]
+pid=100 etime=05:59 rss=1000.0MB alerts=0
+PASS 2: same pid within 10min no repeat
+pid=100 etime=11:09 rss=1000.0MB alerts=0
+PASS 3: etime>10min no alert
+pid=200 etime=00:10 rss=1000.0MB alerts=1
+PASS 4: next pid change alerts again: [('urgent', 'DSH web 重启了（pid 100 → 200）')]
+pid=200 etime=00:40 rss=1000.0MB alerts=0
+PASS 5: new pid no repeat
+pid=300 etime=00:20 rss=1000.0MB alerts=1
+pid=300 etime=05:20 rss=1000.0MB alerts=0
+PASS 6: first-sight young process alerts once, then silent
+ALL DSH_WATCH DEDUPE TESTS PASSED

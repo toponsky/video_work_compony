@@ -1,0 +1,7 @@
+PASS A: concurrent mail + fallback; main mail at +0.00s, total 0.84s
+PASS B: ok path, one mail
+PASS C: info only
+PASS D: DSH-down IM failure -> main mail only, no fallback
+PASS E: duplicate title suppressed within window
+PASS F: fallback email cooled down
+ALL ALERT TESTS PASSED

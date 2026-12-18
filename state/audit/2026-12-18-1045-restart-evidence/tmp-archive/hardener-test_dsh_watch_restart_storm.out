@@ -1,0 +1,8 @@
+PASS 1: restart_storm counts only last 10min: 5
+pid=100 etime=20:00 rss=1000.0MB restart_storm=5 alerts=1
+PASS 2: storm alerts: DSH 重启循环（最近 10 分钟）
+pid=100 etime=20:00 rss=1000.0MB alerts=0
+PASS 3: single restart -> no storm alert
+pid=100 etime=20:00 rss=1000.0MB restart_storm=4 alerts=1
+PASS 4: 4 starts -> storm alert
+ALL DSH_WATCH RESTART STORM TESTS PASSED

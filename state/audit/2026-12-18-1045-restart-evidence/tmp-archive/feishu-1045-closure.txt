@@ -1,0 +1,6 @@
+鸣总，10:45 重启后核对异常已查明，DSH 与发布均已恢复；要点：
+
+1) 根因：一次性重启脚本被 `launchctl submit` 交给 launchd（submit 语义是保活重跑）。10:50:14–13:03:04 每 ~10s 重复 `kickstart -k` 共 793 次，DSH 反复被杀起不来；核对脚本把「进程刚被踢掉」误判为 FAIL_NO_4096（heap 4096 一直有效）；首次 kickstart 还连带杀掉视频号看守 69065 → FAIL_WATCHER_DEAD。
+2) 已恢复：13:03:15 起 pid 87118 单实例稳定（heap 4096），loop job 已清；`.env`→`caddy.env` + `start-dsh.sh` 固定 cwd=$HOME 已修；restart 脚本已加过期 guard。视频号 13:41 恢复登录，slot1/2 补发，12:30 的 slot3 已于 15:48:15 发出；18:00 档任务在表。
+3) 当前风险：DSH RSS 15:37 3698MB（urgent），15:53 约 3.4GB，多会话/告警邮件放大所致；建议 18:00 前若持续 >3.5GB，由唯一执行人直接 `kickstart -k` 一次（勿用 submit），重启后立即恢复看守。不重启的话 OOM 后 launchd 也会自动拉起（已带 4096）。
+详见 state/audit/2026-12-18-1045-restart-postmortem.md。本会话未重启、未改 DSH。

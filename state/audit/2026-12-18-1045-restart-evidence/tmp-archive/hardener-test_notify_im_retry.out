@@ -1,0 +1,81 @@
+IM 投递 2 个目标；DSH age=25s，启动窗口内重试上限 10s；bot-not-connected 可延至 60s
+IM tgt_a 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_a: {"sent": true}
+IM tgt_b: {"sent": true}
+PASS 1: warm retry success posts=4 dt=0.29s
+IM 投递 2 个目标；DSH age=25s，启动窗口内重试上限 1s；bot-not-connected 可延至 60s
+IM tgt_a 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_a 第2次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第2次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_a 第3次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第3次失败: HTTP 404 unknown-bot（可重试）
+IM_FAIL 失败目标 2/2: tgt_a, tgt_b
+PASS 2: warm deadline fail dt=0.54s posts=6
+IM 投递 2 个目标；DSH age=5000s，快速重试上限 0.5s；bot-not-connected 可延至 60s
+IM tgt_a 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_a 第2次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第2次失败: HTTP 404 unknown-bot（可重试）
+IM_FAIL 失败目标 2/2: tgt_a, tgt_b
+PASS 3: old process quick fail dt=0.35s posts=4
+IM 投递 2 个目标；DSH age=25s，启动窗口内重试上限 10s；bot-not-connected 可延至 60s
+IM tgt_a 第1次失败: HTTP 422 target-rejected
+IM tgt_b 第1次失败: HTTP 422 target-rejected
+IM_FAIL 失败目标 2/2: tgt_a, tgt_b
+PASS 4: permanent error no retry posts=2
+IM 投递 2 个目标；DSH age=25s，启动窗口内重试上限 1s；bot-not-connected 可延至 60s
+IM tgt_a: {"sent": true}
+IM tgt_b 第1次失败: HTTP 422 target-rejected
+IM_FAIL 失败目标 1/2: tgt_b
+PASS 5: partial failure -> False posts=2
+IM 投递 2 个目标；DSH age=5000s，快速重试上限 0.05s；bot-not-connected 可延至 3s
+IM tgt_a 第1次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a 命中飞书长连接重连窗口，重试上限延至 3s
+IM tgt_b 第1次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a 第2次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_b 第2次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a: {"sent": true}
+IM tgt_b: {"sent": true}
+PASS 6: bot-not-connected reconnect retry success posts=6 dt=0.46s
+IM 投递 2 个目标；DSH age=5000s，快速重试上限 0.1s；bot-not-connected 可延至 1s
+IM tgt_a 第1次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a 命中飞书长连接重连窗口，重试上限延至 1s
+IM tgt_b 第1次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a 第2次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_b 第2次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_a 第3次失败: HTTP 503 bot-not-connected（可重试）
+IM tgt_b 第3次失败: HTTP 503 bot-not-connected（可重试）
+IM_FAIL 失败目标 2/2: tgt_a, tgt_b
+PASS 7: bot-not-connected extended deadline fail dt=0.59s posts=6
+IM 投递 2 个目标；DSH age=5000s，快速重试上限 0.4s；bot-not-connected 可延至 5s
+IM tgt_a 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第1次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_a 第2次失败: HTTP 404 unknown-bot（可重试）
+IM tgt_b 第2次失败: HTTP 404 unknown-bot（可重试）
+IM_FAIL 失败目标 2/2: tgt_a, tgt_b
+PASS 8: old-process 404 still quick-fails dt=0.30s posts=4
+IM 投递 3 个目标；DSH age=5000s，快速重试上限 0.3s；bot-not-connected 可延至 5s
+IM tgt_f: {"sent": true}
+IM tgt_e1 第1次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e2 第1次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e1 第2次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e2 第2次失败: HTTP 502 delivery-failed（可重试）
+IM_FAIL 失败目标 2/3: tgt_e1, tgt_e2
+PASS 9a: default all-targets -> False dt=0.18s posts=5
+IM 投递 3 个目标；DSH age=5000s，快速重试上限 0.3s；bot-not-connected 可延至 5s
+IM tgt_f: {"sent": true}
+IM tgt_e1 第1次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e2 第1次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e1 第2次失败: HTTP 502 delivery-failed（可重试）
+IM tgt_e2 第2次失败: HTTP 502 delivery-failed（可重试）
+IM_PARTIAL 飞书目标已送达 1/1；失败 2/3: tgt_e1, tgt_e2
+PASS 9b: feishu ok + email targets 502 + flag -> True dt=0.24s posts=10
+IM 投递 3 个目标；DSH age=5000s，快速重试上限 0.3s；bot-not-connected 可延至 5s
+IM tgt_f 第1次失败: HTTP 422 target-rejected
+IM tgt_e1: {"sent": true}
+IM tgt_e2: {"sent": true}
+IM_FAIL 失败目标 1/3: tgt_f
+PASS 10: feishu fail + email ok -> False posts=3
+ALL NOTIFY_IM TESTS PASSED

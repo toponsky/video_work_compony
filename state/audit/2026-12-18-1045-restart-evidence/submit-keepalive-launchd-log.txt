@@ -1,0 +1,14 @@
+=== controlled test by lead session 2026-12-18T15:13Z ===
+cmd: launchctl submit -l ai.test.submit-oneshot ... -- /bin/bash -c 'echo run...; sleep 1; echo end...'
+result: runs at 15:13:18, 15:13:29, 15:13:39 (~10s ThrottleInterval); removed 15:13:43; launchctl list clean
+
+=== launchd unified log excerpts ===
+2026-12-18 12:58:49.688 Df launchd[1:34a8b1] [gui/502 [100001]:] removing service: ai.dsh.web
+2026-12-18 12:59:11.176 Df launchd[1:34c2bd] [gui/502 [100001]:] removing service: ai.dsh.web
+2026-12-18 13:03:12.481 Df launchd[1:34c2bd] [gui/502 [100001]:] removing service: ai.dsh.restart-1045
+2026-12-18 13:03:12.487 Df launchd[1:34d4b2] [gui/502 [100001]:] removing service: ai.dsh.submittest
+2026-12-18 13:03:12.493 Df launchd[1:34ddef] [gui/502 [100001]:] removing service: ai.dsh.postrestart-1045
+
+--- ai.dsh.submittest respawn example (13:03:06-13:03:08) ---
+
+--- ai.dsh.restart-1045 respawn example (12:59:05) ---

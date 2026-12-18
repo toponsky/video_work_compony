@@ -29,7 +29,7 @@ WEBLOG = os.path.expanduser("~/dsh-gateway/web-3080.log")
 RESTARTLOG = os.path.expanduser("~/.dsh/restart.log")
 SCHED = os.path.expanduser("~/.dsh/storages/schedule.json")
 RESTART_STORM_WINDOW_MIN = 10
-RESTART_STORM_THRESHOLD = 4
+RESTART_STORM_THRESHOLD = 2   # CFO 2026-12-18：10min 内 ≥2 次 pid 变化即风暴 → urgent + 停手
 
 
 def now_iso():
@@ -176,8 +176,25 @@ def main():
                            f"残留作业：{','.join(job_labels) or '无'}。处置：launchctl remove <label>，确认只剩一个 DSH 进程；"
                            f"重启只用 `launchctl kickstart -k gui/$(id -u)/ai.dsh.web`，不要 submit 一次性脚本。日志 {RESTARTLOG}"))
             notes.append(f"restart_storm={len(starts)}")
+            try:
+                os.makedirs(os.path.join(ROOT, "state", "locks"), exist_ok=True)
+                open(os.path.join(ROOT, "state", "locks", "dsh-restart-storm.flag"), "w", encoding="utf-8").write(
+                    f"{now.isoformat(timespec='seconds')} starts={len(starts)}\n")
+            except Exception:
+                pass
     except Exception as e:
         notes.append(f"storm_err={str(e)[:40]}")
+
+    # 风暴旗标自动清除：连续 30 分钟无风暴 → 删 flag（供人工重启前检查）
+    try:
+        _flag = os.path.join(ROOT, "state", "locks", "dsh-restart-storm.flag")
+        if os.path.exists(_flag):
+            _starts = restart_storm()
+            _age = now.timestamp() - os.path.getmtime(_flag)
+            if len(_starts) < RESTART_STORM_THRESHOLD and _age > 1800:
+                os.remove(_flag)
+    except Exception:
+        pass
 
     # 日志新 OOM/libllhttp 行
     try:
