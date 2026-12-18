@@ -47,3 +47,9 @@
 - **20:30 前**：我写 launchd plist 生成器（`scripts/gen_launchd_plists.py`，读本清单 → ~/.dsh/... 由 IT 装）→ 交 IT
 - **12-19 12:00 前**：IT 安装 launchd（20 项）；值班/CFO 按本清单删/暂停对应 schedule 条目；我复核 fires 数
 - **19:30 前**：我写短 handoff（≤3KB）轮换（见 `state/handoff-2026-12-18-rd.md`）
+
+## 五、launchd plist（19:10 提前完成）
+- 生成器：`scripts/gen_launchd_plists.py`；产物：`infra/launchd/ai.videofanpai.rd.*.plist` **16 个**（comfy-probe 4h/ego-sweep 4 次/keepalive 3 次/verify-platforms 2 次/sph-preflight 21:40+17:30/backend-count/linseek 2 采集 3/热榜 08:05/成片页 08:05/预检 17:50/阶段审计 10:05）
+- 装法（**不自动装**）：`launchctl bootout gui/$(id -u)/<label>` 先卸旧 → `launchctl bootstrap gui/$(id -u) <plist>`；日志 `~/.dsh/logs/launchd-*.log`
+- 交 IT：**12-19 12:00 前**装 16 个 → 值班/CFO 删/暂停 schedule 对应 20 项中的 16 项（剩 建队/夜班/报告类由 LLM 保留）
+- commit：`a099394`
