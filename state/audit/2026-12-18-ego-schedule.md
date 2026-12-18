@@ -10,3 +10,9 @@
 ## owner
 - 错峰调度：开发部（口径）/ IT（清理逻辑）/ R&D（读点）
 - 生效：2026-12-18 起；R&D 下一次读点（15:45）按此执行
+
+## 落地（2026-12-18 09:00 R&D 报）
+- `scripts/ego_spaces.py`：**RD_PROTECT = ["youtube-", "yt-", "yt_"]**；全局 `--close`（含 `--force`）跳过这些前缀；只有 `--include-rd` 才清（R&D 不跑）
+- 提交：`d002b22`（DSH OOM 宿主守护那线一并收；含 ego_spaces 18 行保护 + state/audit）｜回归测试 `aa332ba`（`scripts/tests/test_ego_space_guard.py` 6/6；`test_ego_false_alarm.py` PASS）
+- 效果：`youtube-*`/`yt-*`/`yt_*` 手读 space 不再被全局 close 误杀（12-19 15:45 / 12-20 00:10 读点更稳）；R&D 仍 `finish({keep:[]})` 自清
+- 另：`4803e65` 收（CC dy 告警：d9f5cae4 并跑 sph_api_precheck → finally 全量 `--close` 误杀在飞 `dy-pub-mxsqdaud`）；事故 `state/incidents/2026-12-18-cc-hotpot-dy-task-space-closed.md`；纪律入周报
