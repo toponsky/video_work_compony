@@ -568,6 +568,19 @@ def main():
                     fails.append(f"数字不符（镜{i}）：台词数字未在转写中出现（缺 {rec.get('digits_missing')}）")
             t0 += d
         info["asr"] = per
+    elif has_audio and not a.no_asr:
+        # 2026-12-18 执行会话：**dance（无口播）片也默认跑 ASR 并写判定**（v16 送审漏跑 asr → 签后只能补证据）
+        try:
+            _txt = asr(a.video, tag="_novoice")
+            _chars = len(__import__("re").findall(r"[\u4e00-\u9fff]", _txt or ""))
+            info["asr_no_voice"] = {"checked": True, "verdict": "无口播（dance/无台词片）",
+                                    "asr": (_txt or "")[:200], "zh_chars": _chars,
+                                    "note": "ASR 仅作物证留痕；不按台词相似度判（无台词）"}
+            print(f"ASR_NO_VOICE checked zh_chars={_chars}", flush=True)
+        except Exception as _e:
+            info["asr_no_voice"] = {"checked": False, "error": str(_e)[:100]}
+    else:
+        info["asr_no_voice"] = {"checked": False, "reason": "--no-asr 或 无声"}
 
     frames = os.path.join(os.path.dirname(os.path.abspath(a.out)),
                           os.path.splitext(os.path.basename(a.video))[0] + "-frames.png")
@@ -700,6 +713,14 @@ def main():
                              + ("…" if len(hits) > 3 else "") + "）——无口播/dance 镜不应有底部字幕")
             elif hits:
                 warns.append("字幕残留可疑（仅 1 个采样点命中，未判 FAIL）：t=" + str(hits[0]["t"]))
+    # 2026-12-18 执行会话：**subs_residual 必须结构 {checked,detected,pass}**（v16 曾写成字符串）
+    if isinstance(subs_info, dict):
+        subs_info.setdefault("checked", True)
+        subs_info.setdefault("detected", [])
+        subs_info.setdefault("pass", not bool(subs_info.get("detected")))
+    else:
+        subs_info = {"checked": False, "detected": [], "pass": None,
+                     "error": "subs_residual 非 dict（已规范化）", "raw": str(subs_info)[:200]}
     info["subs_residual"] = subs_info
 
     # 2026-12-15 值班定：G4「punch 实测闸」（提案 state/proposals/2026-12-15-punch-g4-check.md）
