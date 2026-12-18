@@ -42,3 +42,11 @@
 - L3 dry-run → 归档执行：开发部+IT｜**12-20 前方案，12-20 晚/12-21 低峰实施**
 - 重启窗 22:00–22:20：IT（da742135 / dsh_watch）｜RSS >3.0GB 提前 21:00
 - 重启后 armed 复核：IT+值班
+
+## 六、L3 归档执行（2026-12-18 18:28–18:31）
+- 命令：`python3 scripts/dsh_archive_plan.py --write-manifest` → `python3 scripts/dsh_archive_exec.py --execute`（两轮：先 data/cache/attachments，再 sessions——第 2 轮修了 sessions 相对路径 bug）
+- 结果：**moved 16,578 + 1,249 文件；errors 0**；目标 `~/.dsh/archive/2026-12-18/{attachments,cache,data,sessions}`（du 实测 **≈1.11GB**：attachments 225M / cache 108M / data 681M / sessions 100M；manifest 记 1,293MB，差异为同对象重复计数/硬链）
+- 未动：state/ content/ company/；近 7 天与在飞；**dsh-remotion projects/user-home/workbench-slot 9 个当前工程文件 → 跳过并注记**
+- 之后实测：sessions 1490/596MB（>14d 候选 0）、attachments 3420/2.05GB（>30d 17MB）、data 17 文件/64KB、cache 302/58MB；**RSS 18:31 = 2742MB**（当前 pid 51801，17:59 OOM 后重启，etime 31:45）
+- 恢复：`moved` 清单 + manifest（path/age/bytes）+ archive 目录结构（<group>/<rel>）→ 可原路移回
+- 备注：moved.json 第 2 轮覆盖第 1 轮（仅 sessions 记录）；原路径可由 manifest + archive 结构还原

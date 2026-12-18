@@ -36,14 +36,19 @@ def main():
             "KEEP": ["审计/决策/队列/题库/需求单（state/ content/ company/ 不动）", "近 7 天", "在飞会话（session.lock 存在 / 最近 7 天有 mtime）"],
             "groups": {}}
     att = walk_files(os.path.join(HOME, ".dsh", "attachments"), 7, 10 * 1024 * 1024, now)
+    # 2026-12-18 18:26 CFO：**data 里 dsh-remotion 当前工程文件（>7d 但被引用）跳过并注记**
+    _skip_rem = ("/data/dsh-remotion/projects/", "/data/dsh-remotion/user-home/", "/data/dsh-remotion/workbench-slot/")
     plan["groups"]["attachments"] = {"count": len(att), "bytes": sum(x["bytes"] for x in att),
-                                     "mb": round(sum(x["bytes"] for x in att) / 1048576, 1), "files": att[:400],
-                                     "truncated": len(att) > 400}
+                                     "mb": round(sum(x["bytes"] for x in att) / 1048576, 1), "files": att, "truncated": False}
     for name, days in (("data", 7), ("cache", 7)):
         fs = walk_files(os.path.join(HOME, ".dsh", name), days, 0, now)
+        if name == "data":
+            _before = len(fs)
+            fs = [x for x in fs if not any(k in x["path"] for k in _skip_rem)]
+            plan["groups"]["data_skipped_remotion"] = {"count": _before - len(fs),
+                                                       "note": "dsh-remotion projects/user-home/workbench-slot 当前工程 → 跳过不归档"}
         plan["groups"][name] = {"count": len(fs), "bytes": sum(x["bytes"] for x in fs),
-                                "mb": round(sum(x["bytes"] for x in fs) / 1048576, 1), "files": fs[:400],
-                                "truncated": len(fs) > 400}
+                                "mb": round(sum(x["bytes"] for x in fs) / 1048576, 1), "files": fs, "truncated": False}
     # sessions: dir >14d
     sroot = os.path.join(HOME, ".dsh", "sessions")
     sess = []
@@ -67,15 +72,17 @@ def main():
                 if newest and (now - newest) / 86400.0 > 14:
                     sess.append({"path": os.path.relpath(dp, HOME), "age_days": round((now - newest) / 86400.0, 1), "bytes": total})
     plan["groups"]["sessions"] = {"count": len(sess), "bytes": sum(x["bytes"] for x in sess),
-                                  "mb": round(sum(x["bytes"] for x in sess) / 1048576, 1), "files": sess[:400],
-                                  "truncated": len(sess) > 400}
-    plan["total_mb"] = round(sum(g["bytes"] for g in plan["groups"].values()) / 1048576, 1)
+                                  "mb": round(sum(x["bytes"] for x in sess) / 1048576, 1), "files": sess, "truncated": False}
+    plan["total_mb"] = round(sum(g.get("bytes", 0) for g in plan["groups"].values()) / 1048576, 1)
     outp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "audit", "2026-12-18-archive-manifest.json")
     if a.write_manifest:
         json.dump(plan, open(outp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("manifest ->", os.path.relpath(outp, os.getcwd()))
     for k, v in plan["groups"].items():
-        print(k, "count", v["count"], "mb", v["mb"], "truncated", v.get("truncated"))
+        if "count" in v and "mb" in v:
+            print(k, "count", v["count"], "mb", v["mb"], "truncated", v.get("truncated"))
+        else:
+            print(k, v)
     print("TOTAL_MB", plan["total_mb"])
 
 

@@ -22,6 +22,12 @@ def main():
     for grp, g in (plan.get("groups") or {}).items():
         for f in g.get("files") or []:
             src = f.get("path") or os.path.join(HOME, f.get("rel", ""))
+            if not os.path.isabs(src):
+                src = os.path.join(HOME, src)   # 2026-12-18 18:28：sessions 条目 path 是相对 HOME → 补绝对
+            if any(k in src for k in ("/data/dsh-remotion/projects/", "/data/dsh-remotion/user-home/",
+                                      "/data/dsh-remotion/workbench-slot/")):
+                skipped.append({"src": src, "why": "remotion current project (skip per CFO)"})
+                continue
             if not os.path.exists(src):
                 skipped.append({"src": src, "why": "not found"}); continue
             rel = os.path.relpath(src, HOME)
