@@ -101,7 +101,7 @@ python3 scripts/strict_qc.py --spec <spec> --video <final.mp4> \
 - **会话间通信（2026-12-08 起首选）**：用 `session_send` 直接发消息（插件 `@ryuu-64/dsh-session-tools`），文件只作留档与审计
   - 归档会话（put away）发不过去，要发先让 鸣总 在侧栏取消归档
   - 「已完成/已退单」必须能在 `content/output/<slug>/` 找到对应文件，消息里说的不算数
-- 每个组开工第一件事：`list_sessions` 看有没有给自己的新消息；没有消息再看 `state/render-orders/_inbox/<自己组名>.md` 最后 20 行
+- 每个组开工第一件事：看 `state/render-orders/_inbox/<自己组名>.md` 最后 20 行（新消息/交接）；**不要用 `list_sessions`**（2026-12-18 CFO：DSH OOM 根因，修复前全公司禁调；找会话用已知 sessionId / `~/.dsh/storages/session_projcache/sessions/*.json` / `state/alerts.log`）
 - 签核权在组里；管理者复审
 - **签后不得写 qc（2026-12-17 CFO 定，两次事故 c28/B3）**：送审前写完所有字段；**审查部签后任何人不得写 `qc.json`**（含补字段/punch_check/注记）；要补 → 先告知审查部重签；注记写 `06-qc.md`。gate 报 `QC_SIGN_MODIFIED` 会打印 changed 字段 + 时间 + `_qc_writer`。
 - **组里不许再直接调渲染脚本**（`tela_shot.py` / `tela_run.py` / `h3_audio_drive.py` / `qwen_compose.py` / `h3_image.py`）——包括「先跑一下看看」。渲染只由执行会话做，组里做属于违规，成片不算数（2026-12-08 15:50 补：当天发生过搞笑组自己渲 cliff v3，被当场叫停改成交接单）
