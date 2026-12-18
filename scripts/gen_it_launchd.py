@@ -19,6 +19,10 @@ JOBS = {
     "backend-2155": ("times", [(21, 55)]),
     "backend-0525": ("times", [(5, 25)]),
     "preflight-0800": ("times", [(8, 0)]),
+    "gpu-handover": ("times", [(5, 0), (5, 10), (5, 30)]),
+    "collect-sph-1530": ("times", [(15, 30)]),
+    "gallery-archive-1630": ("times", [(16, 30)]),
+    "budget-deepseek": ("times", [(12, 0), (20, 0), (21, 0)]),
     "linseek-2355": ("times", [(23, 55)]),
     "linseek-2358": ("times", [(23, 58)]),
     "linseek-0002": ("times", [(0, 2)]),
@@ -56,7 +60,7 @@ def plist(name, kind, spec):
 </array>
 <key>WorkingDirectory</key><string>{ROOT}</string>
 <key>EnvironmentVariables</key><dict>
-<key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+<key>PATH</key><string>/Users/yimingliu/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
 <key>HOME</key><string>{os.path.expanduser('~')}</string>
 <key>LANG</key><string>en_US.UTF-8</string>
 </dict>

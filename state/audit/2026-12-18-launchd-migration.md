@@ -51,3 +51,11 @@ backend-2155、linseek-2355、linseek-2358、linseek-0002、linseek-0005、colle
 - 计数：active **new 6 / session 25**；fires/日 **new 8 / session 26**（原始 new 43/session 36）。
 - 12-19 上午仍会起的 agent fires（active）：05:00/05:10/05:30 GPU 打点（new，待开发部并入建队/夜班脚本后 pause）、06:10 12h 快照（session）、08:00 ComfyUI 每日新闻日报（session）、08:15 发布班预核（session）、08:30 发布（session）、10:15 All Hands（session，**D-12 说 12-19 应停但仍 active，待 CFO/值班确认暂停**）。
 - 待办（12-19 12:00 前）：`queue-precheck-1750`、`backup-2300`、`gallery-archive-0030`（脚本名待确认）；`视频号补采 2 项`（session，待 08:45 核对保留）；GPU 打点 2 任务待开发部确认后 pause；其余按 D-12。
+
+## 20:20 追加：PATH 修复 + GPU/补采/归档/财务 + 08:15 预核并入（共 26 job，pause 31 DSH）
+- **PATH 修复**：ego-sweep 20:15 首跑失败 `FileNotFoundError: ego-browser`（launchd 无 ~/.local/bin）；所有 plist 的 PATH 改为 `/Users/yimingliu/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin` 并重装 26 个；20:18 手动复跑 ego-sweep → `CLOSED 0` OK。
+- 新装 3 项：`gpu-handover`（gpu_handover.py，05:00/05:10/05:30；DSH `83eedefd` 开发部已 pause）、`collect-sph-1530`（`collect_video_stats.sh channels` 15:30，补采 2→1 的封账点）、`gallery-archive-1630`（`daily_gallery.py --day <北京昨天>`，即 00:30 北京归档）、`budget-deepseek`（`budget_guard.py --deepseek-only` 12:00/20:00/21:00）。→ 合计 **26 个 launchd job**。
+- `preflight-0800` 已并入 `sph_api_precheck.py` + `daily_publish.py --precheck` + `gate_align.py --queue content/queue/<今天>.json`（原 08:15 发布班预核 `1a369b35` 并入；08:00 失败仍 alert urgent）。
+- 新 pause 9 个 DSH：补采 12:00(779de6f4)、封账 15:30(c294780e)、成片页归档(59af8783)、财务 DeepSeek 12:00(467af246)/20:00(6da42a18)、财务 21:00 核对(6a83e640)、08:15 发布班预核(1a369b35)、队列预检(d6052c62)、NAS 备份(51cd013e)。合计 pause **31 个**。
+- 终态计数（20:22）：active **new 3 / session 17**；fires/日 **new 3 / session 18**（原 new 43/session 36）。
+- **12-19 上午 agent fires（最终）**：06:10 12h 快照、08:00 ComfyUI 每日新闻日报、08:30 发布（3 条 session）；GPU 05:00 已由 launchd 跑（无 agent）；All Hands 下次 12-22（Tue/Fri 生效，12-19 不 fire）。

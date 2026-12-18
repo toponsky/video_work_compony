@@ -9,7 +9,7 @@
 </array>
 <key>WorkingDirectory</key><string>/Users/yimingliu/视频翻拍公司</string>
 <key>EnvironmentVariables</key><dict>
-<key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+<key>PATH</key><string>/Users/yimingliu/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
 <key>HOME</key><string>/Users/yimingliu</string>
 <key>LANG</key><string>en_US.UTF-8</string>
 </dict>

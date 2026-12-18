@@ -45,6 +45,10 @@ JOBS = {
     "backend-0525": {"cmd": [PY, "scripts/audit_backend_count.py"]},
     "preflight-0800": {"preflight": True, "alert_title": "视频号登录失效（08:00 自检）",
                        "alert_body": "300333/300342，需扫码 https://channels.weixin.qq.com/platform；08:30 自动发布将失败（sph 降级 dy/xhs）；请协调员出码、鸣总扫码"},
+    "gpu-handover": {"cmd": [PY, "scripts/gpu_handover.py"]},
+    "collect-sph-1530": {"cmd": ["/bin/bash", "scripts/collect_video_stats.sh", "channels"]},
+    "gallery-archive-1630": {"steps": ["gallery-archive"]},
+    "budget-deepseek": {"cmd": [PY, "scripts/budget_guard.py", "--deepseek-only"]},
     "linseek-2355": {"cmds": [[PY, "scripts/linseek_watch.py"], [PY, "scripts/linseek_cost_sync.py"]]},
     "linseek-2358": {"cmd": [PY, "scripts/linseek_watch.py", "--snap-only"]},
     "linseek-0002": {"cmd": [PY, "scripts/linseek_watch.py", "--snap-only"]},
@@ -72,7 +76,12 @@ def main():
     spec = JOBS[name]
     t0 = time.time()
     rcs = []
-    if name == "linseek-0005":
+    if name == "gallery-archive-1630":
+        import zoneinfo
+        d = (datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Shanghai")) - datetime.timedelta(days=1)).date().isoformat()
+        rc, out, _ = run([PY, "scripts/daily_gallery.py", "--day", d])
+        rcs.append(rc)
+    elif name == "linseek-0005":
         rc, out, _ = run([PY, "scripts/linseek_recon.py", "--days", "2"])
         rcs.append(rc)
         y = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
@@ -85,6 +94,15 @@ def main():
     else:
         rc, out, _ = run(spec["cmd"])
         rcs.append(rc)
+        if name == "preflight-0800":
+            rc2, out2, _ = run([PY, "scripts/sph_api_precheck.py"])
+            rcs.append(rc2)
+            rc3, out3, _ = run([PY, "scripts/daily_publish.py", "--precheck"])
+            rcs.append(rc3)
+            q = os.path.join(ROOT, "content", "queue", datetime.date.today().isoformat() + ".json")
+            if os.path.exists(q):
+                rc4, out4, _ = run([PY, "scripts/gate_align.py", "--queue", q])
+                rcs.append(rc4)
         if spec.get("preflight") and rc != 0:
             # 保留原 DSH prompt 的告警语义：rc!=0 → urgent（飞书+邮件）
             alert("urgent", spec["alert_title"], spec["alert_body"])
