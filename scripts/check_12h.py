@@ -144,6 +144,15 @@ def main():
         v = it.get("views")
         c = it.get("completion_rate")
         av = it.get("avg_view_s")
+        # 2026-12-18 CFO D-01⑤①：**数据过期门禁**（item.updated_at > 2h 前 → 未核，不判正常/异常）
+        _age_h = None
+        try:
+            _ud = datetime.datetime.fromisoformat(str(it.get("updated_at") or "").replace("Z", "+00:00"))
+            if _ud.tzinfo is not None:
+                _ud = _ud.astimezone().replace(tzinfo=None)
+            _age_h = (now.replace(tzinfo=None) - _ud).total_seconds() / 3600.0
+        except Exception:
+            pass
 
         flags = []
         if mv and v is not None and v < 0.6 * mv:

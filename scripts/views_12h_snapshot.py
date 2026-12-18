@@ -118,7 +118,7 @@ def main():
             except Exception:
                 pass
     now = datetime.datetime.now()
-    rows = []
+    rows, stale = [], []
     for it in comp:
         s = it.get("slug")
         if not s or s in seen or s not in fp:
@@ -126,14 +126,39 @@ def main():
         hrs = (now - fp[s]).total_seconds() / 3600.0
         if hrs < a.min_hours or hrs > a.max_hours:
             continue
-        rows.append((s, it.get("title"), round(hrs, 1), it.get("views"), fp[s].isoformat(timespec="seconds")))
+        # 2026-12-18 CFO D-20261218-01⑤①：**数据过期门禁**——item.updated_at > 2h 前 → 记「未核（数据过期 Nh）」
+        # 不写 12h 数、不判正常/异常（本轮 15:33 旧数据被当 07:16 判点素材）
+        _age = None
+        try:
+            _u = str(it.get("updated_at") or "").replace("Z", "+00:00")
+            _ud = datetime.datetime.fromisoformat(_u)
+            if _ud.tzinfo is not None:
+                _ud = _ud.astimezone().replace(tzinfo=None)
+            _age = (now - _ud).total_seconds() / 3600.0
+        except Exception:
+            pass
+        if _age is not None and _age > 2.0:
+            stale.append((s, round(_age, 1), it.get("views")))
+            continue
+        rows.append((s, it.get("title"), round(hrs, 1), it.get("views"), fp[s].isoformat(timespec="seconds"), _age))
     rows.sort(key=lambda x: x[2])
+    if stale:
+        print("STALE_SKIP", stale)
+        try:
+            import subprocess as _sp2
+            _sp2.run([os.sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "normal",
+                      "--subject", "12h 快照数据过期（未核）",
+                      "--body", "item.updated_at > 2h 前，未写 12h 数/未判正常异常：" + ",".join(f"{x[0]}({x[1]}h)" for x in stale[:8])],
+                     timeout=120, capture_output=True)
+        except Exception:
+            pass
     for r in rows:
         print("SNAP", r)
         if not a.dry:
             with open(OUT, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"slug": r[0], "title": r[1], "hours": r[2], "views": r[3],
-                                    "first_publish": r[4], "snapshot_at": now.isoformat(timespec="seconds")},
+                                    "first_publish": r[4], "data_age_h": (round(r[5], 1) if r[5] is not None else None),
+                                    "snapshot_at": now.isoformat(timespec="seconds")},
                                    ensure_ascii=False) + "\n")
     # 2026-12-16 CFO：**NO_NEW 也要留一行**（别静默 —— 让人知道"这轮没新片"，不是脚本坏了）
     _log = os.path.join(ROOT, "state", "views-12h.log")
@@ -141,7 +166,8 @@ def main():
         with open(_log, "a", encoding="utf-8") as f:
             f.write(f"{now.isoformat(timespec='seconds')}\t"
                     f"snapped={len(rows)}\twindow={a.min_hours}-{a.max_hours}h\t"
-                    f"slugs={','.join(r[0] for r in rows) if rows else 'NO_NEW'}\n")
+                    f"slugs={','.join(r[0] for r in rows) if rows else 'NO_NEW'}"
+                    + (f"\tstale={','.join(f'{x[0]}({x[1]}h)' for x in stale)}" if stale else "") + "\n")
     except Exception:
         pass
     if not rows:

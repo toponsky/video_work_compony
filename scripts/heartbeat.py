@@ -842,6 +842,17 @@ def check_publish_due(quiet):
             due = nowu.replace(hour=h, minute=m, second=0, microsecond=0)
         except Exception:
             continue
+        # 2026-12-18 CFO D-03②：**档期前 12min 兜底**（08:18–08:30 心跳复查发布进程在不在；08:25 那次会命中）
+        if due - datetime.timedelta(minutes=12) <= nowu < due:
+            try:
+                _r = subprocess.run(["pgrep", "-f", "daily_publish.py|publish_platform|publish_sph_api|publish_all"],
+                                    capture_output=True, text=True, timeout=20)
+                if not (_r.stdout or "").strip():
+                    alert(f"publish-not-started-{hhmm}", f"{hhmm} 档临近（{int((due - nowu).total_seconds()//60)}min）未见发布进程",
+                          f"队列 slot{slots} 仍待发；请查调度/发布班（08:25 兜底）", quiet)
+            except Exception:
+                pass
+            continue
         if not (due + datetime.timedelta(minutes=10) <= nowu <= due + datetime.timedelta(hours=3)):
             continue
         for sl in slots:
@@ -890,6 +901,81 @@ def check_sph_skipped(quiet):
     if ok:
         alert("sph-skipped", "已发条缺视频号但 sph 登录 OK → 应补 sph",
               "preflight OK，但这些已发条 platforms 缺 sph：" + ",".join(miss[:6]), quiet)
+
+
+def check_schedule_delay(quiet):
+    """2026-12-18 CFO D-20261218-01⑤②：**occurrence 与 delivered 差 >10min → 记 state/audit/ + 告警**。
+    （12-17 21:40–12-18 06:10 全部积压，07:09 才一次性放行；DSH web OOM 崩溃）"""
+    import json as _j
+    p = os.path.expanduser("~/.dsh/storages/schedule.json")
+    if not os.path.exists(p):
+        return
+    try:
+        d = _j.load(open(p, encoding="utf-8"))
+        tasks = (d.get("tables") or d).get("tasks") or d.get("tasks") or {}
+    except Exception:
+        return
+    late = []
+    for k, v in tasks.items():
+        if not isinstance(v, dict) or v.get("status") != "active":
+            continue
+        rec = v.get("record") or {}
+        ld = v.get("lastDelivery") or {}
+        sa, de = ld.get("scheduledAt"), ld.get("deliveredAt")
+        if not sa or not de:
+            continue
+        try:
+            a = datetime.datetime.fromisoformat(sa.replace("Z", "+00:00"))
+            b = datetime.datetime.fromisoformat(de.replace("Z", "+00:00"))
+        except Exception:
+            continue
+        dly = (b - a).total_seconds() / 60.0
+        if dly > 10:
+            late.append((round(dly, 1), rec.get("title", "?")[:30], sa, de))
+    if not late:
+        say("schedule-delay: 0（scheduled→delivered ≤10min）", quiet)
+        return
+    try:
+        import json as _j2
+        os.makedirs(os.path.join(ROOT, "state", "audit"), exist_ok=True)
+        fp = os.path.join(ROOT, "state", "audit", f"{datetime.date.today().isoformat()}-schedule-delay.json")
+        old = []
+        if os.path.exists(fp):
+            try: old = _j2.load(open(fp, encoding="utf-8"))
+            except Exception: old = []
+        old.append({"checked_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                    "late": [{"delay_min": x[0], "title": x[1], "scheduledAt": x[2], "deliveredAt": x[3]} for x in late]})
+        _j2.dump(old, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    alert("schedule-delay", f"调度投递延迟：{len(late)} 项 >10min（最大 {max(x[0] for x in late)}min）",
+          "；".join(f"{x[1]} {x[0]}min" for x in late[:6]) + f"｜已记 state/audit/（DSH 宿主问题找 IT）", quiet)
+
+
+def check_sph_qr_old(quiet):
+    """2026-12-18 CFO D-01⑤③：**07:00 出码窗无人出码 / QR 仍是前一晚旧码 → 报警**。"""
+    import json as _j, subprocess as _sp
+    now = datetime.datetime.now()
+    if now.hour < 7:
+        return
+    qr = os.path.join(ROOT, "content", "sph-qr.png")
+    if not os.path.exists(qr):
+        return
+    mtime = datetime.datetime.fromtimestamp(os.path.getmtime(qr))
+    today700 = now.replace(hour=7, minute=0, second=0, microsecond=0)
+    if mtime >= today700:
+        say("sph-qr: 今日 07:00 后有新码", quiet)
+        return
+    # 只有 sph 仍失效时才报「出码窗未出新码」
+    try:
+        r = _sp.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                    capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            say("sph-qr: QR 旧但登录 OK", quiet); return
+    except Exception:
+        pass
+    alert("sph-qr-old", "07:00 出码窗未出新码（QR 仍是旧码）",
+          f"content/sph-qr.png mtime={mtime.strftime('%m-%d %H:%M')}（今日 07:00 前）且 preflight 失效 → 需人/看守出码", quiet)
 
 
 def check_schedules(quiet):
@@ -957,7 +1043,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_sph_skipped(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_sph_skipped(a.quiet); check_schedule_delay(a.quiet); check_sph_qr_old(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
