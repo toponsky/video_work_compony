@@ -64,6 +64,31 @@ class GuardTest(unittest.TestCase):
         self.assertIn('"dy": "dy-pub-", "xhs": "xhs-publish"', rd("daily_publish.py"))
         self.assertIn("completeTaskSpace", rd("publish_sph_api.py"))
 
+    def test_rd_protect_in_global_close(self):
+        """R&D 手读 space（youtube-/yt-/yt_）全局 --close 一律跳过；仅 --include-rd 才清。"""
+        self.assertEqual(ego_spaces.RD_PROTECT, ["youtube-", "yt-", "yt_"])
+        self.assertIn("__PROTECT__", ego_spaces.CLOSE_JS)
+        self.assertIn("keptByProtect", ego_spaces.CLOSE_JS)
+        captured = []
+
+        def fake_run(js, timeout=120):
+            captured.append(js)
+            return "CLOSED:[]\n"
+
+        with mock.patch.object(ego_spaces, "run", side_effect=fake_run), \
+             mock.patch.object(ego_spaces, "_active_prefixes", return_value=[]):
+            with mock.patch.object(sys, "argv", ["ego_spaces.py", "--close"]):
+                with self.assertRaises(SystemExit) as cm:
+                    ego_spaces.main()
+                self.assertEqual(cm.exception.code, 0)
+            with mock.patch.object(sys, "argv", ["ego_spaces.py", "--close", "--include-rd"]):
+                with self.assertRaises(SystemExit) as cm:
+                    ego_spaces.main()
+                self.assertEqual(cm.exception.code, 0)
+        self.assertIn('const PROTECT = ["youtube-", "yt-", "yt_"];', captured[0])
+        self.assertIn("keptByProtect", captured[0])
+        self.assertIn("const PROTECT = [];", captured[1])
+
 
 if __name__ == "__main__":
     unittest.main()
