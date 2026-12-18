@@ -53,3 +53,10 @@
 - 装法（**不自动装**）：`launchctl bootout gui/$(id -u)/<label>` 先卸旧 → `launchctl bootstrap gui/$(id -u) <plist>`；日志 `~/.dsh/logs/launchd-*.log`
 - 交 IT：**12-19 12:00 前**装 16 个 → 值班/CFO 删/暂停 schedule 对应 20 项中的 16 项（剩 建队/夜班/报告类由 LLM 保留）
 - commit：`a099394`
+
+## 六、落地结果（20:22 IT）
+- **26 个 launchd job / 31 DSH paused**；新 label：gpu-handover、collect-sph-1530、gallery-archive-1630、budget-deepseek；08:15 发布班预核并入 preflight-0800（sph_api_precheck + precheck + gate_align --queue 当天）；补采/归档/财务/预检/NAS 已 pause
+- **终态 active：new 3 / session 17；fires/日 new 3 / session 18**（目标 ≤8 / ≤18 / 总 ≤30 达成）
+- 12-19 上午 agent fires 只剩：06:10 12h 快照 / 08:00 ComfyUI 新闻日报 / 08:30 发布 3 条
+- **PATH 坑**：launchd 环境无 `~/.local/bin` → ego-sweep 20:15 失败；IT 已补 PATH 重装 26 个 plist（20:18 复跑 OK）。**以后写 launchd 必带 PATH**
+- All Hands 未动（rrule Tue/Fri，下次 12-22）；GPU 打点 05:00 组 DSH 已 pause + launchd gpu-handover 上线
