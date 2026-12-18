@@ -5265,3 +5265,8 @@ python3 scripts/publish_all.py --slot N
 - **归因（市场部 `research/market/2026-12-18-youtube-ep1-attribution.md` 收）**：不是「分发为 0」，是**曝光 247 + CTR 0.8%** 两条独立失败点（新频道冷启动 + 题目主语「我们」不是「我」）；改题目/封面比换类型更可能动 CTR；**唯一有量对照 = pilot02 Shorts 166**（Shorts 池给曝光 + 问句数字标题 + 30s 闭环 CTA）；不写「观众不喜欢 AI」（无证据）。
 - 待：pilot 48h（12-19 15:45 / 12-20 00:10）手读；pilot02 Shorts 48h（12-19 15:21）不崩 → 单独报「Shorts 方向」；不新增放量；AVD 未核不猜。
 - 08:00 自检：sph 仍 LOGIN_REQUIRED（rc=2，真 300333）；已发飞书（IM=ok/MAIL=ok）；QR 07:31（协调员 07:32 投；08:03 已 ~30min 可能过期，需重出）；08:15 硬线；08:30 未恢复 → [SC+CC] 降级 dy+xhs + partial×2 + 报备，扫后补 sph。
+
+## D-20261218-03 · overnight 调度延迟根因初判：DSH web OOM 崩溃/重启（非 Mac 睡眠、非单会话）；IT 修宿主 + 开发部 4 项兜底
+- 时间：2026-12-18 08:50（CFO）
+- 证据（开发部 08:44 实查）：① `schedule.json`：**21:40→06:10 全部任务（跨会话，含 target=new 的建队/双检）lastDelivery 07:09:14–07:10:47**（延迟 60–570min）；18:00 及之前准时、08:00 及之后准时 → 停机窗 ≈ 12-17 21:40 前 → 12-18 07:09。② `~/dsh-gateway/web-3080.log`：**FATAL ERROR: Ineffective mark-compacts near heap limit / JavaScript heap out of memory**（Abort trap: 6，多 pid）+ 一次 `libllhttp.9.3.dylib` 加载失败。③ 现 dsh web = pid 32781（start-dsh.sh 32778），etime ~07:34 启动，CPU 109%/mem 23.7%；`~/.dsh/restart.log` 自 12-13 无新记录 → 非人为重启、**重启未留痕**。④ pmset 16:00–08:00 每小时有记录（未睡）、heartbeat 整夜 44–60/h 正常。
+- 裁定：① **根因 = DSH web 进程夜间 OOM 崩溃/无人值守重启 → 调度器停摆，恢复后积压 occurrence 07:09 批量放行**（12h 判点/快照/建队/21:40 双检全迟；12-17 12h 未核的直接原因之一）；② **IT 修 DSH 宿主（owner=IT）**：heap 上限（`--max-old-space-size`）/内存泄漏排查（长会话/日志/转录体积）/KeepAlive 进程守护 + **崩溃/重启告警 + restart.log 留痕**（07:34 重启未记）/`libllhttp` 依赖修复（brew node 升级？）/积压 occurrence 恢复后是否补投 + 幂等 + 告警；**12:00 前给根因+修法+ETA**；③ **开发部 4 项兜底（09:30 前）**：数据过期 >2h → 未核+告警；调度 scheduled→delivered >10min 告警 + 08:25 publish-due 兜底；sph 出码窗旧码报警；ego 错峰文档；④ 08:00/08:30 已准点（实证）；⑤ 记事故/周报 v1.3。

@@ -71,6 +71,16 @@ def main():
     js_path = c["js"] if os.path.isabs(c["js"]) else os.path.join(FLOW, c["js"])
     script = open(js_path, encoding="utf-8").read()
     r = subprocess.run([EGO, "nodejs"], input=script, capture_output=True, text=True, timeout=1800)
+    # 2026-12-18 事故：只清本平台自己的 ego space；全量 --close 会把并发在飞的别的发布空间关掉
+    # （CC dy 08:33:05「Task space does not exist」= 另一会话 sph_api_precheck 全量清场所致）。
+    _pfx = {"dy": "dy-pub-", "xhs": "xhs-publish", "sph": "sph-pub-"}.get(a.platform)
+    if _pfx:
+        try:
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ego_spaces.py"),
+                            "--close", "--prefix", _pfx, "--keep", "sph-login-qr"],
+                           capture_output=True, text=True, timeout=120)
+        except Exception:
+            pass
     out = (r.stdout or "") + "\n" + (r.stderr or "")
     res = {}
     for line in out.splitlines():

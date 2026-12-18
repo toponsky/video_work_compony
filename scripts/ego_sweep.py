@@ -15,7 +15,8 @@ import argparse, datetime, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "state", "ego-sweep.log")
 BUSY = ("daily_publish.py", "publish_platform.py", "publish_sph_api.py", "collect_video_stats.sh",
-        "collect_retry.py", "sph_stats_api.py", "preflight_sph.py", "platform_keepalive.py", "relogin_sph.py")
+        "collect_retry.py", "sph_stats_api.py", "preflight_sph.py", "platform_keepalive.py", "relogin_sph.py",
+        "sph_api_precheck.py", "publish_douyin.py", "sph_qr_extract.py")
 
 
 LOCK = os.path.join(ROOT, "state", "locks", "sph-login-owner.lock")

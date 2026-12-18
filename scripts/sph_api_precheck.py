@@ -4,7 +4,9 @@
 
 用法：python3 scripts/sph_api_precheck.py [--profile "Profile 2"]
 退出码：0=OK｜2=登录类（300342/LOGIN_REQUIRED/NO_SESSION）｜1=其他/ego 抖动（SESSION_FAIL 等）
-注意：会临时开一个 ego space，结束自动 `ego_spaces --close --keep sph-login-qr`（保留扫码登录页）。
+注意：会临时开一个 ego space（`sph-apipre-*`），结束**只清自己的前缀**（2026-12-18 事故：
+旧版 `--close --keep sph-login-qr` 会全量关 agent space，把并发在飞的 `dy-pub-*` 发布空间一起关掉
+→ CC dy 08:33:05「Task space does not exist」；precheck 绝不能动别人的 space）。
 """
 import argparse, importlib.util, os, subprocess, sys
 
@@ -33,8 +35,10 @@ def main():
             rc = 1
     finally:
         try:
+            # 2026-12-18：只清本脚本开的前缀；全量 --close 曾把在飞的 dy-pub-* 发布空间关掉
             subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"),
-                            "--close", "--keep", "sph-login-qr"], capture_output=True, text=True, timeout=180)
+                            "--close", "--prefix", "sph-apipre-",
+                            "--keep", "sph-login-qr"], capture_output=True, text=True, timeout=180)
         except Exception:
             pass
     sys.exit(rc)

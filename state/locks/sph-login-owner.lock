@@ -5,3 +5,19 @@ note=12-18 sph 真失效（300333/LOGIN_REQUIRED）；值班 07:11:56 首码（s
 qr_served_at=2026-12-18T07:11:56+00:00
 qr_served_file=content/sph-qr.png
 qr_sha256=549589d3d8200ec0a9322133a699a9a34cbaefec0b0f06ba6f764b2bde129baf
+
+# 2026-12-18T08:10Z lead session-bc9c0c37（08:00 自检轮）留痕：当前活码 091kWrCB0SuqHa16 / ~/.dsh/im/sph-qr-080844.png / sha eb64b6c9…（08:08:44 出，~08:13 到期）；08:09 飞书更正投鸣总（图 om_x100b7d7aec1944acc23037ecae / 文 om_x100b7d7aec3fccb0df53ed9c36）；未改 owner/expires。
+
+# 2026-12-18T08:12Z lead session-bc9c0c37：确认协调员 08:11:43 活码 011I2Jmk2lCOkl2P（sha 33488883…，~08:16 到期）为当前唯一活码；我让位，不重载/不另出码；未改 owner/expires。
+
+# 2026-12-18T08:18Z lead session-bc9c0c37 续码：011I2J 过期 → 041qrKGe2uitml2q / ~/.dsh/im/sph-qr-081746.png / sha 81cc3ed3…（08:17:46 出，~08:22 到期）；08:18 飞书直投鸣总（图 om_x100b7d7a8dbd0c80c2730369a6 / 文 om_x100b7d7a8d4a4ca8dfae530fc0）；未改 owner/expires。
+
+# 2026-12-18T08:20Z lead session-bc9c0c37：确认协调员 08:18:17 活码 071mJgk10IMMFa16（sha da25e20f…，~08:23 到期）为当前唯一活码；本会话 081746 已作废；我让位不重载；未改 owner/expires。
+
+# 2026-12-18T08:24Z lead session-bc9c0c37 续码：071mJgk 过期 → 031WBL6z2lelGa1A / ~/.dsh/im/sph-qr-082359.png / sha 922ef5f4…（08:23:59 出，~08:29 到期）；08:24 飞书直投鸣总（图 om_x100b7d7a946a98a0c2e1fae7e1 / 文 om_x100b7d7a94732894df57daec78）；未改 owner/expires。
+
+# 2026-12-18T08:31Z lead session-bc9c0c37 续码：031WBL6 过期 → 0016npSm0V1dml2j / ~/.dsh/im/sph-qr-083035.png / sha afac4901…（08:30:35 出，~08:35 到期）；08:31 飞书直投鸣总（图 om_x100b7d7abdbb1c88de40c018c8 / 文 om_x100b7d7abd43a8a0c187e09a74）；未改 owner/expires。
+
+# 2026-12-18T08:38Z lead session-bc9c0c37 续码（协调员 08:35 交接后）：0016npS 扫码后页面 08:35:13 跳 platform 但 preflight 仍 LOGIN_REQUIRED（未落住）→ 页面退回 login；08:37:08 重载 → 当前活码 021CNWGP1Q8UGa1n / ~/.dsh/im/sph-qr-083726.png / sha 7d5b6fde…（08:37:26 出，~08:42 到期）；08:38 飞书直投鸣总（图 om_x100b7d7b43468cacc2d77c7f98 / 文 om_x100b7d7b436f54bcdc43180c5e）；未改 owner/expires。
+
+# 2026-12-18T08:38Z lead session-d9f5cae4（slot=1 告警轮，IM 对话）：确认当前活码=协调员 021CNWGP1Q8UGa1n / ~/.dsh/im/sph-qr-083800.png / sha 7d5b6fde…（~08:42 到期）；本会话 IM 投同一活码；不重载/不另出码；未改 owner/expires。

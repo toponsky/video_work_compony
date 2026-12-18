@@ -107,10 +107,16 @@ def fanout_platforms(item, q):
                 print("ALERT_FAIL", str(e)[:80], flush=True)
         # 每次发布后清理 ego space，防累积；必须保留扫码登录页
         # （2026-12-15 事故：08:30 批 fanout 三次关掉 sph-login-qr → 废码 + 原看守 57008 重开时崩溃）
+        # 2026-12-18 事故：全量 --close 会把**别的会话在飞的发布空间**一起关掉
+        # （d9f5cae4 的 sph_api_precheck 全量清场 → 本批 CC dy 08:33:05「Task space does not exist」）。
+        # 这里只清本平台自己的前缀；其它残留交 ego_sweep（它只在无发布/采集进程时动手）。
+        _pfx = {"dy": "dy-pub-", "xhs": "xhs-publish"}.get(plat, "")
         try:
-            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"),
-                            "--close", "--keep", "sph-login-qr"],
-                           capture_output=True, text=True, timeout=180)
+            _cmd = [sys.executable, os.path.join(ROOT, "scripts", "ego_spaces.py"),
+                    "--close", "--keep", "sph-login-qr"]
+            if _pfx:
+                _cmd += ["--prefix", _pfx]
+            subprocess.run(_cmd, capture_output=True, text=True, timeout=180)
         except Exception:
             pass
     return results

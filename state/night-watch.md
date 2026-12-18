@@ -6674,3 +6674,34 @@ GPU **非空转**（tela 在渲 c24 v2）、池 ≥ 目标 → **不追加新题
 
 - 12-18 queue 5/5 ready；gate 5 OK；precheck 5 可发/0 坏。
 - 12-17 12h 四条未核 → 恢复后首采重判；ep1 48h AVD 44s<60 → 停；长视频全收口；pilot02 Shorts 166 另记。
+
+#### 2026-12-18 08:10（设备时间） · **08:00 复核（我 08:07 实跑）：12-18 = 5 ready（SC 9a6d58d1b471 / CC 3b53be62 / B3 703a37cb / c25 8a635a28 / v15 78ec6d1e8ba2）；empty []；signed 5；gate 5 OK/0 FAIL；precheck 5 可发/0 坏；`slots_locked_at` 未写（协调员 08:14 写）；`-0800.log` 08:04（250B；LOGIN_REQUIRED + API_FAIL 300333）；12-19 4 OK；12-20 3 OK；12-21 3 OK；12-22 3 OK；看守 25853 在（55min）；QR 08:05（72,947B / sha 2ac348c3；08:05:20 飞书投鸣总）**；**08:15 判定：08:07 仍 300333（API_FAIL）→ 预期降级；08:11 最后一张码；我 08:15 复检 → 未扫即认降级：08:30 [SC+CC] dy+xhs + `published_partial`×2 + 报备（不硬报齐）；扫后 API 补 sph（`publish_all --slot 1/2 --platforms sph`；先查 ledger；只补 sph）+ collect + verify/audit**（值班经理）
+- 我 08:15 复检（preflight+API）→ 08:30 发 → 08:45 核（齐 vs partial）；12:30 B3 / 18:00 [c25+v15] 视恢复（12:00 前恢复→三平台；否则同降级）；12h 恢复后 T+24h 补。
+
+### 2026-12-18 08:16 · **08:15 硬线 = 未恢复**（08:12 复检 LOGIN_REQUIRED / API_FAIL 300333 真失效）；08:11:43 最后一张码（72,076B/sha 33488883…，owner 协调员 08:10–08:15 窗）已投；鸣总 08:07 报「已登录但未生效」（诊断仍 login.html）→ owner 08:08/08:11 重出码；看守 25853；**08:30 按降级 dy+xhs + published_partial ×2 + note（真 300333，非 ego）+ 报备（5 条不空档）；若 08:25 前扫成 → 切三平台**；扫后 API 补 sph + collect；08:45 我核 → 报 CFO/审查部
+
+
+#### 2026-12-18 08:20（设备时间） · **08:15 判定 = 未恢复 → 08:30 降级（我 08:17 复检：preflight LOGIN_REQUIRED；API_FAIL 300333）；12-18 真失效（非 ego 误判）；晨窗 出码 5 张（值班 07:11:56 549589d3 → 协调员 07:19:04 c849dcf2 → 07:31:18 2b9523f0 → 08:05:02 2ac348c3 → 08:11:43 33488883；08:11:50 飞书；鸣总未扫未回重发）；`-0815.log` 08:13:49 LOGIN_REQUIRED；slots_locked_at=2026-12-18T08:13:49（协调员写：08:30:[SC,CC]/12:30:[B3]/18:00:[c25,v15]）；12-18 5/5 ready，empty []**；**08:30 批 [SC+CC] → 降级 dy+xhs → `published_partial`×2 + 报备（note 写「缺视频号(sph 300333 真失效)」）；12:30 B3 / 18:00 [c25+v15] 同法（除非恢复）；扫到 → 看守 25853 检测恢复 → 正常发；扫后补 sph 唯一 owner=发布班/看守（先查 ledger；只补 sph；补后 verify+audit+中台 platforms+collect）**（值班经理）
+- 我 08:30 发 → 08:40–08:45 核（queue/ledger/channels/verify/audit/中台）→ 报 partial×2（缺 sph）或齐；08:45 后 交 早班/白天班。
+
+
+### 2026-12-18 08:36 · 12-18 早班值守（协调员 bc3e0bf7）：07:20 接 owner → 07:00/08:00/08:15 出码投飞书 → 08:15 判降级 → 08:30 后核 = 2 条 partial
+
+- **sph**：12-18 07:10 起 **LOGIN_REQUIRED / 300333 真失效**（非 ego）；值班 07:11:56 首码（549589d3）→ 我 07:20 接 owner，单点出码：07:19:04（c849dcf2）/ 07:31:18（2b9523f0）/ 08:05:02（2ac348c3）/ 08:11:43（33488883，08:11:50 飞书）/ 08:18:17（da25e20f，08:18:24 飞书）；另 9d95e6d2 08:05:59（9cd42140）已轮换作废。**鸣总未扫/未回重发**。看守 25853（07:12 起，deadline 09:00）；lock 07:18:50 owner=协调员 bc3e0bf7（expires 09:00）。
+- **preflight 留痕**：`logs/preflight-2026-12-18-0800.log`（值班 08:04 tee，LOGIN_REQUIRED）｜`-0815.log`（08:13:49 我 tee，LOGIN_REQUIRED）→ **08:15 硬线未恢复 → 降级**。
+- **写锁**：12-18 `slots_locked_at=2026-12-18T08:13:49+00:00`；slots = 08:30:[SC, CC] / 12:30:[B3] / 18:00:[c25, v15] / empty:[]；12-18 5/5 ready（gate 5 OK、precheck 5 可发/0 坏）。
+- **08:30 批（发布班，降级）**：`logs/publish-20261218-0830-slots12.log`：slot1 SC dy 08:31:20 / xhs 08:31:59；slot2 CC xhs 08:33:31 / **dy 首试 ego Task space 失败→重试 08:34:17 成功** → dy+xhs 均齐；sph 缺（300333）→ queue slot1/2 `published_partial`；ledger 4 行；中台 2 行 published_partial [douyin,xhs]。
+- **后核（08:35）**：`verify_platforms --day 2026-12-18 --no-email` = **PARTIAL 2 条（均只缺视频号）**；`audit_backend_count --day 2026-12-18 --no-email` = **BACKEND_UNAVAILABLE** → 12-18 后台条数未核（恢复/补发后重跑）。留痕 `state/audit/2026-12-18-0830-degrade-postcheck.md`。
+- **12-17 收口确认**：4/4 `published`（sph 10:57:28/10:58:36/12:57:13/18:05:55 全补；中台 4/4 三平台齐；ledger 12 行）。
+- **余档**：12:30 B3 703a37cb、18:00 c25 8a635a28 + v15 78ec6d1e8b → 未恢复同法 partial；补 sph 唯一 owner=发布班/看守（先查 ledger，只补 sph）；补后 verify+audit 重跑 + 中台 platforms + collect。
+
+#### 2026-12-18 08:45（设备时间） · **✅ 08:30 批 降级 收口（我 08:36 实跑）：SC dy 08:31:20 / xhs 08:31:59；CC xhs 08:33:31 / dy 首试 08:33:05 failed → 重试 08:34:17 成功；sph 缺（300333 真失效）→ queue slot1/2 = `published_partial`；ledger 4 行；中台 2 行 `published_partial` platforms ['douyin','xhs']；verify --day 2026-12-18 = PARTIAL 2 条（均 缺 视频号）；audit = BACKEND_UNAVAILABLE（300333）→ 12-18 后台条数 未核**；**12-18 余档：12:30 B3 703a37cb / 18:00 c25 8a635a28 + v15 78ec6d1e8b → 未恢复 同法 partial；补 sph 唯一 owner=发布班/看守（先查 ledger；只补 sph；补后 verify+audit+中台 platforms+collect）；21:30 写「缺视频号」不写「是」**；**协调员 owner/QR 单点 至 09:00（8 张 码 均 投 鸣总；鸣总 未扫）；09:00 后 告警轮 接续**；**12h 全未核（恢复后 T+24h 补）；12-17 收口 4/4 三平台齐**；**值班经理 08:45 收班：12-18 5/5（2 partial + 3 ready：B3 12:30 / c25+v15 18:00）；12-19 4+[1]（s5 lf03）；12-20 3+[1,4]（电热毯/c26/lf04）；12-21 3+[1,2]（s3 c24-2镜/s4 c23-2镜/s5 纯日子；s1 新闻 留位 12-20 定题）；12-22 3+[1,2]（s3 c26-2镜/s4 适老化/s5 v16；s1 新闻 留位 12-21 定题）；12-17 4/4+slot5 deferred**（值班经理）
+- 交早班/白天班：12:30 B3 / 18:00 [c25+v15] 发布+核（未恢复 → partial；扫后 补 sph + verify/audit/中台/collect）；12-19 08:30 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；12-20 [2 电热毯]/[3 c26]/[5 lf04]；12-21 新闻卡窗 12-20 17:00–19:30（12-20 16:30 有题/无题）+ 16:00 舞 v16 已 提前 完成；12-22 s4 适老化+s5 v16 已 ready；12h 恢复后 T+24h 补；ep1 48h 判死线 12-18 06:00 已到点（待判）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。
+
+### 2026-12-18 08:45 · **12-18 08:30 批 = 2 条 published_partial（仅缺视频号；sph 真 300333）**：SC 20261217-news-seniorcycle（dy 08:31:20 / xhs 08:31:59）；CC 20261217-insight-cc-hotpot（xhs 08:33:31 / **dy 首试 ego「Task space does not exist」→ 重试 08:34:17 成功**）；verify 2 已发/2 未齐（均缺 sph）；ledger 4 行；Pi [douyin,xhs]/[xhs,douyin]；**audit = BACKEND_UNAVAILABLE（NO_SESSION 登录页 300333）**；queue slot1/2 published_partial + slot3/4/5 ready；note 改「真 300333/AUTH_FAIL 非 300342」
+
+- sph 08:35 仍 LOGIN_REQUIRED（08:18 码过期；owner 协调员单点；已请 08:45–09:00 + 12:00–12:15 再出码窗；看守 25853 deadline 09:00）；**12:30 B3 / 18:00 c25+v15 预计同降级**；扫后 API 补 sph（slot1/2 + 12:30/18:00）→ verify/audit → collect → 12-17 四片 12h 首采重判。
+- 12-17 12h 四片 = 未核（不写 0/正常）；ep1 48h 停 / 长视频全收口 / pilot02 Shorts 166 另记；10:15 All Hands（`state/qc-all-hands-2026-12-18.md`）；09:00 DSH 调度结论等 IT；12-17 事故账（sph 300333 第二轮 + 降级文案硬写 300342 + 调度延迟 + CC dy ego Task space）→ 周报 v1.3。
+
+#### 2026-12-18 08:45（设备时间） · **码窗/看守 续：协调员 08:37:19 出码（69,990B / sha 7d5b6fded9e512f7；08:37:29 飞书投鸣总；文案：鸣总 08:07 报已登录未生效 → 用 08:37 新码重试）；08:37:01 preflight 仍 LOGIN_REQUIRED；09:00 后 25853 到点自退 → 协调员 续起 新看守（deadline 12:15 / publish-start 08:30）；lock 续至 expires 12:15（owner=协调员；QR 单点=协调员）；08:45–12:15 勿重载/勿出码；12:00–12:15 窗 协调员 出码；12:15 未恢复 → 12:30 [B3 703a37cb] 降级 dy+xhs+partial+报备；18:00 [c25+v15] 同法；扫后清单：告 我/发布班 → preflight OK → 发布班 API 补 sph（slot1/2 + 12:30/18:00；先查 ledger；只补 sph）→ verify+audit 重跑 → 立即 collect 视频号（12-17 四片 12h 首采重判：c23/c24 ≥100 过线 / <100 转 审查部；RPPI/wrapfilm 新数）**（值班经理）
+- 我 值班 08:45 收班（12-18 早班）；12-18 5/5（2 partial + 3 ready）；12-19 4+[1]；12-20 3+[1,4]；12-21 3+[1,2]；12-22 3+[1,2]；12-17 4/4+slot5 deferred；ep1 48h 判死线 12-18 06:00 已到点（待判）；news-gas BACKEND_ONLY 待 PATCH；补核 12-14 关闭。

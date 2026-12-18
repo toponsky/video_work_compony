@@ -7,9 +7,10 @@
 
 | 日期 | 队列槽 | slug | 标题 | 已发平台 | 缺 | 原因码 | 记录时间 |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — |
+| 2026-12-18 | slot1 | `20261217-news-seniorcycle` | 爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审 | douyin（08:31:20）、xhs（08:31:59） | sph | 300333（登录失效，扫码恢复） | 2026-12-18 08:40（lead session-d9f5cae4） |
+| 2026-12-18 | slot2 | `20261217-insight-cc-hotpot` | 热菜别等凉 | xhs（08:33:31）、douyin（08:34:17，首试 ego 失败重试成功） | sph | 300333（登录失效，扫码恢复） | 2026-12-18 08:41（lead session-ac32c7ab） |
 
-**合计待补：0 条**（2026-12-17 两条已于 10:57/10:58 视频号补发成功；c23-3shot 12:54 降级后已于 12:57:13 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；c24-quilt-3shot 18:02 降级后已于 18:05:55 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；均移入「已补」区；2026-12-13 两条此前已补）
+**合计待补：2 条**（2026-12-18：slot1 `20261217-news-seniorcycle` + slot2 `20261217-insight-cc-hotpot`，均 08:30 批降级 dy+xhs、只缺 sph、真 300333；2026-12-17 两条已于 10:57/10:58 视频号补发成功；c23-3shot 12:54 降级后已于 12:57:13 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；c24-quilt-3shot 18:02 降级后已于 18:05:55 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；均移入「已补」区；2026-12-13 两条此前已补）
 
 > 2026-12-17 09:43 状态：视频号登录 300342 仍未恢复；**看守 pid 21499**（09:13:43 起；deadline 12:15 / publish-start 09:00）在跑；当前活码 `~/.dsh/im/sph-qr-094231.png` = `content/sph-qr.png`（QR_SRC `0911dSb00ORvml2m`，sha256 `7863a4be…`，72,320B，09:42:05 出，约 09:47 到期；已飞书直投+IM 投递；**以 094231 为准，092157 及更早作废**）。扫后看守自动补 slot1+slot2 sph 并 finalize 中台；后台监控 **pid 21712** 负责补采 05:00/05:10 缺口、verify、把队列置 published 并回填本表；**12:15 前未恢复 → 12:30 c23 / 18:00 c24 按同法降级 partial**（slot5 deferred）。已修 ego_sweep lock 解析（10:15 清扫保留登录页）与看守到点文案。
 
@@ -54,3 +55,5 @@
 > 2026-12-17 13:10 状态（**c23 已闭环，待补 0 条**）：12:30 档 slot3 `20261216-c23-sausage-3shot` 12:53 首发因 ego 瞬时失败（API SESSION_FAIL + 回退 preflight「无法判断登录态」）被误判 `NO_LOGIN` → 降级 dy+xhs（12:53:51 / 12:54:29）、队列 `published_partial`、中台先记 partial；**实际视频号登录态一直有效（preflight 12:42/12:54/12:55 均 OK，非 300342）**。12:57:13 `publish_all.py --slot 3 --platforms sph` API 直发成功（clipKey `15078625166687145130`）→ 队列 slot3 `published` @12:57:13、ledger `channels success`、中台 id99 `published` `[sph,douyin,xhs]`；verify ALL_OK（3 条/未齐 0）、audit 后台 3 = 中台 3 / 配对 3 / 重复 0。根因/修复/事故账见 `state/incidents/2026-12-17-c23-ego-false-degrade.md`、`D-20261217-27`；18:00 c24 照常（API 优先，遇 ego 抖动先复检/重试再决定，不自行降级）。
 
 > 2026-12-17 18:17 状态（**c24 已闭环，待补 0 条**）：18:00 档 slot4 `20261216-c24-quilt-3shot` 首发 preflight 全失败（NO_LOGIN/AUTH_FAIL）→ 18:01:42/18:02:21 降级 dy+xhs、队列 `published_partial`、18:02:22 发《缺视频号》邮件；**实际 sph 登录正常（API_OK；preflight 18:02/18:03/18:04/18:07 均 OK，17:40 keepalive OK），系 ego 瞬时失败被误判，非 300342 → 无需扫码**。18:04:41 `publish_all --slot 4 --day 2026-12-17 --platforms sph`（另一会话执行；本会话未重发）→ **18:05:55 API 直发成功**（clipKey `15078780541639396545`；ledger `channels` success）；queue slot4 `published` @18:05:54；中台 id100 `published` `[sph,douyin,xhs]`。独立复核（本会话 18:12–18:17）：verify 4 条/未齐 0 = ALL_OK；audit 后台 4 = 中台 4 / 配对 4 / 重复 0；中台 note PATCH 补齐三平台时间线+12h 时点（12-18 06:05）；18:09:03 更正告警已投（勿扫码）。事故账：`state/audit/2026-12-17-c23-c24-ego-false-login.md`、`state/incidents/2026-12-17-c24-ego-false-degrade.md`；CFO 令 `D-20261217-39`（开发部修 ego 误判：API 复检后再判降级）；本会话审计 `state/audit/2026-12-17-1817-c24-quilt-backfill-verify.md`。
+
+> 2026-12-18 08:38 状态：视频号 300333/LOGIN_REQUIRED 仍失效（07:11:56 起；真失效非 ego）。08:30 批 slot1 `20261217-news-seniorcycle`（dy 08:31:20 / xhs 08:31:59）、slot2 `20261217-insight-cc-hotpot`（xhs 08:33:31 / dy 首试 ego 失败→08:34:17 重试成功）均 **published_partial，只缺 sph**（待补 2 条）。鸣总 08:35 扫码后页面曾跳 platform/statistic/post 但 preflight 仍 LOGIN_REQUIRED（登录态未落住、页面退回 login）。当前活码 `021CNWGP1Q8UGa1n`（`~/.dsh/im/sph-qr-083726.png` / sha `7d5b6fde…`，08:37:26 出，~08:42 到期；已飞书+IM 投）。看守 25853（deadline 09:00）；扫后自动补 slot1+slot2 sph（先查 ledger），漏则手动 `publish_all --slot N --platforms sph --day 2026-12-18`。12:30 B3 / 18:00 c25+v15 未恢复同法 partial。

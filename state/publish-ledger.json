@@ -719,6 +719,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-17T18:05:55"
+  },
+  "20261217-news-seniorcycle|2026-12-18|douyin": {
+   "slug": "20261217-news-seniorcycle",
+   "day": "2026-12-18",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T08:31:20"
+  },
+  "20261217-news-seniorcycle|2026-12-18|xhs": {
+   "slug": "20261217-news-seniorcycle",
+   "day": "2026-12-18",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T08:31:59"
+  },
+  "20261217-insight-cc-hotpot|2026-12-18|douyin": {
+   "slug": "20261217-insight-cc-hotpot",
+   "day": "2026-12-18",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T08:34:17"
+  },
+  "20261217-insight-cc-hotpot|2026-12-18|xhs": {
+   "slug": "20261217-insight-cc-hotpot",
+   "day": "2026-12-18",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T08:33:31"
   }
  }
 }

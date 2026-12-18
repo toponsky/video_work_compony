@@ -59,3 +59,7 @@
   - pilot01 主 `itfn2YAx_so`（2:53 Shorts）：views 3，AVD n/a；导流 `dOicWsnjxJk`：views 1，AVD n/a
   - pilot02 Shorts `LMjHyrhUyTQ`：views **166**，AVD n/a；pilot03 Shorts `b4p-Q0ACoxE`：views 1
 - 说明：**早读不作 48h 判**；48h 点（12-19 14:03/14:11/15:21/23:58；12-20 00:05 导流）按 schedule `12-19 15:45` / `12-20 00:10` 复读 AVD+views 并判（主片 12h 已不达 → 48h 仅补 AVD/归因；AVD 未核不猜）。
+
+### ego space 被清根因（2026-12-18 08:40，开发部定位；R&D 备注）
+- `sph_api_precheck.py` finally 调 `ego_spaces.py --close --keep sph-login-qr` → 会清掉**所有 agent space**（含 R&D 手读 space 与在飞发布 space）；`daily_publish.fanout_platforms` 同样全量 `--close`。→ 今晨 07:11–07:26 我建 `youtube-12h`/`yt-*` 后即失、`yt_metrics.py` rows=0 与此一致。
+- 开发部补丁中（按前缀清理 + 保护在飞前缀）；**R&D 已请求把 `youtube-`/`yt-` 前缀也纳入保护**。48h 读点（12-19 15:45 / 12-20 00:10）若 space 被杀 → 重试或直接 Insights 手读；数据以手读快照为准。

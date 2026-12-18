@@ -39,6 +39,8 @@ const r = await p.evaluate(() => ({
   finderId: localStorage.getItem("finder_username") || ""
 }));
 console.log("SESSION:" + JSON.stringify(r));
+// 2026-12-18：cookie 已读完即关自己的 space（API 直发不再留 tab；也不再依赖调用方全量 --close 清理）
+try { await completeTaskSpace(task.id ?? task.taskId ?? "__SPACE__", { keep: false }); } catch (e) {}
 '''
 
 

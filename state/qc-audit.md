@@ -521,3 +521,15 @@
 ### 12-18 08:05 ep1 48h → 长视频全收口（CFO D-20261218-02）
 - ep1 48h（R&D 手读 T+49.4h）：views 3｜AVD 0:44（8%）｜Impressions 247｜CTR 0.8%｜Suggested 66%/Channel pages 33%｜retention Not enough data → D-16-01 AVD<60 → 停；**长视频全收口**（ep1 + pilot 主片；停/不追投/不删）；n=3/AVD 弱/曝光 247/CTR 0.8% 照实标（不写成内容定论）；周报 v1.3 加 ep1 48h 段 + 12-17 四片 12h 重判（待恢复首采）。
 - 08:00 自检 LOGIN_REQUIRED（真 300333）；08:15 硬线；未扫 → 08:30 [SC+CC] 降级 dy+xhs partial×2 + 报备；08:45 我核。
+
+### 12-18 08:35–08:45 12-18 08:30 批 partial×2（真 300333）+ audit 不可用
+- SC `20261217-news-seniorcycle` published_partial @08:31:59（dy 08:31:20/xhs 08:31:59；sph 缺=真 300333 AUTH_FAIL；非 ego）；CC `20261217-insight-cc-hotpot` published_partial @08:33:32（xhs 08:33:31；dy 首试 ego「Task space does not exist」→ 重试 08:34:17 成功；sph 缺 300333）；ledger 4 行；Pi [douyin,xhs]/[xhs,douyin]；queue partial+note 改 300333 ✓。
+- verify 2 已发/2 未齐（缺 sph）；audit = BACKEND_UNAVAILABLE（NO_SESSION 登录页 300333）；12-17 12h 重试仍「未核」（数据过期 17h）。
+- 扫后流程：补 sph → verify/audit → collect → 12-17 四片 12h 重判（c23/c24 ≥100 过线/<100 复看；RPPI/wrapfilm 新数）→ v1.3；当前 12h=未核。
+- 入账：sph 300333 二轮；降级文案硬写 300342；overnight 调度延迟；CC dy ego 重试成功；ep1 48h 长视频全收口；采集链 3 建议；07:09 channels/xhs 登录失效。
+- 12:30 B3 / 18:00 c25+v15 同口径；12h 20:30/00:35/06:10（12-19）；10:15 All Hands（3 问 §0 + ep1）。
+
+### 12-18 08:50 12h 未核根因 = DSH OOM + sph 300333（CFO D-20261218-03）
+- 根因：DSH web OOM/无人值守重启（web-3080.log FATAL heap OOM；pid 32781 ~07:34 重启；restart.log 无痕；非睡眠/非单会话）→ 21:40–06:10 occurrence 07:09 批量补投 → 12h 判点全部迟到 → 07:16 未核；叠加 sph 300333。
+- 修复 owner：IT（heap/泄漏/KeepAlive+重启告警/restart.log/libllhttp/补投幂等；12:00 前）+ 开发部 4 项兜底（09:30 前）；我已入周报 v1.3 §8.6 + 流程/基础设施账。
+- 08:45 sph 仍 300333；12:00 前恢复→12:30 B3 三平台否则降级；扫后补 sph+collect→12-17 四条重判→补 v1.3；08:00 自检/08:30 发布准点。
