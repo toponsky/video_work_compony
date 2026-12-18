@@ -43,3 +43,11 @@
 
 ## 第二批（12-19 12:00 前装，已生成未装）
 backend-2155、linseek-2355、linseek-2358、linseek-0002、linseek-0005、collect-0500、collect-0510、collect-2150、fans-0520、pulse-0805、gallery-0805、queue-precheck-1750（12 项纯脚本，对应暂停 12 个 DSH task：后台条数 05:25/21:55、LinSeek 4、采集 4、热榜、成片页、队列预检）；另 CFO 准的 **备份 23:00、10:05 看门狗**（已生成）+ **视频号补采 2 项**（session；脚本化待评估/需 08:45 核对保留）+ **成片页归档 00:30**（脚本待确认）；GPU 打点 5 次等开发部并入建队/夜班脚本后 pause。
+
+## 20:05 追加：凌晨/清晨纯脚本 + LinSeek + 21:50 补采已迁（CFO 20:02 急令）
+- 又装 14 个 launchd job（共 **20 个 `ai.videostats.job.*`**）：
+  `collect-0500`(bash collect_video_stats.sh, 05:00)、`collect-0510`(collect_retry --days 7)、`fans-0520`、`backend-0525`、`backend-2155`、`preflight-0800`(preflight_sph + rc!=0 → alert.py urgent「视频号登录失效（08:00 自检）/300333/300342」)、`pulse-0805`、`gallery-0805`、`watchdog-1005`(api_credit_watch/budget_guard/gate_audit/linseek_watch/linseek_cost_sync)、`linseek-2355`(watch+cost_sync)、`linseek-2358 --snap-only`、`linseek-0002 --snap-only`、`linseek-0005`(recon --days 2 + cost_sync --day 昨天)、`collect-2150`(collect_retry --days 7, 21:50)。
+- 又 pause 14 个 DSH schedule：05:00 采集(2519684c)、05:10 明细(ec5dd8ed)、05:20 粉丝(84f911c9)、05:25 条数(87ecf817)、21:55 条数(830b9103)、08:00 自检(4237b1fb)、08:05 热榜(e4bcd76b)、08:05 成片页(87979d6a)、10:05 看门狗(b3578b8b)、LinSeek 23:55(5484abf1)/23:58(170e498f)/00:02(0a6709e2)/00:05(40a38b0b)、21:50 补采(3762b3db)。合计已 pause **22 个**（含第一批 8 个）。
+- 计数：active **new 6 / session 25**；fires/日 **new 8 / session 26**（原始 new 43/session 36）。
+- 12-19 上午仍会起的 agent fires（active）：05:00/05:10/05:30 GPU 打点（new，待开发部并入建队/夜班脚本后 pause）、06:10 12h 快照（session）、08:00 ComfyUI 每日新闻日报（session）、08:15 发布班预核（session）、08:30 发布（session）、10:15 All Hands（session，**D-12 说 12-19 应停但仍 active，待 CFO/值班确认暂停**）。
+- 待办（12-19 12:00 前）：`queue-precheck-1750`、`backup-2300`、`gallery-archive-0030`（脚本名待确认）；`视频号补采 2 项`（session，待 08:45 核对保留）；GPU 打点 2 任务待开发部确认后 pause；其余按 D-12。
