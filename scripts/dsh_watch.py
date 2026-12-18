@@ -28,6 +28,8 @@ STATE = os.path.join(ROOT, "state", "audit", "dsh-watch-state.json")
 WEBLOG = os.path.expanduser("~/dsh-gateway/web-3080.log")
 RESTARTLOG = os.path.expanduser("~/.dsh/restart.log")
 SCHED = os.path.expanduser("~/.dsh/storages/schedule.json")
+RESTART_STORM_WINDOW_MIN = 10
+RESTART_STORM_THRESHOLD = 4
 
 
 def now_iso():
@@ -69,6 +71,35 @@ def etime_sec(s):
     if len(parts) == 3:
         return day * 86400 + parts[0] * 3600 + parts[1] * 60 + parts[2]
     return day * 86400 + (parts[0] if parts else 0)
+
+
+def restart_storm(window_min=None, path=None):
+    """返回最近 window 分钟内 start-dsh.sh 的启动时间列表（UTC naive）。
+
+    2026-12-18 10:50–13:03 事故：一次性重启脚本用 `launchctl submit` 提交，launchd 对该类作业
+    KeepAlive，脚本退出后每 10s 重跑一次，每次 `kickstart -k` 杀掉刚起的 DSH → 771 次启动/2h13m。
+    旧看守只会在采样时报「重启了」，没有「重启风暴」判据。本函数供 main 判 ≥4 次/10 分钟。
+    """
+    window_min = RESTART_STORM_WINDOW_MIN if window_min is None else window_min
+    path = path or RESTARTLOG
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    cutoff = now - datetime.timedelta(minutes=window_min)
+    hits = []
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            for ln in f:
+                m = re.match(r"^=== (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})Z start-dsh\.sh \(launchd\) start ===", ln)
+                if not m:
+                    continue
+                try:
+                    t = datetime.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S")
+                except Exception:
+                    continue
+                if t >= cutoff:
+                    hits.append(t)
+    except Exception:
+        pass
+    return hits
 
 
 def notify(level, title, body):
@@ -127,6 +158,26 @@ def main():
                            f"建议低峰期重启：launchctl kickstart -k gui/$(id -u)/ai.dsh.web"))
         elif proc["rss_mb"] > 2600:
             alerts.append(("normal", "DSH web 内存偏高", f"RSS {proc['rss_mb']}MB（阈值 2600/3200）"))
+
+    # 重启风暴检测（2026-12-18 10:50–13:03：launchctl submit KeepAlive 每 10s kickstart 一次，共 771 次启动）
+    try:
+        starts = restart_storm()
+        if len(starts) >= RESTART_STORM_THRESHOLD:
+            jobs = sh(["launchctl", "list"]).splitlines()
+            job_labels = []
+            for ln in jobs:
+                parts = ln.split()
+                if parts and re.search(r"dsh\.(restart|postrestart)", parts[-1]):
+                    job_labels.append(parts[-1])
+            # 标题保持固定（次数放正文）：alert.py 按 "level|title" 去重，标题里带次数会每轮变 → 去重失效。
+            alerts.append(("urgent", f"DSH 重启循环（最近 {RESTART_STORM_WINDOW_MIN} 分钟）",
+                           f"最近 {RESTART_STORM_WINDOW_MIN} 分钟 start-dsh.sh 启动 {len(starts)} 次（{starts[0]:%H:%M:%S}–{starts[-1]:%H:%M:%S}Z）；"
+                           f"疑似一次性重启任务被 launchd 反复拉起（launchctl submit 会 KeepAlive；12-18 10:50–13:03 因此 771 次）。"
+                           f"残留作业：{','.join(job_labels) or '无'}。处置：launchctl remove <label>，确认只剩一个 DSH 进程；"
+                           f"重启只用 `launchctl kickstart -k gui/$(id -u)/ai.dsh.web`，不要 submit 一次性脚本。日志 {RESTARTLOG}"))
+            notes.append(f"restart_storm={len(starts)}")
+    except Exception as e:
+        notes.append(f"storm_err={str(e)[:40]}")
 
     # 日志新 OOM/libllhttp 行
     try:

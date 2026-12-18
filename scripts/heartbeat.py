@@ -34,7 +34,8 @@ def say(msg, quiet):
         print(line)
 
 def alert(key, title, body, quiet, ttl=None):
-    """同 key 在 ttl 秒内只发一次（默认 DEDUP_TTL=3600）"""
+    """同 key 在 ttl 秒内只发一次（默认 DEDUP_TTL=3600）。
+    返回 True = 已发/已被去重（视作已告警），False = 发送异常未发出（调用方可下轮重试）。"""
     ttl = DEDUP_TTL if ttl is None else ttl
     try:
         d = json.load(open(DEDUP, encoding="utf-8"))
@@ -43,7 +44,7 @@ def alert(key, title, body, quiet, ttl=None):
     ts = d.get(key)
     if ts and (now().timestamp() - ts) < ttl:
         say(f"DEDUP {key}（{ttl//60} 分钟内已告警，跳过）", quiet)
-        return
+        return True
     d[key] = now().timestamp()
     json.dump(d, open(DEDUP, "w", encoding="utf-8"))
     # 2026-12-15 值班：alert.py 超时 120s 会顶死心跳（16:36 HEARTBEAT_ERR → 告警未建会话）
@@ -53,6 +54,7 @@ def alert(key, title, body, quiet, ttl=None):
                         "--level", "urgent", "--title", title, "--body", body],
                        capture_output=True, text=True, timeout=45)
         say(f"ALERT {key}: {title}", quiet)
+        return True
     except Exception as e:
         try:
             d.pop(key, None)
@@ -71,6 +73,7 @@ def alert(key, title, body, quiet, ttl=None):
         except Exception:
             pass
         say(f"ALERT_SEND_FAIL {key}: {title}（{type(e).__name__}: {str(e)[:80]}）→ 入 pending", quiet)
+        return False
 
 # ── 2026-12-15 09:10 误报修复（D-20261215-10）────────────────────────────
 # 旧版 check_gpu 与 check_gpu_window 用了两套 pgrep：后者只认 tela_shot|tela_run|strict_qc，
@@ -903,15 +906,71 @@ def check_sph_skipped(quiet):
               "preflight OK，但这些已发条 platforms 缺 sph：" + ",".join(miss[:6]), quiet)
 
 
+SCHEDULE_DELAY_SEEN = os.path.join(STATE, "schedule-delay-seen.json")
+SCHEDULE_DELAY_SEEN_TTL_DAYS = 7
+
+
+def _schedule_delay_key(item):
+    return f"{item['title']}|{item['scheduledAt']}|{item['deliveredAt']}"
+
+
+def _load_schedule_delay_seen():
+    """已告警过的「任务标题 + occurrence + 实际交付时刻」集合。
+
+    2026-12-18 修：旧实现只看每个任务 lastDelivery 是否 >10min，同一批历史积压每小时重复告警
+    （12-18 当天 22 项旧积压 + 6 项 10:50–13:03 重启风暴积压 → 08:46–14:34 至少 12 次）。
+    现按 (title, scheduledAt, deliveredAt) 逐条去重：同一批只告警一次，新批次立刻告警。
+    若 seen 文件不存在：先用当天已有 audit 里的条目做种（那些批次已经告过），避免上线后再补发一次旧积压。
+    """
+    try:
+        d = json.load(open(SCHEDULE_DELAY_SEEN, encoding="utf-8"))
+        if isinstance(d, dict) and isinstance(d.get("seen"), dict):
+            return d
+    except Exception:
+        pass
+    seen = {}
+    try:
+        fp = os.path.join(STATE, "audit", f"{datetime.date.today().isoformat()}-schedule-delay.json")
+        for snap in json.load(open(fp, encoding="utf-8")):
+            for it in (snap.get("late") or []):
+                seen[_schedule_delay_key(it)] = snap.get("checked_at") or ""
+    except Exception:
+        pass
+    return {"seen": seen, "updated_at": None}
+
+
+def _save_schedule_delay_seen(seen):
+    try:
+        os.makedirs(STATE, exist_ok=True)
+        json.dump(seen, open(SCHEDULE_DELAY_SEEN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
+def _prune_schedule_delay_seen(seen, now_dt):
+    cutoff = now_dt - datetime.timedelta(days=SCHEDULE_DELAY_SEEN_TTL_DAYS)
+    keep = {}
+    for k, v in (seen.get("seen") or {}).items():
+        try:
+            de = k.rsplit("|", 1)[1]
+            dd = datetime.datetime.fromisoformat(de.replace("Z", "+00:00"))
+            if dd >= cutoff:
+                keep[k] = v
+        except Exception:
+            keep[k] = v
+    seen["seen"] = keep
+
+
 def check_schedule_delay(quiet):
     """2026-12-18 CFO D-20261218-01⑤②：**occurrence 与 delivered 差 >10min → 记 state/audit/ + 告警**。
-    （12-17 21:40–12-18 06:10 全部积压，07:09 才一次性放行；DSH web OOM 崩溃）"""
-    import json as _j
+    （12-17 21:40–12-18 06:10 全部积压，07:09 才一次性放行；DSH web OOM 崩溃）
+    每批只告警一次（按 title+scheduledAt+deliveredAt 去重）；新批次立刻发，历史积压不重复。
+    """
     p = os.path.expanduser("~/.dsh/storages/schedule.json")
     if not os.path.exists(p):
         return
     try:
-        d = _j.load(open(p, encoding="utf-8"))
+        d = json.load(open(p, encoding="utf-8"))
         tasks = (d.get("tables") or d).get("tasks") or d.get("tasks") or {}
     except Exception:
         return
@@ -931,25 +990,59 @@ def check_schedule_delay(quiet):
             continue
         dly = (b - a).total_seconds() / 60.0
         if dly > 10:
-            late.append((round(dly, 1), rec.get("title", "?")[:30], sa, de))
+            late.append({"delay_min": round(dly, 1), "title": rec.get("title", "?")[:30],
+                         "scheduledAt": sa, "deliveredAt": de})
     if not late:
         say("schedule-delay: 0（scheduled→delivered ≤10min）", quiet)
         return
+    now_dt = datetime.datetime.now(datetime.timezone.utc)
+    seen = _load_schedule_delay_seen()
+    _prune_schedule_delay_seen(seen, now_dt)
+    _save_schedule_delay_seen(seen)
+    new = [x for x in late if _schedule_delay_key(x) not in seen["seen"]]
+    backlog = len(late) - len(new)
+    if not new:
+        say(f"schedule-delay: 0 新增；历史积压 {len(late)} 项已告警过"
+            f"（最大 {max(x['delay_min'] for x in late)}min，不重发）", quiet)
+        return
+    max_new = max(x["delay_min"] for x in new)
+    max_all = max(x["delay_min"] for x in late)
     try:
-        import json as _j2
-        os.makedirs(os.path.join(ROOT, "state", "audit"), exist_ok=True)
-        fp = os.path.join(ROOT, "state", "audit", f"{datetime.date.today().isoformat()}-schedule-delay.json")
+        os.makedirs(os.path.join(STATE, "audit"), exist_ok=True)
+        fp = os.path.join(STATE, "audit", f"{datetime.date.today().isoformat()}-schedule-delay.json")
         old = []
         if os.path.exists(fp):
-            try: old = _j2.load(open(fp, encoding="utf-8"))
+            try: old = json.load(open(fp, encoding="utf-8"))
             except Exception: old = []
-        old.append({"checked_at": datetime.datetime.now().isoformat(timespec="seconds"),
-                    "late": [{"delay_min": x[0], "title": x[1], "scheduledAt": x[2], "deliveredAt": x[3]} for x in late]})
-        _j2.dump(old, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        old.append({
+            "checked_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            "late": late,
+            "new_late": new,
+            "backlog_already_alerted": backlog,
+            "max_delay_new": max_new,
+            "max_delay_all": max_all,
+        })
+        json.dump(old, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception:
         pass
-    alert("schedule-delay", f"调度投递延迟：{len(late)} 项 >10min（最大 {max(x[0] for x in late)}min）",
-          "；".join(f"{x[1]} {x[0]}min" for x in late[:6]) + f"｜已记 state/audit/（DSH 宿主问题找 IT）", quiet)
+    title = f"调度投递延迟：新增 {len(new)} 项 >10min（最大 {max_new}min）"
+    if backlog:
+        title += f"；历史积压 {backlog} 项已告警"
+    body = "；".join(f"{x['title']} {x['delay_min']}min" for x in new[:6])
+    if len(new) > 6:
+        body += f"；另 {len(new) - 6} 项见 state/audit/"
+    body += "｜已记 state/audit/（DSH 宿主问题找 IT）"
+    import hashlib as _hl
+    batch = _hl.sha1(",".join(sorted(_schedule_delay_key(x) for x in new)).encode()).hexdigest()[:12]
+    ok = alert(f"schedule-delay:{batch}", title, body, quiet, ttl=6 * 3600)
+    if ok:
+        stamp = datetime.datetime.now().isoformat(timespec="seconds")
+        for x in new:
+            seen["seen"][_schedule_delay_key(x)] = stamp
+        seen["updated_at"] = stamp
+        _save_schedule_delay_seen(seen)
+    else:
+        say(f"schedule-delay: 新增 {len(new)} 项告警未成功发出，未标记已告，下一轮重试", quiet)
 
 
 def check_sph_qr_old(quiet):
