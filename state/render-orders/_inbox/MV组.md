@@ -158,3 +158,13 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 - 历史违规认账：12-09 我跑过 `grep -rl "明天会更好吗" content/ demands/ state/`（无 `--include`，60s 未回被转后台）——正是本条要禁的形态
 - 以后：只查限定目录 + `--include='*.md'/'*.json'` 或 `-I`；`find` 带 `-maxdepth` 且排除 `content/output`；自写脚本里的 glob 也遵守
 - 不杀 dsh node / ego / ffmpeg（356% 瞬态）
+
+## 2026-12-18 07:26 · 例会回执（MV 停线待命）
+
+1 昨天（12-17）：无出片（MV 停线）；交付 **RPPI 口播逐句可懂度表**（small 粗筛 7×1.0 + 1×0.818，数字全对；CFO 记 D-20261217-33 不返工）→ `content/output/20261217-news-rppi/vo-handoff/vo-intelligibility.md`；补测 medium 两种跑法均超时（逐句 180s×8 / 整段 600s），记「medium 未核」→ 同文件。
+2 今天：停线待命，无排期；口播样本到位可 2h 出可懂度表。
+3 Blocker：无。
+4 需要别人：无。
+5 能给别人：`scripts/vo_intelligibility.py`（逐句口播可懂度）、`scripts/mv_lyric_qc_chunked.py`（≤8s 块分片 ASR）；实测数据——本机 medium 对 >8s 块会卡死，small 只作粗筛。
+6 24h 指令：① 禁根目录 `grep -rl`（D-20261217-42）→ 已自查、写规则、认 12-09 那次旧违规；② small 粗筛 / medium 未核不得冒充（D-20261214-19）→ 表头已标注；③ CFO 交接新会话 `bf38f703` → 已切。
+7 心得：**ASR 的瓶颈是模型加载，不是音频长度**——逐句单跑 8 份全超时，改成小块拼跑 25 分钟出全片。
