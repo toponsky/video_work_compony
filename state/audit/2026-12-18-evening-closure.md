@@ -74,3 +74,9 @@
 - **22:10 核验 prompt**：改为核「20:57:26（或更晚）start + pid 70539 + 4096 + 22:30 建队/00:35/06:10/12-19 06:10·08:30·12:30·复盘 armed + 27 launchd + preflight」；**22:40 L1**：RSS≤2.4 → 记「未触线（可接受）」，RSS>2.4 → 应抛 RSS_GUARD；**均不调低 RSS 的 list_sessions**。
 - **外部重开（非我）**：12-19 `08:15 发布班 preflight+API 预核+队列闸`（1a369b35，COUNT=1）被恢复 active（我 preflight-0800 已并入同样检查，留在 launchd；重复只读无副作用）；财务 DeepSeek 12:00/20:00、财务 21:00 核对（3 条 session）恢复 active（我 `budget-deepseek` launchd 仍跑脚本部分，重复幂等）。
 - **12-19 上午 fires 实测（21:37 active）**：00:35 12h 快照、01:45 12h 快照一次性（SC/CC）、06:10 12h、08:00 ComfyUI 新闻日报、08:15 发布班预核、08:30 发布 = **6 条 session**；active 总计 **new 3 / sess 21；fires/日 new 3 / sess 22**（若要把 08:15 与财务 3 条算回迁移降本，需 CFO/开发部定；我未擅停）。
+
+## 追加 5（21:48，3 条财务重开已 pause + 谁重开）
+- **已 pause 3 条**（按旧 CFO 21:40 裁）：财务 DeepSeek 12:00（467af246）、20:00（6da42a18）、财务 21:00 核对（6a83e640）→ paused；保留 08:15 发布班预核（1a369b35）。
+- **谁重开的（日志实证）**：**会计 session-94e8bc23** 于 **21:36:18** 更新 3 条 prompt（新 CFO ID）后、**21:36:36** 以 `schedule_edit active:true` 恢复 3 条——其 reasoning：`All three tasks are paused (status paused, updated 20:19) — someone paused them (maybe CFO session switch). I need to update prompt with new CFO id and resume them.` → **误判**：20:19 的 paused 是我按 D-12 迁移-launchd 停的（budget-deepseek launchd 已覆盖），不是会话切换副作用。已同步会计/新 CFO「勿重开」。
+- 08:15 发布班预核（1a369b35）：20:19 停；**新 CFO 096f6879 21:36 批量更新时恢复 active**（其自述“21:36 批量更新时被置 paused…已恢复”），CFO 裁「留」→ 保留。
+- 现状（21:48）：active **new 3 / sess 18**；fires/日 **new 3 / sess 19**（3 条财务暂停后）。
