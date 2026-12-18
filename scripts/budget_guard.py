@@ -189,8 +189,6 @@ def deepseek_cap_gate(today, dry_run=False):
             if not dry_run:
                 os.remove(CAP_FLAG)
             print(f"[deepseek-cap] 清掉旧 flag（{fdate}）")
-    if cap <= 0 or today < DEEPSEEK_CAP_FROM:
-        return None, cap
     try:
         rows = get(f"/api/cost?from={today.isoformat()}&to={today.isoformat()}")["items"]
         total = round(sum(float(x.get("amount_cny") or 0) for x in rows
@@ -198,7 +196,9 @@ def deepseek_cap_gate(today, dry_run=False):
     except Exception as e:
         print(f"[deepseek-cap] 取数失败：{e}")
         return None, cap
-    print(f"[deepseek-cap] 今日 DeepSeek ¥{total:.2f} / 上限 ¥{cap:.0f}")
+    print(f"[deepseek-cap] 今日 DeepSeek ¥{total:.2f} / 上限 ¥{cap:.0f}（生效日 {DEEPSEEK_CAP_FROM}）")
+    if cap <= 0 or today < DEEPSEEK_CAP_FROM:
+        return total, cap
     if total <= cap:
         if os.path.exists(CAP_FLAG) and not dry_run:
             os.remove(CAP_FLAG)
