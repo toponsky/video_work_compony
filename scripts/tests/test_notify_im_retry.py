@@ -7,6 +7,8 @@
   - 非启动窗口（老进程）→ 只做快速重试，不拖 120s
   - 422 target-rejected 永久错误 → 不重试
   - 一个目标成功、一个永久失败 → 返回 False（alert.py 会兜底）
+  - 老进程 503 bot-not-connected（飞书长连接重连窗口）→ 延长重试并成功 / 到延长上限才失败
+    （2026-12-18 10:19 事故：8s 快速重试没等到重连，误报「飞书通道失效」）
 运行：python3 scripts/tests/test_notify_im_retry.py
 """
 import importlib.util
@@ -23,7 +25,8 @@ spec = importlib.util.spec_from_file_location("notify_im", IM)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
-S = {"n": 0, "fail_first": 2, "permanent": None, "by_target": None}
+S = {"n": 0, "fail_first": 2, "permanent": None, "by_target": None,
+     "reconnect_first": 0, "reconnect_forever": False}
 
 
 class H(BaseHTTPRequestHandler):
@@ -33,7 +36,11 @@ class H(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         req = json.loads(self.rfile.read(length) or b"{}")
         tgt = req.get("targetId")
-        if S["by_target"] and tgt in S["by_target"]:
+        if S["reconnect_forever"] or n <= S["reconnect_first"]:
+            body = json.dumps({"error": {"code": "bot-not-connected",
+                                         "message": "bot-not-connected", "details": {}}}).encode()
+            self.send_response(503)
+        elif S["by_target"] and tgt in S["by_target"]:
             body = json.dumps({"error": {"code": S["by_target"][tgt],
                                          "message": S["by_target"][tgt], "details": {}}}).encode()
             self.send_response(422)
@@ -104,6 +111,45 @@ S.update(n=0, fail_first=0, permanent=None, by_target={"tgt_b": "target-rejected
 ok = m.send("test5", "body", wait=1, interval=0.1)
 assert ok is False, "all targets must succeed for ok=True"
 print("PASS 5: partial failure -> False posts=%d" % S["n"])
+
+# 6) 老进程 503 bot-not-connected：飞书长连接重连窗口内延长重试 → 第 3 轮连上，成功
+#    QUICK_RETRY_SEC=0.05 远小于第 2 轮到达时间（~0.15s），只有延长到 RECONNECT_RETRY_SEC 才能成功。
+m.dsh_age_sec = lambda: 5000
+m.QUICK_RETRY_SEC = 0.05
+m.BOT_RECONNECT_RETRY_SEC = 3.0
+S.update(n=0, fail_first=0, permanent=None, by_target=None,
+         reconnect_first=4, reconnect_forever=False)
+tt = time.time()
+ok = m.send("test6", "body", wait=120, interval=0.15)
+dt = time.time() - tt
+assert ok is True, "expected bot-not-connected retry success"
+assert S["n"] == 6, f"expected 6 posts (3 rounds x 2 targets), got {S['n']}"
+assert dt < 2.0, dt
+print("PASS 6: bot-not-connected reconnect retry success posts=%d dt=%.2fs" % (S["n"], dt))
+
+# 7) 老进程 503 bot-not-connected 一直不恢复 → 到延长上限才失败（不能 8s 就误报）
+m.QUICK_RETRY_SEC = 0.1
+m.BOT_RECONNECT_RETRY_SEC = 0.6
+S.update(n=0, fail_first=0, permanent=None, by_target=None,
+         reconnect_first=0, reconnect_forever=True)
+tt = time.time()
+ok = m.send("test7", "body", wait=120, interval=0.15)
+dt = time.time() - tt
+assert ok is False
+assert 0.5 <= dt <= 2.5, dt
+assert S["n"] >= 4, S["n"]
+print("PASS 7: bot-not-connected extended deadline fail dt=%.2fs posts=%d" % (dt, S["n"]))
+
+# 8) 老进程 404（非 bot-not-connected）→ 仍只做 8s 快速重试，不被 bot 扩展拖慢
+m.QUICK_RETRY_SEC = 0.4
+m.BOT_RECONNECT_RETRY_SEC = 5.0
+S.update(n=0, fail_first=10**6, permanent=None, by_target=None,
+         reconnect_first=0, reconnect_forever=False)
+tt = time.time()
+ok = m.send("test8", "body", wait=120, interval=0.15)
+dt = time.time() - tt
+assert ok is False and dt < 1.5, (ok, dt)
+print("PASS 8: old-process 404 still quick-fails dt=%.2fs posts=%d" % (dt, S["n"]))
 
 srv.shutdown()
 print("ALL NOTIFY_IM TESTS PASSED")

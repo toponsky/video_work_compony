@@ -5,7 +5,7 @@
  "built_at": "2026-12-17T14:54:49Z",
  "built_by": "开发部 · 12-17 值班（15:00 骨架；12-21 22:30 建队 完善）",
  "built_actual_at": "2026-12-17T14:54:49Z",
- "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。",
+ "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。 ｜10:25 值班 按 D-20261218-09：12-22 s1 不排新闻（空槽报备）；s2 留 语音（12-22 08:30 前 签 则 回填 → 4 可发 + empty[1]；未成 → empty[1,2]）；12-23 首期新闻 卡窗 12-22 17:00–19:30（卡表已排）。",
  "schedule": {
   "08:30": [
    1,
@@ -25,7 +25,7 @@
   1,
   2
  ],
- "empty_slots_note": "[1,2]（s1 新闻 留位 待 12-21 定题回填；s2 空 按 CFO D-46 撤 生活真相 [daily_max_1 守]）；s3 c26-parcel 2镜 d8ab27cdce88 / s4 适老化 c2e2b5d81c6c / s5 舞 v16 8368ebb7ff5f（14.36s）= 3 ready；成 后 empty [2]。",
+ "empty_slots_note": "[1,2]（s1 空：D-20261218-09 12-22 不排新闻，空档报备；s2 空 待 语音 成片回填）；s3 c26-parcel 2镜 d8ab27cdce88 / s4 适老化 c2e2b5d81c6c / s5 舞 v16 8368ebb7ff5f = 3 ready。",
  "gate_state": {
   "signed_ready_now": 3,
   "signed_ready_now_note": "slot3 c26-parcel 2镜 d8ab27cdce88（重签 21:0x）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15；14.36s；motion 7.3）ready；slot1 新闻（留位 12-21 定题）；slot2 空（D-46 daily_max_1）"
@@ -118,8 +118,11 @@
  ],
  "s4_ready_filled_by": "生活真相组 2026-12-17 20:30（审查部 20:21:25 签后回填；备份 /tmp/queue-2026-12-22.before-s4fill.json）",
  "reserved_slots": {
-  "1": "新闻（12-21 定题 → 回填）"
+  "2": "20261222-comedy-voice60（《我爸的 60 秒语音》；spec ETA 12-18 13:30 前；成片+审查部签后 回填 s2）"
  },
  "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-22 生活真相 = 适老化 1 条 ✓。",
- "reviewed_by": "值班经理 db051b1d 2026-12-17T21:12 回填 12-22 s5=舞 v16（8368ebb7ff5f）+ 修顶层 + 复跑"
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T21:12 回填 12-22 s5=舞 v16（8368ebb7ff5f）+ 修顶层 + 复跑",
+ "card_window": {
+  "12-23-news": "2026-12-22 17:00–19:30（12-23 首期新闻 送渲；D-20261218-09；12-22 16:30 有题/无题；17:00 定题；20:00 前 出片；审查部 G5；22:30 报；无题 空档报备）"
+ }
 }

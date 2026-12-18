@@ -539,3 +539,8 @@
 - 同 sha 重跑 strict_qc（--min-motion 4.0 + ASR）：fails=[]；motion 8.2；E4 0；−14.14/Peak −5.2；gap 0.1；badge 0.04545；subs_residual dict pass；asr full×2+ref×2 同句 → 按提案判无口播（输出无意义+与台词无关+音轨源=参考音；asr_no_voice checked）；qca 64 位；human null→签。
 - 我抽帧（1.0/5.0/5.4/6.0/7/10/13/14）：贴字「我一跺就够妖娆吧」0–5.0s（5.0 淡出中/5.4 无字）；无字幕；耳顶不裁；badge 左下；画幅 58–60%；旧片不追溯 #18（0–5.0s 旧贴字）。
 - 后续：**12-25（五）s5 = v12（ready 12-24 22:30 前回填）**；**v11 12-28 22:30 前同流程 → 12-29 s5**；v10 已发不排；12-25 其余槽 = 新闻/生活真相/搞笑（新产）；12-23/24 = 新闻+生活真相（新）+搞笑（新），新产不足空槽报备。未核：人耳/分发。
+
+### 12-18 10:40 DSH OOM 根因定：`list_sessions` 遍历 ~2452 会话（session-tools 插件）
+- 根因：`@ryuu-64/dsh-session-tools` 的 `list_sessions` 遍历全部 ~2452 会话逐个读完整日志（冷缓存 4 并发）→ RSS 1.66→3.0GB/CPU 高 → DSH web OOM 崩溃/重启 → 调度 07:09 批量补投 → 12h 判点全迟 → 未核。
+- CFO 令：**即刻起禁调 list_sessions**（找会话用已知 id/`~/.dsh/storages/session_projcache/sessions/`/alerts.log）；10:45 条件重启唯一执行 da742135。审查部照办（我不用 list_sessions）。
+- 周报 v1.3 §8.6 已更新根因（OOM=session-tools list_sessions + sph 300333 叠加）。

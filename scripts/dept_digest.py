@@ -25,6 +25,7 @@ DEPTS = {
     "IT部":   "session-149b13cc-3d8a-4f7d-a162-26a2f5dbd9d5",
     "财务部": "session-94e8bc23-1cc1-4038-b432-5ec266fa3c33",
     "R&D组":  "session-ff065aa9-2694-43c4-8817-9ed16ac0e453",
+    "审查部": "session-9a82955c-c225-4f93-a412-37e699116332",
 }
 SESS_ROOT = os.path.expanduser("~/.dsh/sessions")
 PROJCACHE = os.path.expanduser("~/.dsh/storages/session_projcache/sessions")

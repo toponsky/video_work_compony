@@ -12,6 +12,10 @@ DSH web 重启后约 1 分钟内，dsh-im 的 /api/dsh-im/delivery/messages 路�
 「!! 飞书通道失效」。现在：
   - 若 DSH web 进程刚起（etime<300s，启动窗口），对可重试错误在 --wait 秒内重试；
   - 若 DSH 已运行很久（或不在运行），只做约 8s 的快速重试，避免拖慢真正的故障告警；
+  - 例外（2026-12-18 10:19 事故，见 state/audit/2026-12-18-1038-feishu-503-bot-not-connected.md）：
+    老进程遇到 `HTTP 503 bot-not-connected`（飞书长连接正在重连，Lark SDK 重连退避最长 ~30s）
+    时，把重试上限延到 BOT_RECONNECT_RETRY_SEC（60s），避免 8s 内没连回来就误报「飞书通道失效」；
+    其他 404/5xx 仍只做 8s 快速重试；
   - 全部目标都 sent:true 才算成功；任一目标失败即返回非 0（alert.py 会发兜底邮件）。
 """
 import argparse, json, os, socket, subprocess, sys, time, urllib.error, urllib.request
@@ -24,6 +28,7 @@ RETRYABLE_HTTP = {401, 404, 408, 500, 502, 503, 504}
 PERMANENT_CODES = {"bad-request", "invalid-target", "target-rejected", "target-conflict"}
 STARTUP_WINDOW_SEC = 300   # DSH 进程在这个年龄内视为「启动窗口」
 QUICK_RETRY_SEC = 8        # 非启动窗口时的快速重试上限
+BOT_RECONNECT_RETRY_SEC = 60  # 飞书长连接重连窗口（bot-not-connected）在老进程上的重试上限
 
 
 def load():
@@ -120,10 +125,12 @@ def send(subject, body, wait=120.0, interval=3.0, verbose=True):
     deadline = now + max(0.0, wait) if warm else now + QUICK_RETRY_SEC
     if verbose:
         print(f"IM 投递 {len(pairs)} 个目标；DSH age={('%.0fs' % age) if age is not None else '无进程'}"
-              f"，{'启动窗口内重试上限 %.0fs' % wait if warm else '快速重试上限 %ss' % QUICK_RETRY_SEC}")
+              f"，{'启动窗口内重试上限 %.0fs' % wait if warm else '快速重试上限 %ss' % QUICK_RETRY_SEC}"
+              f"；bot-not-connected 可延至 {BOT_RECONNECT_RETRY_SEC:.0f}s")
     done = {}
     pending = list(pairs)
     attempt = 0
+    reconnect_extended = False
     while pending:
         attempt += 1
         still = []
@@ -135,6 +142,16 @@ def send(subject, body, wait=120.0, interval=3.0, verbose=True):
                 continue
             if verbose:
                 print(f"IM {t} 第{attempt}次失败: {detail}" + ("（可重试）" if retryable else ""))
+            # 飞书长连接重连窗口：老进程原来 8s 就放弃，会把「重连中」误报成「飞书通道失效」。
+            # 命中 bot-not-connected 时把总截止时间延到 now + BOT_RECONNECT_RETRY_SEC（只延一次）。
+            if (retryable and not warm and not reconnect_extended
+                    and "bot-not-connected" in detail):
+                new_deadline = time.time() + BOT_RECONNECT_RETRY_SEC
+                if new_deadline > deadline:
+                    deadline = new_deadline
+                    reconnect_extended = True
+                    if verbose:
+                        print(f"IM {t} 命中飞书长连接重连窗口，重试上限延至 {BOT_RECONNECT_RETRY_SEC:.0f}s")
             if retryable and time.time() < deadline:
                 still.append((bot, t))
             else:

@@ -33,3 +33,8 @@
 ## 关联
 - DSH OOM 事故：`state/audit/2026-12-18-restart-inflight-checklist.md`、`state/audit/2026-12-18-ego-schedule.md`
 - 本事故记：`state/audit/2026-12-18-list-sessions-oom.md`（本文件）
+
+## 跳舞组自查（2026-12-18 10:40）
+- **调过**：12-15（无 filter，找协调员 `session-80e3cbce…`：返回全量会话列表）；12-17（`titleQuery="产品部"`，1 次）。**两次都走了遍历**，属同一 OOM 路线。
+- 自此刻**不再调用**；找会话改用已知 ID / `~/.dsh/storages/session_projcache/sessions/*.json` / `state/alerts.log`。
+- **未**执行任何 kickstart/重启（10:45 唯一执行人 da742135）。

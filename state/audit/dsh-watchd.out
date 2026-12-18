@@ -20,3 +20,12 @@ IM=ok MAIL=ok
 pid=61906 etime=41:11 rss=2747.0MB alerts=1
 pid=61906 etime=46:23 rss=2886.0MB alerts=1
 pid=61906 etime=51:23 rss=2910.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=61906 etime=56:23 rss=3289.0MB alerts=1
+pid=61906 etime=01:01:46 rss=3223.0MB alerts=1
+pid=61906 etime=01:06:46 rss=3180.0MB alerts=1
+pid=61906 etime=01:11:46 rss=3329.0MB alerts=1
+IM=ok MAIL=ok
+pid=61906 etime=01:16:47 rss=2990.0MB alerts=1
+pid=61906 etime=01:21:55 rss=3423.0MB alerts=1
