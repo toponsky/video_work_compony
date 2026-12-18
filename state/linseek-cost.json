@@ -3574,5 +3574,93 @@
   "wallet_after": null,
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-18T10:06:19",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "1df83ccc1d3693cf",
+  "wallet_before": 61.668223,
+  "wallet_after": 61.623778,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-18T10:06:24",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "0b8758aabcd12c2d",
+  "wallet_before": 61.623778,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-18T10:08:21",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "0b8758aabcd12c2d",
+  "wallet_before": 61.623778,
+  "wallet_after": 61.579333,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-18T10:08:50",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "1df83ccc1d3693cf",
+  "wallet_before": 61.579333,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-18T10:10:23",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "1df83ccc1d3693cf",
+  "wallet_before": 61.579333,
+  "wallet_after": 61.534888,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-18T10:10:44",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "0b8758aabcd12c2d",
+  "wallet_before": 61.534888,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-18T10:12:45",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "0b8758aabcd12c2d",
+  "wallet_before": 61.534888,
+  "wallet_after": 61.490443,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
  }
 ]
