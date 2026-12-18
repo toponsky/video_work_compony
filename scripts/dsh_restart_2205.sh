@@ -17,6 +17,12 @@ log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }
 exec >>"$LOG" 2>&1
 log "=== dsh_restart_2205 start (check_only=$CHECK_ONLY) ==="
 if [ "$CHECK_ONLY" != "1" ] && [ -f "$PROJ/state/locks/dsh-restart-2205.done" ]; then log "DONE already (skip)"; exit 0; fi
+# 2026-12-18 CFO：21:00 值班单点 kickstart 成功后，22:04–22:19 槽自动停（不重跑）
+if [ "$CHECK_ONLY" != "1" ] && grep -qE "^=== 2026-12-18T(21|22|23):[0-9]{2}:[0-9]{2}Z start-dsh\.sh \(launchd\) start ===" "$RESTARTLOG" 2>/dev/null; then
+  log "SKIP: restart already happened after 21:00 ($(grep -E '^=== 2026-12-18T(21|22|23):' "$RESTARTLOG" | tail -1))"
+  for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205; do launchctl bootout "gui/$UID_N/$L" 2>/dev/null || true; done
+  exit 0
+fi
 
 # 1) 风暴旗标 / 最近 10 分钟 start-dsh 次数 ≥2
 if [ -f "$PROJ/state/locks/dsh-restart-storm.flag" ]; then log "SKIP_STORM flag exists"; exit 9; fi
@@ -62,7 +68,7 @@ RSS=$(ps -Ao rss=,command= | grep "dsh --profile web" | grep -v grep | awk '{pri
 log "pre-restart RSS=${RSS}MB"
 
 # 5) 预告（飞书 normal；重启前 1 分钟）
-python3 "$PROJ/scripts/alert.py" --level normal --title "DSH 22:05 受控重启（自动）" \
+python3 "$PROJ/scripts/alert.py" --level normal --title "DSH 受控重启（自动）" \
   --body "在飞检查通过；RSS=${RSS}MB；约 60s 后 kickstart -k gui/$UID_N/ai.dsh.web（预计 20s 中断，会话可恢复）。看守 LaunchAgent / ego 独立不受影响。" >/dev/null 2>&1 || true
 sleep 60
 
@@ -99,15 +105,17 @@ log "POST pid=$PID has4096=$HAS4096 rss=${RSS2}MB restart_line=[$RESTART_LINE] w
 log "POST preflight=$PRE"
 log "POST armed=$ARMED"
 if [ "$HAS4096" = "yes" ] && [ -n "$PID" ]; then
-  python3 "$PROJ/scripts/alert.py" --level normal --title "DSH 22:05 受控重启完成" \
+  python3 "$PROJ/scripts/alert.py" --level normal --title "DSH 受控重启完成" \
     --body "新 pid=$PID（4096 ✓）RSS=${RSS2}MB；restart.log=$RESTART_LINE；preflight=${PRE}；watch=$WATCH" >/dev/null 2>&1 || true
   log "RESULT OK"
   touch "$PROJ/state/locks/dsh-restart-2205.done"
 else
-  python3 "$PROJ/scripts/alert.py" --level urgent --title "DSH 22:05 受控重启异常" \
+  python3 "$PROJ/scripts/alert.py" --level urgent --title "DSH 受控重启异常" \
     --body "有 4096=$HAS4096 pid=$PID；看 $LOG 与 ~/dsh-gateway/web-3080.log" >/dev/null 2>&1 || true
   log "RESULT FAIL"
 fi
-# 8) 自卸：一次性 job 跑完即卸，避免每年 12-18 22:04 再触发
-launchctl bootout "gui/$UID_N/ai.videostats.dsh-restart-2205" 2>/dev/null || true
+# 8) 自卸：一次性 job 跑完即卸（20:59 提前槽 与 22:05 槽共用本脚本；两个 label 都卸，避免明天/今晚再触发）
+for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205; do
+  launchctl bootout "gui/$UID_N/$L" 2>/dev/null || true
+done
 log "=== dsh_restart_2205 done ==="

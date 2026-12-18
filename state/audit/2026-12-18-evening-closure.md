@@ -61,3 +61,9 @@
 - **22:10「重启后核验」改为纯只读、不调 `list_sessions`**：L2（改读 projcache）12-19 12:00 才上线；此时即使 RSS<2.4GB，调 list_sessions 也会全量扫 2452 会话 → RSS 可能再 +1.5GB 到 3GB，抵消 22:04 重启效果甚至 OOM。核验内容只剩：新 pid 带 `--max-old-space-size=4096`、`~/.dsh/restart.log` 有 22:04 后 start、RSS、armed（含 12-19 08:30/10:15）、preflight、看守 agent、lock 现状。
 - **22:40 保留，只测「RSS>2.4GB → 应抛 RSS_GUARD」**（guard 直接拒、不扫描，安全）；**RSS ≤2.4GB 时不再调**；「低 RSS 正常」推迟到 L2 上线后（12-19 12:00 后）用 `titleQuery` 小查询 / mock RSS 单测验证。
 - 12-19 10:15 前要的证据 = **L1 已生效 + RSS>2.4 时 guard 拒调**（不是"全量扫正常"）。L2 12-19 12:00 / L3 12-20 / 10:15 12h 观察不变。
+
+## 追加 3（20:25，CFO 21:00 提前重启）
+- RSS 20:20=3219MB（>3.0）→ **21:00–21:10 由值班单点 kickstart**（避 20:35 快照）；我原准备的 20:59/21:04/21:09 槽**已撤**（避免与值班重复）。
+- **22:04–22:19 自动窗保留作后备**（若 21:00 未成）；脚本已加：**restart.log 若已有今天 21:00 之后的 start → 22:04 job 自跳并把 2059/2205 两个 label 都 bootout**（21:00 成功后自动停）。
+- 22:10 核验 prompt 已改：查「今天 21:00 之后（若未成则 22:04 之后）的 start + 4096 + armed + launchd 26 在册」；仍**不调 list_sessions**；22:40 L1 若 RSS≤2.4 → 记「未触线」可接受。
+- 12-19 12:00 preflight：CFO 20:00 清单要求 08:00/12:00/17:30 → 已补 `ai.videostats.job.preflight-1200`（launchd，零会话；08:00 含 sph_api_precheck+precheck+gate_align；17:30、21:40 已在）→ 现 **27 个 launchd job**。
