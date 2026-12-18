@@ -1,16 +1,15 @@
 # 视频号缺档账 · 单页（CFO 2026-12-13 20:16 要求：一页能答「还缺几条」）
 
 > 口径：只记「已发 dy/xhs 但缺视频号」的条目。**每条补上后划掉并写时间戳。**
-> 原因码：`300342` = 视频号登录失效（扫码可恢复）。
+> 原因码：`300342` = 视频号登录失效（扫码可恢复）；2026-12-18 实际为 `300333 / AUTH_FAIL`（真失效，同样扫码恢复）。
 
 ## 待补（未补）
 
 | 日期 | 队列槽 | slug | 标题 | 已发平台 | 缺 | 原因码 | 记录时间 |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18 | slot1 | `20261217-news-seniorcycle` | 爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审 | douyin（08:31:20）、xhs（08:31:59） | sph | 300333（登录失效，扫码恢复） | 2026-12-18 08:40（lead session-d9f5cae4） |
-| 2026-12-18 | slot2 | `20261217-insight-cc-hotpot` | 热菜别等凉 | xhs（08:33:31）、douyin（08:34:17；首试 08:33:05 被并发清场关掉→重试成功；后台实查仅 1 张无重复） | sph | 300333（登录失效，扫码恢复） | 2026-12-18 08:41（lead session-ac32c7ab） |
+| — | — | （无） | — | — | — | — | — |
 
-**合计待补：2 条**（2026-12-18：slot1 `20261217-news-seniorcycle` + slot2 `20261217-insight-cc-hotpot`，均 08:30 批降级 dy+xhs、只缺 sph、真 300333；2026-12-17 两条已于 10:57/10:58 视频号补发成功；c23-3shot 12:54 降级后已于 12:57:13 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；c24-quilt-3shot 18:02 降级后已于 18:05:55 补 sph 成功（**非 300342，系 ego 瞬时失败误降级**）；均移入「已补」区；2026-12-13 两条此前已补）
+**合计待补：0 条**（2026-12-18 两条 SC/CC 已于 13:38:32 / 13:39:58 视频号补发成功、移入「已补」；2026-12-17 两条 10:57/10:58 补发；c23 12:57:13 / c24 18:05:55 补发；2026-12-13 两条已补）
 
 > 2026-12-17 09:43 状态：视频号登录 300342 仍未恢复；**看守 pid 21499**（09:13:43 起；deadline 12:15 / publish-start 09:00）在跑；当前活码 `~/.dsh/im/sph-qr-094231.png` = `content/sph-qr.png`（QR_SRC `0911dSb00ORvml2m`，sha256 `7863a4be…`，72,320B，09:42:05 出，约 09:47 到期；已飞书直投+IM 投递；**以 094231 为准，092157 及更早作废**）。扫后看守自动补 slot1+slot2 sph 并 finalize 中台；后台监控 **pid 21712** 负责补采 05:00/05:10 缺口、verify、把队列置 published 并回填本表；**12:15 前未恢复 → 12:30 c23 / 18:00 c24 按同法降级 partial**（slot5 deferred）。已修 ego_sweep lock 解析（10:15 清扫保留登录页）与看守到点文案。
 
@@ -24,6 +23,8 @@
 | 2026-12-17 | `20261213-insight-wrapfilm` | **sph 10:58:36**（ledger；RESULT 10:58:37；API 直发；首发 dy 08:33:23 / xhs 08:33:59） | sph + douyin + xhs | ✅ 中台 id98 `published` 三平台齐；ledger `channels` success；queue `published` |
 | 2026-12-17 | `20261216-c23-sausage-3shot` | **sph 12:57:13**（API 直发，clipKey `15078625166687145130`；首发 dy 12:53:51 / xhs 12:54:29 降级） | sph + douyin + xhs | ✅ 中台 id99 `published` 三平台齐；ledger `channels` success；queue slot3 `published`；verify ALL_OK；audit 后台3=中台3/重复0。**非 300342**：12:53 ego 瞬时失败（SESSION_FAIL）被误判 NO_LOGIN，实际登录态一直 OK，未扫码 |
 | 2026-12-17 | `20261216-c24-quilt-3shot` | **sph 18:05:55**（API 直发，clipKey `15078780541639396545`；首发 dy 18:01:42 / xhs 18:02:21 降级） | sph + douyin + xhs | ✅ 中台 id100 `published` 三平台齐；ledger `channels` success；queue slot4 `published`；verify ALL_OK 4/0；audit 后台4=中台4/配对4/重复0。**非 300342**：18:00 首发 preflight 全失败系 ego 瞬时失败被误判 NO_LOGIN（preflight 18:02/18:03/18:04/18:07 均 OK、API_OK），未扫码；12h 时点=12-18 06:05 |
+| 2026-12-18 | `20261217-news-seniorcycle` | **sph 13:38:32**（API 直发；13:37 扫码恢复后看守自动补；首发 dy 08:31:20 / xhs 08:31:59） | sph + douyin + xhs | ✅ 中台 id101 `published` 三平台齐；ledger `channels` success；queue slot1 `published`；verify ALL_OK；audit 后台2=中台2/配对2/重复0；Pi `published_at` 已恢复首发 08:31:59 |
+| 2026-12-18 | `20261217-insight-cc-hotpot` | **sph 13:39:58**（API 直发；13:37 扫码恢复后看守自动补；首发 xhs 08:33:31 / dy 08:34:17 重试成功） | sph + douyin + xhs | ✅ 中台 id102 `published` 三平台齐；ledger `channels` success；queue slot2 `published`；verify ALL_OK；audit 后台2=中台2/配对2/重复0；Pi `published_at` 已恢复首发 08:33:32 |
 
 ## 补发规程（不许跳步）
 
@@ -61,3 +62,5 @@
 > 2026-12-18 09:02 状态（08:35「后台条数未核」告警轮 session-98dd2604）：**12-18 后台条数仍未核**（`audit_backend_count`=unavailable，08:35:48，NO_SESSION 登录页）——与 08:30 批 slot1 SC / slot2 CC 只缺 sph 同因（300333/LOGIN_REQUIRED 真失效，非 ego）。现活码 `031Cj1xn4HEGll2U`（`~/.dsh/im/sph-qr-085849.png` / sha `5430e3d6…`，08:58:49 出，~09:04 到期；08:59 飞书+IM）；落住判据=preflight rc=0 **且** API_OK；9d95e6d2 09:04 兜底最后一张并做「扫了/跳回」双路验收。扫后：补 2 条 sph（先查 ledger）→ verify → **`audit_backend_count --day 2026-12-18` 重核** → collect → Pi platforms `[sph,douyin,xhs]`；未恢复则 12:30 B3 / 18:00 c25+v15 同法 partial；21:30 写「缺视频号 / 后台未核」。审计：`state/audit/2026-12-18-0900-backend-count-unverified.md`。
 
 > 2026-12-18 09:07 状态（三平台未齐告警轮 session-c8eef9c8）：待补仍 **2 条**（SC/CC 只缺 sph；dy+xhs 齐，ledger 无 channels；Pi 101/102 partial）。300333 真失效未恢复（08:35 扫 0016npS 未落住）；看守 25853 09:00:09 退出（still_auth_fail）→ 新看守 **52375（09:03 起，deadline 12:15）+ 53697（09:05 起，deadline 09:20）**；lock 续 12:15；bc9c0c37 08:59 停码；9d95e6d2 **09:05:31 投最后一张**：`021SPpFo4kX8ll2L` / `~/.dsh/im/sph-qr-090523.png` / sha `a9f128f5…`（约 09:10 到期；此后不再自动续码，过期回「重发」）。扫后补 `slot1+slot2` sph（先查 ledger，只补 sph）→ Pi `published_at` 恢复首发（SC 08:31:59 / CC 08:33:32）→ verify+audit+collect → 本表移「已补」。12:15 未恢复 → 12:30 B3 降级 partial。审计 `state/audit/2026-12-18-0900-three-platform-gap.md`。
+
+> 2026-12-18 15:50 状态（**已闭环，待补 0 条**；三平台未齐告警轮 session-a4b89e9e）：13:36:56 页面跳离登录页 → 13:37:03 `preflight rc=0 OK` / `LOGIN_RECOVERED`（鸣总扫码）；看守自动补发：slot1 `20261217-news-seniorcycle` sph **13:38:32**、slot2 `20261217-insight-cc-hotpot` sph **13:39:58**（`REPUBLISH_RESULT slot1=ok,slot2=ok`；13:41:03 `LOCK expired` 看守退出）→ 中台 id101/102 `published` `[sph,douyin,xhs]`、queue slot1/2 `published`、ledger 12-18 共 6 行全 success（channels ×2）；后台实查仅 2 条无重复。15:4x 独立复核：`verify_platforms` = 已发布 2 条 / 三平台未齐 0 / **ALL_OK**；`audit_backend_count` = 后台 2 = 中台 2 / 配对 2 / 重复 0；`preflight_sph` OK；Pi `published_at` 已恢复首发（SC 08:31:59 / CC 08:33:32）+ note 三平台时间线。**本告警邮件为 12:40 定时核对（13:02:07 送达执行）发出，邮件桥 14:25:52 才投到 IM（延迟约 83min），到达时缺口早已闭环，无需扫码/补发。** 12:30 B3（c27）为另案告警、已于 15:48:15 补发三平台齐（Pi id103）；18:00 c25+v15 ready 待发（登录正常）。审计 `state/audit/2026-12-18-1620-three-platform-gap-closure.md`。

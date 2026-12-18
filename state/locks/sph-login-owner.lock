@@ -57,3 +57,13 @@ expires=2026-12-18T12:20:00+00:00
 # 2026-12-18T09:52Z lead session-9d95e6d2：09:23:02 DSH 重启把 nohup 看守 52375 带走（PPID=1 也没保住）；09:51:54 改用 LaunchAgent `ai.videofanpai.sph-login-recover`（~/Library/LaunchAgents/，PATH 含 ~/.local/bin，deadline 12:15 / publish-start 08:30）重起看守 pid 69065（state=running）；space sph-login-qr 196 仍在、登录页 url=login；09:52:32 出活码 090245 / sha 8d188eb9…（QR_SRC 091JUq7u13NfHa1Y，~09:57 到期），09:52 飞书直投+IM 投鸣总。锁 expires 仍 12:20。
 owner=lead session-9d95e6d2（看守重启）+ 协调员（QR 单点）
 expires=2026-12-18T12:20:00+00:00
+
+closed_at=2026-12-18T12:15:03+00:00
+expires=2026-12-18T12:15:03+00:00
+
+# 2026-12-18T13:27Z lead session-9d95e6d2（鸣总要码）：12:15 看守到点 + 12:16 cleanup 后无登录页；13:24 重开 sph-login-qr(Profile 2)→13:26:43 sph_qr_extract 新活码 sha b1b831d7…（~13:31 到期）；13:27 飞书直投+IM；重起看守（LaunchAgent，deadline 18:15 / publish-start 08:30）；lock 延到 18:20 保 14:15/16:15 清扫。
+owner=lead session-9d95e6d2（鸣总要码，13:27）
+expires=2026-12-18T18:20:00+00:00
+
+closed_at=2026-12-18T13:41:03+00:00
+expires=2026-12-18T13:41:03+00:00

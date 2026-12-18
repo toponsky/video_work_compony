@@ -111,8 +111,14 @@
 4. 落盘后跑：`gate_align --queue` / `daily_publish.py --precheck --queue` / `buffer_scan.py`；结果写 `state/audit/`，报值班/审查部。
 5. 长口播 >120s（lf02/lf03/lf04 同族）仍属 company/23 G4 口径缺口 → 写 `open_risks` / `owner_decisions_needed`，不擅自放宽。
 
+## 五、12-18 18:31 现态与今晚 22:30 建队（最新）
+- **D-20261218-09**：新闻线降 B 周更（每周三 08:30 1 条、12-23 首期）；**12-21/22 s1 空 + 报备（不回填）**；12-23 生活真相=加湿器。
+- **12-21**（mtime 18:15:55）：现 3 ready（c24 `1904888387d5` / c23 `a5143304459d` / purelife `ebc185d3d26a`）+ `empty[1,2]`；**s2 鞋 `20261221-comedy-shoes`**：19:20 送审 → 19:30 签 → 回填 ready；当前 final 18:24:54、qc 18:24:05 `fails=[]` human=None（qc 旧于 final → 待重跑/签）；**s1 空（D-09）→ empty[1]**。顶层 `platform` 仍 None → 建队补 `platform=sph`/`day`/`gate_state`/`built_*`。
+- **12-22**（mtime 10:20:25）：现 3 ready（c26 `d8ab27cdce88` / aging `c2e2b5d81c6c` / v16 `8368ebb7ff5f`）+ `empty[1,2]`；**s2 voice `20261222-comedy-voice`** 上卡中（无 final/qc）；ready → 回填，未 ready → 保持 `empty[1,2]`；**s1 空（D-09）→ empty[1]**。
+- **22:30 建队动作**：① 12-21：回填 s2 鞋（签后四查+sha）+ 补顶层字段 → 4 ready + `empty[1]`；② 12-22：视 s2 voice ready → 回填（4 ready + `empty[1]`）或保持 3 ready + `empty[1,2]`；③ 新建 12-23/24 骨架（见 `state/12-23-25-slot-plan.md`）；④ 跑 gate/precheck/buffer_scan，落审计，回「**12-21/22 建队结果 + gate/precheck + 12-23/24 骨架**」。
+
 ```
-done: 更新 state/12-21-22-slot-plan.md（20:23 增补池内重签位：12-21 s2 washveg da6a259a / s3 c24-quilt 19048883 / s4 c23-sausage a5143304；12-22 s2 toothpaste（无输出）/ s3 c26-parcel d8ab27cd / s4 aging c2e2b5d8 / s5 v16；00:50 前材料齐→00:50–01:20 签→未签空槽+empty_slots+报备）。
-open: 12-21 队列待 12-20 22:30 建（s1 新闻 + 5 重签位回填 + 顶层字段）；12-22 待 12-21 22:30 建（s2 toothpaste 片源待确认 / s3 c26 重签 / s4 aging 送审 / s5 v16 生产）；12-21 适老化 10–12 卡窗、v16 16–17 卡窗待执行。
-next: 12-20 22:30 建 12-21（按草稿 + 重签结果：已签位四查回填，未签位空+empty_slots+报备；补 top-level platform/day/gate_state）→ 跑 gate/precheck → 回「12-21 建队结果 + gate/precheck + 待重签位」；12-21 22:30 建 12-22。
+done: 更新 state/12-21-22-slot-plan.md（12-18 18:31 现态：s2 鞋 19:30 签后回填；12-22 s2 voice 上卡中；s1 空 D-09 → empty[1]）；新增 state/12-23-25-slot-plan.md；只读核 12-21/22/25 队列、shoes QC、v12 重签。
+open: 12-21 s2 鞋待 19:30 签；12-22 s2 voice 待 ready；12-21 顶层 platform/day/gate_state 待补；12-23/24 骨架待今晚 22:30 建；12-23 加湿器/冷冻柜、12-24 相册/生活真相候选待产。
+next: 12-18 22:30 建 12-21（s2 鞋回填 + 顶层字段 → 4 ready + empty[1]）、核 12-22（s2 voice）、建 12-23/24 骨架 → gate/precheck → 回「12-21/22 建队结果 + gate/precheck + 12-23/24 骨架」。
 ```

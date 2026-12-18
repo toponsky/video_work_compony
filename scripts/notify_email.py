@@ -55,6 +55,12 @@ def main():
     if not pw: raise SystemExit("找不到邮箱密码（env/keychain）")
     msg=MIMEText(a.body,"plain","utf-8"); msg["Subject"]=a.subject
     msg["From"]=user; msg["To"]=a.to
+    # 2026-12-18 告警回路修复：系统通知邮件加 Auto-Submitted，dsh-im 邮件通道会忽略
+    # 这类邮件，不再把每封告警当成用户来信新建 DSH 会话（10:45 重启风暴期间 66 条告警
+    # → 66 封兜底邮件 → 132 个重复会话，放大内存/负载）。人仍照常收到；人手动回复
+    # 的邮件不带此头，不受影响。见 state/audit/2026-12-18-email-alert-session-storm.md
+    msg["Auto-Submitted"]="auto-generated"
+    msg["X-Auto-Response-Suppress"]="All"
     ctx=ssl._create_unverified_context()
     errs=[]
     for mode,(h,p) in (("ssl465",(host,465)),("starttls587",(host,587))):

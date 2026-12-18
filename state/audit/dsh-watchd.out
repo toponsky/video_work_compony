@@ -29,3 +29,132 @@ pid=61906 etime=01:11:46 rss=3329.0MB alerts=1
 IM=ok MAIL=ok
 pid=61906 etime=01:16:47 rss=2990.0MB alerts=1
 pid=61906 etime=01:21:55 rss=3423.0MB alerts=1
+pid=61906 etime=01:26:55 rss=2952.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=85591 etime=00:11 rss=625.0MB alerts=1
+pid=91148 etime=00:12 rss=613.0MB alerts=1
+pid=95287 etime=00:10 rss=507.0MB alerts=1
+pid=99267 etime=00:08 rss=484.0MB alerts=1
+pid=3443 etime=00:17 rss=752.0MB alerts=1
+pid=7462 etime=00:15 rss=704.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=11455 etime=00:13 rss=789.0MB alerts=1
+pid=15845 etime=00:12 rss=629.0MB alerts=1
+pid=19892 etime=00:11 rss=534.0MB alerts=1
+pid=23902 etime=00:09 rss=510.0MB alerts=1
+pid=27894 etime=00:07 rss=515.0MB alerts=1
+pid=31922 etime=00:15 rss=856.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=35994 etime=00:14 rss=789.0MB alerts=1
+pid=40344 etime=00:13 rss=595.0MB alerts=1
+pid=44263 etime=00:11 rss=527.0MB alerts=1
+pid=48260 etime=00:09 rss=514.0MB alerts=1
+pid=52211 etime=00:07 rss=476.0MB alerts=1
+pid=56047 etime=00:17 rss=734.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=59938 etime=00:15 rss=849.0MB alerts=1
+pid=65430 etime=00:14 rss=798.0MB alerts=1
+pid=69377 etime=00:12 rss=784.0MB alerts=1
+pid=73249 etime=00:10 rss=532.0MB alerts=1
+pid=77187 etime=00:10 rss=517.0MB alerts=1
+pid=81148 etime=00:08 rss=515.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+proc=DOWN alerts=1
+IM=ok MAIL=ok
+IM=ok MAIL=ok
+IM=ok MAIL=ok
+pid=87118 etime=01:54 rss=2611.0MB late=10 alerts=3
+pid=87118 etime=07:17 rss=2394.0MB late=10 alerts=1
+pid=87118 etime=12:17 rss=2729.0MB late=10 alerts=2
+pid=87118 etime=17:17 rss=2105.0MB late=10 alerts=1
+pid=87118 etime=22:18 rss=1971.0MB alerts=0
+pid=87118 etime=27:18 rss=2280.0MB alerts=0
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=87118 etime=32:18 rss=2676.0MB alerts=1
+pid=87118 etime=38:13 rss=1891.0MB alerts=0
+pid=87118 etime=43:13 rss=2236.0MB alerts=0
+pid=87118 etime=48:14 rss=2420.0MB alerts=0
+pid=87118 etime=53:14 rss=2738.0MB alerts=1
+pid=87118 etime=58:14 rss=2719.0MB alerts=1
+pid=87118 etime=01:03:15 rss=2312.0MB alerts=0
+pid=87118 etime=01:08:15 rss=2162.0MB alerts=0
+IM=ok MAIL=ok
+pid=87118 etime=01:13:15 rss=2862.0MB alerts=1
+pid=87118 etime=01:18:37 rss=2737.0MB alerts=1
+pid=87118 etime=01:23:37 rss=3141.0MB alerts=1
+pid=87118 etime=01:28:38 rss=2617.0MB alerts=1
+pid=87118 etime=01:33:38 rss=2824.0MB alerts=1
+pid=87118 etime=01:38:38 rss=2656.0MB alerts=1
+pid=87118 etime=01:43:39 rss=2474.0MB alerts=0
+IM=fail MAIL=fail
+WARN 飞书发送失败，已补发邮件并记录
+pid=87118 etime=01:48:39 rss=2880.0MB alerts=1
+pid=87118 etime=01:53:52 rss=3097.0MB alerts=1
+pid=87118 etime=01:58:52 rss=2064.0MB alerts=0
+IM=fail MAIL=fail
+WARN 飞书发送失败，已补发邮件并记录
+pid=87118 etime=02:03:52 rss=3271.0MB alerts=1
+pid=87118 etime=02:09:03 rss=3327.0MB alerts=1
+pid=87118 etime=02:14:04 rss=3230.0MB alerts=1
+pid=87118 etime=02:19:04 rss=3555.0MB alerts=1
+pid=87118 etime=02:24:04 rss=3582.0MB alerts=1
+pid=87118 etime=02:29:04 rss=3394.0MB alerts=1
+IM=fail MAIL=fail
+WARN IM/MAIL 均失败，仅留档；不补发兜底邮件
+pid=87118 etime=02:34:05 rss=3698.0MB alerts=1
+pid=87118 etime=02:39:49 rss=3717.0MB alerts=1
+pid=87118 etime=02:44:49 rss=3550.0MB alerts=1
+pid=87118 etime=02:49:49 rss=3386.0MB alerts=1
+pid=87118 etime=02:54:50 rss=3536.0MB alerts=1
+pid=87118 etime=02:59:50 rss=3757.0MB alerts=1
+IM=fail MAIL=fail
+WARN IM/MAIL 均失败，仅留档；不补发兜底邮件
+pid=87118 etime=03:04:50 rss=3611.0MB alerts=1
+pid=87118 etime=03:11:22 rss=1228.0MB alerts=0
+pid=87118 etime=03:16:22 rss=3589.0MB alerts=1
+pid=87118 etime=03:21:22 rss=3648.0MB alerts=1
+pid=87118 etime=03:26:22 rss=3470.0MB alerts=1
+pid=87118 etime=03:31:23 rss=2560.0MB alerts=0
+IM=fail MAIL=fail
+WARN IM/MAIL 均失败，仅留档；不补发兜底邮件
+pid=87118 etime=03:36:23 rss=3701.0MB alerts=1
+pid=87118 etime=03:42:24 rss=3611.0MB alerts=1
+pid=87118 etime=03:47:24 rss=3369.0MB alerts=1
+pid=87118 etime=03:52:25 rss=3726.0MB alerts=1
+pid=87118 etime=03:57:25 rss=3649.0MB alerts=1
+pid=87118 etime=04:02:25 rss=3718.0MB alerts=1
+IM=ok MAIL=fail
+pid=87118 etime=04:07:25 rss=3687.0MB alerts=1
+pid=87118 etime=04:12:45 rss=3566.0MB alerts=1
+pid=87118 etime=04:17:46 rss=3925.0MB alerts=1
+pid=87118 etime=04:22:46 rss=3469.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=87118 etime=04:27:46 rss=2842.0MB alerts=1
+pid=87118 etime=04:32:50 rss=3742.0MB alerts=1
+IM=ok MAIL=ok
+pid=87118 etime=04:37:50 rss=3498.0MB alerts=1
+pid=87118 etime=04:43:22 rss=3834.0MB alerts=1
+pid=87118 etime=04:48:23 rss=3402.0MB alerts=1
+pid=87118 etime=04:53:23 rss=3977.0MB alerts=1
+IM=ok MAIL=fail
+IM=ok MAIL=fail
+pid=51801 etime=02:04 rss=2850.0MB alerts=2
+pid=51801 etime=11:09 rss=2961.0MB alerts=1
+pid=51801 etime=16:09 rss=2926.0MB alerts=1
+pid=51801 etime=21:10 rss=3004.0MB alerts=1
+pid=51801 etime=26:10 rss=3110.0MB alerts=1
+pid=51801 etime=31:10 rss=3131.0MB alerts=1
+IM=fail MAIL=ok
+WARN 飞书发送失败，已补发邮件并记录
+pid=51801 etime=36:10 rss=3306.0MB alerts=1
+IM=ok MAIL=fail
+pid=51801 etime=41:52 rss=3004.0MB alerts=1
+pid=51801 etime=47:17 rss=2727.0MB alerts=1
+pid=51801 etime=52:18 rss=1556.0MB alerts=0

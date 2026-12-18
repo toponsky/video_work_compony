@@ -17,8 +17,23 @@ DSH web 重启后约 1 分钟内，dsh-im 的 /api/dsh-im/delivery/messages 路�
     时，把重试上限延到 BOT_RECONNECT_RETRY_SEC（60s），避免 8s 内没连回来就误报「飞书通道失效」；
     其他 404/5xx 仍只做 8s 快速重试；
   - 全部目标都 sent:true 才算成功；任一目标失败即返回非 0（alert.py 会发兜底邮件）。
+  - 2026-12-18 15:48（11:57 告警后续）：IM 的 3 个目标 = 1 飞书 + 2 邮箱；Gmail 日发送额度被
+    告警风暴打满后，邮箱目标返回 HTTP 502 delivery-failed，但飞书目标已 `{"sent":true}`。
+    旧版「全部目标成功才返回 0」把「飞书已送达」误报成「IM 失败/飞书通道失效」，还会让
+    alert.py 撤销去重记录 → 下轮重复告警。
+    新增 `--feishu-ok-suffices`（alert.py 使用）：只要有飞书目标且**所有飞书目标**都 sent:true，
+    就按成功返回；邮箱等非飞书目标失败只打印 `IM_PARTIAL` 提示，不拖累告警判定。
+    不带该开关时保持原语义：全部目标成功才返回 0。
+  - 2026-12-18 13:05 事故（本会话，session-508ce723）：DSH 刚过启动窗口（age=112s）时，
+    一个邮箱目标 `tgt_ddbd78837e1e50b2` 的 POST 被对端直接关连接
+    （`Remote end closed connection without response`），飞书与另一邮箱已 sent:true。
+    urllib 在 getresponse() 阶段抛的是 http.client 原始异常（RemoteDisconnected /
+    ConnectionResetError，不是 URLError），旧版落进 `except Exception` → 误判「不可重试」，
+    第 1 次失败就放弃 → alert.py 误发「!! 飞书通道失效」兜底邮件。
+    现在把「对端未发响应即关连接 / 连接被重置」统一判为可重试（启动窗口 120s、老进程 8s 内重试）；
+    超时(45s) 仍不重试，避免重复消息。
 """
-import argparse, json, os, socket, subprocess, sys, time, urllib.error, urllib.request
+import argparse, http.client, json, os, socket, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL = os.path.join(ROOT, "state", "im-channel.json")
@@ -107,6 +122,11 @@ def _post(ep, bot, target, text):
         reason = getattr(e, "reason", e)
         retryable = not isinstance(reason, (socket.timeout, TimeoutError))
         return False, f"连接失败: {str(reason)[:100]}", retryable
+    except (http.client.RemoteDisconnected, http.client.BadStatusLine,
+            ConnectionResetError, ConnectionAbortedError, BrokenPipeError) as e:
+        # 2026-12-18 13:05：对端在发状态码前关连接。urllib 不把它包成 URLError（getresponse()
+        # 直接抛 http.client 原始异常），旧版落进 except Exception → 误判不可重试；按可重试处理。
+        return False, f"连接中断: {str(e)[:100]}", True
     except (socket.timeout, TimeoutError):
         # 请求可能已送达，不重试，避免重复消息
         return False, "超时(45s)", False
@@ -114,7 +134,16 @@ def _post(ep, bot, target, text):
         return False, str(e)[:120], False
 
 
-def send(subject, body, wait=120.0, interval=3.0, verbose=True):
+def _kind(bot):
+    """目标所属通道类型：飞书 bot_* / 邮箱 email_* / 其他。"""
+    if str(bot).startswith("bot_"):
+        return "feishu"
+    if str(bot).startswith("email_"):
+        return "email"
+    return "other"
+
+
+def send(subject, body, wait=120.0, interval=3.0, verbose=True, feishu_ok_suffices=False):
     ep, pairs, src = load()
     if not ep:
         print("NO_IM_CONFIG 找不到 dsh-im 配置"); return False
@@ -165,11 +194,20 @@ def send(subject, body, wait=120.0, interval=3.0, verbose=True):
         time.sleep(min(interval, left))
     for bot, t in pending:
         done[(bot, t)] = False
-    failed = [t for bot, t in pairs if not done.get((bot, t))]
-    if failed:
-        print(f"IM_FAIL 失败目标 {len(failed)}/{len(pairs)}: {', '.join(failed)}")
-        return False
-    return True
+    failed_pairs = [(bot, t) for bot, t in pairs if not done.get((bot, t))]
+    if not failed_pairs:
+        return True
+    # 2026-12-18 15:48 事故：Gmail 日限额耗尽后，dsh-im 的 2 个邮箱目标（bot_id 以 email_ 开头）
+    # 全部 HTTP 502，只有飞书目标 sent:true；旧逻辑把「3 目标任一失败」判成 IM_FAIL，导致
+    # dsh_watch 每次告警都记 IM=fail、alert.py 误以为飞书挂了。
+    # `--feishu-ok-suffices`：所有飞书目标都 sent:true 时按成功返回；其余失败目标打印 IM_PARTIAL。
+    feishu_pairs = [(b, t) for b, t in pairs if _kind(b) == "feishu"]
+    if feishu_ok_suffices and feishu_pairs and all(done.get((b, t)) for b, t in feishu_pairs):
+        print(f"IM_PARTIAL 飞书目标已送达 {len(feishu_pairs)}/{len(feishu_pairs)}；"
+              f"失败 {len(failed_pairs)}/{len(pairs)}: {', '.join(t for _, t in failed_pairs)}")
+        return True
+    print(f"IM_FAIL 失败目标 {len(failed_pairs)}/{len(pairs)}: {', '.join(t for _, t in failed_pairs)}")
+    return False
 
 
 if __name__ == "__main__":
@@ -179,6 +217,9 @@ if __name__ == "__main__":
     ap.add_argument("--wait", type=float, default=120.0,
                     help="DSH 启动窗口内可重试错误的重试上限（秒，默认 120）")
     ap.add_argument("--interval", type=float, default=3.0, help="重试间隔（秒，默认 3）")
+    ap.add_argument("--feishu-ok-suffices", action="store_true",
+                    help="所有飞书目标送达即算成功（邮箱等次目标失败只提示 IM_PARTIAL）")
     a = ap.parse_args()
     body = a.body or (open(a.body_file, encoding="utf-8").read() if a.body_file else "")
-    sys.exit(0 if send(a.subject, body, wait=a.wait, interval=a.interval) else 1)
+    sys.exit(0 if send(a.subject, body, wait=a.wait, interval=a.interval,
+                       feishu_ok_suffices=a.feishu_ok_suffices) else 1)

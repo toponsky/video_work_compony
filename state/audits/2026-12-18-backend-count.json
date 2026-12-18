@@ -1,7 +1,104 @@
 {
  "day": "2026-12-18",
- "status": "unavailable",
- "equal": null,
- "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-18T08:58:43+00:00"
+ "checked_at": "2026-12-18T18:28:35+00:00",
+ "backend_count": 5,
+ "central_count": 5,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 5,
+ "central": [
+  {
+   "slug": "20261218-dance-rabbit-mei-v15",
+   "title": "我一拍就够妖娆吧",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-18T18:04:41+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261216-c25-orange-3shot",
+   "title": "我妈寄了十斤橘子",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-18T18:02:26+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261216-c27-dogtable-3shot",
+   "title": "狗比我先上桌",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-18T15:48:15+00:00",
+   "video_id": "UzFfBgAAxNyTRCZyB2DHkszT4DCaG0AfRUFapTGWebhdnTsWwQ"
+  },
+  {
+   "slug": "20261217-insight-cc-hotpot",
+   "title": "热菜别等凉",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-18T08:33:32+00:00",
+   "video_id": "UzFfBgAAxPGTHBZqenbHkszT4DCaiE5DXo-ymj-ws87hyQ9vCQ"
+  },
+  {
+   "slug": "20261217-news-seniorcycle",
+   "title": "爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-18T08:31:59+00:00",
+   "video_id": "UzFfBgAAxPaTaEkoE3HHkszT4DCarXeEFQ8bgeb9U1aEjhwVnQ"
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15079504909444714510",
+   "short_title": "我一拍就够妖娆吧",
+   "create_time": 1797617067,
+   "_iso": "2026-12-18T18:04:27+00:00",
+   "desc": "夜广场烟花下，一只小白兔一拍手就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成"
+  },
+  {
+   "object_id": "15079503777926877226",
+   "short_title": "我妈寄了十斤橘子",
+   "create_time": 1797616932,
+   "_iso": "2026-12-18T18:02:12+00:00",
+   "desc": "我妈说家里的橘子熟了，给我寄了十斤。取出来一个个擦干净才装箱，袋底有张纸条，是我妈的字：今年咱家那棵树没结，这是村口买的；怕我嫌土，就说家里的。橘子皮都擦过了。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
+  {
+   "object_id": "15079436241890775048",
+   "short_title": "狗比我先上桌",
+   "create_time": 1797608881,
+   "_iso": "2026-12-18T15:48:01+00:00",
+   "desc": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
+  {
+   "object_id": "15079371755138781221",
+   "short_title": "热菜别等凉",
+   "create_time": 1797601193,
+   "_iso": "2026-12-18T13:39:53+00:00",
+   "desc": "热菜别等凉。半夜撞见丈夫把整锅汤放桌上晾，她火了：跟你说了放凉才能进冰箱！丈夫一句「你妈说的」，她查完手机愣住：热的直接放冰箱才对——默默把锅塞进冰箱。……当我没说。本视频由 AI 生成。#生活小妙招 #热菜 #冰箱 #AI生成"
+  },
+  {
+   "object_id": "15079370947312357410",
+   "short_title": "高考改革放慢：3科新考纲给时间",
+   "create_time": 1797601097,
+   "_iso": "2026-12-18T13:38:17+00:00",
+   "desc": "爱尔兰教育部长 12 月 15 日宣布调整高考（Leaving Certificate）改革节奏：数学、爱尔兰语、家政新考纲给更多开发时间；启动两项独立审查（科目开发流程与评估框架）；高阶数学 CAO 加分将复审，本次宣布不影响 2027 届考生与在读学生。本视频由 AI 生成。#爱尔兰 #教育 #高考 #AI生成"
+  }
+ ]
 }

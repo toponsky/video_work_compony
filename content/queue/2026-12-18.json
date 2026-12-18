@@ -5,7 +5,7 @@
  "built_at": "2026-12-16T22:30:00+00:00",
  "built_by": "开发部 · 22:30 建队列班（session-df77c838；12-16 22:30 建队窗；值班经理 db051b1d 22:20 落 s3–s5 骨架；协调员 23:25 换 s3=B3；本班按 company/23 四查+闸复核补全；只建队列：不出片、不渲染、不发布、不注册中台）",
  "built_actual_at": "2026-12-16T23:02:55+00:00",
- "note": "12-18 建队（22:20 落盘 + 23:26 换 s3）：s1 SC v5 / s2 CC / s3 B3 c27-3shot 703a37cb（审查部 23:23:50 终签；fails=[]；motion 4.2；punch 25.9/+0.07；E4 0；gap 0.01）/ s4 c25-3shot = 4 ready（全 审查部 终签）；s5 空 + empty[5] + 报备（v15 未成）→ 4/5；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；12-18 08:30 [1,2] / 12:30 [3] / 18:00 [4]；**c27 2镜 7d9fdde4 回 备选（12-19 候选）**；12-18 发布 全 审查部 签；sph 300342（协调员 owner；看守 16622）→ 08:15 未恢复 → 降级 dy+xhs+partial+报备。\n【2026-12-16 23:31 建队班复核同步】协调员 23:25 换片后复跑：gate_align --queue **4 OK/0 FAIL**；precheck **4 可发/0 坏**；buffer_scan **16+1**（c27 2镜回池；G5-可用 1）；blocked 已去 B3；s3.backup=已签 c27 2镜（7d9fdde4）；c27 2镜 亦为 12-19 s3 候选；审计：state/audit/2026-12-16-queue-2026-12-18-audit.md。｜05:56 协调员：slot5=v15 78ec6d1e8ba2（审查部 05:44:06）→ 12-18 **5/5**（SC/CC/B3/c25/v15）；empty_slots=[]。｜【2026-12-17 05:50 建队班复核同步】按 05:56 协调员回填 v15 后复跑：gate_align --queue **5 OK/0 FAIL**；precheck **5 可发/0 坏**；`empty_slots: []`；gate_state / empty_slots_note / schedule_note 已同步为 5/5（原 4/5 旧元数据）；v15 四查过（qc 05:44:06 > final 00:56:47；fails=[]；human 审查部 05:44:06 六项；sha256_12=78ec6d1e8ba2=final；qca 一致）。",
+ "note": "12-18 建队（22:20 落盘 + 23:26 换 s3）：s1 SC v5 / s2 CC / s3 B3 c27-3shot 703a37cb（审查部 23:23:50 终签；fails=[]；motion 4.2；punch 25.9/+0.07；E4 0；gap 0.01）/ s4 c25-3shot = 4 ready（全 审查部 终签）；s5 空 + empty[5] + 报备（v15 未成）→ 4/5；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；12-18 08:30 [1,2] / 12:30 [3] / 18:00 [4]；**c27 2镜 7d9fdde4 回 备选（12-19 候选）**；12-18 发布 全 审查部 签；sph 300342（协调员 owner；看守 16622）→ 08:15 未恢复 → 降级 dy+xhs+partial+报备。\n【2026-12-16 23:31 建队班复核同步】协调员 23:25 换片后复跑：gate_align --queue **4 OK/0 FAIL**；precheck **4 可发/0 坏**；buffer_scan **16+1**（c27 2镜回池；G5-可用 1）；blocked 已去 B3；s3.backup=已签 c27 2镜（7d9fdde4）；c27 2镜 亦为 12-19 s3 候选；审计：state/audit/2026-12-16-queue-2026-12-18-audit.md。｜05:56 协调员：slot5=v15 78ec6d1e8ba2（审查部 05:44:06）→ 12-18 **5/5**（SC/CC/B3/c25/v15）；empty_slots=[]。｜【2026-12-17 05:50 建队班复核同步】按 05:56 协调员回填 v15 后复跑：gate_align --queue **5 OK/0 FAIL**；precheck **5 可发/0 坏**；`empty_slots: []`；gate_state / empty_slots_note / schedule_note 已同步为 5/5（原 4/5 旧元数据）；v15 四查过（qc 05:44:06 > final 00:56:47；fails=[]；human 审查部 05:44:06 六项；sha256_12=78ec6d1e8ba2=final；qca 一致）。｜18:18 协调员：12-18 = 5/5 ALL_OK（SC 13:38:32 / CC 13:39:58 补 sph；B3 15:48:15 迟 3h18m；c25 18:02:26；v15 18:04:41）；注意 B3 时间线与迟因；12h 20:31/20:33（SC/CC dy+xhs；sph 01:38/01:39 另复核）/03:48 B3/06:02 c25/06:04 v15；事故：重启风暴 10:50–13:03 + 17:59 二次 OOM + sph 300333 + B3 迟 3h18m + CC dy 并发清理。",
  "schedule": {
   "08:30": [
    1,
@@ -50,7 +50,7 @@
    "title": "爱尔兰高考改革放慢：数学、爱尔兰语、家政新考纲给更多时间，高阶数学加分要复审",
    "short": "高考改革放慢：3科新考纲给时间",
    "desc": "爱尔兰教育部长 12 月 15 日宣布调整高考（Leaving Certificate）改革节奏：数学、爱尔兰语、家政新考纲给更多开发时间；启动两项独立审查（科目开发流程与评估框架）；高阶数学 CAO 加分将复审，本次宣布不影响 2027 届考生与在读学生。本视频由 AI 生成。#爱尔兰 #教育 #高考 #AI生成",
-   "status": "published_partial",
+   "status": "published",
    "platform": "sph",
    "line": "新闻",
    "gate": "ready",
@@ -59,13 +59,13 @@
    "qc": "content/output/20261217-news-seniorcycle/qc.json",
    "sources": "content/output/20261217-news-seniorcycle/sources.md",
    "event_date": "2026-12-15",
-   "note": "Senior Cycle 政策题（事件 2026-12-15 18:20 → 12-17 08:30 = 38.2h，政策类 72h 例外；需求 L2-weak 如实；值班 23:05 批准）。成片：48.21s（装配 48.208） / 1080×1920 / 17,221,921B / sha256 4dcedb8b047a / mtime 2026-12-16T00:17:57；G5 新闻组 2026-12-16T00:23:46 六项（sha256_12=4dcedb8b047a 一致；qc_assembly.final 已补）；qc mtime 00:25:22 > final ✓；fails=[]、−16.09 LUFS、TP −4.5、motion 1.3；audio_gap OK container 48.21/decoded 48.21/gap 0.0；ASR 从成片音轨（strict_qc 解码）；subject_ratio min 17.12%≥10%；锚点 9/9 OK；静音闸 PASS。gate_align --slug 20261217-news-seniorcycle → GATE_ALIGN_OK｜1 OK / 0 FAIL（00:25:28）。时间轴 v3：hook 141→136f、s2 141→136f、s3/s4 124→119f、m2 141→136f → 48.209s（spec 已同步 48.21/9 镜/9 锚）。口径：政策未落地/只说宣布的措施与时间表/不预测；三点不变项片内讲清；CAO 加分=要复审+不影响 2027 届高阶数学考生。ASR 披露：medium 复核「爱尔兰语」正确；「家政」被转写为同音「加证」(jiāzhèng)——非漏字/非数字，字幕与图表均为「家政」。 ｜12-16 16:25 值班：因 RPPI 11:00 上线（21.5h≤24h，需求 1,973/1,299 >> 351），12-17 slot1 换 RPPI → 本片 顺延 12-18 slot1（62.2h≤72h 政策例外；12-16 00:23:46 已签 不追溯；审查部 是否 重签 待定）\n【2026-12-16 19:08 主管】Senior Cycle **v4 重签版**已交：final **c942bf2aaaf7** / 48.208s / 17,291,460B（mtime 19:03）；qc fails=[] / E4 hits=[] / ASR 0.913–1.0（4 处同音披露）/ −16.09；审查部 16:53 打回全修（subs 10→8 逐句对齐、图卡 s5/s6/s7、AI 左下、sources 4 引文、12-18=62.2h）；short 改 15 字「高考改革放慢：3科新考纲给时间」→ **等审查部 12-17 重签**（签后才可发）；旧 sha 4dcedb8b 作废。\n【2026-12-16 19:38 主管】seniorcycle **v5**（badge 整片左下 + sources 重写 §二·4/c1 补「现考生不受影响」）：sha **9a6d58d1b471** / 48.208s / 17,078,778B；qc fails=[] / E4 [] / ASR 0.913–1.0 / −16.09；**等审查部重签（12-18 08:30 前）**；short 15 字不变；旧 4dcedb8b / c942bf2a 作废。\n【2026-12-16 19:55 主管】审查部 **19:41:49 重签**（v5 9a6d58d1b471）+ 06-qc.md 19:43 → gate_align 1 OK/0 FAIL → **回填 ready**。\n【2026-12-16 22:16 审查部重签】v5 9a6d58d1b471 六项 + sha256_12 + qc_sha12=b4bc93c5b36b（旧 4dcedb8b/c942bf2a 作废）；22:30 建队班四查+gate 复跑全过 → 12-18 slot1 ready；新片发布日 ≥12-17 口径审查部终签 ✓。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph｜08:36 更正：实际错误码 **300333 / AUTH_FAIL**（真失效，非 ego；脚本降级文案硬写 300342，已报开发部）；首发 dy 08:31:20 / xhs 08:31:59 成功；waiting 扫后 `publish_all --slot 1 --platforms sph` 补 sph",
+   "note": "Senior Cycle 政策题（事件 2026-12-15 18:20 → 12-17 08:30 = 38.2h，政策类 72h 例外；需求 L2-weak 如实；值班 23:05 批准）。成片：48.21s（装配 48.208） / 1080×1920 / 17,221,921B / sha256 4dcedb8b047a / mtime 2026-12-16T00:17:57；G5 新闻组 2026-12-16T00:23:46 六项（sha256_12=4dcedb8b047a 一致；qc_assembly.final 已补）；qc mtime 00:25:22 > final ✓；fails=[]、−16.09 LUFS、TP −4.5、motion 1.3；audio_gap OK container 48.21/decoded 48.21/gap 0.0；ASR 从成片音轨（strict_qc 解码）；subject_ratio min 17.12%≥10%；锚点 9/9 OK；静音闸 PASS。gate_align --slug 20261217-news-seniorcycle → GATE_ALIGN_OK｜1 OK / 0 FAIL（00:25:28）。时间轴 v3：hook 141→136f、s2 141→136f、s3/s4 124→119f、m2 141→136f → 48.209s（spec 已同步 48.21/9 镜/9 锚）。口径：政策未落地/只说宣布的措施与时间表/不预测；三点不变项片内讲清；CAO 加分=要复审+不影响 2027 届高阶数学考生。ASR 披露：medium 复核「爱尔兰语」正确；「家政」被转写为同音「加证」(jiāzhèng)——非漏字/非数字，字幕与图表均为「家政」。 ｜12-16 16:25 值班：因 RPPI 11:00 上线（21.5h≤24h，需求 1,973/1,299 >> 351），12-17 slot1 换 RPPI → 本片 顺延 12-18 slot1（62.2h≤72h 政策例外；12-16 00:23:46 已签 不追溯；审查部 是否 重签 待定）\n【2026-12-16 19:08 主管】Senior Cycle **v4 重签版**已交：final **c942bf2aaaf7** / 48.208s / 17,291,460B（mtime 19:03）；qc fails=[] / E4 hits=[] / ASR 0.913–1.0（4 处同音披露）/ −16.09；审查部 16:53 打回全修（subs 10→8 逐句对齐、图卡 s5/s6/s7、AI 左下、sources 4 引文、12-18=62.2h）；short 改 15 字「高考改革放慢：3科新考纲给时间」→ **等审查部 12-17 重签**（签后才可发）；旧 sha 4dcedb8b 作废。\n【2026-12-16 19:38 主管】seniorcycle **v5**（badge 整片左下 + sources 重写 §二·4/c1 补「现考生不受影响」）：sha **9a6d58d1b471** / 48.208s / 17,078,778B；qc fails=[] / E4 [] / ASR 0.913–1.0 / −16.09；**等审查部重签（12-18 08:30 前）**；short 15 字不变；旧 4dcedb8b / c942bf2a 作废。\n【2026-12-16 19:55 主管】审查部 **19:41:49 重签**（v5 9a6d58d1b471）+ 06-qc.md 19:43 → gate_align 1 OK/0 FAIL → **回填 ready**。\n【2026-12-16 22:16 审查部重签】v5 9a6d58d1b471 六项 + sha256_12 + qc_sha12=b4bc93c5b36b（旧 4dcedb8b/c942bf2a 作废）；22:30 建队班四查+gate 复跑全过 → 12-18 slot1 ready；新片发布日 ≥12-17 口径审查部终签 ✓。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph｜08:36 更正：实际错误码 **300333 / AUTH_FAIL**（真失效，非 ego；脚本降级文案硬写 300342，已报开发部）；首发 dy 08:31:20 / xhs 08:31:59 成功；waiting 扫后 `publish_all --slot 1 --platforms sph` 补 sph｜13:38:32 视频号补发成功（13:37 扫码恢复后看守自动补 sph；ledger channels=success；中台 id101 三平台齐 [sph,douyin,xhs]，published_at 已恢复首发 08:31:59）；首发 dy 08:31:20 / xhs 08:31:59；待补已闭环",
    "backup_note": "无备选：无合规当天题材 → 空档报备，不拿旧闻顶。",
    "sha256": "9a6d58d1b471",
    "duration": 48.21,
    "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 19:27:02（17,078,778B；sha256 9a6d58d1b471）= qc_assembly.final.sha ✓；qc 22:16:04 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:04 六项 + sha256_12=9a6d58d1b471 + qc_sha12=b4bc93c5b36b；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.0（48.21/48.21）；vo_qc −16.1 / TP −4.5 / fails=[]；E4 hits=[]；badge 全片常驻左下；subject_ratio min 17.14%≥10%；anchors 9/9；sources 4 引文；short 15 字符无 _BAD_UI_CHARS；check_spec PASS；未发布（ledger 0 命中）。",
    "sha": "9a6d58d1b471",
-   "published_at": "2026-12-18T08:31:59.534020+00:00"
+   "published_at": "2026-12-18T13:38:32+00:00"
   },
   {
    "slot": 2,
@@ -74,7 +74,7 @@
    "title": "热菜别等凉",
    "short": "热菜别等凉",
    "desc": "热菜别等凉。半夜撞见丈夫把整锅汤放桌上晾，她火了：跟你说了放凉才能进冰箱！丈夫一句「你妈说的」，她查完手机愣住：热的直接放冰箱才对——默默把锅塞进冰箱。……当我没说。本视频由 AI 生成。#生活小妙招 #热菜 #冰箱 #AI生成",
-   "status": "published_partial",
+   "status": "published",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -84,9 +84,9 @@
    "sha256": "3b53be6282e3bc229767de8e3c05392ba1c2754410d81e05d7d56a081be8f052",
    "duration": 15.54,
    "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 03:17:34（7,836,286B；sha256 3b53be6282e3）= qc_assembly.final.sha ✓；qc 22:16:03 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:03 六项 + sha256_12=3b53be6282e3 + qc_sha12=dd433b807b73；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.0（15.54/15.54）；ASR 1.000·0.909·0.897（medium；末句「当我没说」完整）；−15.14 LUFS / peak −2.3；motion 3.1；E4 0；badge 32/32；未发布。",
-   "note": "CC 反转/故事型首验《热菜别等凉》（12-17 备货第 11 条；CFO 特批 D-20261215-09 test_only 1 条）；15.54s / 3 镜 5/5/5 / 0 新图（qwen_compose）；反转落点 10.33s（镜3 首帧手机→愣住）；结尾「当我没说」；S1 她 + S2 丈夫画外（不出人）；12-17 审查部复签 **2026-12-16T20:32:18**（sha 3b53be62；旧签 生活真相组 12-16 03:24:17 记 prev_*）；12-18 08:30 slot2。\n【2026-12-16 22:16 审查部重签】3b53be6282e3 六项 + sha + qc_sha12=dd433b807b73（原 20:32:18 签补指纹）；22:30 建队班复跑全过 → 12-18 slot2 ready。｜缺视频号(300342)，已降级发小红书；抖音失败，待补 sph｜08:36 更正：实际错误码 **300333 / AUTH_FAIL**（非 300342）；xhs 08:33:31 成功；dy 首试 08:33:05 失败（ego Task space does not exist）→ 重试一次成功（08:34），queue/Pi/ledger 已更新；waiting 扫后 `publish_all --slot 2 --platforms sph` 补 sph",
+   "note": "CC 反转/故事型首验《热菜别等凉》（12-17 备货第 11 条；CFO 特批 D-20261215-09 test_only 1 条）；15.54s / 3 镜 5/5/5 / 0 新图（qwen_compose）；反转落点 10.33s（镜3 首帧手机→愣住）；结尾「当我没说」；S1 她 + S2 丈夫画外（不出人）；12-17 审查部复签 **2026-12-16T20:32:18**（sha 3b53be62；旧签 生活真相组 12-16 03:24:17 记 prev_*）；12-18 08:30 slot2。\n【2026-12-16 22:16 审查部重签】3b53be6282e3 六项 + sha + qc_sha12=dd433b807b73（原 20:32:18 签补指纹）；22:30 建队班复跑全过 → 12-18 slot2 ready。｜缺视频号(300342)，已降级发小红书；抖音失败，待补 sph｜08:36 更正：实际错误码 **300333 / AUTH_FAIL**（非 300342）；xhs 08:33:31 成功；dy 首试 08:33:05 失败（ego Task space does not exist）→ 重试一次成功（08:34），queue/Pi/ledger 已更新；waiting 扫后 `publish_all --slot 2 --platforms sph` 补 sph｜13:39:58 视频号补发成功（13:37 扫码恢复后看守自动补 sph；ledger channels=success；中台 id102 三平台齐 [sph,douyin,xhs]，published_at 已恢复首发 08:33:32）；首发 xhs 08:33:31 / dy 08:34:17；待补已闭环",
    "backup_note": "无已签备选：池内 washveg（旧签 生活真相组 12-13，无 qc_sha12）未审查部重签 → 不写 backup 字段（避免 ensure_playable 降级绕过 QC 闸自动顶未签片）；若 CC 异常 → 先送 审查部 重签 washveg，或报备空槽。",
-   "published_at": "2026-12-18T08:33:32.017103+00:00"
+   "published_at": "2026-12-18T13:39:58+00:00"
   },
   {
    "slot": 3,
@@ -95,7 +95,7 @@
    "title": "狗比我先上桌",
    "short": "狗比我先上桌",
    "desc": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -104,11 +104,11 @@
    "qc": "content/output/20261216-c27-dogtable-3shot/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "【23:36 协调员换片】slot3：c27 2镜（7d9fdde4）→ **B3 3镜 v3 `703a37cb69c4`**（29.0s / 25,736,092B / 23:04:36；审查部 **23:23:50** 终签；`qc_sha12=9ac17972cb89`）；旧 e69ea855（误烧 _subs.ass）→ final-v5-subsburnt 留档；**c27 2镜 7d9fdde4 回备选**（已签，可顶 12-19 slot3）。B3 其余：shot1 重渲（狗 0.0 起在茶几/无纸箱/不消失/无跳切）；E4 0；ASR 0.958/0.966/0.897；punch 25.90 vs 25.83（+0.07）；badge 左下；gap 0.01；无字幕烧入。",
+   "note": "【23:36 协调员换片】slot3：c27 2镜（7d9fdde4）→ **B3 3镜 v3 `703a37cb69c4`**（29.0s / 25,736,092B / 23:04:36；审查部 **23:23:50** 终签；`qc_sha12=9ac17972cb89`）；旧 e69ea855（误烧 _subs.ass）→ final-v5-subsburnt 留档；**c27 2镜 7d9fdde4 回备选**（已签，可顶 12-19 slot3）。B3 其余：shot1 重渲（狗 0.0 起在茶几/无纸箱/不消失/无跳切）；E4 0；ASR 0.958/0.966/0.897；punch 25.90 vs 25.83（+0.07）；badge 左下；gap 0.01；无字幕烧入。｜18:18 协调员补时间线（审查部 18:47 请 PATCH）：**12:30 未发 → 15:48:15 发布（迟 3h18m）**；原因=DSH 重启风暴 10:50–13:03（793 kickstart/771 start；B3 发布链被反复打断）；**真实三平台时刻：sph 15:48:16（publish_sph_api 直发）/ dy 15:48:52 / xhs 15:49:18**；ledger channels/douyin/xhs success；Pi 三平台齐 [sph,douyin,xhs]；12h = 03:48（12-19）；B3 3镜 29s（T+2.3h 572/20.8%）。",
    "backup_note": "backup = 已签的 c27 2镜 `20261216-c27-dogtable`（7d9fdde4，25.5s，审查部 22:16:03）；未签候选（washveg/c26 等）不写进 backup 字段。",
    "sha256": "703a37cb69c4530c063bdec2c7d015fd5fe80b8e9370377ea249855eaa710427",
    "duration": 29.0,
-   "qcheck": "四查全过（2026-12-16 23:36 协调员换片核）：审查部 G5 **2026-12-16T23:23:50**（六项；qc_sha12=9ac17972cb89；复算一致；06-qc 已记）；qc.pdf 对 703a37cb69c4 对齐（qca=703a37cb，实算=703a37cb；fails=[]；ASR 0.958/0.966/0.897；E4 []；motion 4.2；LUFS −14.92；gap 0.01；punch 末句开口 25.90 vs spec 25.83 Δ+0.07；末句止 28.06）；gate_align --queue 4 OK/0 FAIL；29.0s / 25,736,092B / 1080×1920；无烧字幕（--no-subs 重装）；角标左下；未发布。",
+   "qcheck": "四查全过（2026-12-16 23:36 协调员换片核）：审查部 G5 **2026-12-16T23:23:50**（六项；qc_sha12=9ac17972cb89；复算一致；06-qc 已记）；qc.pdf 对 703a37cb69c4 对齐（qca=703a37cb，实算=703a37cb；fails=[]；ASR 0.958/0.966/0.897；E4 []；motion 4.2；LUFS −14.92；gap 0.01；punch 末句开口 25.90 vs spec 25.83 Δ+0.07；末句止 28.06）；gate_align --queue 4 OK/0 FAIL；29.0s / 25,736,092B / 1080×1920；无烧字幕（--no-subs 重装）；角标左下；未发布。｜18:18 协调员：发布 15:48:15（sph 15:48:16 / dy 15:48:52 / xhs 15:49:18）；verify/audit 12-18 5/5 ALL_OK；迟 3h18m 入事故账（重启风暴）。",
    "sha": "703a37cb69c4530c063bdec2c7d015fd5fe80b8e9370377ea249855eaa710427",
    "backup": {
     "slug": "20261216-c27-dogtable",
@@ -119,7 +119,8 @@
     "qc": "content/output/20261216-c27-dogtable/qc.json",
     "sha256": "7d9fdde495a938dcdce89ffe1debcac744de1300f0549740a9d298e0cb28574f",
     "note": "已签备选（2 镜 25.5s / 7d9fdde4 / 审查部 22:16:03；qc_sha12=a8da77742b2d）；B3 文件异常时降级可用（已签、未发布、sha 绑定一致）；亦为 12-19 slot3 候选。"
-   }
+   },
+   "published_at": "2026-12-18T15:48:15+00:00"
   },
   {
    "slot": 4,
@@ -128,7 +129,7 @@
    "title": "我妈寄了十斤橘子",
    "short": "我妈寄了十斤橘子",
    "desc": "我妈说家里的橘子熟了，给我寄了十斤。取出来一个个擦干净才装箱，袋底有张纸条，是我妈的字：今年咱家那棵树没结，这是村口买的；怕我嫌土，就说家里的。橘子皮都擦过了。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -142,7 +143,8 @@
    "sha256": "8a635a28e65e8eaf3dda63b18ddbdd2b3036618e4ec62c0a40886d305742e8e6",
    "duration": 29.0,
    "qcheck": "四查+闸全过（2026-12-16 22:30 建队班复核）：final 12-15 19:06:55（21,684,274B；sha256 8a635a28e65e）= qc_assembly.final.sha ✓；qc 22:16:03 > final ✓；fails=[]；human_checked **审查部** 2026-12-16T22:16:03 六项 + sha256_12=8a635a28e65e + qc_sha12=a2bbc9b8db59；gate_align GATE_ALIGN_OK 1 OK/0 FAIL；audio_gap OK 0.01（29.0/28.99）；ASR 1.0/0.929/0.857；−16.08 LUFS / peak −3.7；motion 2.3；E4 0；badge 左下全片；未发布。",
-   "sha": "8a635a28e65e8eaf3dda63b18ddbdd2b3036618e4ec62c0a40886d305742e8e6"
+   "sha": "8a635a28e65e8eaf3dda63b18ddbdd2b3036618e4ec62c0a40886d305742e8e6",
+   "published_at": "2026-12-18T18:02:26+00:00"
   },
   {
    "slot": 5,
@@ -151,7 +153,7 @@
    "title": "我一拍就够妖娆吧",
    "short": "我一拍就够妖娆吧",
    "desc": "夜广场烟花下，一只小白兔一拍手就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "跳舞",
    "gate": "ready",
@@ -163,7 +165,8 @@
    "sha256": "78ec6d1e8ba284cdb78b1868d9418d2dba45c485c519a7c49d62e922f040e317",
    "duration": 14.36,
    "qcheck": "四查全过（2026-12-17 05:56 协调员回填）：审查部 G5 **2026-12-17T05:44:06**（六项；qc_sha12=754b0ed24a69；sha 78ec6d1e8ba2 未变）；qc fails=[]；motion 6.4；E4 0；LUFS −15.09；peak −6.2；gap 0.09；ASR 全片 medium 实测无口播（幻听句）→ 跳舞线无口播可接受（实测证据）；badge 左下 8/8（抽帧 2s/5.2s/7.5s）+ 耳顶不裁；无字幕（ASSEMBLE_SUBS none）；画幅 58–62%（01:12 备案）；gate_align 1 OK/0 FAIL；14.36s / 13,416,895B / 1080×1920；未发布。",
-   "note": "【05:56 协调员回填】12-18 slot5 = v15《我一拍就够妖娆吧》（周五舞日；新编排：拍手钩子+交叉步/8 字胯/深波浪/单脚两周转/小跳/半转身/双爪高举；单镜 14s；文案 0–5.0s 顶部贴字 5.3s 淡出）；final 78ec6d1e8ba2 / 14.36s / 13,416,895B / 00:56；审查部签 05:44:06（qc_sha12=754b0ed24a69）；审查部注：送审迟到（00:58 qc→05:40 才送；08:15 硬线前签成）、生产 qc.asr=None 由审查部 asr_review 补记、whisperq.py NameError(os) 待开发部；需求单基线已更新「现行 55–62%」。"
+   "note": "【05:56 协调员回填】12-18 slot5 = v15《我一拍就够妖娆吧》（周五舞日；新编排：拍手钩子+交叉步/8 字胯/深波浪/单脚两周转/小跳/半转身/双爪高举；单镜 14s；文案 0–5.0s 顶部贴字 5.3s 淡出）；final 78ec6d1e8ba2 / 14.36s / 13,416,895B / 00:56；审查部签 05:44:06（qc_sha12=754b0ed24a69）；审查部注：送审迟到（00:58 qc→05:40 才送；08:15 硬线前签成）、生产 qc.asr=None 由审查部 asr_review 补记、whisperq.py NameError(os) 待开发部；需求单基线已更新「现行 55–62%」。",
+   "published_at": "2026-12-18T18:04:41+00:00"
   }
  ],
  "fallback_pool": {

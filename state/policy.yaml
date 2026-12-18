@@ -71,6 +71,8 @@ budget:
     monthly_cap_suspended: true
     hard_cap: 只用各平台现有余额，**不许超**（余额用尽即停）
     note: 鸣总 2026-12-13 定：休假期间不受本月预算限制；现有平台充值可全部用尽，但不能超
+  deepseek_daily_cap_cny: 15
+  deepseek_daily_cap_note: 鸣总 2026-12-18 定：DeepSeek 每天预算 ≤15 元（原假期口径 ≤17 元/天）；当日 deepseek 类目累计 >15 即停新增文本生产并报 CFO；平台余额硬顶（不许超）不变
 providers:
   volc:
     enabled: false

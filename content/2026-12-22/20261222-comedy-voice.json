@@ -1,0 +1,87 @@
+{
+ "slug": "20261222-comedy-voice",
+ "title": "我爸的 60 秒语音",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我爸的 60 秒语音",
+ "hook_sec": 3,
+ "hook_line": "我爸发来一串语音，怎么条条都是60秒？",
+ "reveal_line": "每条60秒，他是练着说的。",
+ "end_hook": "每条60秒，他是练着说的。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "手机（一列 60 秒语音条）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 0.8,
+  "reveal": "每条 60 秒，他是练着说的"
+ },
+ "note": "2026-12-18 搞笑组出 spec（12-22 s2）《我爸的 60 秒语音》：换母题（不复制妈寄东西）——爸妈不会用手机，却一直想办法跟你说话；2 镜 8.0+7.1=15.1s；hook「我爸的 60 秒语音」+hook_sec=3（前 3 秒上屏）；底牌后置「每条 60 秒，他是练着说的」；**末镜有尾帧**；爸爸只出声不出人；新图 3 张（s01/s02/s02_end）；punch 13.0/15.1/15.15 待渲后群测。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "我爸发来一串语音，怎么条条都是60秒？ 我点开一条，他问：闺女，吃了吗？ 我回：吃了。 下一条，还是60秒。",
+   "action": "她坐在沙发上划手机，把手机屏幕转向镜头（一整列 60 秒语音条）；点开一条、贴耳听、点头、回一句，再看镜头。",
+   "camera": "中全景锁定机位，客厅沙发茶几入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, a woman sits on a grey sofa holding a phone, the screen showing a long list of voice message bubbles, she holds it near her ear. Still moment, single frame, no motion, no readable text on the screen."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She sits on the sofa holding her phone, TILTS IT TOWARD the camera to show a long column of 60-second voice-message bubbles, then TAPS one, HOLDS THE PHONE TO HER EAR, nods, types a quick reply, then looks at camera. At 00.50 (S1): <d>[Chinese] 我爸发来一串语音，怎么条条都是60秒？</d> At 02.90 (S1): <d>[Chinese] 我点开一条，他问：闺女，吃了吗？</d> At 05.90 (S1): <d>[Chinese] 我回：吃了。</d> At 06.90 (S1): <d>[Chinese] 下一条，还是60秒。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, a soft voice-message chime.\nnon_diegetic_music: none.",
+   "seed": 88300071,
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She holds the phone up to her ear, listening to a voice message, a small nod, the phone screen showing a long column of voice-message bubbles. No readable text.",
+   "frames": 192,
+   "start": 0.0,
+   "end": 8.0
+  },
+  {
+   "dur": 7.292,
+   "line": "爸，你咋不打电话？ 他说：我怕说不到60秒。 每条60秒，他是练着说的。",
+   "action": "她再点开一条语音贴上耳朵听，表情软下来；把手机举到胸前看屏幕，轻轻点头。",
+   "camera": "中全景锁定机位，同机位，人物全身在画内，不推近。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, same room, the woman sits on the sofa with the phone held to her ear, eyes soft, a shelf of daylight behind her. Still moment, single frame, no motion."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She plays another voice message: she taps the phone, holds it to her ear, listens; then she TAPS again and holds the phone up near her chest and looks down at the screen, eyes softening. At 00.50 (S1): <d>[Chinese] 爸，你咋不打电话？</d> At 02.60 (S1): <d>[Chinese] 他说：我怕说不到60秒。</d> At 04.60 (S1): <d>[Chinese] 每条60秒，他是练着说的。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, a soft voice-message chime.\nnon_diegetic_music: none.",
+   "seed": 88300072,
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She has lowered the phone to her chest and looks down at the screen, one hand on her chest, eyes soft and warm, a small smile. The phone screen shows a long column of 60-second voice-message bubbles. No readable text.",
+   "frames": 175,
+   "start": 8.0,
+   "end": 15.292
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 13.0,
+  "punchline_text": "每条60秒，他是练着说的。",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "爸妈不会用手机，却一直在想办法跟你说话（新母题）",
+  "evidence": "L2：搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；本线近 7 天：均播 2,116 / 完播中位 50.8%（2026-12-14）；c21《一箱雪》56,000/58.3%；c20 2,008/57.1%；c15 3,049/61.6%",
+  "evidence_level": "L2",
+  "test_only": false
+ },
+ "duration_target": 15.292
+}

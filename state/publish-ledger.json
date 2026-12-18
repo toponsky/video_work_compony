@@ -751,6 +751,94 @@
    "status": "success",
    "error": "",
    "at": "2026-12-18T08:33:31"
+  },
+  "20261217-news-seniorcycle|2026-12-18|channels": {
+   "slug": "20261217-news-seniorcycle",
+   "day": "2026-12-18",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T13:38:32"
+  },
+  "20261217-insight-cc-hotpot|2026-12-18|channels": {
+   "slug": "20261217-insight-cc-hotpot",
+   "day": "2026-12-18",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T13:39:58"
+  },
+  "20261216-c27-dogtable-3shot|2026-12-18|channels": {
+   "slug": "20261216-c27-dogtable-3shot",
+   "day": "2026-12-18",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T15:48:16"
+  },
+  "20261216-c27-dogtable-3shot|2026-12-18|douyin": {
+   "slug": "20261216-c27-dogtable-3shot",
+   "day": "2026-12-18",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T15:48:52"
+  },
+  "20261216-c27-dogtable-3shot|2026-12-18|xhs": {
+   "slug": "20261216-c27-dogtable-3shot",
+   "day": "2026-12-18",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T15:49:18"
+  },
+  "20261216-c25-orange-3shot|2026-12-18|channels": {
+   "slug": "20261216-c25-orange-3shot",
+   "day": "2026-12-18",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:02:27"
+  },
+  "20261216-c25-orange-3shot|2026-12-18|douyin": {
+   "slug": "20261216-c25-orange-3shot",
+   "day": "2026-12-18",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:02:56"
+  },
+  "20261216-c25-orange-3shot|2026-12-18|xhs": {
+   "slug": "20261216-c25-orange-3shot",
+   "day": "2026-12-18",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:03:21"
+  },
+  "20261218-dance-rabbit-mei-v15|2026-12-18|channels": {
+   "slug": "20261218-dance-rabbit-mei-v15",
+   "day": "2026-12-18",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:04:42"
+  },
+  "20261218-dance-rabbit-mei-v15|2026-12-18|douyin": {
+   "slug": "20261218-dance-rabbit-mei-v15",
+   "day": "2026-12-18",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:05:11"
+  },
+  "20261218-dance-rabbit-mei-v15|2026-12-18|xhs": {
+   "slug": "20261218-dance-rabbit-mei-v15",
+   "day": "2026-12-18",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-18T18:05:35"
   }
  }
 }

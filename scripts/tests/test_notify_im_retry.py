@@ -11,7 +11,9 @@
     （2026-12-18 10:19 事故：8s 快速重试没等到重连，误报「飞书通道失效」）
 运行：python3 scripts/tests/test_notify_im_retry.py
 """
+import contextlib
 import importlib.util
+import io
 import json
 import threading
 import time
@@ -26,7 +28,7 @@ m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 S = {"n": 0, "fail_first": 2, "permanent": None, "by_target": None,
-     "reconnect_first": 0, "reconnect_forever": False}
+     "reconnect_first": 0, "reconnect_forever": False, "always_502": None}
 
 
 class H(BaseHTTPRequestHandler):
@@ -40,6 +42,10 @@ class H(BaseHTTPRequestHandler):
             body = json.dumps({"error": {"code": "bot-not-connected",
                                          "message": "bot-not-connected", "details": {}}}).encode()
             self.send_response(503)
+        elif S["always_502"] and tgt in S["always_502"]:
+            body = json.dumps({"error": {"code": "delivery-failed",
+                                         "message": "delivery-failed", "details": {}}}).encode()
+            self.send_response(502)
         elif S["by_target"] and tgt in S["by_target"]:
             body = json.dumps({"error": {"code": S["by_target"][tgt],
                                          "message": S["by_target"][tgt], "details": {}}}).encode()
@@ -150,6 +156,33 @@ ok = m.send("test8", "body", wait=120, interval=0.15)
 dt = time.time() - tt
 assert ok is False and dt < 1.5, (ok, dt)
 print("PASS 8: old-process 404 still quick-fails dt=%.2fs posts=%d" % (dt, S["n"]))
+
+# 9) 飞书主通道成功、2 个邮箱目标 502（Gmail 日限额）→ 仍返回 True（邮箱次通道失败不拖累告警）
+m.dsh_age_sec = lambda: 5000
+m.QUICK_RETRY_SEC = 0.3
+S.update(n=0, fail_first=0, permanent=None, by_target=None,
+         reconnect_first=0, reconnect_forever=False,
+         always_502={"tgt_e1", "tgt_e2"})
+m.load = lambda: (f"http://127.0.0.1:{port}",
+                  [("bot_f", "tgt_f"), ("email_e", "tgt_e1"), ("email_e", "tgt_e2")], "test")
+tt = time.time()
+ok = m.send("test9-default", "body", wait=0.5, interval=0.1)
+dt = time.time() - tt
+assert ok is False, "without --feishu-ok-suffices, legacy all-targets semantics must hold"
+print("PASS 9a: default all-targets -> False dt=%.2fs posts=%d" % (dt, S["n"]))
+tt = time.time()
+ok = m.send("test9", "body", wait=0.5, interval=0.1, feishu_ok_suffices=True)
+dt = time.time() - tt
+assert ok is True, "feishu delivered; email target failures must not fail the notification"
+assert dt < 2.0, dt
+print("PASS 9b: feishu ok + email targets 502 + flag -> True dt=%.2fs posts=%d" % (dt, S["n"]))
+
+# 10) 飞书主通道失败、邮箱次通道成功 → 仍返回 False（真飞书故障不能被邮箱成功掩盖）
+S.update(n=0, fail_first=0, permanent=None, by_target={"tgt_f": "target-rejected"},
+         reconnect_first=0, reconnect_forever=False, always_502=None)
+ok = m.send("test10", "body", wait=0.5, interval=0.1)
+assert ok is False, "primary (feishu) failure must return False even if email targets succeed"
+print("PASS 10: feishu fail + email ok -> False posts=%d" % S["n"])
 
 srv.shutdown()
 print("ALL NOTIFY_IM TESTS PASSED")
