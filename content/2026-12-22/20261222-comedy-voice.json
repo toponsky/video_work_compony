@@ -20,12 +20,12 @@
   "prop_visible_at_s": 0.8,
   "reveal": "每条 60 秒，他是练着说的"
  },
- "note": "2026-12-18 搞笑组出 spec（12-22 s2）《我爸的 60 秒语音》：换母题（不复制妈寄东西）——爸妈不会用手机，却一直想办法跟你说话；2 镜 8.0+7.1=15.1s；hook「我爸的 60 秒语音」+hook_sec=3（前 3 秒上屏）；底牌后置「每条 60 秒，他是练着说的」；**末镜有尾帧**；爸爸只出声不出人；新图 3 张（s01/s02/s02_end）；punch 13.0/15.1/15.15 待渲后群测。",
+ "note": "2026-12-18 搞笑组出 spec（12-22 s2）《我爸的 60 秒语音》：换母题（不复制妈寄东西）——爸妈不会用手机，却一直想办法跟你说话；2 镜 8.0+7.1=15.1s；hook「我爸的 60 秒语音」+hook_sec=3（前 3 秒上屏）；底牌后置「每条 60 秒，他是练着说的」；**末镜有尾帧**；爸爸只出声不出人；新图 3 张（s01/s02/s02_end）；punch 13.0/15.1/15.15 待渲后群测。｜2026-12-18 19:10 **审查部打回 2 项（motion 0.6 / 末镜大动作缺）→ 重做**：**四张静帧改站立版**（s01 坐→s01_end 站举手机；s02 站贴耳；s02_end 站、双手举手机对镜头）→ 4 张新图（c27 s01 作 ref）；s1/s2 action 加大（起身走两步晃手机跺脚 / 走位拍腿摇头→走到镜头前举手机），末镜大动作=双手举手机对镜头+暖笑；台词/锚/标题字/暖落点未动。",
  "shots": [
   {
    "dur": 8.0,
    "line": "我爸发来一串语音，怎么条条都是60秒？ 我点开一条，他问：闺女，吃了吗？ 我回：吃了。 下一条，还是60秒。",
-   "action": "她坐在沙发上划手机，把手机屏幕转向镜头（一整列 60 秒语音条）；点开一条、贴耳听、点头、回一句，再看镜头。",
+   "action": "她从沙发起身、走两步到镜头前、把手机举高晃一晃、一手叉腰、跺一下脚，再把手机贴到耳边。",
    "camera": "中全景锁定机位，客厅沙发茶几入画，人物全身在画内，不切镜。",
    "compose": {
     "scene": "assets/scenes/comedy-living.png",
@@ -34,9 +34,9 @@
     "prompt": "Medium wide locked shot, living room, a woman sits on a grey sofa holding a phone, the screen showing a long list of voice message bubbles, she holds it near her ear. Still moment, single frame, no motion, no readable text on the screen."
    },
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She sits on the sofa holding her phone, TILTS IT TOWARD the camera to show a long column of 60-second voice-message bubbles, then TAPS one, HOLDS THE PHONE TO HER EAR, nods, types a quick reply, then looks at camera. At 00.50 (S1): <d>[Chinese] 我爸发来一串语音，怎么条条都是60秒？</d> At 02.90 (S1): <d>[Chinese] 我点开一条，他问：闺女，吃了吗？</d> At 05.90 (S1): <d>[Chinese] 我回：吃了。</d> At 06.90 (S1): <d>[Chinese] 下一条，还是60秒。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, a soft voice-message chime.\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She STANDS UP from the sofa, WALKS TWO STEPS toward the camera, HOLDS THE PHONE UP HIGH toward the lens and SHAKES it, puts her other hand on her hip, STOMPS ONE FOOT, then lowers the phone to her ear. At 00.50 (S1): <d>[Chinese] 我爸发来一串语音，怎么条条都是60秒？</d> At 02.90 (S1): <d>[Chinese] 我点开一条，他问：闺女，吃了吗？</d> At 05.90 (S1): <d>[Chinese] 我回：吃了。</d> At 06.90 (S1): <d>[Chinese] 下一条，还是60秒。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, footsteps on wooden floor, a hand slapping a thigh, a soft voice-message chime.\nnon_diegetic_music: none.",
    "seed": 88300071,
-   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She holds the phone up to her ear, listening to a voice message, a small nod, the phone screen showing a long column of voice-message bubbles. No readable text.",
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman, wider framing so her WHOLE body including both feet in white slippers is in frame. She is STANDING beside the grey sofa, holding the phone up high toward the camera and shaking it, other hand on her hip, mouth open mid-sentence. Still moment, no motion, medium full shot, no readable text.",
    "frames": 192,
    "start": 0.0,
    "end": 8.0
@@ -44,18 +44,18 @@
   {
    "dur": 7.292,
    "line": "爸，你咋不打电话？ 他说：我怕说不到60秒。 每条60秒，他是练着说的。",
-   "action": "她再点开一条语音贴上耳朵听，表情软下来；把手机举到胸前看屏幕，轻轻点头。",
+   "action": "她站着贴耳听 → 走两步、拍一下大腿、摇头笑 → 走到镜头前、双手把手机举到镜头前（语音列表对着镜头）、暖笑说末句。",
    "camera": "中全景锁定机位，同机位，人物全身在画内，不推近。",
    "compose": {
     "scene": "assets/scenes/comedy-living.png",
     "char": "assets/characters/comedy-lead.png",
     "prop": "",
-    "prompt": "Medium wide locked shot, same room, the woman sits on the sofa with the phone held to her ear, eyes soft, a shelf of daylight behind her. Still moment, single frame, no motion."
+    "prompt": "Medium wide locked shot, same room: the woman stands in the living room, phone held to her ear, listening, eyebrows raised, mid-laugh. Still moment, single frame, no motion."
    },
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She plays another voice message: she taps the phone, holds it to her ear, listens; then she TAPS again and holds the phone up near her chest and looks down at the screen, eyes softening. At 00.50 (S1): <d>[Chinese] 爸，你咋不打电话？</d> At 02.60 (S1): <d>[Chinese] 他说：我怕说不到60秒。</d> At 04.60 (S1): <d>[Chinese] 每条60秒，他是练着说的。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, a soft voice-message chime.\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She is standing with the phone at her ear; she PACES TWO STEPS, SLAPS HER THIGH, SHAKES HER HEAD, laughs, then WALKS TOWARD THE CAMERA and HOLDS THE PHONE UP TO THE LENS with both hands so the voice-message list faces the camera, smiling warmly. At 00.50 (S1): <d>[Chinese] 爸，你咋不打电话？</d> At 02.60 (S1): <d>[Chinese] 他说：我怕说不到60秒。</d> At 04.60 (S1): <d>[Chinese] 每条60秒，他是练着说的。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable phone UI text.\noverall_soundscape: living room ambience, a phone buzzing, footsteps on wooden floor, a hand slapping a thigh, a soft voice-message chime.\nnon_diegetic_music: none.",
    "seed": 88300072,
-   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She has lowered the phone to her chest and looks down at the screen, one hand on her chest, eyes soft and warm, a small smile. The phone screen shows a long column of 60-second voice-message bubbles. No readable text.",
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman, wider framing so her WHOLE body including both feet in white slippers is in frame. She is STANDING close to the camera, holding the phone UP toward the lens with both hands so the voice-message list on the screen faces the camera, a warm soft smile, eyes bright. Still moment, no motion, medium full shot, no readable text.",
    "frames": 175,
    "start": 8.0,
    "end": 15.292

@@ -42,6 +42,9 @@ JOBS = {
                        "alert_body": "300342/300333，需扫码 https://channels.weixin.qq.com/platform；明天 08:30 会自动降级 dy/xhs"},
     # --- 其余纯脚本（12-19 12:00 前装） ---
     "backend-2155": {"cmd": [PY, "scripts/audit_backend_count.py"]},
+    "backend-0525": {"cmd": [PY, "scripts/audit_backend_count.py"]},
+    "preflight-0800": {"preflight": True, "alert_title": "视频号登录失效（08:00 自检）",
+                       "alert_body": "300333/300342，需扫码 https://channels.weixin.qq.com/platform；08:30 自动发布将失败（sph 降级 dy/xhs）；请协调员出码、鸣总扫码"},
     "linseek-2355": {"cmds": [[PY, "scripts/linseek_watch.py"], [PY, "scripts/linseek_cost_sync.py"]]},
     "linseek-2358": {"cmd": [PY, "scripts/linseek_watch.py", "--snap-only"]},
     "linseek-0002": {"cmd": [PY, "scripts/linseek_watch.py", "--snap-only"]},

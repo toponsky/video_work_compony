@@ -158,3 +158,20 @@ IM=ok MAIL=fail
 pid=51801 etime=41:52 rss=3004.0MB alerts=1
 pid=51801 etime=47:17 rss=2727.0MB alerts=1
 pid=51801 etime=52:18 rss=1556.0MB alerts=0
+pid=51801 etime=57:18 rss=2867.0MB alerts=1
+pid=51801 etime=01:02:18 rss=3299.0MB alerts=1
+pid=51801 etime=01:07:18 rss=1746.0MB alerts=0
+IM=fail MAIL=fail
+WARN IM/MAIL 均失败，仅留档；不补发兜底邮件
+pid=51801 etime=01:12:19 rss=3546.0MB alerts=1
+pid=51801 etime=01:18:13 rss=3376.0MB alerts=1
+pid=51801 etime=01:23:13 rss=2267.0MB alerts=0
+pid=51801 etime=01:28:13 rss=2287.0MB alerts=0
+pid=51801 etime=01:33:13 rss=3313.0MB alerts=1
+pid=51801 etime=01:38:14 rss=2254.0MB alerts=0
+pid=51801 etime=01:43:14 rss=2328.0MB alerts=0
+pid=51801 etime=01:48:14 rss=2346.0MB alerts=0
+pid=51801 etime=01:53:14 rss=2347.0MB alerts=0
+pid=51801 etime=01:58:14 rss=2380.0MB alerts=0
+IM=ok MAIL=fail
+pid=51801 etime=02:03:15 rss=3314.0MB alerts=1

@@ -562,3 +562,11 @@
 ### 18:50 《鞋》punch_check 漏项补记（不改 qc）
 - `20261221-comedy-shoes/qc.json.punch_check = {checked:false, words:0}`（whisper 词级 0 words；送审未复跑）→ 06-qc 签后补记：punch 词级未取到，以 ASR 末句完整（「你每一步，我都留着」；镜2 0.97）+ freeze 15.1 贴边（末句止 ~15.13）为准；不拦；搞笑组记 SOP（0 words 必送审前手工复跑）。
 - spec note 已回填实测（8.0/7.292/16.29/16.07/freeze 15.1/motion 2.5/ASR 1.0·0.97/E4 []/warn 11.625/0.323/−15.04/−3.4/gap 0.0；非 qc）✓。
+
+### 19:30 《我爸的 60 秒语音》（12-22 s2）v2 `406e58a96176` / 16.07s → **G5 终签（过，条件注记）**
+- 版本：v1 `2da7b26dee8d`（motion 0.6<1.0 + 末镜大动作缺 → 19:26 预审打回 2 项，不签）→ 搞笑组改 4 静帧（站立版）+ s1/s2 action → 重渲 s1+s2（首尾帧）→ **v2 406e58a9（19:28；motion 1.8；−15.03）**。
+- 签核：`human_checked.by=审查部` 19:30:38 / 406e58a96176 / `qc_sha12=0eabb1ce8f88` / frames `state/qc-evidence/20261222-comedy-voice/lead-coverage-v2.png`；gate 1 OK；06-qc 已写；签后未改 qc。
+- 已核：0–3.0s 标题字「我爸的 60 秒语音」7 字；末镜大动作（镜前双手举手机+暖笑 13.5–15.9s）；暖落点「每条 60 秒，他是练着说的」；ASR 1.0/1.0（全片完整）；E4 hits=[]（warn=[]；boundary 8.0）；motion 1.8；badge 0.04545；无字幕；−15.03/peak −3.7；gap 0.0；16.07 vs refit 16.29（−0.22）；短标题 7 字无标点。
+- 注记：punch_check={checked:false,words:0} → 以 ASR 末句完整+freeze 15.1 贴边为准（不拦；SOP：0 words 送审前必复跑）；爸爸只出声不出人；未核：人耳/分发。
+- 后续：值班回填 **12-22 s2 ready** → 12-22 = s2 语音 + s3 c26-2镜 + s4 适老化 + s5 v16 = 4 + s1 空 → empty[1]；12-22 12h（s2 08:30 → 20:30 左右）。
+- **打回账 +1**（v1 语音：motion 0.6 + 末镜大动作缺；重渲后过）→ 打回累计 19。

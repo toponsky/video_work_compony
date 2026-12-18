@@ -17,6 +17,8 @@ JOBS = {
     "preflight-1730": ("times", [(17, 30)]),
     "preflight-2140": ("times", [(21, 40)]),
     "backend-2155": ("times", [(21, 55)]),
+    "backend-0525": ("times", [(5, 25)]),
+    "preflight-0800": ("times", [(8, 0)]),
     "linseek-2355": ("times", [(23, 55)]),
     "linseek-2358": ("times", [(23, 58)]),
     "linseek-0002": ("times", [(0, 2)]),
@@ -32,6 +34,7 @@ JOBS = {
     "watchdog-1005": ("times", [(10, 5)]),
 }
 BATCH1 = ["comfy-probe", "keepalive", "ego-sweep", "verify-platforms", "preflight-1730", "preflight-2140"]
+BATCH2_AM = ["collect-0500", "collect-0510", "fans-0520", "backend-0525", "preflight-0800", "pulse-0805", "gallery-0805", "watchdog-1005"]
 
 
 def plist(name, kind, spec):
