@@ -12,6 +12,7 @@
   封号/限流/侵权、连续3天发布失败、单日成本>100、飞书失效、登录需人操作、备份失败
 """
 import argparse, datetime, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "state", "alerts.log")
@@ -25,8 +26,9 @@ def log(level, title, body):
         f.write(f"{ts}\t{level}\t{title}\t{body[:200].replace(chr(10),' ')}\n")
 
 def send_im(title, body):
+    # notify_im.py 在 DSH 启动窗口内会重试最多 ~120s（2026-12-18 飞书 404 修复），子进程超时要留足余量
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "notify_im.py"),
-                        "--subject", title, "--body", body], capture_output=True, text=True, timeout=120)
+                        "--subject", title, "--body", body], capture_output=True, text=True, timeout=180)
     return r.returncode == 0, (r.stdout or r.stderr)[:300]
 
 def send_mail(title, body):
@@ -50,8 +52,12 @@ def main():
     if level == "info":
         print(f"INFO（只留档）{a.title}"); return 0
     body = f"{a.body}\n\n— {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}（假期模式：飞书优先）"
-    im_ok, im_msg = send_im(f"{'[紧急] ' if level=='urgent' else ''}{a.title}", body)
-    ml_ok, ml_msg = send_mail(a.title, body)
+    # 2026-12-18：IM 在 DSH 启动窗口内可能重试 ~120s；邮件并发发出，不因 IM 重试而延迟留档/兜底。
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        f_im = ex.submit(send_im, f"{'[紧急] ' if level=='urgent' else ''}{a.title}", body)
+        f_ml = ex.submit(send_mail, a.title, body)
+        im_ok, im_msg = f_im.result()
+        ml_ok, ml_msg = f_ml.result()
     print(f"IM={'ok' if im_ok else 'fail'} MAIL={'ok' if ml_ok else 'fail'}")
     if not im_ok:
         # 飞书本身失效 = 最高级事故，只能靠邮件 + 日志

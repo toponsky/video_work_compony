@@ -5270,3 +5270,33 @@ python3 scripts/publish_all.py --slot N
 - 时间：2026-12-18 08:50（CFO）
 - 证据（开发部 08:44 实查）：① `schedule.json`：**21:40→06:10 全部任务（跨会话，含 target=new 的建队/双检）lastDelivery 07:09:14–07:10:47**（延迟 60–570min）；18:00 及之前准时、08:00 及之后准时 → 停机窗 ≈ 12-17 21:40 前 → 12-18 07:09。② `~/dsh-gateway/web-3080.log`：**FATAL ERROR: Ineffective mark-compacts near heap limit / JavaScript heap out of memory**（Abort trap: 6，多 pid）+ 一次 `libllhttp.9.3.dylib` 加载失败。③ 现 dsh web = pid 32781（start-dsh.sh 32778），etime ~07:34 启动，CPU 109%/mem 23.7%；`~/.dsh/restart.log` 自 12-13 无新记录 → 非人为重启、**重启未留痕**。④ pmset 16:00–08:00 每小时有记录（未睡）、heartbeat 整夜 44–60/h 正常。
 - 裁定：① **根因 = DSH web 进程夜间 OOM 崩溃/无人值守重启 → 调度器停摆，恢复后积压 occurrence 07:09 批量放行**（12h 判点/快照/建队/21:40 双检全迟；12-17 12h 未核的直接原因之一）；② **IT 修 DSH 宿主（owner=IT）**：heap 上限（`--max-old-space-size`）/内存泄漏排查（长会话/日志/转录体积）/KeepAlive 进程守护 + **崩溃/重启告警 + restart.log 留痕**（07:34 重启未记）/`libllhttp` 依赖修复（brew node 升级？）/积压 occurrence 恢复后是否补投 + 幂等 + 告警；**12:00 前给根因+修法+ETA**；③ **开发部 4 项兜底（09:30 前）**：数据过期 >2h → 未核+告警；调度 scheduled→delivered >10min 告警 + 08:25 publish-due 兜底；sph 出码窗旧码报警；ego 错峰文档；④ 08:00/08:30 已准点（实证）；⑤ 记事故/周报 v1.3。
+- **兜底落地验收（08:48，`09994aa`，早于 09:30）**：views_12h STALE>2h 不写 jsonl+告警；check_12h 过期门禁；heartbeat `check_schedule_delay`（实测 22 项 >10min/最大 570.3min→audit+alert）、`check_sph_qr_old`、档期前 12min publish 进程兜底；ego 错峰文档 `state/audit/2026-12-18-ego-schedule.md`。CFO 核 commit/代码通过。
+
+## D-20261218-04 · CC dy 告警闭环：并发 `sph_api_precheck` 全局清 space 误杀在飞发布；修 `4803e65`；ego space 清理纪律；池 G5 可用/空槽裁定
+- 时间：2026-12-18 08:55（CFO）
+- **CC dy 告警闭环（lead 8732a625 查）**：08:33:05 `Task space does not exist` 根因 = 并发 `sph_api_precheck`（session-d9f5cae4 08:32:48 起跑）收尾做全量 `ego_spaces --close --keep sph-login-qr`，把 08:30 批正在 submit 的 `dy-pub-mxsqdaud`（08:32:50 建）关掉；非 ego 随机抖动/非登录/非重复发布。重试 08:34:17 成功；抖音后台实查仅 1 条 08:34（`热菜别等凉`）、无重复；当前 SC/CC 均 `published_partial` 仅缺视频号（300333）。
+- **已修（`4803e65`）**：`sph_api_precheck` 只清 `sph-apipre-`；`publish_sph_api` 读完 cookie 自关 space；`publish_platform`/`daily_publish.fanout` 按平台前缀清；`ego_spaces` 全局 `--close` 自动保护在飞前缀（`--force` 绕过）；`ego_sweep` BUSY 增补；回归 `test_ego_space_guard.py` 5/5 + `test_ego_false_alarm.py` 12/12 + 真 ego 实测。事故 `state/incidents/2026-12-18-cc-hotpot-dy-task-space-closed.md`（`dec99fc`）+ 0830 案补记；更正告警已发（IM=ok/MAIL=ok）；未重发 dy/未改队列/中台/ledger。
+- **CFO 裁定（纪律）**：**ego space 清理只清自己前缀**；全局 `--close` 必须自动保护在飞前缀（发布/渲染/采集/预核）；预核与发布不并发清全局；12:30 B3 / 18:00 c25+v15 按新路径；已入周报 v1.3「流程/事故」。
+- **池 G5 可用 = 0 确认（开发部 08:54 实算）**：五档池 G5 可用 **0**（25 条审查部签核：22 已排 12-17→12-22，余 3 为 YouTube pilot 不进五档）→ 12-23/24 备货 0。**裁定**：① 「**池 G5 可用**」做成 22:30 建队报告固定数（开发部出脚本/值班纳入），**<3 → 建队报告点名 + 当日补池计划**；② **12-19 s1（周六无新闻）、12-20 s1（周日无新闻）+ s4（MV 停线/池空）= 空槽报备，不硬凑**（不挪已排片、不为填空赶新产）；③ 新产优先：**2 题搞笑（12-21/22 s2）+ 12-23/24 补池**；旧片重签清单（washveg/toothpaste/dance v11/v12 等）由开发部+审查部 18:00 前给 12-23/24 填池计划；12-23/24 须 12-22 22:30 / 12-23 22:30 前 ready。
+
+## D-20261218-05 · 视频号「扫后未落住」：鸣总 08:07/08:35 两次扫后页面到 statistic/post 但 12s 后 preflight 仍 300333、2min 后回 login；出码/截止窗口 12:00–12:15
+- 时间：2026-12-18 09:15（CFO）
+- 事实：08:07/08:35 鸣总两次扫码，页面均跳到 `platform/statistic/post`，但 preflight 08:35:20 仍 LOGIN_REQUIRED、API 300333，随后页面回 login（08:37:31）；**不是没扫，是扫后未确认/未落住**（与 08:07「已登录但未生效」同症）。preflight 与 recover 均用 Profile 2（同 profile）。
+- **出码/看守/截止**（值班 09:12 口径）：看守 25853 09:00 到点退出（still_auth_fail）；**协调员续起看守 52375（deadline 12:15 / publish-start 08:30；lock expires 12:15，owner=协调员）**；**QR 单点=协调员（09:00 起，bc9c0c37 停）**；9d95e6d2=鸣总飞书直聊验收（扫了→双路 rc=0+API_OK→报我+值班+发布班→补 sph）；**~12:00 协调员出码飞书（12:00–12:15 窗）→ 12:15 未恢复 → 12:30 B3 降级 dy+xhs + partial + 报备**；18:00 [c25+v15] 同法；扫后 API 补 sph（slot1/2 + 12:30/18:00；先查 ledger；只补 sph）+ verify/audit + collect（12-17 四片 12h 首采重判）。
+- CFO：① 对鸣总文案——**扫码后务必在手机点「确认登录」并等进入平台；跳回登录页回「跳回」；多次不落 → 查视频号账号（须 300342 管理员/运营者）/风控/重新授权（Profile 2）**；② 请 IT+协调员 **09:35 前给「扫后不落」技术初判**：page 到 statistic/post 时同 space 立即校验（不依赖新 space preflight）？Profile 2 cookie 是否未落盘/被清？space 清理/重开是否碰登录页？与 12-17 10:59 成功恢复流程差异？③ 12:15 后仍失效 → 12:30 降级；扫成后随时补 sph 不追溯。
+
+## D-20261218-06 · 12-23/24 重签口径：旧片复用五要件；搞笑/跳舞不追溯 #18；生活真相旧片（说教型）不排；同题二发不排；dance 只排周二/周五（12-25/12-29）
+- 时间：2026-12-18 09:15（CFO）
+- 审查部 09:40 清单 `state/qc-resign-list-2026-12-23-24.md` 三点请裁 + 排期：
+  1. **旧片复用=重新上线 → 五要件**：角标左下全片 + 短标题禁标点 + sha 绑定 + 审查部 G5 + `QC_STALE_*` 门禁；缺角标 → 补角标重装新 sha 重签。——**准**。
+  2. **#18 标题字**：搞笑/跳舞旧片**不追溯**（保持 no-hook/无贴字；要加贴字 → 重装+新 sha）；**若排生活真相位** → 必带前 3 秒上屏标题字（≤8 字）+ 1 行依据 + 不做纯说教。——**准**。**P3（washveg/toothpaste/backlog-washveg-s2 说教型）不排**（不特批 test_only）。
+  3. **同题二发不排**：P2（c16–c19 AB 备选）暂不启用（原版 12-12~14 已发；重复内容价值低/判重风险；除非鸣总/市场部另批）。优先 2 题新产 + 12-23/24 新产。
+  4. **纠正：dance 仅周二/周五**（12-22 二 / 12-25 五 / 12-29 二）→ **P0 v11/v12 排 12-25（五）s5；v10 / P1 backlog 排 12-29（二）s5 或 12-25 备用**；**12-23（三）/12-24（四）不排 dance**（审查部清单 12-23/24 dance 建议作废）；须 12-24 / 12-28 22:30 前 ready。P0 三条 0.5–1h/条（同 sha 补指纹+ASR 对照）；P1 后置；P2 不做。
+  5. **12-23/24 排期**：只能 新闻 + 生活真相（新）+ 搞笑（新）；池 G5=0 → **新产不足 → 空槽报备、不硬凑**；产品部+开发部 **18:00 前**给 12-23/24 新产需求单/计划（生活真相/搞笑新题 + 谁产 + ready 时点）；12-23/24 生活真相 **daily_max_1**。
+- 另：12-25（五）舞 v11/v12 重签照上；`backlog-c16–c19` 不排。
+- **审查部 09:58 补充收**：**12-25 s5 = v12 `13a31f920d5b`**（motion 8.2 / 55–58% 画幅 / 14.375s / −14.14 LUFS / 旧签 12-13 10:30:18 / badge ok）、**v11 `a1e1b44d4597` 备用**；v10 `4062ab2c415e` → 12-29。**更正：旧舞 v10–v12 有贴字 0–5.0s**（旧文案「我一蹦就够妖娆吧」）→ **旧片不追溯 #18：保持 0–5.0s 旧贴字**；要改 0–3s+新文案 → 重装+新 sha（+0.5h/条）。重签包 = final(同 sha) + qc(human=null/qca 64/sha12/保留旧签/fails/E4/gap/badge/motion/LUFS/asr medium×2 对照判无口播) + 帧证 12–16 格（0–5s 贴字/7/10/14/耳顶/角标）+ 重签说明 + gate(仅 QC_UNSIGNED)；**材料 12-24 22:30 前送齐 → 30min 内签**（12-24 晚/12-25 早均可）；18:00 前可签清单 = v12+v11。
+
+## D-20261218-07 · 舞旧片重签：v12→12-25 s5；v11→12-29 s5；v10 已发不排（禁止重发）；同 sha 重跑 qc 属重签流程（非签后改 qc）
+- 时间：2026-12-18 09:20（CFO）
+- 跳舞组报：① v12 选 12-25（motion 8.2 / 耳顶 615·444 不裁 / subject_ratio 13.38–16.46% / badge 13 采样 ok / 未发布 / 14.375s）；v11 备（motion 7.5）。② **v10 已于 12-13 发过**（dy/xhs 18:02/18:03、channels 22:05 success）→ **12-29 用 v10 = 重发**。
+- 裁定：① **12-25（五）s5 = v12 `13a31f920d5b`；12-29（二）s5 = v11 `a1e1b44d4597`（未发）；v10 `4062ab2c415e` 不排、不重发**（D-06「v10→12-29」作废）；② **允许同 sha 重跑 `strict_qc` 生成新 qc（human=null、字段一次写齐含 subs_residual/asr/motion 4.0/LUFS/gap/E4/badge/qca 64/sha12、保留旧签记录、旧 qc 备份 qc-v1）→ 审查部新签覆盖 legacy 组签**——属 D-19 旧片复用重签流程，**不是「签后改 qc」**（签后不得再写）；③ ASR 口径：full medium ×2 + 0–5s + 参考音对照 → 判无口播；badge 实证已有不需补；画幅依据 `state/dance-frame-width-evidence-2026-12-17.md`；④ 今天 16:00 前可交 v12 重签送审单（早交早签；最终不迟于 12-24 22:30）；v11 同流程（12-28 22:30 前）；⑤ 12-29 若另做新片则 v11 备。

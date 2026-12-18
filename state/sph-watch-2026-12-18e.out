@@ -1,0 +1,17 @@
+2026-12-18T09:03:13 ===== recover watch start deadline=2026-12-18 12:15:00 =====
+2026-12-18T09:03:21 #1 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:05:04 #6 看守中 url=login
+2026-12-18T09:07:29 #10 preflight rc=1 ERROR 自检接口返回 -1 TypeError: Failed to fetch url=login
+2026-12-18T09:08:10 #12 看守中 url=login
+2026-12-18T09:09:39 #16 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:10:20 #18 看守中 url=login
+2026-12-18T09:12:22 #24 看守中 url=login
+2026-12-18T09:12:50 #25 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:14:32 #30 看守中 url=login
+2026-12-18T09:16:01 #34 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:16:42 #36 看守中 url=login
+2026-12-18T09:18:44 #42 看守中 url=login
+2026-12-18T09:19:11 #43 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:20:54 #48 看守中 url=login
+2026-12-18T09:22:21 #52 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T09:23:02 #54 看守中 url=login

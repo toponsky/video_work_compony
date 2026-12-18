@@ -4,6 +4,11 @@
    "at": 1797537760.440334,
    "pid": 93099,
    "cmd": "/tmp/grep-watch-test/grep -rl\\012x . DSH_SHELL=1"
+  },
+  {
+   "at": 1797587169.881522,
+   "pid": 67021,
+   "cmd": "grep -rln D-20261218-04\\|D-20261218-06 state demands content company"
   }
  ]
 }

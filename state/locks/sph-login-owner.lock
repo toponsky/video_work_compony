@@ -1,7 +1,7 @@
-owner=协调员 session-bc3e0bf7（07:20 从值班经理 db051b1d 接 owner；盯到 08:15；QR 单点出码=我）
+owner=协调员 session-bc3e0bf7（07:20 接 owner；09:00 续看守/续 lock 至 12:15；QR 单点出码=我）
 since=2026-12-18T07:18:50+00:00
-expires=2026-12-18T09:00:00+00:00
-note=12-18 sph 真失效（300333/LOGIN_REQUIRED）；值班 07:11:56 首码（sha 549589d3）+ 07:12 飞书；协调员 07:20 接 owner：**QR 由我单点出**（`scripts/sph_qr_extract.py`；其他会话勿重载/勿出码，避免互废）；看守 25853 在（deadline 09:00 / publish-start 08:30）；08:00 复检 tee；08:15 硬线未恢复 → 08:30 [SC+CC] 降级 dy+xhs+partial+报备；扫后补 sph owner=发布班/看守（先查 ledger；补后 verify+audit+中台 platforms）
+expires=2026-12-18T12:15:00+00:00
+note=12-18 sph 真失效（300333/LOGIN_REQUIRED）；07:11–08:49 出码多张未落住（08:07/08:35 扫后跳 platform 但 preflight 仍 LOGIN_REQUIRED → 登录态没落住；08:49:02 新码 sha 9b391e05 已飞书，含排查指引）；看守 25853→续新看守（deadline 12:15 / publish-start 08:30）；**12:00–12:15 再出码；12:15 未恢复 → 12:30 [B3] 降级 partial**；扫后补 sph owner=发布班/看守（先查 ledger，只补 sph；补后 verify+audit+中台 platforms+collect）
 qr_served_at=2026-12-18T07:11:56+00:00
 qr_served_file=content/sph-qr.png
 qr_sha256=549589d3d8200ec0a9322133a699a9a34cbaefec0b0f06ba6f764b2bde129baf
@@ -21,3 +21,39 @@ qr_sha256=549589d3d8200ec0a9322133a699a9a34cbaefec0b0f06ba6f764b2bde129baf
 # 2026-12-18T08:38Z lead session-bc9c0c37 续码（协调员 08:35 交接后）：0016npS 扫码后页面 08:35:13 跳 platform 但 preflight 仍 LOGIN_REQUIRED（未落住）→ 页面退回 login；08:37:08 重载 → 当前活码 021CNWGP1Q8UGa1n / ~/.dsh/im/sph-qr-083726.png / sha 7d5b6fde…（08:37:26 出，~08:42 到期）；08:38 飞书直投鸣总（图 om_x100b7d7b43468cacc2d77c7f98 / 文 om_x100b7d7b436f54bcdc43180c5e）；未改 owner/expires。
 
 # 2026-12-18T08:38Z lead session-d9f5cae4（slot=1 告警轮，IM 对话）：确认当前活码=协调员 021CNWGP1Q8UGa1n / ~/.dsh/im/sph-qr-083800.png / sha 7d5b6fde…（~08:42 到期）；本会话 IM 投同一活码；不重载/不另出码；未改 owner/expires。
+
+# 2026-12-18T08:50Z lead session-bc9c0c37 单点续码：08:44 码 011Myoyn(084426，session-98dd2604 出) 过期 → 08:49:02 当前活码 031aN3jn13RUGa1y / ~/.dsh/im/sph-qr-084902.png / sha 9b391e05…（~08:54 到期）；08:50 飞书直投鸣总（图 om_x100b7d7b731e60bcdd8cbf752a / 文 om_x100b7d7b732444b0c258b4418e）；未改 owner/expires。
+
+# 2026-12-18T08:59Z lead session-bc9c0c37 单点续码最后一张：031Cj1xn4HEGll2U / ~/.dsh/im/sph-qr-085849.png / sha 5430e3d6…（08:58:49 出，~09:04 到期）；08:59 飞书直投鸣总（图 om_x100b7d7b114504ecdee7618b33 / 文 om_x100b7d7b11503c80c3c97dcdc6）；**本会话续码停**，09:00 后 9d95e6d2 兜底 ~09:04；未改 owner/expires。
+
+closed_at=2026-12-18T09:00:09+00:00
+expires=2026-12-18T09:00:09+00:00
+
+# 2026-12-18T09:01Z lead session-d9f5cae4（slot=1 告警轮，IM 对话）：当前活码=031Cj1xn4HEGll2U / ~/.dsh/im/sph-qr-0900.png / sha 5430e3d6…（~09:04 到期）；本会话 IM 投同一活码；不重载/不另出码；未改 owner/expires（12:15）。
+
+# 2026-12-18T09:02Z lead session-98dd2604（08:35 后台条数未核告警轮）：兜底抽码投递 08:44 011Myoyn(084426) / 08:50 031aN3jn(085045) / 08:54 001YOBQ(085456)，均 --no-reload 未重载未废码；当前活码 031Cj1xn4HEGll2U(085849，bc9c0c37 08:58:49 出，~09:04 到期)；9d95e6d2 09:04 兜底最后一张；扫成后本会话跑 audit_backend_count --day 2026-12-18 重核；未改 owner/expires。
+
+# 2026-12-18T09:07Z lead session-9d95e6d2：09:05:23 兜底最后一张已出并飞书直投（031SPpFo4kX8ll2L / ~/.dsh/im/sph-qr-090523.png / sha a9f128f5…），此后停续码；12:15 看守 pid 52375 在跑（52375 PPID=1，不依赖 DSH 会话）；本会话自己的 09:20 看守 53697 已 kill（避免到点 expire_lock 把登录页提前放给 10:15 清扫）；lock 延到 12:20 保住登录页；如扫成由看守/发布班补 slot1/2 sph。
+owner=lead session-9d95e6d2（兜底/IM 侧）+ 12:15 看守（pid 52375）
+closed_at=
+expires=2026-12-18T12:20:00+00:00
+
+# 2026-12-18T09:08Z lead session-9d95e6d2 更正（CFO/值班 09:12 口径）：09:00 起 QR 单点=**协调员 bc3e0bf7**（看守 52375 deadline 12:15 / publish-start 08:30）；bc9c0c37 停；本会话（9d95e6d2）只做鸣总 IM 侧验收，不并发出码；08:07/08:35 属「扫后未落住」（page 到 statistic/post 但 preflight 仍 300333/rc=2，约 2min 回 login），不是没扫。lock 以本块 expires 为准。
+owner=协调员 session-bc3e0bf7（09:00 起 QR 单点）
+expires=2026-12-18T12:15:00+00:00
+
+# 2026-12-18T09:10Z lead session-98dd2604（08:35 后台条数未核告警轮）收口：当前活码 021SPpFo4kX8ll2L / ~/.dsh/im/sph-qr-090523.png / sha a9f128f5…（09:05:23 出，~09:10 到期；9d95e6d2 最后一张）；本会话 IM 登记 090523；09:05 后不再自动续码；12-18 后台条数未核、扫后需 audit_backend_count --day 2026-12-18 重核；未改 owner/expires。
+
+# 2026-12-18T09:11Z lead session-9d95e6d2：CFO 09:20 回执认可 expires=12:20（保 10:15 清扫 + 覆盖 12:15 deadline）；owner 仍=协调员 bc3e0bf7；本块为最终 expires。
+owner=协调员 session-bc3e0bf7
+expires=2026-12-18T12:20:00+00:00
+
+# 2026-12-18T09:10Z lead session-d9f5cae4（slot=1 告警轮）：确认当前活码=9d95e6d2 最后一张 021SPpFo4kX8ll2L / ~/.dsh/im/sph-qr-090523.png / sha a9f128f5…（~09:10 到期；content 与 iframe 同码）；单点出码已停，下一窗 12:00–12:15；我按需「重发」现出；不重载/不另出码；未改 owner/expires（12:15）。
+
+# 2026-12-18T09:13Z lead session-318bd757（09:00 看守到点告警轮）：09:05 码 021SPpF 已过期 → 09:12:26 新活码 001MO6RL09FNml2U / ~/.dsh/im/sph-qr-091226.png / sha 183f6ad7…（~09:17 到期）；09:13 飞书直投鸣总（图 om_x100b7d7bde4040b4c156d1faa3 / 文 om_x100b7d7bde69ccb8de4ff4854c）+ IM 投；未改 owner/expires。
+
+# 2026-12-18T09:23Z lead session-318bd757（09:00 看守到点告警轮，09:15–11:55 续码授权）：09:12 码 001MO6R 09:17:30 过期未扫 → 09:22:17 新活码 031ulqqw1Jec0w3g / ~/.dsh/im/sph-qr-092217.png / sha 8fb7e0d3…（~09:26–27 到期）；09:23 飞书直投鸣总（图 om_x100b7d7bf8dfeca8dfefc34af9 / 文 om_x100b7d7bf8e5d8a4df55a7102f）+ IM 投；未改 owner/expires。
+
+# 2026-12-18T09:52Z lead session-9d95e6d2：09:23:02 DSH 重启把 nohup 看守 52375 带走（PPID=1 也没保住）；09:51:54 改用 LaunchAgent `ai.videofanpai.sph-login-recover`（~/Library/LaunchAgents/，PATH 含 ~/.local/bin，deadline 12:15 / publish-start 08:30）重起看守 pid 69065（state=running）；space sph-login-qr 196 仍在、登录页 url=login；09:52:32 出活码 090245 / sha 8d188eb9…（QR_SRC 091JUq7u13NfHa1Y，~09:57 到期），09:52 飞书直投+IM 投鸣总。锁 expires 仍 12:20。
+owner=lead session-9d95e6d2（看守重启）+ 协调员（QR 单点）
+expires=2026-12-18T12:20:00+00:00

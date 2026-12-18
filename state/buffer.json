@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-18T08:41:21",
+ "scanned_at": "2026-12-18T09:56:43",
  "approved_total": 80,
  "buffer_items": 13,
  "backup_items": 1,
@@ -57,8 +57,8 @@
   {
    "slug": "20261213-dance-rabbit-mei-v12",
    "duration": 14.38,
-   "signed_by": "跳舞组",
-   "signed_at": "2026-12-13T10:30:18",
+   "signed_by": "审查部",
+   "signed_at": "2026-12-18T09:48:52",
    "published": false,
    "final": [
     "final.mp4"

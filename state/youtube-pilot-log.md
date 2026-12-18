@@ -63,3 +63,8 @@
 ### ego space 被清根因（2026-12-18 08:40，开发部定位；R&D 备注）
 - `sph_api_precheck.py` finally 调 `ego_spaces.py --close --keep sph-login-qr` → 会清掉**所有 agent space**（含 R&D 手读 space 与在飞发布 space）；`daily_publish.fanout_platforms` 同样全量 `--close`。→ 今晨 07:11–07:26 我建 `youtube-12h`/`yt-*` 后即失、`yt_metrics.py` rows=0 与此一致。
 - 开发部补丁中（按前缀清理 + 保护在飞前缀）；**R&D 已请求把 `youtube-`/`yt-` 前缀也纳入保护**。48h 读点（12-19 15:45 / 12-20 00:10）若 space 被杀 → 重试或直接 Insights 手读；数据以手读快照为准。
+
+### ego 保护收口（2026-12-18 09:00）
+- 开发部 `4803e65`：根因修复（`sph_api_precheck` 按前缀清 + `ego_spaces --close` 保护在飞前缀 + 测试 5/5+12/12）；证据 `state/incidents/2026-12-18-cc-hotpot-dy-task-space-closed.md`。
+- R&D 手读保护：`d002b22`（DSH OOM 线提交，含 `ego_spaces.py`：`RD_PROTECT=["youtube-","yt-","yt_"]`、`--include-rd`、含 `--force` 也保护）+ R&D 补回归测试 **`aa332ba`**（`test_rd_protect_in_global_close`；guard 6/6、false_alarm PASS，均 push）。
+- → 48h 读点（12-19 15:45 / 12-20 00:10）R&D `youtube-*`/`yt-*` space 不再被全局 `--close` 误杀；R&D 仍 `finish({keep:[]})` 自清、不跑 `--include-rd` 清别人。

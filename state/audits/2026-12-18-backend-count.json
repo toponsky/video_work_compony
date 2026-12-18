@@ -3,5 +3,5 @@
  "status": "unavailable",
  "equal": null,
  "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-18T08:42:47+00:00"
+ "checked_at": "2026-12-18T08:58:43+00:00"
 }

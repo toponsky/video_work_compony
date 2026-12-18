@@ -1,0 +1,78 @@
+{
+ "slug": "20261221-comedy-shoes",
+ "title": "我妈寄来一箱鞋",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈寄来一箱鞋",
+ "hook_sec": 3,
+ "hook_line": "我妈又寄来一箱啥？",
+ "reveal_line": "你每一步，我都留着",
+ "end_hook": "你每一步，我都留着",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "一只大纸箱（里面全是旧鞋）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 1.5,
+  "reveal": "倒出一地旧鞋，她举起一双、磨平的鞋底对镜头"
+ },
+ "note": "2026-12-18 搞笑组出 spec（12-21 s2，母题补强）《我妈寄来一箱鞋》：对标 c21《一箱雪》，母题/暖落点/末镜大动作全沿用，**只换具体物 雪→鞋**（单变量）；2 镜 8.0+7.1=15.1s（1 人）；**前 3 秒上屏标题字「我妈寄来一箱鞋」(7 字)+hook_sec=3**；底牌后置（末句「你每一步，我都留着」，不做「记住…」）；**新图 ≤2 张（s01/s02 首帧，鞋为主）**；punch 13.2/15.1/15.15 待渲后按 gate phrase 校。",
+ "shots": [
+  {
+   "dur": 8.0,
+   "line": "我妈又寄来一箱啥？ 快来搭把手，这么大一个箱子！ 说是惊喜。 可别又是一箱土。 我妈才没这么俗。 鞋？！",
+   "action": "她从门口双手抱着一只大纸箱进来，把箱子放到茶几上，撕开胶带掀开箱盖，弯腰往箱里看，愣住。",
+   "camera": "中全景锁定机位，客厅沙发茶几门口都入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room, the woman in a light-blue hoodie carries a big cardboard box in from the door and sets it on the coffee table, opens the lid and looks inside. Single continuous take, no cuts."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She CARRIES a big cardboard box in from the door, SETS IT DOWN on the coffee table, TEARS the tape and FLIPS THE LID OPEN with both hands, then LEANS OVER and LOOKS INSIDE, jaw dropping. At 00.50 (S1): <d>[Chinese] 我妈又寄来一箱啥？</d> At 02.20 (S1): <d>[Chinese] 快来搭把手，这么大一个箱子！</d> At 04.20 (S1): <d>[Chinese] 说是惊喜。</d> At 05.20 (S1): <d>[Chinese] 可别又是一箱土。</d> At 06.30 (S1): <d>[Chinese] 我妈才没这么俗。</d> At 07.40 (S1): <d>[Chinese] 鞋？！</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable brand names or text.\noverall_soundscape: living room ambience, cardboard tearing, shoes tumbling onto a wooden table, one shoe being lifted.\nnon_diegetic_music: none.",
+   "seed": 88300061
+  },
+  {
+   "dur": 7.1,
+   "line": "一双，两双，三双，全是旧的！ 鞋底都磨平了。 妈，你寄这些干啥？ 她说，你每一步，我都留着。",
+   "action": "她把箱子一倾，倒出一地旧鞋（大小不一、鞋底磨平）；她拿起一双举起对镜头，把磨平的鞋底转向镜头，看着镜头微笑说末句。",
+   "camera": "中全景锁定机位，同机位，两人全身在画内，不推近。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, same room, the woman tips the cardboard box and old worn shoes spill out onto the coffee table, she picks one up and holds it up to the camera showing its worn sole. Single continuous take, no cuts."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight, cardboard parcels by the door. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She POURS the box out onto the coffee table: a pile of worn-out old shoes spills out (different sizes, scuffed soles). She PICKS ONE SHOE UP with both hands and HOLDS IT UP TOWARD THE CAMERA, turning it so the worn sole faces the lens, then looks at camera with a soft smile. At 00.50 (S1): <d>[Chinese] 一双，两双，三双，全是旧的！</d> At 02.20 (S1): <d>[Chinese] 鞋底都磨平了。</d> At 03.50 (S1): <d>[Chinese] 妈，你寄这些干啥？</d> At 05.10 (S1): <d>[Chinese] 她说，你每一步，我都留着。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable brand names or text.\noverall_soundscape: living room ambience, cardboard tearing, shoes tumbling onto a wooden table, one shoe being lifted.\nnon_diegetic_music: none.",
+   "seed": 88300062
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 13.2,
+  "punchline_text": "她说，你每一步，我都留着",
+  "freeze_start": 15.1,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 15.15,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "父母寄来的东西永远超出想象（本线唯一被数据验证的母题，c21 56,000/58.3%）",
+  "evidence": "L2：搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；本线近 7 天：均播 2,116 / 完播中位 50.8%（2026-12-14）；c21《一箱雪》56,000/58.3%；c20 2,008/57.1%；c15 3,049/61.6%",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

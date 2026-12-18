@@ -73,8 +73,10 @@ def etime_sec(s):
 
 def notify(level, title, body):
     try:
+        # 2026-12-18：alert.py 的 IM 投递在 DSH 启动窗口内会重试（notify_im.py --wait 120s），
+        # 90s 超时会掐断兜底邮件；留足余量。
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", level,
-                        "--title", title, "--body", body], timeout=90)
+                        "--title", title, "--body", body], timeout=210)
     except Exception as e:
         log(f"NOTIFY_FAIL {str(e)[:80]}")
 
@@ -106,14 +108,18 @@ def main():
             alerts.append(("urgent", f"DSH web 重启了（pid {prev_pid} → {proc['pid']}）",
                            f"新进程 etime={proc['etime']} rss={proc['rss_mb']}MB。上一次检查在 {st.get('checked_at')}；"
                            f"重启原因看 web-3080.log 尾部（OOM / dyld / 手动 restart）"))
+            # 2026-12-18：pid 变化已报过重启后，10 分钟内的后续轮次不再重复报「刚重启」。
+            st["restart_alerted_pid"] = proc["pid"]
             try:
                 open(RESTARTLOG, "a", encoding="utf-8").write(
                     f"=== {now.isoformat(timespec='seconds')} dsh_watch: restart detected {prev_pid}->{proc['pid']} ===\n")
             except Exception:
                 pass
-        elif et < 600:
+        elif et < 600 and st.get("restart_alerted_pid") != proc["pid"]:
+            # 只用于「首次见到该进程」的补报（如 watcher 刚装/刚醒）；已报过同一 pid 则跳过。
             alerts.append(("urgent", "DSH web 刚重启（etime<10min）",
                            f"pid={proc['pid']} etime={proc['etime']}；原因看 web-3080.log 尾部"))
+            st["restart_alerted_pid"] = proc["pid"]
         # RSS 预警（heap 上限 4096 → RSS 通常 1.2×）
         if proc["rss_mb"] > 3200:
             alerts.append(("urgent", "DSH web 内存逼近上限",

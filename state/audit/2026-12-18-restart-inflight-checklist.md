@@ -31,3 +31,10 @@ ps -Ao pid,pcpu,etime,command | grep -E 'daily_publish|publish_platform|publish_
 python3 scripts/gpu_gate.py status
 ls -t state/locks/publish-*.lock | head -3
 ```
+
+
+## 09:23 重启补记（2026-12-18，IT）
+- `launchctl kickstart -k gui/501/ai.dsh.web` **会连带杀掉 nohup PPID=1 的 `sph_login_recover.py` 看守**（09:23:02 实测：52375 消失；ego space 196 仍在、登录页在）。
+- 新规矩：**扫码看守改用 `scripts/start_sph_login_watch.sh --deadline ... --publish-start ...`**（内部 `launchctl submit -l ai.videostats.sph-login-watch`，独立 launchd job，不在 ai.dsh.web job 内，DSH 重启不会杀）。
+- 重启后立刻核：`pgrep -fl sph_login_recover`（不在就按上面命令重起）、`ego_spaces` 里 `sph-login-qr` 在、`state/locks/sph-login-owner.lock` 的 expires 未清、preflight + 立即出新码。
+- 09:23 重启后现状：新 pid 61906（带 `--max-old-space-size=4096`）、restart.log 有 `09:23:02 start`、dsh_watch 09:23:55 记 `restart detected 32781->61906`、看守已由 9d95e6d2 重起（pid 69065，--deadline 12:15）。
