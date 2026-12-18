@@ -163,17 +163,85 @@ def vacation_report(vac_from, vac_to, today, spent, rate, todays, one_offs, fetc
     return lines, level
 
 
+DEEPSEEK_CAP_DEFAULT = 15.0
+DEEPSEEK_CAP_FROM = datetime.date(2026, 12, 19)   # 鸣总 2026-12-18 18:55：12-19 起生效
+CAP_FLAG = os.path.join(ROOT, "state", "locks", "deepseek-cap.flag")
+CAP_STATE = os.path.join(ROOT, "state", "deepseek-cap.json")
+
+
+def deepseek_cap_gate(today, dry_run=False):
+    """DeepSeek 日耗机器闸：当日 deepseek 类目合计 > cap → urgent + 写 flag；次日自动清。
+    返回 (total, cap) 供输出。"""
+    try:
+        import yaml
+        b = (yaml.safe_load(open(POLICY, encoding="utf-8")) or {}).get("budget") or {}
+    except Exception:
+        b = {}
+    cap = float(b.get("deepseek_daily_cap_cny") or DEEPSEEK_CAP_DEFAULT)
+    # 次日自动清（flag 里的 date 不是今天就清）
+    if os.path.exists(CAP_FLAG):
+        try:
+            info = json.load(open(CAP_FLAG, encoding="utf-8"))
+            fdate = info.get("date")
+        except Exception:
+            fdate = None
+        if fdate and fdate != today.isoformat():
+            if not dry_run:
+                os.remove(CAP_FLAG)
+            print(f"[deepseek-cap] 清掉旧 flag（{fdate}）")
+    if cap <= 0 or today < DEEPSEEK_CAP_FROM:
+        return None, cap
+    try:
+        rows = get(f"/api/cost?from={today.isoformat()}&to={today.isoformat()}")["items"]
+        total = round(sum(float(x.get("amount_cny") or 0) for x in rows
+                          if not x.get("voided") and x.get("category") == "deepseek"), 2)
+    except Exception as e:
+        print(f"[deepseek-cap] 取数失败：{e}")
+        return None, cap
+    print(f"[deepseek-cap] 今日 DeepSeek ¥{total:.2f} / 上限 ¥{cap:.0f}")
+    if total <= cap:
+        if os.path.exists(CAP_FLAG) and not dry_run:
+            os.remove(CAP_FLAG)
+        return total, cap
+    if not dry_run:
+        os.makedirs(os.path.dirname(CAP_FLAG), exist_ok=True)
+        json.dump({"date": today.isoformat(), "deepseek_cny": total, "cap_cny": cap},
+                  open(CAP_FLAG, "w", encoding="utf-8"))
+    st = {}
+    try:
+        st = json.load(open(CAP_STATE, encoding="utf-8"))
+    except Exception:
+        pass
+    if st.get("alerted_day") != today.isoformat():
+        if not dry_run:
+            notify("urgent", f"DeepSeek 日耗超限 ¥{total:.2f} / 上限 ¥{cap:.0f}",
+                   f"{today} deepseek ¥{total:.2f} 超过日上限 ¥{cap:.0f}（鸣总 2026-12-18 令）。"
+                   f"已写 state/locks/deepseek-cap.flag：各会话停新增 pro/文本生产，次日自动清。"
+                   f"请 CFO 评估是否停非必要对话/巡检。")
+            json.dump({"alerted_day": today.isoformat(), "total": total}, open(CAP_STATE, "w", encoding="utf-8"))
+        print(f"[deepseek-cap] 超限 → 写 flag + urgent（dry-run 未写）")
+    else:
+        print(f"[deepseek-cap] 超限（今日已告警，不重复发）")
+    return total, cap
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="只算不发、不写状态")
     ap.add_argument("--cap", type=float, help="临时覆盖上限（推演用）")
     ap.add_argument("--today", help="用指定日期推演（YYYY-MM-DD，仅配合 --dry-run）")
     ap.add_argument("--no-balance", action="store_true", help="假期模式下不查平台余额（快）")
+    ap.add_argument("--deepseek-only", action="store_true", help="只跑 DeepSeek 日上限闸（>15 写 flag+urgent）")
     a = ap.parse_args()
     if a.today and not a.dry_run:
         ap.error("--today 只用于 --dry-run")
 
     today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
+    ds_total, ds_cap = deepseek_cap_gate(today, dry_run=a.dry_run)
+    if a.deepseek_only:
+        print(f"DeepSeek 今日 ¥{ds_total if ds_total is not None else '?'} / 上限 ¥{ds_cap:.0f}"
+              f"（{'未生效，12-19 起' if today < DEEPSEEK_CAP_FROM else ('超限' if (ds_total or 0) > ds_cap else '正常')}）")
+        return
     cap, exclude, vac = load_policy()
     if a.cap:
         cap = a.cap
