@@ -22,10 +22,9 @@
  "schedule_note": "12-22（按 CFO D-46）：08:30 [1 新闻 留位]（无题 → 空+报备）；12:30 [3 c26-parcel 2镜]；18:00 [4 适老化 + 5 舞 v16]；s2 空（撤 生活真相；daily_max_1）。",
  "profile": "Profile 2",
  "empty_slots": [
-  1,
-  2
+  1
  ],
- "empty_slots_note": "[1,2]（s1 空：D-20261218-09 12-22 不排新闻，空档报备；s2 空 待 语音 成片回填）；s3 c26-parcel 2镜 d8ab27cdce88 / s4 适老化 c2e2b5d81c6c / s5 舞 v16 8368ebb7ff5f = 3 ready。",
+ "empty_slots_note": "[1]（s1 空：12-22 不排新闻，B 周更 12-23 首期；空档报备）；s2 语音 406e58a96176（19:30:38 签）/ s3 c26-parcel 2镜 / s4 适老化 / s5 v16 = 4 ready",
  "gate_state": {
   "signed_ready_now": 3,
   "signed_ready_now_note": "slot3 c26-parcel 2镜 d8ab27cdce88（重签 21:0x）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15；14.36s；motion 7.3）ready；slot1 新闻（留位 12-21 定题）；slot2 空（D-46 daily_max_1）"
@@ -40,6 +39,27 @@
   "空槽 [2]（D-46）"
  ],
  "items": [
+  {
+   "slot": 2,
+   "slug": "20261222-comedy-voice",
+   "file": "content/output/20261222-comedy-voice/final.mp4",
+   "title": "我爸的 60 秒语音",
+   "short": "我爸的60秒语音",
+   "desc": "我爸的微信只有 60 秒语音——他是练着说的。每条都摁到 60 秒，其实只是想多跟你说两句。本视频由 AI 生成。#搞笑 #爸妈的手机 #暖 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-comedy-voice.json",
+   "qc": "content/output/20261222-comedy-voice/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "406e58a96176dcd4f882ac24b49a6b79fe39c729a5dc0052d0181265ae3320a8",
+   "duration": 16.07,
+   "qcheck": "四查全过（四查=assemble_check；执行会话 19:30 后补）",
+   "note": "2026-12-18 19:30:38 审查部终签（qc_sha12 0eabb1ce8f88）；12-21 22:30 建队前回填"
+  },
   {
    "slug": "20261216-c26-parcel",
    "file": "content/output/20261216-c26-parcel/final.mp4",
