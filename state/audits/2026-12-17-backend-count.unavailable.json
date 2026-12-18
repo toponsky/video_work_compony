@@ -2,7 +2,7 @@
  "day": "2026-12-17",
  "status": "unavailable",
  "equal": null,
- "error": "后台拉取失败 rc=1：uardNativeCallback (file:////[eval1]:8428:9)\n    at dispatchCdpSendError (file:////[eval1]:8443:5)\n[131 \"sph-publish-Profile2-1797530697\" ready: p1 \"视频号助手\"]\n\nego's nodejs process exited with code 1.\n\n",
- "checked_at": "2026-12-17T18:07:07+00:00",
- "note": "保留既有核对结果（2026-12-17T18:06:19+00:00，equal=True），未覆盖 /Users/yimingliu/视频翻拍公司/state/audits/2026-12-17-backend-count.json"
+ "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
+ "checked_at": "2026-12-18T07:10:31+00:00",
+ "note": "保留既有核对结果（2026-12-17T20:56:57+00:00，equal=True），未覆盖 /Users/yimingliu/视频翻拍公司/state/audits/2026-12-17-backend-count.json"
 }

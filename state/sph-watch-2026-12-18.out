@@ -1,0 +1,11 @@
+2026-12-18T07:12:19 ===== recover watch start deadline=2026-12-18 09:00:00 =====
+2026-12-18T07:12:27 #1 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T07:13:08 #3 登录页不见了（可能被清扫关掉）→ 重开
+2026-12-18T07:13:47 REOPEN 登录页已重开；iframe 直取出码 rc=0 SAVED /Users/yimingliu/视频翻拍公司/content/sph-qr.png 71567 sha 7d6ba31e02741de85b2521bc
+2026-12-18T07:14:33 #6 看守中 url=login
+2026-12-18T07:15:41 #9 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T07:16:43 #12 看守中 url=login
+2026-12-18T07:18:53 #18 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T07:20:55 #24 看守中 url=login
+2026-12-18T07:22:03 #27 preflight rc=2 LOGIN_REQUIRED 视频号登录态失效，需要扫码 url=login
+2026-12-18T07:23:04 #30 看守中 url=login

@@ -5,7 +5,7 @@
  "built_at": "2026-12-17T14:54:49Z",
  "built_by": "开发部 · 12-17 值班（15:00 骨架；12-21 22:30 建队 完善）",
  "built_actual_at": "2026-12-17T14:54:49Z",
- "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。",
+ "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。",
  "schedule": {
   "08:30": [
    1,
@@ -19,28 +19,51 @@
    5
   ]
  },
- "schedule_note": "12-22（按 CFO D-20261217-46）：08:30 [1 新闻 留位]（若 无题 → 空+报备）；12:30 [3 c26-parcel 2镜]；18:00 [4 适老化 + 5 舞 v16]；s2 空（撤 生活真相；daily_max_1）。",
+ "schedule_note": "12-22（按 CFO D-46）：08:30 [1 新闻 留位]（无题 → 空+报备）；12:30 [3 c26-parcel 2镜]；18:00 [4 适老化 + 5 舞 v16]；s2 空（撤 生活真相；daily_max_1）。",
  "profile": "Profile 2",
  "empty_slots": [
   1,
   2
  ],
- "empty_slots_note": "[1,2]（s1 新闻 留位 待 12-21 定题回填；s2 空 按 CFO D-20261217-46 撤 生活真相 [daily_max_1 守]）；s3 c26-parcel 2镜（池内重签 待回填）；s4 适老化 pending（待 送审/签）；s5 舞 v16 pending（待 渲/签）。4 条 + empty[1,2]（成 后 [2]）。",
+ "empty_slots_note": "[1,2]（s1 新闻 留位 待 12-21 定题回填；s2 空 按 CFO D-46 撤 生活真相 [daily_max_1 守]）；s3 c26-parcel 2镜 d8ab27cdce88 / s4 适老化 c2e2b5d81c6c / s5 舞 v16 8368ebb7ff5f（14.36s）= 3 ready；成 后 empty [2]。",
  "gate_state": {
-  "signed_ready_now": 1,
-  "signed_ready_now_note": "slot4 适老化 ready（c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25；gate 1 OK/0 FAIL）；s2 toothpaste 待重签；s5 舞 v16 待回填；s1/s3 待定"
+  "signed_ready_now": 3,
+  "signed_ready_now_note": "slot3 c26-parcel 2镜 d8ab27cdce88（重签 21:0x）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15；14.36s；motion 7.3）ready；slot1 新闻（留位 12-21 定题）；slot2 空（D-46 daily_max_1）"
  },
  "owner_decisions_needed": [
   "s1 新闻 题（12-21 定题）",
-  "s2 生活真相 / s3 搞笑 选片（池内 按过审数）",
-  "12-21 22:30 建队 补 s1/s2/s3"
+  "s2 空（D-46）不补"
  ],
  "open_risks": [
-  "s4 适老化 未 产（12-21 生产）",
-  "s5 舞 v16 待 12-21 16:00 渲+签（17:30 前）",
-  "12-21 16:00 卡 与 发布档 冲突 → 发布档 优先 并 报 CFO"
+  "s1 新闻 12-21 定题（12-21 定；无题 → 空+报备）",
+  "s3 已回填、s4 已签、s5 v16 已签（21:05:15）",
+  "空槽 [2]（D-46）"
  ],
  "items": [
+  {
+   "slug": "20261216-c26-parcel",
+   "file": "content/output/20261216-c26-parcel/final.mp4",
+   "title": "我妈的快递到哪了",
+   "short": "我妈的快递到哪了",
+   "desc": "快递到哪了？我妈一天问三遍。我说妈，物流上写着运输中，已经在路上了；第二天她又问，还是运输中。我问她到底寄的啥——她说腊肉，自家熏的；我说都第五天了，她说：我知道，才五天，应该还没坏。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+   "spec": "content/2026-12-16/20261216-c26-parcel.json",
+   "qc": "content/output/20261216-c26-parcel/qc.json",
+   "sha": "d8ab27cdce88",
+   "human": "2026-12-17T20:55:25",
+   "qcsha": "4074a8fe4000",
+   "sha256": "d8ab27cdce889fe9c1010e9842074c33cffa9d5990e310f6f82bd09b7d19b7ed",
+   "status": "ready",
+   "gate": "ready",
+   "type": "short",
+   "line": "搞笑",
+   "platform": "sph",
+   "duration": 25.5,
+   "sources": [],
+   "event_date": null,
+   "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:25**（qc_sha12=4074a8fe4000；sha d8ab27cdce88 未变）；qc fails=[]；qca=d8ab27cdce88=实算；E4 0；gap 0.01；badge 8/8 左下；短标题无标点「我妈的快递到哪了」；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 14:26:02）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s；未发布。",
+   "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 提前签 20:55:25（06-qc 追加；签后未改 qc）→ ready；2 镜版；旧签 搞笑组 12-15 14:26:02 → 存 qc-v1-selfsign.json。",
+   "slot": 3
+  },
   {
    "slot": 4,
    "slug": "20261222-insight-aging",
@@ -62,6 +85,27 @@
    "note": "12-22《给爸妈家做的 5 处适老化，最便宜的 20 块》（12-22 18:00 s4，同批舞 v16 s5；CFO D-35/D-43；2 镜×7.292s；2 新图；产品部预检过+G0 18:24:10；**审查部 G5 终签 2026-12-17T20:21:25**；送审 20:22–20:24 → 签 20:21:25 设备钟（40min 内）；三处照改：门槛条/镜2 字幕 2 屏/标题字 6 字；依据行：适我主义 626 万讨论/20.4 亿浏览 取数日 12-14；无屏幕数字；只物理防摔；12-21 10:00–12:00 卡窗空出）",
    "backup": {},
    "backup_note": "无已签备选（s2 池内旧片 toothpaste 待重签；s3 待定）"
+  },
+  {
+   "slot": 5,
+   "slug": "20261222-dance-rabbit-mei-v16",
+   "file": "content/output/20261222-dance-rabbit-mei-v16/final.mp4",
+   "title": "我一蹦就够妖娆吧",
+   "short": "我一蹦就够妖娆吧",
+   "desc": "夜间天台，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "跳舞",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-dance-rabbit-mei-v16.json",
+   "qc": "content/output/20261222-dance-rabbit-mei-v16/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "8368ebb7ff5fb681c5454c2495f686601ea444744fecb0e147a3b40cdb2200ec",
+   "duration": 14.36,
+   "qcheck": "四查全过（2026-12-17 21:10 协调员回填）：审查部 G5 **2026-12-17T21:05:15**（qc_sha12=b4bbd12004aa；sha 8368ebb7ff5f 未变）；qc fails=[]；qca=8368ebb7ff5f=实算；E4 0；motion 7.3（≥4.0）；I −15.03/Peak −6.1；badge 左下 0.06072；无字幕（不烧 _subs）；顶字「我一蹦就够妖娆吧」0–5.0s（5.4 淡出）；ASR full 幻听=参考音对照→实测无口播；耳顶不裁；画幅 58–62%；14.36s / 15,214,918B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【21:10 协调员回填】12-22 s5 = 舞 v16（周五舞日→12-22 周二舞日；CFO 特批 test_only 1 条；新场景夜间天台 LinSeek 1 张；新编排 蹦+顶胯+指镜头→8 字胯/单脚两周转/半转身→双爪高举欢呼）；final 8368ebb7ff5f / 14.36s / 15,214,918B / 20:52；审查部 21:05:15 签（06-qc）；spec hook 20:43 补「我一蹦就够妖娆吧」/hook_sec 5.0；--frames 336→345 帧/14.375s（审查部接受，不重渲）；留档/证据 state/qc-evidence/20261222-dance-rabbit-mei-v16/。"
   }
  ],
  "blocked": [],
@@ -74,10 +118,8 @@
  ],
  "s4_ready_filled_by": "生活真相组 2026-12-17 20:30（审查部 20:21:25 签后回填；备份 /tmp/queue-2026-12-22.before-s4fill.json）",
  "reserved_slots": {
-  "1": "新闻（12-21 定题 → 回填）",
-  "3": "20261216-c26-parcel（2 镜；池内 旧签 → 审查部 重签；签后 回填）",
-  "4": "20261222-insight-aging（适老化；final c2e2b5d8 14.62s；qc 20:11:44 fails=[]；待补 qca/qc_writer → 送 审查部 → 签后 回填）",
-  "5": "20261222-dance-rabbit-mei-v16（舞；336 帧；23:30 渲 或 12-21 16:00–17:00 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 回填）"
+  "1": "新闻（12-21 定题 → 回填）"
  },
- "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-22 生活真相 = 适老化 1 条 ✓。"
+ "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-22 生活真相 = 适老化 1 条 ✓。",
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T21:12 回填 12-22 s5=舞 v16（8368ebb7ff5f）+ 修顶层 + 复跑"
 }

@@ -484,3 +484,36 @@
 - **c26-parcel 2镜** `d8ab27cdce88`（25.5s；旧签 搞笑组 12-15 14:26:02）→ 签 20:55:25 / `qc_sha12=4074a8fe4000` / gate 1 OK；E4 0；**无字幕（旧 2 镜版）**；短标题「我妈的快递到哪了」；badge 8/8；−15.71/motion 1.7/ASR 0.982·0.829。
 - 依据：CFO D-46（同 sha 不动内容；qc human=null + qca 64 位 + 保留旧签记录 + fails/E4/gap/badge；短标题禁标点；不追溯 #18/no-hook/不烧字幕）；帧证 `sheet-full.png`（三片我均看过）；签后未改 qc；未核：人耳/分发。
 - 后续：值班/建队回填 **12-21 s3 c24-quilt / s4 c23-sausage / 12-22 s3 c26-parcel**；washveg/toothpaste 留池（D-46 撤）。
+
+### 21:05 舞 v16（12-22 s5，test_only 特批）8368ebb7ff5f / 14.36s → **G5 终签（过，条件注记）**
+- 签核：`human_checked.by=审查部` 21:05:15 / 8368ebb7ff5f / `qc_sha12=b4bbd12004aa` / frames `state/qc-evidence/20261222-dance-rabbit-mei-v16/lead-coverage-17.png`；gate 1 OK；06-qc 已写；签后未改 qc。
+- 已核：顶字「我一蹦就够妖娆吧」0–5.0s（0/1.5/3/4.9）+ 5.3s 淡出（5.4 已淡出）；无字幕；badge 左下（0.06072）；motion 7.3（≥4.0）；E4 0；−15.03/Peak −6.1；14.36s（=v15）；ASR full 幻听=参考音对照同句 → 无口播；新场景夜间天台（1 新图，test_only）；新编排（蹦+顶胯+指镜头→8 字胯/转/半转身→双爪高举）；耳顶不裁；画幅 58–62%。
+- 执行判断核准：① spec hook 空→20:43 补「我一蹦就够妖娆吧」/hook_sec 5.0（交接单文案；接受；下条起 spec hook 送审前非空）；② --frames 336→345 帧/14.375（成片 14.36=v15；不要求重渲；12-21 兜底窗余量）；③ ASR 幻听非口播；④ 未核：人耳/分发。
+- 后续：值班回填 **12-22 s5**（ready ≤12-21 22:30）；12-22 = s1 新闻 + s3 c26-parcel + s4 适老化 + s5 v16（s2 空）。
+
+### 21:10 12-21/12-22 队列核 + v16 补充（ASR 复核）
+- **12-21**：s3 c24-quilt 1904888387d5 / s4 c23-sausage a5143304459d / s5 纯日子 ebc185d3d26a（3 ready）；empty[1,2]；gate 3 OK/0 FAIL；precheck 3 可发/0 坏。
+- **12-22**：s3 c26-parcel d8ab27cdce88 / s4 适老化 c2e2b5d81c6c / s5 v16 8368ebb7ff5f（3 ready）；empty[1,2]；gate 3 OK/0 FAIL；precheck 3 可发/0 坏。
+- **v16 签后补记**（06-qc，不改 qc）：ASR 复核（审查部 21:12 自跑 full medium）= 幻听「请不吝点赞…」= 参考音对照同句（v15 同）→ 无口播/无歌词/无人声；**qc 无 asr 字段**（送审未跑）→ 以注记+实跑为准；下条起 qc 须含 asr（full medium + 参考音对照）；subs_residual 应结构化；spec hook 送审前非空；345 帧/14.375（+0.375 在 ±0.6）不重渲；跳舞组复测无异议。
+- **22:30 建队** 后我复核 12-21/22（s1 新闻回填）；**22:57 起 12h**（RPPI 先核新鲜度）。
+
+### 21:25 ASR 对照口径更正（跳舞组指出）：v16/v15「参考音对照同句」→「Whisper 纯音乐不稳定幻听」
+- 事实：同一条参考音 medium 两次跑，一次「请不吝点赞…」、一次「by bwd6」→ 不稳定；**不能用「同句」当判据**。
+- 更正判据：**输出无意义且与台词无关 + 成片音轨源即参考音（人工确认无语音/歌词）→ 无口播/无人声**；结论不变（v15/v16 均无口播）。
+- 已写入 v16/v15 `06-qc.md` 签后补记（不改 qc）；跳舞组拟提 `state/proposals/`（例会引）；下条起 ASR 判定不依赖「参考音同句」。
+
+### 21:30 跳舞组 ASR 判定口径提案（已读，例会/周报引）
+- 文件：`state/proposals/2026-12-17-asr-music-hallucination-criteria.md`（不动 company/；批前不生效）。
+- 判据：无口播片不看「参考音是否同句」→ 三条同时成立=无口播：①输出无意义（幻听/乱码/与脚本无关固定句）②与台词/脚本无关 ③成片音轨源=参考音（人工/文件级确认无语音无歌词）；纯音乐 ASR 不稳定时跑 2 次或换引擎，把「不稳定」本身当证据。
+- 反例：v16 参考音第二次 = `by bwd6`（非同句）→ 不能用「同句」当判据。
+- 落地：① company/23 G5 的 ASR 项（需 Owner/主管批）② strict_qc.py：qc.asr={full_medium_text, seg_count, audio_len, control_text?, judge}；dance/line='' 记录+按判据判 ③ state/dance-submit-sop.md。
+- 审查部：支持；周报 v1.2 列入「下周/闸门提案」；批前我按新判据人工核（不依赖同句）。
+
+### 12-18 07:20–07:40 早班：12-17 12h 判点 = 四条全未核；YouTube 收口；12-18 5/5 ready；周报 v1.2
+- **12-17 12h 判点（07:16）= 4 条全「未核」**：07:09 采集失败（channels/xhs 登录失效 exit=2；数据停 12-17 15:33、过期 15.7h）→ 只有 15:33 快照（发布后 2.6–4.7h）≠12h；`audits/2026-12-17-backend-count.unavailable.json`；**不写 0/正常**。15:33 参考：RPPI 180/0.0%/1.9s（news 基线 317/0.058/16.1 → 倾向低播+低AVG）；wrapfilm 2,295/0.233/7.4（基线 412/0.211/8.7 → 正常）；c23/c24 173=中台 dy/xhs 同步值、sph 未采到 → 不能判。**补采后重判四片**；RPPI 若仍 0%/1.9s → 复看（0–8s 男主播硬播报数字/日期/机构，开头无钩子；news 不判死/不追投）。
+- **YouTube 12h（R&D/D-44）**：主片 pilot01 3 / pilot02 4 / pilot03 4（T+17–19h）→ 12h 均 <30 → **长视频试点收口（停/不追投/不删）**；Shorts 另记：pilot02 Shorts 166/12h≥100 成立（4.5h 140）、pilot03 1、pilot01 导流 1 → 冷；48h AVD 未核不猜；AI label 不改判据。
+- **12-18 5/5 ready**（SC/CC/B3/c25/v15）：gate 5 OK/0 FAIL；precheck 5 可发/0 坏；**sph LOGIN_REQUIRED（07:12）**→ 07:11:56 码已投鸣总；08:15 硬线；未扫→08:30 降级 dy+xhs partial→扫后补 sph；我 08:45 核；12h 20:30/00:35/06:10（12-19）。
+- **12-19 4/4+empty[1]；12-20 3/3+empty[1,4]；12-21 3+empty[1,2]（c24-quilt 1904888387d5/c23-sausage a5143304459d/纯日子 ebc185d3d26a）；12-22 3+empty[1,2]（c26-parcel d8ab27cdce88/适老化 c2e2b5d81c6c/v16 8368ebb7ff5f）**：gate/precheck 全 OK（我 07:20 实跑）。
+- **周报 v1.2** `reviews/qc-weekly-2026-12-17.md`（12h 未核段 + YouTube 收口 + 12-18 5/5 + 25 签/18 打回/0 误杀 + ASR 提案）；**All Hands 3 问** `state/qc-all-hands-2026-12-18.md`（v1.2）；已报新 CFO + 值班。
+- **签核 25**（12-17 签 14：v15/c26/lf04/pilot01/pilot02/pilot03/lf03/电热毯/纯日子/适老化/v16 + 3 重签）；**打回 18**；**误杀 0/25**；**12h 回看异常 3（c19/c29/毛衣）+ RPPI 待补采**。
+- **待**：08:30 发布 → 08:45 核；10:15 All Hands；sph 恢复后补采 12-17 四片 12h 重判 + 12-18 12h（20:30/00:35/06:10）；CC/v15 12h 复看。

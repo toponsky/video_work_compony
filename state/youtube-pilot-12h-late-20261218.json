@@ -1,0 +1,49 @@
+{
+ "captured_at": "2026-12-18T07:12:00+00:00",
+ "source": "ego_studio_manual_read (Videos+Shorts tab)",
+ "note": "12h 时点未采（schedule 延迟 07:10 送达）；T+17~19h 读数；yt_metrics 两次失败(rows=0, ego 被采集占用)",
+ "rows": [
+  {
+   "id": "itfn2YAx_so",
+   "role": "pilot01 main (2:53 Shorts 版式)",
+   "public": "2026-12-17T11:58+00:00",
+   "views": 3,
+   "hours": 19.2
+  },
+  {
+   "id": "dOicWsnjxJk",
+   "role": "pilot01 导流 Short 24s",
+   "public": "2026-12-17T12:05+00:00",
+   "views": 1,
+   "hours": 19.1
+  },
+  {
+   "id": "7xl1dWO3ypE",
+   "role": "pilot02 main 3:07",
+   "public": "2026-12-17T14:11+00:00",
+   "views": 4,
+   "hours": 17.0
+  },
+  {
+   "id": "LMjHyrhUyTQ",
+   "role": "pilot02 Shorts 30.04s",
+   "public": "2026-12-17T15:21+00:00",
+   "views": 166,
+   "hours": 15.9
+  },
+  {
+   "id": "uIZ6HmV9Lkw",
+   "role": "pilot03 main 3:05",
+   "public": "2026-12-17T14:03+00:00",
+   "views": 4,
+   "hours": 17.1
+  },
+  {
+   "id": "b4p-Q0ACoxE",
+   "role": "pilot03 Shorts 28.26s",
+   "public": "2026-12-17T15:40+00:00",
+   "views": 1,
+   "hours": 15.5
+  }
+ ]
+}

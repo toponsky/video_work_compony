@@ -7,9 +7,9 @@
 
 | 序号 | slug | 类型 | 状态 | 发布 | URL | 12h 播放 | 48h AVD | 判定 |
 |---|---|---|---|---|---|---|---|---|
-| 01 | yt-pilot-01-top5 | 3 榜单 | **已发布 + Shorts**（sha dba34c4d/172.7s；主片 Public 11:58；Shorts 导流 24s Public 12:05；重切 26.25s 备审不发） | 2026-12-17 11:58 / Shorts 12:05 | https://www.youtube.com/shorts/itfn2YAx_so ｜ https://www.youtube.com/shorts/dOicWsnjxJk | T+12h≈23:58 | T+48h | 待判 |
-| 02 | yt-pilot-02-tools | 1 工具实测（日志摘录） | **已发布 + Shorts**（主片 b6b790dc/187.58s Public 14:11；Shorts 30.04s 6c35d61f Public **15:21**） | 2026-12-17 14:11 / Shorts 15:21 | https://youtu.be/7xl1dWO3ypE ｜ https://www.youtube.com/shorts/LMjHyrhUyTQ | T+12h≈12-18 02:11 | T+48h≈12-19 14:11 | 待判 |
-| 03 | yt-pilot-03-snow | 2 无脸故事 | **已发布 + Shorts**（主片 e6761eb0/185.46s Public 14:03；Shorts 28.26s 015426a9 Public **15:40**；Notices 列 Other notices 未核） | 2026-12-17 14:03 / Shorts 15:40 | https://youtu.be/uIZ6HmV9Lkw ｜ https://www.youtube.com/shorts/b4p-Q0ACoxE | T+12h≈12-18 02:03 | T+48h≈12-19 14:03 | 待判 |
+| 01 | yt-pilot-01-top5 | 3 榜单 | **已发布 + Shorts**（sha dba34c4d/172.7s；主片 Public 11:58；Shorts 导流 24s Public 12:05；重切 26.25s 备审不发） | 2026-12-17 11:58 / Shorts 12:05 | https://www.youtube.com/shorts/itfn2YAx_so ｜ https://www.youtube.com/shorts/dOicWsnjxJk | **12h 精确点未核（调度延迟）**；T+19.2h=**3**（主片 Shorts 版式）｜导流 1 | T+48h 12-19 23:58 | **不达**（主片 3<30；Shorts 版式另记；导流/主切均<100） |
+| 02 | yt-pilot-02-tools | 1 工具实测（日志摘录） | **已发布 + Shorts**（主片 b6b790dc/187.58s Public 14:11；Shorts 30.04s 6c35d61f Public **15:21**） | 2026-12-17 14:11 / Shorts 15:21 | https://youtu.be/7xl1dWO3ypE ｜ https://www.youtube.com/shorts/LMjHyrhUyTQ | **12h 精确点未核（调度延迟）**；T+17.0h=**4** | T+48h 12-19 14:11 | **不达→停**（主片 4<30）；**Shorts 另记：166@T+15.9h，12h≥100 确定（4.5h 已 140）→ 待 48h 不崩再单独报** |
+| 03 | yt-pilot-03-snow | 2 无脸故事 | **已发布 + Shorts**（主片 e6761eb0/185.46s Public 14:03；Shorts 28.26s 015426a9 Public **15:40**；Notices 列 Other notices 未核） | 2026-12-17 14:03 / Shorts 15:40 | https://youtu.be/uIZ6HmV9Lkw ｜ https://www.youtube.com/shorts/b4p-Q0ACoxE | **12h 精确点未核（调度延迟）**；T+17.1h=**4** | T+48h 12-19 14:03 | **不达→停**（主片 4<30；Shorts 1 冷） |
 
 
 ## AI use 披露统一（2026-12-17 18:40，CFO D-20261217-38）
@@ -34,3 +34,19 @@
   5. **时长不是差因**：pilot03 28.26s ≈ pilot02 30.04s，却 1 视 → 更像「结构/CTA/主题」差异而非长度。
   6. **随机性/样本**：n=1、~4.5h 读数；不据此判「Shorts 有量」、不新增放量；等 12h/48h（pilot02 Shorts 12h≈03:21、48h 12-19 15:21）再定续测。
 - **收口口径（照 CFO D-20261217-44）**：主判据不变（pilot02/03 主片 12h≥30 且 48h AVD≥60s；pilot01 主版式 Shorts 另记）；主片 12h <30 → 本轮长视频试点按 D-25/D-11 收口（停、不追投），结论+归因写周报/复盘报鸣总；若 pilot02 Shorts 12h≥100 且 48h 不崩 → 作「Shorts 方向」单独报鸣总。
+
+
+## 12h 判点补采（2026-12-18 07:12；**schedule 延迟：23:58/02:03/02:11 未在点触发，07:10 批量送达**）
+- **说明**：三条 schedule 均在 07:10 才送达 → **12h 精确点记「未核（调度延迟）」**（已转 IT/开发部查 DSH 调度）；07:12 用 ego 手读 Studio（Videos+Shorts tab）得 T+17~19h 读数；`yt_metrics.py` 两次因 ego 被采集会话占用失败（rows=0 写 error）；数据另存 `state/youtube-pilot-12h-late-20261218.json`。
+- **读数（captured 07:12 Dublin 12-18）**：
+  - pilot01 主 `itfn2YAx_so`（2:53 Shorts 版式，T+19.2h）**3**；导流 `dOicWsnjxJk`（24s，T+19.1h）**1**
+  - pilot02 主 `7xl1dWO3ypE`（3:07，T+17.0h）**4**；Shorts `LMjHyrhUyTQ`（30.04s，T+15.9h）**166**（19:50 早读 140@4.5h）
+  - pilot03 主 `uIZ6HmV9Lkw`（3:05，T+17.1h）**4**；Shorts `b4p-Q0ACoxE`（28.26s，T+15.5h）**1**
+- **判定（D-20261216-13 / D-20261217-44）**：
+  - 主片 12h≥30：**均不达**。依据：播放单调不减，当前 T+17~19h 仅 3–4 视 → 12h 读数必 ≤ 当前 <30（**无需精确 12h 点亦确定不达**）；pilot01 主片为 Shorts 版式另记（3<30）。
+  - → **本轮长视频试点（3 类）按 D-25/D-11/D-44 收口：停、不追投、不删**；结论+归因写周报/复盘报鸣总。
+  - **Shorts 另记（参考线 12h≥100=有信号，不纳入主判据）**：pilot02 Shorts 4.5h 已 140、T+15.9h 166 → **12h≥100 成立**；pilot03 Shorts 1、pilot01 导流 1、pilot01 主 3 → 冷。→ **pilot02 Shorts 待 48h（12-19 15:21）不崩 → 作「Shorts 方向」单独报鸣总**；不新增放量、不自行续量。
+  - **48h AVD**：主片 12-19 14:03/14:11（pilot01 23:58）→ Studio Analytics 手读；**未核不猜**（未到点先标未核）。
+
+### 工具状态注记（2026-12-18 07:19）
+- `state/youtube-metrics.json` 现为 error 状态（07:11/07:13 两次 `yt_metrics.py` 均 rows=0：ego 被 `videostats-youtube`/`sph-check`/`sph-apipre` 采集/发布 space 占用，R&D 的 space 被结束）；**本日 12h 补采数据以 `state/youtube-pilot-12h-late-20261218.json` + 本 log 为准**；待 ego 空闲后重跑 `yt_metrics.py` 恢复正常文件。

@@ -96,6 +96,12 @@
 - 12-22 期望态：s1 新闻 + s2 空 + s3 pending→ready + s4 适老化 ready + s5 v16 pending→ready；**empty 视 s1（s1 若空 → empty[1,2]；s2 恒空）**；同日生活真相 1 条（适老化）✓。
 - **short 禁标点**（`gate_align` 的 `SHORT_TITLE_BAD_CHARS`）：建队后必跑 `gate_align --queue`；当前草稿 12-21 s5「纯过日子别硬省」、12-22 s4「适老化别乱改：五件便宜货二十块」均无 bad 字符。
 
+**21:14 现态（调度员已回填，22:30 建队只需核/补 s1 新闻）**：
+- **12-21**（mtime 21:06:43）：s3 `c24-quilt` ready（`1904888387d5` / 25.5s；审查部 20:55:24；qc_sha12=d3cefcbbf954）、s4 `c23-sausage` ready（`a5143304459d` / 25.5s；审查部 20:55:24；qc_sha12=dc432608dad7）、s5 `purelife` ready（`ebc185d3d26a` / 14.62s；审查部 19:43:16）；`empty[1,2]`；gate **3 OK/0 FAIL**；precheck **3 可发/0 坏**。**待补**：top-level `platform` 目前 None、`day` 缺 → 22:30 建队补 `platform=sph` / `day` / `gate_state` / `built_*`；s1 新闻待回填。
+- **12-22**（mtime 21:07:51）：s3 `c26-parcel` ready（`d8ab27cdce88` / 25.5s；审查部 20:55:25；qc_sha12=4074a8fe4000）、s4 `aging` ready（`c2e2b5d81c6c` / 14.62s；审查部 20:21:25）、s5 `v16` ready（`8368ebb7ff5f` / 14.36s；审查部 21:05:15；qc_sha12=b4bbd12004aa；short「我一蹦就够妖娆吧」）；`empty[1,2]`；gate **3 OK/0 FAIL**；precheck **3 可发/0 坏**；`platform=sph` 已设。**待补**：s1 新闻待回填。
+- **cadence**：12-21 生活真相 1（纯日子 ✓）/ 12-22 生活真相 1（适老化 ✓）。
+- **22:30 建队动作**：① 回填 s1 新闻（12-21/12-22 各自；有 → sha/qc/title/short/desc/ready；无 → 留空 + `empty[1,2]` 报备）；② 复核 3 重签 + v16 + 适老化 ready 不动；③ 补 12-21 顶层字段；④ 跑 gate/precheck 后回「**12-21/22 建队结果 + gate/precheck**」；值班 22:35 核、23:25 三样核。
+
 **建队后回执**：回值班「**12-21/22 建队结果 + gate/precheck + 待重签位**」；值班 22:35 核并报 CFO/审查部；23:25 三样核（12-18 5/5 / 12-19 4+empty[1] / 12-20 3+empty[1,4] / 3 条重签材料=齐 20:32）。
 
 ## 四、建队检查清单（到点执行）

@@ -46,3 +46,19 @@
 - 先交押金（20261213-c19-deposit / c19 / 发布 2026-12-16 12:31 UTC / 22.8h）：播放 1485，完播率 0.402，AVG 11.8s，点赞 0，评论 0，转发 0；基线（近7日c19, n=12）中位：播放 2841.5，完播 0.5263，AVG 13.4s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
 
 本轮 2 条，异常 2 条
+
+## 2026-12-18 07:16 GMT 12h 判点
+- 我妈寄了一床棉被（20261216-c24-quilt-3shot / c24 / 发布 2026-12-17 18:05 UTC / 13.2h）：播放 173，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c24, n=13）中位：播放 2606，完播 0.513，AVG 13.0s → 异常: 低播放（完播/AVG 未采到）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到
+- 我妈寄了二十斤腊肠（20261216-c23-sausage-3shot / c23 / 发布 2026-12-17 12:57 UTC / 18.3h）：播放 173，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c23, n=13）中位：播放 2606，完播 0.513，AVG 13.0s → 异常: 低播放（完播/AVG 未采到）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到
+- 保鲜膜别直接盖热菜（20261213-insight-wrapfilm / insight / 发布 2026-12-17 08:33 UTC / 22.7h）：播放 2295，完播率 0.2326，AVG 7.4s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 412.5，完播 0.2105，AVG 8.7s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万（20261217-news-rppi / news / 发布 2026-12-17 08:31 UTC / 22.8h）：播放 180，完播率 0，AVG 1.9s，点赞 0，评论 0，转发 0；基线（近7日news, n=6）中位：播放 317.0，完播 0.0583，AVG 16.1s → 异常: 低播放、低 AVG  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放、低 AVG
+
+本轮 4 条，异常 3 条
+
+## 2026-12-18 07:16 GMT 12h 判点
+- 我妈寄了一床棉被（20261216-c24-quilt-3shot / c24 / 发布 2026-12-17 18:05 UTC / 13.2h）：播放 173，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c24, n=13）中位：播放 2606，完播 0.513，AVG 13.0s → 未核（采集数据过期 15.7h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到
+- 我妈寄了二十斤腊肠（20261216-c23-sausage-3shot / c23 / 发布 2026-12-17 12:57 UTC / 18.3h）：播放 173，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日c23, n=13）中位：播放 2606，完播 0.513，AVG 13.0s → 未核（采集数据过期 15.7h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到
+- 保鲜膜别直接盖热菜（20261213-insight-wrapfilm / insight / 发布 2026-12-17 08:33 UTC / 22.7h）：播放 2295，完播率 0.2326，AVG 7.4s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 412.5，完播 0.2105，AVG 8.7s → 未核（采集数据过期 15.7h，本轮没采到新数；不能据此判正常/异常）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 爱尔兰房价一年涨 4.4%：中位价 40.3 万欧元，都柏林 50 万（20261217-news-rppi / news / 发布 2026-12-17 08:31 UTC / 22.8h）：播放 180，完播率 0，AVG 1.9s，点赞 0，评论 0，转发 0；基线（近7日news, n=6）中位：播放 317.0，完播 0.0583，AVG 16.1s → 未核（采集数据过期 15.7h，本轮没采到新数；不能据此判正常/异常）  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放、低 AVG
+
+本轮 4 条，异常 0 条

@@ -27,16 +27,20 @@
  "empty_slots_note": "[1]（s1 新闻 空：12-21 才 有 新闻；12-19 周六 不排新闻 空档 报备）；s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28-sweater e2baf51c / s5 lf03 **b0045fe4d1ae**（200.17s；审查部 16:07:01）= 4 ready；08:30 只发 [2 羽绒服]；12:30 [3 c27 2镜]；18:00 [4 c28 + 5 lf03]。",
  "gate_state": {
   "signed_ready_now": 4,
-  "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）、slot5 lf03 b0045fe4d1ae（审查部 16:07:01 复签；200.17s）；slot1 空（empty[1]）"
+  "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）、slot5 lf03 b0045fe4d1ae（审查部 16:07:01 复签；200.17s）；slot1 空（empty[1]）",
+  "qc_blocked": "0 条未签核进队；4/4 ready 全审查部签；slot1 空（周六新闻空档）"
  },
  "owner_decisions_needed": [
-  "s1 新闻 题（12-17 定题）",
-  "s3 c26/B3 修后 候选（12-19 待定）",
-  "12-18 22:30 建队 补 s1/s3/s5"
+  "长口播 >120s 的 G4 时长口径（lf03 200.17s / lf04 178.74s / longform-01 513s）。",
+  "12-19 周六 s1 新闻空档：按 policy weekdays_only 结构空档报备（无候选）；12-21 周一起恢复。",
+  "12-23/24 生活真相位：washveg / toothpaste 留池（D-46），复用前需审查部重签（D-19）；送审 owner / 时间待定。",
+  "G5-可用备片 0：需补旧签重签或新产，否则 12-21/22 之后缺片。"
  ],
  "open_risks": [
-  "sph 300342（12-17 08:15 前 恢复；未恢复 → 12-17 降级；12-19 亦然 若 未 恢复）",
-  "B3/c26 重渲 1 镜 等 卡窗"
+  "sph 登录：07:11:56 确认真失效（300333/API_FAIL AUTH_FAIL；非 ego 误判），值班经理 07:12 已出码投鸣总；08:15 硬线未恢复 → 08:30 降级 dy+xhs+partial+报备（12-19 亦按当时 preflight，恢复后补 sph）。",
+  "12-18 22:30 建队班：按 12-18 最新实况复核 12-19（4/4 + empty[1]）；s1 周六新闻空档为结构性空档（policy weekdays_only），不补旧闻。",
+  "lf03 200.17s / lf04 178.74s >120s：G4 时长口径仍待书面确认（company/23 §2 仅 12-16 CFO 口头例外）。",
+  "G5-可用备片 0（buffer_scan N=13 但 10 正选+1 backup-only 旧签/打回、3 条 YouTube 试点已发）；12-21/22 s1 新闻、12-23/24 生活真相位（washveg/toothpaste 待重签）有缺片风险。"
  ],
  "items": [
   {
@@ -131,18 +135,75 @@
   }
  ],
  "fallback_pool": {
-  "note": "备选：B3 3shot（修 shot1 后）/ c26-3shot（修 shot3 后）/ pilot03（返工）/ pilot02（返工）/ lf04（送审 中）/ lf02（修口播）/ 池 19+1"
+  "note": "12-19 4/4 ready + empty[1]（周六新闻空档，不补旧闻）；s3 无 backup（c27 2镜已用）；池内 G5-可上 5 档=0；旧签/打回件不写进 backup（见 12-18 blocked）。",
+  "items": []
  },
  "blocked": [],
  "sources": [
   "state/12-18-12-19-queue-precheck.md",
   "state/standups/2026-12-17-返工排期.md",
   "content/queue/2026-12-18.json",
-  "state/night-watch.md 03:05–03:20"
+  "state/night-watch.md 03:05–03:20",
+  "demands/2026-12-17-tonight.md（CFO 20:00 定档；12-19 4/4 + empty[1]）",
+  "state/buffer.json（2026-12-18T07:11 扫；approved 80）",
+  "state/audit/2026-12-17-2230-queue-2026-12-18-late-audit.md（本班审计）"
  ],
  "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）",
- "reviewed_by": "值班经理 db051b1d 2026-12-17T18:10 修顶层（signed 3→4；empty[1]；s5 lf03 b0045fe4d1ae；notes）+ 复跑",
- "reserved_slots": {
-  "5": "20261217-longform-03（lf03 返工 v2；产品部口径 13:30 到；执行会话 13:35 起 改/重录/重装 → 送审 → 审查部 30min 签；过审 即填 s5 → 4 可发 + empty[1]；未过 → s5 空 + empty[1,5] + 报备；不写未过审片）"
- }
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T18:10 修顶层（signed 3→4；empty[1]；s5 lf03 b0045fe4d1ae；notes）+ 复跑｜开发部 · 22:30 建队列班（延迟执行 2026-12-18T07:1xZ）只读复核 4/4 + 元数据快照（items/schedule 未动；最终建队 12-18 22:30）",
+ "reserved_slots": {},
+ "late_build_verification": {
+  "occurrence": "2026-12-17T22:30:00+00:00",
+  "delivered_at": "2026-12-18T07:09:24+00:00",
+  "executed_at": "2026-12-18T07:15:59+00:00",
+  "by": "开发部 · 22:30 建队列班（延迟执行）",
+  "scope": "本班目标=12-18；按当前日历 12-18，12-19 为「明天」队列，已 4/4 ready + empty[1]；本班只读复核 + 元数据快照，不改 items/schedule；最终建队仍按 12-18 22:30 班次。",
+  "four_check": "4/4 全过：qc 存在 / fails=[] / human_checked=审查部 六项 / qc 新于 final / sha256_12=实际 final=qc_assembly / qc_sha12 齐 / 未发布",
+  "gate_align": "SUMMARY 4 OK / 0 FAIL",
+  "precheck": "PRECHECK 4 条可发 / 0 条坏 / 0 待渲 / PRECHECK_OK",
+  "empty_slots": [
+   1
+  ],
+  "empty_reason": "12-19 周六：新闻 weekdays_only → slot1 结构性空档（policy news.schedule_note；不补旧闻）；其余 4 槽 ready。",
+  "items_untouched": true,
+  "schedule_untouched": true,
+  "backup": "/tmp/queue-2026-12-19.before-20261218-0715.json"
+ },
+ "backlog": {
+  "line": "backlog 可上卡 13 条（backup-only 1 条）",
+  "buffer_items": 13,
+  "backup_only": 1,
+  "approved_total": 80,
+  "read_at": "2026-12-18T07:15:59",
+  "source": "python3 scripts/buffer_scan.py 首行：已签核 80 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 13 条 + backup-only 1 条（真实可用目标 6）",
+  "g5_usable": 0,
+  "real_usable_note": "N=13 为 buffer_scan 口径；其中 3 条 yt-pilot-01-top5 / yt-pilot-02-tools / yt-pilot-03-snow 为审查部签、已发 YouTube（pilot01 itfn2YAx_so Shorts 版式 172.7s；pilot02 7xl1dWO3ypE 187.58s；pilot03 uIZ6HmV9Lkw 185.46s），非视频号 5 档备片（/api/company 不记 YouTube，故仍计入池）；其余 10 正选 + 1 backup-only 全为旧签/打回（b3/v6b/fridge 还缺 qc_assembly.final.sha；ricepot 审查部 12-16 17:20 打回禁用）。按 12-17 起 G5 终签=审查部口径：池内可上 5 档的已签备片 = 0 条（c23/c24/c26/c27 已排 12-19/21/22，不在池）。→ 固定行按产品部指定取 N=13；实质备片缺口须点名（G5-可用 0，远低于目标 12）。",
+  "alert_sent": false,
+  "reason": "N=13 ≥ 3（阈值 <3 才告警）→ 未调用 scripts/alert.py；无飞书告警。另：D-42「待渲可上卡」口径（heartbeat._pick_backlog）= 0；12-17 22:10:56 heartbeat 已发 urgent「backlog 可上卡 <3（库存缺口）」（备片 13 条），非本班重复告警。",
+  "g5_usable_note": "按发布日 ≥12-17 的 G5 终签=审查部口径：池内 0 条可上 5 档（3 条 YouTube 试点已发 YouTube；10 正选 + 1 backup-only 为旧签/打回）。"
+ },
+ "dual_metrics": {
+  "line": "备片 13/12｜待渲 0",
+  "X": 13,
+  "target": 12,
+  "Y": 0,
+  "g5_usable": 0,
+  "note": "X=13 ≥ 12（buffer_scan 口径）→ 公式口径无备片缺口；但按 G5 终签=审查部口径池内可上 5 档 = 0 条 → 实质备片缺口，已在回报点名。Y=0（新队列无 pending 槽；12-18 5/5 ready、12-19 4/4 ready）→ 不触发 pending 告警。"
+ },
+ "built_checks": {
+  "by": "开发部 · 22:30 建队列班（延迟执行；对 12-19 只读复核 + 元数据快照）",
+  "at": "2026-12-18T07:15:59+00:00",
+  "note": "12-19 为 12-18 22:30 建队班定盘目标；本班提前只读复核，items/schedule 未动",
+  "buffer_scan": "python3 scripts/buffer_scan.py → 已签核 80 条；缓冲池 13 条 + backup-only 1 条（G5-可上 5 档=0）",
+  "gate_align": "python3 scripts/gate_align.py --queue content/queue/2026-12-19.json → SUMMARY 4 OK / 0 FAIL",
+  "precheck": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-19.json → PRECHECK 4 条可发 / 0 条坏 / PRECHECK_OK（0 待渲）",
+  "pending_count": 0,
+  "alert": "N=13 ≥ 3 → 未触发飞书告警；X=13 ≥ 12、Y=0 → 不触发 pending 告警",
+  "empty_slots": [
+   1
+  ]
+ },
+ "top_updated_at": "2026-12-18T07:22:00+00:00",
+ "top_updated_by": "开发部 · 22:30 建队列班（延迟执行 2026-12-18 07:1x）",
+ "last_synced_at": "2026-12-18T07:22:00+00:00",
+ "reserved_slots_note": "原 s5 预留 lf03 已于 2026-12-17T16:07:01 复签并回填（b0045fe4d1ae）；无 reserved。"
 }

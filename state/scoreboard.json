@@ -1,9 +1,9 @@
 {
- "label": "2026-12-16",
+ "label": "2026-12-17",
  "days": [
-  "2026-12-16"
+  "2026-12-17"
  ],
- "generated_at": "2026-12-16T22:40:05+00:00",
+ "generated_at": "2026-12-17T22:40:04+00:00",
  "rule": "产出25/过闸25/发布20/完播20/违规-10；奖励=资源，惩罚上限=停自选题+降卡时",
  "rows": [
   {
@@ -21,13 +21,13 @@
   },
   {
    "line": "生活真相",
-   "score": 57.5,
+   "score": 66.8,
    "produced": 1,
    "passed": 1,
    "checked": 1,
    "published": 1,
    "platform_full": 1,
-   "avg_completion": 0,
+   "avg_completion": 0.233,
    "penalties": [],
    "rank": 2,
    "reward": "卡时次优先 + 额度+15%"

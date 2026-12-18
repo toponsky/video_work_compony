@@ -49,6 +49,20 @@ def family(t):
     return t
 
 
+DATA_JSON = os.path.expanduser("~/Documents/deepseek-harness/default-workspace/video-stats/data/channels.json")
+
+
+def data_age_h():
+    """本地采集文件的新鲜度（小时）。太旧说明本轮采集没成功。"""
+    try:
+        import json as _j
+        u = _j.load(open(DATA_JSON)).get("updated_at")
+        t = datetime.datetime.fromisoformat(u.replace("Z", "+00:00"))
+        return round((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600, 1)
+    except Exception:
+        return None
+
+
 def get(path):
     with urllib.request.urlopen(PI + path, timeout=15) as r:
         return json.load(r)
@@ -103,6 +117,7 @@ def main():
         print("没有匹配的条目")
         return 0
 
+    age_h = data_age_h()
     out_lines = [f"\n## {now.astimezone().strftime('%Y-%m-%d %H:%M %Z')} 12h 判点"]
     abnormal = 0
     for it in targets:
@@ -167,6 +182,9 @@ def main():
             verdict = "正常"
         if "完播/AVG 未采到" in flags:
             verdict += "（完播/AVG 未采到）"
+        if age_h is not None and age_h > 2:
+            verdict = f"未核（采集数据过期 {age_h}h，本轮没采到新数；不能据此判正常/异常）"
+            abnormal -= 1 if abnormal else 0
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
             f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
