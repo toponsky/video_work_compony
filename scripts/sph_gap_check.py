@@ -38,6 +38,7 @@ PI = "http://192.168.178.132:8080"
 TZ = ZoneInfo("Europe/Dublin") if ZoneInfo else datetime.timezone.utc
 PAGE_CAP = 50
 NEAR_SEC = 6 * 3600
+BOUNDARY_SEC = 30 * 60   # 2026-12-19 CFO：窗口裁边只容 30min（原用 NEAR_SEC 6h → 窗外 c24 被当 MISSING）
 
 
 def _fmt(ts, fmt="%m-%d %H:%M:%S"):
@@ -146,9 +147,9 @@ def reconcile(stats_path, company_path=None):
             continue
         pts = _row_pub_ts(i)
         if pts is not None:
-            if d == start_d and pts < start - NEAR_SEC:
+            if d == start_d and pts < start - BOUNDARY_SEC:
                 continue
-            if d == end_d and pts > end + NEAR_SEC:
+            if d == end_d and pts > end + BOUNDARY_SEC:
                 continue
         centrals.append(i)
 

@@ -22,6 +22,7 @@ const usable = spaces.filter((s) => s.profileId === wantId && s.ownership === "a
 const prefer = ["videostats-sph", "sph-stats-company", "sph-publish-Profile2"];
 const pick = prefer.map((n) => usable.find((s) => s.name === n)).find(Boolean)
   || usable.find((s) => s.name);
+const created = !pick;   // 2026-12-19：本轮新建的 space 用完即关（历史泄漏 187 个 sph-stats-company）
 const task = pick ? await taskSpace(pick.id)
                   : await taskSpace("sph-stats-company", { profileId: wantId });
 const p = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
@@ -30,6 +31,7 @@ await p.waitForTimeout(6000);
 const d = await p.evaluate(() => ({ url: location.href, cookies: document.cookie,
   finderId: localStorage.getItem("finder_username") || "" }));
 console.log("SESSION:"+JSON.stringify(d));
+try { if (created) await completeTaskSpace(task.id ?? task.taskId ?? "sph-stats-company", { keep: false }); } catch (e) {}
 '''
 
 def session():
