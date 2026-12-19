@@ -95,8 +95,14 @@ def day_bounds(d, snaps, rows):
     topup = round(_cash, 6)
     # ① jsonl 成对边界
     day_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == d]
-    prev_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] < d]
-    nxt = [x for x in snaps if str(x.get("ts") or "")[:10] > d]
+    # 2026-12-19 修：边界只取「相邻日」（原 any earlier/any later 会跨多天：缺 12-18 00:02 时
+    # 12-17 的 end 取了 12-19 00:02、12-18 的 start 取了 12-16 23:58 → 窗口 48h，误报 ~20 张）
+    import datetime as _dt
+    _d0 = _dt.date.fromisoformat(d)
+    prev_day = (_d0 - _dt.timedelta(days=1)).isoformat()
+    next_day = (_d0 + _dt.timedelta(days=1)).isoformat()
+    prev_snaps = [x for x in snaps if str(x.get("ts") or "")[:10] == prev_day]
+    nxt = [x for x in snaps if str(x.get("ts") or "")[:10] == next_day]
 
     def _early(lst):
         return [x for x in lst if str(x.get("ts") or "")[11:19] <= "06:00"]
