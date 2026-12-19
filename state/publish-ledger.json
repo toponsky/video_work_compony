@@ -839,6 +839,102 @@
    "status": "success",
    "error": "",
    "at": "2026-12-18T18:05:35"
+  },
+  "20261219-insight-down|2026-12-19|channels": {
+   "slug": "20261219-insight-down",
+   "day": "2026-12-19",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T08:31:10"
+  },
+  "20261219-insight-down|2026-12-19|douyin": {
+   "slug": "20261219-insight-down",
+   "day": "2026-12-19",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T08:31:41"
+  },
+  "20261219-insight-down|2026-12-19|xhs": {
+   "slug": "20261219-insight-down",
+   "day": "2026-12-19",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T08:32:02"
+  },
+  "20261216-c27-dogtable|2026-12-19|channels": {
+   "slug": "20261216-c27-dogtable",
+   "day": "2026-12-19",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T12:31:06"
+  },
+  "20261216-c27-dogtable|2026-12-19|douyin": {
+   "slug": "20261216-c27-dogtable",
+   "day": "2026-12-19",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T12:31:37"
+  },
+  "20261216-c27-dogtable|2026-12-19|xhs": {
+   "slug": "20261216-c27-dogtable",
+   "day": "2026-12-19",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T12:31:58"
+  },
+  "20261214-c28-sweater|2026-12-19|channels": {
+   "slug": "20261214-c28-sweater",
+   "day": "2026-12-19",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:01:04"
+  },
+  "20261214-c28-sweater|2026-12-19|douyin": {
+   "slug": "20261214-c28-sweater",
+   "day": "2026-12-19",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:01:34"
+  },
+  "20261214-c28-sweater|2026-12-19|xhs": {
+   "slug": "20261214-c28-sweater",
+   "day": "2026-12-19",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:01:54"
+  },
+  "20261217-longform-03|2026-12-19|channels": {
+   "slug": "20261217-longform-03",
+   "day": "2026-12-19",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:04:07"
+  },
+  "20261217-longform-03|2026-12-19|douyin": {
+   "slug": "20261217-longform-03",
+   "day": "2026-12-19",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:04:37"
+  },
+  "20261217-longform-03|2026-12-19|xhs": {
+   "slug": "20261217-longform-03",
+   "day": "2026-12-19",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-19T18:04:59"
   }
  }
 }

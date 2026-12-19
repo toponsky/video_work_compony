@@ -3,9 +3,9 @@
  "date": "2026-12-19",
  "platform": "sph",
  "built_at": "2026-12-16T22:20:01Z",
- "built_by": "开发部 · 12-16 值班（22:20 骨架；12-18 22:30 建队 完善）",
- "built_actual_at": "2026-12-16T22:20:01Z",
- "note": "12-19（18:10 值班 修顶层）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28 e2baf51c / s5 lf03 b0045fe4d1ae（200.17s；审查部 16:07:01 复签；v5）= 4 ready + empty [1] → 08:30 只发 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；c26 v4 motion 0.9 FAIL → 12-20 三修（已 v6 f56a76ca 12-20 s3）。 ｜20:25 值班 按 CFO D-20261217-46：s4 c28-sweater line 改「搞笑」（spec type=comedy）。",
+ "built_by": "开发部 · 12-16 值班（22:20 骨架）｜12-18 22:30 建队班（定盘：4/4 复核 + 元数据快照；只建队列，不出片/不渲染/不发布/不注册中台）",
+ "built_actual_at": "2026-12-18T22:30:00+00:00",
+ "note": "12-19（18:10 值班 修顶层）：s2 羽绒服 35de9b3e / s3 c27 2镜 7d9fdde4 / s4 c28 e2baf51c / s5 lf03 b0045fe4d1ae（200.17s；审查部 16:07:01 复签；v5）= 4 ready + empty [1] → 08:30 只发 [2 羽绒服] / 12:30 [3 c27 2镜] / 18:00 [4 c28 + 5 lf03]；gate 4 OK/0 FAIL；precheck 4 可发/0 坏；c26 v4 motion 0.9 FAIL → 12-20 三修（已 v6 f56a76ca 12-20 s3）。 ｜20:25 值班 按 CFO D-20261217-46：s4 c28-sweater line 改「搞笑」（spec type=comedy）。 ｜【2026-12-18 22:30 建队班（正点）】按 CFO 18:15 令：12-19 = 4/4 + empty[1] 保持/核对、不重写；items/schedule 未动；四查 4/4 全过（qc 存在 / fails=[] / human_checked=审查部 六项+sha256_12 对 final / qc 新于 final；sha 一致/未发布）；gate_align 4 OK/0 FAIL；precheck 4 可发/0 坏；buffer_scan 12+1；g5_available=0（WARN）。仅修 s4 c28 desc 占位→正式文案。",
  "schedule": {
   "08:30": [
    1,
@@ -28,19 +28,21 @@
  "gate_state": {
   "signed_ready_now": 4,
   "signed_ready_now_note": "slot2 羽绒服 35de9b3e（审查部 23:10:05）、slot3 c27 2镜 7d9fdde4（审查部 22:16:03）、slot4 c28-sweater e2baf51c（审查部 21:54:04）、slot5 lf03 b0045fe4d1ae（审查部 16:07:01 复签；200.17s）；slot1 空（empty[1]）",
-  "qc_blocked": "0 条未签核进队；4/4 ready 全审查部签；slot1 空（周六新闻空档）"
+  "qc_blocked": "0 条未签核进队；4/4 ready 全审查部签（四查 4/4 过，sha 对 final，未发布）；slot1 空（周六新闻空档）",
+  "verified_at": "2026-12-18T22:30:00+00:00",
+  "verified_by": "开发部 · 22:30 建队班（22:30 正点复核）"
  },
  "owner_decisions_needed": [
   "长口播 >120s 的 G4 时长口径（lf03 200.17s / lf04 178.74s / longform-01 513s）。",
   "12-19 周六 s1 新闻空档：按 policy weekdays_only 结构空档报备（无候选）；12-21 周一起恢复。",
   "12-23/24 生活真相位：washveg / toothpaste 留池（D-46），复用前需审查部重签（D-19）；送审 owner / 时间待定。",
-  "G5-可用备片 0：需补旧签重签或新产，否则 12-21/22 之后缺片。"
+  "G5-可用备片 0（g5_available=0 WARN）：需 12-19 送审查部重签池内旧签（优先 washveg/toothpaste/egg/c25-orange 2镜）+ 新产；否则 12-22 之后缺片；补池计划 owner 产品部+开发部。"
  ],
  "open_risks": [
-  "sph 登录：07:11:56 确认真失效（300333/API_FAIL AUTH_FAIL；非 ego 误判），值班经理 07:12 已出码投鸣总；08:15 硬线未恢复 → 08:30 降级 dy+xhs+partial+报备（12-19 亦按当时 preflight，恢复后补 sph）。",
-  "12-18 22:30 建队班：按 12-18 最新实况复核 12-19（4/4 + empty[1]）；s1 周六新闻空档为结构性空档（policy weekdays_only），不补旧闻。",
+  "sph 登录：07:11:56 曾真失效（300333），13:37 鸣总扫码已恢复；22:30 preflight_sph → OK（明天无云）；12-19 08:15/08:25 发布班复核，若再失效按 policy degrade_on_sph_fail 降级 dy+xhs + 响亮标记。",
+  "12-18 22:30 建队班（正点）已复核 12-19 = 4/4 ready + empty[1]（四查 4/4、gate 4 OK/0 FAIL、precheck 4 可发/0 坏）；s1 周六新闻空档为结构性空档（policy weekdays_only），不补旧闻、不硬凑。",
   "lf03 200.17s / lf04 178.74s >120s：G4 时长口径仍待书面确认（company/23 §2 仅 12-16 CFO 口头例外）。",
-  "G5-可用备片 0（buffer_scan N=13 但 10 正选+1 backup-only 旧签/打回、3 条 YouTube 试点已发）；12-21/22 s1 新闻、12-23/24 生活真相位（washveg/toothpaste 待重签）有缺片风险。"
+  "G5-可用备片 0（g5_available 22:30：G5 已签 28 / 已排 25 / free=[]；buffer_scan 12+1 中 3 条 YouTube + 9 条旧签/打回 + 1 backup-only）→ 当前缺口；补池计划 owner 产品部+开发部（12-19 送审查部重签池内旧签 + 夜班新产不占池）；12-22 s2《60 秒语音》待 ready、12-23/24 生活真相位（washveg/toothpaste 重签）有缺片风险。"
  ],
  "items": [
   {
@@ -50,7 +52,7 @@
    "title": "羽绒服别干洗",
    "short": "羽绒服别干洗",
    "desc": "羽绒服别干洗！干洗后结成一团、塌下去、不蓬了；水洗晾干拍松才蓬。看水洗标，水洗拍松。转给那个把羽绒服送干洗的。本视频由 AI 生成。#生活小妙招 #羽绒服 #干洗 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -66,7 +68,8 @@
    "sha256": "35de9b3e54539ad4c7aba6ef1c02a9a7c660536724a6eea6458a05b5d7ada0f0",
    "duration": 15.54,
    "qcheck": "四查全过（2026-12-16 23:14 生活真相组回填）：qc 22:48（+sign 23:10）> final 22:45；**fails=[]**；**human_checked 审查部 2026-12-16T23:10:05 六项 + sha256_12=35de9b3e5453 + qc_sha12=c3edd207d278**（06-qc.md 已写；签后未改 qc）；qca=35de9b3e 与成片实测一致；**gate_align 1 OK / 0 FAIL**（实跑 GATE_ALIGN_OK）；**E4 0 命中**（v1 3 处已修；镜2 warn 非命中）；**−15.26 LUFS / TP −1.9**（硬线 PASS）；ASR small 0.824/0.950/0.941 + **medium 末句完整**（12.4–15.4）；**subject_ratio 四点 15.46/15.67/15.59/15.92（min 15.46 ≥10）**；evidence 0.0；**badge 31/31 帧** + badge_check ok；字幕 8 条全单行不拆词；audio_gap 0.0；assemble_check OK；vo_qc PASS；**15.54s（+0.54 贴边）**；未发",
-   "sha": "35de9b3e5453"
+   "sha": "35de9b3e5453",
+   "published_at": "2026-12-19T08:31:10+00:00"
   },
   {
    "slot": 3,
@@ -75,7 +78,7 @@
    "title": "狗比我先上桌",
    "short": "狗比我先上桌",
    "desc": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -87,7 +90,8 @@
    "sha256": "7d9fdde495a938dcdce89ffe1debcac744de1300f0549740a9d298e0cb28574f",
    "duration": 25.5,
    "qcheck": "四查全过（2026-12-17 00:59 协调员回填）：审查部 G5 2026-12-16T20:46:46（重签补指纹 qc_sha12=a8da77742b2d；sha 7d9fdde4 未变）；qc 对 7d9fdde4；fails=[]；gate_align 1 OK/0 FAIL；25.5s / 16,993,163B / 1080×1920；未发布。",
-   "note": "【00:59 协调员回填】12-19 slot3 = **c27 2镜 `7d9fdde495a9`**（25.5s；已签；gate OK；clean）——c26 shot3 重渲 v2（4c4434654973）G4 FAIL（motion 0.9<1.0）不能签 → c26 留 12-20 候选（v5 全程无箱+动作加幅）；B3 3镜 703a37cb 已用于 12-18 slot3（不在 12-19 重复）。"
+   "note": "【00:59 协调员回填】12-19 slot3 = **c27 2镜 `7d9fdde495a9`**（25.5s；已签；gate OK；clean）——c26 shot3 重渲 v2（4c4434654973）G4 FAIL（motion 0.9<1.0）不能签 → c26 留 12-20 候选（v5 全程无箱+动作加幅）；B3 3镜 703a37cb 已用于 12-18 slot3（不在 12-19 重复）。",
+   "published_at": "2026-12-19T12:31:06+00:00"
   },
   {
    "slot": 4,
@@ -95,8 +99,8 @@
    "file": "content/output/20261214-c28-sweater/final.mp4",
    "title": "毛衣里掉出钱",
    "short": "毛衣里掉出钱",
-   "desc": "生活真相：毛衣里掉出钱（2 镜 16.29s；12-19 备货；审查部 21:54:04 复签）",
-   "status": "ready",
+   "desc": "我妈又寄来一件旧毛衣，我说这颜色够土、正打算扔，一抖——掉出一沓钱！我妈说，这是让我买羽绒服的，怕我舍不得。老公想替我保管：“钱放我这。”我说想得美。我妈说，这钱是压箱底的，不是给你花的。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -105,12 +109,13 @@
    "qc": "content/output/20261214-c28-sweater/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "审查部 21:54:04 二次复签（sha e2baf51c；条件注记 末句 15.40/定格 15.46 余 0.06 贴边）；12-17 起 新片 口径；12-19 s4。",
+   "note": "审查部 21:54:04 二次复签（sha e2baf51c；条件注记 末句 15.40/定格 15.46 余 0.06 贴边）；12-17 起 新片 口径；12-19 s4。 ｜【22:30 建队班】desc 原占位「生活真相：…（2 镜 16.29s；12-19 备货；审查部 21:54:04 复签）」与 20:25 line=搞笑（CFO D-20261217-46）不符 → 改正式发布文案；title/short/file/sha/时长/签核未动。",
    "backup_note": "",
    "sha256": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb",
    "duration": 16.29,
    "qcheck": "四查（22:20 值班 建队）：fails=[]；human 审查部 21:54:04 六项+sha；gate_align 1 OK（legacy warn 不挡）；audio_gap OK；badge OK；审查部 终签",
-   "sha": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb"
+   "sha": "e2baf51cfcba6d05ad4e4982e01b406af45c66911b90cadddadf2969642708fb",
+   "published_at": "2026-12-19T18:01:03+00:00"
   },
   {
    "slot": 5,
@@ -119,7 +124,7 @@
    "title": "AI 绘画接不了单的 5 个原因——我们踩过的坑",
    "short": "AI绘画接不了单的5个原因",
    "desc": "AI 绘画接不了单的 5 个原因：跨镜换脸、道具数量对不上、屏幕数字画不出、手和文字易崩、能出片不等于能商用。3 分钟主力第 2 条。本视频由 AI 生成。#AI绘画 #AI视频 #副业 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "长口播",
    "gate": "ready",
@@ -131,11 +136,12 @@
    "sha256": "b0045fe4d1aea7d66a69c0d1fa597394a605cfad0729db568f5a0f7bef24c0b9",
    "duration": 200.17,
    "qcheck": "四查全过（2026-12-17 16:17 协调员回填）：审查部 G5 **2026-12-17T16:07:01**（六项；qc_sha12=fd553ff1e23b；sha b0045fe4d1ae 未变）；qc fails=[]；qca=b0045fe4d1ae=实算；E4 0；gap 0.07；−16.0 LUFS / TP −1.7；badge 0.00533；ass_lint 35 ev 0 FAIL（无拆词/无 [N]）；ASR medium DH min 0.85；图表 min 0.571；ratio 16.8；200.17s / 26,769,379B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
-   "note": "【16:17 协调员回填】12-19 slot5 = **lf03 v5 `b0045fe4d1ae`**（200.17s / 26,769,379B / 16:00:16）——审查部复签 **16:07:01**（qc_sha12=fd553ff1e23b；gate 1 OK；06-qc）；改动：ch12→s4-digit、ch10→s7-cost（算账）、ch11→s8-end；留档 6ea3c64e(v1)/e32f278d(15:05)/163f5d0f/dab15c6f/b0045fe4；12-19 发布档 = 08:30 [down] + 12:30 [c27 2镜] + 18:00 [c28 + lf03 s5] → 4 条 + empty[1]。"
+   "note": "【16:17 协调员回填】12-19 slot5 = **lf03 v5 `b0045fe4d1ae`**（200.17s / 26,769,379B / 16:00:16）——审查部复签 **16:07:01**（qc_sha12=fd553ff1e23b；gate 1 OK；06-qc）；改动：ch12→s4-digit、ch10→s7-cost（算账）、ch11→s8-end；留档 6ea3c64e(v1)/e32f278d(15:05)/163f5d0f/dab15c6f/b0045fe4；12-19 发布档 = 08:30 [down] + 12:30 [c27 2镜] + 18:00 [c28 + lf03 s5] → 4 条 + empty[1]。",
+   "published_at": "2026-12-19T18:04:06+00:00"
   }
  ],
  "fallback_pool": {
-  "note": "12-19 4/4 ready + empty[1]（周六新闻空档，不补旧闻）；s3 无 backup（c27 2镜已用）；池内 G5-可上 5 档=0；旧签/打回件不写进 backup（见 12-18 blocked）。",
+  "note": "12-19 4/4 ready + empty[1]（周六新闻空档，不补旧闻）；s3 无 backup；g5_available=0（WARN）；buffer_scan 12+1 均为旧签/打回/YouTube 试点/backup-only → 无 G5-可上 5 档备片；旧签/打回件不写进 backup（见 12-18 blocked）。",
   "items": []
  },
  "blocked": [],
@@ -145,11 +151,12 @@
   "content/queue/2026-12-18.json",
   "state/night-watch.md 03:05–03:20",
   "demands/2026-12-17-tonight.md（CFO 20:00 定档；12-19 4/4 + empty[1]）",
-  "state/buffer.json（2026-12-18T07:11 扫；approved 80）",
-  "state/audit/2026-12-17-2230-queue-2026-12-18-late-audit.md（本班审计）"
+  "state/buffer.json（2026-12-18T22:30:10 扫；approved 82）",
+  "state/audit/2026-12-17-2230-queue-2026-12-18-late-audit.md（前班审计）",
+  "state/audit/2026-12-18-2230-queue-2026-12-19-audit.md（本班审计）"
  ],
  "slot2_ready_filled_by": "生活真相组 2026-12-16 23:14（审查部 23:10:05 签后回填；备份 /tmp/queue-2026-12-19.before-2314.json）",
- "reviewed_by": "值班经理 db051b1d 2026-12-17T18:10 修顶层（signed 3→4；empty[1]；s5 lf03 b0045fe4d1ae；notes）+ 复跑｜开发部 · 22:30 建队列班（延迟执行 2026-12-18T07:1xZ）只读复核 4/4 + 元数据快照（items/schedule 未动；最终建队 12-18 22:30）",
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T18:10 修顶层（signed 3→4；empty[1]；s5 lf03 b0045fe4d1ae；notes）+ 复跑｜开发部 · 22:30 建队列班（延迟执行 2026-12-18T07:1xZ）只读复核 4/4 + 元数据快照（items/schedule 未动；最终建队 12-18 22:30）｜开发部 · 22:30 建队列班（2026-12-18T22:30Z，正点）：四查 4/4、gate_align 4 OK/0 FAIL、precheck 4 可发/0 坏、items/schedule 保持；s4 c28 desc 改正式文案；backlog 12+1；G5-可用 0。",
  "reserved_slots": {},
  "late_build_verification": {
   "occurrence": "2026-12-17T22:30:00+00:00",
@@ -169,27 +176,46 @@
   "backup": "/tmp/queue-2026-12-19.before-20261218-0715.json"
  },
  "backlog": {
-  "line": "backlog 可上卡 13 条（backup-only 1 条）",
-  "buffer_items": 13,
+  "line": "backlog 可上卡 12 条（backup-only 1 条）",
+  "buffer_items": 12,
   "backup_only": 1,
-  "approved_total": 80,
-  "read_at": "2026-12-18T07:15:59",
-  "source": "python3 scripts/buffer_scan.py 首行：已签核 80 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 13 条 + backup-only 1 条（真实可用目标 6）",
+  "approved_total": 82,
+  "read_at": "2026-12-18T22:30:10",
+  "source": "python3 scripts/buffer_scan.py 首行：已签核 82 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 12 条 + backup-only 1 条（真实可用目标 6）",
   "g5_usable": 0,
-  "real_usable_note": "N=13 为 buffer_scan 口径；其中 3 条 yt-pilot-01-top5 / yt-pilot-02-tools / yt-pilot-03-snow 为审查部签、已发 YouTube（pilot01 itfn2YAx_so Shorts 版式 172.7s；pilot02 7xl1dWO3ypE 187.58s；pilot03 uIZ6HmV9Lkw 185.46s），非视频号 5 档备片（/api/company 不记 YouTube，故仍计入池）；其余 10 正选 + 1 backup-only 全为旧签/打回（b3/v6b/fridge 还缺 qc_assembly.final.sha；ricepot 审查部 12-16 17:20 打回禁用）。按 12-17 起 G5 终签=审查部口径：池内可上 5 档的已签备片 = 0 条（c23/c24/c26/c27 已排 12-19/21/22，不在池）。→ 固定行按产品部指定取 N=13；实质备片缺口须点名（G5-可用 0，远低于目标 12）。",
+  "real_usable_note": "N=12 为 buffer_scan 口径：3 条 yt-pilot-01-top5 / yt-pilot-02-tools / yt-pilot-03-snow（审查部签、已发 YouTube，非视频号 5 档；/api/company 不记 YouTube 故仍计池）+ 9 条旧签/打回（washveg/toothpaste/egg/v6b/b3/v11/c25-orange/longform-01/ricepot；其中 b3/v6b 缺 qc_assembly.final.sha，ricepot 审查部 2026-12-16 17:20 打回禁用）+ 1 backup-only（fridge，旧签/缺 qc_assembly.final.sha/说教争议）。按 12-17 起 G5 终签=审查部口径：池内可上 5 档已签备片 = 0 条。→ 固定行 N=12；实质备片缺口点名（G5-可用 0）。",
   "alert_sent": false,
-  "reason": "N=13 ≥ 3（阈值 <3 才告警）→ 未调用 scripts/alert.py；无飞书告警。另：D-42「待渲可上卡」口径（heartbeat._pick_backlog）= 0；12-17 22:10:56 heartbeat 已发 urgent「backlog 可上卡 <3（库存缺口）」（备片 13 条），非本班重复告警。",
-  "g5_usable_note": "按发布日 ≥12-17 的 G5 终签=审查部口径：池内 0 条可上 5 档（3 条 YouTube 试点已发 YouTube；10 正选 + 1 backup-only 为旧签/打回）。"
+  "reason": "N=12 ≥ 3（阈值 <3 才告警）→ 未调用 scripts/alert.py；无飞书告警。g5_available=0 <3 → WARN 点名 + 补池计划（owner 产品部+开发部），按 CFO D-20261218-04 不额外飞书；22:05 heartbeat 已发过 urgent「backlog 可上卡 <3（库存缺口）0 条」，非本班重复告警。",
+  "g5_usable_note": "按 12-17 起 G5 终签=审查部口径：池内 0 条可上 5 档（3 条 YouTube 试点已发 YouTube；9 正选 + 1 backup-only 为旧签/打回）。补池计划 owner 产品部+开发部：12-19 送审查部重签池内旧签（优先 washveg/toothpaste/egg/c25-orange 2镜）+ 新产（12-19 夜班加湿器/冷冻柜直进 12-23 槽，不占池）。"
  },
  "dual_metrics": {
-  "line": "备片 13/12｜待渲 0",
-  "X": 13,
+  "line": "备片 12/12｜待渲 0",
+  "X": 12,
   "target": 12,
   "Y": 0,
   "g5_usable": 0,
-  "note": "X=13 ≥ 12（buffer_scan 口径）→ 公式口径无备片缺口；但按 G5 终签=审查部口径池内可上 5 档 = 0 条 → 实质备片缺口，已在回报点名。Y=0（新队列无 pending 槽；12-18 5/5 ready、12-19 4/4 ready）→ 不触发 pending 告警。"
+  "note": "X=12 ≥ 12（buffer_scan 口径）→ 公式口径无备片缺口；但按 G5 终签=审查部口径池内可上 5 档 = 0 条 → 实质备片缺口，已点名 + 补池计划 owner 产品部+开发部。Y=0（12-19 队列 4 条全 ready、无 pending 槽）→ 不触发 pending 告警。"
  },
  "built_checks": {
+  "by": "开发部 · 22:30 建队班（2026-12-18 22:30 正点；定盘 12-19）",
+  "at": "2026-12-18T22:30:00+00:00",
+  "note": "只建队列：不出片/不渲染/不发布/不注册中台；items/schedule 保持（CFO 令 12-19 4/4+empty[1] 不重写）；仅补元数据 + 修 s4 desc 占位",
+  "buffer_scan": "python3 scripts/buffer_scan.py → 已签核 82 条；缓冲池 12 条 + backup-only 1 条（真实可用目标 6；N=12 ≥3 未告警）",
+  "gate_align": "python3 scripts/gate_align.py --queue content/queue/2026-12-19.json → SUMMARY 4 OK / 0 FAIL",
+  "precheck": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-19.json → PRECHECK 4 条可发 / 0 条坏 / PRECHECK_OK（0 待渲）",
+  "pending_count": 0,
+  "g5_available": "python3 scripts/g5_available.py → G5_AVAILABLE 0（G5 已签 28，已排 25；free=[]）；WARN <3 → 点名 + 补池计划 owner 产品部+开发部",
+  "alert": "N=12 ≥ 3 → 未触发 scripts/alert.py 飞书告警；X=12 ≥ 12 且 Y=0 → 不触发 pending 告警；g5_available=0 仅 WARN（不额外飞书）",
+  "empty_slots": [
+   1
+  ],
+  "empty_reason": "12-19 周六：新闻 weekdays_only → slot1 结构性空档（policy news.schedule_note；不补旧闻/不硬凑）；其余 4 槽 ready（全审查部签）"
+ },
+ "top_updated_at": "2026-12-18T22:30:00+00:00",
+ "top_updated_by": "开发部 · 22:30 建队班（2026-12-18 22:30 正点）",
+ "last_synced_at": "2026-12-18T22:30:00+00:00",
+ "reserved_slots_note": "原 s5 预留 lf03 已于 2026-12-17T16:07:01 复签并回填（b0045fe4d1ae）；无 reserved。",
+ "built_checks_0715_late_run": {
   "by": "开发部 · 22:30 建队列班（延迟执行；对 12-19 只读复核 + 元数据快照）",
   "at": "2026-12-18T07:15:59+00:00",
   "note": "12-19 为 12-18 22:30 建队班定盘目标；本班提前只读复核，items/schedule 未动",
@@ -202,8 +228,26 @@
    1
   ]
  },
- "top_updated_at": "2026-12-18T07:22:00+00:00",
- "top_updated_by": "开发部 · 22:30 建队列班（延迟执行 2026-12-18 07:1x）",
- "last_synced_at": "2026-12-18T07:22:00+00:00",
- "reserved_slots_note": "原 s5 预留 lf03 已于 2026-12-17T16:07:01 复签并回填（b0045fe4d1ae）；无 reserved。"
+ "build_2230_verification": {
+  "occurrence": "2026-12-18T22:30:00+00:00",
+  "executed_at": "2026-12-18T22:32-22:35+00:00",
+  "by": "开发部 · 22:30 建队列班（正点；非 LATE）",
+  "scope": "目标=12-19（明天）；按 CFO 2026-12-18 18:15 令：12-19=4/4+empty[1] 保持/核对，不重写",
+  "four_check": "4/4 全过：slot2 down 35de9b3e5453（审查部 2026-12-16T23:10:05）/ slot3 c27 2镜 7d9fdde495a9（22:16:03）/ slot4 c28-sweater e2baf51cfcba（21:54:04）/ slot5 lf03 b0045fe4d1ae（2026-12-17T16:07:01）；qc 存在 / fails=[] / human_checked=审查部 六项 / qc 新于 final / hc sha256_12=final 实测 / qc_assembly.final.sha 一致 / 未发布（/api/company 无）",
+  "gate_align": "SUMMARY 4 OK / 0 FAIL（四 slug 均 GATE_ALIGN_OK）",
+  "precheck": "PRECHECK 4 条可发 / 0 条坏 / 0 待渲 / PRECHECK_OK",
+  "queue_audit": "2026-12-19 共 4 条：已发 0 / 被拒 0 / 待发 4 / 缺文件 0",
+  "buffer_scan": "缓冲池 12 条（N=12）+ backup-only 1 条（M=1）；approved_total=82；read_at 2026-12-18T22:30:10",
+  "g5_available": "G5_AVAILABLE 0（已签 28 / 已排 25 / free=[]）；WARN <3",
+  "dual_metrics": "备片 12/12｜待渲 0",
+  "empty_slots": [
+   1
+  ],
+  "empty_reason": "12-19 周六：新闻 weekdays_only → slot1 结构性空档（policy news.schedule_note；不补旧闻）；4/4 ready 全审查部签",
+  "today_queue_candidates": "12-18 queue 5 条全 published（0 backup/ready 未发）→ 今日无候选可进 12-19；不硬凑",
+  "items_untouched": true,
+  "schedule_untouched": true,
+  "desc_fix": "s4 c28-sweater desc 由占位「生活真相：毛衣里掉出钱（2 镜 16.29s；12-19 备货；审查部 21:54:04 复签）」改为正式发布文案（line=搞笑；原占位与 20:25 CFO D-20261217-46 改线后不符）；title/short/file/sha/签核未动",
+  "backup": "/tmp/queue-2026-12-19.before-20261218-2230.json；content/queue/2026-12-19.json.bak-before-2230"
+ }
 }

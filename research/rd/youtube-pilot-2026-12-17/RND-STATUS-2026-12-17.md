@@ -60,3 +60,9 @@
 ## ep1 48h 判读（2026-12-18 07:27；同批 YouTube 长视频对照）
 - `Jy8-NDIuU1M`（8:33，Public 12-16 05:57/06:00）：views **3**｜AVD **0:44（8%）**｜Impressions 247｜CTR 0.8%｜Suggested 66%/Channel 33%。
 - 判（D-20261216-01）：**AVD<60 → 停**；已报 CFO+值班+市场部（市场部内容归因用）。记录 `state/publish-notes/ep1-48h-read-20261218.md`。
+
+## 48h 终值（2026-12-19 15:45–15:47 手读；T+48~52h）→ 收口完成
+- 主片：pilot02 主 4 / AVD **0:52（27%）**；pilot03 主 5 / AVD **1:04（34%）**（12h 4<30）；pilot01 主（2:53 Shorts 版式）9 / AVD 无字段；导流 2 → **长视频试点最终收口（停/不追投/不删）**。
+- **pilot02 Shorts 170@T+48.2h 不崩**（140@4.5h→166→170；stayed 25.8%/swiped 74.2%；赞0评0）→ 12h≥100+48h不崩成立 → **D-44 单独报「Shorts 方向」**：`shorts-direction-note.md`；pilot03 Shorts 1、pilot01 导流 2 → 仍 1 热 3 冷。
+- 更正：pilot01 48h 点=12-19 11:58/12:05（原排期 23:58/12-20 00:05 误）；15:45 已读；`12-20 00:10` schedule 已删。
+- 记录：`state/youtube-pilot-log.md`（48h 判读+更正）、`pilot-round1-closeout-draft.md`、`shorts-direction-note.md`、`state/youtube-metrics.json`。

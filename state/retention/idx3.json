@@ -2,10 +2,10 @@
  "index": 3,
  "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
  "row": {
-  "text": "加起来，就是一个月房租。 本视频由 AI 生成。#热点解读 #观察 2026/11/25 13.02% 9.75秒 338 0 1 0 0 0 0 0 0 0 0 0 0 0",
-  "date": "2026/11/25"
+  "text": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成 2026/12/1",
+  "date": "2026/12/17"
  },
- "captured_at": "2026-11-26T23:23:03+0000",
+ "captured_at": "2026-12-18T20:39:18+0000",
  "label_xy": [
   506,
   763
@@ -17,55 +17,55 @@
   },
   {
    "t": 5,
-   "retention": 88.3
+   "retention": 84.6
   },
   {
    "t": 10,
-   "retention": 77.1
+   "retention": 70.1
   },
   {
    "t": 15,
-   "retention": 65.0
+   "retention": 54.7
   },
   {
    "t": 20,
-   "retention": 53.7
+   "retention": 39.7
   },
   {
    "t": 25,
-   "retention": 42.5
+   "retention": 25.7
   },
   {
    "t": 30,
-   "retention": 33.2
-  },
-  {
-   "t": 35,
-   "retention": 31.3
-  },
-  {
-   "t": 40,
-   "retention": 29.4
-  },
-  {
-   "t": 45,
-   "retention": 26.6
-  },
-  {
-   "t": 50,
    "retention": 24.8
   },
   {
-   "t": 55,
+   "t": 35,
+   "retention": 23.8
+  },
+  {
+   "t": 40,
    "retention": 22.0
   },
   {
-   "t": 60,
+   "t": 45,
    "retention": 21.0
   },
   {
-   "t": 65,
+   "t": 50,
+   "retention": 20.1
+  },
+  {
+   "t": 55,
    "retention": 19.2
+  },
+  {
+   "t": 60,
+   "retention": 19.2
+  },
+  {
+   "t": 65,
+   "retention": 18.2
   },
   {
    "t": 70,
@@ -73,27 +73,27 @@
   },
   {
    "t": 75,
-   "retention": 17.3
+   "retention": 18.2
   },
   {
    "t": 80,
-   "retention": 15.4
+   "retention": 18.2
   },
   {
    "t": 85,
-   "retention": 14.5
+   "retention": 18.2
   },
   {
    "t": 90,
-   "retention": 13.6
+   "retention": 17.3
   },
   {
    "t": 95,
-   "retention": 13.6
+   "retention": 16.4
   },
   {
    "t": 100,
-   "retention": 12.6
+   "retention": 15.4
   }
  ]
 }

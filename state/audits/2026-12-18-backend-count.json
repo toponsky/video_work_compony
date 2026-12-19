@@ -1,6 +1,6 @@
 {
  "day": "2026-12-18",
- "checked_at": "2026-12-18T18:28:35+00:00",
+ "checked_at": "2026-12-19T05:25:18+00:00",
  "backend_count": 5,
  "central_count": 5,
  "equal": true,
@@ -17,7 +17,7 @@
     "xhs"
    ],
    "published_at": "2026-12-18T18:04:41+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxNqTKF8wVhDHkszT4DCa6aEvOZS3K6IxM2etySAQmg"
   },
   {
    "slug": "20261216-c25-orange-3shot",
@@ -28,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-18T18:02:26+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxP6TCH05dRDHkszT4DCatxgrH6wovYoWzyO338G_6Q"
   },
   {
    "slug": "20261216-c27-dogtable-3shot",

@@ -146,9 +146,9 @@ def reconcile(stats_path, company_path=None):
             continue
         pts = _row_pub_ts(i)
         if pts is not None:
-            if d == start_d and pts < start - 60:
+            if d == start_d and pts < start - NEAR_SEC:
                 continue
-            if d == end_d and pts > end + 60:
+            if d == end_d and pts > end + NEAR_SEC:
                 continue
         centrals.append(i)
 

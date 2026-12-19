@@ -67,3 +67,10 @@ expires=2026-12-18T18:20:00+00:00
 
 closed_at=2026-12-18T13:41:03+00:00
 expires=2026-12-18T13:41:03+00:00
+
+# 2026-12-19T14:42Z lead session-9d95e6d2（鸣总要码）：昨 13:40 恢复后今又 LOGIN_REQUIRED；14:41 重开 sph-login-qr(Profile 2)→14:42:20 sph_qr_extract 新活码 sha f62099dc…（~14:47 到期），飞书直投+IM 144220；重起 LaunchAgent 看守（deadline 18:15 / publish-start 08:30）+ cleanup-1816；lock 延到 18:20。
+owner=lead session-9d95e6d2（12-19 14:42 鸣总要码）
+expires=2026-12-19T18:20:00+00:00
+
+closed_at=2026-12-19T14:43:32+00:00
+expires=2026-12-19T14:43:32+00:00

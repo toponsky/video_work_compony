@@ -1,0 +1,100 @@
+{
+ "slug": "20261223-insight-humidifier",
+ "type": "insight",
+ "badge": "生活真相",
+ "native_audio": true,
+ "hook": "加湿器别只加水",
+ "hook_sec": 3.0,
+ "hook_line": "加湿器加满自来水，一开就是一整晚，省事。",
+ "reveal_line": "全被打成白粉",
+ "end_hook": "转给那个只加水不洗的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "12 月加湿器当季，只加水不洗的人自己会搜（桌面白粉 vs 干净桌面 / 内壁滑腻发黄 vs 干净水箱）",
+  "evidence": "① **类目词**「加湿器」搜索 1,125,148 / 30 日 +75.0%、阅读 1.44 亿 / +48.1%；② **形态级**「加湿器清洗」搜索 5,802 / +65.7%、阅读 754.7 万 / +162.4%（rnote keyword，查询日 2026-12-17；**如实标注：形态级阅读 754.7 万 < 1 亿 → 「搜索涨、池子小」形态，不是大池子**）；四项：形态级 5,802>5,000 ✓ / +65.7% 为正 ✓ / 阅读 754.7 万 未到 1 亿（如实） / 我们能做 ✓ → test_only:false",
+  "test_only": false
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "**证据 0s 上屏**：首帧两桌并排（左桌一层明显白粉+加湿器；右桌干净无白粉）；**240px 可辨**（深色桌面衬白粉）；静帧 subject_ratio ≥13%（成片四点最低 ≥10%）；口播首句 0.3s 起（0–1s 内）；`evidence_on_screen_s` 未实测写 null，成片实测回填 0.0。台词占比告警清零（20/20/20 字）；**前 3 秒标题字「加湿器别只加水」7 字**（hook_sec 3.0；D-20261217-31）。",
+ "source_structure": "**反转/冲突型（D-20261217-31：不做纯说教/「记住…」）**：镜1 **0s 两桌并排证据** + 立 flag（她往加湿器倒自来水「省事」）→ 镜2 破功（掀盖见内壁滑腻发黄 + 指左桌白粉/右桌干净；reveal「自来水里的矿物质，全被打成白粉喷到桌上。」）→ 镜3 收尾（洗内壁、换纯净水；「转给那个只加水不洗的」）。**无「记住…」/无关注 CTA**。依据（送审附 1 行）：`常识口径`——超声波加湿器用自来水会把矿物质打成白粉喷到桌面；内壁长期不洗会滑腻发黄/异味（需求单 `demands/2026-12-23-insight-spec.md` §事实；**只说白粉/异味/滑腻，不说「会生病/细菌」**）。",
+ "scene_note": "实景=房间桌面区（日间强侧光；浅色墙/木地板/深色木桌面）；compose.scene 用 insight-kitchen.png 占位；**3 新静帧**（LinSeek --ref insight-host-b；需求单「新图 2–3 张」）",
+ "evidence_basis": "**L1 依据行（2 行写法，D-32；送审附）**：① **类目词**「加湿器」1,125,148 / 30 日 +75.0%、阅读 1.44 亿 / +48.1%；② **形态级**「加湿器清洗」5,802 / +65.7%、阅读 754.7 万 / +162.4%（rnote keyword，**取数日 2026-12-17**；**如实：形态级阅读<1 亿 = 搜索涨、池子小**）→ 形态级 5,802>5,000 过线；③ **常识口径**：超声波加湿器用自来水会把矿物质打成白粉喷到桌面；内壁不洗会滑腻发黄/异味（需求单 §事实；**不写「会生病/细菌」**）；④ 取数日 2026-12-17；⑤ `test_only:false`（需求单四项判定）。",
+ "note": "《生活里的小真相》12-23《加湿器别只加水不洗》**3 镜 × 5.167s = 15.501s / 成片 15.54s**（refit：tela 119 帧 → clip 5.167s/镜）（反转/冲突型；12-23 08:30 slot2；12-19 23:30 夜班产）；**3 新图**；**前 3 秒标题字 `hook`=「加湿器别只加水」（7 字 ≤8；`hook_sec`=3.0）**；镜1 0s 两桌并排（左白粉+加湿器 / 右干净）+ 她倒自来水「省事」；镜2 掀盖见内壁滑腻发黄 + 指白粉/干净（reveal「全被打成白粉」）；镜3「洗内壁，换纯净水。转给那个只加水不洗的。」台词 20/20/20 字；锚 2/2/2（0.3/2.5）；h3 1419/1351/1248 字；**红线**：只说白粉/内壁滑腻发黄/异味；**不说「会生病/细菌/发霉」**；不说白粉=加湿效果好；不点名品牌；无屏幕数字/价签/logo/标签字/第二人；无关注 CTA；不涉家庭矛盾/涉政涉灾；需求 L1：① 类目词 加湿器 1,125,148/+75.0%、阅读 1.44 亿/+48.1%；② 形态级 加湿器清洗 5,802/+65.7%、阅读 754.7 万/+162.4%（rnote 2026-12-17；如实：池子小）→ **test_only:false**；**依据 1 行随送审附**；验收线：LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 末句「转给那个只加水不洗的」完整；E4 0；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；**evidence 0.0**；**前 3 秒标题字**；badge 全片左下；**烧字幕**（`--subs`；≤2 行/屏、不拆词/数字）；G5=审查部；签后不写 qc；判据 T+24h：完播≥35% / 3 秒≥55% / 5→8≤6pp / 播放≥800 / 转发≥1。 ｜**送审版（7159833a40a7 / 15.54s / 02:09）**：首版 −14.0 超线 → −1.0dB 重混（−14.92 / TP −2.5；旧 final-v1-lufs140 留档）；E4 0；ASR 0.941/1.000/0.941；medium 末句完整；静音 gate 无 ≥1.5s（d0.3 最长 1.42s 镜1尾+镜2头，如实报）；ratio 16.40–16.69；badge 30/30；6 条字幕单行。 ｜**v4 床垫版（78003edb / 15.54s / 02:23）**：审查部 02:45 预审打回静音 1.42s → 仅补两段 −24dB 轻床（4.25–5.67/12.69–13.78）→ d0.3 最长 0.389s；画面同 v2（md5 e05b7512）；−14.95/TP −2.5；ASR 0.941/1.0/0.941；留档 7159833a（无床）/eebf2a15（全片床弃）/final-v1-lufs140。",
+ "asset_status": "REWORK-SUBMITTED-2026-12-19 02:30：**床垫版 v4 78003edb / 15.54s / 02:23**（审查部 02:45 打回静音 1.42s → 加 −24dB 轻床覆盖 4.25–5.67/12.69–13.78、不重渲 → 静音 d0.3 最长 0.389s）；qc 补全（qca 64 位=78003edb / human null / medium / silence 0.389）；已送审查部复签（15min 内）→ 值班回填 12-23 s2 ready",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "compose": "prompts/s01.compose.txt"
+  },
+  {
+   "file": "stills/s02.png",
+   "compose": "prompts/s02.compose.txt"
+  },
+  {
+   "file": "stills/s03.png",
+   "compose": "prompts/s03.compose.txt"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic frame. Bright daytime interior, strong side light from upper left, light beige wall, wooden floor. Two identical dark wood desks side by side fill the middle ground. Left desk has a clearly visible layer of white mineral dust (240px patch) across its surface next to a small white humidifier. Right desk is clean, no dust. A woman in grey t-shirt, beige apron, bare face, hair in a bun, home pants stands beside left desk, holding a clear unlabeled transparent pitcher, pouring tap water into the humidifier tank, slight smug expression, looking down at the tank. Woman fills about 15% of frame height. No text, no readable numbers, no logos.",
+    "scene_note": "实景=房间桌面区；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "加湿器加满自来水，一开就是一整晚，省事。",
+   "dur": 5.167,
+   "action": "她拿起透明水壶，把自来水往加湿器水箱里倒；倒完放下水壶，转头看向镜头，带着省事得意的表情说话。全程单镜头连续，无切换、无跳切、不换景。",
+   "camera": "锁定中景，眼平，静止，垂直 9:16；全程无运镜、无变焦、无重新构图",
+   "h3_prompt": "Single continuous take, no cuts, no jump cuts, no scene change, no camera change, no reframing. Camera locked on a medium shot, eye level, static, vertical 9:16. First frame exactly at 0.0s: two identical dark wood desks side by side fill midground; left desk has a visible layer of white mineral dust 240px patch and a small white humidifier; right desk is clean. She stands beside left desk, wearing grey t-shirt, beige apron, hair bun, home pants, no makeup, relaxed but smug. She holds a clear unlabeled transparent pitcher and pours tap water into the humidifier tank in one smooth continuous motion; water streams from pitcher into tank. From 0.0s to 5.0s the pouring action continues naturally, then she sets the pitcher down and turns her head toward camera. Her gaze meets lens at 2.0s, slight self-satisfied smile; no other person. Lighting: bright daylight from upper left side through window, soft shadows, no lighting change, no flicker. Sound design: quiet room tone, gentle sound of water pouring, faint clothes rustle, no music. The spoken line is delivered in relaxed, matter-of-fact tone, starting at 0.3s. Subtitle anchors: At 00:00.3 (S1): <d>[Chinese] 加湿器加满自来水，</d> At 00:02.5 (S1): <d>[Chinese] 一开就是一整晚，省事。</d> No camera movement, no pan, no tilt, no zoom, focal length constant. Subject occupies at least 13% of frame height. No on-screen text, no readable numbers, no logos, no second person.\n",
+   "seed": 86121200,
+   "frames": 124,
+   "start": 0.0,
+   "end": 5.167
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic frame. Same room, same lighting, same camera angle. Same woman in grey t-shirt, beige apron, hair bun, home pants. She is at the same desk, lifting the lid of the humidifier water tank, revealing inner wall with slippery yellow residue. Next to it on the desk, a second identical clean humidifier tank can be seen for comparison. Left desk still has visible white mineral dust layer; right desk remains clean. Her expression is serious, slightly frowning. No text, no readable numbers, no logos.",
+    "scene_note": "实景=房间桌面区；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "自来水里的矿物质，全被打成白粉喷到桌上。",
+   "dur": 5.167,
+   "action": "她掀开加湿器水箱盖，露出滑腻发黄的内壁（旁边一台干净水箱作对比）；随后手指左桌那层白粉，再指右桌干净，表情变严肃、皱眉。全程同一站位、连续手势，无切换、无跳切、不换景。",
+   "camera": "同一锁定中景，眼平，静止，垂直 9:16；与镜1 同机位同焦段，全程无运镜、无变焦、无重新构图",
+   "h3_prompt": "Single continuous take, no cuts, no jump cuts, no scene change, no camera change, no reframing. Same camera locked medium shot, eye level, same room, same lighting as shot1. At 0.0s she is already at the left desk, reaching for the humidifier lid. In one continuous motion she lifts the lid to reveal the inner wall: slippery, yellowish residue coating the plastic. Next to it a second identical clean humidifier tank sits for comparison, its inner wall clean. She keeps the lid open, then with same hand and arm extends her index finger and points to the left desk: visible layer of white mineral dust across the dark wood. She then swings her arm to point to the right desk: clean surface, no dust. Her expression shifts from neutral to serious, eyebrows slightly drawn, mouth tight. Her gaze follows her hand from left desk to right desk, then to camera at the end. Lighting: unchanged bright side daylight, no flicker, no change. Sound: room tone, slight creak of lid, soft fabric rustle, no music. The spoken line is delivered with concern, from 0.3s. Subtitle anchors: At 00:00.3 (S1): <d>[Chinese] 自来水里的矿物质，</d> At 00:02.5 (S1): <d>[Chinese] 全被打成白粉喷到桌上。</d> No camera movement, no pan, no tilt, no zoom, focal length constant. Subject occupies at least 13% of frame height. No on-screen text, no readable numbers, no logos, no second person.\n",
+   "seed": 86121210,
+   "frames": 124,
+   "start": 5.167,
+   "end": 10.334
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photorealistic frame. Same room, same lighting, same camera angle. Same woman in grey t-shirt, beige apron, hair bun, home pants. She is at the desk side, wiping the inner wall of the humidifier water tank with a cloth, revealing a clean bright interior; a clear unlabeled pitcher of pure water stands beside her hands; left desk with white mineral dust still visible behind, right desk clean. Her expression is calm and focused, looking down at the tank. No text, no readable numbers, no logos, no second person.",
+    "scene_note": "实景=房间桌面区；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "洗内壁，换纯净水。转给那个只加水不洗的。",
+   "dur": 5.167,
+   "action": "她在桌边/水槽边用布擦洗加湿器内壁至干净；换成透明水壶里的纯净水，把干净的加湿器放到干净的右桌并按下开机；最后看向镜头。全程单镜头连续，无切换、无跳切、不换景。",
+   "camera": "同一锁定中景，眼平，静止，垂直 9:16；与镜1 同机位同焦段，全程无运镜、无变焦、无重新构图",
+   "h3_prompt": "Single continuous take, no cuts, no jump cuts, no scene change, no camera change, no reframing. Same locked camera, same room, same lighting. At 0.0s she stands at the sink beside the desk, holding a cloth and wiping the inner wall of the humidifier water tank; the yellow residue is wiped away revealing clean smooth plastic. She works in one continuous stroke, no cuts. A clear unlabeled pitcher of pure water sits nearby. After wiping, she picks up the pitcher and pours pure water into the clean tank, then carries the humidifier to the right clean desk. On the right desk, she places it down and switches it on; a fine mist starts. She then straightens up and looks directly into camera, expression calm and matter-of-fact, no smile. Lighting unchanged bright side light. Sound: soft rubbing of cloth, water pouring, click of switch, faint hum of humidifier starting, no music. The spoken line is delivered with a clear instruction tone, from 0.3s. Subtitle anchors: At 00:00.3 (S1): <d>[Chinese] 洗内壁，换纯净水。</d> At 00:02.5 (S1): <d>[Chinese] 转给那个只加水不洗的。</d> No camera movement, no pan, no tilt, no zoom, focal length constant. Subject occupies at least 13% of frame height. No on-screen text, no readable numbers, no logos, no second person.\n",
+   "seed": 86121220,
+   "frames": 124,
+   "start": 10.334,
+   "end": 15.501
+  }
+ ],
+ "duration_target": 15.501
+}

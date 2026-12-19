@@ -52,7 +52,9 @@ def main():
         if item.get("video_id"):
             vid0 = item["video_id"].replace("export/", "")
             hit = next((r for r in db if r[7] == vid0), None)
-            if hit and vid0 not in used:
+            # 2026-12-19：同一 video_id 可能被多条中台行共用（如 day15-b8 与已删的 b9），
+            # 按 ID 精确匹配时不再被 used 挡掉，否则后出现的那条会 UNMATCHED_WARN。
+            if hit:
                 best = (0.0, hit[2], hit[3], hit[4], hit[5], hit[1], hit[7], hit[8], hit[9], hit[10], hit[11])
         # 2) 否则按时间就近，且该视频不能被别的条目占用
         if best is None:

@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-24",
+ "weekday": "周四",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 3,
+   "slug": "20261224-comedy-album",
+   "title": "我妈的相册",
+   "short": "我妈的相册",
+   "desc": "我妈的手机相册里，2000 张照片，1800 张是我。她偷偷拍了我一整个相册——从会走路到现在。本视频由 AI 生成。#搞笑 #我妈的相册 #反转 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "pending",
+   "type": "short",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "spec 12-20 18:00（待）；母题「爸妈偷偷拍你，拍了一整个相册」；暖落点「2000 张照片里，1800 张是我」；末镜递手机+手指下滑；L2 主证；**12-20 夜班产** → ready 12-23 22:30 → 12-24 s3（12:30）。"
+  }
+ ],
+ "empty_slots": [
+  1,
+  2,
+  4,
+  5
+ ],
+ "note": "12-24（周四）骨架（22:40 协调员建；12-23 22:30 定盘）：s1/s2 空（无新闻：B 周更仅周三；生活真相 空槽报备：取暖器/润唇膏不过线）｜s3 搞笑 相册（pending；spec 12-20 18:00；12-20 夜班产）｜s4/s5 空（池 G5=0 空槽报备）；**empty[1,2,4,5]**（CFO 裁）；cadence 生活真相 0 ✓。｜12-19 02:00：**取暖器撤单**（产品部判与 12-20 电热毯同质）→ 12-24 生活真相 空槽确认；12-24 = s3 相册 + empty[1,2,4,5]（待 CFO 终裁）；相册 spec 12-20 18:00；12-20 夜班产。 ｜02:38 值班 补 gs（signed 0）+ sched_note/empty_note。",
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "slot3 comedy-album pending（相册；spec 12-20 18:00 → 待 6 图/G0/渲）；slot1/slot2/slot4/slot5 空（empty[1,2,4,5]）"
+ },
+ "schedule_note": "12-24（周四）：12:30 [3 相册]（pending 待产）；08:30 空（s1 12-24 新闻 空 + s2 空）；18:00 空（s4/s5 空）；空槽 [1,2,4,5] 报备；12-24 上限 1 条搞笑/天。",
+ "empty_slots_note": "[1,2,4,5]（s1 12-24 新闻 空（B 周更 仅周三；12-24 空档）；s2/s4/s5 空（非舞日 + 上限 1 条搞笑）；s3 相册 pending（12-20 18:00 spec → 待产））。"
+}

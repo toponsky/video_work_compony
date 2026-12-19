@@ -7,9 +7,9 @@
 
 | 序号 | slug | 类型 | 状态 | 发布 | URL | 12h 播放 | 48h AVD | 判定 |
 |---|---|---|---|---|---|---|---|---|
-| 01 | yt-pilot-01-top5 | 3 榜单 | **已发布 + Shorts**（sha dba34c4d/172.7s；主片 Public 11:58；Shorts 导流 24s Public 12:05；重切 26.25s 备审不发） | 2026-12-17 11:58 / Shorts 12:05 | https://www.youtube.com/shorts/itfn2YAx_so ｜ https://www.youtube.com/shorts/dOicWsnjxJk | **12h 精确点未核（调度延迟）**；T+19.2h=**3**（主片 Shorts 版式）｜导流 1 | T+48h 12-19 23:58 | **不达**（主片 3<30；Shorts 版式另记；导流/主切均<100） |
-| 02 | yt-pilot-02-tools | 1 工具实测（日志摘录） | **已发布 + Shorts**（主片 b6b790dc/187.58s Public 14:11；Shorts 30.04s 6c35d61f Public **15:21**） | 2026-12-17 14:11 / Shorts 15:21 | https://youtu.be/7xl1dWO3ypE ｜ https://www.youtube.com/shorts/LMjHyrhUyTQ | **12h 精确点未核（调度延迟）**；T+17.0h=**4** | T+48h 12-19 14:11 | **不达→停**（主片 4<30）；**Shorts 另记：166@T+15.9h，12h≥100 确定（4.5h 已 140）→ 待 48h 不崩再单独报** |
-| 03 | yt-pilot-03-snow | 2 无脸故事 | **已发布 + Shorts**（主片 e6761eb0/185.46s Public 14:03；Shorts 28.26s 015426a9 Public **15:40**；Notices 列 Other notices 未核） | 2026-12-17 14:03 / Shorts 15:40 | https://youtu.be/uIZ6HmV9Lkw ｜ https://www.youtube.com/shorts/b4p-Q0ACoxE | **12h 精确点未核（调度延迟）**；T+17.1h=**4** | T+48h 12-19 14:03 | **不达→停**（主片 4<30；Shorts 1 冷） |
+| 01 | yt-pilot-01-top5 | 3 榜单 | **已发布 + Shorts**（sha dba34c4d/172.7s；主片 Public 11:58；Shorts 导流 24s Public 12:05；重切 26.25s 备审不发） | 2026-12-17 11:58 / Shorts 12:05 | https://www.youtube.com/shorts/itfn2YAx_so ｜ https://www.youtube.com/shorts/dOicWsnjxJk | **12h 精确点未核（调度延迟）**；T+19.2h=**3**（主片 Shorts 版式）｜导流 1 | 12-19 15:45 手读（T+51.8h）：主片 **9**｜导流 **2**；AVD n/a（Shorts 无字段，未核） | **不达**（主片 9<30；导流/主切<100；Shorts 版式另记） |
+| 02 | yt-pilot-02-tools | 1 工具实测（日志摘录） | **已发布 + Shorts**（主片 b6b790dc/187.58s Public 14:11；Shorts 30.04s 6c35d61f Public **15:21**） | 2026-12-17 14:11 / Shorts 15:21 | https://youtu.be/7xl1dWO3ypE ｜ https://www.youtube.com/shorts/LMjHyrhUyTQ | **12h 精确点未核（调度延迟）**；T+17.0h=**4** | 12-19 15:45 手读（T+49.6h）：主片 **4**｜**AVD 0:52（27%）**；Shorts **170**（stayed 25.8%/swiped 74.2%，AVD 无字段） | **不达→停**（主片 4<30；AVD 52s<60s）；**Shorts 另记：170@T+48.2h 不崩（166→170）→ 12h≥100+48h不崩成立 → 单独报「Shorts 方向」** |
+| 03 | yt-pilot-03-snow | 2 无脸故事 | **已发布 + Shorts**（主片 e6761eb0/185.46s Public 14:03；Shorts 28.26s 015426a9 Public **15:40**；Notices 列 Other notices 未核） | 2026-12-17 14:03 / Shorts 15:40 | https://youtu.be/uIZ6HmV9Lkw ｜ https://www.youtube.com/shorts/b4p-Q0ACoxE | **12h 精确点未核（调度延迟）**；T+17.1h=**4** | 12-19 15:45 手读（T+49.7h）：主片 **5**｜**AVD 1:04（34%）**；Shorts 1（stayed 0%/swiped 100%） | **不达→停**（主片 5<30；AVD 64s≥60s 但 12h 不达）；Shorts 1 冷 |
 
 
 ## AI use 披露统一（2026-12-17 18:40，CFO D-20261217-38）
@@ -68,3 +68,35 @@
 - 开发部 `4803e65`：根因修复（`sph_api_precheck` 按前缀清 + `ego_spaces --close` 保护在飞前缀 + 测试 5/5+12/12）；证据 `state/incidents/2026-12-18-cc-hotpot-dy-task-space-closed.md`。
 - R&D 手读保护：`d002b22`（DSH OOM 线提交，含 `ego_spaces.py`：`RD_PROTECT=["youtube-","yt-","yt_"]`、`--include-rd`、含 `--force` 也保护）+ R&D 补回归测试 **`aa332ba`**（`test_rd_protect_in_global_close`；guard 6/6、false_alarm PASS，均 push）。
 - → 48h 读点（12-19 15:45 / 12-20 00:10）R&D `youtube-*`/`yt-*` space 不再被全局 `--close` 误杀；R&D 仍 `finish({keep:[]})` 自清、不跑 `--include-rd` 清别人。
+
+
+## 48h 判读（2026-12-19 15:45–15:47 手读；T+48~52h；ego free、无冲突）
+- 来源：`yt_metrics.py`（Videos tab，15:45:26，30 行 → `state/youtube-metrics.json`）+ ego 手读 Shorts tab + Insights `/video/<id>/analytics/hub_overview`；ego space `youtube-48h`/`youtube-48h-avd` 已关。
+- **读数**：
+  - pilot01 主 `itfn2YAx_so`（2:53 Shorts 版式）**9**（12h 时 3；T+51.8h）；导流 `dOicWsnjxJk` **2**；AVD 无字段（Shorts）→ 未核；engaged：stayed 100%/swiped 0%（n 极小）
+  - pilot02 主 `7xl1dWO3ypE` **4**（12h 时 4）；**AVD 0:52（27%）**（早读 08:04 同为 0:52）
+  - pilot03 主 `uIZ6HmV9Lkw` **5**（12h 时 4）；**AVD 1:04（34%）**（早读 08:04 1:10）
+  - **pilot02 Shorts `LMjHyrhUyTQ` 170**（12h 时 166；4.5h 140）→ **不崩**；engaged：**stayed to watch 25.8% / swiped away 74.2%**（AVD 无字段 → 未核）
+  - pilot03 Shorts `b4p-Q0ACoxE` 1（engaged：stayed 0%/swiped 100%）；pilot01 导流 2
+- **判定（D-20261216-13 / D-44）**：
+  - 主片：pilot02 主 4<30、AVD 52s<60s → **不达→停**；pilot03 主 5<30、AVD 64s≥60s（AVD 过线但 12h 不达）→ **不达→停**；pilot01 主（Shorts 版式另记）9<30 → 不达。→ **长视频试点收口结论不变：停、不追投、不删**。
+  - **Shorts 另记（参考线 12h≥100；48h 不崩）**：**pilot02 Shorts：12h≥100 成立（4.5h 140）+ 48h 170 不崩 → 成立**；pilot01 主 9、导流 2、pilot03 Shorts 1 冷 → 仍 **1 热 3 冷**。→ 按 D-44 **单独报「Shorts 方向」**（素材：`research/rd/youtube-pilot-2026-12-17/shorts-direction-note.md`）；不新增放量、不自行续量。
+  - 48h AVD：主片已读（pilot02 0:52 / pilot03 1:04；pilot01 主 Shorts 无字段=未核）；**不猜**。
+
+### 更正（2026-12-19 15:50）· pilot01 48h 点
+- 正确：pilot01 主 48h 点 = **12-19 11:58**（Public 12-17 11:58 + 48h）、导流 = **12-19 12:05**；此前排期误写为「12-19 23:58 / 12-20 00:05」（多算 12h）。
+- 已按 15:45 手读（主 9 / 导流 2；T+51.8h，已过 48h 点 ~4h）；**原 `12-20 00:10` schedule 已删除**，不重复读；上文 49/61/65/70 行的「23:58/12-20 00:10」为历史排期原文，以此更正为准。
+
+## D-20261219-07 执行（Shorts 方向 1 条小试；2026-12-19 15:52）
+- 裁定：长视频收口维持；Shorts 方向 D-44 触发成立（仅方向信号 n=1，报鸣总知悉）；**批 1 条小试**（仅验证、不设先例）；零新增 GPU/现金/不新拍；先审后发（审查部 ≤15min 另审）；排 12-20 后；**今日不启动**（DeepSeek 12-19 15.07/15 超限）；观察线 12h≥100、48h 不崩、stayed≥25%、评论>0；n≥2 才报方向成立；鸣总叫停则停。
+- **已出 1 页方案待 CFO 核**：`research/rd/youtube-pilot-2026-12-17/shorts-trial-01-proposal.md`
+  - 选片：ep1 账本 `final.mp4`（sha 8938412a；1080×1920@24；已含内嵌字幕+左下 AI 角标；G5 已签）——与 winning Short 同题族不同问题，测结构可复制性（n=2）
+  - 剪法：6 段拼接 **28.58s**：ep1 0.00–3.00（标题卡=问题+数字首帧）→ 22.00–27.17（答案 0.22 元）→ 110.50–115.67（561 秒/镜）→ 187.21–193.08（$0.0444/张）→ 251.64–256.80（$0.02/词）→ pilot02 177.65–181.85（CTA 尾卡+VO 4.20s）；零新卡/新 TTS/新字幕/新拍
+  - 标题拟 `AI 做短视频，一条到底花多少钱？30 天账本：0.22 元 + 3 笔隐形成本`；desc 带主片 `Jy8-NDIuU1M`+CTA 问句+来源+AI 披露+#Shorts
+- 状态：**等 CFO 回「放行 / 换备选（pilot02 翻车二剪）/ 不试收口」**；不放行不动素材、今日不剪不发。
+
+## D-07 放行与排期（2026-12-19 16:00；CFO 已核 ep1 8938412a + 6 段剪法 28.58s）
+- 条件：① 先送审查部另审（旧片复用重签：新 sha/28.58s/内嵌字幕/角标/数字 0.22·561·$0.0444·$0.02 不改数/CTA/audio_gap）；② 签后 Unlisted→自检→Public；**发布时点 = 12-20 20:00–20:30**（未就绪 → 12-21 12:30；避开 12-20 18:00 视频号档与 23:30 夜班、不占发布班）；③ **今日（12-19 超限）不启动**，12-20 起做、≤2 轮会话；④ 观察线 12h≥100 / 48h 不崩 / stayed≥25% / 评论>0；n≥2 才报方向成立；鸣总叫停则停；备选 pilot02 二剪不启用。
+- 已建 3 条 schedule（本会话）：`schedule-4dcdb76d…` **12-20 09:30** 剪辑+自检+送审查部；`schedule-a513def2…` **12-20 19:50** 发布窗口 20:00–20:30；`schedule-7931aa0c…` **12-21 12:10** 兜底 12:30。
+- 目录拟：`content/output/yt-pilot-shorts-trial-01/`（final.mp4 / shorts-trial-01-qc.md / shorts-sign.md / UPLOAD-RECORD.md）。
+- 今日不动素材、不剪不发。

@@ -1,0 +1,80 @@
+{
+ "slug": "20261224-comedy-album",
+ "title": "我妈的相册",
+ "type": "comedy",
+ "badge": "搞笑",
+ "hook": "我妈的相册",
+ "hook_sec": 3,
+ "hook_line": "妈，你手机相册里都藏了谁？",
+ "reveal_line": "2000张照片里，1800张是我",
+ "end_hook": "2000张照片里，1800张是我",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "props": {
+  "name": "妈妈的手机（照片墙）",
+  "count": 1,
+  "shots": [
+   1,
+   2
+  ],
+  "prop_visible_at_s": 0.5,
+  "reveal": "手机屏幕照片墙，往下滑"
+ },
+ "note": "2026-12-19 07:10 搞笑组出 spec（12-24 **s3**，需求单已更正）：《我妈的相册》2 镜 7.0+7.2=14.2s（13–15s 合规）；hook「我妈的相册」(5 字)+hook_sec=3；reveal「2000张照片里，1800张是我」在 **11.0s**（≤12 前置）；末镜大动作=手机举近镜头+往下滑→放下看镜头暖笑；台词 pro 草案原样；stills 4 张首尾帧待出；punch 11.0/14.2/14.25 待渲后校。",
+ "shots": [
+  {
+   "dur": 7.0,
+   "line": "妈，你手机相册里都藏了谁？ 每回我要看你就锁屏。 今天我必须整明白。",
+   "action": "她把妈妈的手机举到胸口、屏幕转向镜头、点两下、皱眉，再把手机举高一点看镜头。",
+   "camera": "中全景锁定机位，客厅沙发茶几入画，人物全身在画内，不切镜。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, living room: the woman sits on the grey sofa holding a phone up at chest height with its screen tilted toward the camera, frowning at it. Still moment, single frame, no motion, no readable text on the screen."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She holds her mother's phone at chest height, TILTS THE SCREEN toward the camera, taps it twice, and FROWNS at it; then she HOLDS IT UP HIGHER and LOOKS AT THE CAMERA. At 00.50 (S1): <d>[Chinese] 妈，你手机相册里都藏了谁？</d> At 02.60 (S1): <d>[Chinese] 每回我要看你就锁屏。</d> At 04.80 (S1): <d>[Chinese] 今天我必须整明白。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable text or names on the phone screen. Smooth continuous action, no sudden jumps.\noverall_soundscape: living room ambience, a phone tapping, a thumb swiping on glass.\nnon_diegetic_music: none.",
+   "seed": 88300091,
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She sits on the grey sofa holding the phone up higher, looking at the camera with a tired frown, full body head to feet in frame, no readable text on the screen."
+  },
+  {
+   "dur": 7.2,
+   "line": "你瞅着这屏幕啊。 我往下滑，别眨眼。 2000张照片里，1800张是我",
+   "action": "她把手机举近镜头（照片墙朝镜头）、拇指往下滑、一张张翻；然后放下手机，抬头看镜头、暖笑说末句。",
+   "camera": "中全景锁定机位，同机位，人物全身在画内，不推近。",
+   "compose": {
+    "scene": "assets/scenes/comedy-living.png",
+    "char": "assets/characters/comedy-lead.png",
+    "prop": "",
+    "prompt": "Medium wide locked shot, same room: the woman holds the phone up toward the camera with the photo grid facing the lens, thumb on the screen; her other hand on her knee. Still moment, single frame, no motion, no readable text on the screen."
+   },
+   "native": true,
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She HOLDS THE PHONE UP CLOSE to the camera so the photo grid faces the lens and SWIPES DOWN with her thumb, scrolling photo after photo; then she lowers the phone and LOOKS AT THE CAMERA with a soft warm smile. At 00.50 (S1): <d>[Chinese] 你瞅着这屏幕啊。</d> At 02.20 (S1): <d>[Chinese] 我往下滑，别眨眼。</d> At 04.00 (S1): <d>[Chinese] 2000张照片里，1800张是我</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable text or names on the phone screen. Smooth continuous action, no sudden jumps.\noverall_soundscape: living room ambience, a phone tapping, a thumb swiping on glass.\nnon_diegetic_music: none.",
+   "seed": 88300092,
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She has lowered the phone to her chest and looks at the camera with a soft warm smile, eyes bright, full body head to feet in frame, no readable text on the screen."
+  }
+ ],
+ "punch": {
+  "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
+  "bgm_stop": true,
+  "punchline_at": 11.0,
+  "punchline_text": "2000张照片里，1800张是我",
+  "freeze_start": 14.2,
+  "freeze_sec": 1.0,
+  "laugh": {
+   "at": 14.25,
+   "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
+   "gain": "0dB",
+   "dur": 0.95,
+   "fade": 0.2,
+   "offset": 0.75
+  }
+ },
+ "demand": {
+  "signal": "爸妈的手机相册里存的全是孩子（对照片的偏心）",
+  "evidence": "L2：搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；本线近 7 天：均播 2,116 / 完播中位 50.8%（2026-12-14）；c21《一箱雪》56,000/58.3%；c20 2,008/57.1%；c15 3,049/61.6%",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

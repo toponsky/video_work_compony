@@ -6,17 +6,17 @@
 ## 一、结果（待填）
 | # | 类型 | 形态 | 主片 | Public | 12h 播放 | 48h AVD | 判定 |
 |---|---|---|---|---|---|---|---|
-| 01 | 3 榜单 Top5 | Shorts 版式（2:53） | `itfn2YAx_so` | 12-17 11:58 | **3（T+19.2h；12h 未在点采）** | [12-19 填] | 主片 Shorts 另记（<30） |
-| 02 | 1 工具实测·日志摘录 | 长视频 3:07 | `7xl1dWO3ypE` | 12-17 14:11 | **4（T+17.0h；12h 未在点采）** | [12-19 填] | **不达→停**（4<30） |
-| 03 | 2 无脸故事 | 长视频 3:05 | `uIZ6HmV9Lkw` | 12-17 14:03 | **4（T+17.1h；12h 未在点采）** | [12-19 填] | **不达→停**（4<30） |
+| 01 | 3 榜单 Top5 | Shorts 版式（2:53） | `itfn2YAx_so` | 12-17 11:58 | **3**（T+19.2h；12h 精确点未核） | **9**（T+51.8h；AVD 无字段=未核） | 主片 Shorts 另记（9<30）→ 不达 |
+| 02 | 1 工具实测·日志摘录 | 长视频 3:07 | `7xl1dWO3ypE` | 12-17 14:11 | **4**（T+17.0h；12h 精确点未核） | **4；AVD 0:52（27%）**（T+49.6h） | **不达→停**（4<30；AVD 52s<60s） |
+| 03 | 2 无脸故事 | 长视频 3:05 | `uIZ6HmV9Lkw` | 12-17 14:03 | **4**（T+17.1h；12h 精确点未核） | **5；AVD 1:04（34%）**（T+49.7h） | **不达→停**（5<30；AVD 64s≥60s 但 12h 不达） |
 
 Shorts 另记（参考线 12h≥100）：
 | Shorts | Public | 12h 播放 | 48h | 备注 |
 |---|---|---|---|---|
-| pilot02 30.04s `LMjHyrhUyTQ` | 15:21 | **166（T+15.9h；4.5h 已 140 → 12h≥100 成立）** | [12-19 15:21 填] | 有信号；待 48h 不崩 → 单独报「Shorts 方向」 |
-| pilot03 28.26s `b4p-Q0ACoxE` | 15:40 | 1（T+15.5h） | — | 冷 |
-| pilot01 24s `dOicWsnjxJk` | 12:05 | 1（T+19.1h） | — | 冷；已发不追溯 |
-| pilot01 主 2:53 `itfn2YAx_so` | 11:58 | 3（T+19.2h） | [12-19 填] | Shorts 版式；<30 |
+| pilot02 30.04s `LMjHyrhUyTQ` | 15:21 | **166**（4.5h 140 → 12h≥100 成立） | **170（T+48.2h）→ 不崩**；stayed 25.8%/swiped 74.2%；赞0评0 | **成立 → 单独报「Shorts 方向」**（`shorts-direction-note.md`） |
+| pilot03 28.26s `b4p-Q0ACoxE` | 15:40 | 1（T+15.5h） | 1（T+48.2h）；stayed 0%/swiped 100% | 冷 |
+| pilot01 24s `dOicWsnjxJk` | 12:05 | 1（T+19.1h） | 2（T+51.8h） | 冷；已发不追溯 |
+| pilot01 主 2:53 `itfn2YAx_so` | 11:58 | 3（T+19.2h） | 9（T+51.8h）；AVD 无字段=未核 | Shorts 版式；<30 |
 
 ## 二、归因（草稿；12h/48h 后定稿）
 1. **形态**：3min 竖版长视频在 0 订阅新频道上分发极弱（早读 1–3 视）；30s 闭环 Shorts（hook 答案→清单→CTA）唯一起量（pilot02 Shorts 140@4.5h，待 12h/48h 验证）→ **若坐实：本轮「3 类长视频」方向收口，转「Shorts 方向」单独报鸣总**（CFO D-44）。
@@ -55,3 +55,11 @@ Shorts 另记（参考线 12h≥100）：
 - pilot02 主：views 4｜**AVD 0:52（27%）**；pilot03 主：views 4｜**AVD 1:10（37%）**；pilot01 主（2:53 Shorts）/导流/Shorts：**Insights 无 AVD 字段 → 未核**（Shorts 用 views 轨迹）。
 - 判读提示：pilot03 主 AVD 早读 70s（≥60s）但 12h<30 已不达 → 仍停；pilot02 主早读 52s（<60s）→ 亦停。→ **48h 补齐后结论不变：长视频全收口（停/不追投/不删）**；唯一待验：pilot02 Shorts 48h views 不崩 → 「Shorts 方向」。
 - 读法：`/video/<id>/analytics/hub_overview` → 「Average view duration · Since published」；Shorts 无该字段。
+
+
+## 八、48h 判读终值（2026-12-19 15:45–15:47 手读）与最终收口
+- **主片 48h AVD**：pilot02 主 **0:52（27%）<60s** → 不达；pilot03 主 **1:04（34%）≥60s** 但 12h 播放 4/5 <30 → 仍**不达**；pilot01 主（2:53 Shorts 版式）9 视、AVD 无字段=未核 → 另记不达。→ **长视频试点最终收口：停、不追投、不删**（D-44/D-25/D-11）。
+- **Shorts 另记**：**pilot02 Shorts 170@T+48.2h 不崩（140@4.5h → 166@T+15.9h → 170）**，12h≥100 成立 → **按 D-44 单独报「Shorts 方向」**（素材 `shorts-direction-note.md`；n=1、赞0评0、增长已放缓、绝对值小，不新增放量、不自行续量，待 CFO/鸣总）。
+- 其余 Shorts：pilot03 Shorts 1、pilot01 导流 2、pilot01 主 9 → 冷（仍 1 热 3 冷）。
+- 归因维持：0 粉频道 + 长视频在 Shorts 主导推荐里无曝光（ep1 曝光 247/CTR 0.8%）；唯 Shorts 30s 闭环+CTA+问题数字标题+工具实测主题起量（n=1 假设）。
+- 证据/记录：`state/youtube-pilot-log.md`「48h 判读」段；`state/youtube-metrics.json`（15:45:26）；`shorts-direction-note.md`；本次 ego `youtube-48h`/`youtube-48h-avd` 已关。

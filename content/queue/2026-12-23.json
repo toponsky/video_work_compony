@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-23",
+ "weekday": "周三",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 1,
+   "slug": "20261223-news-weekly",
+   "title": "新闻周更首期（待定题）",
+   "short": "待定",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "新闻",
+   "gate": "pending",
+   "type": "news",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "B 周更首期（D-20261218-09）；新闻组；候选源 `content/2026-12-23/候选源-12-23.md`；定题 12-22 16:30（无合规题 → 空档报备，不凑）；卡窗 12-22 17:00–19:30 → 20:00 前出片 → 审查部 12-23 08:00 前签 → 回填 ready；参考方向：入籍 11,210/+23.1%。"
+  },
+  {
+   "slot": 2,
+   "slug": "20261223-insight-humidifier",
+   "file": "content/output/20261223-insight-humidifier/final.mp4",
+   "title": "加湿器别只加水不洗",
+   "short": "加湿器别只加水不洗",
+   "desc": "加湿器别只加水不洗！加满自来水一开一整晚？自来水里的矿物质会被打成白粉喷到桌上，内壁还滑腻发黄。洗内壁，换纯净水。转给那个只加水不洗的。本视频由 AI 生成。#生活小妙招 #加湿器 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-23/20261223-insight-humidifier.json",
+   "qc": "content/output/20261223-insight-humidifier/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "78003edb8e7bf2f1ea7c74f7dc5680938e0b99d224b259461881d4a1c2e9ebc3",
+   "duration": 15.54,
+   "qcheck": "四查全过（2026-12-19 03:04 协调员回填）：审查部 G5 **2026-12-19T02:27:37**（qc_sha12=8cbd4d53c335；sha 78003edb8e7b 未变）；qc fails=[]；qca=78003edb8e7b=实算；E4 hits=[]；静音 d0.3 最长 0.389s（原 v2 1.42s/1.09s 已由 v4 两段 −24dB 轻床覆盖；gate 0 段）；−14.95/TP −2.5；ASR 0.941/1.0/0.941 + medium 末句完整；badge 30/30；6 条单行；0–3.0s 标题字「加湿器别只加水」7 字；冲突型（两桌并排→掀盖内壁发黄→洗内壁换纯净水→转给…）；依据 2 行；无记住/无 CTA/无屏幕数字/无品牌；15.54s / 8,057,107B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。｜03:30 协调员：short「加湿器别只加水不洗」/ desc 换生活真相组发布稿（spec 原文）；静音 d0.3 0.389s；ratio 16.40–16.69；evidence 0.0；qca 64 位=78003edb8e7b…；sha256 78003edb8e7bf2f1ea7c74f7dc5680938e0b99d224b259461881d4a1c2e9ebc3。",
+   "note": "【03:04 协调员回填】12-23 s2 = 生活真相《加湿器别只加水不洗》（v4 床垫版 78003edb：v2 无床 7159833a → 审查部 02:45 打回静音 1.42s → 执行只补两段 −24dB 轻床（画面/字幕/口型未动，video md5 同 v2）→ v4 78003edb / 15.54s / 8,057,107B / 02:23 → 02:31 复签送审 → 审查部 02:27:37 签（06-qc）；v3 全片床 eebf2a15 / v1 −14.0 留档；注记：punch_check 未复跑（以 ASR 逐句+末句为准）、两段 −24dB 轻床为生活真相 --no-bgm 例外、人耳/分发未核）；L1 两行：类目 1,125,148/+75.0% + 形态级 加湿器清洗 5,802/+65.7%；test_only:false；ready ≤12-22 22:30 → 12-23 08:30 s2。"
+  },
+  {
+   "slot": 3,
+   "slug": "20261223-comedy-freezer",
+   "title": "我妈的冷冻柜",
+   "short": "我妈的冷冻柜",
+   "desc": "我妈的冷冻柜里，永远有「等你回来吃」的东西。冻了三年的排骨，袋上写着日期——她一直等我回家。本视频由 AI 生成。#搞笑 #我妈的冷冻柜 #反转 #AI生成",
+   "status": "pending",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "pending",
+   "type": "short",
+   "spec": "content/2026-12-23/20261223-comedy-freezer.json",
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "spec 20:18（PASS 2 镜；母题「爸妈舍不得吃，全留给你」；暖落点「冻了三年的排骨，是等我回家」；上屏字「我妈的冷冻柜」；末镜拉开冷冻柜一袋袋拿；L2 主证）；**12-19 白班 6 新图 + G0** → **12-19 夜班产** → 审查部 G4/G5 → ready 12-22 22:30 → 12-23 s3（12:30）。｜12-19 白班：6 新图 + G0 → 12-19 夜班 23:30 产（spec 20:18 已 PASS）。"
+  }
+ ],
+ "empty_slots": [
+  4,
+  5
+ ],
+ "note": "12-23（周三）骨架（22:40 协调员建；12-22 22:30 十二点定盘）：s1 新闻 B 周更首期（pending 待 12-22 16:30 定题）｜s2 生活真相 加湿器（spec 20:21；G0 待 12-19 白班）｜s3 搞笑 冷冻柜（spec 20:18；6 图/G0 待 12-19 白班）｜s4/s5 空（池 G5=0 空槽报备）；**12-19 夜班 加湿器+冷冻柜**；cadence 生活真相 1 ✓；短标题禁标点。｜12-19 02:00：加湿器 G0 01:54:09/SUBMITTED 02:05 ✓（12-19 夜班产）；冷冻柜待 6 图/G0。｜03:04 协调员：s2 加湿器 `78003edb8e7b` ready（审 02:27:37）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 pending + empty[4,5]；gate 1 OK/2 FAIL（pending 预期）；precheck 1 可发/2 待渲。｜03:30 协调员：s2 short/desc 按生活真相组发布稿更新（加湿器别只加水不洗）；其余不变。 ｜02:38 值班 修顶层：gs signed 1+note；sched [1,2]/[3]/[4,5]（加湿器 s2 = 08:30 档）；sched_note/empty_note。",
+ "gate_state": {
+  "signed_ready_now": 1,
+  "signed_ready_now_note": "slot2 加湿器 78003edb8e7b ready（审查部 02:27:37；15.54s；fails=[]；ASR .941/1.0/.941；badge 30/30）；slot1 news-weekly pending（12-22 16:30 定题 → 待 渲）；slot3 comedy-freezer pending（spec 20:18 已 PASS；待 6 图/G0 → 12-19 18:00 后 渲）；slot4/slot5 空（empty[4,5]）"
+ },
+ "schedule_note": "12-23（周三）：08:30 [1 新闻首期（12-22 定题）+ 2 加湿器]（s2 已签；s1 pending）；12:30 [3 冷冻柜]（pending 待渲）；18:00 空（s4/s5 empty）；空槽 [4,5] 报备（非舞日，12-24 相册 12-24 s3）。",
+ "empty_slots_note": "[4,5]（s4/s5 空：非舞日 + 12-23 上限 1 条搞笑/天；留空备报）；s1 新闻首期 pending（B 周更 12-23 首期；12-22 16:30 有题/无题）；s2 加湿器 ready；s3 冷冻柜 pending。",
+ "reviewed_by": "值班经理 db051b1d 2026-12-19T02:38 修顶层（gs/sched_note/empty_note）+ 复跑"
+}
