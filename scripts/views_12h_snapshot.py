@@ -66,6 +66,7 @@ def sph_state_from_rc(rc, out=""):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--no-collect", action="store_true", help="stale 时不要自动补采（测试/只读用）")
     ap.add_argument("--min-hours", type=float, default=11.5, dest="min_hours")
     ap.add_argument("--max-hours", type=float, default=14.0, dest="max_hours",
                     help="只抓 11.5–14h 窗口内的（真 12h 快照；更老的已不可回溯，记未核）")
@@ -118,30 +119,51 @@ def main():
             except Exception:
                 pass
     now = datetime.datetime.now()
-    rows, stale = [], []
-    for it in comp:
-        s = it.get("slug")
-        if not s or s in seen or s not in fp:
-            continue
-        hrs = (now - fp[s]).total_seconds() / 3600.0
-        if hrs < a.min_hours or hrs > a.max_hours:
-            continue
-        # 2026-12-18 CFO D-20261218-01⑤①：**数据过期门禁**——item.updated_at > 2h 前 → 记「未核（数据过期 Nh）」
-        # 不写 12h 数、不判正常/异常（本轮 15:33 旧数据被当 07:16 判点素材）
-        _age = None
+
+    def _scan(comp_):
+        rows_, stale_ = [], []
+        for it in comp_:
+            s = it.get("slug")
+            if not s or s in seen or s not in fp:
+                continue
+            hrs = (now - fp[s]).total_seconds() / 3600.0
+            if hrs < a.min_hours or hrs > a.max_hours:
+                continue
+            # 2026-12-18 CFO D-20261218-01⑤①：**数据过期门禁**——item.updated_at > 2h 前 → 记「未核（数据过期 Nh）」
+            # 不写 12h 数、不判正常/异常（本轮 15:33 旧数据被当 07:16 判点素材）
+            _age = None
+            try:
+                _u = str(it.get("updated_at") or "").replace("Z", "+00:00")
+                _ud = datetime.datetime.fromisoformat(_u)
+                if _ud.tzinfo is not None:
+                    _ud = _ud.astimezone().replace(tzinfo=None)
+                _age = (now - _ud).total_seconds() / 3600.0
+            except Exception:
+                pass
+            if _age is not None and _age > 2.0:
+                stale_.append((s, round(_age, 1), it.get("views")))
+                continue
+            rows_.append((s, it.get("title"), round(hrs, 1), it.get("views"), fp[s].isoformat(timespec="seconds"), _age))
+        rows_.sort(key=lambda x: x[2])
+        return rows_, stale_
+    rows, stale = _scan(comp)
+    # 2026-12-19 01:47 CFO：**stale 时先补采再快照**（采集 05:00/21:50 与快照 20:35/00:35/01:45/03:50 错位）
+    if stale and not a.dry and not getattr(a, 'no_collect', False):
+        print('STALE_SKIP -> 先补采', stale, flush=True)
         try:
-            _u = str(it.get("updated_at") or "").replace("Z", "+00:00")
-            _ud = datetime.datetime.fromisoformat(_u)
-            if _ud.tzinfo is not None:
-                _ud = _ud.astimezone().replace(tzinfo=None)
-            _age = (now - _ud).total_seconds() / 3600.0
-        except Exception:
-            pass
-        if _age is not None and _age > 2.0:
-            stale.append((s, round(_age, 1), it.get("views")))
-            continue
-        rows.append((s, it.get("title"), round(hrs, 1), it.get("views"), fp[s].isoformat(timespec="seconds"), _age))
-    rows.sort(key=lambda x: x[2])
+            import subprocess as _spc
+            _rc = _spc.run([os.sys.executable, os.path.join(ROOT, 'scripts', 'collect_retry.py'), '--days', '2'],
+                           capture_output=True, text=True, timeout=600)
+            print('COLLECT_RETRY rc=', _rc.returncode, (_rc.stdout or '')[-200:], flush=True)
+        except Exception as _e:
+            print('COLLECT_RETRY_ERR', str(_e)[:120], flush=True)
+        try:
+            comp = json.load(urllib.request.urlopen(API, timeout=20)).get('items') or []
+        except Exception as _e:
+            print('COMPANY_API_FAIL2', _e)
+        rows, stale = _scan(comp)
+        if stale:
+            print('STILL_STALE', stale, flush=True)
     if stale:
         print("STALE_SKIP", stale)
         try:

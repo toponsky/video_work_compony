@@ -191,15 +191,19 @@ def main():
             verdict = "正常"
         if "完播/AVG 未采到" in flags:
             verdict += "（完播/AVG 未采到）"
-        if age_h is not None and age_h > 2:
-            verdict = f"未核（采集数据过期 {age_h}h，本轮没采到新数；不能据此判正常/异常）"
+        # 2026-12-19 01:47 修（审查部报）：**过期字段随 fresh 行更新**——逐条用 item.updated_at（_age_h），
+        # 只有 item 无 updated_at 时才回退全局 data_age_h（原全局值会在新采集后仍把行判过期）
+        _age_use = _age_h if _age_h is not None else age_h
+        _fresh = not (_age_use is not None and _age_use > 2) and snap != "UNVERIFIED_SPH_DOWN"
+        if _age_use is not None and _age_use > 2:
+            verdict = f"未核（数据过期 {round(_age_use, 1)}h，本轮没采到新数；不能据此判正常/异常）"
             abnormal -= 1 if abnormal else 0
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
             f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
             f"点赞 {it.get('likes')}，评论 {it.get('comments')}，转发 {it.get('shares')}；"
             f"基线（近7日{ptype}, n={len(base)}）中位：播放 {mv}，完播 {None if mc is None else round(mc, 4)}，AVG {None if ma is None else round(ma, 1)}s"
-            f" → {verdict}  [snap={snap}]｜data_ok={'true' if (snap != 'UNVERIFIED_SPH_DOWN') else 'false'}｜reason={snap}｜match=title"
+            f" → {verdict}  [snap={snap}]｜data_ok={'true' if _fresh else 'false'}｜reason={snap}｜match=title"
         )
         print(line)
         out_lines.append(line + ("  " + "、".join(flags) if flags else ""))
