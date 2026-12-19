@@ -202,9 +202,6 @@ def main():
             verdict = "正常"
         if "完播/AVG 未采到" in flags:
             verdict += "（完播/AVG 未采到）"
-        # 2026-12-19：**按最终 verdict 记账**（不再先加后减；未核/不可判定不计异常）
-        if verdict.startswith("异常"):
-            abnormal += 1
         # 2026-12-19 01:47 修（审查部报）：**过期字段随 fresh 行更新**——逐条用 item.updated_at（_age_h），
         # 只有 item 无 updated_at 时才回退全局 data_age_h（原全局值会在新采集后仍把行判过期）
         _age_use = _age_h if _age_h is not None else age_h
@@ -214,6 +211,10 @@ def main():
             verdict = "未核（无法核新鲜度：item.updated_at 与 data_age 均取不到；不能据此判正常/异常）"
         elif _age_use > 2:
             verdict = f"未核（数据过期 {round(_age_use, 1)}h，本轮没采到新数；不能据此判正常/异常）"
+        # 2026-12-19 R&D 修（P-16 测试发现）：**异常按最终 verdict 记账**——未核覆盖（过期/无法核新鲜度）之后才计，
+        # 否则低播放+过期条目行文=未核却仍计入「异常 N 条」（原 L206-207 在覆盖之前）
+        if verdict.startswith("异常"):
+            abnormal += 1
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
             f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
