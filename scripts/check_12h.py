@@ -53,12 +53,27 @@ DATA_JSON = os.path.expanduser("~/Documents/deepseek-harness/default-workspace/v
 
 
 def data_age_h():
-    """本地采集文件的新鲜度（小时）。太旧说明本轮采集没成功。"""
+    """全局采集新鲜度（小时）：以 Pi /api/runs 里最新一条 channels 采集的 run_at 为准。
+    不再读本地 video-stats/data/channels.json —— 那条路径只有 collect_video_stats.sh 走，
+    sph_stats_api → import_sph_api 的 05:10 明细采集直接写 Pi DB，不会更新本地文件。"""
     try:
-        import json as _j
-        u = _j.load(open(DATA_JSON)).get("updated_at")
-        t = datetime.datetime.fromisoformat(u.replace("Z", "+00:00"))
-        return round((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600, 1)
+        d = get("/api/runs?limit=30")
+        rows = [r for r in (d if isinstance(d, list) else d.get("items", [])) if r.get("platform_id") == "channels"]
+        if not rows:
+            return None
+        ages = []
+        t = max(datetime.datetime.fromisoformat(str(r.get("run_at")).replace("Z", "+00:00")) for r in rows if r.get("run_at"))
+        ages.append((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600)
+        # sph_stats_api → import_sph_api → sync_company 这条路径不写 collect_runs，只更新 company.updated_at
+        try:
+            comp = get("/api/company")
+            ts = [datetime.datetime.fromisoformat(str(i.get("updated_at")).replace("Z", "+00:00"))
+                  for i in comp.get("items", []) if i.get("updated_at")]
+            if ts:
+                ages.append((datetime.datetime.now(datetime.timezone.utc) - max(ts)).total_seconds() / 3600)
+        except Exception:
+            pass
+        return round(min(ages), 1)
     except Exception:
         return None
 
@@ -163,9 +178,6 @@ def main():
             flags.append("低 AVG")
         if c is None or av is None:
             flags.append("完播/AVG 未采到")
-        ok = not [f for f in flags if f not in ("完播/AVG 未采到",)]
-        if not ok:
-            abnormal += 1
 
         snap, snap_line = snap_status()
         # 数据已采到（有播放+完播）就当本轮快照 OK，不再看 views-12h.log 的历史行
@@ -182,7 +194,6 @@ def main():
             verdict = "未核（数据缺：UNVERIFIED_SPH_DOWN；sph 300342 未采到，0 为占位）"
         elif v == 0 and base:
             verdict = "异常: 真 0 播放（已采到且=0，需复看内容+发布）"
-            abnormal += 1
         elif v in (0, None) or not base:
             verdict = "不可判定（数据缺失/无同类基线）"
         elif bad:
@@ -191,13 +202,18 @@ def main():
             verdict = "正常"
         if "完播/AVG 未采到" in flags:
             verdict += "（完播/AVG 未采到）"
+        # 2026-12-19：**按最终 verdict 记账**（不再先加后减；未核/不可判定不计异常）
+        if verdict.startswith("异常"):
+            abnormal += 1
         # 2026-12-19 01:47 修（审查部报）：**过期字段随 fresh 行更新**——逐条用 item.updated_at（_age_h），
         # 只有 item 无 updated_at 时才回退全局 data_age_h（原全局值会在新采集后仍把行判过期）
         _age_use = _age_h if _age_h is not None else age_h
-        _fresh = not (_age_use is not None and _age_use > 2) and snap != "UNVERIFIED_SPH_DOWN"
-        if _age_use is not None and _age_use > 2:
+        # 2026-12-19 01:55 R&D 提醒：**无法核新鲜度 → fail-closed 未核**（缺 updated_at 且 data_age_h 取不到不再放行）
+        _fresh = (_age_use is not None) and not (_age_use > 2) and snap != "UNVERIFIED_SPH_DOWN"
+        if _age_use is None:
+            verdict = "未核（无法核新鲜度：item.updated_at 与 data_age 均取不到；不能据此判正常/异常）"
+        elif _age_use > 2:
             verdict = f"未核（数据过期 {round(_age_use, 1)}h，本轮没采到新数；不能据此判正常/异常）"
-            abnormal -= 1 if abnormal else 0
         line = (
             f"- {it.get('title')}（{it.get('slug')} / {ptype} / 发布 {fmt_time(it.get('published_at'))} / {age}h）"
             f"：播放 {v}，完播率 {c if c is None else round(c, 4)}，AVG {'None' if av is None else round(av, 1)}s，"
