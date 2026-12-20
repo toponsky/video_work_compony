@@ -24,7 +24,7 @@
  "empty_slots": [
   1
  ],
- "empty_slots_note": "[1] s1 空（12-22 不排新闻，B 周更 12-23 首期）；s2 语音 / **s3 翻拍条1（20261222-remake-01，pending）** / s4 适老化 / s5 v16 = 3 ready + 1 待翻拍；c26 2镜 撤下留池",
+ "empty_slots_note": "[1] s1 空（12-22 不排新闻，B 周更 12-23 首期）；s2 语音 / **s3 翻拍条1 (20261222-remake-01 pending)** / s4 适老化 / s5 v16 → 3 ready + 1 待翻拍；**c26 2镜 撤下留池**（鸣总令）",
  "gate_state": {
   "signed_ready_now": 4,
   "signed_ready_now_note": "slot2 语音 406e58a96176（审查部 19:30:38）、slot3 c26-parcel 2镜 d8ab27cdce88、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15）ready；slot1 空（D-20261218-09 12-22 不排新闻，空档报备）"
@@ -61,28 +61,22 @@
    "note": "【19:37 协调员回填】12-22 s2 = 搞笑《我爸的 60 秒语音》（v2 重渲：v1 motion 0.6<1.0 + 末镜大动作缺 → 打回 → s1 补 s01_end 首尾帧 + s1/s2 action 加大 → 19:11 起渲 → 19:26 final/19:28 lufs153 → 19:30 送审 → 审查部 19:30:38 签）；旧 v1 2da7b26d 留档 final-v1-motion06；注记：qc.punch_check={checked:false,words:0} → 以 ASR 末句完整 + freeze 15.1 贴边为准（不拦；搞笑组 SOP：0 words 送审前必复跑）；母题（60 秒语音=练着说的）/暖落点/末镜大动作；标题字 hook_sec 3.0。"
   },
   {
-   "slug": "20261216-c26-parcel",
-   "file": "content/output/20261216-c26-parcel/final.mp4",
-   "title": "我妈的快递到哪了",
-   "short": "我妈的快递到哪了",
-   "desc": "快递到哪了？我妈一天问三遍。我说妈，物流上写着运输中，已经在路上了；第二天她又问，还是运输中。我问她到底寄的啥——她说腊肉，自家熏的；我说都第五天了，她说：我知道，才五天，应该还没坏。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "spec": "content/2026-12-16/20261216-c26-parcel.json",
-   "qc": "content/output/20261216-c26-parcel/qc.json",
-   "sha": "d8ab27cdce88",
-   "human": "2026-12-17T20:55:25",
-   "qcsha": "4074a8fe4000",
-   "sha256": "d8ab27cdce889fe9c1010e9842074c33cffa9d5990e310f6f82bd09b7d19b7ed",
-   "status": "ready",
-   "gate": "ready",
-   "type": "short",
-   "line": "搞笑",
+   "slot": 3,
+   "slug": "20261222-remake-01",
+   "file": "content/output/20261222-remake-01/final.mp4",
+   "title": "翻拍条1（待产）",
+   "short": "翻拍条1",
+   "desc": "（待产品部脚本 12-20 22:00 落；翻拍爆款——结构+节奏，非搬运）",
+   "status": "pending",
    "platform": "sph",
-   "duration": 25.5,
+   "line": "翻拍",
+   "gate": "pending",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-remake-01.json",
+   "qc": "content/output/20261222-remake-01/qc.json",
    "sources": [],
    "event_date": null,
-   "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:25**（qc_sha12=4074a8fe4000；sha d8ab27cdce88 未变）；qc fails=[]；qca=d8ab27cdce88=实算；E4 0；gap 0.01；badge 8/8 左下；短标题无标点「我妈的快递到哪了」；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 14:26:02）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s；未发布。",
-   "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 提前签 20:55:25（06-qc 追加；签后未改 qc）→ ready；2 镜版；旧签 搞笑组 12-15 14:26:02 → 存 qc-v1-selfsign.json。",
-   "slot": 3
+   "note": "鸣总 12-20 令：**12-22 s3 = 翻拍条1**（12-21 白天产 → 争取 12-21 22:30 建队前 ready；未及 → 12-22 凌晨回填；未签 → 空槽报备）；brief `demands/2026-12-20-remake-baokuan-brief.md`"
   },
   {
    "slot": 4,
