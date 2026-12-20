@@ -21,8 +21,8 @@
  "source_structure": "**冲突型（D-20261219-01：CC 故事反转型停产复评后，新片=冲突型+前 3 秒标题字+0s 证据）**：镜1 **0s 两条围巾并排证据** + 立 flag（围巾和毛衣一起扔洗衣机「我一直这么洗」）→ 镜2 破（举起两条围巾并排对比；reveal「起球不是质量差，是摩擦。」；做法「翻面装袋，别搓。」）→ 镜3 收尾「分开洗。转给那个把围巾和毛衣一起洗的。」；**无「记住…」/无关注 CTA**。依据（送审附 1 行）：`常识口径`——羊毛/羊绒围巾与毛衣一起机洗，摩擦会让纤维起球、打结；分开洗、翻面装袋、别搓（需求单 `demands/2026-12-25-insight-spec.md` §事实；**只说起球/毛球/发硬/显旧，不涉健康**）。",
  "scene_note": "实景=洗衣区/阳台一角（日间强侧光；浅色墙/木地板/白色滚筒洗衣机/浅色台面）；compose.scene 用 insight-kitchen.png 占位；**3 新静帧**（LinSeek --ref insight-host-b；需求单「新图 2–3 张」）",
  "evidence_basis": "**L1 依据行（2 行写法，D-32；送审附）**：① **类目词**「围巾」6,650,966 / 30 日 +49.5%、阅读 14.5 亿 / +31.8%（2026-12-17）；② **形态级**「围巾起球」3,267 / +83.9%、阅读 1,137 万 / +199.9%（rnote keyword，**取数日 2026-12-18**；**如实：3,267 < 5,000 值得做线 = 灰区**）；③ **常识口径**：羊毛/羊绒围巾与毛衣一起机洗，摩擦→起球打结（需求单 §事实；**只说「起球、变硬、显旧」，不涉健康**）；④ 取数日 2026-12-18；⑤ `test_only:true`（形态级灰区，CFO 不特批；按需求单）。",
- "note": "《生活里的小真相》12-25《围巾别跟毛衣一起洗》**3 镜 × 5.0s = 15.0s**（冲突型；12-25 08:30 slot2；12-21 夜班产；ready 死线 12-24 22:30）；**3 新图**；**前 3 秒标题字 `hook`=「围巾别跟毛衣洗」（7 字 ≤8；`hook_sec`=3.0；需求单标题字 10 字「围巾别跟毛衣一起洗」超 D-31 → hook 取 7 字，产品部认；标题/口播仍用「围巾和毛衣一起洗」）**；镜1 0s 两条同款深灰围巾并排（左起球发硬 / 右平整）+ 她拿围巾+毛衣一起扔洗衣机「我一直这么洗」；镜2 举起两条围巾对比 + 手指毛球/皱眉摇头（reveal「起球不是质量差，是摩擦。」；做法「翻面装袋，别搓。」）；镜3 翻面装袋分开洗；「分开洗。转给那个把围巾和毛衣一起洗的。」台词 20/20/19 字；锚 2/2/2（0.3/3.3｜0.3/2.2｜0.3/1.7）；h3 1439/1381/1396 字；**红线**：只说围巾起球/毛球/发硬/显旧；**不涉健康/过敏**；不点名品牌；无屏幕数字/价签/logo/标签字/第二人；无关注 CTA；不涉家庭矛盾/涉政涉灾；需求 L1：① 类目 围巾 6,650,966/+49.5%、阅读 14.5 亿/+31.8%；② 形态级 围巾起球 3,267/+83.9%、阅读 1,137 万/+199.9%（**灰区 <5,000，如实**）→ **test_only:true**；**依据 1 行随送审附**（围巾起球 3,267/+83.9% 取数日 12-18）；验收线：LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 末句「转给那个把围巾和毛衣一起洗的」完整；E4 0；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；**evidence 0.0**；**前 3 秒标题字**；badge 全片左下；**烧字幕**（`--subs`；≤2 行/屏、不拆词/数字）；G5=审查部；签后不写 qc；判据 T+24h：完播≥35% / 3 秒≥55% / 5→8≤6pp / 播放≥800 / 转发≥1。 ｜**G0 前静帧返工（产品部 02:10 预检：重出 s01+s02；s03 通过）**：首版左围巾「起毛/偏绒」但看不出毛球颗粒 → 重出 s01/s02：**左围巾明显毛球颗粒（看得见的小球+发硬+边缘起毛）vs 右平整光滑**；s01 两条并排靠近、前景放大（原只在下角小半截）→ **s01/s02 重出：起毛→明显毛球颗粒**；s03 不重出；ratio 新 s01 16.29% / s02 16.83% / s03 15.74%。",
- "asset_status": "PENDING-2026-12-19 02:1x：3 张新静帧待出（LinSeek）；G0 待签（产品部预检后）；spec 12-19 落（12-21 夜班产 → 12-25 s2）",
+ "note": "《生活里的小真相》12-25《围巾别跟毛衣一起洗》**3 镜 × 5.0s = 15.0s**（冲突型；12-25 08:30 slot2；12-21 夜班产；ready 死线 12-24 22:30）；**3 新图**；**前 3 秒标题字 `hook`=「围巾别跟毛衣洗」（7 字 ≤8；`hook_sec`=3.0；需求单标题字 10 字「围巾别跟毛衣一起洗」超 D-31 → hook 取 7 字，产品部认；标题/口播仍用「围巾和毛衣一起洗」）**；镜1 0s 两条同款深灰围巾并排（左起球发硬 / 右平整）+ 她拿围巾+毛衣一起扔洗衣机「我一直这么洗」；镜2 举起两条围巾对比 + 手指毛球/皱眉摇头（reveal「起球不是质量差，是摩擦。」；做法「翻面装袋，别搓。」）；镜3 翻面装袋分开洗；「分开洗。转给那个把围巾和毛衣一起洗的。」台词 20/20/19 字；锚 2/2/2（0.3/3.3｜0.3/2.2｜0.3/1.7）；h3 1439/1381/1396 字；**红线**：只说围巾起球/毛球/发硬/显旧；**不涉健康/过敏**；不点名品牌；无屏幕数字/价签/logo/标签字/第二人；无关注 CTA；不涉家庭矛盾/涉政涉灾；需求 L1：① 类目 围巾 6,650,966/+49.5%、阅读 14.5 亿/+31.8%；② 形态级 围巾起球 3,267/+83.9%、阅读 1,137 万/+199.9%（**灰区 <5,000，如实**）→ **test_only:true**；**依据 1 行随送审附**（围巾起球 3,267/+83.9% 取数日 12-18）；验收线：LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5；静音 gate 无 ≥1.5s；ASR medium 末句「转给那个把围巾和毛衣一起洗的」完整；E4 0；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；**evidence 0.0**；**前 3 秒标题字**；badge 全片左下；**烧字幕**（`--subs`；≤2 行/屏、不拆词/数字）；G5=审查部；签后不写 qc；判据 T+24h：完播≥35% / 3 秒≥55% / 5→8≤6pp / 播放≥800 / 转发≥1。 ｜**G0 前静帧返工（产品部 02:10 预检：重出 s01+s02；s03 通过）**：首版左围巾「起毛/偏绒」但看不出毛球颗粒 → 重出 s01/s02：**左围巾明显毛球颗粒（看得见的小球+发硬+边缘起毛）vs 右平整光滑**；s01 两条并排靠近、前景放大（原只在下角小半截）→ **s01/s02 重出：起毛→明显毛球颗粒**；s03 不重出；ratio 新 s01 16.29% / s02 16.83% / s03 15.74%。 ｜**送审版 v2（9475adbc / 15.54s / 00:29）**：v1 −15.5/静音 1.30s → 4.18–5.63 −24dB 轻床 + 0.5dB+limiter → −14.96/TP −2.2、静音 d0.3 0.74s；ASR 1.0/1.0/1.0；medium 末句完整；E4 0；ratio 16.38/16.38/15.84/15.16；badge 30/30；6 条字幕单行；motion 3.6。",
+ "asset_status": "SUBMITTED-2026-12-20 00:37：final v2 **9475adbc98ef** / 15.54s（v1 −15.5/静音 1.30 留档 final-v1-lufs155-sil130）；qc 一次写全（qca 64 位=9475adbc / human null / medium / silence 0.74）；送审查部（40min 内签）→ 回填 12-25 s2 ready（≤12-24 22:30）→ 12-25 08:30 s2",
  "stills_plan": [
   {
    "file": "stills/s01.png",
@@ -48,11 +48,14 @@
    },
    "native": true,
    "line": "围巾和毛衣一起扔进洗衣机，我一直这么洗。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "她拿起围巾和毛衣一起放进洗衣机滚筒、轻拍、关门，直起身看镜头说话。全程单镜头连续，无切换、无跳切、不换景。",
    "camera": "锁定中景，眼平，静止，垂直 9:16；全程无运镜、无变焦、无重新构图",
    "h3_prompt": "Shot 1, duration 5.0 seconds. SINGLE CONTINUOUS TAKE, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. The camera is locked on a medium shot, framing the woman and the laundry corner. Lighting is fixed: strong daylight from upper left creates soft shadows on the light wall and wooden floor. The first frame shows two identical dark grey scarves laid side by side on a light countertop: the left scarf has dense surface pilling, stiff and worn, the right scarf is smooth and even. The woman stands beside the washer, wearing grey T-shirt and beige apron, plain face, hair bun, home trousers. At the start, she picks up the smooth right scarf and a beige sweater, about to push them into the white front-loading washing machine drum. Her expression is confident, almost smug, eyebrows raised, as if saying 'I always do this'. She glances at the camera, then continues the motion, placing the scarf and sweater together into the drum, pats them lightly, closes the door, and straightens up. She wipes her hands on her apron and looks directly into the lens with a casual, slightly proud expression. Her voice is S1 female, unhurried and matter-of-fact. The audio is clean: no background music, only faint room ambience and the soft rustle of fabric against the drum. No other people, no readable text or logos anywhere in frame. At 00:00.3 (S1): <d>[Chinese] 围巾和毛衣一起扔进洗衣机，</d> At 00:03.3 (S1): <d>[Chinese] 我一直这么洗。</d>",
-   "seed": 86121400
+   "seed": 86121400,
+   "frames": 124,
+   "start": 0.0,
+   "end": 5.167
   },
   {
    "compose": {
@@ -64,11 +67,14 @@
    },
    "native": true,
    "line": "起球不是质量差，是摩擦。翻面装袋，别搓。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "她举起两条同款围巾并排贴近镜头（左起球发硬 vs 右平整），手指左围巾毛球、皱眉摇头，再看镜头说话。全程同一站位、连续手势，无切换、无跳切、不换景。",
    "camera": "同一锁定中近景，眼平，静止，垂直 9:16；与镜1 同机位同焦段，全程无运镜、无变焦",
    "h3_prompt": "Shot 2, duration 5.0 seconds. SINGLE CONTINUOUS TAKE, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Camera remains locked on the same medium close-up framing the woman's upper body and her hands, same lighting with strong side light from upper left. The first frame shows the woman in the same outfit, same laundry corner, now holding two identical dark grey scarves side by side close to the lens: left scarf has dense pilling, stiff and dull; right scarf is smooth and flat. Her expression is serious, correcting, with a slight frown. She shakes her head subtly, then with her free hand she points at the pilled surface of the left scarf, lightly pinches a few pills between thumb and forefinger to emphasize, and turns her gaze from the scarves to the camera with a clear, explanatory look. The motion is continuous and steady, no cuts or jump cuts. Her gestures are deliberate but not rushed. The background remains the same blurry light wall, wooden floor, and the washing machine edge. Audio consists only of her voice and faint fabric rustle, no music, no other sounds. Her tone is informative but not scolding, S1 female voice. She speaks the full line with a brief pause after '质量差' to emphasize the contrast. No readable text, logos, or numbers on screen. At 00:00.3 (S1): <d>[Chinese] 起球不是质量差，</d> At 00:02.2 (S1): <d>[Chinese] 是摩擦。翻面装袋，别搓。</d>",
-   "seed": 86121410
+   "seed": 86121410,
+   "frames": 124,
+   "start": 5.167,
+   "end": 10.334
   },
   {
    "compose": {
@@ -80,11 +86,15 @@
    },
    "native": true,
    "line": "分开洗。转给那个把围巾和毛衣一起洗的。",
-   "dur": 5.0,
+   "dur": 5.167,
    "action": "她把围巾翻面、折好、装进白色洗衣袋、拉链，单独放进洗衣机、关门，看镜头收尾。全程单镜头连续，无切换、无跳切、不换景。",
    "camera": "同一锁定中近景，眼平，静止，垂直 9:16；与镜1 同机位同焦段，全程无运镜、无变焦",
    "h3_prompt": "Shot 3, duration 5.0 seconds. SINGLE CONTINUOUS TAKE, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Camera locked on the same medium close-up as shot 2, framing the woman's hands and face, same lighting with strong side light from upper left, unchanged from previous shots. The first frame shows the woman in the same grey T-shirt, beige apron, hair bun, plain face, in the same laundry corner. She is turning a dark grey scarf inside out, her hands held above a white mesh laundry bag that lies on the light countertop; a beige sweater is placed separately to the side. Her expression is calm and resolved. She carefully folds the reversed scarf, slips it into the laundry bag, pulls the zipper closed, and then opens the washing machine door and places only the bag inside, leaving the beige sweater on the counter or in a separate spot. She closes the door with a soft click, then turns her face toward the camera, looks directly into the lens, and speaks her line with a helpful, conclusive tone. Her posture is relaxed but indicative, as if sharing a useful tip. The audio is clean, only her voice and the faint rustle of fabric and zipper, no music, no extra sounds. No second person, no readable text or logos. The end hook sentence is delivered as one uninterrupted phrase. At 00:00.3 (S1): <d>[Chinese] 分开洗。</d> At 00:01.7 (S1): <d>[Chinese] 转给那个把围巾和毛衣一起洗的。</d>",
-   "seed": 86121420
+   "seed": 86121420,
+   "frames": 124,
+   "start": 10.334,
+   "end": 15.501
   }
- ]
+ ],
+ "duration_target": 15.501
 }

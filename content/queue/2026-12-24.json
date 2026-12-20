@@ -17,23 +17,24 @@
  "items": [
   {
    "slot": 3,
-   "slug": "20261224-comedy-album",
+   "slug": "20261224-c31-album",
+   "file": "content/output/20261224-c31-album/final.mp4",
    "title": "我妈的相册",
    "short": "我妈的相册",
    "desc": "我妈的手机相册里，2000 张照片，1800 张是我。她偷偷拍了我一整个相册——从会走路到现在。本视频由 AI 生成。#搞笑 #我妈的相册 #反转 #AI生成",
-   "status": "pending",
+   "status": "ready",
    "platform": "sph",
    "line": "搞笑",
-   "gate": "pending",
+   "gate": "ready",
    "type": "short",
-   "spec": null,
-   "qc": null,
+   "spec": "content/2026-12-24/20261224-c31-album.json",
+   "qc": "content/output/20261224-c31-album/qc.json",
    "sources": [],
    "event_date": null,
-   "file": null,
-   "sha256": null,
-   "duration": null,
-   "note": "spec 12-20 18:00（待）；母题「爸妈偷偷拍你，拍了一整个相册」；暖落点「2000 张照片里，1800 张是我」；末镜递手机+手指下滑；L2 主证；**12-20 夜班产** → ready 12-23 22:30 → 12-24 s3（12:30）。"
+   "sha256": "6e330ef98930fd23a7b06bc1a420bead904216c7baa9ad33d34500621a70044a",
+   "duration": 14.86,
+   "qcheck": "四查全过（2026-12-20 00:24 协调员回填）：审查部 G5 **2026-12-20T00:13:04**（qc_sha12=26bd997d08a7；sha 6e330ef98930 未变）；qc fails=[]；qca=6e330ef98930=实算；E4 hits=[]（boundary 6.58）；ASR 1.0/0.75 + medium 末句「两千张照片里，一千八百张是我」完整（0.75 数字写法差异非错字）；标题字「我妈的相册」5 字 0–2.9s；末镜大动作（举手机对镜头 9.0–14.5）；badge 左下 0.04545；无字幕；−15.16/TP −3.6；motion 1.1（≥1.0 贴线）；gap 0.0；punch_check 实测通过（10.783/10.90 +0.117）；14.86 vs refit 14.88；短标题 5 字无标点；14.86s / 10,096,933B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【00:24 协调员回填】12-24 s3 = 搞笑《我妈的相册》（夜班 c31：00:06 起渲 → 00:11 final/00:13 qc → 送审 → 审查部 00:13:04 签；slug 按实物/spec 改 `20261224-c31-album`（原骨架 `20261224-comedy-album` 作废）；spec `content/2026-12-24/20261224-c31-album.json`（00:11）；留档 final-v1-lufs144；注记：motion 1.1 贴线（后续 2 镜 动作略增）；ASR 0.75 数字写法；人耳/分发未核）；母题（2000 张 1800 张是我）/暖落点/末镜大动作；L2 主证；ready ≤12-23 22:30 → 12-24 12:30 s3。"
   }
  ],
  "empty_slots": [
@@ -42,11 +43,12 @@
   4,
   5
  ],
- "note": "12-24（周四）骨架（22:40 协调员建；12-23 22:30 定盘）：s1/s2 空（无新闻：B 周更仅周三；生活真相 空槽报备：取暖器/润唇膏不过线）｜s3 搞笑 相册（pending；spec 12-20 18:00；12-20 夜班产）｜s4/s5 空（池 G5=0 空槽报备）；**empty[1,2,4,5]**（CFO 裁）；cadence 生活真相 0 ✓。｜12-19 02:00：**取暖器撤单**（产品部判与 12-20 电热毯同质）→ 12-24 生活真相 空槽确认；12-24 = s3 相册 + empty[1,2,4,5]（待 CFO 终裁）；相册 spec 12-20 18:00；12-20 夜班产。 ｜02:38 值班 补 gs（signed 0）+ sched_note/empty_note。",
+ "note": "12-24（周四）骨架（22:40 协调员建；12-23 22:30 定盘）：s1/s2 空（无新闻：B 周更仅周三；生活真相 空槽报备：取暖器/润唇膏不过线）｜s3 搞笑 相册（pending；spec 12-20 18:00；12-20 夜班产）｜s4/s5 空（池 G5=0 空槽报备）；**empty[1,2,4,5]**（CFO 裁）；cadence 生活真相 0 ✓。｜12-19 02:00：**取暖器撤单**（产品部判与 12-20 电热毯同质）→ 12-24 生活真相 空槽确认；12-24 = s3 相册 + empty[1,2,4,5]（待 CFO 终裁）；相册 spec 12-20 18:00；12-20 夜班产。 ｜02:38 值班 补 gs（signed 0）+ sched_note/empty_note。｜12-20 00:15 夜班回填：s3 = 《我妈的相册》`20261224-c31-album`（sha 6e330ef98930；审 00:13:04；14.86s；fails=[]；E4 0；punch_check 实测通过；motion 1.1 贴线；−15.16）→ ready；旧占位 slug `20261224-comedy-album` 已改；spec 路径同步；desc 去「——从会走路到现在」（待产品部/建队确认）；**12-24 = s3 相册 ready + empty[1,2,4,5]**。｜00:24 协调员：s3 改 `20261224-c31-album` ready（审 00:13:04；14.86s）→ 12-24 = s3 相册 + empty[1,2,4,5]；gate 1 OK；precheck 1 可发。",
  "gate_state": {
-  "signed_ready_now": 0,
-  "signed_ready_now_note": "slot3 comedy-album pending（相册；spec 12-20 18:00 → 待 6 图/G0/渲）；slot1/slot2/slot4/slot5 空（empty[1,2,4,5]）"
+  "signed_ready_now": 1,
+  "signed_ready_now_note": "slot3 相册 6e330ef98930 ready（审查部 2026-12-20T00:13:04）；slot1/slot2/slot4/slot5 空（empty[1,2,4,5]）；12-20 00:15 夜班回填；gate 1 OK/0 FAIL。"
  },
- "schedule_note": "12-24（周四）：12:30 [3 相册]（pending 待产）；08:30 空（s1 12-24 新闻 空 + s2 空）；18:00 空（s4/s5 空）；空槽 [1,2,4,5] 报备；12-24 上限 1 条搞笑/天。",
- "empty_slots_note": "[1,2,4,5]（s1 12-24 新闻 空（B 周更 仅周三；12-24 空档）；s2/s4/s5 空（非舞日 + 上限 1 条搞笑）；s3 相册 pending（12-20 18:00 spec → 待产））。"
+ "schedule_note": "12-24（周四）：12:30 [3 相册 ready（审 00:13:04）]；08:30 空（s1 12-24 新闻 空 + s2 空）；18:00 空（s4/s5 空）；空槽 [1,2,4,5] 报备；12-24 上限 1 条搞笑/天。",
+ "empty_slots_note": "[1,2,4,5]（s1 12-24 新闻 空（B 周更 仅周三）；s2/s4/s5 空（非舞日 + 上限 1 条搞笑））；s3 相册 ready（6e330ef98930；审 00:13:04）。",
+ "reviewed_by": "夜班 9f0297dd 2026-12-20T00:15 回填 s3 ready（c31-album；sha 6e330ef98930；审 00:13:04）+ 改 slug/spec/desc"
 }

@@ -1,0 +1,134 @@
+{
+ "day": "2026-12-20",
+ "date": "2026-12-20",
+ "platform": "sph",
+ "built_at": "2026-12-17T07:12:11Z",
+ "built_by": "开发部 · 12-17 值班（07:15 骨架；12-19 22:30 建队 完善）",
+ "built_actual_at": "2026-12-17T07:12:11Z",
+ "note": "12-20（11:22 值班 回填 lf04）：s3 c26 f56a76ca + s5 lf04 20a4c5cb = 2 ready（审查部 签）+ empty [1,2,4] → 08:30 若 s2 未成 空 / 12:30 [c26] / 18:00 [lf04]；s2 生活真相 待 产品部 12:00 需求单 或 washveg 重签；s4 搞笑 待定；gate 2 OK/0 FAIL；precheck 2 可发/0 坏；12-19 22:30 建队 完善。 ｜13:35 值班 记：s2/s4 留 lf02（过审即填；未过空报备；12-21 周一 新闻 可用）。 ｜14:45 值班 记：12-21 新闻 卡窗 = 12-20 17:00–19:30（预批；见 state/gpu-plan-2026-12-20.json）。 ｜14:50 值班 记：CFO 接班口径 → 12-20 重排：s2 电热毯《电热毯别折叠着用》(P0；12-19 晚 产；12-19 22:30 建队 列 P0) + s3 c26 + s5 lf04 → 3 条 + empty[1,4]；lf02 → 12-21 备；s4 空。｜17:56 生活真相组回填：**s2 = 20261220-insight-blanket《电热毯别折叠着用》ready/gate=ready**（sha 689bf1567ab7 / 15.54s；审查部终签 2026-12-17T17:52:13；CFO D-36 裁 test_only:false）；empty [1,2,4]→**[1,4]**；signed_ready_now 2→3。",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "schedule_note": "12-20：**08:30 发 [s2 电热毯]（s1 空）**；12:30 [s3 c26 3shot]；18:00 只发 [s5 lf04]（s4 空）；空槽 [1,4] 报备（不硬凑）。",
+ "profile": "Profile 2",
+ "empty_slots": [
+  1,
+  4
+ ],
+ "empty_slots_note": "[1,4]（s1 周日/周末新闻空档；s4 搞笑空）；**s2 电热毯 20261220-insight-blanket ready（689bf1567ab7 / 15.54s；审查部 2026-12-17T17:52:13 签）**；s3 c26 f56a76ca ready、s5 lf04 20a4c5cb ready → **3 条可发 + empty[1,4]**。",
+ "gate_state": {
+  "signed_ready_now": 3,
+  "signed_ready_now_note": "slot2 电热毯 ready（**689bf1567ab7 / 15.54s；审查部 2026-12-17T17:52:13；06-qc 17:53；gate_align 1 OK/0 FAIL**）；slot3 c26 f56a76ca ready；slot5 lf04 20a4c5cb ready；slot1/slot4 空"
+ },
+ "owner_decisions_needed": [
+  "s4 空（无 候选/留 lf02 返工 若成；12-19 22:30 建队 定）",
+  "s2 电热毯 已 就绪（689bf1567ab7；审查部 17:52:13）；s3 c26 / s5 lf04 已 就绪"
+ ],
+ "open_risks": [
+  "s4 空/待定",
+  "s2/s3/s5 已 签；08:30 只发 [2]；12:30 [3]；18:00 [5]（s4 空）",
+  "sph 已 恢复（10:55）；12-20 08:15 前 预检（正常则可发）"
+ ],
+ "items": [
+  {
+   "slot": 2,
+   "slug": "20261220-insight-blanket",
+   "file": "content/output/20261220-insight-blanket/final.mp4",
+   "title": "电热毯别折叠着用",
+   "short": "电热毯别折叠着用",
+   "desc": "电热毯别折叠着用！折成方块，折痕那几条线最容易坏——发热丝折痕处反复弯折，局部过热，越用越不暖。平铺，卷收。转给那个把电热毯折成方块的。本视频由 AI 生成。#生活小妙招 #电热毯 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-20/20261220-insight-blanket.json",
+   "qc": "content/output/20261220-insight-blanket/qc.json",
+   "sha256": "689bf1567ab7a4bb7f905b7ca21276bd134178f8b2f2bd8e6bf5565d204ab615",
+   "sha": "689bf1567ab7",
+   "duration": 15.54,
+   "qcheck": "四查全过（2026-12-17 17:56 生活真相组回填）：qc 16:52（+签 17:52:13）> final 16:51:30；**fails=[]**；**human_checked 审查部 2026-12-17T17:52:13 六项 + sha256_12=689bf1567ab7 + qc_sha12=5e6704168701**（06-qc.md 17:53；签后未改 qc）；qca=689bf1567ab7 与成片实测一致；**gate_align 1 OK / 0 FAIL**（实跑 GATE_ALIGN_OK）；**E4 镜内 0**；**−14.75 LUFS / TP −2.5**（首版 −14.0 重混；旧 final-v1-lufs140 留档）；**ASR 1.0/1.0/1.0 + medium 末句完整**；**subject_ratio 四点 15.53/15.25/15.24/15.20（min 15.20 ≥10）**；evidence 0.0；**0–3.0s 标题字「电热毯别折叠」6 字**（hook_sec 3.0）；**badge 31/31 帧**；**6 条字幕单行不拆词**；audio_gap 0.0；assemble_check OK；**15.54s**；**test_only:false（CFO D-20261217-36；无 override；依据行：主证据类目词 838,414/+25.0% + 形态级 978/+116.5% 辅助）**；未发",
+   "note": "12-20《电热毯别折叠着用》（P0；说教线反转型执行 D-20261217-31：前 3 秒标题字 + 0s 两件并排证据 + 折痕 vs 平铺冲突 + 收尾「转给那个把电热毯折成方块的」；不做「记住…」；不说「会起火」）；3 镜 5.167s×3=15.50 / 15.54s / 9,025,963B / sha 689bf1567ab7；G0 15:19:43；**审查部 G5 终签 2026-12-17T17:52:13**（CFO D-20261217-36 裁 test_only:false、无 override）；12-20 08:30 slot2；不占 12-19 五档。",
+   "backup": {
+    "slug": "20261213-insight-wrapfilm",
+    "note": "备用：若 12-20 08:30 前异常 → 报备/池内另选（wrapfilm 已 12-17 发，不重复）"
+   }
+  },
+  {
+   "slot": 3,
+   "slug": "20261216-c26-parcel-3shot",
+   "file": "content/output/20261216-c26-parcel-3shot/final.mp4",
+   "title": "我妈问我快递到哪了",
+   "short": "我妈问我快递到哪了",
+   "desc": "12-16 c26 3 镜版：我妈问我快递到哪了（3 镜 29.17s；v6 坐姿/头全程在框/无箱；审查部签；12-20 slot3 候选）",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-16/20261216-c26-parcel-3shot.json",
+   "qc": "content/output/20261216-c26-parcel-3shot/qc.json",
+   "sources": [],
+   "event_date": null,
+   "note": "v6 f56a76ca（29.17s；motion 1.0 贴线；E4 0；fails=[]；punch 25.56/spec 25.58 Δ+0.02；头全程在框；无箱；无字幕；badge 左下）；审查部签；12-20 候选；留档 v1–v5；v5 打回点（镜3 头出画）已修。",
+   "backup_note": "",
+   "sha256": "f56a76cafd021d2eb40b95b28168c1dfb00acd81856fd4987e26d3515f53f2b1",
+   "duration": 29.17,
+   "qcheck": "四查（2026-12-17 07:15 值班 写入）：fails=[]；human 审查部 六项 + sha f56a76ca；qca=f56a76ca；gate_align 1 OK；audio_gap 0.01；E4 0；badge OK；punch 25.56（spec 25.58 +0.02）",
+   "sha": "f56a76cafd021d2eb40b95b28168c1dfb00acd81856fd4987e26d3515f53f2b1"
+  },
+  {
+   "slot": 5,
+   "slug": "20261217-longform-04",
+   "file": "content/output/20261217-longform-04/final.mp4",
+   "title": "长口播-04",
+   "short": "长口播-04",
+   "desc": "12-17 longform-04（长口播；178.74s；v2 返工后 20a4c5cb；审查部 07:22:05 签；12-20 slot5）",
+   "status": "ready",
+   "platform": "sph",
+   "line": "长口播",
+   "gate": "ready",
+   "type": "longform",
+   "spec": "content/2026-12-17/20261217-longform-04.json",
+   "qc": "content/output/20261217-longform-04/qc.json",
+   "sources": [],
+   "event_date": null,
+   "note": "lf04 v2 返工完成（hook 口播 2.0s 起 + 58 条 + 300 秒级 + 爆款 3 条 + 新卡 + v2 字幕 + 左下角标 + WAV 源）；final 20a4c5cb / 178.74s / 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca=20a4c5cb；gate 1 OK；12-20 slot5（18:00）；12-19 22:30 建队 确认。",
+   "backup_note": "",
+   "sha256": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c",
+   "duration": 178.74,
+   "qcheck": "四查（2026-12-17 11:22 值班 回填）：fails=[]；human 审查部 07:22:05 六项 + sha 20a4c5cb；qca=20a4c5cb；gate_align 1 OK；audio_gap/AUDIO_GAPS 过；badge 左下角标；E4 0",
+   "sha": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c"
+  }
+ ],
+ "fallback_pool": {
+  "note": "备选：washveg（旧签→审查部重签）/ lf04 v2（返工 若成）/ pilot03 / pilot01 / pilot02（返工）/ 池 真实 12 正选（虚高 2：pilot01-top5 作废/ricepot 打回）"
+ },
+ "blocked": [],
+ "sources": [
+  "state/12-18-12-19-queue-precheck.md",
+  "state/night-watch.md 11:20",
+  "content/queue/2026-12-19.json",
+  "content/output/20261216-c26-parcel-3shot/qc.json"
+ ],
+ "reviewed_by": "值班经理 db051b1d 2026-12-17T11:22 回填 12-20 s5 = lf04（20a4c5cb）+ 复跑",
+ "reserved_slots": {
+  "2": "20261220-insight-electricblanket（《电热毯别折叠着用》；P0；demands/2026-12-20-insight-spec.md；12-19 晚 生产单 → 12-19 22:30 建队 填 s2；未成 → s2 空 + empty[1,2,4] + 报备）",
+  "5": "20261217-longform-04（已 ready）"
+ },
+ "card_window": {
+  "12-21-news": "2026-12-20 17:00–19:30（预批；新闻组 12-21 用；送渲由值班/执行会话排；冲突→新闻优先；12-21 发布日 ≥12-17 → 审查部终签；无题→空档报备）"
+ },
+ "slot2_ready_filled_by": "生活真相组 2026-12-17 17:56（审查部 17:52:13 签后回填；备份 /tmp/queue-2026-12-20.before-1800.json）",
+ "open_risks_note": "sph 300342（12-20 08:15 前 需 恢复）保留=真实风险；s4 空；s2/s3/s5 已 ready"
+}

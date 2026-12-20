@@ -1,12 +1,12 @@
 {
  "day": "2026-12-17",
- "checked_at": "2026-12-17T20:56:57+00:00",
- "backend_count": 4,
+ "checked_at": "2026-12-19T20:40:03+00:00",
+ "backend_count": 0,
  "central_count": 4,
- "equal": true,
+ "equal": false,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 4,
+ "matched": 0,
  "central": [
   {
    "slug": "20261216-c24-quilt-3shot",
@@ -28,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-17T12:57:13+00:00",
-   "video_id": "UzFfBgAAxPWTXEQsUFjEkszT4DCaTrt6BvlnWUNdsWoBs48ROw"
+   "video_id": "UzFfBgAAxNyTJG0hCn_EkszT4DCako9300_vq8pek_sPwPavgg"
   },
   {
    "slug": "20261213-insight-wrapfilm",
@@ -53,34 +53,5 @@
    "video_id": "UzFfBgAAxPWTTH0YDi7FkszT4DCa5oPOKamPE00tsA9UeDpCGg"
   }
  ],
- "backend": [
-  {
-   "object_id": "15078780748132847624",
-   "short_title": "我妈寄了一床棉被",
-   "create_time": 1797530740,
-   "_iso": "2026-12-17T18:05:40+00:00",
-   "desc": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
-  },
-  {
-   "object_id": "15078625376429871137",
-   "short_title": "我妈寄了二十斤腊肠",
-   "create_time": 1797512218,
-   "_iso": "2026-12-17T12:56:58+00:00",
-   "desc": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
-  },
-  {
-   "object_id": "15078565762682195969",
-   "short_title": "保鲜膜别直接盖热菜",
-   "create_time": 1797505112,
-   "_iso": "2026-12-17T10:58:32+00:00",
-   "desc": "保鲜膜别直接盖热菜。左碗保鲜膜塌了、右碗盖盘子干爽；一掀开保鲜膜，水珠全顺着膜滴进菜里——换盘子盖。转给那个热菜直接盖保鲜膜的。本视频由 AI 生成。#生活小妙招 #保鲜膜 #热菜 #AI生成"
-  },
-  {
-   "object_id": "15078565095375048737",
-   "short_title": "爱尔兰房价涨4.4% 中位40万",
-   "create_time": 1797505032,
-   "_iso": "2026-12-17T10:57:12+00:00",
-   "desc": "CSO 10 月住宅物业价格指数：全国同比 +4.4%（前值 4.7%）；都柏林 +3.3%、都柏林外 +5.3%；中位 €403,000（都柏林 €500,000；DLR €684,411 最高 / Longford €205,000 最低）；10 月成交 4,788 笔 / €2.23bn（+5.2% yoy）；Border +8.1%、SE +8.0% 最强；指数 211.1（比 2007 峰值 +29.0%）。本视频由 AI 生成。#爱尔兰 #房价 #CSO #RPPI #AI生成"
-  }
- ]
+ "backend": []
 }

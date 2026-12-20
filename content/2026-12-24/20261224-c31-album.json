@@ -1,5 +1,5 @@
 {
- "slug": "20261224-comedy-album",
+ "slug": "20261224-c31-album",
  "title": "我妈的相册",
  "type": "comedy",
  "badge": "搞笑",
@@ -20,10 +20,10 @@
   "prop_visible_at_s": 0.5,
   "reveal": "手机屏幕照片墙，往下滑"
  },
- "note": "2026-12-19 07:10 搞笑组出 spec（12-24 **s3**，需求单已更正）：《我妈的相册》2 镜 7.0+7.2=14.2s（13–15s 合规）；hook「我妈的相册」(5 字)+hook_sec=3；reveal「2000张照片里，1800张是我」在 **11.0s**（≤12 前置）；末镜大动作=手机举近镜头+往下滑→放下看镜头暖笑；台词 pro 草案原样；stills 4 张首尾帧待出；punch 11.0/14.2/14.25 待渲后校。",
+ "note": "2026-12-19 07:10 搞笑组出 spec（12-24 **s3**，需求单已更正）：《我妈的相册》2 镜 7.0+7.2=14.2s（13–15s 合规）；hook「我妈的相册」(5 字)+hook_sec=3；reveal「2000张照片里，1800张是我」在 **11.0s**（≤12 前置）；末镜大动作=手机举近镜头+往下滑→放下看镜头暖笑；台词 pro 草案原样；stills 4 张首尾帧待出；punch 11.0/14.2/14.25 待渲后校。｜2026-12-19 20:25 按今晚单（≤2 新图、命名 c31）：只用 s01/s02 首帧；slug 改 20261224-c31-album；末镜动作写在 s2 action（手机举近镜头+下滑→放下暖笑）。｜2026-12-19 21:10 按产品部预检：**s02 重出**（屏内照片墙=她本人脸/多张，非风景）+ **补尾帧 s02_end** + s01_end=s02（复用无新图）；**4 张静帧 s01/s01_end/s02/s02_end**；end_prompt 补齐（check_spec 0 warning）。 ｜2026-12-20 00:07 夜班：punchline_at 11.0→**10.78**（t01 6.583 + t02 末句词级开口 4.20，本地 small 实测）；freeze_start 14.2→13.88（Σshots=13.875）；laugh.at 14.25→14.20。｜【2026-12-20 00:24 实测回填（审查部 00:45 请）】镜1 6.583s / 镜2 7.292s / refit 14.88s / 成片 14.86s / punchline 10.783 / 开口 10.90 / freeze 13.88；punch_check 实测通过（+0.117）；E4 hits=[]（boundary 6.58）；ASR 1.0/0.75（数字写法差异）；motion 1.1 贴线；qc_sha12=26bd997d08a7。",
  "shots": [
   {
-   "dur": 7.0,
+   "dur": 6.583,
    "line": "妈，你手机相册里都藏了谁？ 每回我要看你就锁屏。 今天我必须整明白。",
    "action": "她把妈妈的手机举到胸口、屏幕转向镜头、点两下、皱眉，再把手机举高一点看镜头。",
    "camera": "中全景锁定机位，客厅沙发茶几入画，人物全身在画内，不切镜。",
@@ -36,10 +36,13 @@
    "native": true,
    "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She holds her mother's phone at chest height, TILTS THE SCREEN toward the camera, taps it twice, and FROWNS at it; then she HOLDS IT UP HIGHER and LOOKS AT THE CAMERA. At 00.50 (S1): <d>[Chinese] 妈，你手机相册里都藏了谁？</d> At 02.60 (S1): <d>[Chinese] 每回我要看你就锁屏。</d> At 04.80 (S1): <d>[Chinese] 今天我必须整明白。</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable text or names on the phone screen. Smooth continuous action, no sudden jumps.\noverall_soundscape: living room ambience, a phone tapping, a thumb swiping on glass.\nnon_diegetic_music: none.",
    "seed": 88300091,
-   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She sits on the grey sofa holding the phone up higher, looking at the camera with a tired frown, full body head to feet in frame, no readable text on the screen."
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She holds the phone up higher toward the camera, the gallery grid filled with thumbnails of her own face; a tired frown. Full body head to feet in frame, no readable text on the screen.",
+   "frames": 158,
+   "start": 0.0,
+   "end": 6.583
   },
   {
-   "dur": 7.2,
+   "dur": 7.292,
    "line": "你瞅着这屏幕啊。 我往下滑，别眨眼。 2000张照片里，1800张是我",
    "action": "她把手机举近镜头（照片墙朝镜头）、拇指往下滑、一张张翻；然后放下手机，抬头看镜头、暖笑说末句。",
    "camera": "中全景锁定机位，同机位，人物全身在画内，不推近。",
@@ -52,18 +55,21 @@
    "native": true,
    "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, one person fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. City apartment living room: a grey sofa, a wooden coffee table, tiled floor, a big window with daylight. S1 is a 28-year-old Chinese woman with a black high ponytail and a light-blue hoodie, speaking to camera in Mandarin with a tired deadpan delivery. She HOLDS THE PHONE UP CLOSE to the camera so the photo grid faces the lens and SWIPES DOWN with her thumb, scrolling photo after photo; then she lowers the phone and LOOKS AT THE CAMERA with a soft warm smile. At 00.50 (S1): <d>[Chinese] 你瞅着这屏幕啊。</d> At 02.20 (S1): <d>[Chinese] 我往下滑，别眨眼。</d> At 04.00 (S1): <d>[Chinese] 2000张照片里，1800张是我</d> Say each line exactly once, in this exact order; no line repeats, no reordering. Nothing is said after the last line; the shot ends there. No on-screen text, no subtitles, no third person. No readable text or names on the phone screen. Smooth continuous action, no sudden jumps.\noverall_soundscape: living room ambience, a phone tapping, a thumb swiping on glass.\nnon_diegetic_music: none.",
    "seed": 88300092,
-   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She has lowered the phone to her chest and looks at the camera with a soft warm smile, eyes bright, full body head to feet in frame, no readable text on the screen."
+   "end_prompt": "Photoreal, vertical 9:16, single still frame, same room and same woman. She has lowered the phone to her chest and looks at the camera with a soft warm smile, eyes bright, the phone screen still showing a grid of her own face photos. Full body head to feet in frame, no readable text on the screen.",
+   "frames": 175,
+   "start": 6.583,
+   "end": 13.875
   }
  ],
  "punch": {
   "bgm_tags": "light comedic pizzicato strings, quirky, warm, sitcom-style",
   "bgm_stop": true,
-  "punchline_at": 11.0,
+  "punchline_at": 10.783,
   "punchline_text": "2000张照片里，1800张是我",
-  "freeze_start": 14.2,
+  "freeze_start": 13.88,
   "freeze_sec": 1.0,
   "laugh": {
-   "at": 14.25,
+   "at": 14.2,
    "file": "assets/sfx/laughter/crowd_laughter_lonemonk.wav",
    "gain": "0dB",
    "dur": 0.95,
@@ -76,5 +82,6 @@
   "evidence": "L2：搞笑(n=40, 倍率=1.24, 取数日=2026-12-13, /api/pulse brief.keywords_rank)；本线近 7 天：均播 2,116 / 完播中位 50.8%（2026-12-14）；c21《一箱雪》56,000/58.3%；c20 2,008/57.1%；c15 3,049/61.6%",
   "evidence_level": "L2",
   "test_only": false
- }
+ },
+ "duration_target": 13.875
 }

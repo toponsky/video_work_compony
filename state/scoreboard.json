@@ -1,61 +1,48 @@
 {
- "label": "2026-12-18",
+ "label": "2026-12-19",
  "days": [
-  "2026-12-18"
+  "2026-12-19"
  ],
- "generated_at": "2026-12-18T22:40:00+00:00",
+ "generated_at": "2026-12-19T22:40:04+00:00",
  "rule": "产出25/过闸25/发布20/完播20/违规-10；奖励=资源，惩罚上限=停自选题+降卡时",
  "rows": [
   {
    "line": "搞笑",
-   "score": 76.5,
+   "score": 80.3,
    "produced": 2,
    "passed": 2,
    "checked": 2,
    "published": 2,
    "platform_full": 2,
-   "avg_completion": 0.164,
+   "avg_completion": 0.258,
    "penalties": [],
    "rank": 1,
    "reward": "下周优先卡时 + 图片额度+30% + 可自选题"
   },
   {
    "line": "生活真相",
-   "score": 66.4,
+   "score": 65.3,
    "produced": 1,
    "passed": 1,
    "checked": 1,
    "published": 1,
    "platform_full": 1,
-   "avg_completion": 0.224,
+   "avg_completion": 0.196,
    "penalties": [],
    "rank": 2,
    "reward": "卡时次优先 + 额度+15%"
   },
   {
-   "line": "跳舞",
-   "score": 60.3,
+   "line": "新闻",
+   "score": 58.7,
    "produced": 1,
    "passed": 1,
    "checked": 1,
    "published": 1,
    "platform_full": 1,
-   "avg_completion": 0.071,
+   "avg_completion": 0.03,
    "penalties": [],
    "rank": 3,
-   "reward": "—"
-  },
-  {
-   "line": "新闻",
-   "score": 57.9,
-   "produced": 1,
-   "passed": 1,
-   "checked": 1,
-   "published": 1,
-   "platform_full": 1,
-   "avg_completion": 0.011,
-   "penalties": [],
-   "rank": 4,
    "reward": "—",
    "penalty": "下周卡时段排最后"
   }
