@@ -79,35 +79,33 @@
   },
   {
    "slot": 4,
-   "slug": "20261223-remake-xiangqin",
-   "title": "《相亲》A 版（待定；12-23 s4 优先 / 12-24 顺延）",
-   "short": "相亲",
-   "desc": "",
+   "slug": "20261223-remake-growup",
+   "file": "content/output/20261223-remake-growup/final.mp4",
+   "title": "等我长大了…（翻拍 10 组对照，待产）",
+   "short": "等我长大了",
+   "desc": "（待产品部 growup 脚本 12-21 12:00 落；翻拍爆款——结构+节奏，非搬运）",
    "status": "pending",
    "platform": "sph",
    "line": "翻拍",
    "gate": "pending",
    "type": "short",
-   "spec": null,
-   "qc": null,
+   "spec": "content/2026-12-23/20261223-remake-growup.json",
+   "qc": "content/output/20261223-remake-growup/qc.json",
    "sources": [],
    "event_date": null,
-   "file": null,
-   "sha256": null,
-   "duration": null,
-   "note": "**D-20261220-04 附（排期收紧）**：候选1 条2 取消（市场部无新增可立项；候选2 机制原创重演不排）→ **《相亲》A 版 12-23 s4（18:00）优先 / 12-24 s4 顺延**；建队 12-22 22:30 看签核：相亲 A ready → 12-23 s4 发、12-24 s4 空槽报备；未 ready → 12-23 s4 空槽报备、12-24 s4 pending；目标 ready ≤12-22 20:00（最迟 12-23 22:30）；产品部 12-21 12:00 两版脚本；12-21 候选1 13:30 ready 后接相亲 A → 12-22 审查；B 2:30 不排。"
+   "note": "D-20261220-05：鸣总点名②《等我长大了…》→ **12-23 s4 优先**；GPU 12-21 13:30 起（10 组/单镜 2–5s/~90–107s≈2200–2600 帧；tela 2.5–3.5h）→ 超分/装配 → 12-22 上午送审 → ready ≤12-22 20:00；脚本 12-21 12:00；参考图 12-21 12:00 定；是否 8 组 B 版 12-21 12:30 报"
   }
  ],
  "empty_slots": [
   5
  ],
- "note": "12-23（周三）骨架（22:40 协调员建；12-22 22:30 十二点定盘）：s1 新闻 B 周更首期（pending 待 12-22 16:30 定题）｜s2 生活真相 加湿器（spec 20:21；G0 待 12-19 白班）｜s3 搞笑 冷冻柜（spec 20:18；6 图/G0 待 12-19 白班）｜s4/s5 空（池 G5=0 空槽报备）；**12-19 夜班 加湿器+冷冻柜**；cadence 生活真相 1 ✓；短标题禁标点。｜12-19 02:00：加湿器 G0 01:54:09/SUBMITTED 02:05 ✓（12-19 夜班产）；冷冻柜待 6 图/G0。｜03:04 协调员：s2 加湿器 `78003edb8e7b` ready（审 02:27:37）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 pending + empty[4,5]；gate 1 OK/2 FAIL（pending 预期）；precheck 1 可发/2 待渲。｜03:30 协调员：s2 short/desc 按生活真相组发布稿更新（加湿器别只加水不洗）；其余不变。 ｜02:38 值班 修顶层：gs signed 1+note；sched [1,2]/[3]/[4,5]（加湿器 s2 = 08:30 档）；sched_note/empty_note。｜00:00 协调员：s3 改 `20261223-c30-freezer` ready（审 23:56:19；14.92s）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]；gate 2 OK/1 FAIL（s1 pending 预期）；precheck 2 可发/1 待渲。｜12-19 23:57 夜班回填：s3 = 《我妈的冷冻柜》`20261223-c30-freezer`（sha f0672db48d50；审 23:56:19；14.92s；fails=[]；E4 0；motion 2.1；−15.03；hook 0–3s；badge 左下；无字幕）→ ready；旧占位 slug `20261223-comedy-freezer` 已改；spec 路径同步；desc 去「袋上写着日期」（与成片不拍日期/数字不符，待产品部/建队确认）；**12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]**；cadence 生活真相 1 ✓。｜01:15 协调员（鸣总令 12-20）：**s4 = 翻拍条2 pending** → 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 翻拍条2 pending + s5 空 → empty[5]；12-21 夜班 产 翻拍条2 / 12-25 搞笑题（有活则产）。｜02:00 协调员（D-20261220-04 附）：**s4 改《相亲》A 版 `20261223-remake-xiangqin` pending（12-23 优先/12-24 顺延）**；候选1 条2 取消；12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 相亲 pending + empty[5]。",
+ "note": "12-23（周三）骨架（22:40 协调员建；12-22 22:30 十二点定盘）：s1 新闻 B 周更首期（pending 待 12-22 16:30 定题）｜s2 生活真相 加湿器（spec 20:21；G0 待 12-19 白班）｜s3 搞笑 冷冻柜（spec 20:18；6 图/G0 待 12-19 白班）｜s4/s5 空（池 G5=0 空槽报备）；**12-19 夜班 加湿器+冷冻柜**；cadence 生活真相 1 ✓；短标题禁标点。｜12-19 02:00：加湿器 G0 01:54:09/SUBMITTED 02:05 ✓（12-19 夜班产）；冷冻柜待 6 图/G0。｜03:04 协调员：s2 加湿器 `78003edb8e7b` ready（审 02:27:37）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 pending + empty[4,5]；gate 1 OK/2 FAIL（pending 预期）；precheck 1 可发/2 待渲。｜03:30 协调员：s2 short/desc 按生活真相组发布稿更新（加湿器别只加水不洗）；其余不变。 ｜02:38 值班 修顶层：gs signed 1+note；sched [1,2]/[3]/[4,5]（加湿器 s2 = 08:30 档）；sched_note/empty_note。｜00:00 协调员：s3 改 `20261223-c30-freezer` ready（审 23:56:19；14.92s）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]；gate 2 OK/1 FAIL（s1 pending 预期）；precheck 2 可发/1 待渲。｜12-19 23:57 夜班回填：s3 = 《我妈的冷冻柜》`20261223-c30-freezer`（sha f0672db48d50；审 23:56:19；14.92s；fails=[]；E4 0；motion 2.1；−15.03；hook 0–3s；badge 左下；无字幕）→ ready；旧占位 slug `20261223-comedy-freezer` 已改；spec 路径同步；desc 去「袋上写着日期」（与成片不拍日期/数字不符，待产品部/建队确认）；**12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]**；cadence 生活真相 1 ✓。｜01:15 协调员（鸣总令 12-20）：**s4 = 翻拍条2 pending** → 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 翻拍条2 pending + s5 空 → empty[5]；12-21 夜班 产 翻拍条2 / 12-25 搞笑题（有活则产）。｜02:00 协调员（D-20261220-04 附）：**s4 改《相亲》A 版 `20261223-remake-xiangqin` pending（12-23 优先/12-24 顺延）**；候选1 条2 取消；12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 相亲 pending + empty[5]。 ｜01:46 值班 按 排期收紧（fc3b987）：候选1 条2 取消（remake-02 移除）；s4 = 相亲 A `20261223-remake-xiangqin` pending 占位（优先 12-23 s4；最迟 12-23 22:30 → 12-24 s4 顺延）；empty[5]；signed 2；notes 同步。｜02:10 协调员（D-20261220-05）：**s4 改《等我长大了》`20261223-remake-growup` pending**（原 remake-02 取消）；12-23 = s1 新闻 + s2 加湿器 + s3 c30 + s4 growup pending + empty[5]。",
  "gate_state": {
   "signed_ready_now": 2,
-  "signed_ready_now_note": "slot2 加湿器 78003edb8e7b ready（审查部 02:27:37）+ slot3 冷冻柜 f0672db48d50 ready（审查部 23:56:19）；slot1 news-weekly pending（12-22 16:30 定题 → 待渲）；slot4/slot5 空（empty[4,5]）；12-19 23:57 夜班回填；gate 2 OK/1 FAIL（s1 pending 预期）。"
+  "signed_ready_now_note": "slot2 加湿器 78003edb8e7b（审查部 02:27:37）、slot3 冷冻柜 ready（夜班已出；审查部签）ready；slot1 新闻 pending（12-22 16:30 定题）；slot4 相亲 A `20261223-remake-xiangqin` pending（12-21 夜班产；ready ≤12-22 20:00 → 12-23 s4 优先；最迟 12-23 22:30 → 12-24 s4 顺延）；slot5 空（empty[5]）"
  },
- "schedule_note": "12-23（周三）：08:30 [1 新闻首期（12-22 定题）+ 2 加湿器 ready]（s1 pending）；12:30 [3 冷冻柜 ready（审 23:56:19）]；18:00 空（s4/s5 empty）；空槽 [4,5] 报备（非舞日；12-24 相册 12-24 s3）。",
- "empty_slots_note": "[4] 候选1 条2 **取消**（市场部无新增可立项）→ **相亲 A（若 ≤12-22 20:00 ready → 12-23 s4 优先）**；[5] 空（非舞日）；s1 新闻周更首期 pending（12-22 16:30 定题）；s2 加湿器 / s3 c30-freezer = ready",
- "reviewed_by": "值班经理 db051b1d 2026-12-19T02:38 修顶层（gs/sched_note/empty_note）+ 复跑｜夜班 9f0297dd 2026-12-19T23:57 回填 s3 ready（c30-freezer；sha f0672db48d50；审 23:56:19）+ 改 slug/spec/desc",
+ "schedule_note": "12-23（周三）：08:30 [1 新闻首期（12-22 定题）+ 2 加湿器]；12:30 [3 冷冻柜]；18:00 [4 相亲 A（pending 占位；12-22 20:00 前 ready 则 12-23 s4；否则 顺延 12-24 s4）]；s5 空（empty[5]）；候选1 条2 取消（remake-02 已移除）。",
+ "empty_slots_note": "[5] 空（非舞日）；s1 新闻周更首期 pending（12-22 16:30 定题）；**s4 = 等我长大了（growup）**；s2 加湿器 / s3 c30-freezer = ready",
+ "reviewed_by": "值班经理 db051b1d 2026-12-20T01:46 核/修顶层（s4 相亲 A 占位；empty[5]；signed 2）+ 复跑",
  "remake_note": "鸣总 12-20 收紧：条2 取消；相亲 A（20261224-remake-xiangqin）ready ≤12-22 20:00 → 12-23 s4，最迟 12-23 22:30 → 12-24 s4"
 }
