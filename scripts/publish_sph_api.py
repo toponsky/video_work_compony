@@ -342,10 +342,17 @@ def main():
         _plats = ["sph"]
         _status = "published"
         _note = "publish_sph_api 直发"
+        _unioned = False
         try:
-            _d = json.load(urllib.request.urlopen(f"{PI}/api/company?day={a.day or q.get('day','')}", timeout=10))
+            # 2026-12-20 23:50 修：PI 已是 .../api/company → 原 f"{PI}/api/company?day=" 变成
+            # .../api/company/api/company?day=（404）→ 异常被吞 → 没 union → 补 sph 覆盖掉 dy/xhs
+            _d = json.load(urllib.request.urlopen(f"{PI}?day={a.day or q.get('day','')}", timeout=10))
             _row = next((x for x in (_d.get("items") or []) if x.get("slug") == a.slug), None)
+            if _row is None:
+                _d2 = json.load(urllib.request.urlopen(PI, timeout=10))
+                _row = next((x for x in (_d2.get("items") or []) if x.get("slug") == a.slug), None)
             if _row:
+                _unioned = True
                 _old = _row.get("platforms") or []
                 if isinstance(_old, str):
                     try: _old = json.loads(_old)
@@ -358,6 +365,10 @@ def main():
                 _note = (str(_row.get("note") or "") + "｜" if _row.get("note") else "") + "补 sph（union 平台）"
         except Exception as e:
             print("ROW_LOOKUP_SKIP", str(e)[:80], flush=True)
+        if not _unioned:
+            # 读不到原行 → **fail-closed**：不宣称三平台齐全（防再次覆盖 dy/xhs）
+            _status = "published_partial"
+            _note = (_note + "｜union 未核（读不到原 platforms）").strip("｜")
         body = {"slug": a.slug, "day": a.day or q.get("day", ""), "type": vtype, "title": title,
                 "platforms": _plats, "status": _status, "published_at": now,
                 "video_path": os.path.relpath(fpath, ROOT),
