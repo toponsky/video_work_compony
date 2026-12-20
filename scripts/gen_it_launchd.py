@@ -19,6 +19,7 @@ JOBS = {
     "backend-2155": ("times", [(21, 55)]),
     "backend-0525": ("times", [(5, 25)]),
     "preflight-0800": ("times", [(8, 0)]),
+    "preflight-1400": ("times", [(14, 0)]),
     "preflight-1200": ("times", [(12, 0)]),
     "gpu-handover": ("times", [(5, 0), (5, 10), (5, 30)]),
     "collect-sph-1530": ("times", [(15, 30)]),

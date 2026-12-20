@@ -18,6 +18,7 @@ for n in "${names[@]}"; do
   pl="$DIR/ai.videostats.job.$n.plist"
   lbl="ai.videostats.job.$n"
   [ -f "$pl" ] || { echo "MISSING $pl"; continue; }
+  cp "$pl" "$HOME/Library/LaunchAgents/" 2>/dev/null || true   # 2026-12-20：落 LaunchAgents，重启不丢 job
   launchctl bootout "gui/$UID_N/$lbl" 2>/dev/null
   launchctl bootstrap "gui/$UID_N" "$pl" 2>/dev/null || launchctl load -w "$pl" 2>/dev/null
   if launchctl list | grep -q "$lbl"; then echo "INSTALLED $lbl"; else echo "FAIL $lbl"; fi
