@@ -17,23 +17,21 @@
  "items": [
   {
    "slot": 4,
-   "slug": "20261226-remake-hold",
-   "title": "顺延位（love-vs / growup / 相亲 A 任一未 ready 则顺延至此；否则空）",
-   "short": "顺延",
-   "desc": "",
+   "slug": "20261226-remake-gudou",
+   "file": "content/output/20261226-remake-gudou/final.mp4",
+   "title": "现代版最离谱的一次求婚（翻拍 5 镜/15s，待产）",
+   "short": "最离谱的一次求婚",
+   "desc": "（待脚本；翻拍爆款——结构+节奏，非搬运）",
    "status": "pending",
    "platform": "sph",
    "line": "翻拍",
    "gate": "pending",
    "type": "short",
-   "spec": null,
-   "qc": null,
+   "spec": "content/2026-12-26/20261226-remake-gudou.json",
+   "qc": "content/output/20261226-remake-gudou/qc.json",
    "sources": [],
    "event_date": null,
-   "file": null,
-   "sha256": null,
-   "duration": null,
-   "note": "**D-20261220-06：12-26 s4 = 顺延位**（12-23 s4 love-vs / 12-24 s4 growup / 12-25 s4 相亲 A 任一未 ready → 顺延至此；均 ready → 空槽报备）；建队 12-25 22:30 定。"
+   "note": "鸣总 12-20 新增：gudou《现代版最离谱的一次求婚》5 镜 15s；refs ≤4；12-21 下午/夜班产（轻；插 love-vs 后或 growup 前）→ 12-21 晚/12-22 送审 → ready ≤12-25 22:30 → **12-26 s4**；**顺延链**：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4"
   }
  ],
  "empty_slots": [
@@ -42,11 +40,12 @@
   3,
   5
  ],
- "note": "12-26（周六）骨架（03:52 协调员建；12-25 22:30 定盘）：s4 = 顺延位 pending；s1/s2/s3/s5 空（无新闻：B 周更仅周三；非舞日；新产待定/空槽报备）；empty[1,2,3,5]；**D-20261220-06**。 ｜04:05 值班 补 gs（signed 0）+ sched_note/empty_note。",
+ "note": "12-26（周六）骨架（03:52 协调员建；12-25 22:30 定盘）：s4 = 顺延位 pending；s1/s2/s3/s5 空（无新闻：B 周更仅周三；非舞日；新产待定/空槽报备）；empty[1,2,3,5]；**D-20261220-06**。 ｜04:05 值班 补 gs（signed 0）+ sched_note/empty_note。｜07:05 协调员（D-08）：s4 = gudou `20261226-remake-gudou` pending；顺延链：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4。",
  "gate_state": {
   "signed_ready_now": 0,
   "signed_ready_now_note": "slot4 `20261226-remake-hold` pending（顺延位 hold）；slot1/2/3/5 空（empty[1,2,3,5]）"
  },
  "schedule_note": "12-26（周六）：18:00 [4 翻拍顺延位 hold（pending）]；08:30/12:30 空；空槽 [1,2,3,5] 报备。",
- "empty_slots_note": "[1,2,3,5]（周六 新闻 空 等）；s4 remake-hold pending（顺延位）。"
+ "empty_slots_note": "[1,2,3,5] 空（s1 新闻空/周六；s2/s3/s5 空）；s4 = gudou（20261226-remake-gudou pending）",
+ "remake_note": "12-26 s4 = gudou；12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4；12-27 s4 顺延位"
 }
