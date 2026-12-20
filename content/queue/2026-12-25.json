@@ -70,5 +70,6 @@
  },
  "schedule_note": "12-25（周五/舞日）：08:30 只发 [2 围巾 ready（审 00:31:41；test_only:true）]（s1 新闻 空 报备）；12:30 空（s3 空）；18:00 只发 [5 舞 v12]（s4 空）；空槽 [1,3,4] 报备。",
  "empty_slots_note": "[1,3,4]（s1 12-25 新闻 空；s3 空；s4 空）；s2 围巾 ready（9475adbc98ef；审 00:31:41）；s5 舞 v12 13a31f920d5b ready（审查部 09:48:52）。",
- "reviewed_by": "夜班 9f0297dd 2026-12-20T00:34 回填 s2 ready（围巾；sha 9475adbc98ef；审 00:31:41）"
+ "reviewed_by": "夜班 9f0297dd 2026-12-20T00:34 回填 s2 ready（围巾；sha 9475adbc98ef；审 00:31:41）",
+ "remake_note": "12-25 s4 = 顺延位（growup/相亲 A 若未及）"
 }
