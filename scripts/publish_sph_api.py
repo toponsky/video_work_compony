@@ -399,6 +399,18 @@ def main():
                 print("POSTCHECK_SKIP", str(_e)[:100], flush=True)
         except Exception as e:
             print("PI_FAIL", str(e)[:120], flush=True)
+        # 2026-12-20 发布班观察（B 场景）：fail-closed 时 Pi=partial，但 queue 早写 published → 不一致
+        if _status != "published":
+            try:
+                q2 = json.load(open(qpath, encoding="utf-8"))
+                for it in q2.get("items", []):
+                    if it.get("slug") == a.slug:
+                        it["status"] = "published_partial"
+                        it["last_error"] = "union 未核（Pi platforms 缺预期），待核/补"
+                json.dump(q2, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                print("QUEUE_PARTIAL", a.slug, flush=True)
+            except Exception as e:
+                print("QUEUE_PARTIAL_SKIP", str(e)[:80], flush=True)
         try:
             subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "log_cost.py"),
                             "--slug", a.slug, "--day", a.day or q.get("day", "")], timeout=60)
