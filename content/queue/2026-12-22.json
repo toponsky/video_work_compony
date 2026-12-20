@@ -5,7 +5,7 @@
  "built_at": "2026-12-17T14:54:49Z",
  "built_by": "开发部 · 12-17 值班（15:00 骨架；12-21 22:30 建队 完善）",
  "built_actual_at": "2026-12-17T14:54:49Z",
- "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。 ｜10:25 值班 按 D-20261218-09：12-22 s1 不排新闻（空槽报备）；s2 留 语音（12-22 08:30 前 签 则 回填 → 4 可发 + empty[1]；未成 → empty[1,2]）；12-23 首期新闻 卡窗 12-22 17:00–19:30（卡表已排）。｜19:37 协调员：s2=语音 v2 `406e58a96176`（审 19:30:38）→ 12-22 = s2 语音 + s3 c26-2镜 + s4 适老化 + s5 v16 = **4 条 + s1 空（D-09 → empty[1]）**；cadence 生活真相 1（适老化）✓。 ｜20:05 值班 修顶层：s2 语音 已回填（406e58a96176；审查部 19:30:38；fails=[]；motion 1.8）→ signed 4；empty[1]；notes/rsv 同步。｜01:15 协调员（鸣总令 12-20）：s3 c26 2镜 撤下留池 → **s3 = 翻拍条1 pending**（12-22 = s2 语音 ready + s3 翻拍条1 pending + s4 适老化 ready + s5 v16 ready + s1 空 → empty[1]）；c26 2镜 留池备用。 ｜01:30 值班 核/修顶层：s3 = remake-01 pending（鸣总 01:15 令；c26 2镜 撤下留池）；signed 3；empty[1]；notes 同步。",
+ "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。 ｜10:25 值班 按 D-20261218-09：12-22 s1 不排新闻（空槽报备）；s2 留 语音（12-22 08:30 前 签 则 回填 → 4 可发 + empty[1]；未成 → empty[1,2]）；12-23 首期新闻 卡窗 12-22 17:00–19:30（卡表已排）。｜19:37 协调员：s2=语音 v2 `406e58a96176`（审 19:30:38）→ 12-22 = s2 语音 + s3 c26-2镜 + s4 适老化 + s5 v16 = **4 条 + s1 空（D-09 → empty[1]）**；cadence 生活真相 1（适老化）✓。 ｜20:05 值班 修顶层：s2 语音 已回填（406e58a96176；审查部 19:30:38；fails=[]；motion 1.8）→ signed 4；empty[1]；notes/rsv 同步。｜01:15 协调员（鸣总令 12-20）：s3 c26 2镜 撤下留池 → **s3 = 翻拍条1 pending**（12-22 = s2 语音 ready + s3 翻拍条1 pending + s4 适老化 ready + s5 v16 ready + s1 空 → empty[1]）；c26 2镜 留池备用。 ｜01:30 值班 核/修顶层：s3 = remake-01 pending（鸣总 01:15 令；c26 2镜 撤下留池）；signed 3；empty[1]；notes 同步。 ｜20:52 值班 回填 12-22 s3 = 条1 v7 ready（1ae57e42efcd；审查部 20:43:23；48.75s；E4 0；punch 45.38–46.92）；signed 4；empty[1]；notes 同步。｜20:50 协调员：**s3 = 条1 翻拍 `20261222-remake-01` ready**（审 20:43:23；48.75s；1ae57e42efcd）→ **12-22 = s2 语音 + s3 条1 + s4 适老化 + s5 v16 + empty[1]**；gate 4 OK；precheck 4 可发。",
  "schedule": {
   "08:30": [
    1,
@@ -19,15 +19,15 @@
    5
   ]
  },
- "schedule_note": "12-22（鸣总 01:15 令 + D-46 + D-09）：08:30 只发 [2 语音]（s1 空 报备）；12:30 [3 remake-01]（pending 待回填）；18:00 [4 适老化 + 5 舞 v16]；s1 空；s3 翻拍条1 待产。",
+ "schedule_note": "12-22（鸣总 01:15 令 + D-46 + D-09）：08:30 只发 [2 语音]（s1 空 报备）；12:30 [3 翻拍条1 48.75s]；18:00 [4 适老化 + 5 舞 v16]；s1 空。",
  "profile": "Profile 2",
  "empty_slots": [
   1
  ],
- "empty_slots_note": "[1]（s1 空：D-09 12-22 不排新闻，空档报备）；s2 语音 / s4 适老化 / s5 v16 = 3 ready；s3 remake-01 pending（12-22 s3 = 翻拍条1；新图 ≤2；成片+审查部签 后 回填 → 4 ready + empty[1]；未成 → empty[1,3] + 报备）。",
+ "empty_slots_note": "[1] s1 空（12-22 不排新闻）；s2 语音 / s3 翻拍条1（20:43:23 签）/ s4 适老化 / s5 v16 = 4 ready",
  "gate_state": {
-  "signed_ready_now": 3,
-  "signed_ready_now_note": "slot2 语音 406e58a96176（审查部 19:30:38）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15）ready；slot3 remake-01 pending（鸣总 01:15 令：12-22 s3 = 翻拍条1；c26 2镜 撤下留池）；slot1 空（D-09 空档报备）"
+  "signed_ready_now": 4,
+  "signed_ready_now_note": "slot2 语音 406e58a96176（审查部 19:30:38）、slot3 条1 `20261222-remake-01` 1ae57e42efcd（审查部 2026-12-20T20:43:23）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15）ready；slot1 空（D-09 空档报备）"
  },
  "owner_decisions_needed": [
   "s1 新闻 题（12-21 定题）",
@@ -64,19 +64,22 @@
    "slot": 3,
    "slug": "20261222-remake-01",
    "file": "content/output/20261222-remake-01/final.mp4",
-   "title": "翻拍条1（待产）",
-   "short": "翻拍条1",
-   "desc": "（待产品部脚本 12-20 22:00 落；翻拍爆款——结构+节奏，非搬运）",
-   "status": "pending",
+   "title": "我妈送出去的碗（翻拍条1）",
+   "short": "我妈送出去的碗",
+   "desc": "我妈送出去的碗，怎么还回来满满一碗红糖？翻拍自小红书《小时候不懂的人情世故》——同结构同节奏，画面/台词重做，非搬运。剧情虚构演绎仅供娱乐。本视频由 AI 生成。#翻拍 #反转 #AI生成",
+   "status": "ready",
    "platform": "sph",
    "line": "翻拍",
-   "gate": "pending",
+   "gate": "ready",
    "type": "short",
    "spec": "content/2026-12-22/20261222-remake-01.json",
    "qc": "content/output/20261222-remake-01/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "鸣总 12-20 令：**12-22 s3 = 翻拍条1**（12-21 白天产 → 争取 12-21 22:30 建队前 ready；未及 → 12-22 凌晨回填；未签 → 空槽报备）；brief `demands/2026-12-20-remake-baokuan-brief.md`"
+   "sha256": "1ae57e42efcdf1c71c52aab926977c913fb2e976e79a57f3f978f764eaab8345",
+   "duration": 48.75,
+   "qcheck": "strict_qc fails=[]；E4 hits=0（29 边界）；punch✓ badge✓ hook✓ subs✓；审查部 20:43:23 签（1ae57e42efcd）",
+   "note": "【20:50 协调员回填】**12-22 s3 = 翻拍条1《我妈送出去的碗》**（`20261222-remake-01`；A 案 43s→实测 48.75s；30 镜×1.625s/39 帧；refs 5 张锁脸；h3 画面字重渲 21–30 + 5 镜换 seed 重渲 + 音轨归位/CFR）→ 20:39 final 1ae57e42efcd → 20:44 送审 → 审查部 20:43:23 签（06-qc；签后 qc 未改）；旧 final 留档（b6be2d9d/c6f8ee5e/2bef79e4/df0a58c9 等）；注记 5 项见 06-qc；**12-22 单列 12h：12-23 00:30 左右（12h 播放 vs 同线基线 + 完播 ≥35%；首条不设必爆；48h 复判）**；ready ≤12-21 22:30 → 12-22 12:30 s3。"
   },
   {
    "slot": 4,
@@ -133,7 +136,7 @@
  "s4_ready_filled_by": "生活真相组 2026-12-17 20:30（审查部 20:21:25 签后回填；备份 /tmp/queue-2026-12-22.before-s4fill.json）",
  "reserved_slots": {},
  "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-22 生活真相 = 适老化 1 条 ✓。",
- "reviewed_by": "值班经理 db051b1d 2026-12-18T20:05 修顶层（s2 语音 回填；signed 4；empty[1]）+ 复跑",
+ "reviewed_by": "值班经理 db051b1d 2026-12-20T20:52 回填 12-22 s3=条1 v7 ready + 修顶层 + 复跑",
  "card_window": {
   "12-23-news": "2026-12-22 17:00–19:30（12-23 首期新闻 送渲；D-20261218-09；12-22 16:30 有题/无题；17:00 定题；20:00 前 出片；审查部 G5；22:30 报；无题 空档报备）"
  },
