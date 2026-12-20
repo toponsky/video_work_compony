@@ -381,6 +381,22 @@ def main():
                 PI, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"},
                 method="POST"), timeout=10).read()
             print("PI ok", flush=True)
+            # 2026-12-20 值班 P0：补 sph 后自检——Pi 若缺 dy/xhs 自动 PATCH union 并告警（防 21f9a5a 复发）
+            try:
+                _chk = json.load(urllib.request.urlopen(f"{PI}?day={a.day or q.get('day','')}", timeout=10))
+                _r = next((x for x in (_chk.get("items") or []) if x.get("slug") == a.slug), None)
+                _cur = (_r or {}).get("platforms") or []
+                if isinstance(_cur, str):
+                    _cur = json.loads(_cur) if _cur.strip().startswith("[") else [x.strip() for x in _cur.split(",") if x.strip()]
+                _miss = [x for x in _plats if x not in _cur]
+                if _miss:
+                    print("PLATFORMS_LOST", _cur, "miss", _miss, "→ PATCH union", _plats, flush=True)
+                    _req = urllib.request.Request(f"{PI}/{a.slug}", data=json.dumps({"platforms": _plats}).encode(),
+                                                  headers={"Content-Type": "application/json"}, method="PATCH")
+                    urllib.request.urlopen(_req, timeout=10).read()
+                    print("PATCHED union", _plats, flush=True)
+            except Exception as _e:
+                print("POSTCHECK_SKIP", str(_e)[:100], flush=True)
         except Exception as e:
             print("PI_FAIL", str(e)[:120], flush=True)
         try:
