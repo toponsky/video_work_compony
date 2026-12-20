@@ -56,7 +56,7 @@
    "title": "电热毯别折叠着用",
    "short": "电热毯别折叠着用",
    "desc": "电热毯别折叠着用！折成方块，折痕那几条线最容易坏——发热丝折痕处反复弯折，局部过热，越用越不暖。平铺，卷收。转给那个把电热毯折成方块的。本视频由 AI 生成。#生活小妙招 #电热毯 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "生活真相",
    "gate": "ready",
@@ -72,7 +72,8 @@
    "sources": [
     "demands/2026-12-20-insight-spec.md（L1：rnote keyword 2026-12-17 电热毯 838,414/+25.0%；阅读 1.44 亿/−19.6%；笔记 24,199/+28.3%；CFO D-20261217-36 test_only:false）"
    ],
-   "event_date": null
+   "event_date": null,
+   "published_at": "2026-12-20T08:31:11+00:00"
   },
   {
    "slot": 3,
@@ -81,7 +82,7 @@
    "title": "我妈问我快递到哪了",
    "short": "我妈问我快递到哪了",
    "desc": "我妈一天问三遍快递到哪了。我说妈，物流上写着运输中，已经在路上了。她说那就好。第二天她又问，还是运输中。她说那就好。我问她到底寄的啥。她说腊肉，自家熏的。我说妈，运输中已经第五天了。她说我知道，才五天，应该还没坏。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "status": "ready",
+   "status": "published",
    "platform": "sph",
    "line": "搞笑",
    "gate": "ready",
@@ -95,7 +96,8 @@
    "sha256": "f56a76cafd021d2eb40b95b28168c1dfb00acd81856fd4987e26d3515f53f2b1",
    "duration": 29.17,
    "qcheck": "四查+闸全过（2026-12-17 07:15 值班 写入；2026-12-19 22:30 建队班复核）：qc 06:55:37 > final 06:02:39；fails=[]；human_checked 审查部 2026-12-17T06:55:37 六项 + sha256_12=f56a76ca + qc_sha12=128bd56299b5；qca=f56a76ca=final 实测；gate_align 1 OK/0 FAIL；audio_gap OK 0.0（29.17/29.16）；E4 0（hits=[]）；motion 1.0（≥1.0 过线；目标 1.2 未达，审查部条件注记）；LUFS −14.94 / peak −3.0；ASR 0.914/0.793/0.838；punch 25.56（spec 25.58，Δ+0.02 ≤0.15；末句止 28.08 ≤ eff 28.167+0.10）；badge 左下；无字幕；未发布（/api/company 无 / queue_audit WAIT）",
-   "sha": "f56a76cafd021d2eb40b95b28168c1dfb00acd81856fd4987e26d3515f53f2b1"
+   "sha": "f56a76cafd021d2eb40b95b28168c1dfb00acd81856fd4987e26d3515f53f2b1",
+   "published_at": "2026-12-20T12:31:07+00:00"
   },
   {
    "slot": 5,
@@ -104,7 +106,7 @@
    "title": "AI 视频为什么「一眼假」——我们踩过的 5 个坑",
    "short": "AI视频为什么一眼假",
    "desc": "AI 视频为什么「一眼假」？我们踩过的 5 个坑：动作戏做不出来、跨镜换脸、口型对不上、屏幕文字数字糊、光位质感不统一。3 分钟主力长口播。本视频由 AI 生成。#AI视频 #AI绘画 #副业 #AI生成",
-   "status": "ready",
+   "status": "published_partial",
    "platform": "sph",
    "line": "长口播",
    "gate": "ready",
@@ -113,12 +115,13 @@
    "qc": "content/output/20261217-longform-04/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "lf04 v2 返工完成（hook 口播 2.0s 起 + 58 条 + 300 秒级 + 爆款 3 条 + 新卡 + v2 字幕 + 左下角标 + WAV 源）；final 20a4c5cb / 178.74s / 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca=20a4c5cb；gate 1 OK；12-20 slot5（18:00）；12-19 22:30 建队 确认。｜2026-12-19 22:30 建队班：s5 复核 ready；title/short/desc 占位改正式发布文案（title 按 spec《AI 视频为什么「一眼假」——我们踩过的 5 个坑》）；sha/签核未动；无已签备选。",
+   "note": "lf04 v2 返工完成（hook 口播 2.0s 起 + 58 条 + 300 秒级 + 爆款 3 条 + 新卡 + v2 字幕 + 左下角标 + WAV 源）；final 20a4c5cb / 178.74s / 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca=20a4c5cb；gate 1 OK；12-20 slot5（18:00）；12-19 22:30 建队 确认。｜2026-12-19 22:30 建队班：s5 复核 ready；title/short/desc 占位改正式发布文案（title 按 spec《AI 视频为什么「一眼假」——我们踩过的 5 个坑》）；sha/签核未动；无已签备选。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph",
    "backup_note": "无已签备选（池 G5-可用 0）；不写 backup；若 lf04 异常 → 空槽报备 + 值班/CFO 裁，不硬凑。",
    "sha256": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c",
    "duration": 178.74,
    "qcheck": "四查+闸全过（2026-12-17 11:22 值班 回填；2026-12-19 22:30 建队班复核）：qc 07:22:05 > final 07:16:51；fails=[]；human_checked 审查部 2026-12-17T07:22:05 六项 + sha256_12=20a4c5cb799f + qc_sha12=07f9a4daa3a6；qca=20a4c5cb799f=final 实测；gate_align 1 OK/0 FAIL；audio_gap OK 0.06（178.74/178.68）；LUFS −16.0 / TP −1.9；E4 0（scene gt 0.35 0 命中）；badge 左下全片；ass_lint 34 events/0 FAIL/12 warn（非标点断行但词完整）；subject_ratio DH min 16.76；ASR medium 切片核数字全对（DH min 0.655 内容对；ch05 0.289、ch06 0.485 为数字/同音，medium 核数字对）；vo_qc PASS；未发布（/api/company 无 / queue_audit WAIT）",
-   "sha": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c"
+   "sha": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c",
+   "published_at": "2026-12-20T18:01:59.203342+00:00"
   }
  ],
  "fallback_pool": {

@@ -118,3 +118,9 @@
 - 狗比我先上桌（20261216-c27-dogtable / c27 / 发布 2026-12-19 12:31 UTC / 12.1h）：播放 437，完播率 0.1922，AVG 16.1s，点赞 1，评论 0，转发 0；基线（近7日c27, n=15）中位：播放 1499，完播 0.4018，AVG 11.7s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
 
 本轮 1 条，异常 1 条
+
+## 2026-12-20 06:06 GMT 12h 判点
+- AI 绘画接不了单的 5 个原因——我们踩过的坑（20261217-longform-03 / longform / 发布 2026-12-19 18:04 UTC / 12.0h）：播放 135，完播率 0.0222，AVG 13.9s，点赞 0，评论 0，转发 0；基线（近7日longform, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 毛衣里掉出钱（20261214-c28-sweater / c28 / 发布 2026-12-19 18:01 UTC / 12.1h）：播放 437，完播率 0.3204，AVG 9.3s，点赞 0，评论 0，转发 0；基线（近7日c28, n=15）中位：播放 1499，完播 0.4018，AVG 11.7s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 2 条，异常 1 条

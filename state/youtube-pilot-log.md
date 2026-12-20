@@ -100,3 +100,21 @@
 - 已建 3 条 schedule（本会话）：`schedule-4dcdb76d…` **12-20 09:30** 剪辑+自检+送审查部；`schedule-a513def2…` **12-20 19:50** 发布窗口 20:00–20:30；`schedule-7931aa0c…` **12-21 12:10** 兜底 12:30。
 - 目录拟：`content/output/yt-pilot-shorts-trial-01/`（final.mp4 / shorts-trial-01-qc.md / shorts-sign.md / UPLOAD-RECORD.md）。
 - 今日不动素材、不剪不发。
+
+## Shorts 小试 01 · 剪辑完成并送审（2026-12-20 09:30–09:35）
+- 成片：`content/output/yt-pilot-shorts-trial-01/final.mp4`｜**sha256_12 `ec29bd748c8f`**｜**28.625s**｜1080×1920@24｜5.38MB；6 段 = ep1 0–3.00/22.00–27.17/110.50–115.67/187.21–193.08/251.64–256.80 + pilot02 177.65–181.85（CTA）；理论 28.58s→实测 28.625s（帧对齐）。
+- 自检：audio_gap **0.01s**｜vo_qc **PASS**（−16.0 LUFS / TP −2.1 / 静音 0.0%）｜ASR 远端 medium：0.22/561/0.0444/0.02 全对、CTA 完整、无截句（「不含机时→不含计时」「单镜→单净」「LinSeek→Linsig」「rnote→R-Note」为同音/专名偏差，原片音轨原样）；抽帧 `check-frames-contact.png`/`check-subs-boundary.png`：切点无半句/残字、左下 AI 角标全程、内嵌字幕原样。
+- **送审查部另审** 09:34（`session-9a82955c…`）：请判 ① [1]/[4]/[2]/[3] 脚注编号上屏（ep1 原片已签「脚注编号保留」；desc 已补 [1]-[4] 对照；若要求去 [N] → 重烧 6 段字幕 CPU ~10min、改发 12-21 12:30）；② 片头卡含「长口播 12-15」字样（原片卡原样）。回：签或打回。
+- 签后 Unlisted→Public **20:00–20:30**（未就绪→12-21 12:30）；`UPLOAD.md`、`shorts-trial-01-qc.md` 已备。
+
+## Shorts 小试 01 · 上传与自检（2026-12-20 09:38–09:45）
+- 审查部 09:40 签（sha ec29bd748c8f；条件：desc 带 [1]–[4] 脚注对照 + 标题卡「长口播 12-15」注记接受）。
+- **Unlisted 预传 09:42**（ego 手动；Checks complete 115s）→ id **`-eR68LIAiAc`**｜URL **https://www.youtube.com/shorts/-eR68LIAiAc**；title `AI 做短视频，一条到底花多少钱？30 天账本：0.22 元 + 3 笔隐形成本`；desc 含主片 `Jy8-NDIuU1M`+「完整版见主页」+「评论区说说：你最想先拆哪笔账？」+ 来源 + [1]–[4] 对照 + AI 披露 + `#Shorts`；tags `AI短视频成本, AI视频制作, 短视频成本, 账本, AIGC`。
+- **AI use=Yes**（09:43 核对 Yes=true 并保存）→ **观众端 AI 标识已核=显示**：watch 页 channel 名旁「AI」chip + 播放器左上「AI 生成」（此前 6 条「观众端未核」可参照，待 API/无痕复核）。
+- Unlisted 自检 09:43：`dur=28.641s`、readyState=4、可播 0→3.07s；截图 `check-watch-unlisted.png`；ego space 已关。
+- **Public 待 20:00–20:30**（19:50 schedule 执行；未就绪→12-21 12:30）；发布后建 12h（12-21 08:00–08:30）/48h（12-21 20:00–20:30）观察点；回 CFO+审查部+值班；不占 12-20 队列表。
+
+## Shorts 小试 01 · 已 Public（2026-12-20 20:00:10；窗口 20:00–20:30 内）
+- **URL https://www.youtube.com/shorts/-eR68LIAiAc**（id `-eR68LIAiAc`；sha ec29bd748c8f；28.625s）；Public 保存 **20:00:10**；20:00:22 核 `Public | Published | 1 view`；watch 可播、title/desc 一致、观众端「AI」chip + 左上「AI 生成」；截图 `check-watch-public.png`。
+- 观察：**12h 判点 ≈ 12-21 08:00–08:30**（12h≥100；stayed≥25%；评论>0）；**48h ≈ 12-21 20:00–20:30**（views 不崩；评论>0；stayed≥25%；Shorts 无 AVD 字段=未核）；n≥2 才报方向成立；鸣总叫停则停；不新增放量。
+- 已报 CFO/审查部/值班（20:02 一行）；ego space 已关；`12-21 12:10` 兜底 schedule 转为「若已发→只核对」。
