@@ -331,7 +331,7 @@ def main():
     #    3 秒 69.7 / 71.0；我们三条首镜是「对方独白施压」，3 秒 53.1–53.9。
     LEAD_CHARS = {"woman", "work-woman", "manju-face-zhiwei", "manju-zhiwei", "host-a", "comedy-diet", "comedy-lead", "drama-horseman", "comedy-village-man", "comedy-village-man-front", "comedy-village-man-threeq", "comedy-brickworker-man", "comedy-brickworker-man-front", "comedy-brickworker-man-threeq", "comedy-brickworker-woman-front", "comedy-brickworker-woman-threeq", "comedy-shopkeeper-D1", "comedy-shopkeeper-D1-front", "comedy-returner-D1", "comedy-returner-D1-front"}  # 2026-12-08 增补：崖边谐音梗线的男主就是主角  # 2026-12-02 增补漫剧女主卡；2026-12-03 增补新线主持人 host-a；2026-12-07 增补搞笑线女主 comedy-diet
     # 2026-12-09 修：主角质问/反问 hook 这两条是「反转喜剧」的口径，不适用于 insight/dance 等生活线
-    _ask_genre = str(spec.get("type") or "").lower() not in ("insight", "dance", "mv")
+    _ask_genre = str(spec.get("type") or "").lower() not in ("insight", "dance", "mv", "remake")  # 2026-12-20：翻拍线不套 comedy hook（CFO/审查部裁）
     if shots and not _is_music and _ask_genre:
         c0 = (shots[0].get("compose", {}) or {}).get("char", "")
         c0id = (chars.get(c0) or {}).get("id", os.path.splitext(os.path.basename(c0 or ""))[0])
@@ -354,7 +354,7 @@ def main():
     reveal = spec.get("reveal_line") or ""
     hook = spec.get("hook_line") or ""
     if not reveal and not _is_music:
-        if str(spec.get("type") or "").lower() != "news":
+        if str(spec.get("type") or "").lower() not in ("news", "remake"):
             errors.append("缺 reveal_line：没有底牌，等于没有反转")
     elif _is_music:
         nchar = 999
@@ -371,7 +371,7 @@ def main():
             errors.append(f"reveal_line「{reveal}」是 hook_line 的子串——等于首镜再念一遍，不是反转")
     END = spec.get("end_hook") or ""
     if not _is_music and not END:
-        if str(spec.get("type") or "").lower() != "news":
+        if str(spec.get("type") or "").lower() not in ("news", "remake"):
             errors.append("缺 系列钩子 end_hook：必须写，且必须原样出现在某镜台词里")
     elif not _is_music and not any(_norm(END) in _norm(l) for l in all_lines if l):
         errors.append(f"系列钩子 end_hook「{END}」没有出现在任何一镜的台词里——只写在字段里观众一个字也听不到")
@@ -380,9 +380,9 @@ def main():
         errors.append(f"cta_line「{CTA}」写进了字段但没被念出来——要么删掉，要么放进末镜台词")
     LAST_TYPES = ("反击", "揭底", "悬念")
     lst = spec.get("last_shot_type") or ""
-    if not lst and not _is_music and str(spec.get("type") or "").lower() != "news":
+    if not lst and not _is_music and str(spec.get("type") or "").lower() not in ("news", "remake"):
         errors.append(f"缺 last_shot_type：末镜类型必须从 {'/'.join(LAST_TYPES)} 里选一个（禁「让步」）")
-    elif not _is_music and str(spec.get("type") or "").lower() != "news" and not any(t in lst for t in LAST_TYPES):
+    elif not _is_music and str(spec.get("type") or "").lower() not in ("news", "remake") and not any(t in lst for t in LAST_TYPES):
         errors.append(f"last_shot_type「{lst}」不合格：只接受 {'/'.join(LAST_TYPES)}——末镜不许让步")
 
     # 10. 2026-12-03 新增（next-plan 第 2、5 条），只告警不阻塞：
@@ -496,14 +496,101 @@ def main():
         except (TypeError, ValueError):
             _durs.append(0.0)
     _total = sum(_durs)
-    if str(spec.get("type") or "").lower() == "news":
-        pass  # 2026-12-11：新闻线按「数字人+图表段」设计，段长天然 <8s，碎片镜闸不适用（按产线分流）
+    if str(spec.get("type") or "").lower() in ("news", "remake") or spec.get("remake"):
+        pass  # 2026-12-11：新闻线段长天然 <8s；2026-12-20 CFO/审查部裁：翻拍线（type=remake / 有 remake 块）按原片快切节奏（A 案 30 镜×1.42s）→ 碎片镜闸不适用；改由 remake 块通用校把关
     elif len(_durs) >= 2 and _total >= 25 and _total / len(_durs) < 8:
         errors.append(
             f"碎片镜：{_total:.0f}s 被切成 {len(_durs)} 镜（平均 {_total/len(_durs):.1f}s）。"
             "H3 单镜可出 15 秒（10-h3-prompt §9.6），改成 ≤3 镜、每镜 12–15 秒一镜到底；"
             "把多句台词用「……」串成一条口播写进 action 的 0-5/5-10/10-15 时间轴"
         )
+
+    # 6.5 翻拍线（2026-12-20 CFO/审查部裁 D）：type=remake 或带 remake 块 → 通用校 + remake 规格必填
+    #     不套 comedy hook / 碎片镜闸；保留：start/end 连续无重叠、line/ref/seed、remake 块完整
+    #     （source_id/source_url/our_shots/our_duration_s、30 镜/42.6s/均值 1.42/29 切点/密度≥原×0.7、对位表）
+    _is_remake = (str(spec.get("type") or "").lower() == "remake") or bool(spec.get("remake"))
+    if str(spec.get("type") or "").lower() == "news" and spec.get("remake"):
+        errors.append("翻拍内容不得用 type=news 绕过：news 且带 remake 块 → 必须改 type=remake（CFO/审查部 2026-12-20）")
+    if _is_remake:
+        _rm = spec.get("remake") or {}
+        if not isinstance(_rm, dict) or not _rm:
+            errors.append("remake 块缺失：type=remake 必须带 remake{source_id,source_url,our_shots,our_duration_s,...}（翻拍来源/规格留痕；不得用 type=news 绕过）")
+        else:
+            _req = {
+                "source_id": ("source_id", "source"), "source_url": ("source_url",),
+                "source_reversal": ("source_reversal",), "our_reversal": ("our_reversal",),
+                "rewritten_lines": ("rewritten_lines",), "fictional_note": ("fictional_note", "fictional"),
+                "bgm": ("bgm", "music"), "our_shots": ("our_shots",), "our_duration_s": ("our_duration_s",),
+            }
+            for _k, _alts in _req.items():
+                _v = next((_rm.get(a) for a in _alts if _rm.get(a) not in (None, "", [])), None)
+                if _v is None:
+                    errors.append(f"remake 块缺 {_k}（必填；审查部 12-20 清单：source/url/source_reversal/our_reversal/rewritten_lines/fictional/bgm）")
+            try:
+                if _rm.get("our_shots") is not None and int(_rm.get("our_shots")) != len(_shots):
+                    errors.append(f"remake.our_shots={_rm.get('our_shots')} ≠ 实际镜数 {len(_shots)}（对位表/规格不一致）")
+            except (TypeError, ValueError):
+                errors.append(f"remake.our_shots 不是数字：{_rm.get('our_shots')!r}")
+            try:
+                if _rm.get("our_duration_s") is not None and abs(float(_rm.get("our_duration_s")) - _total) > 0.5:
+                    errors.append(f"remake.our_duration_s={_rm.get('our_duration_s')} ≠ 镜长合计 {_total:.2f}s（±0.5s）")
+            except (TypeError, ValueError):
+                errors.append(f"remake.our_duration_s 不是数字：{_rm.get('our_duration_s')!r}")
+            if _shots and _rm.get("our_shots") is not None:
+                try:
+                    _mean_s = _total / max(1, len(_shots))
+                    _m_exp = _rm.get("our_mean_shot_s")
+                    if _m_exp is not None and abs(float(_m_exp) - _mean_s) > 0.05:
+                        errors.append(f"remake.our_mean_shot_s={_m_exp} ≠ 实际均值 {_mean_s:.2f}s（30 镜/42.6s/均值 1.42 应自洽）")
+                except (TypeError, ValueError):
+                    pass
+            _cuts = max(0, len(_shots) - 1)
+            if _cuts and _total > 0:
+                _cpm = _cuts / _total * 60.0
+                _src_cpm = _rm.get("source_cuts_per_min")
+                try:
+                    if _src_cpm is not None and _cpm < 0.7 * float(_src_cpm):
+                        errors.append(f"翻拍切点密度 {_cpm:.1f}/min < 原片×0.7（{0.7*float(_src_cpm):.1f}）——快切节奏没保住")
+                except (TypeError, ValueError):
+                    pass
+                if not (_rm.get("cut_map_note") or _rm.get("cut_map")):
+                    errors.append("remake 块缺 cut_map_note/对位表（29 切点=每镜 start/end；无对位表无法查 E4 快切）")
+        _hs = spec.get("hook_sec")
+        if _hs is None:
+            errors.append("remake 缺 hook_sec（首镜钩子秒，0–3.0s）")
+        else:
+            try:
+                if not (0.0 <= float(_hs) <= 3.0):
+                    errors.append(f"hook_sec={_hs} 越界（0–3.0s；翻拍首镜钩子 ≤3.0s）")
+            except (TypeError, ValueError):
+                errors.append(f"hook_sec 不是数字：{_hs!r}")
+        # start/end 连续无重叠，0 → 总长（对位表 / 剪点）
+        _prev_end = None
+        for _i2, _s2 in enumerate(_shots, 1):
+            if "start" not in _s2 or "end" not in _s2:
+                continue
+            try:
+                _st = float(_s2.get("start")); _en = float(_s2.get("end")); _du = float(_s2.get("dur") or _en - _st)
+            except (TypeError, ValueError):
+                errors.append(f"s{_i2}: start/end/dur 不是数字（翻拍对位表必填）")
+                continue
+            if _st < -1e-6 or _en <= _st:
+                errors.append(f"s{_i2}: start/end 非法（{_st}–{_en}）")
+            if abs((_en - _st) - _du) > 0.05:
+                errors.append(f"s{_i2}: end-start={_en-_st:.2f}s ≠ dur={_du:.2f}s（对位表不一致）")
+            if _prev_end is not None and _st < _prev_end - 0.03:
+                errors.append(f"s{_i2}: start={_st} 与上一镜 end={_prev_end} 重叠")
+            elif _prev_end is not None and abs(_st - _prev_end) > 0.03:
+                errors.append(f"s{_i2}: start={_st} 与上一镜 end={_prev_end} 断档（应连续）")
+            _prev_end = _en
+        if _prev_end is not None and abs(_prev_end - _total) > 0.3:
+            errors.append(f"末镜 end={_prev_end} ≠ 镜长合计 {_total:.2f}s（对位表收口不一致）")
+        if _shots and "start" in _shots[0]:
+            try:
+                if abs(float(_shots[0]["start"])) > 0.03:
+                    errors.append(f"首镜 start={_shots[0]['start']} ≠ 0（必须从 0 起）")
+            except (TypeError, ValueError):
+                pass
 
     # 2026-12-15 值班（c23 v1 根因翻案）：**h3_prompt 漏 <d> 台词锚 + prompt 过短** →
     # tela native 口播读成乱码（ASR 0.14/0.13）。通过件 c21/c22/c28/c29 每镜 6–7 锚、964–1457 字。
@@ -530,12 +617,29 @@ def main():
                 _need = max(2, -(-len(_parts) // 2))
                 if _n < _need:
                     warns.append(f"s{_i}: <d> 锚 {_n} 条 < 句数 {len(_parts)} 的一半（{_need}）→ 口播可能漂")
-                if len(_hp) < 600:
-                    errors.append(
-                        f"s{_i}: h3_prompt 仅 {len(_hp)} 字（**硬下限 600**；通过件 ≥950）→ "
-                        "细节不足会让 tela 口播跑偏（c24 v1 636 字→t02 近无声）")
-                elif len(_hp) < 950:
-                    warns.append(f"s{_i}: h3_prompt 仅 {len(_hp)} 字（通过件 ≥950）→ 画面/口播细节不足")
+                # 2026-12-20 审查部 02:58：字数按镜长分档（替代统一 600）：
+                #   1–2s ≥300（<300 只 warn，不 FAIL）；2–4s ≥450；≥4s ≥600；必含 <d> 锚（上面已校）
+                _hd = 0.0
+                try:
+                    _hd = float(_s.get("dur") or _s.get("seconds") or 0)
+                except (TypeError, ValueError):
+                    _hd = 0.0
+                if _hd < 2.0:
+                    _floor, _hard, _warn_at = 300, False, 300
+                elif _hd < 4.0:
+                    _floor, _hard, _warn_at = 450, True, 675
+                else:
+                    _floor, _hard, _warn_at = 600, True, 950
+                _hl = len(_hp)
+                if _hl < _floor:
+                    if _hard:
+                        errors.append(
+                            f"s{_i}: h3_prompt 仅 {_hl} 字（**硬下限 {_floor}**（{_hd:.1f}s 档）；通过件 ≥{_warn_at}）→ "
+                            "细节不足会让 tela 口播跑偏（c24 v1 636 字→t02 近无声）")
+                    else:
+                        warns.append(f"s{_i}: h3_prompt 仅 {_hl} 字（1–2s 短镜建议 ≥{_floor}；<{_floor} 仅告警）")
+                elif _hd >= 2.0 and _hl < _warn_at:
+                    warns.append(f"s{_i}: h3_prompt 仅 {_hl} 字（通过件 ≥{_warn_at}）→ 画面/口播细节不足")
                 try:
                     _cps = len(_ln) / float(_s.get("dur") or 0)
                     if _cps > 8.5 or _cps < 4.0:
