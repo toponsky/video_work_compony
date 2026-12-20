@@ -6,7 +6,7 @@
 本测试用本地 mock Pi + 桩掉真视频号 HTTP/ego/ffmpeg，跑**真脚本**（临时副本，仅替换 PI 常量）：
 
   A. GET ?day= 返回已有 [douyin,xhs] → POST body platforms = 3 个、status=published；无 PLATFORMS_LOST/PATCH
-  B. GET 失败（500）→ 读不到原行 → fail-closed：POST body status=published_partial、note 含「union 未核」；不覆盖
+  B. GET 失败（500）→ 读不到原行 → fail-closed：POST body status=published_partial、note 含「union 未核」；queue 同步 published_partial+last_error（c7076da）；不覆盖
   C. POST 后 Pi 被写成 ['sph']（模拟旧覆盖）→ 自检打印 PLATFORMS_LOST 并自动 PATCH union 回 3 平台
   D. GET ?day= 未命中 → 全量 GET /api/company 兜底命中 → POST body platforms = 3 个、status=published
 
@@ -226,6 +226,11 @@ def main():
         check("B2 读不到原行 → status=published_partial", p.get("status") == "published_partial", p.get("status"))
         check("B3 note 含『union 未核』", "union 未核" in (p.get("note") or ""), p.get("note"))
         check("B4 未宣称三平台（platforms 仅 ['sph']）", p.get("platforms") == ["sph"], p.get("platforms"))
+    # c7076da：fail-closed 时 queue 同步写 published_partial + last_error（不再无条件 published）
+    bq = b["queue"]["items"][0]
+    check("B5 queue 同步 published_partial", bq.get("status") == "published_partial", bq.get("status"))
+    check("B6 queue last_error 含『union 未核』", "union 未核" in (bq.get("last_error") or ""), bq.get("last_error"))
+    check("B7 输出 QUEUE_PARTIAL", "QUEUE_PARTIAL" in b["out"], b["out"][-200:])
 
     # C：POST 后 Pi 缺平台 → 自检 PLATFORMS_LOST + PATCH union
     c = run_case("C")

@@ -30,3 +30,8 @@
 - `verify_platforms --day 2026-12-20 --no-email` = 已发布 3 / 未齐 0 / ALL_OK；`audit_backend_count --day 2026-12-20 --no-email` = 后台 3 = 中台 3 / 配对 3 / 重复 0。
 - collect（23:51:10）：12-20 blanket 397 / c26 341 / lf04 0（23:45 刚补）；12-19 down 252 / c27 461 / c28 458 / lf03 189；12-17 首采 rppi 229 / wrapfilm 3146 / c23 260 / c24 220。
 - 建议：后续任何「补 sph」后固定跑 `verify --no-email`（发现 GAP 缺 dy/xhs 即 PATCH union）；`publish_all` 可内置补后平台自检（同 b7b2db2 思路）。
+
+## 六、补记（23:55 · B 场景 queue 一致性，`c7076da`）
+- 发布班桩测发现：B fail-closed 时 Pi body=published_partial，但 `main` 里 queue 回写在前、无条件写 `published` → queue/Pi 不一致。
+- 开发部 `c7076da`：fail-closed 时 queue 同步写 `published_partial` + `last_error="union 未核（Pi platforms 缺预期），待核/补"`（日志 `QUEUE_PARTIAL`）。
+- 发布班桩测加断言 **B5 queue=published_partial / B6 last_error 含 union 未核 / B7 输出 QUEUE_PARTIAL** → **18/18 PASS**（重跑 23:55）。
