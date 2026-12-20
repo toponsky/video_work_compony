@@ -22,10 +22,9 @@
  "schedule_note": "12-22（CFO D-46 + D-09）：08:30 只发 [2 语音]（s1 空 报备）；12:30 [3 c26-parcel 2镜]；18:00 [4 适老化 + 5 舞 v16]；s1 空（新闻 B 周更 12-23 首期；空档报备）；s2 语音 已回填。",
  "profile": "Profile 2",
  "empty_slots": [
-  1,
-  3
+  1
  ],
- "empty_slots_note": "[1] s1 空（12-22 不排新闻，B 周更 12-23 首期）；[3] c26 2镜 撤下留池（鸣总 12-20 令，2镜对照 n=3 足够）→ **s3 = 翻拍条1**（12-21 白天产；未及 → 12-22 凌晨回填；未签 → 空槽报备）；s2 语音 / s4 适老化 / s5 v16 = ready",
+ "empty_slots_note": "[1] s1 空（12-22 不排新闻，B 周更 12-23 首期）；s2 语音 / **s3 翻拍条1（20261222-remake-01，pending）** / s4 适老化 / s5 v16 = 3 ready + 1 待翻拍；c26 2镜 撤下留池",
  "gate_state": {
   "signed_ready_now": 4,
   "signed_ready_now_note": "slot2 语音 406e58a96176（审查部 19:30:38）、slot3 c26-parcel 2镜 d8ab27cdce88、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15）ready；slot1 空（D-20261218-09 12-22 不排新闻，空档报备）"
@@ -60,6 +59,30 @@
    "duration": 16.07,
    "qcheck": "四查全过（2026-12-18 19:37 协调员回填）：审查部 G5 **2026-12-18T19:30:38**（qc_sha12=0eabb1ce8f88；sha 406e58a96176 未变）；qc fails=[]；qca=406e58a96176=实算；motion 1.8（≥1.0）；E4 hits=[]（warn=[]；boundary 8.0）；ASR 1.0/1.0（末句完整）；0–3.0s 标题字「我爸的 60 秒语音」7 字；末镜大动作（镜前双手举手机+暖笑 13.5–15.9s）；暖落点「每条 60 秒，他是练着说的」；短标题 7 字无标点；badge 左下 0.04545；无字幕；−15.03/peak −3.7；16.07 vs refit 16.29；16.07s / 13,951,982B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
    "note": "【19:37 协调员回填】12-22 s2 = 搞笑《我爸的 60 秒语音》（v2 重渲：v1 motion 0.6<1.0 + 末镜大动作缺 → 打回 → s1 补 s01_end 首尾帧 + s1/s2 action 加大 → 19:11 起渲 → 19:26 final/19:28 lufs153 → 19:30 送审 → 审查部 19:30:38 签）；旧 v1 2da7b26d 留档 final-v1-motion06；注记：qc.punch_check={checked:false,words:0} → 以 ASR 末句完整 + freeze 15.1 贴边为准（不拦；搞笑组 SOP：0 words 送审前必复跑）；母题（60 秒语音=练着说的）/暖落点/末镜大动作；标题字 hook_sec 3.0。"
+  },
+  {
+   "slug": "20261216-c26-parcel",
+   "file": "content/output/20261216-c26-parcel/final.mp4",
+   "title": "我妈的快递到哪了",
+   "short": "我妈的快递到哪了",
+   "desc": "快递到哪了？我妈一天问三遍。我说妈，物流上写着运输中，已经在路上了；第二天她又问，还是运输中。我问她到底寄的啥——她说腊肉，自家熏的；我说都第五天了，她说：我知道，才五天，应该还没坏。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+   "spec": "content/2026-12-16/20261216-c26-parcel.json",
+   "qc": "content/output/20261216-c26-parcel/qc.json",
+   "sha": "d8ab27cdce88",
+   "human": "2026-12-17T20:55:25",
+   "qcsha": "4074a8fe4000",
+   "sha256": "d8ab27cdce889fe9c1010e9842074c33cffa9d5990e310f6f82bd09b7d19b7ed",
+   "status": "ready",
+   "gate": "ready",
+   "type": "short",
+   "line": "搞笑",
+   "platform": "sph",
+   "duration": 25.5,
+   "sources": [],
+   "event_date": null,
+   "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:25**（qc_sha12=4074a8fe4000；sha d8ab27cdce88 未变）；qc fails=[]；qca=d8ab27cdce88=实算；E4 0；gap 0.01；badge 8/8 左下；短标题无标点「我妈的快递到哪了」；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 14:26:02）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s；未发布。",
+   "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 提前签 20:55:25（06-qc 追加；签后未改 qc）→ ready；2 镜版；旧签 搞笑组 12-15 14:26:02 → 存 qc-v1-selfsign.json。",
+   "slot": 3
   },
   {
    "slot": 4,
