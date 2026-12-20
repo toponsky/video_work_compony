@@ -117,8 +117,16 @@
 - **12-22**（mtime 10:20:25）：现 3 ready（c26 `d8ab27cdce88` / aging `c2e2b5d81c6c` / v16 `8368ebb7ff5f`）+ `empty[1,2]`；**s2 voice `20261222-comedy-voice`** 上卡中（无 final/qc）；ready → 回填，未 ready → 保持 `empty[1,2]`；**s1 空（D-09）→ empty[1]**。
 - **22:30 建队动作**：① 12-21：回填 s2 鞋（签后四查+sha）+ 补顶层字段 → 4 ready + `empty[1]`；② 12-22：视 s2 voice ready → 回填（4 ready + `empty[1]`）或保持 3 ready + `empty[1,2]`；③ 新建 12-23/24 骨架（见 `state/12-23-25-slot-plan.md`）；④ 跑 gate/precheck/buffer_scan，落审计，回「**12-21/22 建队结果 + gate/precheck + 12-23/24 骨架**」。
 
+## 六、12-20 01:25 翻拍令后现态（12-20 22:30 只核 12-21 + 12-20）
+- **12-20**（mtime 22:37 12-19）：3 ready（blanket `689bf1567ab7` / c26-3shot `f56a76cafd02` / lf04 `20a4c5cb799f`）+ `empty[1,4]`；gate 3 OK / precheck 3 可发（12-18 复核值，12-20 22:30 再核）。
+- **12-21**（mtime 18:02 12-18）：**4 ready**（shoes `1513fd726a41` 16.07s / c24 `1904888387d5` / c23 `a5143304459d` / purelife `ebc185d3d26a`）+ `empty[1]`；**顶层 `platform=None`、`day=None` 仍缺 → 12-20 22:30 建队补 `platform=sph`/`day`/`gate_state`/`built_*`**；s1 空（D-09）不回填。
+- **12-22**（mtime 01:21:54 12-20）：s2 voice ready `406e58a96176` 16.07s（审 19:30:38）+ **s3 `20261222-remake-01` pending**（原 c26 2镜 撤下留池）+ s4 aging ready `c2e2b5d81c6c` + s5 v16 ready `8368ebb7ff5f` + s1 空 → `empty[1]`；gate **3 OK / 1 FAIL**（pending 预期）；precheck **3 可发 / 0 坏 / 1 待渲**；12-21 22:30 定盘（remake-01 ready 回填；未成 → 空 + `empty[1,3]` + 报备）。
+- **12-23**（mtime 01:21:24 12-20）：s1 news-weekly pending / s2 加湿器 ready `78003edb8e7b` / s3 c30-freezer ready `f0672db48d50` / s4 remake-02 pending / s5 空 → `empty[5]`；gate 2 OK / 2 FAIL；precheck 2 可发 / 2 待渲；`platform` 缺 → 12-22 22:30 补。
+- **12-20 22:30 建队**：只核 12-21（4/4+`empty[1]`）+ 12-20（3/3+`empty[1,4]`），补 12-21 顶层字段；**12-21 22:30 建 12-22 定盘**（s3 翻拍条1 回填/未成空+报备）。
+- **排产令**：12-20 夜班停；12-21 夜班改「翻拍条2 / 12-25 搞笑题」；c26 2镜 留池（2镜对照 n=3）；翻拍条判据 12h 播放 vs 同线基线 + 完播 ≥35%，12h 判点/复盘单列（brief `demands/2026-12-20-remake-baokuan-brief.md`）。
+
 ```
-done: 更新 state/12-21-22-slot-plan.md（12-18 18:31 现态：s2 鞋 19:30 签后回填；12-22 s2 voice 上卡中；s1 空 D-09 → empty[1]）；新增 state/12-23-25-slot-plan.md；只读核 12-21/22/25 队列、shoes QC、v12 重签。
-open: 12-21 s2 鞋待 19:30 签；12-22 s2 voice 待 ready；12-21 顶层 platform/day/gate_state 待补；12-23/24 骨架待今晚 22:30 建；12-23 加湿器/冷冻柜、12-24 相册/生活真相候选待产。
-next: 12-18 22:30 建 12-21（s2 鞋回填 + 顶层字段 → 4 ready + empty[1]）、核 12-22（s2 voice）、建 12-23/24 骨架 → gate/precheck → 回「12-21/22 建队结果 + gate/precheck + 12-23/24 骨架」。
+done: 更新 state/12-21-22-slot-plan.md（12-20 01:25 现态：12-21 4 ready+empty[1]；12-22 s3=remake-01 pending；12-23 2 ready+2 pending；12-20 22:30 只核 12-21/12-20）；同步 state/12-23-25-slot-plan.md；只读核 12-20..12-23 gate/precheck。
+open: 12-21 顶层 platform/day 待补；12-22 s3 翻拍条1 待 12-21 白天产 → 12-21 22:30 定盘；12-23 s1 新闻/s4 翻拍条2 待产；12-24 生活真相候选待查词。
+next: 12-20 22:30 核 12-21（4/4+empty[1]）+ 12-20（3/3+empty[1,4]）并补 12-21 顶层字段；12-21 22:30 建 12-22 定盘（remake-01 ready 回填/未成空+报备）。
 ```

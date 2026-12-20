@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "research/refs/20261207-rednote-6b14.mp4",
+    "bytes": 1971495,
+    "duration_s": 13.213,
+    "width": 720,
+    "height": 1280,
+    "fps": 29.97,
+    "has_audio": true
+  },
+  "shots": {
+    "cuts": [
+      5.606,
+      7.975,
+      10.477
+    ],
+    "shot_count": 4,
+    "mean_s": 3.303,
+    "median_s": 2.619,
+    "p10_s": 2.409,
+    "p90_s": 4.745,
+    "share_under_1s": 0.0,
+    "share_over_8s": 0.0,
+    "cuts_per_min": 13.62,
+    "density_curve_10s_cpm": [
+      12.0,
+      18.7
+    ],
+    "review_windows": []
+  },
+  "audio": {
+    "loudness": {
+      "integrated_lufs": -8.7,
+      "lra_lu": 5.5,
+      "true_peak_dbtp": 0.4,
+      "short_term_1s": [
+        null,
+        null,
+        null,
+        -9.3,
+        -9.2,
+        -10.5,
+        -12.2,
+        -10.5,
+        -8.5,
+        -6.7,
+        -7.3,
+        -7.0,
+        -8.9,
+        -9.2
+      ]
+    },
+    "silences": [],
+    "active_audio_share": 1.0
+  },
+  "contact_sheet": {
+    "path": "research/market/remake-2026-12-20/ref-20261207-rednote-6b14/contact_sheet.jpg",
+    "grid": "4x4",
+    "tile_times_s": [
+      0.41,
+      1.24,
+      2.06,
+      2.89,
+      3.72,
+      4.54,
+      5.37,
+      6.19,
+      7.02,
+      7.85,
+      8.67,
+      9.5,
+      10.32,
+      11.15,
+      11.97,
+      12.8
+    ]
+  }
+}

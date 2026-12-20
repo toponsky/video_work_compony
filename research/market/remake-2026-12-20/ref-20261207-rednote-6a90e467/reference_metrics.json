@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "research/refs/20261207-rednote-6a90e467.mp4",
+    "bytes": 1942535,
+    "duration_s": 16.811,
+    "width": 720,
+    "height": 960,
+    "fps": 25.0,
+    "has_audio": true
+  },
+  "shots": {
+    "cuts": [],
+    "shot_count": 1,
+    "mean_s": 16.811,
+    "median_s": 16.811,
+    "p10_s": 16.811,
+    "p90_s": 16.811,
+    "share_under_1s": 0.0,
+    "share_over_8s": 1.0,
+    "cuts_per_min": 0.0,
+    "density_curve_10s_cpm": [
+      0.0,
+      0.0
+    ],
+    "review_windows": [
+      [
+        1.72,
+        2.36
+      ],
+      [
+        2.8,
+        3.2
+      ],
+      [
+        3.88,
+        4.56
+      ],
+      [
+        4.72,
+        5.36
+      ],
+      [
+        5.72,
+        6.2
+      ],
+      [
+        6.6,
+        7.2
+      ],
+      [
+        7.8,
+        8.2
+      ],
+      [
+        8.8,
+        9.2
+      ],
+      [
+        9.8,
+        11.2
+      ],
+      [
+        11.72,
+        12.68
+      ],
+      [
+        12.8,
+        13.92
+      ],
+      [
+        14.8,
+        15.2
+      ],
+      [
+        15.52,
+        15.92
+      ]
+    ]
+  },
+  "audio": {
+    "loudness": {
+      "integrated_lufs": -6.8,
+      "lra_lu": 2.1,
+      "true_peak_dbtp": 1.5,
+      "short_term_1s": [
+        null,
+        null,
+        -9.6,
+        -8.6,
+        -7.7,
+        -6.8,
+        -6.0,
+        -5.9,
+        -6.1,
+        -6.0,
+        -6.2,
+        -6.3,
+        -6.3,
+        -6.1,
+        -6.0,
+        -6.1,
+        -7.4
+      ]
+    },
+    "silences": [],
+    "active_audio_share": 1.0
+  },
+  "contact_sheet": {
+    "path": "research/market/remake-2026-12-20/ref-20261207-rednote-6a90e467/contact_sheet.jpg",
+    "grid": "4x4",
+    "tile_times_s": [
+      0.53,
+      1.58,
+      2.63,
+      3.68,
+      4.73,
+      5.78,
+      6.83,
+      7.88,
+      8.93,
+      9.98,
+      11.03,
+      12.08,
+      13.13,
+      14.18,
+      15.23,
+      16.29
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-20T01:11:47",
+ "scanned_at": "2026-12-20T01:26:47",
  "approved_total": 86,
- "buffer_items": 12,
+ "buffer_items": 13,
  "backup_items": 1,
  "items": [
   {
@@ -89,6 +89,16 @@
    "duration": 25.54,
    "signed_by": "搞笑组",
    "signed_at": "2026-12-15T14:51:21",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261216-c26-parcel",
+   "duration": 25.5,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-17T20:55:25",
    "published": false,
    "final": [
     "final.mp4"

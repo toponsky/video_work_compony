@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "research/refs/remake/lockdoor.mp4",
+    "bytes": 1948222,
+    "duration_s": 40.6,
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "has_audio": true
+  },
+  "shots": {
+    "cuts": [
+      4.467,
+      13.3
+    ],
+    "shot_count": 3,
+    "mean_s": 13.533,
+    "median_s": 8.833,
+    "p10_s": 5.34,
+    "p90_s": 23.607,
+    "share_under_1s": 0.0,
+    "share_over_8s": 0.667,
+    "cuts_per_min": 2.96,
+    "density_curve_10s_cpm": [
+      6.0,
+      6.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "review_windows": []
+  },
+  "audio": {
+    "loudness": {
+      "integrated_lufs": -8.8,
+      "lra_lu": 3.9,
+      "true_peak_dbtp": 0.6,
+      "short_term_1s": [
+        null,
+        null,
+        -9.9,
+        -9.6,
+        -9.7,
+        -8.7,
+        -9.6,
+        -8.8,
+        -8.9,
+        -8.1,
+        -7.5,
+        -7.2,
+        -8.4,
+        -11.3,
+        -10.9,
+        -9.2,
+        -8.4,
+        -8.7,
+        -9.3,
+        -9.9,
+        -12.0,
+        -11.3,
+        -11.4,
+        -10.5,
+        -10.2,
+        -9.6,
+        -9.2,
+        -8.8,
+        -7.5,
+        -8.0,
+        -9.4,
+        -8.9,
+        -8.6,
+        -8.9,
+        -12.5,
+        -14.6,
+        -10.6,
+        -9.2,
+        -8.3,
+        -8.4,
+        -8.0
+      ]
+    },
+    "silences": [],
+    "active_audio_share": 1.0
+  },
+  "contact_sheet": {
+    "path": "research/market/remake-2026-12-20/lockdoor/contact_sheet.jpg",
+    "grid": "4x4",
+    "tile_times_s": [
+      1.27,
+      3.81,
+      6.34,
+      8.88,
+      11.42,
+      13.96,
+      16.49,
+      19.03,
+      21.57,
+      24.11,
+      26.64,
+      29.18,
+      31.72,
+      34.26,
+      36.79,
+      39.33
+    ]
+  }
+}
