@@ -743,13 +743,24 @@ def main():
                 except Exception as e:
                     print("ASSETS_FAIL", e)
                 st = verify_publish_fields(item["slug"])
-                if st != "ok":
-                    print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库，已试 sync_versions 仍缺）", flush=True)
-                    sys.exit(6)
-                print("FIELDS_OK", item["slug"])
+                # 2026-12-21 P1（发布班建议）：fields missing 时**仍继续 fanout dy/xhs**（防「sph 成功、dy/xhs 未发」半发），
+                # 告警 + fanout 完成后仍以 exit 6 标记；不再在 fanout 前退出。
+                _fm = st != "ok"
+                if _fm:
+                    print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库，已试 sync_versions 仍缺）→ 继续 fanout 防半发", flush=True)
+                    try:
+                        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "urgent",
+                                        "--subject", "PUBLISH_FIELDS_MISSING（已继续 fanout）",
+                                        "--body", f"{item['slug']} fields={st}；sph 已发，继续 dy/xhs fanout"], timeout=120)
+                    except Exception as _e:
+                        print("ALERT_SKIP", str(_e)[:80], flush=True)
+                else:
+                    print("FIELDS_OK", item["slug"])
                 fanout_platforms(item, q)
                 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
                                capture_output=True, text=True, timeout=180)
+                if _fm:
+                    sys.exit(6)
                 return
             print("API_FAIL 回退浏览器", aout[-400:], flush=True)
 
@@ -912,13 +923,22 @@ def main():
         except Exception as e:
             print("COST_LOG_FAIL", e)
         st = verify_publish_fields(item["slug"])
-        if st != "ok":
-            print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库）", flush=True)
-            sys.exit(6)
-        print("FIELDS_OK", item["slug"])
+        _fm = st != "ok"
+        if _fm:
+            print(f"PUBLISH_FIELDS_MISSING {item['slug']}（渠道/版本未落库）→ 继续 fanout 防半发", flush=True)
+            try:
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "urgent",
+                                "--subject", "PUBLISH_FIELDS_MISSING（已继续 fanout）",
+                                "--body", f"{item['slug']} fields={st}；继续 dy/xhs fanout"], timeout=120)
+            except Exception as _e:
+                print("ALERT_SKIP", str(_e)[:80], flush=True)
+        else:
+            print("FIELDS_OK", item["slug"])
         fanout_platforms(item, q)
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_company.py")],
                        capture_output=True, text=True, timeout=180)
+        if _fm:
+            sys.exit(6)
     else:
         item["status"] = "failed"; item["last_error"] = out[-400:]
         _sync_queue_item(q, item)   # 浅拷贝状态回写原队列项（2026-12-15 事故）
