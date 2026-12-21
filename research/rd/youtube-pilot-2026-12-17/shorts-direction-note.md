@@ -32,3 +32,11 @@
 
 ## 五、记录
 - `state/youtube-pilot-log.md`（48h 判读段 + 早读/归因）；`pilot-round1-closeout-draft.md`（收口）；`state/youtube-metrics.json`（15:45:26，Videos tab）；数据源 = Studio 手读（ego `youtube-48h`/`youtube-48h-avd`，已关）。
+
+
+---
+
+## 更新 · n=2 候选（2026-12-21 08:20 12h 判点；Shorts 小试 01）
+- **Shorts 小试 01 `-eR68LIAiAc`（ep1 账本题；sha ec29bd748c8f；28.625s；Public 12-20 20:00:10）12h = 511 视**（vs pilot02 Short 同点 166 → **3.1×**）；**stayed 30.4%**（≥25% ✓）；Watch 1.0h；Subs +2；**Likes 0 / Comments 0（CTA 未转化，两片均 0）**；AVD 无字段=未核。
+- 判定：**12h≥100 ✓、stayed≥25% ✓、评论>0 ✗** → **n=2 候选成立（12h 侧）**；**待 48h（12-21 20:20）不崩** → 由 CFO/鸣总报「Shorts 方向」；**不新增放量、不批量、不自行续量**。
+- 归因（n=2 后）：同结构可复制（30s 闭环 hook→答案→清单→CTA + 问题+数字标题=首帧 + 工具/成本题族）；但 **2/2 评论=0** → CTA 话术/引导需重做（不是加量能解决）；stayed 25.8%→30.4% 略升。

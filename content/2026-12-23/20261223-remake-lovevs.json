@@ -10,13 +10,13 @@
  "end_hook": "先说好，我是替我姐来的。",
  "last_shot_type": "揭底",
  "cta_line": "",
- "note": "2026-12-20 04:30 搞笑组出 spec（翻拍 love-vs，12-23 s4）：4 镜 8.0+11.0+12.0+6.0=37.0s（≤14s/镜）；0s 直接对白；标题字「谈恋爱以前现在」7 字 0–3.0s；【以前】4 句 →【现在】10 连问（8–29.5s）→ 反转 31–33s「先说好，我是替我姐来的。」（非性别反转）→ 收尾「那你姐什么条件？」；2 演员 1 场景；refs 4 张（男/女/场景/道具）待出；台词全重写（无 ≥8 字连续相同）；BGM 自制 remake-lovevs-light。｜2026-12-20 04:55 refs 4 张已出（R1 男 / R2 女 / R3 场景 / R4 道具，$0.1776）+ G0 签（半身锁脸图，无脚信息）；dir `refs-lovevs/`。｜2026-12-20 22:00 **refit 35.0s**（4 镜 7.5/10.5/11.0/6.0；cut-map 7.5/18.0/29.0；反转 29–31s 同位置）。",
+ "note": "2026-12-20 04:30 搞笑组出 spec（翻拍 love-vs，12-23 s4）：4 镜 8.0+11.0+12.0+6.0=37.0s（≤14s/镜）；0s 直接对白；标题字「谈恋爱以前现在」7 字 0–3.0s；【以前】4 句 →【现在】10 连问（8–29.5s）→ 反转 31–33s「先说好，我是替我姐来的。」（非性别反转）→ 收尾「那你姐什么条件？」；2 演员 1 场景；refs 4 张（男/女/场景/道具）待出；台词全重写（无 ≥8 字连续相同）；BGM 自制 remake-lovevs-light。｜2026-12-20 04:55 refs 4 张已出（R1 男 / R2 女 / R3 场景 / R4 道具，$0.1776）+ G0 签（半身锁脸图，无脚信息）；dir `refs-lovevs/`。｜2026-12-20 22:00 **refit 35.0s**（4 镜 7.5/10.5/11.0/6.0；cut-map 7.5/18.0/29.0；反转 29–31s 同位置）。｜2026-12-21 09:30 审查部 v2.0：镜3 E4 FAIL 2 处（24.792/28.458 镜内硬切）→ **镜3 seed 88420003→89420003**（其余镜头/时长 36.958s/887 帧不变，不拆 5 镜）。｜our_duration 36.958 / mean 9.24 / cut_map 8.0,18.833,30.375 同步。 ｜10:16 t03 第3 seed 89430003（0 内切，E4 0） ｜11:11 t03 seed 89450003 + prompt 加 推镜/手势（motion 1.3，E4 0）",
  "shots": [
   {
-   "dur": 7.5,
+   "dur": 8.0,
    "start": 0.0,
-   "end": 7.5,
-   "frames": 180,
+   "end": 8.0,
+   "frames": 192,
    "line": "我挺喜欢你，咱俩试试？ 先说，你身边有人没？ 没人。 那先处着。",
    "action": "The two sit facing each other on the sofa; the man leans forward, hands on his knees; the woman keeps her arms crossed, tapping her foot. ",
    "seed": 88420001,
@@ -25,10 +25,10 @@
    "ref": ""
   },
   {
-   "dur": 10.5,
-   "start": 7.5,
-   "end": 18.0,
-   "frames": 252,
+   "dur": 10.833,
+   "start": 8.0,
+   "end": 18.833,
+   "frames": 260,
    "line": "现在有人陪吧？ 没有。 有暧昧的吧？ 没有。 网上的有吗？ 没有。 还回前任消息？ 没有。 外地的有吗？ 没有。 有聊出火的吗？ 没有。 有孩子吧？ 没有。 有网贷吗？ 没有。",
    "action": "Quick-fire questioning: the woman counts on her fingers, leaning toward him; the man sits upright, answering each question with a flat face, one hand on his knee. ",
    "seed": 88420002,
@@ -37,22 +37,22 @@
    "ref": ""
   },
   {
-   "dur": 11.0,
-   "start": 18.0,
-   "end": 29.0,
-   "frames": 264,
+   "dur": 11.542,
+   "start": 18.833,
+   "end": 30.375,
+   "frames": 277,
    "line": "你是只喜欢女的吧？ 是。 身体没毛病吧？ 没有。 脾气好吧？ 好。 会做饭吧？ 会。 家里没意见吧？ 没有。 能等我下班吧？ 能。 那先处着？ 那就处处看。",
    "action": "The woman leans forward, ticking off questions on her fingers faster and faster; the man nods, holds up his palms, then relaxes back on the sofa. ",
-   "seed": 88420003,
+   "seed": 89450003,
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. Modern Chinese apartment living room: grey sofa, wooden coffee table, tiled floor, curtain window with daylight, a glass of water, cushions. S1 is a 27-year-old Chinese man, round-neck sweater, short hair. S2 is a 27-year-old Chinese woman, home knit top, hair loosely tied. The woman leans forward, ticking off questions on her fingers faster and faster; the man nods, holds up his palms, then relaxes back on the sofa.  At 00.30 (S2): <d>[Chinese] 你是只喜欢女的吧？</d> At 01.30 (S1): <d>[Chinese] 是。</d> At 01.90 (S2): <d>[Chinese] 身体没毛病吧？</d> At 02.70 (S1): <d>[Chinese] 没有。</d> At 03.30 (S2): <d>[Chinese] 脾气好吧？</d> At 04.00 (S1): <d>[Chinese] 好。</d> At 04.60 (S2): <d>[Chinese] 会做饭吧？</d> At 05.30 (S1): <d>[Chinese] 会。</d> At 05.90 (S2): <d>[Chinese] 家里没意见吧？</d> At 06.70 (S1): <d>[Chinese] 没有。</d> At 07.30 (S2): <d>[Chinese] 能等我下班吧？</d> At 08.10 (S1): <d>[Chinese] 能。</d> At 08.80 (S2): <d>[Chinese] 那先处着？</d> At 10.40 (S2): <d>[Chinese] 那就处处看。</d> Say each line exactly once, in this exact order; no line repeats, no reordering, quick back-and-forth timing; nothing is said after the last line. No on-screen text, no subtitles, no third person. No readable phone text, no brand names.\noverall_soundscape: living room ambience, slight sofa creak, a glass set on wood.\nnon_diegetic_music: none.",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, camera slowly pushes in, medium full shot, both people fully in frame head to feet, no cuts, no close-ups, no insert shot, no macro shot. Modern Chinese apartment living room: grey sofa, wooden coffee table, tiled floor, curtain window with daylight, a glass of water, cushions. S1 is a 27-year-old Chinese man, round-neck sweater, short hair. S2 is a 27-year-old Chinese woman, home knit top, hair loosely tied. The woman leans forward and rocks her upper body, ticking off questions on her fingers faster and faster with big hand gestures; the man nods, repeatedly holds up his palms, shifts his weight and leans in and out; both stay animated through the whole shot.  At 00.30 (S2): <d>[Chinese] 你是只喜欢女的吧？</d> At 01.30 (S1): <d>[Chinese] 是。</d> At 01.90 (S2): <d>[Chinese] 身体没毛病吧？</d> At 02.70 (S1): <d>[Chinese] 没有。</d> At 03.30 (S2): <d>[Chinese] 脾气好吧？</d> At 04.00 (S1): <d>[Chinese] 好。</d> At 04.60 (S2): <d>[Chinese] 会做饭吧？</d> At 05.30 (S1): <d>[Chinese] 会。</d> At 05.90 (S2): <d>[Chinese] 家里没意见吧？</d> At 06.70 (S1): <d>[Chinese] 没有。</d> At 07.30 (S2): <d>[Chinese] 能等我下班吧？</d> At 08.10 (S1): <d>[Chinese] 能。</d> At 08.80 (S2): <d>[Chinese] 那先处着？</d> At 10.40 (S2): <d>[Chinese] 那就处处看。</d> Say each line exactly once, in this exact order; no line repeats, no reordering, quick back-and-forth timing; nothing is said after the last line. No on-screen text, no subtitles, no third person. No readable phone text, no brand names.\noverall_soundscape: living room ambience, slight sofa creak, a glass set on wood.\nnon_diegetic_music: none.",
    "ref": ""
   },
   {
-   "dur": 6.0,
-   "start": 29.0,
-   "end": 35.0,
-   "frames": 144,
+   "dur": 6.583,
+   "start": 30.375,
+   "end": 36.958,
+   "frames": 158,
    "line": "先说好，我是替我姐来的。 那你姐什么条件？",
    "action": "The man suddenly raises ONE INDEX FINGER, sits up straight and looks straight at the woman; she freezes with her mouth open, then tilts her head. ",
    "seed": 88420004,
@@ -76,14 +76,14 @@
   ],
   "our_reversal_note": "31–33s 反转位同位置；**内容换**（原「我之前是男的」→「先说好，我是替我姐来的。」；不碰性别/性向）",
   "our_shots": 4,
-  "our_duration_s": 35.0,
-  "our_mean_shot_s": 8.75,
+  "our_duration_s": 36.958,
+  "our_mean_shot_s": 9.24,
   "cut_map": [
-   7.5,
-   18.0,
-   29.0
+   8.0,
+   18.833,
+   30.375
   ],
-  "cut_map_note": "3 切点 7.5/18.0/29.0（4 镜 7.5/10.5/11.0/6.0=35.0s；≤14s/镜）",
+  "cut_map_note": "3 切点 [8.0, 18.833, 30.375]（4 镜 [8.0, 10.833, 11.542, 6.583] = 36.958s；887 帧 CFR24）",
   "fictional_note": "剧情虚构演绎 · AI 生成",
   "bgm": "自制 ACE-Step：remake-lovevs-light（非原曲/无原声）",
   "rewritten_lines": [
@@ -107,12 +107,15 @@
    "先说好，我是替我姐来的。",
    "那你姐什么条件？"
   ],
-  "refs": "content/output/20261223-remake-lovevs/refs-lovevs/：R1-man / R2-woman / R3-room / R4-props（4 张锁脸；G0 已签）"
+  "refs": "content/output/20261223-remake-lovevs/refs-lovevs/：R1-man / R2-woman / R3-room / R4-props（4 张锁脸；G0 已签）",
+  "our_cuts_per_min": 4.9,
+  "refit_note": "2026-12-21 09:30 4 镜实长 8.0/10.833/11.542/6.583=36.958s（887 帧）；镜3 seed 89420003（E4 修）"
  },
  "demand": {
   "signal": "翻拍爆款：原片转发/赞 1.9×（5,449/2,908）",
   "evidence": "L1：小红书原片 0:38（半彩AI）赞 2,908/评 144/藏 804/转 5,449；素材 research/refs/2026-12-20-rednote-love-vs.{mp4,asr.txt,notes.md}",
   "evidence_level": "L1",
   "test_only": false
- }
+ },
+ "duration_target": 36.958
 }

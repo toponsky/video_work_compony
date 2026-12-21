@@ -144,3 +144,23 @@
 - 羽绒服别干洗（20261219-insight-down / insight / 发布 2026-12-19 08:31 UTC / 35.7h）：播放 249，完播率 0.1928，AVG 10.3s，点赞 0，评论 0，转发 1；基线（近7日insight, n=6）中位：播放 532.5，完播 0.2233，AVG 8.2s → 未核（数据过期 4.7h，本轮没采到新数；不能据此判正常/异常）  [snap=OK]｜data_ok=false｜reason=OK｜match=title  低播放
 
 本轮 1 条，异常 0 条
+
+## 2026-12-21 07:52 GMT 12h 判点
+- 我妈问我快递到哪了（20261216-c26-parcel-3shot / c26 / 发布 2026-12-20 12:31 UTC / 19.4h）：播放 403，完播率 0.0993，AVG 7.7s，点赞 0，评论 0，转发 0；基线（近7日c26, n=14）中位：播放 979.5，完播 0.3664，AVG 11.5s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+- 电热毯别折叠着用（20261220-insight-blanket / insight / 发布 2026-12-20 08:31 UTC / 23.4h）：播放 400，完播率 0.2075，AVG 8.9s，点赞 0，评论 0，转发 0；基线（近7日insight, n=7）中位：播放 423，完播 0.2199，AVG 8.5s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- AI 绘画接不了单的 5 个原因——我们踩过的坑（20261217-longform-03 / longform / 发布 2026-12-19 18:04 UTC / 37.8h）：播放 189，完播率 0.0159，AVG 10.7s，点赞 0，评论 0，转发 0；基线（近7日longform, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 毛衣里掉出钱（20261214-c28-sweater / c28 / 发布 2026-12-19 18:01 UTC / 37.9h）：播放 458，完播率 0.3253，AVG 9.3s，点赞 0，评论 0，转发 0；基线（近7日c28, n=15）中位：播放 1500，完播 0.4018，AVG 11.7s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+- 狗比我先上桌（20261216-c27-dogtable / c27 / 发布 2026-12-19 12:31 UTC / 43.4h）：播放 461，完播率 0.2017，AVG 16.0s，点赞 1，评论 0，转发 0；基线（近7日c27, n=15）中位：播放 1500，完播 0.4018，AVG 11.7s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+- 羽绒服别干洗（20261219-insight-down / insight / 发布 2026-12-19 08:31 UTC / 47.4h）：播放 252，完播率 0.1905，AVG 10.2s，点赞 0，评论 0，转发 1；基线（近7日insight, n=6）中位：播放 533.0，完播 0.2231，AVG 8.2s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 6 条，异常 4 条
+
+## 2026-12-21 12:14 GMT 12h 判点
+- AI 视频为什么「一眼假」——我们踩过的 5 个坑（20261217-longform-04 / longform / 发布 2026-12-20 23:45 UTC / 12.5h）：播放 138，完播率 0.0292，AVG 14.6s，点赞 0，评论 0，转发 1；基线（近7日longform, n=1）中位：播放 190，完播 0.0158，AVG 10.6s → 异常: 高完播低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  高完播低播放
+
+本轮 1 条，异常 1 条
+
+## 2026-12-21 12:16 GMT 12h 判点
+- AI 视频为什么「一眼假」——我们踩过的 5 个坑（20261217-longform-04 / longform / 发布 2026-12-20 23:45 UTC / 12.5h）：播放 138，完播率 0.0292，AVG 14.6s，点赞 0，评论 0，转发 1；基线（近7日longform, n=1）中位：播放 190，完播 0.0158，AVG 10.6s → 异常: 高完播低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  高完播低播放
+
+本轮 1 条，异常 1 条

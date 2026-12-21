@@ -1,6 +1,11 @@
 {
  "index": 5,
- "captured_at": "2026-11-26T23:19:20+0000",
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "我妈说给我寄了个伴儿，结果是只狗。快递点打电话：姐，你这儿有只狗。我抱回家，一进门它直奔饭桌；我打电话问我妈：这狗怎么比我上桌还快？她说狗认生，得先喂熟，让它先吃。我说那我呢——她说你后吃，它年纪比你大。本视频由 AI 生成。#搞笑 #我妈",
+  "date": "2026/12/19"
+ },
+ "captured_at": "2026-12-21T05:33:28+0000",
  "label_xy": [
   506,
   763
@@ -8,87 +13,87 @@
  "series": [
   {
    "t": 0,
-   "retention": 99.5
+   "retention": 99.4
   },
   {
    "t": 5,
-   "retention": 83.2
+   "retention": 84.5
   },
   {
    "t": 10,
-   "retention": 66.8
+   "retention": 70.8
   },
   {
    "t": 15,
-   "retention": 49.5
+   "retention": 54.7
   },
   {
    "t": 20,
-   "retention": 33.2
+   "retention": 39.8
   },
   {
    "t": 25,
-   "retention": 16.4
+   "retention": 26.1
   },
   {
    "t": 30,
-   "retention": 5.1
+   "retention": 14.9
   },
   {
    "t": 35,
-   "retention": 5.1
+   "retention": 12.4
   },
   {
    "t": 40,
-   "retention": 5.1
+   "retention": 9.9
   },
   {
    "t": 45,
-   "retention": 5.1
+   "retention": 8.7
   },
   {
    "t": 50,
-   "retention": 5.1
+   "retention": 6.2
   },
   {
    "t": 55,
-   "retention": 5.1
+   "retention": 3.7
   },
   {
    "t": 60,
-   "retention": 5.1
+   "retention": 2.5
   },
   {
    "t": 65,
-   "retention": 4.2
+   "retention": 1.2
   },
   {
    "t": 70,
-   "retention": 4.2
+   "retention": 0
   },
   {
    "t": 75,
-   "retention": 3.3
+   "retention": 0
   },
   {
    "t": 80,
-   "retention": 3.3
+   "retention": 0
   },
   {
    "t": 85,
-   "retention": 3.3
+   "retention": 0
   },
   {
    "t": 90,
-   "retention": 3.3
+   "retention": 0
   },
   {
    "t": 95,
-   "retention": 2.3
+   "retention": 0
   },
   {
    "t": 100,
-   "retention": 2.3
+   "retention": 0
   }
  ]
 }

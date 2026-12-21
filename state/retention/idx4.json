@@ -2,10 +2,10 @@
  "index": 4,
  "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
  "row": {
-  "text": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成 2026/12/17 7.01% 7.14秒 2",
-  "date": "2026/12/17"
+  "text": "我妈又寄来一件旧毛衣，我说这颜色够土、正打算扔，一抖——掉出一沓钱！我妈说，这是让我买羽绒服的，怕我舍不得。老公想替我保管：“钱放我这。”我说想得美。我妈说，这钱是压箱底的，不是给你花的。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转",
+  "date": "2026/12/19"
  },
- "captured_at": "2026-12-18T20:39:47+0000",
+ "captured_at": "2026-12-21T05:32:59+0000",
  "label_xy": [
   506,
   763
@@ -13,87 +13,87 @@
  "series": [
   {
    "t": 0,
-   "retention": 99.5
+   "retention": 99.4
   },
   {
    "t": 5,
-   "retention": 82.7
+   "retention": 89.4
   },
   {
    "t": 10,
-   "retention": 65.9
+   "retention": 78.3
   },
   {
    "t": 15,
-   "retention": 47.7
+   "retention": 68.3
   },
   {
    "t": 20,
-   "retention": 30.8
+   "retention": 57.1
   },
   {
    "t": 25,
-   "retention": 14.5
+   "retention": 47.2
   },
   {
    "t": 30,
-   "retention": 14.5
+   "retention": 41.0
   },
   {
    "t": 35,
-   "retention": 13.6
+   "retention": 38.5
   },
   {
    "t": 40,
-   "retention": 13.6
+   "retention": 36.0
   },
   {
    "t": 45,
-   "retention": 12.6
+   "retention": 33.5
   },
   {
    "t": 50,
-   "retention": 12.6
+   "retention": 31.1
   },
   {
    "t": 55,
-   "retention": 11.7
+   "retention": 28.6
   },
   {
    "t": 60,
-   "retention": 11.7
+   "retention": 26.1
   },
   {
    "t": 65,
-   "retention": 10.7
+   "retention": 23.6
   },
   {
    "t": 70,
-   "retention": 9.8
+   "retention": 21.1
   },
   {
    "t": 75,
-   "retention": 9.8
+   "retention": 18.6
   },
   {
    "t": 80,
-   "retention": 8.9
+   "retention": 16.1
   },
   {
    "t": 85,
-   "retention": 8.9
+   "retention": 14.9
   },
   {
    "t": 90,
-   "retention": 7.9
+   "retention": 12.4
   },
   {
    "t": 95,
-   "retention": 7.9
+   "retention": 11.2
   },
   {
    "t": 100,
-   "retention": 7.0
+   "retention": 8.7
   }
  ]
 }

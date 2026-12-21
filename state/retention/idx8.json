@@ -1,0 +1,99 @@
+{
+ "index": 8,
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "我妈说家里的橘子熟了，给我寄了十斤。取出来一个个擦干净才装箱，袋底有张纸条，是我妈的字：今年咱家那棵树没结，这是村口买的；怕我嫌土，就说家里的。橘子皮都擦过了。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成 2026/12",
+  "date": "2026/12/18"
+ },
+ "captured_at": "2026-12-21T05:34:56+0000",
+ "label_xy": [
+  506,
+  763
+ ],
+ "series": [
+  {
+   "t": 0,
+   "retention": 99.5
+  },
+  {
+   "t": 5,
+   "retention": 84.6
+  },
+  {
+   "t": 10,
+   "retention": 69.2
+  },
+  {
+   "t": 15,
+   "retention": 52.8
+  },
+  {
+   "t": 20,
+   "retention": 37.9
+  },
+  {
+   "t": 25,
+   "retention": 22.9
+  },
+  {
+   "t": 30,
+   "retention": 22.9
+  },
+  {
+   "t": 35,
+   "retention": 22.0
+  },
+  {
+   "t": 40,
+   "retention": 21.0
+  },
+  {
+   "t": 45,
+   "retention": 21.0
+  },
+  {
+   "t": 50,
+   "retention": 20.1
+  },
+  {
+   "t": 55,
+   "retention": 19.2
+  },
+  {
+   "t": 60,
+   "retention": 18.2
+  },
+  {
+   "t": 65,
+   "retention": 17.3
+  },
+  {
+   "t": 70,
+   "retention": 16.4
+  },
+  {
+   "t": 75,
+   "retention": 15.4
+  },
+  {
+   "t": 80,
+   "retention": 14.5
+  },
+  {
+   "t": 85,
+   "retention": 13.6
+  },
+  {
+   "t": 90,
+   "retention": 13.6
+  },
+  {
+   "t": 95,
+   "retention": 12.6
+  },
+  {
+   "t": 100,
+   "retention": 12.6
+  }
+ ]
+}

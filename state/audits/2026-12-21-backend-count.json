@@ -1,0 +1,86 @@
+{
+ "day": "2026-12-21",
+ "checked_at": "2026-12-21T18:16:20+00:00",
+ "backend_count": 4,
+ "central_count": 4,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 4,
+ "central": [
+  {
+   "slug": "20261221-insight-purelife",
+   "title": "我妈的「纯过日子」哲学",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-21T18:03:18+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261216-c23-sausage",
+   "title": "我妈寄了二十斤腊肠",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-21T18:01:03+00:00",
+   "video_id": "UzFfBgAAxOSTMH9pP0jDkszT4DCaXumCIzUOkJYwwhC_BUJj7Q"
+  },
+  {
+   "slug": "20261216-c24-quilt",
+   "title": "我妈寄了一床棉被",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-21T12:31:01+00:00",
+   "video_id": "UzFfBgAAxMGTPBUtci3AkszT4DCapABH06AmeSRKyoHspLDJlw"
+  },
+  {
+   "slug": "20261221-comedy-shoes",
+   "title": "我妈寄来一箱鞋",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-21T08:31:17+00:00",
+   "video_id": "UzFfBgAAxMGTPBUtci3AkszT4DCapABH06AmeSRKyoHspLDJlw"
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15081678535077531689",
+   "short_title": "纯过日子别硬省",
+   "create_time": 1797876183,
+   "_iso": "2026-12-21T18:03:03+00:00",
+   "desc": "我妈眼里，日子就得\"纯过\"：旧衣抹布、玻璃罐存粮，什么都不舍得扔。可有些\"省\"，最后都变成了麻烦。本视频由 AI 生成。#生活真相 #纯过日子 #AI生成"
+  },
+  {
+   "object_id": "15081677399687761926",
+   "short_title": "我妈寄了二十斤腊肠",
+   "create_time": 1797876048,
+   "_iso": "2026-12-21T18:00:48+00:00",
+   "desc": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
+  {
+   "object_id": "15081511301470490672",
+   "short_title": "我妈寄了一床棉被",
+   "create_time": 1797856247,
+   "_iso": "2026-12-21T12:30:47+00:00",
+   "desc": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  },
+  {
+   "object_id": "15081390716996489237",
+   "short_title": "我妈寄来一箱鞋",
+   "create_time": 1797841872,
+   "_iso": "2026-12-21T08:31:12+00:00",
+   "desc": "我妈寄来一箱鞋，说「你每一步，我都留着」。打开箱子，全是磨穿了底的旧鞋——她一双都没舍得扔。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成"
+  }
+ ]
+}

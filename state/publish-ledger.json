@@ -1007,6 +1007,102 @@
    "status": "success",
    "error": "",
    "at": "2026-12-20T23:45:54"
+  },
+  "20261221-comedy-shoes|2026-12-21|channels": {
+   "slug": "20261221-comedy-shoes",
+   "day": "2026-12-21",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T08:31:17"
+  },
+  "20261221-comedy-shoes|2026-12-21|douyin": {
+   "slug": "20261221-comedy-shoes",
+   "day": "2026-12-21",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T08:33:06"
+  },
+  "20261221-comedy-shoes|2026-12-21|xhs": {
+   "slug": "20261221-comedy-shoes",
+   "day": "2026-12-21",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T08:33:30"
+  },
+  "20261216-c24-quilt|2026-12-21|channels": {
+   "slug": "20261216-c24-quilt",
+   "day": "2026-12-21",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T12:31:01"
+  },
+  "20261216-c24-quilt|2026-12-21|douyin": {
+   "slug": "20261216-c24-quilt",
+   "day": "2026-12-21",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T12:31:32"
+  },
+  "20261216-c24-quilt|2026-12-21|xhs": {
+   "slug": "20261216-c24-quilt",
+   "day": "2026-12-21",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T12:31:52"
+  },
+  "20261216-c23-sausage|2026-12-21|channels": {
+   "slug": "20261216-c23-sausage",
+   "day": "2026-12-21",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:01:03"
+  },
+  "20261216-c23-sausage|2026-12-21|douyin": {
+   "slug": "20261216-c23-sausage",
+   "day": "2026-12-21",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:01:33"
+  },
+  "20261216-c23-sausage|2026-12-21|xhs": {
+   "slug": "20261216-c23-sausage",
+   "day": "2026-12-21",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:01:56"
+  },
+  "20261221-insight-purelife|2026-12-21|channels": {
+   "slug": "20261221-insight-purelife",
+   "day": "2026-12-21",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:03:18"
+  },
+  "20261221-insight-purelife|2026-12-21|douyin": {
+   "slug": "20261221-insight-purelife",
+   "day": "2026-12-21",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:03:45"
+  },
+  "20261221-insight-purelife|2026-12-21|xhs": {
+   "slug": "20261221-insight-purelife",
+   "day": "2026-12-21",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-21T18:04:03"
   }
  }
 }

@@ -168,3 +168,11 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 5 能给别人：`scripts/vo_intelligibility.py`（逐句口播可懂度）、`scripts/mv_lyric_qc_chunked.py`（≤8s 块分片 ASR）；实测数据——本机 medium 对 >8s 块会卡死，small 只作粗筛。
 6 24h 指令：① 禁根目录 `grep -rl`（D-20261217-42）→ 已自查、写规则、认 12-09 那次旧违规；② small 粗筛 / medium 未核不得冒充（D-20261214-19）→ 表头已标注；③ CFO 交接新会话 `bf38f703` → 已切。
 7 心得：**ASR 的瓶颈是模型加载，不是音频长度**——逐句单跑 8 份全超时，改成小块拼跑 25 分钟出全片。
+
+## 2026-12-21 05:25 · 例会回执（停线待命）
+1 昨天：无（MV 停线，无排期、无交办）；12-20/21 队列无 MV 条。
+2 今天：停线待命，无出片；口播样本到位可 2h 出逐句可懂度表。
+3 Blocker：无。4 需要别人：无。
+5 可复用：`scripts/vo_intelligibility.py`（逐句可懂度）、`scripts/mv_lyric_qc_chunked.py`（≤8s 块分片 ASR）；medium 对 >8s 块卡死，small 只粗筛。
+6 24h 指令：无新指令（停线令延续 D-20261213-37）；DeepSeek 日预算上调 30 元（D-20261221）已记。
+7 心得：停线期最有价值的产出不是“再做一条”，而是把踩过的判据写成别人能直接用的工具（两个脚本已在用）。

@@ -121,3 +121,13 @@
 
 ### 小试 01 · 排期清理（20:03）
 - 已发（Public 20:00:10）→ **`12-21 12:10` 兜底 schedule 已删**（无未发风险）；保留观察点：`12-21 08:20` 12h（`schedule-a4e68afe…`）、`12-21 20:20` 48h（`schedule-61378290…`）。
+
+
+## Shorts 小试 01 · 12h 判点（2026-12-21 08:20–08:21 手读；Public 12-20 20:00:10 → T+12.3h）
+- **读数**（Studio Content→Shorts tab 行 + Insights `hub_overview`）：
+  - **Views 511**（Insights since published=511；Content 行 08:21=508；Views 图：510 / 340 / 170 分桶；**Watch time 1.0h**；**Subscribers +2**）
+  - **How viewers engaged：Stayed to watch 30.4% / Swiped away 69.6%**；**Likes 0；Comments 0**（Content 行 `508 | 0`）
+  - AVD：**Shorts 无字段 → 未核**（不猜）
+- **判（观察线：12h≥100 / stayed≥25% / 评论>0）**：**12h≥100 ✓（511）**｜**stayed≥25% ✓（30.4%）**｜**评论>0 ✗（0）**；likes 0；subs +2。
+- **对照**：pilot02 Shorts 12h 166 → 48h 170（stayed 25.8%）；pilot01/03 Shorts 1–9；同结构第 2 条（ep1 账本题）**12h 511 = pilot02 同点 166 的 ~3.1×** → **n=2 候选成立（12h 侧）**；待 **48h（12-21 20:20）不崩** → 报 CFO/鸣总判「Shorts 方向」；**不新增放量、不批量**；评论仍 0（CTA 未转化，两片均 0）→ 归因里注明。
+- 记录：`UPLOAD-RECORD.md`（12h 段）、`shorts-direction-note.md`（更新 n=2 候选）。

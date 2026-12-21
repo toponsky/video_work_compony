@@ -1,6 +1,11 @@
 {
  "index": 6,
- "captured_at": "2026-11-26T23:19:50+0000",
+ "title": ":host { --Finder-primary: #fa9d3b; --Finder-primary_hover: #faa64e; --Finder-primary_active: #e08c34; }",
+ "row": {
+  "text": "羽绒服别干洗！干洗后结成一团、塌下去、不蓬了；水洗晾干拍松才蓬。看水洗标，水洗拍松。转给那个把羽绒服送干洗的。本视频由 AI 生成。#生活小妙招 #羽绒服 #干洗 #AI生成 2026/12/19 19.05% 10.22秒 252 0 0",
+  "date": "2026/12/19"
+ },
+ "captured_at": "2026-12-21T05:33:57+0000",
  "label_xy": [
   506,
   763
@@ -12,7 +17,7 @@
   },
   {
    "t": 5,
-   "retention": 87.6
+   "retention": 88.2
   },
   {
    "t": 10,
@@ -20,75 +25,75 @@
   },
   {
    "t": 15,
-   "retention": 62.7
+   "retention": 63.4
   },
   {
    "t": 20,
-   "retention": 50.9
+   "retention": 52.2
   },
   {
    "t": 25,
-   "retention": 46.0
-  },
-  {
-   "t": 30,
-   "retention": 42.2
-  },
-  {
-   "t": 35,
    "retention": 39.8
   },
   {
-   "t": 40,
-   "retention": 36.0
+   "t": 30,
+   "retention": 31.1
   },
   {
-   "t": 45,
-   "retention": 32.3
-  },
-  {
-   "t": 50,
+   "t": 35,
    "retention": 28.6
   },
   {
-   "t": 55,
+   "t": 40,
    "retention": 26.1
   },
   {
-   "t": 60,
+   "t": 45,
    "retention": 23.6
   },
   {
-   "t": 65,
+   "t": 50,
    "retention": 21.1
   },
   {
-   "t": 70,
+   "t": 55,
    "retention": 18.6
   },
   {
-   "t": 75,
+   "t": 60,
    "retention": 16.1
   },
   {
-   "t": 80,
-   "retention": 13.7
-  },
-  {
-   "t": 85,
+   "t": 65,
    "retention": 12.4
   },
   {
-   "t": 90,
-   "retention": 11.2
-  },
-  {
-   "t": 95,
+   "t": 70,
    "retention": 9.9
   },
   {
+   "t": 75,
+   "retention": 7.5
+  },
+  {
+   "t": 80,
+   "retention": 3.7
+  },
+  {
+   "t": 85,
+   "retention": 1.2
+  },
+  {
+   "t": 90,
+   "retention": 0
+  },
+  {
+   "t": 95,
+   "retention": 0
+  },
+  {
    "t": 100,
-   "retention": 8.7
+   "retention": 0
   }
  ]
 }
