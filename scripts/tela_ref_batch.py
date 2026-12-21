@@ -51,7 +51,7 @@ def parse_shots(spec_shots, spec):
         refs = sh.get("ref", a.get("refs")) or []
         if isinstance(refs, str):
             refs = [refs]
-        if not refs:
+        if not refs and not a.get("allow_no_ref"):
             raise SystemExit(f"shot {i}: 缺 ref（锁脸参考图）")
         fr = sh.get("frames")
         if not fr:
@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--retry", type=int, default=1)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep", action="store_true", help="已存在的 clip 跳过")
+    ap.add_argument("--allow-no-ref", action="store_true",
+                    help="允许部分镜无 ref（纯文生镜；如 growup 总账 6 镜）")
     a = ap.parse_args()
 
     spec = json.load(open(a.spec, encoding="utf-8"))
