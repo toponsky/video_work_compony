@@ -9,6 +9,8 @@
   B. GET 失败（500）→ 读不到原行 → fail-closed：POST body status=published_partial、note 含「union 未核」；queue 同步 published_partial+last_error（c7076da）；不覆盖
   C. POST 后 Pi 被写成 ['sph']（模拟旧覆盖）→ 自检打印 PLATFORMS_LOST 并自动 PATCH union 回 3 平台
   D. GET ?day= 未命中 → 全量 GET /api/company 兜底命中 → POST body platforms = 3 个、status=published
+  E. 新 slug（GET 200 但无原行）→ 新发布：POST status=published、platforms=['sph']；queue=published、
+     无 QUEUE_PARTIAL / 无 PLATFORMS_LOST / 无 PATCH（425e8b0：fail-closed 只留给 GET 失败）
 
 用法：python3 scripts/tests/test_publish_sph_union.py
 """
@@ -56,6 +58,8 @@ class MockPi:
             if method == "GET" and path == "/api/company":
                 if self.scenario == "B":
                     return 500, {"error": "mock 500"}
+                if self.scenario == "E" and not self.posts:
+                    return 200, {"items": []}   # 新 slug：GET 200 但无原行
                 if self.scenario == "D" and "day" in query:
                     return 200, {"items": []}
                 return 200, {"items": [dict(self.row)]}
@@ -248,6 +252,21 @@ def main():
         p = pd[0]
         check("D2 全量兜底 union → 3 平台", sorted(p.get("platforms") or []) == ["douyin", "sph", "xhs"], p.get("platforms"))
         check("D3 status=published", p.get("status") == "published", p.get("status"))
+
+    # E：新 slug（GET 200 无原行）→ 新发布 published；无 QUEUE_PARTIAL/无 PATCH（425e8b0）
+    e = run_case("E")
+    pe = e["pi"].posts
+    check("E1 POST 一次", len(pe) == 1, pe)
+    if pe:
+        p = pe[0]
+        check("E2 新发布 platforms=['sph']", p.get("platforms") == ["sph"], p.get("platforms"))
+        check("E3 新发布 status=published（不误判 partial）", p.get("status") == "published", p.get("status"))
+    eq = e["queue"]["items"][0]
+    check("E4 queue=published 无 last_error", eq.get("status") == "published" and not eq.get("last_error"),
+          (eq.get("status"), eq.get("last_error")))
+    check("E5 无 QUEUE_PARTIAL/PLATFORMS_LOST/无 PATCH",
+          "QUEUE_PARTIAL" not in e["out"] and "PLATFORMS_LOST" not in e["out"] and not e["pi"].patches,
+          (e["out"][-200:], e["pi"].patches))
 
     npass = sum(1 for _, ok, _ in results if ok)
     print(f"\n=== {npass}/{len(results)} PASS ===")
