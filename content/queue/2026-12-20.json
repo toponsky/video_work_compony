@@ -106,7 +106,7 @@
    "title": "AI 视频为什么「一眼假」——我们踩过的 5 个坑",
    "short": "AI视频为什么一眼假",
    "desc": "AI 视频为什么「一眼假」？我们踩过的 5 个坑：动作戏做不出来、跨镜换脸、口型对不上、屏幕文字数字糊、光位质感不统一。3 分钟主力长口播。本视频由 AI 生成。#AI视频 #AI绘画 #副业 #AI生成",
-   "status": "published_partial",
+   "status": "published",
    "platform": "sph",
    "line": "长口播",
    "gate": "ready",
@@ -115,13 +115,13 @@
    "qc": "content/output/20261217-longform-04/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "lf04 v2 返工完成（hook 口播 2.0s 起 + 58 条 + 300 秒级 + 爆款 3 条 + 新卡 + v2 字幕 + 左下角标 + WAV 源）；final 20a4c5cb / 178.74s / 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca=20a4c5cb；gate 1 OK；12-20 slot5（18:00）；12-19 22:30 建队 确认。｜2026-12-19 22:30 建队班：s5 复核 ready；title/short/desc 占位改正式发布文案（title 按 spec《AI 视频为什么「一眼假」——我们踩过的 5 个坑》）；sha/签核未动；无已签备选。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph",
+   "note": "lf04 v2 返工完成（hook 口播 2.0s 起 + 58 条 + 300 秒级 + 爆款 3 条 + 新卡 + v2 字幕 + 左下角标 + WAV 源）；final 20a4c5cb / 178.74s / 07:16；qc 07:22:05 fails=[]；human 审查部 07:22:05；qca=20a4c5cb；gate 1 OK；12-20 slot5（18:00）；12-19 22:30 建队 确认。｜2026-12-19 22:30 建队班：s5 复核 ready；title/short/desc 占位改正式发布文案（title 按 spec《AI 视频为什么「一眼假」——我们踩过的 5 个坑》）；sha/签核未动；无已签备选。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph｜12-20 23:45 补 sph 成功：clipKey **15081125761680739496**（23:45:54，API 直发）；原缺视频号 300342 已闭环；**中台 platforms 被 publish_sph_api 覆盖为 ['sph']（union 21f9a5a 未生效，复发，已报开发部）→ 23:47 已 PATCH merge 回 [sph,douyin,xhs]**；dy 18:01:33 / xhs 18:01:58 保持",
    "backup_note": "无已签备选（池 G5-可用 0）；不写 backup；若 lf04 异常 → 空槽报备 + 值班/CFO 裁，不硬凑。",
    "sha256": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c",
    "duration": 178.74,
    "qcheck": "四查+闸全过（2026-12-17 11:22 值班 回填；2026-12-19 22:30 建队班复核）：qc 07:22:05 > final 07:16:51；fails=[]；human_checked 审查部 2026-12-17T07:22:05 六项 + sha256_12=20a4c5cb799f + qc_sha12=07f9a4daa3a6；qca=20a4c5cb799f=final 实测；gate_align 1 OK/0 FAIL；audio_gap OK 0.06（178.74/178.68）；LUFS −16.0 / TP −1.9；E4 0（scene gt 0.35 0 命中）；badge 左下全片；ass_lint 34 events/0 FAIL/12 warn（非标点断行但词完整）；subject_ratio DH min 16.76；ASR medium 切片核数字全对（DH min 0.655 内容对；ch05 0.289、ch06 0.485 为数字/同音，medium 核数字对）；vo_qc PASS；未发布（/api/company 无 / queue_audit WAIT）",
    "sha": "20a4c5cb799f9211c34beb35ee050ff1cd2547f949434036f1e7b5b174622d0c",
-   "published_at": "2026-12-20T18:01:59.203342+00:00"
+   "published_at": "2026-12-20T23:45:54+00:00"
   }
  ],
  "fallback_pool": {

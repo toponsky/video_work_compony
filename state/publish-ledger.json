@@ -999,6 +999,14 @@
    "status": "success",
    "error": "",
    "at": "2026-12-20T18:01:58"
+  },
+  "20261217-longform-04|2026-12-20|channels": {
+   "slug": "20261217-longform-04",
+   "day": "2026-12-20",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-20T23:45:54"
   }
  }
 }

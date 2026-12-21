@@ -1,133 +1,266 @@
 {
- "date": "2026-12-21",
- "weekday": "周一",
- "schedule": {
-  "08:30": [
-   1,
-   2
+  "day": "2026-12-21",
+  "date": "2026-12-21",
+  "weekday": "周一",
+  "platform": "sph",
+  "built_at": "2026-12-20T19:50:00+00:00",
+  "built_by": "开发部 · 22:30 建队班（2026-12-20 22:30 正点；草稿 12-20 19:50 协调员建；定盘 12-21；只建队列，不出片/不渲染/不发布/不注册中台）",
+  "built_actual_at": "2026-12-20T22:32:44+00:00",
+  "profile": "Profile 2",
+  "note": "12-21（周一）：08:30 只发 s2 鞋（s1 空，D-20261218-09 新闻 B 周更 12-23 首期，空档报备）；12:30 s3 c24-quilt 2镜；18:00 s4 c23-sausage 2镜 + s5 纯日子；12-21 = 4/4 ready + empty[1]。4 条均审查部 G5 终签（s2 鞋 2026-12-18T18:35:03 / s3 c24 2026-12-17T20:55:24 / s4 c23 2026-12-17T20:55:24 / s5 纯日子 2026-12-17T19:43:16），四查+闸全过（qc.json 在 / fails=[] / human_checked 审查部六项齐 / qc 新于 final / sha 对账一致）；同日生活真相=1（纯日子）✓。只建队列：不出片/不渲染/不发布/不注册中台；s1 空槽报备、不硬凑、不挪已排片、不拿未签片顶。",
+  "schedule": {
+    "08:30": [
+      1,
+      2
+    ],
+    "12:30": [
+      3
+    ],
+    "18:00": [
+      4,
+      5
+    ]
+  },
+  "schedule_note": "12-21（周一；D-20261218-09 新闻 B 周更 12-23 首期）：08:30 只发 [2 鞋]（s1 空 报备）；12:30 [3 c24-quilt 2镜]；18:00 [4 c23-sausage 2镜 + 5 纯日子]；s1 空（empty[1]）。",
+  "empty_slots": [
+    1
   ],
-  "12:30": [
-   3
+  "empty_slots_note": "[1]（s1 空：D-20261218-09 12-21 不排新闻（B 周更 12-23 首期），空档报备）；s2 鞋 1513fd726a41 / s3 c24-quilt 2镜 1904888387d5 / s4 c23-sausage 2镜 a5143304459d / s5 纯日子 ebc185d3d26a = 4 ready；08:30 只发 [2 鞋] / 12:30 [3] / 18:00 [4+5]。",
+  "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-21 生活真相 = 纯日子 1 条 ✓。",
+  "gate_state": {
+    "signed_ready_now": 4,
+    "signed_ready_now_note": "slot2 鞋 1513fd726a41（审查部 2026-12-18T18:35:03；qc_sha12=6dd05017f98d）/ slot3 c24-quilt 2镜 1904888387d5（审查部 2026-12-17T20:55:24；qc_sha12=d3cefcbbf954）/ slot4 c23-sausage 2镜 a5143304459d（审查部 2026-12-17T20:55:24；qc_sha12=dc432608dad7）/ slot5 纯日子 ebc185d3d26a（审查部 2026-12-17T19:43:16；qc_sha12=9540353a8171）；slot1 空（D-20261218-09 新闻 B 周更 12-23 首期；12-21 空档报备）",
+    "qc_blocked": "0 条未签核进队；4/4 ready 四查+闸全过（qc.json 存在 / fails=[] / human_checked 审查部六项齐 / qc 新于 final / final sha 对账一致）；s1 空槽报备（不硬凑、不挪已排片、不拿未签片顶）",
+    "verified_at": "2026-12-20T22:32:44+00:00",
+    "verified_by": "开发部 · 22:30 建队班（2026-12-20 22:30 正点复核）"
+  },
+  "open_risks": [
+    "sph 登录：12-20 15:46 起掉（300342；21:30 看守到点未恢复）→ 12-20 18:00 lf04 已 published_partial（缺视频号）；12-21 08:00/08:15 双检；未恢复 → 08:30 降级 dy+xhs + partial + 飞书 + 日报，不许静默；恢复后补 lf04 与 12-21 的 sph；TTL≈24h → 12-21 14:00–15:00 主动检",
+    "池 G5 可用 1（g5_available 22:30：G5 已签 35 / 已排 31 / free=['20261216-c26-parcel']）<3 → 实质备片缺口；补池计划 owner 产品部+开发部（当日）；本班按 CFO D-20261218-04 仅 WARN/点名、不额外飞书",
+    "s1 空（D-20261218-09：新闻 B 周更 12-23 首期；12-21 不排新闻）→ empty[1] 已报备；08:30 只发 s2；不补旧闻、不拿未签片顶",
+    "12-21 23:30 夜班：growup 开工（→12-24 s4；12-21 12:30 spec）＋夜班收尾；条1 已 20:43:23 签（→12-22 s3 ready）、gudou `20261223-remake-gudou` 已 22:09:25 签（→12-26 s4 ready）；12-21 07:00 重渲已取消；12-22 夜班 相亲 A（→12-25 s4）；12-21 本班 0 生产（不占卡）",
+    "DeepSeek 12-20 22.34 元 > 15 上限（+7.34，连续第 2 天超）；12-21 起合并消息/短回复/免回执/非必要不用 pro（D-20261220-09）"
   ],
-  "18:00": [
-   4,
-   5
-  ]
- },
- "items": [
-  {
-   "slot": 2,
-   "slug": "20261221-comedy-shoes",
-   "file": "content/output/20261221-comedy-shoes/final.mp4",
-   "title": "我妈寄来一箱鞋",
-   "short": "我妈寄来一箱鞋",
-   "desc": "我妈寄来一箱鞋，说「你每一步，我都留着」。打开箱子，全是磨穿了底的旧鞋——她一双都没舍得扔。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "status": "ready",
-   "platform": "sph",
-   "line": "搞笑",
-   "gate": "ready",
-   "type": "short",
-   "spec": "content/2026-12-21/20261221-comedy-shoes.json",
-   "qc": "content/output/20261221-comedy-shoes/qc.json",
-   "sources": [],
-   "event_date": null,
-   "sha256": "1513fd726a418ae99b98104bf0cdcae70fd41d533691fb5dd9d80f38ed4a3aa3",
-   "duration": 16.07,
-   "qcheck": "四查全过（2026-12-18 18:45 协调员回填）：审查部 G5 **2026-12-18T18:35:03**（qc_sha12=6dd05017f98d；sha 1513fd726a41 未变）；qc fails=[]；qca=1513fd726a41=实算；E4 hits=[]（warn 11.625/0.323 <0.35；v1 10.375/0.356 已消除；boundary 8.0）；ASR 1.0/0.97（末句「你每一步，我都留着」完整）；0–3.0s 标题字「我妈寄来一箱鞋」7 字；短标题 7 字无标点；badge 左下 0.04545；无字幕；−15.04/peak −3.4；gap 0.0；motion 2.5；成片 16.07 vs refit 16.29（−0.22 在 ±0.6 内）；16.07s / 11,917,386B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
-   "note": "【18:45 协调员回填】12-21 s2 = 搞笑《我妈寄来一箱鞋》（v2 重渲：v1 E4=0.356 镜内硬切 → D-10 裁不硬送审 → 18:10 s2_v2 重渲 → 18:21 final/18:24 lufs156/18:28 送审 → 审查部 18:35:03 签；E4 hits=[]）；成片 16.07s（refit 16.29；spec 15.1±0.6 含 freeze 1.0；punch freeze_start 15.1 贴边、ASR 末句完整；审查部注记：spec note 仍 15.1 → 请 R&D 回填实测 2 镜 8.0/7.292/refit 16.29/成片 16.07）；母题（雪→鞋 单变量）/暖落点「你每一步，我都留着」/末镜大动作（举磨穿鞋底对镜头 13.5–15.9s）；留档 final-v2-lufs156。"
+  "owner_decisions_needed": [],
+  "items": [
+    {
+      "slot": 2,
+      "slug": "20261221-comedy-shoes",
+      "file": "content/output/20261221-comedy-shoes/final.mp4",
+      "title": "我妈寄来一箱鞋",
+      "short": "我妈寄来一箱鞋",
+      "desc": "我妈寄来一箱鞋，说「你每一步，我都留着」。打开箱子，全是磨穿了底的旧鞋——她一双都没舍得扔。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+      "status": "ready",
+      "platform": "sph",
+      "line": "搞笑",
+      "gate": "ready",
+      "type": "short",
+      "spec": "content/2026-12-21/20261221-comedy-shoes.json",
+      "qc": "content/output/20261221-comedy-shoes/qc.json",
+      "sources": [],
+      "event_date": null,
+      "sha256": "1513fd726a418ae99b98104bf0cdcae70fd41d533691fb5dd9d80f38ed4a3aa3",
+      "duration": 16.07,
+      "qcheck": "四查全过（2026-12-18 18:45 协调员回填）：审查部 G5 **2026-12-18T18:35:03**（qc_sha12=6dd05017f98d；sha 1513fd726a41 未变）；qc fails=[]；qca=1513fd726a41=实算；E4 hits=[]（warn 11.625/0.323 <0.35；v1 10.375/0.356 已消除；boundary 8.0）；ASR 1.0/0.97（末句「你每一步，我都留着」完整）；0–3.0s 标题字「我妈寄来一箱鞋」7 字；短标题 7 字无标点；badge 左下 0.04545；无字幕；−15.04/peak −3.4；gap 0.0；motion 2.5；成片 16.07 vs refit 16.29（−0.22 在 ±0.6 内）；16.07s / 11,917,386B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+      "note": "【18:45 协调员回填】12-21 s2 = 搞笑《我妈寄来一箱鞋》（v2 重渲：v1 E4=0.356 镜内硬切 → D-10 裁不硬送审 → 18:10 s2_v2 重渲 → 18:21 final/18:24 lufs156/18:28 送审 → 审查部 18:35:03 签；E4 hits=[]）；成片 16.07s（refit 16.29；spec 15.1±0.6 含 freeze 1.0；punch freeze_start 15.1 贴边、ASR 末句完整；审查部注记：spec note 仍 15.1 → 请 R&D 回填实测 2 镜 8.0/7.292/refit 16.29/成片 16.07）；母题（雪→鞋 单变量）/暖落点「你每一步，我都留着」/末镜大动作（举磨穿鞋底对镜头 13.5–15.9s）；留档 final-v2-lufs156。"
+    },
+    {
+      "slug": "20261216-c24-quilt",
+      "title": "我妈寄了一床棉被",
+      "short": "我妈寄了一床棉被",
+      "desc": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+      "spec": "content/2026-12-16/20261216-c24-quilt.json",
+      "qc": "content/output/20261216-c24-quilt/qc.json",
+      "sha": "1904888387d5",
+      "human": "2026-12-17T20:55:24",
+      "qcsha": "d3cefcbbf954",
+      "sign2": "",
+      "file": "content/output/20261216-c24-quilt/final.mp4",
+      "sha256": "1904888387d59d3ec24a7624160ba1a783740da97f173244c78625468d3291e4",
+      "status": "ready",
+      "gate": "ready",
+      "type": "short",
+      "line": "搞笑",
+      "platform": "sph",
+      "duration": 25.5,
+      "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:24**（qc_sha12=d3cefcbbf954；sha 1904888387d5 未变）；qc fails=[]；qca=1904888387d5=实算；E4 c24 1 命中@12.958=镜1→镜2 边界（±0.6 排除、镜内 0）/ c23 0；gap 0.01；badge 8/8 左下；短标题无标点；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 05:01:56）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s / 1080×1920；未发布。",
+      "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 **提前签 20:55:24**（06-qc 追加；签后未改 qc）→ ready；原 2 镜版（非 3 镜）；旧签 搞笑组 12-15 05:01:56 → 存 qc-v1-selfsign.json。",
+      "sources": [],
+      "event_date": null,
+      "slot": 3
+    },
+    {
+      "slug": "20261216-c23-sausage",
+      "title": "我妈寄了二十斤腊肠",
+      "short": "我妈寄了二十斤腊肠",
+      "desc": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
+      "spec": "content/2026-12-16/20261216-c23-sausage.json",
+      "qc": "content/output/20261216-c23-sausage/qc.json",
+      "sha": "a5143304459d",
+      "human": "2026-12-17T20:55:24",
+      "qcsha": "dc432608dad7",
+      "sign2": "",
+      "file": "content/output/20261216-c23-sausage/final.mp4",
+      "sha256": "a5143304459db00ffb9639451971a87cd14141c3232ab69d895a38de75c3cbb6",
+      "status": "ready",
+      "gate": "ready",
+      "type": "short",
+      "line": "搞笑",
+      "platform": "sph",
+      "duration": 25.5,
+      "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:24**（qc_sha12=dc432608dad7；sha a5143304459d 未变）；qc fails=[]；qca=a5143304459d=实算；E4 c24 1 命中@12.958=镜1→镜2 边界（±0.6 排除、镜内 0）/ c23 0；gap 0.01；badge 8/8 左下；短标题无标点；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 05:01:56）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s / 1080×1920；未发布。",
+      "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 **提前签 20:55:24**（06-qc 追加；签后未改 qc）→ ready；原 2 镜版（非 3 镜）；旧签 搞笑组 12-15 05:01:56 → 存 qc-v1-selfsign.json。",
+      "sources": [],
+      "event_date": null,
+      "slot": 4
+    },
+    {
+      "slot": 5,
+      "slug": "20261221-insight-purelife",
+      "file": "content/output/20261221-insight-purelife/final.mp4",
+      "title": "我妈的「纯过日子」哲学",
+      "short": "纯过日子别硬省",
+      "desc": "我妈眼里，日子就得\"纯过\"：旧衣抹布、玻璃罐存粮，什么都不舍得扔。可有些\"省\"，最后都变成了麻烦。本视频由 AI 生成。#生活真相 #纯过日子 #AI生成",
+      "status": "ready",
+      "platform": "sph",
+      "line": "生活真相",
+      "gate": "ready",
+      "type": "insight",
+      "spec": "content/2026-12-21/20261221-insight-purelife.json",
+      "qc": "content/output/20261221-insight-purelife/qc.json",
+      "sources": [],
+      "event_date": null,
+      "sha256": "ebc185d3d26a9cc35c0f2b26748d0bbea0ec776b5bfa54f0e7bc600a9dc5228a",
+      "duration": 14.62,
+      "qcheck": "四查全过（2026-12-17 19:50 协调员建队列回填）：审查部 G5 **2026-12-17T19:43:16**（六项；qc_sha12=9540353a8171；sha ebc185d3d26a 未变）；qc fails=[]；qca=ebc185d3d26a=实算；E4 0；gap 0.0；−14.7 LUFS / TP −3.9；badge 30/30（左下）；ass_lint 6 ev 0 FAIL（6 条单行）；0–3.0s 标题字「纯日子别硬省」；ASR 1.000/0.958（末句「我妈要骂我了」完整）；ratio 14.04–15.34；evidence null（非 0s 证据卡）；14.62s / 8,766,531B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+      "note": "【19:50 协调员建 12-21 队列】s5 = 纯日子《我妈的「纯过日子」哲学》（18:00 档）；final ebc185d3d26a / 14.62s / 8,766,531B / 18:24；审查部签 19:43:16（送审 18:36 → 签 19:43 = 67min，超 40min SLA，记流程非质量）；spec note 原 7.08/14.17 → 审查部已请改实测 7.292/14.584/14.62（非 qc）；依据行：外采话题「纯过日子」>千万/+893%（取数日 12-14）+ 辅助 7,508/+7.4%。"
+    }
+  ],
+  "fallback_pool": {
+    "note": "G5 可用 1（g5_available：G5 已签 35 / 已排 31 / free=['20261216-c26-parcel']）→ 唯一已签可上 5 档备片 `20261216-c26-parcel` 2镜 25.5s（审查部 2026-12-17T20:55:25 签；sha d8ab27cdce88）；12-21 s1 新闻空档按 D-09 不补旧闻/不拿旧片顶，s2-s5 已 4/4 ready → 留池备位、不挪已排片。其余池内 11 条为旧签/打回/YouTube 试点，见 blocked。",
+    "items": []
   },
-  {
-   "slug": "20261216-c24-quilt",
-   "title": "我妈寄了一床棉被",
-   "short": "我妈寄了一床棉被",
-   "desc": "我妈给自己做了床棉被，说买的化纤不保暖；我一看这尺寸，一床能盖俩人。她说不是给我，是给我儿子——他今年六岁。她说：我知道，他一米八，被子得做大点，他长得快。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "spec": "content/2026-12-16/20261216-c24-quilt.json",
-   "qc": "content/output/20261216-c24-quilt/qc.json",
-   "sha": "1904888387d5",
-   "human": "2026-12-17T20:55:24",
-   "qcsha": "d3cefcbbf954",
-   "sign2": "",
-   "file": "content/output/20261216-c24-quilt/final.mp4",
-   "sha256": "1904888387d59d3ec24a7624160ba1a783740da97f173244c78625468d3291e4",
-   "status": "ready",
-   "gate": "ready",
-   "type": "short",
-   "line": "搞笑",
-   "platform": "sph",
-   "duration": 25.5,
-   "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:24**（qc_sha12=d3cefcbbf954；sha 1904888387d5 未变）；qc fails=[]；qca=1904888387d5=实算；E4 c24 1 命中@12.958=镜1→镜2 边界（±0.6 排除、镜内 0）/ c23 0；gap 0.01；badge 8/8 左下；短标题无标点；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 05:01:56）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s / 1080×1920；未发布。",
-   "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 **提前签 20:55:24**（06-qc 追加；签后未改 qc）→ ready；原 2 镜版（非 3 镜）；旧签 搞笑组 12-15 05:01:56 → 存 qc-v1-selfsign.json。",
-   "sources": [],
-   "event_date": null,
-   "slot": 3
+  "blocked": [
+    {
+      "slug": "20261216-c26-parcel",
+      "type": "reserve_not_scheduled",
+      "reason": "G5 可用（审查部 2026-12-17T20:55:25 签；sha d8ab27cdce88；25.5s）；12-21 s1 空档按 D-09 不补旧闻/不拿旧片顶，s2-s5 已 4/4 ready → 留池备位、不挪已排片；非 QC 不合格。"
+    },
+    {
+      "slug": "20261216-c25-orange",
+      "type": "old_signer_needs_resign",
+      "reason": "2 镜 25.54s（ea066afba18f）；旧签 搞笑组 2026-12-15T14:51:21（无 qc_sha12）→ 需审查部重签；未重签 → 不得进 12-21（s2/s3/s4 均已有审查部终签片）；留池。"
+    },
+    {
+      "slug": "20261213-insight-toothpaste",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 生活真相组 2026-12-13T08:00:50（无 qc_sha12）→ 需审查部重签；12-21 生活真相已排 1 条（纯日子；daily_max_1）→ 不进。"
+    },
+    {
+      "slug": "20261213-insight-egg",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 生活真相组 2026-12-13T01:50:50（无 qc_sha12）→ 需审查部重签；12-21 生活真相已排 1 条（纯日子；daily_max_1）→ 不进。"
+    },
+    {
+      "slug": "20261212-insight-ricepot",
+      "type": "qc_rejected",
+      "reason": "旧签 生活真相组 2026-12-12T16:17:19（无 qc_sha12）；审查部 2026-12-16 17:20 打回（镜1 末段约 2.1s 未脚本化人声/乱语 + subs 时间码偏早；不重签）→ 禁用；buffer_scan 仍计入。"
+    },
+    {
+      "slug": "20261210-dance-rabbit-mei-b3",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 跳舞组 2026-12-10T03:45:46（无 qc_sha12）且缺 qc_assembly.final.sha → 需审查部重签；12-21 周一非舞日、s5 已排纯日子 → 不进。"
+    },
+    {
+      "slug": "20261209-dance-rabbit-mei-v6b",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 Owner 2026-12-09T09:09:55（无 qc_sha12）且缺 qc_assembly.final.sha → 需审查部重签；非舞日 → 不进。"
+    },
+    {
+      "slug": "20261213-dance-rabbit-mei-v11",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 跳舞组 2026-12-13T02:57:50（无 qc_sha12）→ 需审查部重签；非舞日 → 不进。"
+    },
+    {
+      "slug": "20261215-longform-01",
+      "type": "old_signer_needs_resign",
+      "reason": "旧签 产品部 2026-12-15T23:12:52（无 qc_sha12）；513.0s >120s G4 时长口径缺口；12-21 s5 已排纯日子 → 不进。"
+    },
+    {
+      "slug": "20261210-insight-fridge",
+      "type": "backup_only_old_signer",
+      "reason": "backup-only；旧签 生活真相组 2026-12-09T19:17:37（无 qc_sha12）且缺 qc_assembly.final.sha；美型/说教争议需 CFO/鸣总口径 + 审查部重签 → 不进。"
+    },
+    {
+      "slugs": [
+        "yt-pilot-01-top5",
+        "yt-pilot-02-tools",
+        "yt-pilot-03-snow"
+      ],
+      "type": "not_sph_slot",
+      "reason": "审查部签，但已发 YouTube 试点（非视频号 5 档备片；/api/company 不记 YouTube，故 buffer_scan 仍计入）→ 不进 12-21。"
+    }
+  ],
+  "sources": [
+    "company/23-quality-gate.md",
+    "demands/2026-12-20-tonight.md（CFO 20:00 定档 §八：12-21 = 4/4 ready + empty[1]；22:30 建队落盘）",
+    "state/policy.yaml（news weekdays_only；生活真相 daily_max_1；slot_map）",
+    "state/decisions.md（D-20261218-09 新闻 B 周更 12-23 首期；D-20261217-46 排期；D-20261220-09/10 条1 签与 12-22 回填）",
+    "content/queue/2026-12-20.json（今日 3 条：2 published + 1 published_partial；0 条 backup/ready 可结转）",
+    "state/buffer.json（2026-12-20T22:32:54 扫；approved 88；buffer 12 + backup 1）",
+    "content/output/20261221-comedy-shoes/qc.json、20261216-c24-quilt/qc.json、20261216-c23-sausage/qc.json、20261221-insight-purelife/qc.json",
+    "state/audit/2026-12-20-2230-queue-2026-12-21-audit.md（本班审计）",
+    "state/night-watch.md 22:34（20:00 预备段收口/建队核对：12-21 4/4+[1]；条1 20:43:23 → 12-22 s3；gudou 22:09:25 → 12-26 s4；12-21 07:00 重渲取消）"
+  ],
+  "reserved_slots": {},
+  "reserved_slots_note": "无 reserved：s2 鞋 已于 2026-12-18T18:35:03 审查部签核并回填；s1 为 D-09 结构性空档，不预留。",
+  "backlog": {
+    "line": "backlog 可上卡 12 条（backup-only 1 条）",
+    "buffer_items": 12,
+    "backup_only": 1,
+    "approved_total": 88,
+    "read_at": "2026-12-20T22:32:54+00:00",
+    "source": "python3 scripts/buffer_scan.py 首行：已签核 88 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 12 条 + backup-only 1 条（真实可用目标 6）",
+    "g5_usable": 1,
+    "real_usable_note": "N=12 为 buffer_scan 口径：3 条 yt-pilot（审查部签、已发 YouTube，非视频号 5 档）+ 8 条旧签/打回（b3 / toothpaste / v6b / ricepot / egg / c25-orange / longform-01 / v11；其中 ricepot 审查部 2026-12-16 17:20 打回禁用，b3/v6b 缺 qc_assembly.final.sha）+ 1 条 G5 可用（c26-parcel）+ 1 backup-only（fridge）。按 12-17 起 G5 终签=审查部口径：池内可上 5 档 = 1 条（c26-parcel，留池备位）。",
+    "alert_sent": false,
+    "reason": "N=12 ≥ 3（阈值 <3 才告警）→ 未调用 scripts/alert.py；无飞书告警。g5_available=1 <3 → WARN 点名 + 补池计划（owner 产品部+开发部），按 CFO D-20261218-04 不额外飞书。心跳 22:07/22:23 的 backlog-low（待渲可上卡 0；备片 12）是另一口径（D-20261214-42），非本行 N；本班不重复发。",
+    "g5_usable_note": "G5 可用 1 = 20261216-c26-parcel（审查部 2026-12-17T20:55:25 签、25.5s、sha d8ab27cdce88）；留池备位：12-21 s1 空档 D-09 不补旧闻/不拿旧片顶、s2-s5 已 4/4 ready，不挪已排片。补池计划 owner 产品部+开发部：① 12-21 送审查部重签池内旧签（优先 c25-orange 2镜 / toothpaste / egg；b3/v6b 缺 qc_assembly.final.sha 须补）→ 目标 12-21 22:30 建队前 G5 可用 ≥3；② 12-21/22 夜班新产（条1 重渲 / gudou）直进对应排期、不占池。"
   },
-  {
-   "slug": "20261216-c23-sausage",
-   "title": "我妈寄了二十斤腊肠",
-   "short": "我妈寄了二十斤腊肠",
-   "desc": "我妈又寄东西了：二十斤腊肠。上秤一称二十斤二两，多出来那二两她说那是绳子；灌的时候你爸一天尝了三十次咸淡——三十次，一次没吐。本视频由 AI 生成。#搞笑 #我妈寄的东西 #反转 #AI生成",
-   "spec": "content/2026-12-16/20261216-c23-sausage.json",
-   "qc": "content/output/20261216-c23-sausage/qc.json",
-   "sha": "a5143304459d",
-   "human": "2026-12-17T20:55:24",
-   "qcsha": "dc432608dad7",
-   "sign2": "",
-   "file": "content/output/20261216-c23-sausage/final.mp4",
-   "sha256": "a5143304459db00ffb9639451971a87cd14141c3232ab69d895a38de75c3cbb6",
-   "status": "ready",
-   "gate": "ready",
-   "type": "short",
-   "line": "搞笑",
-   "platform": "sph",
-   "duration": 25.5,
-   "qcheck": "四查全过（2026-12-17 21:05 协调员回填）：审查部 G5 **2026-12-17T20:55:24**（qc_sha12=dc432608dad7；sha a5143304459d 未变）；qc fails=[]；qca=a5143304459d=实算；E4 c24 1 命中@12.958=镜1→镜2 边界（±0.6 排除、镜内 0）/ c23 0；gap 0.01；badge 8/8 左下；短标题无标点；no-hook/不烧字幕（不追溯 #18）；旧签存 qc-v1-selfsign.json（搞笑组 12-15 05:01:56）；同 sha 不动内容；gate_align 1 OK/0 FAIL（我 21:05 复跑）；25.5s / 1080×1920；未发布。",
-   "note": "【21:05 协调员回填】池内重签（同 sha 旧签补指纹）：搞笑组 20:20 重出 qc + 20:32 送审（sheet-full.png 17 格）→ 审查部 **提前签 20:55:24**（06-qc 追加；签后未改 qc）→ ready；原 2 镜版（非 3 镜）；旧签 搞笑组 12-15 05:01:56 → 存 qc-v1-selfsign.json。",
-   "sources": [],
-   "event_date": null,
-   "slot": 4
+  "dual_metrics": {
+    "line": "备片 12/12｜待渲 0",
+    "X": 12,
+    "target": 12,
+    "Y": 0,
+    "g5_usable": 1,
+    "note": "X=12（buffer_scan 缓冲池；≥12）→ 公式口径无备片缺口；Y=0（12-21 队列 4 条全 ready、0 条 pending）→ 不触发 pending 告警。G5 可用 1 <3 → 实质备片缺口，已点名 + 补池计划 owner 产品部+开发部。"
   },
-  {
-   "slot": 5,
-   "slug": "20261221-insight-purelife",
-   "file": "content/output/20261221-insight-purelife/final.mp4",
-   "title": "我妈的「纯过日子」哲学",
-   "short": "纯过日子别硬省",
-   "desc": "我妈眼里，日子就得\"纯过\"：旧衣抹布、玻璃罐存粮，什么都不舍得扔。可有些\"省\"，最后都变成了麻烦。本视频由 AI 生成。#生活真相 #纯过日子 #AI生成",
-   "status": "ready",
-   "platform": "sph",
-   "line": "生活真相",
-   "gate": "ready",
-   "type": "insight",
-   "spec": "content/2026-12-21/20261221-insight-purelife.json",
-   "qc": "content/output/20261221-insight-purelife/qc.json",
-   "sources": [],
-   "event_date": null,
-   "sha256": "ebc185d3d26a9cc35c0f2b26748d0bbea0ec776b5bfa54f0e7bc600a9dc5228a",
-   "duration": 14.62,
-   "qcheck": "四查全过（2026-12-17 19:50 协调员建队列回填）：审查部 G5 **2026-12-17T19:43:16**（六项；qc_sha12=9540353a8171；sha ebc185d3d26a 未变）；qc fails=[]；qca=ebc185d3d26a=实算；E4 0；gap 0.0；−14.7 LUFS / TP −3.9；badge 30/30（左下）；ass_lint 6 ev 0 FAIL（6 条单行）；0–3.0s 标题字「纯日子别硬省」；ASR 1.000/0.958（末句「我妈要骂我了」完整）；ratio 14.04–15.34；evidence null（非 0s 证据卡）；14.62s / 8,766,531B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
-   "note": "【19:50 协调员建 12-21 队列】s5 = 纯日子《我妈的「纯过日子」哲学》（18:00 档）；final ebc185d3d26a / 14.62s / 8,766,531B / 18:24；审查部签 19:43:16（送审 18:36 → 签 19:43 = 67min，超 40min SLA，记流程非质量）；spec note 原 7.08/14.17 → 审查部已请改实测 7.292/14.584/14.62（非 qc）；依据行：外采话题「纯过日子」>千万/+893%（取数日 12-14）+ 辅助 7,508/+7.4%。"
-  }
- ],
- "empty_slots": [
-  1
- ],
- "note": "12-21（周一）建队草稿（19:50 协调员建；12-20 22:30 建队定盘）：s1 = 新闻（周一；待新闻组/建队回填）；s5 = 纯日子 ebc185d3d26a ready（19:43:16 签）；s2/s3/s4 空（empty[1,2,3,4] 报备；lf02 = 备位，过审即填 s2/s3/s4，未成空槽报备）；卡窗：10:00–12:00 适老化（12-22 s4）/ 16:00–17:00 舞 v16（12-22 s5）。 ｜20:20 值班 记：舞 v16 已 12-17 预备段 提前 上卡 → 12-21 16:00 卡窗 释放（若 顺延 则 保留）；12-21 16:00 若 无 顺延 → 卡 空 可 给 12-22 素材/备料。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-21 = s1 新闻（留位）+ s3 c24-quilt 2镜 + s4 c23-sausage 2镜 + s5 纯日子（4 条；s2 空）；washveg/toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s4 未签不列 items → empty[1,2,3,4]；gate_state signed 1；s1/s3/s4 reserved；notes/open/owner 同步。｜21:05 协调员：s3=c24-quilt 2镜（1904888387d5；签 20:55:24 / qc_sha12 d3cefcbbf954）、s4=c23-sausage 2镜（a5143304459d；签 20:55:24 / dc432608dad7）→ ready；s1 新闻待回填、s2 空 → empty[1,2]；s5 纯日子 ready；cadence: 生活真相 1（纯日子）✓。 ｜21:12 值班 修顶层：s3/s4 已回填 → signed 3；empty[1,2]；notes/open/owner 同步。 ｜10:25 值班 按 D-20261218-09：12-21 s1 不排新闻（空槽报备）；s2 留 鞋（明天 08:30 前 签 则 回填 → 4 可发 + empty[1]；未成 → empty[1,2]）。｜18:18 协调员：s1 新闻 = 空报备（CFO 10:15 D-09：新闻降 B 周更，12-23 首期；12-21/22 s1 空）；s2 = 搞笑《我妈寄来一箱鞋》`20261221-comedy-shoes`（v1 E4=0.356→D-10 裁不硬送审 → 18:09/18:10 s2_v2 重渲 → 18:22 strict_qc → 19:20 送审 → 审查部 19:30 前签 → 我回填 s2 ready）；s3 c24-quilt 2镜 / s4 c23-sausage 2镜 / s5 纯日子 ready；cadence：生活真相 1（纯日子）✓；建队 12-20 22:30 定盘。｜18:45 协调员：s2=鞋 v2 `1513fd726a41`（审 18:35:03）→ 12-21 = s2 鞋 + s3 c24-2镜 + s4 c23-2镜 + s5 纯日子 = **4 条 + s1 空（D-09 → empty[1]）**；cadence 生活真相 1（纯日子）✓。 ｜20:05 值班 修顶层：s2 鞋 已回填（1513fd726a41；审查部 18:35:03；fails=[]；motion 2.5；E4 0）→ signed 4；empty[1]；notes/rsv 同步。",
- "reserved_slots": {},
- "empty_slots_note": "[1]（s1 空：D-20261218-09 12-21 不排新闻（B 周更 12-23 首期），空档报备）；s2 鞋 1513fd726a41 / s3 c24-quilt 2镜 1904888387d5 / s4 c23-sausage 2镜 a5143304459d / s5 纯日子 ebc185d3d26a = 4 ready；08:30 只发 [2 鞋] / 12:30 [3] / 18:00 [4+5]。",
- "schedule_note": "12-21（CFO D-46 + D-09）：08:30 只发 [2 鞋]（s1 空 报备）；12:30 [3 c24-quilt 2镜]；18:00 [4 c23-sausage 2镜 + 5 纯日子]；s1 空（新闻 B 周更 12-23 首期；空档报备）；s2 鞋 已回填。",
- "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-21 生活真相 = 纯日子 1 条 ✓。",
- "gate_state": {
-  "signed_ready_now": 4,
-  "signed_ready_now_note": "slot2 鞋 1513fd726a41（审查部 18:35:03）、slot3 c24-quilt 2镜 1904888387d5、slot4 c23-sausage 2镜 a5143304459d、slot5 纯日子 ebc185d3d26a（审查部 19:43:16）ready；slot1 空（D-20261218-09 新闻 B 周更 12-23 首期；12-21 不排新闻，空档报备）"
- },
- "open_risks": [
-  "s1 新闻 12-20 17:00 定题（12-20 16:30 有题/无题；无题 → 空+报备）",
-  "s3/s4 重签 已 回填（21:0x）；s5 ready",
-  "空槽 [2]（D-46）"
- ],
- "owner_decisions_needed": [
-  "s1 新闻 题（12-20 定题）",
-  "s2 空（D-46）不补"
- ],
- "reviewed_by": "值班经理 db051b1d 2026-12-18T20:05 修顶层（s2 鞋 回填；signed 4；empty[1]）+ 复跑"
+  "built_checks": {
+    "by": "开发部 · 22:30 建队班（2026-12-20 22:30 正点；定盘 12-21）",
+    "at": "2026-12-20T22:32:44+00:00",
+    "note": "只建队列：不出片/不渲染/不发布/不注册中台；items 排期/slug/file/sha/签核保持（今晚生产单 §八 12-21=4/4+empty[1]）；仅补顶层元数据（day/platform/built_*/gate_state/backlog/dual_metrics 等）",
+    "buffer_scan": "python3 scripts/buffer_scan.py → 已签核 88 条；缓冲池 12 条 + backup-only 1 条（真实可用目标 6；N=12 ≥3 未告警）；scanned_at=2026-12-20T22:32:54",
+    "gate_align": "python3 scripts/gate_align.py --queue content/queue/2026-12-21.json → GATE_ALIGN_OK ×4；SUMMARY 4 OK / 0 FAIL",
+    "precheck": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-21.json → PRECHECK 4 条可发 / 0 条坏（0 条待渲，pending_only=[]）/ PRECHECK_OK；PRECHECK_DUE 到期检查 OK（当前 00:00；到期槽 无；day=2026-12-21）；WARN_SLOT4 为脚本旧文案，slot4=搞笑第二档 按 policy 合法",
+    "queue_audit": "python3 scripts/queue_audit.py 2026-12-21 → 2026-12-21 共 4 条：已发 0 / 被拒 0 / 待发 4 / 缺文件 0",
+    "pending_count": 0,
+    "g5_available": "python3 scripts/g5_available.py → G5_AVAILABLE 1（G5 已签 35，已排 31；free=['20261216-c26-parcel']）；WARN 池 G5 可用 <3 → 点名 + 补池计划 owner 产品部+开发部",
+    "alert": "N=12 ≥ 3 → 未触发 scripts/alert.py 飞书告警；X=12 ≥ 12 且 Y=0 → 不触发 pending 告警；g5_available=1 仅 WARN（不额外飞书）；心跳 22:07/22:23 的 backlog-low 为待渲可上卡 0 的另一口径，本班不重复发",
+    "empty_slots": [
+      1
+    ],
+    "empty_reason": "s1 周一：D-20261218-09 新闻 B 周更（12-23 首期）→ 12-21 不排新闻、空槽报备；不补旧闻、不挪已排片、不拿未签片顶"
+  },
+  "build_2230_verification": {
+    "verified_at": "2026-12-20T22:32:44+00:00",
+    "verified_by": "开发部 · 22:30 建队班（2026-12-20 22:30 正点）",
+    "verdict": "12-21 = 4/4 ready + empty[1]；四查 4/4 全过；gate_align 4 OK / 0 FAIL；precheck 4 可发 / 0 坏 / 0 待渲；0 条未签核进队；0 条今日候选结转",
+    "today_candidates": "content/queue/2026-12-20.json：3 条（2 published + 1 published_partial），0 条 status=backup/ready 且未发 → 无候选结转；fallback_pool.items=[]",
+    "four_checks": "4/4：qc.json 存在；fails=[]；human_checked 存在且 by=审查部、六项齐、sha256_12=final 实算 sha 前 12 位；qc.json mtime 与 human_checked.at 均晚于 final.mp4 mtime；final sha256 与 item.sha256 一致；frames_sheet 证据存在",
+    "independent_review": "qc-auditor 只读复核 Phase A PASS（22:33–22:35）+ Phase B PASS（22:34–22:36；终检版 mtime 22:34:31 / sha256 b2a6fbb2… / 22,546B）：4/4 ready+empty[1]，items 与改前备份一致、sha 四方一致；gate 4 OK/0 FAIL、precheck 4 可发/0 坏/0 待渲、queue_audit 待发 4/缺文件 0、g5_available=1、buffer 12+1；无未签核顶槽/挪已排片/放宽 QC。终检后仅修两处文字：sources[5] buffer 扫时改 22:32:54（本字段回填），items/排期/签核未动；残留观察：c24/c23 帧证有旧片原烧字幕/贴字，06-qc 写「no-hook/不烧字幕」与帧证不符（审查部已按旧片不追溯重签，不构成闸门 FAIL；建议审查部 06-qc 注记澄清）。详见 state/audit/2026-12-20-2230-queue-2026-12-21-audit.md §11"
+  },
+  "reviewed_by": "协调员 bc3e0bf7 2026-12-20 19:50 建草稿（s5 纯日子 / s3 c24 / s4 c23 ready；s2 鞋 18:45 回填；s1 空）｜值班/协调员 2026-12-20 20:05 修顶层｜开发部 · 22:30 建队班（2026-12-20T22:30Z，正点）：四查+闸 4/4、gate 4 OK/0 FAIL、precheck 4 可发/0 坏、items 排期保持（仅元数据定盘）；独立只读复核 qc-auditor：Phase A PASS + Phase B PASS（22:34–22:36；终检版 sha256 b2a6fbb2…；终检后仅修文字 sources[5] 时间 + 本回填，items 未动）",
+  "top_updated_at": "2026-12-20T22:32:44+00:00",
+  "top_updated_by": "开发部 · 22:30 建队班（2026-12-20 22:30 正点）",
+  "last_synced_at": "2026-12-20T22:32:44+00:00"
 }

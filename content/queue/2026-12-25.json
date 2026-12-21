@@ -37,26 +37,6 @@
    "note": "【00:44 协调员回填】12-25 s2 = 生活真相《围巾别跟毛衣一起洗》（test_only:true；形态级 3,267<5,000 灰区如实；L1 两行 类目 围巾 6,650,966/+49.5% + 形态级 围巾起球 3,267/+83.9%）；00:15 提前产 → 00:29 出片（final 9475adbc98ef / 15.54s；v1 留档 final-v1-lufs155-sil130）→ 00:40 送审 → 审查部 00:31:41 签（06-qc；签后 qc 未改）；静帧重出（毛球颗粒）；注记：punch_check 未复跑（以 ASR 逐句+medium 为准；下条送审前复跑）、−24dB 轻床=--no-bgm 例外、人耳/分发未核；12-25 = s2 围巾 + s5 v12 + empty[1,3,4]。"
   },
   {
-   "slot": 3,
-   "slug": "20261225-comedy-hold",
-   "title": "12-25 搞笑题（待 12-20 18:00 定题；无题则空）",
-   "short": "待定",
-   "desc": "",
-   "status": "pending",
-   "platform": "sph",
-   "line": "搞笑",
-   "gate": "pending",
-   "type": "short",
-   "spec": null,
-   "qc": null,
-   "sources": [],
-   "event_date": null,
-   "file": null,
-   "sha256": null,
-   "duration": null,
-   "note": "D-20261220-05：12-25 s3 = 搞笑题（12-20 18:00 给题则排；无题 → 空槽报备）；12-21 夜班/12-22 产（有活则产）。"
-  },
-  {
    "slot": 4,
    "slug": "20261225-remake-xiangqin",
    "title": "《相亲》A 版翻拍（待定，鸣总点名① D-20261220-06）",
@@ -99,15 +79,16 @@
   }
  ],
  "empty_slots": [
-  1
+  1,
+  3
  ],
- "note": "12-25（周五）建队草稿（10:06 协调员建；12-24 22:30 建队定盘）：s5 = 舞 v12 重签 `13a31f920d5b` ready（审 09:48:52）；s1/s2/s3/s4 = 新闻/生活真相（新）/搞笑（新）待 12-22–12-24 新产回填（不足 → 空槽报备，不硬凑）；v11 → 12-29；v10 已发不排；池 G5 可用=0。｜20:24 协调员：CFO 裁（12-24/25 排期）——**12-24 = s3 相册 1 条 + empty[1,2,4,5]（生活真相 空槽报备：取暖器/润唇膏不过线）**；**12-25 = s2 围巾（test_only:true，不破例）+ s5 v12 + empty[1,3,4]（搞笑空报备）**；夜班新排期：12-19 夜班 加湿器+冷冻柜 / 12-20 夜班 相册 / 12-21 夜班 围巾；12-24 22:30 建队落盘。｜22:42 协调员：补 s2 围巾 pending（test_only:true；12-21 夜班产）；empty → [1,3,4]（CFO 裁：12-25 = s2 围巾 + s5 v12 + empty[1,3,4]）；s5 v12 ready 13a31f920d5b。｜12-19 02:00：围巾 spec+3 静帧 12-19 出（hook 7 字）；12-24 取暖器撤单不影响 12-25。｜12-19 02:30：s2 = 生活真相《围巾别跟毛衣洗》`20261225-insight-scarf`（test_only:true；spec+3 静帧已出；12-21 夜班产）；empty[1,3,4]。 ｜02:38 值班 补 gs（signed 1；s5 v12）+ sched_note/empty_note。｜12-20 00:34 夜班回填：s2 = 生活真相《围巾别跟毛衣洗》`20261225-insight-scarf` 提前产（余量；12-21 夜班释放）→ 00:29 final 9475adbc98ef / 15.54s → 审查部 00:31:41 签 → ready；**12-25 = s2 围巾 ready + s5 v12 ready + empty[1,3,4]**；test_only:true 如实。｜00:44 协调员：s2 围巾 `9475adbc98ef` ready（审 00:31:41；15.54s）→ 12-25 = s2 围巾 ready + s5 v12 ready + empty[1,3,4]；gate 2 OK；precheck 2 可发。｜02:10 协调员（D-20261220-05）：**12-25 = s2 围巾 ready + s3 搞笑题 pending（待 12-20 18:00 定题）/空 + s4 顺延位 pending/空 + s5 v12 ready + empty[1]**；建队 12-24 22:30 定。 ｜02:00 值班 按 D-20261220-05：s2 围巾 ready；s3 comedy-hold / s4 remake-hold（顺延位注记）；s5 v12；empty[1]；signed 2；notes 同步。｜03:50 协调员（D-06）：s4 改 ①《相亲》A `20261225-remake-xiangqin` pending；12-25 = s2 围巾+s3 搞笑题 pending+s4 xiangqin pending+s5 v12+empty[1]。 ｜04:05 值班：12-25 s4 = 相亲 A `20261225-remake-xiangqin` pending（love-vs 13:30 重排 后）；notes 同步。",
+ "note": "12-25（周五）建队草稿（10:06 协调员建；12-24 22:30 建队定盘）：s5 = 舞 v12 重签 `13a31f920d5b` ready（审 09:48:52）；s1/s2/s3/s4 = 新闻/生活真相（新）/搞笑（新）待 12-22–12-24 新产回填（不足 → 空槽报备，不硬凑）；v11 → 12-29；v10 已发不排；池 G5 可用=0。｜20:24 协调员：CFO 裁（12-24/25 排期）——**12-24 = s3 相册 1 条 + empty[1,2,4,5]（生活真相 空槽报备：取暖器/润唇膏不过线）**；**12-25 = s2 围巾（test_only:true，不破例）+ s5 v12 + empty[1,3,4]（搞笑空报备）**；夜班新排期：12-19 夜班 加湿器+冷冻柜 / 12-20 夜班 相册 / 12-21 夜班 围巾；12-24 22:30 建队落盘。｜22:42 协调员：补 s2 围巾 pending（test_only:true；12-21 夜班产）；empty → [1,3,4]（CFO 裁：12-25 = s2 围巾 + s5 v12 + empty[1,3,4]）；s5 v12 ready 13a31f920d5b。｜12-19 02:00：围巾 spec+3 静帧 12-19 出（hook 7 字）；12-24 取暖器撤单不影响 12-25。｜12-19 02:30：s2 = 生活真相《围巾别跟毛衣洗》`20261225-insight-scarf`（test_only:true；spec+3 静帧已出；12-21 夜班产）；empty[1,3,4]。 ｜02:38 值班 补 gs（signed 1；s5 v12）+ sched_note/empty_note。｜12-20 00:34 夜班回填：s2 = 生活真相《围巾别跟毛衣洗》`20261225-insight-scarf` 提前产（余量；12-21 夜班释放）→ 00:29 final 9475adbc98ef / 15.54s → 审查部 00:31:41 签 → ready；**12-25 = s2 围巾 ready + s5 v12 ready + empty[1,3,4]**；test_only:true 如实。｜00:44 协调员：s2 围巾 `9475adbc98ef` ready（审 00:31:41；15.54s）→ 12-25 = s2 围巾 ready + s5 v12 ready + empty[1,3,4]；gate 2 OK；precheck 2 可发。｜02:10 协调员（D-20261220-05）：**12-25 = s2 围巾 ready + s3 搞笑题 pending（待 12-20 18:00 定题）/空 + s4 顺延位 pending/空 + s5 v12 ready + empty[1]**；建队 12-24 22:30 定。 ｜02:00 值班 按 D-20261220-05：s2 围巾 ready；s3 comedy-hold / s4 remake-hold（顺延位注记）；s5 v12；empty[1]；signed 2；notes 同步。｜03:50 协调员（D-06）：s4 改 ①《相亲》A `20261225-remake-xiangqin` pending；12-25 = s2 围巾+s3 搞笑题 pending+s4 xiangqin pending+s5 v12+empty[1]。 ｜04:05 值班：12-25 s4 = 相亲 A `20261225-remake-xiangqin` pending（love-vs 13:30 重排 后）；notes 同步。｜20:15 协调员（D-20261220-10）：**12-25 s3 = 空报备**（原 搞笑题 hold 取消）→ 12-25 = s2 围巾 ready + s4 相亲 A pending + s5 v12 ready + empty[1,3]；12-26 s2 = washveg 池内重签（已 ready 20:11:18）。 ｜22:40 值班 修顶层：s3 空（comedy-hold 移除）→ empty[1,3]；signed 2；notes 同步。",
  "gate_state": {
   "signed_ready_now": 2,
-  "signed_ready_now_note": "slot2 围巾 `20261225-insight-scarf` ready（审查部 00:31:41）、slot5 舞 v12 13a31f920d5b ready（审查部 09:48:52）；slot3 comedy-hold pending；slot4 xiangqin `20261225-remake-xiangqin` pending（12-21 18:00 spec → 12-21 夜班/12-22 下午）；slot1 空（empty[1]）"
+  "signed_ready_now_note": "slot2 围巾 `20261225-insight-scarf` ready（审查部 00:31:41）、slot5 舞 v12 13a31f920d5b ready（审查部 09:48:52）；slot4 相亲 A xiangqin pending（12-22 夜班产）；slot1/slot3 空（empty[1,3]）"
  },
- "schedule_note": "12-25（周五/舞日）：08:30 只发 [2 围巾]（s1 空 报备）；12:30 [3 搞笑 hold]；18:00 [4 相亲 A xiangqin（pending）+ 5 舞 v12]；空槽 [1] 报备。",
- "empty_slots_note": "[1]（s1 12-25 新闻 空）；s2 围巾 ready；s3 搞笑 hold pending；s4 相亲 A xiangqin pending；s5 舞 v12 ready。",
+ "schedule_note": "12-25（周五/舞日）：08:30 只发 [2 围巾]（s1 空 报备）；12:30 空（s3 空）；18:00 [4 相亲 A xiangqin（pending）+ 5 舞 v12]；空槽 [1,3] 报备。",
+ "empty_slots_note": "[1,3]（s1 12-25 新闻 空；s3 空）；s2 围巾 ready；s4 相亲 A xiangqin pending；s5 舞 v12 ready。",
  "reviewed_by": "夜班 9f0297dd 2026-12-20T00:34 回填 s2 ready（围巾；sha 9475adbc98ef；审 00:31:41）",
  "remake_note": "12-25 s4 = 相亲 A（ready ≤12-24 22:30）；未 ready → 12-26 s4 相亲+12-26 s4 gudou → 12-27 s4；12-27 s4 顺延位"
 }

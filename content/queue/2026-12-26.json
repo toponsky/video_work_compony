@@ -16,36 +16,67 @@
  },
  "items": [
   {
+   "slot": 2,
+   "slug": "20261213-insight-washveg",
+   "file": "content/output/20261213-insight-washveg/final.mp4",
+   "title": "洗菜别用洗洁精泡",
+   "short": "洗菜别用洗洁精",
+   "desc": "洗洁精泡着的菜，冲一下真能干净吗？洗洁精是洗碗的，菜上冲不干净有残留。用流水冲洗。转给那个用洗洁精泡菜的。本视频由 AI 生成。#生活小妙招 #洗菜 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-13/20261213-insight-washveg.json",
+   "qc": "content/output/20261213-insight-washveg/qc.json",
+   "sha256": "da6a259a21276d6bf548cc2cdcce47b1465f557e5bd128493bf32f0270df6313",
+   "sha": "da6a259a2127",
+   "duration": 14.42,
+   "qcheck": "四查全过（2026-12-20 20:54 生活真相组回填；池内重签）：qc 20:11:19（签 20:11:18）> final 2026-12-13 09:28:19；**fails=[]**；**human_checked 审查部 2026-12-20T20:11:18 六项 + sha256_12=da6a259a2127 + qc_sha12=0ae5052d1e24**（06-qc 20:11；签后未改 qc）；qca 64 位=da6a259a2127… 与成片一致；**gate_align 1 OK / 0 FAIL**；**E4 hits=[]**（边界 5.0/10.0）；**−15.13 LUFS / TP −2.8**；**ASR 1.0/1.0/0.941 + medium 末句完整**；**静音 gate 0 段；d0.3 1.11s**；**ratio 15.82/15.85/16.02/15.92**；evidence 0.0；**badge 29/29**；subs 3 句旧样（镜2 拆词「留」孤字=旧片按旧样，审查部条件签注记）；audio_gap 0.1；**同 sha 未动内容、0 新图**；未发",
+   "note": "12-26《洗菜别用洗洁精泡》（池内重签·旧片复用，D-20261220-10；**审查部重签 2026-12-20T20:11:18**；旧签 生活真相组 2026-12-13T09:38:17；同 sha da6a259a2127 未动内容；0 新图）；14.42s；3 镜 5/5/5（旧剪 镜2 尾 −0.55 / 镜3 停 −0.60）；**旧片按旧样 3 注记（审查部条件签）**：①字幕镜2 拆词「留」孤字 ②标题字 0–1.6s（旧 hook）③d0.3 1.11s；**题名口径**：片内题名《洗菜别用洗洁精泡》/hook「洗菜别用洗洁精」；CFO D-10 文内写《洗菜别泡太久》→ queue 暂用旧片题名（请值班/协调员统一一句）；12-26 = s2 washveg + s4 gudou + empty[1,3,5]。",
+   "resign": {
+    "old_sign": "生活真相组 2026-12-13T09:38:17",
+    "new_sign": "审查部 2026-12-20T20:11:18",
+    "same_sha": true,
+    "new_images": 0,
+    "note": "池内重签；resign-note.md"
+   }
+  },
+  {
    "slot": 4,
-   "slug": "20261226-remake-gudou",
-   "file": "content/output/20261226-remake-gudou/final.mp4",
-   "title": "现代版最离谱的一次求婚（翻拍 5 镜/15s，待产）",
-   "short": "最离谱的一次求婚",
-   "desc": "（待脚本；翻拍爆款——结构+节奏，非搬运）",
-   "status": "pending",
+   "slug": "20261223-remake-gudou",
+   "file": "content/output/20261223-remake-gudou/final.mp4",
+   "title": "现代版最离谱的一次求婚",
+   "short": "最离谱的求婚",
+   "desc": "古偶里最离谱的一次求婚，放到现代版会怎样？「我嫁！」——等等，我早答应了啊。本视频由 AI 生成。#翻拍 #求婚 #反转 #搞笑 #AI生成",
+   "status": "ready",
    "platform": "sph",
    "line": "翻拍",
-   "gate": "pending",
+   "gate": "ready",
    "type": "short",
-   "spec": "content/2026-12-26/20261226-remake-gudou.json",
-   "qc": "content/output/20261226-remake-gudou/qc.json",
+   "spec": "content/2026-12-23/20261223-remake-gudou.json",
+   "qc": "content/output/20261223-remake-gudou/qc.json",
    "sources": [],
    "event_date": null,
-   "note": "鸣总 12-20 新增：gudou《现代版最离谱的一次求婚》5 镜 15s；refs ≤4；12-21 下午/夜班产（轻；插 love-vs 后或 growup 前）→ 12-21 晚/12-22 送审 → ready ≤12-25 22:30 → **12-26 s4**；**顺延链**：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4"
+   "sha256": "9fa22ca334471456dac0f1b3745546658641f7c44771a4c28fe830763ed8497a",
+   "duration": 16.625,
+   "qcheck": "四查全过（2026-12-20 22:15 协调员回填）：审查部 G5 **2026-12-20T22:09:25**（qc_sha12=389f18c8dca9；sha 9fa22ca33447 未变）；qc fails=[]；qca=9fa22ca33447=实算；E4 全量 4/4 命中（5.208/7.542/9.875/12.208；+1 帧；镜内 0）；ASR s1 1.0 / s2 0.5（嫁→家 同音）/ s5 0.833（啊→呀）→ 听感 组 人耳复核（不清→改「我嫁给你！」重渲 50s）；字幕 5 条单行；标题字「最离谱的求婚」6 字 0–2.9s；镜2「我嫁！」；镜3 按删除键（删号=数字自毁玩笑非自伤）；镜4 空镜黑屏；镜5「我早答应了啊」；无画面字；badge 0.04545；−15.3/TP −2.5；motion 2.7；无 BGM→粉噪 −40dB（gate 0；d0.3 0；gap 0.03）；16.625s/399 帧/24fps CFR/11,372,874B；量化 refit +10.8%（5.17/2.33/2.33/2.33/4.46；cut-map 5.17/7.50/9.83/12.17）；gate_align 1 OK；未发布。",
+   "note": "v `9fa22ca33447` / 16.62s / 11,372,874B；qc 22:09:25 fails=[]（motion 2.7；E4 0；punch 14.98–16.32 0.833）；审查部 22:09:25 签（qc_sha12 389f18c8dca9）；**slug 前缀 20261223 与 档期 12-26 不符（目录/spec 同名）**——23:40 值班 曾试改 20261226-remake-gudou → gate QC_MISSING（gate 按 slug 推 qc 路径）→ 回退；**本次 注记 原因、不改目录/不改 sha/签**；后续 命名对齐（建队 检查）"
   }
  ],
  "empty_slots": [
   1,
-  2,
   3,
   5
  ],
- "note": "12-26（周六）骨架（03:52 协调员建；12-25 22:30 定盘）：s4 = 顺延位 pending；s1/s2/s3/s5 空（无新闻：B 周更仅周三；非舞日；新产待定/空槽报备）；empty[1,2,3,5]；**D-20261220-06**。 ｜04:05 值班 补 gs（signed 0）+ sched_note/empty_note。｜07:05 协调员（D-08）：s4 = gudou `20261226-remake-gudou` pending；顺延链：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4。",
+ "note": "12-26（周六）骨架（03:52 协调员建；12-25 22:30 定盘）：s4 = 顺延位 pending；s1/s2/s3/s5 空（无新闻：B 周更仅周三；非舞日；新产待定/空槽报备）；empty[1,2,3,5]；**D-20261220-06**。 ｜04:05 值班 补 gs（signed 0）+ sched_note/empty_note。｜07:05 协调员（D-08）：s4 = gudou `20261226-remake-gudou` pending；顺延链：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4。｜20:54 生活真相组回填：**s2 = 20261213-insight-washveg《洗菜别用洗洁精泡》ready/gate=ready**（da6a259a2127 / 14.42s；审查部重签 2026-12-20T20:11:18；D-20261220-10 池内重签；0 新图）；empty [1,2,3,5]→[1,3,5]；signed 0→1。｜20:56 协调员：**s4 slug 改 `20261223-remake-gudou`**（以实物/spec/送审为准；与 c30/c31 同规则）；12-26 = s2 washveg ready + s4 gudou pending + empty[1,3,5]；gudou 20:42:49 起渲（提前）。｜22:15 协调员：**s4 gudou 已回填 ready**（审 22:09:25；16.625s；9fa22ca33447）→ **12-26 = s2 washveg ready + s4 gudou ready + empty[1,3,5]**；gate 2 OK；precheck 2 可发。 ｜22:40 值班 修顶层：s2 washveg 已 重签（20:11:18；da6a259a2127）+ s4 gudou（22:09:25；9fa22ca33447）→ signed 2；empty[1,3,5]；notes 同步。 ｜23:40 值班：12-26 s4 slug → `20261226-remake-gudou`（目录/文件名保留旧前缀；sha 未动；注记原因）。 ｜23:40 值班：12-26 s4 slug 保持 `20261223-remake-gudou`（注记：前缀与档期不符；改 slug 会致 gate QC_MISSING 因 qc 路径按 slug 推；不改 sha/签；后续命名对齐）。",
  "gate_state": {
-  "signed_ready_now": 0,
-  "signed_ready_now_note": "slot4 `20261226-remake-hold` pending（顺延位 hold）；slot1/2/3/5 空（empty[1,2,3,5]）"
+  "signed_ready_now": 2,
+  "signed_ready_now_note": "slot2 washveg `20261213-insight-washveg` ready（审查部重签 2026-12-20T20:11:18；sha da6a259a2127；qc_sha12 0ae5052d1e24）、slot4 gudou `20261223-remake-gudou` ready（审查部 22:09:25；sha 9fa22ca33447；qc_sha12 389f18c8dca9）；slot1/3/5 空（empty[1,3,5]）"
  },
- "schedule_note": "12-26（周六）：18:00 [4 翻拍顺延位 hold（pending）]；08:30/12:30 空；空槽 [1,2,3,5] 报备。",
- "empty_slots_note": "[1,2,3,5] 空（s1 新闻空/周六；s2/s3/s5 空）；s4 = gudou（20261226-remake-gudou pending）",
- "remake_note": "12-26 s4 = gudou；12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4；12-27 s4 顺延位"
+ "schedule_note": "12-26（周六）：18:00 [4 gudou 16.62s]；12:30 [2 washveg]? → 实际 按 schedule：s2 washveg（08:30 [2]）/ s4 gudou（18:00 [4]）；s1/s3/s5 空（empty[1,3,5]）。",
+ "empty_slots_note": "[1,3,5]（s1 周六 新闻 空；s3 空；s5 空）；s2 washveg ready（审查部 20:11:18 重签）；s4 gudou ready（22:09:25）。",
+ "remake_note": "12-26 s4 = gudou；12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4；12-27 s4 顺延位",
+ "s2_ready_filled_by": "生活真相组 2026-12-20 20:54（审查部重签 20:11:18 后；备份 /tmp/queue-2026-12-26.before-s2fill.json）",
+ "reviewed_by": "值班经理 db051b1d 2026-12-20T22:40 修顶层（signed 2；washveg+gudou）+ 复跑"
 }

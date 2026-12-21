@@ -74,3 +74,13 @@ expires=2026-12-19T18:20:00+00:00
 
 closed_at=2026-12-19T14:43:32+00:00
 expires=2026-12-19T14:43:32+00:00
+
+closed_at=2026-12-20T21:30:13+00:00
+expires=2026-12-20T21:30:13+00:00
+
+# 2026-12-20T23:39Z lead session-9d95e6d2（鸣总要码）：21:50 码已过期；23:38:30 sph_qr_extract 新活码 sha 11cec118…（QR 071SsvcG0y3Ikl2j，~23:43 到期），飞书直投+IM sph-qr-233839.png；重起 LaunchAgent 看守（deadline 2026-12-21T09:00 / publish-start 2026-12-20T08:30；扫后自动补 12-20 slot5 longform-04 的 sph）+ cleanup-0906；lock 延到 2026-12-21T09:20。
+owner=lead session-9d95e6d2（12-20 23:39 鸣总要码）
+expires=2026-12-21T09:20:00+00:00
+
+closed_at=2026-12-20T23:39:41+00:00
+expires=2026-12-20T23:39:41+00:00

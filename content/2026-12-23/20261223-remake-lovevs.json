@@ -10,13 +10,13 @@
  "end_hook": "先说好，我是替我姐来的。",
  "last_shot_type": "揭底",
  "cta_line": "",
- "note": "2026-12-20 04:30 搞笑组出 spec（翻拍 love-vs，12-23 s4）：4 镜 8.0+11.0+12.0+6.0=37.0s（≤14s/镜）；0s 直接对白；标题字「谈恋爱以前现在」7 字 0–3.0s；【以前】4 句 →【现在】10 连问（8–29.5s）→ 反转 31–33s「先说好，我是替我姐来的。」（非性别反转）→ 收尾「那你姐什么条件？」；2 演员 1 场景；refs 4 张（男/女/场景/道具）待出；台词全重写（无 ≥8 字连续相同）；BGM 自制 remake-lovevs-light。｜2026-12-20 04:55 refs 4 张已出（R1 男 / R2 女 / R3 场景 / R4 道具，$0.1776）+ G0 签（半身锁脸图，无脚信息）；dir `refs-lovevs/`。",
+ "note": "2026-12-20 04:30 搞笑组出 spec（翻拍 love-vs，12-23 s4）：4 镜 8.0+11.0+12.0+6.0=37.0s（≤14s/镜）；0s 直接对白；标题字「谈恋爱以前现在」7 字 0–3.0s；【以前】4 句 →【现在】10 连问（8–29.5s）→ 反转 31–33s「先说好，我是替我姐来的。」（非性别反转）→ 收尾「那你姐什么条件？」；2 演员 1 场景；refs 4 张（男/女/场景/道具）待出；台词全重写（无 ≥8 字连续相同）；BGM 自制 remake-lovevs-light。｜2026-12-20 04:55 refs 4 张已出（R1 男 / R2 女 / R3 场景 / R4 道具，$0.1776）+ G0 签（半身锁脸图，无脚信息）；dir `refs-lovevs/`。｜2026-12-20 22:00 **refit 35.0s**（4 镜 7.5/10.5/11.0/6.0；cut-map 7.5/18.0/29.0；反转 29–31s 同位置）。",
  "shots": [
   {
-   "dur": 8.0,
+   "dur": 7.5,
    "start": 0.0,
-   "end": 8.0,
-   "frames": 192,
+   "end": 7.5,
+   "frames": 180,
    "line": "我挺喜欢你，咱俩试试？ 先说，你身边有人没？ 没人。 那先处着。",
    "action": "The two sit facing each other on the sofa; the man leans forward, hands on his knees; the woman keeps her arms crossed, tapping her foot. ",
    "seed": 88420001,
@@ -25,10 +25,10 @@
    "ref": ""
   },
   {
-   "dur": 11.0,
-   "start": 8.0,
-   "end": 19.0,
-   "frames": 264,
+   "dur": 10.5,
+   "start": 7.5,
+   "end": 18.0,
+   "frames": 252,
    "line": "现在有人陪吧？ 没有。 有暧昧的吧？ 没有。 网上的有吗？ 没有。 还回前任消息？ 没有。 外地的有吗？ 没有。 有聊出火的吗？ 没有。 有孩子吧？ 没有。 有网贷吗？ 没有。",
    "action": "Quick-fire questioning: the woman counts on her fingers, leaning toward him; the man sits upright, answering each question with a flat face, one hand on his knee. ",
    "seed": 88420002,
@@ -37,10 +37,10 @@
    "ref": ""
   },
   {
-   "dur": 12.0,
-   "start": 19.0,
-   "end": 31.0,
-   "frames": 288,
+   "dur": 11.0,
+   "start": 18.0,
+   "end": 29.0,
+   "frames": 264,
    "line": "你是只喜欢女的吧？ 是。 身体没毛病吧？ 没有。 脾气好吧？ 好。 会做饭吧？ 会。 家里没意见吧？ 没有。 能等我下班吧？ 能。 那先处着？ 那就处处看。",
    "action": "The woman leans forward, ticking off questions on her fingers faster and faster; the man nods, holds up his palms, then relaxes back on the sofa. ",
    "seed": 88420003,
@@ -50,8 +50,8 @@
   },
   {
    "dur": 6.0,
-   "start": 31.0,
-   "end": 37.0,
+   "start": 29.0,
+   "end": 35.0,
    "frames": 144,
    "line": "先说好，我是替我姐来的。 那你姐什么条件？",
    "action": "The man suddenly raises ONE INDEX FINGER, sits up straight and looks straight at the woman; she freezes with her mouth open, then tilts her head. ",
@@ -71,19 +71,19 @@
    33.0
   ],
   "our_reversal": [
-   31.0,
-   33.0
+   29.0,
+   31.0
   ],
   "our_reversal_note": "31–33s 反转位同位置；**内容换**（原「我之前是男的」→「先说好，我是替我姐来的。」；不碰性别/性向）",
   "our_shots": 4,
-  "our_duration_s": 37.0,
-  "our_mean_shot_s": 9.25,
+  "our_duration_s": 35.0,
+  "our_mean_shot_s": 8.75,
   "cut_map": [
-   8.0,
-   19.0,
-   31.0
+   7.5,
+   18.0,
+   29.0
   ],
-  "cut_map_note": "3 切点（镜1→2 / 镜2→3 / 镜3→4）；镜长 8/11/12/6 ≤14s",
+  "cut_map_note": "3 切点 7.5/18.0/29.0（4 镜 7.5/10.5/11.0/6.0=35.0s；≤14s/镜）",
   "fictional_note": "剧情虚构演绎 · AI 生成",
   "bgm": "自制 ACE-Step：remake-lovevs-light（非原曲/无原声）",
   "rewritten_lines": [

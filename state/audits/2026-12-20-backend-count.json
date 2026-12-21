@@ -1,13 +1,24 @@
 {
  "day": "2026-12-20",
- "checked_at": "2026-12-20T12:33:27+00:00",
- "backend_count": 2,
- "central_count": 2,
+ "checked_at": "2026-12-21T00:36:20+00:00",
+ "backend_count": 3,
+ "central_count": 3,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 2,
+ "matched": 3,
  "central": [
+  {
+   "slug": "20261217-longform-04",
+   "title": "AI 视频为什么「一眼假」——我们踩过的 5 个坑",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-20T23:45:54+00:00",
+   "video_id": "UzFfBgAAxP6TWC1jZ2HAkszT4DCa6OyOBk3tZK4ZdeogK-VO8A"
+  },
   {
    "slug": "20261216-c26-parcel-3shot",
    "title": "我妈问我快递到哪了",
@@ -17,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-20T12:31:07+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxPmTXDtOAzfBkszT4DCajmcRwK-FsWmKqWIdN_xyPQ"
   },
   {
    "slug": "20261220-insight-blanket",
@@ -28,10 +39,17 @@
     "xhs"
    ],
    "published_at": "2026-12-20T08:31:11+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxMeTCC08WwjBkszT4DCapBZLZPCwWxnheQkMXt_aBw"
   }
  ],
  "backend": [
+  {
+   "object_id": "15081126195815387178",
+   "short_title": "AI视频为什么一眼假",
+   "create_time": 1797810339,
+   "_iso": "2026-12-20T23:45:39+00:00",
+   "desc": "AI 视频为什么「一眼假」？我们踩过的 5 个坑：动作戏做不出来、跨镜换脸、口型对不上、屏幕文字数字糊、光位质感不统一。3 分钟主力长口播。本视频由 AI 生成。#AI视频 #AI绘画 #副业 #AI生成"
+  },
   {
    "object_id": "15080786578494918701",
    "short_title": "我妈问我快递到哪了",

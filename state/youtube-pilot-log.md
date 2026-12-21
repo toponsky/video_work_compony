@@ -118,3 +118,6 @@
 - **URL https://www.youtube.com/shorts/-eR68LIAiAc**（id `-eR68LIAiAc`；sha ec29bd748c8f；28.625s）；Public 保存 **20:00:10**；20:00:22 核 `Public | Published | 1 view`；watch 可播、title/desc 一致、观众端「AI」chip + 左上「AI 生成」；截图 `check-watch-public.png`。
 - 观察：**12h 判点 ≈ 12-21 08:00–08:30**（12h≥100；stayed≥25%；评论>0）；**48h ≈ 12-21 20:00–20:30**（views 不崩；评论>0；stayed≥25%；Shorts 无 AVD 字段=未核）；n≥2 才报方向成立；鸣总叫停则停；不新增放量。
 - 已报 CFO/审查部/值班（20:02 一行）；ego space 已关；`12-21 12:10` 兜底 schedule 转为「若已发→只核对」。
+
+### 小试 01 · 排期清理（20:03）
+- 已发（Public 20:00:10）→ **`12-21 12:10` 兜底 schedule 已删**（无未发风险）；保留观察点：`12-21 08:20` 12h（`schedule-a4e68afe…`）、`12-21 20:20` 48h（`schedule-61378290…`）。

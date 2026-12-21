@@ -1,0 +1,113 @@
+{
+ "slug": "20261223-remake-gudou",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "古偶里最离谱的一次求婚（现代版）",
+ "hook": "最离谱的求婚",
+ "hook_sec": 3.0,
+ "hook_line": "嫁不嫁？",
+ "reveal_line": "我早答应了啊",
+ "end_hook": "我早答应了啊",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-20 20:25 搞笑组出 spec（翻拍 gudou，5 镜 15.0s，12-23 夜班/12-24 候选）：镜 5+2+2+2+4；威胁换「删号」（无跳崖特效）；场景换卧室书桌；收尾改「……我早答应了啊。」（避免与被抄原句 6 字同）；标题字「最离谱的求婚」6 字 0–3.0s；refs 4 张（男/女/场景/道具）待出；**无 BGM（按原片方法论）**；台词全重写。｜2026-12-20 20:45 refs 4 张已出（$0.1776）+ G0 签；spec check_spec PASS（13 warn：s2/s5 锚 1 条、字速、s5 h3 812 字）。 ｜2026-12-20 21:32 裁 A：s2 台词「嫁！」→「我嫁！」（3 字，搞笑组裁；h3 锚 <d> 同步 1 处） ｜21:33 remake 元数据按实测 refit：duration 16.62 / mean 3.32 / cut_map 5.17·7.50·9.83·12.17；s2 seed 88435002（我嫁！）。｜2026-12-20 21:45 **s2「我嫁！」**（审查部+值班裁 A：单字「嫁！」ASR 不可判→3 字）+ **时长 refit 16.625s**（5.17/2.33/2.33/2.33/4.46；cut-map 5.17/7.50/9.83/12.17）。｜2026-12-20 22:00 **时长回到 15.0s**（5/2/2/2/4；cut-map 5/7/9/11）；**字幕必须烧单行（不拆词）**；镜2「我嫁！」口播从 0.0 起（ASR 0.0 修）；静音 d0.3≤1.2。 ｜21:52 s2 seed 88437002（ASR 我嫁 1.0） ｜21:59 按 审查部 22:00 口径回 refit 16.625（5.17/2.33/2.33/2.33/4.46）。｜2026-12-20 23:45 s2 改「我嫁给你！」（ASR 0.5 → 5 字；≤12-25 22:30 重渲）。｜2026-12-21 00:50 **时长定 16.625s**（审查部 22:00 口径 + 值班 00:00 裁；「15.0s 保持」作废，不重渲 15.0）；cut-map 5.17/7.50/9.83/12.17。",
+ "shots": [
+  {
+   "dur": 5.167,
+   "start": 0.0,
+   "end": 5.167,
+   "frames": 124,
+   "seed": 88430001,
+   "native": true,
+   "line": "最后问你一遍！ 嫁不嫁？ 不答应我这就把号删了！",
+   "action": "S1 (a 27-year-old Chinese man in a dark hoodie) sits at the computer desk and TURNS AROUND on his chair to face the woman behind him, one hand pressed on the keyboard, agitated; S2 (a 27-year-old Chinese woman in a light knit top) is in the right foreground with her back to the camera. ",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Modern Chinese bedroom night: a wooden desk with a computer, keyboard and a glass of water, warm desk lamp light, a curtained window with city night view. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. S1 (a 27-year-old Chinese man in a dark hoodie) sits at the computer desk and TURNS AROUND on his chair to face the woman behind him, one hand pressed on the keyboard, agitated; S2 (a 27-year-old Chinese woman in a light knit top) is in the right foreground with her back to the camera.  At 00.30 (S1): <d>[Chinese] 最后问你一遍！</d> At 01.90 (S1): <d>[Chinese] 嫁不嫁？</d> At 03.00 (S1): <d>[Chinese] 不答应我这就把号删了！</d> Say each line exactly once, in this exact order; no line repeats, no reordering; nothing is said after the last line. No on-screen text, no subtitles. overall_soundscape: bedroom night ambience, keyboard clicks, a computer fan hum, soft rain outside.\nnon_diegetic_music: none."
+  },
+  {
+   "dur": 2.333,
+   "start": 5.167,
+   "end": 7.5,
+   "frames": 56,
+   "seed": 88437002,
+   "native": true,
+   "line": "我嫁给你！",
+   "action": "S2（女）正面近景，眼眶红、嘴角抽动，最后张嘴喊「我嫁！」",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Modern Chinese bedroom night: a wooden desk with a computer, keyboard and a glass of water, warm desk lamp light, a curtained window with city night view. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. S2 (the woman) in a close front shot, eyes red, lips trembling, then she opens her mouth and SHOUTS.  At 00.30 (S2): <d>[Chinese] 我嫁给你！</d> Say each line exactly once, in this exact order; no line repeats, no reordering; nothing is said after the last line. No on-screen text, no subtitles. overall_soundscape: bedroom night ambience, keyboard clicks, a computer fan hum, soft rain outside.\nnon_diegetic_music: none."
+  },
+  {
+   "dur": 2.333,
+   "start": 7.5,
+   "end": 9.833,
+   "frames": 56,
+   "seed": 88430003,
+   "native": true,
+   "line": "",
+   "action": "S1 (the man) in a side medium shot: he PRESSES the delete key with one finger and the monitor goes BLACK; his face is firm. ",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Modern Chinese bedroom night: a wooden desk with a computer, keyboard and a glass of water, warm desk lamp light, a curtained window with city night view. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. S1 (the man) in a side medium shot: he PRESSES the delete key with one finger and the monitor goes BLACK; his face is firm.  Say each line exactly once, in this exact order; no line repeats, no reordering; nothing is said after the last line. No on-screen text, no subtitles. overall_soundscape: bedroom night ambience, keyboard clicks, a computer fan hum, soft rain outside.\nnon_diegetic_music: none."
+  },
+  {
+   "dur": 2.333,
+   "start": 9.833,
+   "end": 12.167,
+   "frames": 56,
+   "seed": 88430004,
+   "native": true,
+   "line": "",
+   "action": "A low-angle EMPTY shot of the desk: the monitor is BLACK, only the keyboard light and a glass of water are visible; nobody in frame. ",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Modern Chinese bedroom night: a wooden desk with a computer, keyboard and a glass of water, warm desk lamp light, a curtained window with city night view. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. A low-angle EMPTY shot of the desk: the monitor is BLACK, only the keyboard light and a glass of water are visible; nobody in frame.  Say each line exactly once, in this exact order; no line repeats, no reordering; nothing is said after the last line. No on-screen text, no subtitles. overall_soundscape: bedroom night ambience, keyboard clicks, a computer fan hum, soft rain outside.\nnon_diegetic_music: none."
+  },
+  {
+   "dur": 4.458,
+   "start": 12.167,
+   "end": 16.625,
+   "frames": 107,
+   "seed": 88430005,
+   "native": true,
+   "line": "我早答应了啊。",
+   "action": "S2 (the woman) in a close front shot: tears still on her cheeks, her face freezes, mouth slightly open, she speaks softly at the end. ",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Modern Chinese bedroom night: a wooden desk with a computer, keyboard and a glass of water, warm desk lamp light, a curtained window with city night view. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. S2 (the woman) in a close front shot: tears still on her cheeks, her face freezes, mouth slightly open, she speaks softly at the end.  At 02.20 (S2): <d>[Chinese] 我早答应了啊。</d> Say each line exactly once, in this exact order; no line repeats, no reordering; nothing is said after the last line. No on-screen text, no subtitles. overall_soundscape: bedroom night ambience, keyboard clicks, a computer fan hum, soft rain outside.\nnon_diegetic_music: none."
+  }
+ ],
+ "remake": {
+  "source": "小红书《古偶里最离谱的一次求婚》欣哥Neo（16s；赞 83/评 18/藏 24/转 113）",
+  "source_id": "gudou-propose",
+  "source_url": "小红书 欣哥Neo《古偶里最离谱的一次求婚》（素材 research/refs/2026-12-20-rednote-gudou-propose.mp4）",
+  "source_duration": 16.0,
+  "source_reversal": [
+   7.0,
+   9.0
+  ],
+  "our_reversal": [
+   7.0,
+   9.0
+  ],
+  "our_reversal_note": "同位置：男真删号（黑屏）；威胁物 跳崖→删号；场景 崖边→卧室；台词全重写",
+  "our_shots": 5,
+  "our_duration_s": 16.625,
+  "our_mean_shot_s": 3.32,
+  "cut_map": [
+   5.17,
+   7.5,
+   9.83,
+   12.17
+  ],
+  "cut_map_note": "4 切点（量化 refit：5.17/7.50/9.83/12.17；镜长 5.17/2.33/2.33/2.33/4.46）",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（按原片方法论：保留键盘/风扇环境声）",
+  "rewritten_lines": [
+   "最后问你一遍！",
+   "嫁不嫁？",
+   "不答应我这就把号删了！",
+   "我嫁给你！",
+   "我早答应了啊。"
+  ],
+  "refs": "content/output/20261223-remake-gudou/refs/：R1-man / R2-woman / R3-room / R4-props（4 张锁脸；G0 已签）"
+ },
+ "demand": {
+  "signal": "翻拍爆款（16s 低成本；转/赞 1.36 高转发）",
+  "evidence": "L1：小红书 欣哥Neo《古偶里最离谱的一次求婚》16s，赞 83/评 18/藏 24/转 113；素材 research/refs/2026-12-20-rednote-gudou-propose.{mp4,asr.txt,notes.md}",
+  "evidence_level": "L1",
+  "test_only": false
+ },
+ "duration_target": 16.625
+}
