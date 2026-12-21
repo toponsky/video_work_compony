@@ -348,11 +348,17 @@ def main():
             # .../api/company/api/company?day=（404）→ 异常被吞 → 没 union → 补 sph 覆盖掉 dy/xhs
             _d = json.load(urllib.request.urlopen(f"{PI}?day={a.day or q.get('day','')}", timeout=10))
             _row = next((x for x in (_d.get("items") or []) if x.get("slug") == a.slug), None)
+            # 2026-12-21 08:35 P0 回归修：**GET 成功（读到快照）即视为可判**——
+            # 无原行 = 新发布（不是「union 未核」）；此前把「无原行」也当 fail-closed → 新 slug 被写
+            # published_partial → daily_publish verify_publish_fields RC=6 → dy/xhs 不发。
+            _unioned = True
             if _row is None:
-                _d2 = json.load(urllib.request.urlopen(PI, timeout=10))
-                _row = next((x for x in (_d2.get("items") or []) if x.get("slug") == a.slug), None)
+                try:
+                    _d2 = json.load(urllib.request.urlopen(PI, timeout=10))
+                    _row = next((x for x in (_d2.get("items") or []) if x.get("slug") == a.slug), None)
+                except Exception:
+                    _row = None
             if _row:
-                _unioned = True
                 _old = _row.get("platforms") or []
                 if isinstance(_old, str):
                     try: _old = json.loads(_old)
