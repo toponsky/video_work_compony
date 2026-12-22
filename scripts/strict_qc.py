@@ -295,13 +295,68 @@ def _find_phrase(words, target, end_ref=None):
     return best
 
 
+CN_DIG = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
+          "六": 6, "七": 7, "八": 8, "九": 9}
+CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000}
+
+
+def _cn_run_to_num(run):
+    """中文数字串 -> int（含口语省略：四千八=4800、三百二=320、一千一百八=1180、三百零四=304）。
+    2026-12-22 值班/审查部裁 A（测量层修复，同 D-20261212-08 先例）：只归一数字形态，不动阈值。"""
+    total = 0
+    section = 0
+    num = 0
+    last_unit = None
+    zero = False
+    for ch in run:
+        if ch in CN_DIG:
+            d = CN_DIG[ch]
+            if d == 0:
+                zero = True
+                num = 0
+            else:
+                num = d
+        elif ch in CN_UNIT:
+            u = CN_UNIT[ch]
+            if u == 10000:
+                section = (section + num) * 10000 if num else section
+                total += section
+                section = 0
+                last_unit = 10000
+                num = 0
+                zero = False
+                continue
+            if num == 0:
+                num = 1
+            section += num * u
+            last_unit = u
+            num = 0
+            zero = False
+    if num:
+        if last_unit and last_unit >= 10 and not zero:
+            section += num * (last_unit // 10)
+        else:
+            section += num
+    return total + section
+
+
+def normalize_numerals(text):
+    """把中文数字串转成阿拉伯数字（4,800 -> 4800 仅去千分位，中文数字 -> 数字）。"""
+    t = text or ""
+    # 2026-12-22：数字串被 ASR 空格分开（"四 十八"/"四千 八"）→ 先并回
+    t = re.sub(r"(?<=[零〇一二两三四五六七八九十百千万0-9])\s+(?=[零〇一二两三四五六七八九十百千万0-9])", "", t)
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
+    return re.sub(r"[零〇一二两三四五六七八九十百千万]+", lambda m: str(_cn_run_to_num(m.group(0))), t)
+
+
 def digits_ok(line, heard):
-    """数字一致性：台词里的每个数字串必须原样出现在转写里（1103 不能变别的写法）。"""
+    """数字一致性：台词里的每个数字串必须原样出现在转写里（1103 不能变别的写法）。
+    2026-12-22：两侧先做中文数字/千分位归一（测量层修复）。"""
     pat = re.compile(r"[0-9]+(?:\.[0-9]+)?")
-    want = pat.findall(line or "")
+    want = pat.findall(normalize_numerals(line or ""))
     if not want:
         return True, []
-    got = set(pat.findall(heard or ""))
+    got = set(pat.findall(normalize_numerals(heard or "")))
     missing = [w for w in want if w not in got]
     return (not missing), missing
 
@@ -312,7 +367,7 @@ def norm(s):
 
 def sim(a, b):
     import difflib
-    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
+    return difflib.SequenceMatcher(None, norm(normalize_numerals(a)), norm(normalize_numerals(b))).ratio()
 
 
 def main():
