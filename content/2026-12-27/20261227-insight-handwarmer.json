@@ -1,0 +1,90 @@
+{
+ "slug": "20261227-insight-handwarmer",
+ "type": "insight",
+ "badge": "生活真相",
+ "native_audio": true,
+ "hook": "暖手宝别边充边用",
+ "hook_sec": 3.0,
+ "hook_line": "你这一插上电就把暖手宝抱怀里，既省事又暖和。",
+ "reveal_line": "充电的时候千万别抱着用",
+ "end_hook": "转给那个插着电还抱着暖手宝的",
+ "cta_line": "",
+ "last_shot_type": "揭底",
+ "bgm_tags": "light pizzicato strings, curious, gentle, sparse, no drums",
+ "demand": {
+  "signal": "12 月暖手宝当季，边充边用的人自己会搜",
+  "evidence": "① **类目词**「暖手宝」679,233 / 30 日 +24.9%、阅读 1.2 亿 / +46.8%；② **形态级**「暖手宝充电」18,078 / +0.9%、阅读 1,619 万 / +29.8%（rnote，**取数日 2026-12-21**）→ 形态级 18,078 > 5,000 过线、+0.9% 为正、阅读 1,619 万 → **test_only:false**（需求单 `demands/2026-12-27-insight-spec.md`）",
+  "test_only": false
+ },
+ "evidence_on_screen_s": null,
+ "evidence_plan": "**证据 0s 上屏**：首帧同框——**她怀里的正常暖手宝插着充电线、指示灯亮着** vs **小几上那个同款暖手宝拔了线、明显鼓包**（0s 左右对比，240px 可辨）；静帧 subject_ratio ≥10%（成片四点最低 ≥10%）；口播首句 0.3s 起；`evidence_on_screen_s` 未实测写 null，成片实测回填 0.0。台词占比告警清零（22/22/27 字）；**前 3 秒标题字「暖手宝别边充边用」8 字**（`hook_sec` 3.0；D-20261217-31）。",
+ "source_structure": "**冲突型（D-20261219-01：CC 故事反转型停产复评后，新片=冲突型+前 3 秒标题字+0s 证据）**：镜1 **0s 同框证据**（插线灯亮抱怀里 vs 拔线鼓包）+ 立 flag（「你这一插上电就把暖手宝抱怀里，既省事又暖和。」）→ 镜2 破（并排对比：左鼓包插线灯亮 vs 右平整拔线；reveal「充电的时候千万别抱着用」；鼓包「鼓包了得赶紧停用。」）→ 镜3 收尾「充满就拔掉，鼓包别再用。转给那个插着电还抱着暖手宝的。」；**无「记住…」/无关注 CTA**。依据（送审附 1 行）：`常识口径`——充电式暖手宝充电时不要使用（不抱怀里、不通宵充）；按说明充满即拔、鼓包停用；**不做绝对化断言、不恐吓**（需求单 §事实/§本单不做；**只讲充电时别用/别过充/鼓包停用**）。",
+ "scene_note": "实景=客厅（沙发旁木质小几/床边；日间左窗自然光；浅色墙/木地板/沙发一角）；compose.scene 用 insight-kitchen.png 占位；**3 新静帧**（LinSeek --ref insight-host-b；需求单「新图 2–3 张」：插线充电 vs 拔线；鼓包 vs 平）",
+ "evidence_basis": "**L1 依据行（2 行写法，D-32；送审附）**：① **类目词**「暖手宝」679,233 / 30 日 +24.9%、阅读 1.2 亿 / +46.8%；② **形态级**「暖手宝充电」18,078 / +0.9%、阅读 1,619 万 / +29.8%（rnote，**取数日 2026-12-21**；18,078>5,000 过线）；③ **常识口径**：充电式暖手宝充电时不要使用（不抱怀里、不通宵充）；按说明充满即拔、鼓包停用（需求单 `demands/2026-12-27-insight-spec.md` §事实；**不做绝对化断言**）；④ 取数日 2026-12-21；⑤ `test_only:false`。",
+ "note": "《生活里的小真相》12-27《暖手宝别边充边用》**3 镜 × 5.0s = 15.0s**（冲突型；12-27 08:30 slot2；**12-26 晚生产**；ready 死线 12-26 22:30）；**3 新图**；**前 3 秒标题字 `hook`=「暖手宝别边充边用」（8 字 ≤8；`hook_sec`=3.0）**；镜1 0s 同框：她怀里正常暖手宝**插着充电线、指示灯亮着** vs 小几上同款**拔了线、明显鼓包**（立「一插上电就把暖手宝抱怀里，既省事又暖和」）；镜2 并排对比（左鼓包插线灯亮 vs 右平整拔线）+ reveal「充电的时候千万别抱着用」+「鼓包了得赶紧停用。」；镜3 拔线/卷线/鼓包挪开「充满就拔掉，鼓包别再用。」→「转给那个插着电还抱着暖手宝的。」台词 22/22/27 字；锚 2/2/2（0.3/2.5｜0.3/2.3｜0.3/2.3；末句整句 1 锚不拆）；h3 3 段（1065/1012/1028 字）；**红线**：只说充电时别用/别过充/鼓包停用；**不做绝对化断言/不恐吓**；不涉健康/生病；不涉家庭矛盾；不点名品牌；无屏幕数字/价签/logo/标签字/第二人；无关注 CTA；需求 L1：① 类目 暖手宝 679,233/+24.9%、阅读 1.2 亿/+46.8%；② 形态级 暖手宝充电 18,078/+0.9%、阅读 1,619 万/+29.8%（2026-12-21）→ **test_only:false**；**依据 1 行随送审附**；验收线：LUFS ∈ [−15.5,−14.5]/TP ≤ −1.5；静音 gate 无 ≥1.5s / **d0.3 最长 ≤1.2s**；ASR medium 末句「转给那个插着电还抱着暖手宝的」完整；E4 0；audio_gap；assemble_check；subject_ratio 四点 min ≥10%；**evidence 0.0**；**前 3 秒标题字**；badge 全片左下；**烧字幕**（`--subs`；≤2 行/屏、不拆词/数字；末句 14 字单行）；**送审前 `punch_check` 复跑**；G5=审查部；签后不写 qc；判据 T+24h：完播≥35% / 3 秒≥55% / 5→8≤6pp / 播放≥800 / 转发≥1。 ｜**静帧**：s01 c71a87c8（0s 同框：怀中正常暖手宝插线+指示灯亮 vs 小几同款拔线平放；15.39%）｜s02 2a5464aa（左**明显鼓包**+插线+红灯亮 vs 右平整；皱眉；14.79%）｜s03 602f113b（v2 重出：拔线卷好+平整暖手宝+鼓包挪桌远角，颜色对齐米色；15.61%；v1 偏粉弃）。",
+ "asset_status": "PENDING-2026-12-21 20:3x：spec check_spec PASS；3 新静帧已出（s01 15.39%/s02 14.79%/s03 15.61%；s03 v1 鼓包颜色偏粉→v2 重出对齐米色）→ 已发产品部预检；G0 待签；**12-26 晚生产**（12-26 夜班 23:30 产）→ 12-27 08:30 s2",
+ "stills_plan": [
+  {
+   "file": "stills/s01.png",
+   "compose": "prompts/s01.compose.txt"
+  },
+  {
+   "file": "stills/s02.png",
+   "compose": "prompts/s02.compose.txt"
+  },
+  {
+   "file": "stills/s03.png",
+   "compose": "prompts/s03.compose.txt"
+  }
+ ],
+ "shots": [
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photoreal film still, cozy living room by a sofa with a small wooden side table, daytime natural light from a window on the left, light wall and wooden floor. A 35-year-old ordinary Chinese woman (same host: no makeup, low bun, grey cotton T-shirt, beige apron, home pants, white sneakers) sits on the sofa, HUGGING a charging hand warmer (rounded square, plain unbranded, no screen) against her chest with a satisfied smile: the charging cable is plugged in and the small indicator light is ON. ON the wooden side table in the foreground lies a second identical hand warmer — UNPLUGGED, and it is clearly BULGING (swollen, slightly deformed, older); the contrast between the plugged-in one in her arms and the unplugged bulging one on the table is obvious at thumbnail size. Both warmers are large in frame, subject occupies at least 8%. No text, no logo, no screen digits, no watermark, no second person.",
+    "scene_note": "实景=客厅（沙发旁小几）；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "你这一插上电就把暖手宝抱怀里，既省事又暖和。",
+   "dur": 5.0,
+   "action": "她坐在沙发上，把充电线插进正常暖手宝，指示灯亮起，把它抱在怀里、表情满足；面前小几上另一个同款暖手宝拔着线、明显鼓包（0s 同框对比）。全程单镜头连续，无切换、无跳切、不换景。",
+   "camera": "竖屏中景，固定机位，左窗自然光，平视，无变焦；与镜2/镜3 同机位同焦段",
+   "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Vertical medium shot, fixed camera, same lighting and scene as first frame, eye-level. The 35-year-old Chinese woman (no makeup, low bun, grey cotton T-shirt, beige apron, home pants, white sneakers) sits on the sofa in the cozy living room; soft daytime natural light comes from the window on the left; light wall, wooden floor, a small wooden side table in front of her, a cushion beside her. She holds a plain rounded-square charging hand warmer (unbranded, no screen, no digits) in both hands, plugs the charging cable into its side port, and the small indicator light turns on steadily; she then hugs the warm hand warmer against her chest, shoulders relaxed, smiling with satisfaction and glancing at the camera as if sharing a small cozy habit. On the wooden side table in the foreground lies a second identical hand warmer, its cable unplugged and lying loose beside it, and its body is clearly swollen and bulging (old, slightly deformed) — the contrast between the plugged-in one in her arms and the unplugged bulging one on the table stays visible for the whole shot. She speaks in a warm, everyday conversational tone, then keeps a light relaxed smile toward the camera. At 00:00.3 (S1): <d>[Chinese] 你这一插上电就把暖手宝抱怀里，</d> At 00:02.5 (S1): <d>[Chinese] 既省事又暖和。</d>",
+   "seed": 86121700
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photoreal film still, SAME living room, same sofa and wooden side table, SAME daytime light from the left window. The same 35-year-old Chinese woman (grey cotton T-shirt, beige apron, low bun) holds TWO hand warmers side by side close to the camera, filling the frame width: in her LEFT hand a clearly BULGING hand warmer (swollen, deformed) with the charging cable plugged in and the indicator light ON; in her RIGHT hand the normal FLAT hand warmer, cable unplugged and resting on her palm. She frowns and looks at the bulging one, serious and warning. No text, no logo, no screen digits, no watermark, no second person.",
+    "scene_note": "实景=客厅（沙发旁小几）；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "充电的时候千万别抱着用啊，鼓包了得赶紧停用。",
+   "dur": 5.0,
+   "action": "她拔下正常暖手宝的线、右手托着平整的那个；左手拿起鼓包暖手宝（插着线、指示灯亮），两个并排举到镜头前展示对比，皱眉、指着鼓包处，严肃提醒。全程同一站位、连续手势，无切换、无跳切、不换景。",
+   "camera": "同一竖屏中景，固定机位，同光同景，平视，无推拉；与镜1 同机位",
+   "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Vertical medium shot, fixed camera, same lighting and scene as shot 1, eye-level. The same 35-year-old Chinese woman (grey cotton T-shirt, beige apron, low bun, home pants) sits on the sofa in the same living room with daytime light from the left window. She first unplugs the charging cable from the normal hand warmer and lays it flat in her RIGHT palm; with her LEFT hand she picks up the clearly BULGING hand warmer (swollen, deformed body) with its charging cable still plugged in and the indicator light ON, and holds the two warmers side by side close to the camera at chest height so the difference is obvious: left one bulging and still charging, right one flat and unplugged. She looks down at the bulging one with a frown, eyebrows slightly raised, lips pressed, then points at the bulging part with her right index finger while speaking the second anchor; her tone is serious, warning and caring, not scary, no shouting, no dramatic gestures. At 00:00.3 (S2): <d>[Chinese] 充电的时候千万别抱着用啊，</d> At 00:02.3 (S2): <d>[Chinese] 鼓包了得赶紧停用。</d>",
+   "seed": 86121710
+  },
+  {
+   "compose": {
+    "scene": "assets/scenes/insight-kitchen.png",
+    "char": "assets/characters/insight-host-b.png",
+    "prop": "",
+    "prompt": "Vertical 9:16 photoreal film still, SAME living room, same sofa and wooden side table, SAME daytime light from the left window. The same 35-year-old Chinese woman (grey cotton T-shirt, beige apron, low bun) sits on the sofa: the charging cable is now UNPLUGGED and lying coiled on the side table, the normal flat hand warmer rests on the table, while the BULGING hand warmer is put aside on the far edge of the table (stopped using it). She turns to the camera with a serious, sincere expression, ready to speak. No text, no logo, no screen digits, no watermark, no second person.",
+    "scene_note": "实景=客厅（沙发旁小几）；compose.scene 仅占位"
+   },
+   "native": true,
+   "line": "充满就拔掉，鼓包别再用。转给那个插着电还抱着暖手宝的。",
+   "dur": 5.0,
+   "action": "她拔掉充电线、把线卷好放小几，正常暖手宝放桌上，鼓包暖手宝挪到一边（停用），转向镜头认真说完末句。全程单镜头连续，无切换、无跳切、不换景。",
+   "camera": "同一竖屏中景，固定机位，同光同景，平视，无推拉；与镜1 同机位",
+   "h3_prompt": "Single continuous take, NO cuts, NO jump cuts, NO scene change, NO camera change, NO reframing. Vertical medium shot, fixed camera, same lighting and scene as shot 1, eye-level. The same 35-year-old Chinese woman (grey cotton T-shirt, beige apron, low bun, home pants) sits on the sofa in the same cozy living room, daytime natural light from the left window, light wall and wooden floor. She unplugs the charging cable from the bulging hand warmer, coils the cable neatly and puts it down on the wooden side table, sets the normal flat hand warmer down on the table, and moves the bulging hand warmer to the far edge of the table with a small decisive nod (stopped using it, put away). Then she turns her upper body squarely to the camera, eyes on the lens, calm and sincere, and speaks the two short sentences clearly in one breath: first the practical rule, then the sharing line; at the last words she makes a small open-palm gesture toward the camera as if handing it to a friend, warm and caring, no exaggeration. At 00:00.3 (S3): <d>[Chinese] 充满就拔掉，鼓包别再用。</d> At 00:02.3 (S3): <d>[Chinese] 转给那个插着电还抱着暖手宝的。</d>",
+   "seed": 86121720
+  }
+ ]
+}

@@ -63,3 +63,11 @@ Shorts 另记（参考线 12h≥100）：
 - 其余 Shorts：pilot03 Shorts 1、pilot01 导流 2、pilot01 主 9 → 冷（仍 1 热 3 冷）。
 - 归因维持：0 粉频道 + 长视频在 Shorts 主导推荐里无曝光（ep1 曝光 247/CTR 0.8%）；唯 Shorts 30s 闭环+CTA+问题数字标题+工具实测主题起量（n=1 假设）。
 - 证据/记录：`state/youtube-pilot-log.md`「48h 判读」段；`state/youtube-metrics.json`（15:45:26）；`shorts-direction-note.md`；本次 ego `youtube-48h`/`youtube-48h-avd` 已关。
+
+
+## 九、最终收口（2026-12-21 20:30；D-20261221-08）= 本轮 YouTube 全线程结项
+- **长视频**：ep1 8:33（3 视/AVD 0:44）＋ pilot01/02/03 主片（9/4/5 视；48h AVD 0:52/1:04）→ **收口：停、不追投、不删**。
+- **Shorts**：**「Shorts 方向（分发/播放侧）成立 n=2」**（pilot02 Short 12h 166→48h 170→今 171；小试 01 12h 511→48h 513；stayed 30.4%/30.3%；Shorts feed 97%）；**互动侧不成立**（评论 0/赞 0 两片一致、subs +2/片）。
+- **小试 01 收口（D-07）**：1 条、旧片复用、零新增 GPU/现金；R&D 不新增放量/不批量/不自行续量；若续：1 条/周、先改 CTA 话术/评论钩子（A/B）、旧片复用、CFO+审查部批；待鸣总；鸣总叫停则停。
+- 资产：`content/output/yt-pilot-0{1,2,3}-*/`、`content/output/yt-pilot-shorts-trial-01/`、`research/rd/youtube-pilot-2026-12-17/`（含 closeout、shorts-direction-note、RND-STATUS、UPLOAD-SOP、radar）；记录 `state/youtube-pilot-log.md`、`state/publish-notes/ep1-48h-read-20261218.md`、`state/youtube-pilot-12h-late-20261218.json`。
+- 经验（可复用）：① 0 粉频道长视频=无曝光（ep1 曝光 247/CTR 0.8%）；② 30s 闭环 Shorts（问题+数字标题=首帧→答案→清单→CTA）分发可复制 n=2；③ 互动未解（评论/赞 0）→ 下步 CTA 话术 A/B；④ 12h 延迟时用单调上界判；⑤ Shorts 无 AVD 字段（用 stayed/views 轨迹）；⑥ 观众端 AI 标识：AI use=Yes 后可见（AI chip + 左上「AI 生成」）；⑦ ego 保护/错峰/上传 Checks complete/Shorts 先审后发。

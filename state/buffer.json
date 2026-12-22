@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-21T19:47:10",
+ "scanned_at": "2026-12-22T10:10:44",
  "approved_total": 89,
  "buffer_items": 12,
  "backup_items": 1,
@@ -77,8 +77,8 @@
   {
    "slug": "20261216-c25-orange",
    "duration": 25.54,
-   "signed_by": "搞笑组",
-   "signed_at": "2026-12-15T14:51:21",
+   "signed_by": "审查部",
+   "signed_at": "2026-12-21T23:43:29",
    "published": false,
    "final": [
     "final.mp4"
@@ -88,7 +88,7 @@
    "slug": "20261216-c26-parcel",
    "duration": 25.5,
    "signed_by": "审查部",
-   "signed_at": "2026-12-17T20:55:25",
+   "signed_at": "2026-12-22T00:37:56",
    "published": false,
    "final": [
     "final.mp4"

@@ -1,6 +1,6 @@
 {
  "day": "2026-12-21",
- "checked_at": "2026-12-21T18:16:20+00:00",
+ "checked_at": "2026-12-21T21:55:17+00:00",
  "backend_count": 4,
  "central_count": 4,
  "equal": true,
@@ -17,7 +17,7 @@
     "xhs"
    ],
    "published_at": "2026-12-21T18:03:18+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxP2TSCEbO2LDkszT4DCaAgIgACHnd8pU2Z49FF5a_w"
   },
   {
    "slug": "20261216-c23-sausage",
@@ -28,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-21T18:01:03+00:00",
-   "video_id": "UzFfBgAAxOSTMH9pP0jDkszT4DCaXumCIzUOkJYwwhC_BUJj7Q"
+   "video_id": "UzFfBgAAxNKTRHUVWmLDkszT4DCaCrwyyZvIPK6gn29hf3ohUA"
   },
   {
    "slug": "20261216-c24-quilt",
@@ -39,7 +39,7 @@
     "xhs"
    ],
    "published_at": "2026-12-21T12:31:01+00:00",
-   "video_id": "UzFfBgAAxMGTPBUtci3AkszT4DCapABH06AmeSRKyoHspLDJlw"
+   "video_id": "UzFfBgAAxOSTMH9pP0jDkszT4DCaXumCIzUOkJYwwhC_BUJj7Q"
   },
   {
    "slug": "20261221-comedy-shoes",

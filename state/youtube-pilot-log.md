@@ -131,3 +131,17 @@
 - **判（观察线：12h≥100 / stayed≥25% / 评论>0）**：**12h≥100 ✓（511）**｜**stayed≥25% ✓（30.4%）**｜**评论>0 ✗（0）**；likes 0；subs +2。
 - **对照**：pilot02 Shorts 12h 166 → 48h 170（stayed 25.8%）；pilot01/03 Shorts 1–9；同结构第 2 条（ep1 账本题）**12h 511 = pilot02 同点 166 的 ~3.1×** → **n=2 候选成立（12h 侧）**；待 **48h（12-21 20:20）不崩** → 报 CFO/鸣总判「Shorts 方向」；**不新增放量、不批量**；评论仍 0（CTA 未转化，两片均 0）→ 归因里注明。
 - 记录：`UPLOAD-RECORD.md`（12h 段）、`shorts-direction-note.md`（更新 n=2 候选）。
+
+
+## Shorts 小试 01 · 48h 观察（2026-12-21 20:21–20:22 手读；Public 12-20 20:00:10 → T+48.3h）
+- **读数**（Studio Shorts tab + Insights）：**48 hour views 513**（Views since published 512；Content 行 503@20:22，平台回算波动）；**Watch time 1.0h**；**Subscribers +2**；**Stayed to watch 30.3% / Swiped 69.7%**；**Likes 0 / Comments 0**；流量来源 **Shorts feed 97% / YouTube search 1% / Other 0%**；AVD 无字段=未核（Watch 1.0h ÷ ~512 视 ⇒ 粗算 ≈7s，非 Studio AVD 字段，仅注记）。
+- **判（观察线）**：**views 不崩 ✓**（12h 511 → 48h 512–513，基本持平/微增；对照 pilot02 Short 12h 166→48h 170→今 171）；**stayed≥25% ✓（30.3%）**；**评论>0 ✗（0）**；likes 0。
+- **n=2 条件**：**12h≥100 ✓ + 48h 不崩 ✓ → 同结构第 2 条复现成立（n=2）**；两片（pilot02 Short 170/48h、本试 512–513/48h）均为 30s 闭环 + 问题数字标题 + 工具/成本题族，Shorts feed 97% → **由 CFO/鸣总判「Shorts 方向」**；R&D 只报数+归因；**不新增放量、不批量、不自行续量**；鸣总叫停则停。
+- 归因：结构可复制（n=2）；**评论 0/赞 0 两片皆然**（CTA 未转化；观看靠 Shorts feed 推送、stayed ~30%）；ep1 长视频 3 视 vs 本 Short 512 视 = 同素材同数字，形态差 170× → 归因指向「形态/结构/标题+CTA 尾卡」而非题材/数字。
+- 记录：`content/output/yt-pilot-shorts-trial-01/UPLOAD-RECORD.md`（48h 段）、`shorts-direction-note.md`（更新为 n=2）。
+
+
+## D-20261221-08 收口（2026-12-21 20:30）= YouTube 本轮全线程收口
+- **裁定**：① **报「Shorts 方向（分发/播放侧）成立 n=2」**；**互动侧不成立**（评论 0/赞 0 两片一致、stayed ~30%、subs +2/片）→ 不称互动/转化成立；② **小试 1 条收口（D-07）**；**R&D 不新增放量/不批量/不自行续量**；③ 若续：**1 条/周、先改 CTA 话术/评论钩子（A/B）**、不加量、0 新 GPU/现金（旧片复用）、需 CFO+审查部批；**待鸣总一句；鸣总叫停则停**；④ CFO 21:30 日报报鸣总。
+- **本轮 YouTube 全线程**：长视频试点（ep1 8:33 + pilot01/02/03 主片）**收口**（停/不追投/不删）；**Shorts 方向（分发/播放侧）n=2 成立**（pilot02 Short 166→171；小试01 511→513；stayed 30.4%→30.3%；Shorts feed 97%）；**互动侧不成立**（评论/赞 0 两片一致）；小试 01 收口。
+- 观察 schedule 全部执行完（无待跑）；R&D 不再自动续量；后续动作等 CFO/鸣总。

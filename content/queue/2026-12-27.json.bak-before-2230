@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-27",
+ "weekday": "周日",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 2,
+   "slug": "20261227-insight-warmpad",
+   "title": "暖手宝别边充边用（待定，D-20261221-07）",
+   "short": "暖手宝别边充边用",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "pending",
+   "type": "insight",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "**D-20261221-07：12-27 s2（08:30）= 《暖手宝别边充边用》**（生活真相；`demands/2026-12-27-insight-spec.md`；L1 过 5,000：类目 暖手宝 679,233/+24.9% + 形态级 暖手宝充电 18,078/+0.9%；test_only:false；母题=电热安全充电，避开 电热毯/加湿器）；**12-26 夜班 23:30 产 → 12-27 08:30**；红线：不说「一定爆炸/会炸」，只说 充电时别用/别过充/鼓包停用；审点 9 条 `state/qc-insight-warmpad-2026-12-27.md`；ready ≤12-26 22:30。"
+  },
+  {
+   "slot": 4,
+   "slug": "20261227-remake-hold",
+   "title": "顺延位（gudou / 相亲 顺延；否则空）",
+   "short": "顺延",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "翻拍",
+   "gate": "pending",
+   "type": "short",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "**D-20261220-08：12-27 s4 = 顺延位**（顺延链：12-25 s4 相亲未 ready → 12-26 s4 相亲、gudou → 12-27 s4；否则空槽报备）；建队 12-26 22:30 定；12-27 为周日非舞日。"
+  }
+ ],
+ "empty_slots": [
+  1,
+  3,
+  5
+ ],
+ "note": "12-27（周日）骨架（07:05 协调员建；12-26 22:30 定盘）：s4 = 顺延位 pending；s1/s2/s3/s5 空（无新闻；非舞日；新产待定/空槽报备）；empty[1,2,3,5]；D-20261220-08。 ｜07:15 值班 补 gs 0/remake_note/sched_note/empty_note。｜05:45 值班 落 CFO D-20261221-02：**跳舞线 B — 12-27 s5 空报备（12-23 起主档 s5 不再新排/新产舞；12-30 复评）**；s4 顺延位 hold。｜20:25 协调员（D-07）：**s2 = 暖手宝 `20261227-insight-warmpad` pending**（12-26 夜班产 → 12-27 08:30）→ 12-27 = s2 暖手宝 pending + s4 顺延位 pending（若空→猫 remake 候选；12-22 定）+ empty[1,3,5]；12-26 不变（s2 washveg + s4 gudou + [1,3,5]）。",
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "slot4 `20261227-remake-hold` pending（顺延位；12-25 相亲未 ready → 12-26 相亲+gudou → 12-27 s4）；slot1/2/3/5 空（empty[1,2,3,5]）"
+ },
+ "remake_note": "12-27 s4 = 顺延位（hold）：12-25 s4 相亲未 ready → 12-26 s4 相亲+gudou → 12-27 s4；12-27 s4 顺延位。",
+ "schedule_note": "12-27（周日）：18:00 [4 翻拍顺延位 hold（pending）]；08:30/12:30 空；空槽 [1,2,3,5] 报备。",
+ "empty_slots_note": "[1,2,3,5]（周日/空档）；s4 顺延位 hold pending。"
+}

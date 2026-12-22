@@ -1,159 +1,5 @@
 [
  {
-  "at": "2026-12-09T22:36:15",
-  "images": 1,
-  "wallet_before": 4.024362,
-  "wallet_after": 3.979916,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-09T22:36:53",
-  "images": 1,
-  "wallet_before": 3.979916,
-  "wallet_after": 3.93547,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-09T22:37:29",
-  "images": 1,
-  "wallet_before": 3.93547,
-  "wallet_after": 3.891024,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-09T22:38:54",
-  "images": 1,
-  "wallet_before": 3.891024,
-  "wallet_after": 3.846578,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:14:32",
-  "images": 1,
-  "wallet_before": 3.846578,
-  "wallet_after": 3.802132,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:15:01",
-  "images": 1,
-  "wallet_before": 3.802132,
-  "wallet_after": 3.757686,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:15:40",
-  "images": 1,
-  "wallet_before": 3.757686,
-  "wallet_after": 3.71324,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:16:25",
-  "images": 1,
-  "wallet_before": 3.71324,
-  "wallet_after": 3.668794,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:17:05",
-  "images": 1,
-  "wallet_before": 3.668794,
-  "wallet_after": 3.624348,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:39:11",
-  "images": 1,
-  "wallet_before": 3.624348,
-  "wallet_after": 3.579902,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:40:00",
-  "images": 1,
-  "wallet_before": 3.579902,
-  "wallet_after": 3.535456,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:40:36",
-  "images": 1,
-  "wallet_before": 3.535456,
-  "wallet_after": 3.49101,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:41:36",
-  "images": 1,
-  "wallet_before": 3.49101,
-  "wallet_after": 3.446564,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:43:16",
-  "images": 1,
-  "wallet_before": 3.446564,
-  "wallet_after": 3.402118,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:44:13",
-  "images": 1,
-  "wallet_before": 3.402118,
-  "wallet_after": 3.357672,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:47:04",
-  "images": 1,
-  "wallet_before": 3.357672,
-  "wallet_after": 3.313226,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:47:52",
-  "images": 1,
-  "wallet_before": 3.313226,
-  "wallet_after": 3.26878,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T00:54:21",
-  "images": 2,
-  "wallet_before": 3.26878,
-  "wallet_after": 3.179888,
-  "spent_usd": 0.088892
- },
- {
-  "at": "2026-12-10T00:55:36",
-  "images": 1,
-  "wallet_before": 3.179888,
-  "wallet_after": 3.135442,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T03:03:33",
-  "images": 1,
-  "wallet_before": 3.135442,
-  "wallet_after": 3.090996,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T03:05:27",
-  "images": 1,
-  "wallet_before": 3.090996,
-  "wallet_after": 3.04655,
-  "spent_usd": 0.044446
- },
- {
-  "at": "2026-12-10T03:06:38",
-  "images": 1,
-  "wallet_before": 3.04655,
-  "wallet_after": 3.002104,
-  "spent_usd": 0.044446
- },
- {
   "at": "2026-12-10T03:07:13",
   "images": 1,
   "wallet_before": 3.002104,
@@ -4679,6 +4525,281 @@
   "prompt_hash": "f41143dd531927a1",
   "wallet_before": 59.223748,
   "wallet_after": 59.179303,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:06:30",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "5888d3aa3f6ec1c5",
+  "wallet_before": 59.179303,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:06:55",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "5888d3aa3f6ec1c5",
+  "wallet_before": 59.179303,
+  "wallet_after": 59.134858,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:06:56",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "a7e1943948df9de6",
+  "wallet_before": 59.134858,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:07:29",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "a7e1943948df9de6",
+  "wallet_before": 59.134858,
+  "wallet_after": 59.090413,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:07:31",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "4b7e4c3bddd8b277",
+  "wallet_before": 59.090413,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:07:53",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "4b7e4c3bddd8b277",
+  "wallet_before": 59.090413,
+  "wallet_after": 59.045968,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:07:55",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "c422942b3ad89c93",
+  "wallet_before": 59.045968,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:08:28",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "c422942b3ad89c93",
+  "wallet_before": 59.045968,
+  "wallet_after": 59.001523,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:08:29",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "34595f3f608d1a89",
+  "wallet_before": 59.001523,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:09:03",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "34595f3f608d1a89",
+  "wallet_before": 59.001523,
+  "wallet_after": 58.957078,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:09:05",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "814288fe536cae2d",
+  "wallet_before": 58.957078,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:09:32",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "814288fe536cae2d",
+  "wallet_before": 58.957078,
+  "wallet_after": 58.912633,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:09:33",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "c21a6d72a406d9df",
+  "wallet_before": 58.912633,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:10:05",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "c21a6d72a406d9df",
+  "wallet_before": 58.912633,
+  "wallet_after": 58.868188,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:14:08",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "4b48f0a0efdd8376",
+  "wallet_before": 58.868188,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:14:56",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "4b48f0a0efdd8376",
+  "wallet_before": 58.868188,
+  "wallet_after": 58.823743,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:14:58",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "45470c34b35faeb5",
+  "wallet_before": 58.823743,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:15:31",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "45470c34b35faeb5",
+  "wallet_before": 58.823743,
+  "wallet_after": 58.779298,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:15:32",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "ea0cf0821f3c20f5",
+  "wallet_before": 58.779298,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:16:08",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "ea0cf0821f3c20f5",
+  "wallet_before": 58.779298,
+  "wallet_after": 58.734853,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444,
+  "spent_usd": 0.044445
+ },
+ {
+  "at": "2026-12-21T20:16:27",
+  "images": 0,
+  "status": "attempt",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "40d2491881d849f4",
+  "wallet_before": 58.734853,
+  "wallet_after": null,
+  "unit_usd": 0.0444,
+  "spent_fixed_usd": 0.0444
+ },
+ {
+  "at": "2026-12-21T20:16:56",
+  "images": 1,
+  "status": "success",
+  "error": "",
+  "model": "gpt-image-2.6-sunburst",
+  "prompt_hash": "40d2491881d849f4",
+  "wallet_before": 58.734853,
+  "wallet_after": 58.690408,
   "unit_usd": 0.0444,
   "spent_fixed_usd": 0.0444,
   "spent_usd": 0.044445

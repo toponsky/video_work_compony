@@ -1,0 +1,144 @@
+{
+ "day": "2026-12-22",
+ "date": "2026-12-22",
+ "platform": "sph",
+ "built_at": "2026-12-17T14:54:49Z",
+ "built_by": "开发部 · 12-17 值班（15:00 骨架；12-21 22:30 建队 完善）",
+ "built_actual_at": "2026-12-17T14:54:49Z",
+ "note": "12-22（周二/舞日）骨架：s4 生活真相《适老化》（18:00 同批；demands/2026-12-22-insight-spec.md；待 12-21 产）+ s5 舞 v16（12-21 16:00–17:00 渲 → 16:35 final+G4 → 16:40 送 审查部 → 17:30 前签 → 22:30 回填；CFO D-20261217-32）；s1 新闻（工作日；12-21 定题）+ s2 生活真相（08:30）+ s3 搞笑 待 定；12-21 22:30 建队 完善。｜20:30 生活真相组回填：**s4 = 20261222-insight-aging《适老化》ready/gate=ready**（sha c2e2b5d81c6c / 14.62s；审查部 2026-12-17T20:21:25 签；CFO D-43 提前送审）；s5 舞 v16 待回填；s2 toothpaste 重签材料 00:50 前送审查部。 ｜20:25 值班 按 CFO D-20261217-46 落 结构：12-22 = s1 新闻（留位）+ s3 c26-parcel 2镜 + s4 适老化 + s5 v16（4 条；s2 空）；toothpaste 留池（12-23/24；复用前 D-19 重签）；cadence 校验：同日 生活真相 >1 → 报 CFO 特批。 ｜21:10 值班 修顶层：s3/s5 未签不列 items → empty[1,2,3,5]；s4 ready；gate_state signed 1；notes/open/owner 同步。｜21:05 协调员：s3=c26-parcel 2镜（d8ab27cdce88；签 20:55:25 / qc_sha12 4074a8fe4000）→ ready；s4=适老化 ready；s5=v16 待回填；s1 新闻待回填；s2 空（toothpaste 撤，D-46）→ empty[1,2]；cadence: 生活真相 1（适老化）✓。 ｜21:12 值班 回填 s5=舞 v16 8368ebb7ff5f（审查部 21:05:15 签；motion 7.3；14.0s）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16 = 3 ready + s1 留位 + empty[1,2]；signed 2。 ｜21:15 校正：v16 duration 14.36s（实测；非 14.0）；signed 3。｜21:10 协调员：s5=舞 v16 8368ebb7ff5f（审 21:05:15）→ 12-22 = s3 c26-2镜 + s4 适老化 + s5 v16（3 ready）+ s1 新闻待回填 + s2 空 → empty[1,2]；cadence 生活真相 1（适老化）✓。 ｜10:25 值班 按 D-20261218-09：12-22 s1 不排新闻（空槽报备）；s2 留 语音（12-22 08:30 前 签 则 回填 → 4 可发 + empty[1]；未成 → empty[1,2]）；12-23 首期新闻 卡窗 12-22 17:00–19:30（卡表已排）。｜19:37 协调员：s2=语音 v2 `406e58a96176`（审 19:30:38）→ 12-22 = s2 语音 + s3 c26-2镜 + s4 适老化 + s5 v16 = **4 条 + s1 空（D-09 → empty[1]）**；cadence 生活真相 1（适老化）✓。 ｜20:05 值班 修顶层：s2 语音 已回填（406e58a96176；审查部 19:30:38；fails=[]；motion 1.8）→ signed 4；empty[1]；notes/rsv 同步。｜01:15 协调员（鸣总令 12-20）：s3 c26 2镜 撤下留池 → **s3 = 翻拍条1 pending**（12-22 = s2 语音 ready + s3 翻拍条1 pending + s4 适老化 ready + s5 v16 ready + s1 空 → empty[1]）；c26 2镜 留池备用。 ｜01:30 值班 核/修顶层：s3 = remake-01 pending（鸣总 01:15 令；c26 2镜 撤下留池）；signed 3；empty[1]；notes 同步。 ｜20:52 值班 回填 12-22 s3 = 条1 v7 ready（1ae57e42efcd；审查部 20:43:23；48.75s；E4 0；punch 45.38–46.92）；signed 4；empty[1]；notes 同步。｜20:50 协调员：**s3 = 条1 翻拍 `20261222-remake-01` ready**（审 20:43:23；48.75s；1ae57e42efcd）→ **12-22 = s2 语音 + s3 条1 + s4 适老化 + s5 v16 + empty[1]**；gate 4 OK；precheck 4 可发。｜05:45 值班 落 CFO D-20261221-02：跳舞线 B — 12-22 s5 v16 照发（12-23 起主档 s5 不再新排/新产舞）；10:00–10:30 重渲 5 镜（条1 s4/s7/s17/s19 + gudou s2）→ 11:00 重装/送审/重签 → 回填（未重签前以 1ae57e42efcd 为准）。｜12:20 协调员：**s3 条1 重签版 51ad95a3a337（12:04:51）回填**（旧签 1ae57e42efcd 留档）；12-22 = s2 语音 + s3 条1 + s4 适老化 + s5 v16 + empty[1]；gate 4 OK；precheck 4 可发。",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "schedule_note": "12-22（鸣总 01:15 令 + D-46 + D-09）：08:30 只发 [2 语音]（s1 空 报备）；12:30 [3 翻拍条1 48.75s]；18:00 [4 适老化 + 5 舞 v16]；s1 空。",
+ "profile": "Profile 2",
+ "empty_slots": [
+  1
+ ],
+ "empty_slots_note": "[1] s1 空（12-22 不排新闻）；s2 语音 / s3 翻拍条1（20:43:23 签）/ s4 适老化 / s5 v16 = 4 ready",
+ "gate_state": {
+  "signed_ready_now": 4,
+  "signed_ready_now_note": "slot2 语音 406e58a96176（审查部 19:30:38）、slot3 条1 `20261222-remake-01` 1ae57e42efcd（审查部 2026-12-20T20:43:23）、slot4 适老化 c2e2b5d81c6c（审查部 20:21:25）、slot5 舞 v16 8368ebb7ff5f（审查部 21:05:15）ready；slot1 空（D-09 空档报备）"
+ },
+ "owner_decisions_needed": [
+  "s1 新闻 题（12-21 定题）",
+  "s2 空（D-46）不补"
+ ],
+ "open_risks": [
+  "s1 新闻 12-21 定题（12-21 定；无题 → 空+报备）",
+  "s3 已回填、s4 已签、s5 v16 已签（21:05:15）",
+  "空槽 [2]（D-46）"
+ ],
+ "items": [
+  {
+   "slot": 2,
+   "slug": "20261222-comedy-voice",
+   "file": "content/output/20261222-comedy-voice/final.mp4",
+   "title": "我爸的 60 秒语音",
+   "short": "我爸的 60 秒语音",
+   "desc": "我爸每次发语音都是 60 秒，一条不落。我以为他话多，后来才知道——每条 60 秒，他是练着说的。本视频由 AI 生成。#搞笑 #我爸的语音 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-comedy-voice.json",
+   "qc": "content/output/20261222-comedy-voice/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "406e58a96176dcd4f882ac24b49a6b79fe39c729a5dc0052d0181265ae3320a8",
+   "duration": 16.07,
+   "qcheck": "四查全过（2026-12-18 19:37 协调员回填）：审查部 G5 **2026-12-18T19:30:38**（qc_sha12=0eabb1ce8f88；sha 406e58a96176 未变）；qc fails=[]；qca=406e58a96176=实算；motion 1.8（≥1.0）；E4 hits=[]（warn=[]；boundary 8.0）；ASR 1.0/1.0（末句完整）；0–3.0s 标题字「我爸的 60 秒语音」7 字；末镜大动作（镜前双手举手机+暖笑 13.5–15.9s）；暖落点「每条 60 秒，他是练着说的」；短标题 7 字无标点；badge 左下 0.04545；无字幕；−15.03/peak −3.7；16.07 vs refit 16.29；16.07s / 13,951,982B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【19:37 协调员回填】12-22 s2 = 搞笑《我爸的 60 秒语音》（v2 重渲：v1 motion 0.6<1.0 + 末镜大动作缺 → 打回 → s1 补 s01_end 首尾帧 + s1/s2 action 加大 → 19:11 起渲 → 19:26 final/19:28 lufs153 → 19:30 送审 → 审查部 19:30:38 签）；旧 v1 2da7b26d 留档 final-v1-motion06；注记：qc.punch_check={checked:false,words:0} → 以 ASR 末句完整 + freeze 15.1 贴边为准（不拦；搞笑组 SOP：0 words 送审前必复跑）；母题（60 秒语音=练着说的）/暖落点/末镜大动作；标题字 hook_sec 3.0。"
+  },
+  {
+   "slot": 3,
+   "slug": "20261222-remake-01",
+   "file": "content/output/20261222-remake-01/final.mp4",
+   "title": "我妈送出去的碗（翻拍条1）",
+   "short": "我妈送出去的碗",
+   "desc": "我妈送出去的碗，怎么还回来满满一碗红糖？翻拍自小红书《小时候不懂的人情世故》——同结构同节奏，画面/台词重做，非搬运。剧情虚构演绎仅供娱乐。本视频由 AI 生成。#翻拍 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "翻拍",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-remake-01.json",
+   "qc": "content/output/20261222-remake-01/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "51ad95a3a33718556114cc28793a9b79a81648d94f6ef6ecdc9b447c3964e0db",
+   "duration": 48.75,
+   "qcheck": "四查全过（2026-12-21 12:20 协调员重签回填）：审查部 G5 **2026-12-21T12:04:51**（qc_sha12=ad0df4bd1c88；sha 51ad95a3a337 未变；旧签 1ae57e42efcd 留档）；qc fails=[]；qca=51ad95a3a337=实算；**s24「借的呀。」ASR 1.0 ✓**（原 0.4 误识 消）；s4 0.571/s17 0.667/s19 0.667（同音/近音；字幕正确→注记；听感组人耳复核）；s29 1.0；1170 帧/24 CFR；E4 全量 27/29 命中+1 帧/镜内 0（34.125/42.25 软切 注记）；punch 45.36–46.9 1.0；−14.91/TP −3.9；motion 6.8；字幕 24 条单行；badge 30/30；标题字 7 字 0–2.9；镜1 空碗无红糖；镜21–30 无画面字；gap 0.0；48.75s/59009799B；gate_align 1 OK；未发布。",
+   "note": "【12:20 协调员重签回填】**12-22 s3 = 翻拍条1《我妈送出去的碗》**（`20261222-remake-01`；30 镜 48.75s；refs 5 张；12-20 20:43 首签 1ae57e42efcd → 12-21 改 4 句（s4 碗不够/s7 还你碗/s17 不算啥/s19 不是碗）+ s24「借的。」→ 三试仍 0.40 → 改 3 字「借的呀。」（ASR 1.0）→ 12:04:51 重签 51ad95a3a337（06-qc 补记；旧签 1ae57e42efcd 留档）；注记 5：ASR 同音/近音低镜、2 处同景软切、字幕短行、镜1 手扶空碗、TP −3.9；人耳/分发/12h 未核；**12h 单列：12-22 12:30 发 → 12-23 00:30 左右**；ready ≤12-21 22:30 → 12-22 12:30 s3。"
+  },
+  {
+   "slot": 4,
+   "slug": "20261222-insight-aging",
+   "file": "content/output/20261222-insight-aging/final.mp4",
+   "title": "给爸妈家做的5处适老化，最便宜的20块",
+   "short": "适老化别乱改：五件便宜货二十块",
+   "desc": "给爸妈家做的 5 处适老化，最便宜的 20 块！浴室门槛改平坡、装个扶手——一问报价，贵得吓人，先别动！是没说清改哪：夜灯、防滑垫、扶手、坐凳、门槛条，二十块。转给那个要给爸妈改浴室的。本视频由 AI 生成。#适老化 #给爸妈的礼物 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-22/20261222-insight-aging.json",
+   "qc": "content/output/20261222-insight-aging/qc.json",
+   "sha256": "c2e2b5d81c6cdee067a38eb19711cb2609f9c690f4d3ed3f7890e8f0068f7493",
+   "sha": "c2e2b5d81c6c",
+   "duration": 14.62,
+   "qcheck": "四查全过（2026-12-17 20:30 生活真相组回填）：qc 20:21（+签 20:21:25）> final 20:10:29；**fails=[]**；**human_checked 审查部 2026-12-17T20:21:25 六项 + sha256_12=c2e2b5d81c6c + qc_sha12=290dff1f5add**（06-qc 20:2x；签后未改 qc）；qca 64 位=c2e2b5d8… 与成片实测一致；**gate_align 1 OK / 0 FAIL**；**E4 镜内 0**；**−14.99 LUFS / TP −1.5**（v2 −15.72 重混留档；TP 贴线线内）；**ASR 0.870/0.905 + medium 末句「20块」完整**；**subject_ratio 14.46/14.59/15.11/15.11**；evidence null（非 0s 证据卡）；**0–3.0s 标题字「适老化别乱改」6 字**；**badge 29/29**；**4 条字幕单行（镜2 2 屏）**；audio_gap 0.0；assemble_check OK；**14.62s**；价格/数字=中文「二十块」、无屏幕数字；未发",
+   "note": "12-22《给爸妈家做的 5 处适老化，最便宜的 20 块》（12-22 18:00 s4，同批舞 v16 s5；CFO D-35/D-43；2 镜×7.292s；2 新图；产品部预检过+G0 18:24:10；**审查部 G5 终签 2026-12-17T20:21:25**；送审 20:22–20:24 → 签 20:21:25 设备钟（40min 内）；三处照改：门槛条/镜2 字幕 2 屏/标题字 6 字；依据行：适我主义 626 万讨论/20.4 亿浏览 取数日 12-14；无屏幕数字；只物理防摔；12-21 10:00–12:00 卡窗空出）",
+   "backup": {},
+   "backup_note": "无已签备选（s2 池内旧片 toothpaste 待重签；s3 待定）"
+  },
+  {
+   "slot": 5,
+   "slug": "20261222-dance-rabbit-mei-v16",
+   "file": "content/output/20261222-dance-rabbit-mei-v16/final.mp4",
+   "title": "我一蹦就够妖娆吧",
+   "short": "我一蹦就够妖娆吧",
+   "desc": "夜间天台，一只小白兔一蹦就够妖娆。本视频由 AI 生成。#AI动画 #兔子 #魔性舞蹈 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "跳舞",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-22/20261222-dance-rabbit-mei-v16.json",
+   "qc": "content/output/20261222-dance-rabbit-mei-v16/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "8368ebb7ff5fb681c5454c2495f686601ea444744fecb0e147a3b40cdb2200ec",
+   "duration": 14.36,
+   "qcheck": "四查全过（2026-12-17 21:10 协调员回填）：审查部 G5 **2026-12-17T21:05:15**（qc_sha12=b4bbd12004aa；sha 8368ebb7ff5f 未变）；qc fails=[]；qca=8368ebb7ff5f=实算；E4 0；motion 7.3（≥4.0）；I −15.03/Peak −6.1；badge 左下 0.06072；无字幕（不烧 _subs）；顶字「我一蹦就够妖娆吧」0–5.0s（5.4 淡出）；ASR full 幻听=参考音对照→实测无口播；耳顶不裁；画幅 58–62%；14.36s / 15,214,918B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【21:10 协调员回填】12-22 s5 = 舞 v16（周五舞日→12-22 周二舞日；CFO 特批 test_only 1 条；新场景夜间天台 LinSeek 1 张；新编排 蹦+顶胯+指镜头→8 字胯/单脚两周转/半转身→双爪高举欢呼）；final 8368ebb7ff5f / 14.36s / 15,214,918B / 20:52；审查部 21:05:15 签（06-qc）；spec hook 20:43 补「我一蹦就够妖娆吧」/hook_sec 5.0；--frames 336→345 帧/14.375s（审查部接受，不重渲）；留档/证据 state/qc-evidence/20261222-dance-rabbit-mei-v16/。"
+  }
+ ],
+ "blocked": [],
+ "sources": [
+  "CFO D-20261217-32",
+  "demands/2026-12-22-insight-spec.md",
+  "demands/2026-12-22-dance-spec.md",
+  "state/gpu-plan-2026-12-21.json",
+  "state/night-watch.md 18:55"
+ ],
+ "s4_ready_filled_by": "生活真相组 2026-12-17 20:30（审查部 20:21:25 签后回填；备份 /tmp/queue-2026-12-22.before-s4fill.json）",
+ "reserved_slots": {},
+ "cadence_note": "同日 生活真相 >1 → 报 CFO 特批、不默认排（D-20261217-46）；12-22 生活真相 = 适老化 1 条 ✓。",
+ "reviewed_by": "值班经理 db051b1d 2026-12-20T20:52 回填 12-22 s3=条1 v7 ready + 修顶层 + 复跑",
+ "card_window": {
+  "12-23-news": "2026-12-22 17:00–19:30（12-23 首期新闻 送渲；D-20261218-09；12-22 16:30 有题/无题；17:00 定题；20:00 前 出片；审查部 G5；22:30 报；无题 空档报备）"
+ },
+ "remake_note": "12-22 s3 = 翻拍条1（demands/2026-12-20-remake-baokuan-brief.md）；c26-parcel 2镜 撤下留池"
+}
