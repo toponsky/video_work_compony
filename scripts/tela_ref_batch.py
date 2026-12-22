@@ -48,7 +48,7 @@ def parse_shots(spec_shots, spec):
         if not prompt:
             raise SystemExit(f"shot {i}: 缺 h3_prompt/prompt")
         seed = sh.get("seed", a.get("seed"))
-        refs = sh.get("ref", a.get("refs")) or []
+        refs = sh.get("refs") or sh.get("ref", a.get("refs")) or []
         if isinstance(refs, str):
             refs = [refs]
         if not refs and not a.get("allow_no_ref"):
