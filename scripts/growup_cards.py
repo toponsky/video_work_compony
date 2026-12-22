@@ -31,9 +31,9 @@ def main():
         parts.append(f"[{cur}][{c}]overlay=x={X}:y={Y}:eof_action=pass[{nxt}]")
         cur = nxt
     fc = ";".join(parts)
-    cmd += ["-filter_complex", fc, "-map", f"[{cur}]", "-map", "0:a",
+    cmd += ["-filter_complex", fc, "-map", f"[{cur}]", "-r", "24",
             "-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf), "-pix_fmt", "yuv420p",
-            "-c:a", "copy", "-movflags", "+faststart", a.out]
+            "-movflags", "+faststart", a.out]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         print(r.stderr[-2000:], file=sys.stderr); sys.exit(1)

@@ -6,11 +6,11 @@
  "hook": "等我长大了",
  "hook_sec": 3.0,
  "hook_line": "等我长大，要天天躺着让人伺候？",
- "reveal_line": "月薪四千八，税后",
- "end_hook": "剩 0",
+ "reveal_line": "月薪四千八税后",
+ "end_hook": "月薪四千八税后",
  "last_shot_type": "揭底",
  "cta_line": "",
- "note": "2026-12-21 00:10 搞笑组出 spec（翻拍 growup，24 镜 73.5s：10 组愿望→现实 ×2 镜 + 总账 4 镜）；hook「等我长大了」5 字 0–3.0s；总账逐项同值 4,800/2,200/1,180/48/320/88/660/304/0（算术自洽）；1 演员多造型 10 场景；refs ≤4（生活真相组 owner，待出）；**字幕烧单行**；台词全重写；不搬画面/音频/BGM。｜2026-12-21 00:20 s23（18 字/3s 过密）→ 拆 3 镜：信用卡 1,180 / 会员 48 / 通勤 320、话费 88（+6.0s → 79.5s / 25 镜? 见 shots 数）；总账数字同值不变。｜2026-12-21 00:35 **slug/位置对齐 12-24 s4**：移 `content/2026-12-24/20261224-remake-growup.json`（未签前对齐；refs owner=生活真相组）。｜2026-12-21 07:15 **refs 目录统一**：生活真相组 5 张从 `20261223-remake-growup/refs` 复制到 `20261224-remake-growup/refs`（与 slug/spec 对齐）；G0 已签。 ｜12-21 21:09 渲后 refit 实际镜长（tela 量化）：81.208s。｜2026-12-21 21:35 修法 B：总账 21–26 改中文数字口播；1/2/5/21–26 prompt 去字（clean frame/no numbers）+ 换 seed（+1000）；镜1 固定造型沙发不换装；时长回 79.5s（1908 帧）。",
+ "note": "2026-12-21 00:10 搞笑组出 spec（翻拍 growup，24 镜 73.5s：10 组愿望→现实 ×2 镜 + 总账 4 镜）；hook「等我长大了」5 字 0–3.0s；总账逐项同值 4,800/2,200/1,180/48/320/88/660/304/0（算术自洽）；1 演员多造型 10 场景；refs ≤4（生活真相组 owner，待出）；**字幕烧单行**；台词全重写；不搬画面/音频/BGM。｜2026-12-21 00:20 s23（18 字/3s 过密）→ 拆 3 镜：信用卡 1,180 / 会员 48 / 通勤 320、话费 88（+6.0s → 79.5s / 25 镜? 见 shots 数）；总账数字同值不变。｜2026-12-21 00:35 **slug/位置对齐 12-24 s4**：移 `content/2026-12-24/20261224-remake-growup.json`（未签前对齐；refs owner=生活真相组）。｜2026-12-21 07:15 **refs 目录统一**：生活真相组 5 张从 `20261223-remake-growup/refs` 复制到 `20261224-remake-growup/refs`（与 slug/spec 对齐）；G0 已签。 ｜12-21 21:09 渲后 refit 实际镜长（tela 量化）：81.208s。｜2026-12-21 21:35 修法 B：总账 21–26 改中文数字口播；1/2/5/21–26 prompt 去字（clean frame/no numbers）+ 换 seed（+1000）；镜1 固定造型沙发不换装；时长回 79.5s（1908 帧）。 ｜12-22 10:48 值班裁 A：s21–24/s26 line=阿拉伯（ASR 记阿拉伯）、s25 保持中文（ASR 记中文）；逐项同值。｜2026-12-22 10:58 数字口播按裁 A：s21–24、s26 阿拉伯；s25 中文。 ｜11:00 s26 seed 89470026（ASR「吃饭660杂项304胜0」≈0.92） ｜12-22 11:50 审查部裁：s26 拆 2 短句+0.3s 停顿（吃饭 660。/ 杂项 304，剩 0。）；seed 89500026 ｜11:53 s26 锚改中文数字（六百六十/三百零四/剩零）line 仍阿拉伯；seed 89510026 ｜12:08 去画面字：s5/s21–26 prompt 删「ledger/screen content/except」句（模型据此画了错数字）；seed 改 895110xx 系；重渲 7 镜 ｜12:30 第3轮：prompt 开头加「ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only.」；seed +1000 ｜12:42 第4轮 seed +1000｜2026-12-22 12:55 **备选④（s21–26 无口播纯文生 + 只叠卡）草稿：/tmp/growup_alt4.json**（未落盘；第 4 轮成功则作废）；卡 6 不变；字幕按 A 阿拉伯=卡同值。｜④：s21–26 silent=true、无 <d>、line 空（字幕由后期按卡同值烧）；end_hook 暂用 s20「月薪四千八，税后。」（口播可达）。 ｜12:56 执行采用 ④（总账 6 镜无口播只叠卡）+ s5 去黑板/笔/书；ref 映射同前；seed s5 98444005 ｜13:06 s5 去 Fantasy beat 句、改站姿正对镜头（无道具）；seed 98445005 ｜13:10 全面清字：s3/5/7/10/11/12/14/15/16/24/25 重渲（s15 去纸板字、s24/25 去手机屏字）；seed +1000 ｜13:30 试验 s5：去掉 <d> 锚，改自然语句「She says in Mandarin…」看是否不再画字幕（如成则推广） ｜13:34 第3轮清字：s3/5/7/12/14/15/16/24/25（s15 加 no shop signs）seed +1000｜2026-12-22 14:10 **裁 D+B**：20 句有口播全部缩到 ≤5 字（见 rewritten_lines）；**总账 21–26 走 ④（无口播纯文生+只叠卡；line 空/silent）**；end_hook 改 s20「月薪四千八。」；卡 6 不变。｜2026-12-22 14:15 s20 例外保留 6 字「月薪四千八税后」（check_spec 要求 reveal_line ≥6 且须被念出）；其余 19 句均 ≤5 字。",
  "shots": [
   {
    "n": 1,
@@ -19,11 +19,15 @@
    "end": 3.0,
    "frames": 72,
    "seed": 88441001,
-   "line": "等我长大，要天天躺着让人伺候。",
+   "line": "长大天天躺",
    "action": "she lies on a sofa in a light dress, daydreaming with a big smile",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she lies on a sofa in the SAME light grey T-shirt outfit, no costume change, daydreaming with a big smile. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 等我长大，要天</d> At 01.85 (S1): <d>[Chinese] 天躺着让人伺候。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she lies on a sofa in the SAME light grey T-shirt outfit, no costume change, daydreaming with a big smile. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 长大天</d> At 01.85 (S1): <d>[Chinese] 天躺</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png",
+    "content/output/20261224-remake-growup/refs/R3-growup-room.png"
+   ]
   },
   {
    "n": 2,
@@ -32,11 +36,14 @@
    "end": 6.0,
    "frames": 72,
    "seed": 88441002,
-   "line": "客人，这个力度行不？",
+   "line": "力度行不？",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 客人，这个</d> At 01.85 (S1): <d>[Chinese] 力度行不？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 力度行</d> At 01.85 (S1): <d>[Chinese] 不？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 3,
@@ -44,12 +51,16 @@
    "start": 6.0,
    "end": 9.0,
    "frames": 72,
-   "seed": 88440003,
-   "line": "等我长大，天天数钱数到手软。",
+   "seed": 88442003,
+   "line": "数钱到手软",
    "action": "she sits on a bed counting play money with a grin",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she sits on a bed counting play money with a grin. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 等我长大，天天</d> At 01.85 (S1): <d>[Chinese] 数钱数到手软。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she sits on a bed counting play money with a grin. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 数钱到</d> At 01.85 (S1): <d>[Chinese] 手软</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png",
+    "content/output/20261224-remake-growup/refs/R3-growup-room.png"
+   ]
   },
   {
    "n": 4,
@@ -58,11 +69,14 @@
    "end": 12.0,
    "frames": 72,
    "seed": 88440004,
-   "line": "扫码还是现金？",
+   "line": "扫码，现金？",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 扫码还</d> At 01.85 (S1): <d>[Chinese] 是现金？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 扫码，</d> At 01.85 (S1): <d>[Chinese] 现金？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 5,
@@ -70,12 +84,15 @@
    "start": 12.0,
    "end": 15.0,
    "frames": 72,
-   "seed": 88441005,
-   "line": "我要穿白大褂，当个科学家。",
+   "seed": 98448005,
+   "line": "穿白大褂",
    "action": "she wears a toy white coat and points at a chalkboard",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she wears a toy white coat and holds a pen, no chalkboard. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要穿白大褂</d> At 01.85 (S1): <d>[Chinese] ，当个科学家。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. She stands in a plain living room, faces the camera, wears a toy white coat, empty hands, no props, no chalkboard. Young girl's big dream, warm bright light. She says in Mandarin Chinese, lip-synced: 我要穿白大褂，当个科学家。 At 00:00.20 (S1): <d>[Chinese] 穿白</d> At 01.85 (S1): <d>[Chinese] 大褂</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday small-town ambience, room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 6,
@@ -84,11 +101,14 @@
    "end": 18.0,
    "frames": 72,
    "seed": 88440006,
-   "line": "这一箱，贴歪了。",
+   "line": "贴歪了",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 这一箱，</d> At 01.85 (S1): <d>[Chinese] 贴歪了。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 贴歪</d> At 01.85 (S1): <d>[Chinese] 了</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 7,
@@ -96,12 +116,15 @@
    "start": 18.0,
    "end": 21.0,
    "frames": 72,
-   "seed": 88440007,
-   "line": "我要坐办公室，泡杯茶看报。",
+   "seed": 88442007,
+   "line": "泡茶看报",
    "action": "she holds a newspaper and a tea cup, proud",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she holds a newspaper and a tea cup, proud. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要坐办公室</d> At 01.85 (S1): <d>[Chinese] ，泡杯茶看报。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she holds a newspaper and a tea cup, proud. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 泡茶</d> At 01.85 (S1): <d>[Chinese] 看报</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 8,
@@ -110,11 +133,15 @@
    "end": 24.0,
    "frames": 72,
    "seed": 88440008,
-   "line": "进出登记。",
+   "line": "进出登记",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 进出</d> At 01.85 (S1): <d>[Chinese] 登记。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 进出</d> At 01.85 (S1): <d>[Chinese] 登记</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png",
+    "content/output/20261224-remake-growup/refs/R5-growup-uniform.png"
+   ]
   },
   {
    "n": 9,
@@ -123,11 +150,14 @@
    "end": 27.0,
    "frames": 72,
    "seed": 88440009,
-   "line": "我要当明星，天天有人鼓掌。",
+   "line": "天天有掌声",
    "action": "she holds a microphone and strikes a pose",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she holds a microphone and strikes a pose. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要当明星，</d> At 01.85 (S1): <d>[Chinese] 天天有人鼓掌。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she holds a microphone and strikes a pose. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 天天有</d> At 01.85 (S1): <d>[Chinese] 掌声</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 10,
@@ -135,12 +165,15 @@
    "start": 27.0,
    "end": 30.0,
    "frames": 72,
-   "seed": 88440010,
-   "line": "三、二、一，上链接！",
+   "seed": 88441010,
+   "line": "上链接！",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 三、二、一</d> At 01.85 (S1): <d>[Chinese] ，上链接！</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 上链</d> At 01.85 (S1): <d>[Chinese] 接！</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 11,
@@ -148,12 +181,15 @@
    "start": 30.0,
    "end": 33.0,
    "frames": 72,
-   "seed": 88440011,
-   "line": "我要开好车，天天换着开。",
+   "seed": 88441011,
+   "line": "天天换好车",
    "action": "she sits in a toy car grinning",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she sits in a toy car grinning. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要开好车，</d> At 01.85 (S1): <d>[Chinese] 天天换着开。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she sits in a toy car grinning. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 天天换</d> At 01.85 (S1): <d>[Chinese] 好车</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 12,
@@ -161,12 +197,15 @@
    "start": 33.0,
    "end": 36.0,
    "frames": 72,
-   "seed": 88440012,
-   "line": "您的车停哪儿？",
+   "seed": 88442012,
+   "line": "停哪儿？",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 您的车</d> At 01.85 (S1): <d>[Chinese] 停哪儿？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 停哪</d> At 01.85 (S1): <d>[Chinese] 儿？</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 13,
@@ -175,11 +214,14 @@
    "end": 39.0,
    "frames": 72,
    "seed": 88440013,
-   "line": "我天天穿新衣服，不重样。",
+   "line": "天天穿新衣",
    "action": "she spins in a new dress, happy",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she spins in a new dress, happy. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我天天穿新衣</d> At 01.85 (S1): <d>[Chinese] 服，不重样。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she spins in a new dress, happy. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 天天穿</d> At 01.85 (S1): <d>[Chinese] 新衣</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 14,
@@ -187,12 +229,15 @@
    "start": 39.0,
    "end": 42.0,
    "frames": 72,
-   "seed": 88440014,
-   "line": "吊牌挂反了。",
+   "seed": 88442014,
+   "line": "吊牌反了",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 吊牌挂</d> At 01.85 (S1): <d>[Chinese] 反了。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 吊牌</d> At 01.85 (S1): <d>[Chinese] 反了</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 15,
@@ -200,12 +245,15 @@
    "start": 42.0,
    "end": 45.0,
    "frames": 72,
-   "seed": 88440015,
-   "line": "我要开小店，躺着当老板。",
+   "seed": 88442015,
+   "line": "躺着当老板",
    "action": "she pretends to be a boss behind a cardboard counter, smug",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she pretends to be a boss behind a cardboard counter, smug. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要开小店，</d> At 01.85 (S1): <d>[Chinese] 躺着当老板。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she pretends to be a boss behind a cardboard counter, smug. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 躺着当</d> At 01.85 (S1): <d>[Chinese] 老板</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 16,
@@ -213,12 +261,15 @@
    "start": 45.0,
    "end": 48.0,
    "frames": 72,
-   "seed": 88440016,
-   "line": "关东煮，三串。",
+   "seed": 88442016,
+   "line": "关东煮三串",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 关东煮</d> At 01.85 (S1): <d>[Chinese] ，三串。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 关东煮</d> At 01.85 (S1): <d>[Chinese] 三串</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 17,
@@ -227,11 +278,14 @@
    "end": 51.0,
    "frames": 72,
    "seed": 88440017,
-   "line": "我要天天坐飞机。",
+   "line": "天天坐飞机",
    "action": "she pretends to fly with arms out",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she pretends to fly with arms out. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我要天天</d> At 01.85 (S1): <d>[Chinese] 坐飞机。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she pretends to fly with arms out. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 天天坐</d> At 01.85 (S1): <d>[Chinese] 飞机</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 18,
@@ -240,11 +294,15 @@
    "end": 54.0,
    "frames": 72,
    "seed": 88440018,
-   "line": "行李超重了。",
+   "line": "行李超重",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 行李超</d> At 01.85 (S1): <d>[Chinese] 重了。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 行李</d> At 01.85 (S1): <d>[Chinese] 超重</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png",
+    "content/output/20261224-remake-growup/refs/R4-growup-airport.png"
+   ]
   },
   {
    "n": 19,
@@ -253,11 +311,15 @@
    "end": 57.0,
    "frames": 72,
    "seed": 88440019,
-   "line": "我不贪心，每天给我一百块就行。",
+   "line": "每天一百块",
    "action": "she smiles at a piggy bank",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she smiles at a piggy bank. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 我不贪心，每天</d> At 01.85 (S1): <d>[Chinese] 给我一百块就行。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Fantasy beat: she smiles at a piggy bank. Young girl's big dream, warm bright light. At 00:00.20 (S1): <d>[Chinese] 每天一</d> At 01.85 (S1): <d>[Chinese] 百块</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png",
+    "content/output/20261224-remake-growup/refs/R3-growup-room.png"
+   ]
   },
   {
    "n": 20,
@@ -266,11 +328,14 @@
    "end": 60.5,
    "frames": 84,
    "seed": 88440020,
-   "line": "月薪四千八，税后。",
+   "line": "月薪四千八税后",
    "action": "",
    "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 月薪四千</d> At 02.13 (S1): <d>[Chinese] 八，税后。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
-   "ref": ""
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Reality beat: None, working hard. At 00:00.20 (S1): <d>[Chinese] 月薪四千八</d> At 00.88 (S1): <d>[Chinese] 税后</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none.",
+   "ref": [
+    "content/output/20261224-remake-growup/refs/R1-growup-woman-f.png",
+    "content/output/20261224-remake-growup/refs/R2-growup-woman-side.png"
+   ]
   },
   {
    "n": 21,
@@ -278,12 +343,14 @@
    "start": 60.5,
    "end": 63.5,
    "frames": 72,
-   "seed": 88441021,
-   "line": "到账四千八。",
-   "action": "ledger",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a paper payslip on a desk, big pale numbers, no readable text; numbers are big and pale, not sharp. At 00:00.20 (S1): <d>[Chinese] 到账四</d> At 01.85 (S1): <d>[Chinese] 千八。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "seed": 98443021,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. overall_soundscape: everyday small-town ambience, room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
+   "ref": "",
+   "kind": "card",
+   "silent": true
   },
   {
    "n": 22,
@@ -291,51 +358,59 @@
    "start": 63.5,
    "end": 66.5,
    "frames": 72,
-   "seed": 88441022,
-   "line": "房租两千二。",
-   "action": "ledger",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a paper bill on a desk with big pale numbers; numbers are big and pale, not sharp. At 00:00.20 (S1): <d>[Chinese] 房租两</d> At 01.85 (S1): <d>[Chinese] 千二。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "seed": 98443022,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. overall_soundscape: everyday small-town ambience, room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
+   "ref": "",
+   "kind": "card",
+   "silent": true
   },
   {
    "n": 23,
    "dur": 3.0,
    "frames": 72,
-   "seed": 88441023,
-   "line": "信用卡一千一百八。",
-   "action": "总账：账单",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a clean, empty desk surface, no papers, no numbers. At 00:00.20 (S1): <d>[Chinese] 信用卡一</d> At 01.85 (S1): <d>[Chinese] 千一百八。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: quiet room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
+   "seed": 98443023,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. overall_soundscape: quiet room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
    "ref": "",
    "start": 66.5,
-   "end": 69.5
+   "end": 69.5,
+   "kind": "card",
+   "silent": true
   },
   {
    "n": 24,
    "dur": 3.0,
    "frames": 72,
-   "seed": 88441024,
-   "line": "会员四十八。",
-   "action": "总账：账单",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a clean, empty desk surface, no papers, no numbers. At 00:00.20 (S1): <d>[Chinese] 会员四</d> At 01.85 (S1): <d>[Chinese] 十八。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: quiet room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
+   "seed": 98443024,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. overall_soundscape: quiet room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
    "ref": "",
    "start": 69.5,
-   "end": 72.5
+   "end": 72.5,
+   "kind": "card",
+   "silent": true
   },
   {
    "n": 25,
    "dur": 3.0,
    "frames": 72,
-   "seed": 88441025,
-   "line": "通勤三百二、话费八十八。",
-   "action": "总账：账单",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a clean, empty desk surface, no papers, no numbers. At 00:00.20 (S1): <d>[Chinese] 通勤三百二、</d> At 01.85 (S1): <d>[Chinese] 话费八十八。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: quiet room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
+   "seed": 98443025,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. overall_soundscape: quiet room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
    "ref": "",
    "start": 72.5,
-   "end": 75.5
+   "end": 75.5,
+   "kind": "card",
+   "silent": true
   },
   {
    "n": 26,
@@ -343,12 +418,14 @@
    "start": 75.5,
    "end": 79.5,
    "frames": 96,
-   "seed": 88441026,
-   "line": "吃饭六百六、杂项三百零四，剩 0。",
-   "action": "ledger",
-   "native": true,
-   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text except where the shot is a title/ledger screen, no subtitles, no logo, no watermark, no readable brand names. Ledger beat: a clean dark background, no digits; numbers are big and pale, not sharp. At 00:00.20 (S1): <d>[Chinese] 吃饭六百六、杂项</d> At 02.40 (S1): <d>[Chinese] 三百零四，剩 0。</d> Say this line once, natural Mandarin; nothing else is spoken. No on-screen text besides this shot's own screen content. overall_soundscape: everyday small-town ambience, room tone.\nnon_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. ",
-   "ref": ""
+   "seed": 99512026,
+   "line": "",
+   "action": "纯文生：无人物/无口播的空镜（桌面/深色底），只给后期叠卡留位；画面内无任何文字/数字",
+   "native": false,
+   "h3_prompt": "ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS. Clean frame only. integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text of any kind, no subtitles, no logo, no watermark, no readable brand names. A short 0.3-second pause, then overall_soundscape: everyday small-town ambience, room tone. non_diegetic_music: none. No text, no numbers, no lettering, no subtitles on screen, clean frame. This shot has NO dialogue, NO voice, NO lip movement; a clean empty frame with no text and no numbers, reserved for a UI card overlay. No on-screen text, no subtitles, no digits, no logo, no watermark.",
+   "ref": "",
+   "kind": "card",
+   "silent": true
   }
  ],
  "remake": {
@@ -399,35 +476,30 @@
   "fictional_note": "剧情虚构演绎仅供娱乐 · 数字为剧情示例非统计",
   "bgm": "自制 ACE-Step（非原曲/无原声；待填曲名+来源）",
   "rewritten_lines": [
-   "等我长大，要天天躺着让人伺候。",
-   "客人，这个力度行不？",
-   "等我长大，天天数钱数到手软。",
-   "扫码还是现金？",
-   "我要穿白大褂，当个科学家。",
-   "这一箱，贴歪了。",
-   "我要坐办公室，泡杯茶看报。",
-   "进出登记。",
-   "我要当明星，天天有人鼓掌。",
-   "三、二、一，上链接！",
-   "我要开好车，天天换着开。",
-   "您的车停哪儿？",
-   "我天天穿新衣服，不重样。",
-   "吊牌挂反了。",
-   "我要开小店，躺着当老板。",
-   "关东煮，三串。",
-   "我要天天坐飞机。",
-   "行李超重了。",
-   "我不贪心，每天给我一百块就行。",
-   "月薪四千八，税后。",
-   "到账四千八。",
-   "房租两千二。",
-   "信用卡一千一百八。",
-   "会员四十八。",
-   "通勤三百二、话费八十八。",
-   "吃饭六百六、杂项三百零四，剩 0。"
+   "长大天天躺",
+   "力度行不？",
+   "数钱到手软",
+   "扫码，现金？",
+   "穿白大褂",
+   "贴歪了",
+   "泡茶看报",
+   "进出登记",
+   "天天有掌声",
+   "上链接！",
+   "天天换好车",
+   "停哪儿？",
+   "天天穿新衣",
+   "吊牌反了",
+   "躺着当老板",
+   "关东煮三串",
+   "天天坐飞机",
+   "行李超重",
+   "每天一百块",
+   "月薪四千八税后"
   ],
   "refs": "content/output/20261224-remake-growup/refs/ 5 张：R1/R2 演员锁脸（正/侧）、R3 出租屋、R4 机场地勤、R5 保安服；其余职业/场景 tela 文生 + 同 ref 抽帧核脸；G0 07:06:55；图账 5 张 $0.222",
-  "ledger_note": "总账 21–26 line 用**中文数字口播**（ASR）；屏幕数字由后期叠卡（+4,800/−2,200/−1,180/−48/−320/−88/−660/−304→剩 0），同值、不遮脸/主体/角标（卡 中上/侧）；字幕底部单行"
+  "ledger_note": "总账 21–26 line 用**中文数字口播**（ASR）；屏幕数字由后期叠卡（+4,800/−2,200/−1,180/−48/−320/−88/−660/−304→剩 0），同值、不遮脸/主体/角标（卡 中上/侧）；字幕底部单行｜**2026-12-22 10:58 数字口播裁 A**：s21–24/s26 用阿拉伯数字（到账 4,800 / 房租 2,200 / 信用卡 1,180 / 会员 48 / 吃饭 660、杂项 304，剩 0），s25 保持中文（通勤三百二、话费八十八）；屏幕卡=阿拉伯；语义同值。",
+  "rewritten_note": "缩句版（值班 12-22 14:08 裁 D+B）：有口播镜每句 ≤5 字；无口播镜 21–26 走 ④（纯文生+只叠卡）；与原 35 句无 ≥8 字连续相同"
  },
  "demand": {
   "signal": "翻拍爆款：原片转发 55.7K >> 收藏 19.9K（「这就是我」）",
@@ -435,5 +507,6 @@
   "evidence_level": "L1",
   "test_only": false
  },
- "duration_target": 81.208
+ "duration_target": 81.208,
+ "allow_no_ref": true
 }

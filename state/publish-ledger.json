@@ -1119,6 +1119,54 @@
    "status": "success",
    "error": "",
    "at": "2026-12-22T08:31:42"
+  },
+  "20261222-remake-01|2026-12-22|douyin": {
+   "slug": "20261222-remake-01",
+   "day": "2026-12-22",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T12:31:17"
+  },
+  "20261222-remake-01|2026-12-22|xhs": {
+   "slug": "20261222-remake-01",
+   "day": "2026-12-22",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T12:31:40"
+  },
+  "20261222-insight-aging|2026-12-22|douyin": {
+   "slug": "20261222-insight-aging",
+   "day": "2026-12-22",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T18:00:53"
+  },
+  "20261222-insight-aging|2026-12-22|xhs": {
+   "slug": "20261222-insight-aging",
+   "day": "2026-12-22",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T18:01:15"
+  },
+  "20261222-dance-rabbit-mei-v16|2026-12-22|douyin": {
+   "slug": "20261222-dance-rabbit-mei-v16",
+   "day": "2026-12-22",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T18:02:26"
+  },
+  "20261222-dance-rabbit-mei-v16|2026-12-22|xhs": {
+   "slug": "20261222-dance-rabbit-mei-v16",
+   "day": "2026-12-22",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-22T18:02:48"
   }
  }
 }

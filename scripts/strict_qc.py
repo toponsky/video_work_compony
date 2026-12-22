@@ -581,9 +581,13 @@ def main():
         info["e4_error"] = str(_e)[:120]
     if any((s.get("line") or "").strip() for s in shots) and not a.no_asr and has_audio:
         t0, per = 0.0, []
+        _skipped = []
         for i, s in enumerate(shots, 1):
             ln = (s.get("line") or "").strip()
             d = float(s.get("dur") or 0)
+            if not ln:
+                # 2026-12-22 审查部：无口播镜（总账纯卡）→ 不做 ASR 判，记 skipped 留痕
+                _skipped.append(i)
             if ln:
                 # 逐镜切段转写：镜内多停顿也允许，只比台词本身
                 seg = asr(a.video, start=t0, dur=max(0.5, d), tag=f"s{i}")
@@ -623,6 +627,7 @@ def main():
                     fails.append(f"数字不符（镜{i}）：台词数字未在转写中出现（缺 {rec.get('digits_missing')}）")
             t0 += d
         info["asr"] = per
+        info["asr_skipped_shots"] = locals().get("_skipped") or []
     elif has_audio and not a.no_asr:
         # 2026-12-18 执行会话：**dance（无口播）片也默认跑 ASR 并写判定**（v16 送审漏跑 asr → 签后只能补证据）
         try:

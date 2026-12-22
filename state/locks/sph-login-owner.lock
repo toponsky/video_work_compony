@@ -87,3 +87,10 @@ expires=2026-12-20T23:39:41+00:00
 
 closed_at=2026-12-22T09:00:07+00:00
 expires=2026-12-22T09:00:07+00:00
+
+closed_at=2026-12-22T12:40:07+00:00
+expires=2026-12-22T12:40:07+00:00
+
+# 2026-12-22T12:42Z lead session-9d95e6d2（应 sph 请求续看守+出新码）：12:40:07 看守 15730 到点/无看守；12:41 清 3 个 sph-check 残留 space、重开 sph-login-qr(816/Profile 2)→12:42:07 sph_qr_extract 新活码 sha c52d9dfa…（QR 091Mn8C526E4000N，~12:47 到期）→ 飞书直投+IM sph-qr-124207.png；重起 LaunchAgent 看守（deadline 2026-12-22T23:00 / publish-start 2026-12-22T08:30；扫后自动补 s2 语音/s3 条1 的 sph）+ cleanup-2306（23:06 正确下次触发）；lock 延 23:20。
+owner=lead session-9d95e6d2（12-22 12:42 续看守/出码）
+expires=2026-12-22T23:20:00+00:00
