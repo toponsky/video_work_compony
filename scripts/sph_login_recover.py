@@ -19,6 +19,7 @@
 import argparse
 import datetime
 import fcntl
+import hashlib
 import json
 import os
 import shutil
@@ -37,6 +38,9 @@ IM_DIR = os.path.expanduser("~/.dsh/im")
 PI = "http://192.168.178.132:8080"
 POLL = 20            # 每 20s 看一次登录页有没有跳走
 PREFLIGHT_EVERY = 180  # 每 3 分钟用接口复核一次（页面没跳走但已登录的情况）
+AUTO_STATE = os.path.join(PROJ, "state", "sph-login-autosend.json")
+RECOVERED_STATE = os.path.join(PROJ, "state", "sph-login-recovered.json")
+AUTO_INTERVAL = 600    # 2026-12-22 CFO 批：看守自动出码节流 10–15min（默认 10min）
 
 
 def log(msg):
@@ -173,6 +177,51 @@ def qr_expired(path):
         black = sum(1 for v in im.getdata() if v < 20)
         return black / n < 0.05
     except Exception:
+        return False
+
+
+def _load_json(p):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_json(p, obj):
+    try:
+        json.dump(obj, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
+def auto_send_code(interval=AUTO_INTERVAL, reason="watch"):
+    """2026-12-22 CFO 批：看守检测失效 → 自动出新码 + 飞书投鸣总（节流 10–15min）。
+    只在登录失效时调用；新码有效约 2 分钟；不自动扫码/不点确认。"""
+    st = _load_json(AUTO_STATE)
+    now = time.time()
+    if now - float(st.get("last_send") or 0) < interval:
+        return False
+    try:
+        if (not os.path.exists(OUT_PNG)) or now - os.path.getmtime(OUT_PNG) > 120:
+            reopen_login()  # 重开登录页 → iframe 直取新码（旧码作废）
+        if not os.path.exists(OUT_PNG):
+            log("AUTO_SEND skip: 无 QR 文件"); return False
+        if qr_expired(OUT_PNG):
+            log("AUTO_SEND skip: 码已糊化（过期）"); return False
+        sha = hashlib.sha256(open(OUT_PNG, "rb").read()).hexdigest()[:16]
+        txt = (f"视频号登录失效·新码（{datetime.datetime.now():%H:%M:%S}，{os.path.getsize(OUT_PNG)}B sha {sha[:8]}）——"
+               f"请鸣总扫码，扫后点『确认登录』；未恢复则发布按降级链 dy+xhs+partial+报备")
+        r = subprocess.run([PY, os.path.join(PROJ, "scripts", "feishu_qr_send.py"), OUT_PNG, txt],
+                           capture_output=True, text=True, timeout=120)
+        out = ((r.stdout or "") + (r.stderr or "")).replace("\n", " ")[:200]
+        ok = (r.returncode == 0 and "image_key" in (r.stdout or "") and "upload: 0" in (r.stdout or ""))
+        log(f"AUTO_SEND rc={r.returncode} ok={ok} {out}")
+        st.update({"last_send": now, "last_sha": sha, "last_ts": datetime.datetime.now().isoformat(timespec="seconds"),
+                   "reason": reason, "ok": ok})
+        _save_json(AUTO_STATE, st)
+        return ok
+    except Exception as e:
+        log(f"AUTO_SEND ERR {str(e)[:160]}")
         return False
 
 
@@ -390,11 +439,13 @@ def republish(start=None):
 
 # ---------- 主流程 ----------
 
-def check_loop(deadline, publish_start=None):
+def check_loop(deadline, publish_start=None, auto_send=True, auto_interval=AUTO_INTERVAL):
     if page_url()[0] is None:
         reopen_login()
     n = 0
     last_pf = 0.0
+    last_rc = None
+    last_auto = 0.0
     while time.time() < deadline:
         n += 1
         url, err = page_url()
@@ -414,12 +465,19 @@ def check_loop(deadline, publish_start=None):
         if time.time() - last_pf >= PREFLIGHT_EVERY:
             last_pf = time.time()
             rc, out = preflight()
+            last_rc = rc
             if rc == 0:
                 log(f"#{n} preflight LOGIN_OK {out[:60]}")
                 return True
             log(f"#{n} preflight rc={rc} {out[:70]} url={'login' if (url and 'login' in url) else (url or '')[:60]}")
         elif n % 6 == 0:
             log(f"#{n} 看守中 url={'login' if (url and 'login' in url) else (url or '')[:60]}")
+        # 2026-12-22 CFO 批：失效期间自动出新码+飞书投鸣总（每 10–15min 节流；不自动扫码）
+        if auto_send:
+            invalid = bool(url and "login" in url) or (last_rc not in (0, None))
+            if invalid and time.time() - last_auto >= auto_interval:
+                last_auto = time.time()
+                auto_send_code(interval=auto_interval, reason="watch")
         time.sleep(POLL)
     return False
 
@@ -432,6 +490,8 @@ def main():
     ap.add_argument("--publish-only", action="store_true", help="只做一次补发")
     ap.add_argument("--deadline", default="", help="看守截止时间，如 2026-12-13T22:00；默认次日 09:00")
     ap.add_argument("--publish-start", default="", help="早于该时间不补发（避免深夜误发），如 2026-12-14T08:30")
+    ap.add_argument("--no-auto-send", action="store_true", help="关闭自动出码（默认开：失效时每 10–15min 出新码+飞书投鸣总）")
+    ap.add_argument("--auto-interval", type=int, default=AUTO_INTERVAL, help="自动出码节流秒，默认 600")
     a = ap.parse_args()
 
     if a.snap:
@@ -474,8 +534,13 @@ def main():
     publish_start = datetime.datetime.fromisoformat(a.publish_start).timestamp() if a.publish_start else None
 
     log(f"===== recover watch start deadline={datetime.datetime.fromtimestamp(deadline)} =====")
-    if check_loop(deadline, publish_start):
+    if check_loop(deadline, publish_start, auto_send=not a.no_auto_send, auto_interval=a.auto_interval):
         log("LOGIN_RECOVERED 进入补发")
+        try:
+            _save_json(RECOVERED_STATE, {"recovered_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                                         "ts": time.time()})
+        except Exception:
+            pass
         mark_keepalive_ok()  # 抢在下一轮 :40 保活前写回 OK，防心跳读旧 AUTH_FAIL 误报
         time.sleep(3)
         summary, done = republish(start=publish_start)

@@ -1082,6 +1082,41 @@ def check_sph_qr_old(quiet):
           f"看守={_w} → 请看守/人立刻出新码并飞书投鸣总（旧码已过期，扫了也不落）", quiet)
 
 
+def check_sph_ttl(quiet):
+    """2026-12-22 CFO 批：恢复后 22h TTL 提醒（sph 登录态 TTL≈24h）。"""
+    import json as _j, subprocess as _sp, time as _t
+    p = os.path.join(ROOT, "state", "sph-login-recovered.json")
+    try:
+        d = _j.load(open(p, encoding="utf-8"))
+    except Exception:
+        say("sph-ttl: 无恢复记录", quiet); return
+    ts = float(d.get("ts") or 0)
+    if not ts:
+        return
+    age = (_t.time() - ts) / 3600.0
+    if age < 22 or age > 48:
+        return
+    ra = d.get("recovered_at") or ""
+    if ra and d.get("reminded_for") == ra:
+        say("sph-ttl: 本轮已提醒", quiet); return
+    try:
+        r = _sp.run([sys.executable, os.path.join(ROOT, "scripts", "preflight_sph.py")],
+                    capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            alert("sph-ttl-22h", "sph 登录态 TTL≈24h：22h 提醒（约 2h 后到期）",
+                  f"上次恢复 {ra}（{age:.1f}h 前）；请提前安排出新码/扫码（夜间掉线 FYI：看守自动出码需在看守运行时才有；"
+                  f"已有 23:00/08:00/12:00/14:00/17:30/21:40 主动检）", quiet)
+            d["reminded_for"] = ra
+            try:
+                _j.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            except Exception:
+                pass
+        else:
+            say("sph-ttl: 22h 但登录已失效（由登录失效告警接管）", quiet)
+    except Exception as e:
+        say("sph-ttl err " + str(e)[:80], quiet)
+
+
 def check_schedules(quiet):
     p = os.path.expanduser("~/.dsh/storages/schedule.json")
     if not os.path.exists(p):
@@ -1147,7 +1182,7 @@ def main():
     try:
         retry_pending_alerts(a.quiet)
         check_gpu(a.quiet); check_gpu_window(a.quiet); check_queue(a.quiet); check_pool(a.quiet)
-        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_sph_skipped(a.quiet); check_schedule_delay(a.quiet); check_sph_qr_old(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
+        check_login(a.quiet); check_publish_fail(a.quiet); check_publish_due(a.quiet); check_sph_skipped(a.quiet); check_schedule_delay(a.quiet); check_sph_qr_old(a.quiet); check_sph_ttl(a.quiet); check_send_fail(a.quiet); check_backlog_stock(a.quiet); check_machine(a.quiet); check_whisper_locked(a.quiet); check_schedules(a.quiet); check_comfy(a.quiet)
     except Exception as e:
         say(f"HEARTBEAT_ERR {str(e)[:160]}", a.quiet)
         return 3
