@@ -1067,8 +1067,19 @@ def check_sph_qr_old(quiet):
             say("sph-qr: QR 旧但登录 OK", quiet); return
     except Exception:
         pass
-    alert("sph-qr-old", "07:00 出码窗未出新码（QR 仍是旧码）",
-          f"content/sph-qr.png mtime={mtime.strftime('%m-%d %H:%M')}（今日 07:00 前）且 preflight 失效 → 需人/看守出码", quiet)
+    # 2026-12-22 值班复盘：标题直接带动作；并标出看守是否在跑（23:49 那条夜间标题写成「07:00 出码窗」易误判）
+    try:
+        _wl = _sp.run(["pgrep", "-f", "sph_login_recover"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        _wl = ""
+    _w = "在跑" if _wl else "无（看守未起）"
+    if now.hour < 10:
+        _t = "07:00 出码窗未出新码（QR 仍是旧码）→ 需出码"
+    else:
+        _t = "sph 登录失效：QR 仍是旧码（无新码）→ 需出码"
+    alert("sph-qr-old", _t,
+          f"content/sph-qr.png mtime={mtime.strftime('%m-%d %H:%M')}（今日 07:00 前）且 preflight 失效；"
+          f"看守={_w} → 请看守/人立刻出新码并飞书投鸣总（旧码已过期，扫了也不落）", quiet)
 
 
 def check_schedules(quiet):
