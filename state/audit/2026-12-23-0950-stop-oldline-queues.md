@@ -41,3 +41,8 @@
 - **12-22 = 4/0 ALL_OK**（补 sph 09:11:59–09:15:56；中台 4 条 3 平台）；audit 12-22 按新口径 = `NOTE 后台 0 < 中台 4`（跨日补发，不判 OK）。
 - **18:04:28 audit urgent 告警（后台 7 vs 中台 3，后台独有 4）= 跨日补发伪差**：4 条为 12-22 补发（sph create_time 12-23 09:11–09:16）→ 后台按 create_time 归 12-23、中台按 day 归 12-22；非真不一致、无重复；已写 alerts.log 18:12 闭环行并报值班/CFO/开发部。
 - 建议（已告开发部）：audit 对 `BACKEND_ONLY` 且 slug 已在中台其他 day → 标「跨日补发」不告警（当前仅修了 后台<中台 的 NOTE；后台>中台 仍告警）。
+
+## 六、跨日补发误报修复与桩测（1a0b131，18:12）
+- 开发部 `1a0b131`：`audit_backend_count` 新增 **CROSSDAY 识别**（中台 day≠今日 但 `published_at` 落今日 + 后台 `create_time` 差 ≤2h → 配一条；标题被改也能按时间配）→ CROSSDAY 不计 mismatch、不告警；alert 正文分列「后台独有 / 跨日补发(不计)」。
+- 12-23 实测：后台 7 / 中台 3 / 配对 3 / 重复 0 → **4/4 CROSSDAY → `OK 后台=中台 且无重复`（rc 0，无 urgent）** ✓；12-22 仍 `NOTE 后台 0 < 中台 4`（c864bbe 保留）✓。
+- 发布班补桩测 `scripts/tests/test_audit_crossday.py` = **15/15 PASS**：A 跨日 4 条（短/长标题不同）→ CROSSDAY×4+OK+无告警+rc0；B 真 BACKEND_ONLY 1 条 → 仍 urg 告警+rc2；C 跨日但时间差 5h（>2h）→ 不算 CROSSDAY→仍告警；D 后台 0 < 中台 4 → NOTE 不判 OK、无告警、rc0。
