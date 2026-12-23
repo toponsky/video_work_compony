@@ -58,3 +58,7 @@ python3 scripts/tela_assemble.py --spec $SPEC --clips $S/clips --out $S/final.mp
 ## 6. 排期/风险
 - **12-26 晚生产**（12-26 夜班 23:30 产）→ 复测/拼图/medium/badge → 送审查部（≤40min 签）→ 回填 **12-27 s2** → **12-27 08:30 s2**；12-27 = s2 暖手宝 + s4 猫 remake + empty[1,3,5]。
 - 风险：① 5.167 回填（否则镜3 ASR 错位）；② 镜2 举两暖手宝/指鼓包、镜3 拔线卷线挪鼓包 E4；③ 6 条字幕单行（末句 14 字 1 锚）；④ 响度超线重混；⑤ 静音 d0.3 ≤1.2s（超线补轻床）；⑥ punch_check 复跑；⑦ **不说「一定爆炸」/不恐吓**（口播/字幕/画面均不出现）。
+
+## 执行回执（12-22 20:03）
+- 提前批：12-22 20:04 起渲（值班 20:08 令）；`state/production-started-2026-12-22.flag` 已落
+- 命令：`tela_shot --shots 1,2,3 --allow-no-end` → 超分 → 装（--no-bgm --subs；6 条单行自拟 `clips/_subs.ass`）→ final → refit 5.167×3=15.501 → strict_qc → 送审 20:45–21:05

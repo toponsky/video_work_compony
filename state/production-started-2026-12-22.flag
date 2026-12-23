@@ -1,0 +1,2 @@
+2026-12-22 20:08 预备段（2841a3d9）：值班裁「handwarmer 提前今晚 20:10 起渲」→ 任务 `20261227-insight-handwarmer`（spec content/2026-12-27/20261227-insight-handwarmer.json；3 镜×5.0s=360 帧；0 新图；G0 10:42:48；check_spec PASS；12-27 s2）→ 执行会话 7c7ebd40（值班直发）；送审 ~20:45–21:05 → 审查部 21:30–22:10 签 → 12-27 s2 ready 今晚。渲染单：state/render-orders/2026-12-22-预备段-20261227-insight-handwarmer-3镜.md
+23:30 夜班按「补位口径」接班：**handwarmer 不重渲**（已成/在审 → 只跟签/回填；未成 → 续 装/QC/送审）；**12-26 夜班 暖手宝 改 空/报备**；12-23 4/4 ready 不动；不抢卡/不 kill/不改口径。

@@ -20,7 +20,7 @@ if [ "$CHECK_ONLY" != "1" ] && [ -f "$PROJ/state/locks/dsh-restart-2205.done" ];
 # 2026-12-18 CFO：21:00 值班单点 kickstart 成功后，22:04–22:19 槽自动停（不重跑）
 if [ "$CHECK_ONLY" != "1" ] && grep -qE "^=== 2026-12-18T(21|22|23):[0-9]{2}:[0-9]{2}Z start-dsh\.sh \(launchd\) start ===" "$RESTARTLOG" 2>/dev/null; then
   log "SKIP: restart already happened after 21:00 ($(grep -E '^=== 2026-12-18T(21|22|23):' "$RESTARTLOG" | tail -1))"
-  for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205; do launchctl bootout "gui/$UID_N/$L" 2>/dev/null || true; done
+  for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205 ai.videostats.dsh-restart-2343; do launchctl bootout "gui/$UID_N/$L" 2>/dev/null || true; done
   exit 0
 fi
 
@@ -48,7 +48,7 @@ log "restarts_last_10min=$N10"
 [ "${N10:-0}" -ge 2 ] && { log "SKIP_STORM restarts_last_10min=$N10"; exit 9; }
 
 # 2) 在飞进程（清单 A）
-BUSY=$(pgrep -fl "scripts/(daily_publish|publish_platform|publish_sph_api|publish_all|sync_company|sph_stats_api|platform_keepalive|heartbeat|collect_platform_fans|views_12h_snapshot|check_12h|audit_backend|cards_render|tela_assemble)\.py|collect_video_stats\.sh|ffmpeg" 2>/dev/null | grep -v "dsh_restart_2205" | head -3)
+BUSY=$(python3 "$PROJ/scripts/dsh_inflight.py" 2>/dev/null | head -3)   # 2026-12-22：只认真 python/ffmpeg（bash -c 延时常带脚本名文本 → 误判 SKIP_BUSY）
 if [ -n "$BUSY" ]; then log "SKIP_BUSY proc=$BUSY"; exit 8; fi
 
 # 3) 持锁（清单 B）：publish locks / decisions.lock / linseek lock 被进程打开
@@ -115,7 +115,7 @@ else
   log "RESULT FAIL"
 fi
 # 8) 自卸：一次性 job 跑完即卸（20:59 提前槽 与 22:05 槽共用本脚本；两个 label 都卸，避免明天/今晚再触发）
-for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205; do
+for L in ai.videostats.dsh-restart-2059 ai.videostats.dsh-restart-2205 ai.videostats.dsh-restart-2343; do
   launchctl bootout "gui/$UID_N/$L" 2>/dev/null || true
 done
 log "=== dsh_restart_2205 done ==="

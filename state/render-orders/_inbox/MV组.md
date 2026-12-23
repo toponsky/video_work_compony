@@ -176,3 +176,17 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 5 可复用：`scripts/vo_intelligibility.py`（逐句可懂度）、`scripts/mv_lyric_qc_chunked.py`（≤8s 块分片 ASR）；medium 对 >8s 块卡死，small 只粗筛。
 6 24h 指令：无新指令（停线令延续 D-20261213-37）；DeepSeek 日预算上调 30 元（D-20261221）已记。
 7 心得：停线期最有价值的产出不是“再做一条”，而是把踩过的判据写成别人能直接用的工具（两个脚本已在用）。
+
+## 2026-12-23 05:22 · 例会回执（停线待命）
+1 昨天：无出片（MV 停线 D-20261213-37；12-23 队列 0 条 MV）。
+2 今天：停线待命；若给口播样本，2h 出逐句可懂度表。
+3 Blocker：无。4 需要别人：**新闻组/长口播**——每条口播交片前把 `wav + 逐句文本` 交我，我出逐句可懂度表（现成工具 `scripts/vo_intelligibility.py`），零占卡。
+5 可复用：`scripts/vo_intelligibility.py`、`scripts/mv_lyric_qc_chunked.py`；medium 只宜 ≤8s 块。
+6 24h 指令：无新指令；停线令延续。
+7 心得：停线期的产能应转成“可被别人用的闸”——工具比片子活得久。
+
+## 2026-12-23 · 接到：逐句可懂度表纳入新闻组送审（12-30 下期起）
+
+- 口径（`state/render-orders/新闻组-送审清单.md` A·补）：新闻组交片前给 `v1/vo/*.wav` + `prompts/vo-lines.txt` + `sources.md` → 我跑 `scripts/vo_intelligibility.py` 出逐句表 → 随 `g5-evidence.md` 送审（0.45 闸补充证据，不占卡）；12-23 首期不追改。
+- 我的承诺：材料到手 **2 小时内**出表；输出建议 `v1/vo-intelligibility.md`+`.json`；表头写明 small 粗筛 / medium 未核（不冒充）。
+- 时限：12-30 首期 12-29 16:30 定题后可备 wav/文本。

@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-23",
+ "weekday": "周三",
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 1,
+   "slug": "20261223-news-inbound-tourism",
+   "file": "content/output/20261223-news-inbound-tourism/final.mp4",
+   "title": "来爱尔兰的游客多了 13%，花钱却只多 2%",
+   "short": "爱尔兰游客+13% 花费+2%",
+   "desc": "来爱尔兰的游客多了 13%，花钱却只多 2%——CSO 最新入境旅游数据：2026 年 9-11 月入境 52.1 万人次、花费 €3.55 亿；人均花费 €681，比去年 €754 少 9.7%（本片据 CSO 数据计算）。本视频由 AI 生成。#新闻 #爱尔兰 #旅游 #数据 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "新闻",
+   "gate": "ready",
+   "type": "news",
+   "spec": "content/2026-12-23/20261223-news-inbound-tourism.json",
+   "qc": "content/output/20261223-news-inbound-tourism/qc.json",
+   "sources": [
+    "CSO Inbound Tourism Nov 2026（2026-12-22 11:00）"
+   ],
+   "event_date": "2026-12-22",
+   "sha256": "73bae4cecb962d3f93863d569e0374f16bd28b6b3b4d2790f2efe608d5139b48",
+   "duration": 55.2917,
+   "qcheck": "strict_qc fails=[]；E4=[]；BADGE 30/30；−16.05 LUFS；audio_gap 0.02；ASR s4 0.75（同音注）/s6 0.857/其余 1.0；**审查部 17:12:59 重签**（qc_sha12 923a02d97d22；原 17:02:59 签字段被 17:07 cp 覆盖后恢复） ｜重签：审查部 2026-12-22T17:12:59 按现内容重签（qc 17:12:59；06-qc.md 17:13；qc_sha12 923a02d97d22；gate 4 OK/0 FAIL 复核）",
+   "note": "12-23 首期 B 周更（CSO Inbound Tourism November 2026）；v4（p2 补 640 万）55.293s；**签 17:02:59 → 17:07 执行 cp v1/qc 覆盖签字段 → 审查部 17:12:59 重签恢复**（qc_sha12 923a02d97d22）；12-22 16:30 有题、17:00 起产"
+  },
+  {
+   "slot": 2,
+   "slug": "20261223-insight-humidifier",
+   "file": "content/output/20261223-insight-humidifier/final.mp4",
+   "title": "加湿器别只加水不洗",
+   "short": "加湿器别只加水不洗",
+   "desc": "加湿器别只加水不洗！加满自来水一开一整晚？自来水里的矿物质会被打成白粉喷到桌上，内壁还滑腻发黄。洗内壁，换纯净水。转给那个只加水不洗的。本视频由 AI 生成。#生活小妙招 #加湿器 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "生活真相",
+   "gate": "ready",
+   "type": "insight",
+   "spec": "content/2026-12-23/20261223-insight-humidifier.json",
+   "qc": "content/output/20261223-insight-humidifier/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "78003edb8e7bf2f1ea7c74f7dc5680938e0b99d224b259461881d4a1c2e9ebc3",
+   "duration": 15.54,
+   "qcheck": "四查全过（2026-12-19 03:04 协调员回填）：审查部 G5 **2026-12-19T02:27:37**（qc_sha12=8cbd4d53c335；sha 78003edb8e7b 未变）；qc fails=[]；qca=78003edb8e7b=实算；E4 hits=[]；静音 d0.3 最长 0.389s（原 v2 1.42s/1.09s 已由 v4 两段 −24dB 轻床覆盖；gate 0 段）；−14.95/TP −2.5；ASR 0.941/1.0/0.941 + medium 末句完整；badge 30/30；6 条单行；0–3.0s 标题字「加湿器别只加水」7 字；冲突型（两桌并排→掀盖内壁发黄→洗内壁换纯净水→转给…）；依据 2 行；无记住/无 CTA/无屏幕数字/无品牌；15.54s / 8,057,107B / 1080×1920；gate_align 1 OK/0 FAIL；未发布。｜03:30 协调员：short「加湿器别只加水不洗」/ desc 换生活真相组发布稿（spec 原文）；静音 d0.3 0.389s；ratio 16.40–16.69；evidence 0.0；qca 64 位=78003edb8e7b…；sha256 78003edb8e7bf2f1ea7c74f7dc5680938e0b99d224b259461881d4a1c2e9ebc3。",
+   "note": "【03:04 协调员回填】12-23 s2 = 生活真相《加湿器别只加水不洗》（v4 床垫版 78003edb：v2 无床 7159833a → 审查部 02:45 打回静音 1.42s → 执行只补两段 −24dB 轻床（画面/字幕/口型未动，video md5 同 v2）→ v4 78003edb / 15.54s / 8,057,107B / 02:23 → 02:31 复签送审 → 审查部 02:27:37 签（06-qc）；v3 全片床 eebf2a15 / v1 −14.0 留档；注记：punch_check 未复跑（以 ASR 逐句+末句为准）、两段 −24dB 轻床为生活真相 --no-bgm 例外、人耳/分发未核）；L1 两行：类目 1,125,148/+75.0% + 形态级 加湿器清洗 5,802/+65.7%；test_only:false；ready ≤12-22 22:30 → 12-23 08:30 s2。"
+  },
+  {
+   "slot": 3,
+   "slug": "20261223-c30-freezer",
+   "file": "content/output/20261223-c30-freezer/final.mp4",
+   "title": "我妈的冷冻柜",
+   "short": "我妈的冷冻柜",
+   "desc": "我妈的冷冻柜里，永远有「等你回来吃」的东西。冻了三年的排骨，她一直等我回家。本视频由 AI 生成。#搞笑 #我妈的冷冻柜 #反转 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "搞笑",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-23/20261223-c30-freezer.json",
+   "qc": "content/output/20261223-c30-freezer/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "f0672db48d509f2f43cdd2e065fb72bd33ac3a4bb5a7d12720e810156b79c388",
+   "duration": 14.92,
+   "qcheck": "四查全过（2026-12-19 23:57 夜班回填）：审查部 G5 2026-12-19T23:56:19（qc_sha12=80236f7d6255；sha f0672db48d50 未变）；qc fails=[]；qca=实算；E4 hits=[]（warn=[]；boundary 6.58）；ASR 0.966/0.897（medium 末句「冻了三年，是等我回家」完整）；0–3.0s 标题字「我妈的冷冻柜」6 字；短标题 6 字无标点；badge 左下 0.04545；无字幕；−15.03 LUFS/peak −1.5；gap 0.0；motion 2.1；成片 14.92 vs refit 14.88（+0.04 在 ±0.6）；1080×1920 / 10,061,110B / 23:53:50；gate_align 1 OK/0 FAIL；未发布。",
+   "note": "【00:00 协调员回填】12-23 s3 = 搞笑《我妈的冷冻柜》（夜班 c30：23:34:56 起渲 → 23:53 final/23:56 qc → 23:56 送审 → 审查部 23:56:19 签；slug 按实物/spec 改 `20261223-c30-freezer`（原骨架 `20261223-comedy-freezer` 作废）；spec `content/2026-12-23/20261223-c30-freezer.json`（23:52）；留档 final-v1-lufs155；注记：punch freeze 14.2 > Σshots 13.875（落片尾、不压末句）；punch_check 未复跑；镜1 6.583 vs 7.0 refit；人耳/分发未核）；母题（冻三年留着等你回家）/暖落点/末镜大动作；L2 主证；ready ≤12-22 22:30 → 12-23 12:30 s3。｜【12-19 23:57 夜班回填】s3 = 搞笑《我妈的冷冻柜》改 slug `20261223-c30-freezer`（spec 同步）；STILLS 4 张（G0 20:14:42）→ 夜班 23:34 起渲（2 镜 153/170 帧 首尾帧）→ 23:53 final（14.92s）→ strict_qc PASS（fails=[]；E4 0；ASR 0.966/0.897；motion 2.1；−15.03/TP −1.5；hook 0–2.9s；badge 左下；无字幕）→ 审查部 23:56:19 签（f0672db48d50）→ ready。注记：punch.freeze_start 14.2 > Σshots 13.875（定格落片尾、不压末句）；punch_check 未复跑（0 words，审查部注记不拦；夜班实测末句开口 12.08–12.20，BGM 断点 11.0 偏早 1.1s、反转贴边 12.08>12s 线 —— 如实报建队/价值复核）；镜1 实出 6.583（规格 7.0，refit）；desc 原「袋上写着日期」与成片（不拍日期/数字）不符 → 夜班改「冻了三年的排骨，她一直等我回家」（请产品部/建队定盘确认）。"
+  },
+  {
+   "slot": 4,
+   "slug": "20261223-remake-lovevs",
+   "file": "content/output/20261223-remake-lovevs/final.mp4",
+   "title": "以前的谈恋爱VS现在的谈恋爱",
+   "short": "谈恋爱以前现在",
+   "desc": "以前的谈恋爱VS现在的谈恋爱——15 个问题问下来，我替谁来的？本视频由 AI 生成。#翻拍 #谈恋爱 #反转 #搞笑 #AI生成",
+   "status": "ready",
+   "platform": "sph",
+   "line": "翻拍",
+   "gate": "ready",
+   "type": "short",
+   "spec": "content/2026-12-23/20261223-remake-lovevs.json",
+   "qc": "content/output/20261223-remake-lovevs/qc.json",
+   "sources": [],
+   "event_date": null,
+   "sha256": "2c0131d3397838544e2a6e753fab397a658cb47c964950791ff554e3868736c8",
+   "duration": 36.958,
+   "qcheck": "四查全过（2026-12-21 11:25 协调员回填）：审查部 G5 **2026-12-21T11:22:37**（qc_sha12=96c6701e924d；sha 2c0131d33978 未变）；qc fails=[]；qca=2c0131d33978=实算；E4 3/3 命中+1 帧/镜内 0（cut-map 8.0/18.833/30.375）；ASR 1.0/0.974/0.902/1.0（s3 0.902 近音注记）；punch 31.02–36.62 1.0；−15.14/TP −4.3；motion 1.1（≥1.0 贴线）；静音 0.0%；标题字「谈恋爱以前现在」7 字 0–2.9s；2 演员 1 场景；【以前】4 句；15 问（8+7）；反转 31–33「我是替我姐来的」+ 收尾「那你姐什么条件？」；字幕 36 条单行 34 号；角标 30/30；性向/身体 中性；网贷 不教；虚构演绎+AI 标识+来源留痕；36.958s/887 帧/24fps CFR/18231092B；gate_align 1 OK；未发布。",
+   "note": "【11:25 协调员回填】**12-23 s4 = 翻拍《以前的谈恋爱VS现在的谈恋爱》**（`20261223-remake-lovevs`；同题版；4 镜 36.958s；refs 4 张 `refs-lovevs/`；映射 s1–s3=[R1-man,R2-woman,R3-room]/s4=[R1,R2,R3,R4-props]；12-21 08:36 起渲 → t03 5 次（内切/motion）→ 第 5 次 seed 89450003（推镜/手势）E4 0+motion 1.3 → 11:22:37 签（06-qc）；旧签/t01–t04 留档；注记：motion 1.1 贴线、ASR s3 0.902 近音、人耳/分发/12h 未核；12h 单列：12-23 18:00 发 → 12-24 06:00 左右；ready ≤12-22 22:30 → 12-23 18:00 s4。"
+  }
+ ],
+ "empty_slots": [
+  5
+ ],
+ "note": "12-23（周三）骨架（22:40 协调员建；12-22 22:30 十二点定盘）：s1 新闻 B 周更首期（pending 待 12-22 16:30 定题）｜s2 生活真相 加湿器（spec 20:21；G0 待 12-19 白班）｜s3 搞笑 冷冻柜（spec 20:18；6 图/G0 待 12-19 白班）｜s4/s5 空（池 G5=0 空槽报备）；**12-19 夜班 加湿器+冷冻柜**；cadence 生活真相 1 ✓；短标题禁标点。｜12-19 02:00：加湿器 G0 01:54:09/SUBMITTED 02:05 ✓（12-19 夜班产）；冷冻柜待 6 图/G0。｜03:04 协调员：s2 加湿器 `78003edb8e7b` ready（审 02:27:37）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 pending + empty[4,5]；gate 1 OK/2 FAIL（pending 预期）；precheck 1 可发/2 待渲。｜03:30 协调员：s2 short/desc 按生活真相组发布稿更新（加湿器别只加水不洗）；其余不变。 ｜02:38 值班 修顶层：gs signed 1+note；sched [1,2]/[3]/[4,5]（加湿器 s2 = 08:30 档）；sched_note/empty_note。｜00:00 协调员：s3 改 `20261223-c30-freezer` ready（审 23:56:19；14.92s）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]；gate 2 OK/1 FAIL（s1 pending 预期）；precheck 2 可发/1 待渲。｜12-19 23:57 夜班回填：s3 = 《我妈的冷冻柜》`20261223-c30-freezer`（sha f0672db48d50；审 23:56:19；14.92s；fails=[]；E4 0；motion 2.1；−15.03；hook 0–3s；badge 左下；无字幕）→ ready；旧占位 slug `20261223-comedy-freezer` 已改；spec 路径同步；desc 去「袋上写着日期」（与成片不拍日期/数字不符，待产品部/建队确认）；**12-23 = s1 新闻 pending + s2 加湿器 ready + s3 冷冻柜 ready + empty[4,5]**；cadence 生活真相 1 ✓。｜01:15 协调员（鸣总令 12-20）：**s4 = 翻拍条2 pending** → 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 翻拍条2 pending + s5 空 → empty[5]；12-21 夜班 产 翻拍条2 / 12-25 搞笑题（有活则产）。｜02:00 协调员（D-20261220-04 附）：**s4 改《相亲》A 版 `20261223-remake-xiangqin` pending（12-23 优先/12-24 顺延）**；候选1 条2 取消；12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 相亲 pending + empty[5]。 ｜01:46 值班 按 排期收紧（fc3b987）：候选1 条2 取消（remake-02 移除）；s4 = 相亲 A `20261223-remake-xiangqin` pending 占位（优先 12-23 s4；最迟 12-23 22:30 → 12-24 s4 顺延）；empty[5]；signed 2；notes 同步。｜02:10 协调员（D-20261220-05）：**s4 改《等我长大了》`20261223-remake-growup` pending**（原 remake-02 取消）；12-23 = s1 新闻 + s2 加湿器 + s3 c30 + s4 growup pending + empty[5]。 ｜02:00 值班 按 D-20261220-05 更新：s4 = 等我长大了 `20261223-remake-growup` pending（原 xiangqin 占位已换）；notes 同步。｜03:50 协调员（D-06）：s4 改《以前谈恋爱VS现在谈恋爱》`20261223-remake-lovevs` pending；12-23 = s1 新闻+s2 加湿器+s3 c30+s4 lovevs+empty[5]。 ｜04:05 值班 按 love-vs 13:30 起渲 重排：s4 = `20261223-remake-lovevs` pending（growup → 12-24 s4；xiangqin → 12-25 s4）；notes 同步。｜05:45 值班 落 CFO D-20261221-02：**跳舞线 B — 12-23 起主档 s5 不再新排/新产舞；12-24/26/27 s5 空报备；12-30 复评**；s5 空（empty[5]）；**新闻 16:30 定题；无题 s1 空报备**；love-vs 09:00 起渲→13:30 送审→14:30 前签→12-23 s4（ready ≤12-22 20:00）；growup refs 5 张（4+1 职业服；$0.222；生活真相组 13:45）→ 12-24 s4。｜11:25 协调员：**s4 = love-vs 回填 ready**（审 11:22:37；36.958s；2c0131d33978）→ 12-23 = s1 新闻 pending + s2 加湿器 ready + s3 c30 冷冻柜 ready + s4 lovevs ready + empty[5]；gate 3 OK/1 FAIL（s1 pending 预期）；precheck 3 可发/1 待渲。 ｜18:24 值班 修顶层：s4 love-vs ready（2c0131d33978）+ signed 3；notes 同步。 ｜15:54 值班 改 12-23 s1 = `20261223-news-inbound-tourism`（首期 有题 CSO Inbound Tourism；51.752s；5 段 DH+3 图卡；0–3s 大字「游客多了 钱没多」；人均 681 vs 754 −9.7%；角标 30/30；s5 空）；建队 22:30 核。 ｜17:08 值班 回填 12-23 s1 = 首期 新闻 ready（73bae4cecb96；55.29s；short「爱尔兰游客+13% 花费+2%」；审查部 17:02:59 签）；signed 4；empty[5]；gate 4 OK/0 FAIL。｜17:15 协调员：**s1 新闻 首期 已签 17:02:59 → 回填 ready（73bae4cecb96；55.2917s）** → 12-23 = s1 新闻 ready + s2 加湿器 + s3 c30 + s4 lovevs + empty[5]；gate 4 OK/0 FAIL；precheck 4 可发；12-23 08:30 起播。 ｜17:24 值班 复核：审查部 17:12:59 按现内容重签（06-qc.md 17:13）；gate 4 OK/0 FAIL；precheck 4 可发/0 坏。",
+ "gate_state": {
+  "signed_ready_now": 4,
+  "signed_ready_now_note": "slot1 首期 `20261223-news-inbound-tourism` 73bae4cecb96（审查部 17:02:59）、slot2 加湿器 78003edb8e7b（02:27:37）、slot3 冷冻柜 f0672db48d50、slot4 love-vs 2c0131d33978 ready；slot5 空（empty[5]）"
+ },
+ "schedule_note": "12-23（周三）：08:30 [1 新闻首期（CSO Inbound Tourism；55.29s）+ 2 加湿器]；12:30 [3 冷冻柜]；18:00 [4 love-vs]；s5 空（empty[5]）；跳舞线 B（12-23 起主档 s5 不再新排/新产舞；12-30 复评）。",
+ "empty_slots_note": "[5] 空（非舞日）；s1 新闻周更首期 ready（73bae4cecb96）/ s2 加湿器 / s3 c30-freezer / s4 lovevs = 4 ready",
+ "reviewed_by": "值班经理 db051b1d 2026-12-22T17:08 回填 12-23 s1=首期 ready + 修顶层 + 复跑",
+ "remake_note": "鸣总 12-20 收紧：条2 取消；相亲 A（20261224-remake-xiangqin）ready ≤12-22 20:00 → 12-23 s4，最迟 12-23 22:30 → 12-24 s4",
+ "reserved_slots": {}
+}

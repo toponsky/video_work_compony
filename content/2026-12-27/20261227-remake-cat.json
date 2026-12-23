@@ -1,0 +1,157 @@
+{
+ "slug": "20261227-remake-cat",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "哎呀我滴妈（猫版·打工 vs 创业）",
+ "hook": "哎呀我滴妈",
+ "hook_sec": 3.0,
+ "hook_line": "老婆，打工和创业，有啥区别？",
+ "reveal_line": "我的爸爸，是个老板——他在家上班。",
+ "end_hook": "哎呀我滴妈！",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-22 23:50 搞笑组出 spec（猫 remake，12-27 s4；D-20261222-02）：5 镜 14/14/14/15/15=72.0s；双猫（橘猫男 boss / 狸花女 woman-tight）；单场景；**h3_audio_drive 口型**（每镜 1 个整镜 VO wav，含双声拼接）；首帧 R5–R9；**0–3.0s 标题字「哎呀我滴妈」5 字由后期叠**（audio_drive 不烧字）；motion 加强（转头/歪头/抬爪/靠近/起身/耳朵动 + 推/拉/摇，target ≥1.2）；字幕单行不拆词；AI 角标 30/30；12-26 白天产 → 试渲 1 镜 14s → 晚送审 → ready ≤12-26 22:30；红线：不低俗/不恐吓/不贬低/不教唆；猫说话=虚构搞笑、不冒充真猫 IP。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 14.0,
+   "start": 0.0,
+   "end": 14.0,
+   "frames": 336,
+   "line": "老婆，打工和创业，有啥区别？ 上班，是老板买你的时间；创业，是你买老板的时间。 上班八小时换工资条；创业二十四小时换欠条。 上班有下班，创业只有起床。",
+   "action": "餐桌双猫对坐（固定中景）：橘猫男先开口、抬爪比划，狸花女连续金句、歪头/耳朵动/摊爪",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R5-shot1-both.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88460001,
+   "native": false,
+   "prompt": "男：老婆，打工和创业，有啥区别？｜女：上班，是老板买你的时间；创业，是你买老板的时间。｜女：上班八小时换工资条；创业二十四小时换欠条。｜女：上班有下班，创业只有起床。"
+  },
+  {
+   "n": 2,
+   "dur": 14.0,
+   "start": 14.0,
+   "end": 28.0,
+   "frames": 336,
+   "line": "上班怕被开除，创业怕没开盘。 上班一个人挣一份安心；创业一家人挣一份担心。 上班跟你说话的是领导；创业跟你说话的是甲方。",
+   "action": "狸花女近景（微推）：连说三句金句，抬爪、歪头、耳朵动",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R6-shot2-tabby-close.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88460002,
+   "native": false,
+   "prompt": "女：上班怕被开除，创业怕没开盘。｜女：上班一个人挣一份安心；创业一家人挣一份担心。｜女：上班跟你说话的是领导；创业跟你说话的是甲方。"
+  },
+  {
+   "n": 3,
+   "dur": 14.0,
+   "start": 28.0,
+   "end": 42.0,
+   "frames": 336,
+   "line": "上班别人画饼你吃；创业你画饼别人吃，自己饿着。 上班拿钱下班走；创业借钱上班扛。 那你现在有啥打算？ 有啊，等我有本钱。",
+   "action": "橘猫男反应→狸花女：男猫摸头/侧头，女猫歪头、抬爪、靠近",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R7-shot3-orange-react.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88460003,
+   "native": false,
+   "prompt": "女：上班别人画饼你吃；创业你画饼别人吃，自己饿着。｜女：上班拿钱下班走；创业借钱上班扛。｜男：那你现在有啥打算？｜女：有啊，等我有本钱。"
+  },
+  {
+   "n": 4,
+   "dur": 15.0,
+   "start": 42.0,
+   "end": 57.0,
+   "frames": 360,
+   "line": "以前以为创业是当老板；现在才知道是当保安、保洁、客服，还得当秘书。 以前怕老板；现在怕房东、供应商、客户，最怕闹钟——响了赶紧开门。 以前我算工资；现在算房租、电费、网费、发票、学费。",
+   "action": "狸花女自嘲排比（推近）：拍桌、摊爪、摇头、耳朵动",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R8-shot4-tabby-smile.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88460004,
+   "native": false,
+   "prompt": "女：以前我以为创业是当老板；现在才知道是当保安、当保洁、当客服，还得给自己当秘书。｜女：以前我怕老板；现在怕房东、怕供应商、怕客户，最怕闹钟——响了得赶紧开门。｜女：以前我算工资；现在我算房租、电费、网费、发票，还有孩子的学费。"
+  },
+  {
+   "n": 5,
+   "dur": 15.0,
+   "start": 57.0,
+   "end": 72.0,
+   "frames": 360,
+   "line": "以前想干一票大的；现在只想把昨天那票收回本。 以为自己是那块料；现在发现是那块料——垫桌角的料。 昨天看了你儿子写的作文。 写啥？ 我的爸爸，是个老板——他在家上班。 哎呀我滴妈！",
+   "action": "双猫→女猫愣住：男猫俯身指、女猫张嘴愣住（末句「哎呀我滴妈」）",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R9-shot5-freeze.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88460005,
+   "native": false,
+   "prompt": "女：以前我想干一票大的；现在只想把昨天那一票小的收回本。｜女：以前我以为自己是那块料；现在发现我是那块料——垫桌角的料。｜男：昨天我看了你儿子写的作文。｜女：写啥了？｜男：我的爸爸，是个老板——他在家上班。｜女：哎呀我滴妈！"
+  }
+ ],
+ "remake": {
+  "source": "小红书《哎呀我滴妈》橘猫（1:15；赞 27.8K / 评 1,001 / 藏 10.8K / 转 25.4K）",
+  "source_id": "6b1cf2f5",
+  "source_url": "小红书 橘猫《哎呀我滴妈》（素材 research/refs/2026-12-21-rednote-cat.{mp4,asr.txt,notes.md}）",
+  "source_duration": 75.0,
+  "source_reversal": [
+   67.0,
+   75.0
+  ],
+  "our_reversal": [
+   63.0,
+   72.0
+  ],
+  "our_reversal_note": "末镜（63–72）儿子作文→「哎呀我滴妈」；同位置同型的「小孩一句收尾」",
+  "our_shots": 5,
+  "our_mean_shot_s": 14.4,
+  "our_duration_s": 72.0,
+  "cut_map": [
+   14.0,
+   28.0,
+   42.0,
+   57.0
+  ],
+  "cut_map_note": "4 切点 14/28/42/57；5 镜 14/14/14/15/15=72.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成 · 猫说话=虚构搞笑（不冒充真实动物/网红猫 IP）",
+  "bgm": "自制 ACE-Step：remake-cat-office（非原曲/无原声）",
+  "refs": "content/output/20261227-remake-cat/refs/（9 张；R1 橘猫 a2d6352b / R2 狸花 3d07b04c / R3 橘猫侧 ace01c5a / R4 餐桌 fe4b6a9c / R5–R9 五镜首帧 fc6142ab/69b85e3f/6fe2218f/1bf14e2b/440592b0；G0 2026-12-22T10:45:59）",
+  "rewritten_lines": [
+   "老婆，打工和创业，有啥区别？ 上班，是老板买你的时间；创业，是你买老板的时间",
+   "上班怕被开除，创业怕没开盘",
+   "上班别人画饼你吃；创业你画饼别人吃，自己饿着",
+   "以前以为创业是当老板；现在才知道是当保安、保洁、客服，还得当秘书",
+   "以前想干一票大的；现在只想把昨天那票收回本"
+  ]
+ },
+ "demand": {
+  "signal": "翻拍爆款：原片转发 25.4K / 点赞 27.8K（转发/赞 91%）",
+  "evidence": "L1：小红书 橘猫《哎呀我滴妈》1:15；赞 27.8K/评 1,001/藏 10.8K/转 25.4K；4s 试渲 PASS 10:07；素材 research/refs/2026-12-21-rednote-cat.{mp4,asr.txt,notes.md}",
+  "evidence_level": "L1",
+  "test_only": false
+ }
+}

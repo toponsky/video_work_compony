@@ -179,3 +179,13 @@
 - AI 视频为什么「一眼假」——我们踩过的 5 个坑（20261217-longform-04 / longform / 发布 2026-12-20 23:45 UTC / 36.4h）：播放 193，完播率 0.0363，AVG 16.2s，点赞 0，评论 0，转发 1；基线（近7日longform, n=1）中位：播放 190，完播 0.0158，AVG 10.6s → 未核（数据过期 14.3h，本轮没采到新数；不能据此判正常/异常）  [snap=OK]｜data_ok=false｜reason=OK｜match=title
 
 本轮 1 条，异常 0 条
+
+## 2026-12-22 20:35 GMT 12h 判点
+- 我爸的 60 秒语音（20261222-comedy-voice / comedy / 发布 2026-12-22 08:31 UTC / 12.1h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日comedy, n=14）中位：播放 459.5，完播 0.2395，AVG 10.3s → 未核（数据过期 12.1h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 05:22 GMT 12h 判点
+- 我妈送出去的碗（翻拍条1）（20261222-remake-01 / remake / 发布 2026-12-22 12:31 UTC / 16.8h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 16.8h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
+
+本轮 1 条，异常 0 条

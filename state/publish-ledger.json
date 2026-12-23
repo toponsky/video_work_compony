@@ -1167,6 +1167,86 @@
    "status": "success",
    "error": "",
    "at": "2026-12-22T18:02:48"
+  },
+  "20261223-news-inbound-tourism|2026-12-23|douyin": {
+   "slug": "20261223-news-inbound-tourism",
+   "day": "2026-12-23",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T08:31:08"
+  },
+  "20261223-news-inbound-tourism|2026-12-23|xhs": {
+   "slug": "20261223-news-inbound-tourism",
+   "day": "2026-12-23",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T08:31:31"
+  },
+  "20261223-insight-humidifier|2026-12-23|douyin": {
+   "slug": "20261223-insight-humidifier",
+   "day": "2026-12-23",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T08:32:38"
+  },
+  "20261223-insight-humidifier|2026-12-23|xhs": {
+   "slug": "20261223-insight-humidifier",
+   "day": "2026-12-23",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T08:32:57"
+  },
+  "20261222-comedy-voice|2026-12-22|channels": {
+   "slug": "20261222-comedy-voice",
+   "day": "2026-12-22",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:11:59"
+  },
+  "20261222-remake-01|2026-12-22|channels": {
+   "slug": "20261222-remake-01",
+   "day": "2026-12-22",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:13:26"
+  },
+  "20261222-insight-aging|2026-12-22|channels": {
+   "slug": "20261222-insight-aging",
+   "day": "2026-12-22",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:14:40"
+  },
+  "20261222-dance-rabbit-mei-v16|2026-12-22|channels": {
+   "slug": "20261222-dance-rabbit-mei-v16",
+   "day": "2026-12-22",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:15:56"
+  },
+  "20261223-news-inbound-tourism|2026-12-23|channels": {
+   "slug": "20261223-news-inbound-tourism",
+   "day": "2026-12-23",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:17:20"
+  },
+  "20261223-insight-humidifier|2026-12-23|channels": {
+   "slug": "20261223-insight-humidifier",
+   "day": "2026-12-23",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-23T09:18:37"
   }
  }
 }

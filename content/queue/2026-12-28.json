@@ -1,0 +1,52 @@
+{
+ "day": "2026-12-28",
+ "weekday": "周一",
+ "platform": "sph",
+ "empty_slots": [
+  1,
+  2,
+  3,
+  5
+ ],
+ "schedule": {
+  "08:30": [
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 4,
+   "slug": "20261228-remake-growup",
+   "title": "等我长大了（待定；12-24 s4 若空则顺延）",
+   "short": "等我长大了",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "翻拍",
+   "gate": "pending",
+   "type": "short",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "**12-28 s4 = 顺延位**：若 12-24 s4 growup 未 ready（空槽报备）→ growup 顺延 12-28 s4（D+B 版；12-23 修）；否则 空/可上卡 备选（c26-3shot `f56a76cafd02` / c28-sweater `e2baf51cfcba` / c26-2镜 `d8ab27cdce88`；c25-orange `ea066afba18f` 12-24 s4 兜底）→ 12-27 22:30 前 定；若 猫 remake 顺延 → 12-28 s4 猫（猫 优先 于 growup 顺延？12-27 建队 定）。"
+  }
+ ],
+ "note": "12-28（周一）建队补建（值班 22:36；审查部 23:00 提醒 12-28 queue 未建）→ 12-28 = s4 顺延位 `20261228-remake-growup` pending + empty[1,2,3,5]；可上卡 4 条 已签 备选（c25 12-24 s4 兜底；c26-2镜/c26-3shot/c28 备选）；12-27 22:30 建队 定 12-28 s4 归属（growup 顺延/猫 顺延/空/可上卡 备选）；12-24 22:30 相亲 A 死线；12-26 22:30 猫 死线。 ｜23:00 值班 补 gs 0/notes：12-28 队（12-27 22:30 建）= s4 `20261228-remake-growup` 顺延位 + empty[1,2,3,5]。",
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "slot4 `20261228-remake-growup` pending（顺延位：growup 若 12-24 s4 未成 → 顺延 12-28 s4；12-26 gudou 已 ready、12-27 猫 remake 占 s4）；slot1/2/3/5 空（empty[1,2,3,5]）"
+ },
+ "schedule_note": "12-28（周一）：18:00 [4 growup 顺延位（pending）]；08:30/12:30 空；空槽 [1,2,3,5] 报备；顺延让位：12-25 相亲/12-26 gudou 顺延优先 → 猫顺延 12-28 s4（现 12-28 s4 = growup 顺延位，以建队/值班 定盘 为准）。",
+ "empty_slots_note": "[1,2,3,5]（s1 12-28 新闻 空；s2/s3/s5 空）；s4 growup 顺延位 pending。"
+}
