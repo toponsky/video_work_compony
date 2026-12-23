@@ -1,0 +1,22 @@
+# h3/tela「画面字」根因（2026-12-23 08:50–08:58 实测，开发部；12-23 14:00 前初判）
+
+**结论：不是 refs 数、不是台词长/`<d>`、不是镜长/seed 本身；是 prompt 里「关于屏幕文字的强化/例外句」触发 tela 把台词烧成字幕。**（随机性：换 seed 可能偶不发；但同一 seed 下 prompt 决定）
+
+## 复现实验（GPU 空窗，tela_ref_batch，growup/xq 原 spec 单镜照搬）
+| 组 | prompt | seed | 帧 | 画面字 |
+|---|---|---|---|---|
+| A 原文 | growup s1 原文（含 `No on-screen text except where the shot is a title/ledger screen` / `No on-screen text besides this shot's own screen content.` / 结尾 `No text, no numbers...`）| 88441001（生产 seed） | 72f | **有（「长大天躺」烧在画面中下部）** |
+| B 清理 | 删掉 except 例外句 / 删「besides…screen content」/ 删结尾「No text, no numbers…」，只留 inline `No on-screen text, no subtitles, no logo, no watermark, no readable brand names` | 88441001 | 72f | **无 ✓** |
+| C 变体 | 只删 except 例外句（保留其余） | 88460003 | 72f | 无（seed 差异） |
+| D 短镜 | A 原文但 39f（1.625s） | 88460004 | 39f | 无（seed 差异；不表明长度可控） |
+| E 相亲 A | xq s1 原文（开头整段 ALL-CAPS `ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO ON-SCREEN TEXT, NO ON-SCREEN NUMBERS, NO SIGNS...`）| 88450001（生产 seed） | 67f | **有** |
+| F 相亲 A 清理 | 删掉开头 ALL-CAPS 段 + 把警服句改平实 `plain clothes, no uniforms, no insignia`，只留 inline 那句 | 88450001 | 67f | **无 ✓，且无人穿警服** |
+
+- 证据：`/tmp/wordtest2/sheet.png`（A 有/B 无，同 seed 同 refs=3）；`/tmp/wordtest3/c1.png`（xq F 无字+平民）；生产对照组 `content/output/20261224-remake-growup/clips/t01.mp4`（08:05，有「长大天躺」）。
+- **refs 假说否证**：A/B/F 均用 3 refs；B/F 无字 → 「2–3 refs 才出字」不成立。
+- tela 自带坑 T4（`~/.agents/skills/tela/SKILL.md`）：引号台词会触发字幕；本次 prompt 无引号（已验证 0），属**同族问题：prompt 里出现「画面文字/字幕」的强化词（例外句、ALL-CAPS 否定段）也会触发**。
+
+## 修法（建议 12-23 09:40 前 搞笑组 清 prompt；执行 10:00 起重渲）
+1. **删除**：`except where the shot is a title/ledger screen`、`besides this shot's own screen content`、结尾 `No text, no numbers, no lettering, no subtitles on screen, clean frame.`、开头整段 ALL-CAPS（`ABSOLUTELY NO SUBTITLES…Clean frame only.`）。
+2. **保留**：主描述里 inline 一句 `No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names.`；警服红线用平实句 `plain clothes, no uniforms, no insignia`（不要大写堆叠）。
+3. 时间账：growup 22 镜×~100s≈37min → 10:00 起渲 → 11:00 送审 → 11:40 前签 → **12-24 s4 可保**；相亲 A 27 镜×~80s≈36min → 11:00 起渲 → 13:00 送审 → **12-25 s4 可保**（均需 值班/审查部 改回不空槽）。
