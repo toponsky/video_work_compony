@@ -207,8 +207,43 @@ def main():
                          "times": [x.get("_iso") for x in v],
                          "titles": [x.get("short_title") for x in v]})
 
+    # 2026-12-23 发布班：BACKEND_ONLY 若标题能在中台「其他 day」找到（补发次日）→ 跨日补发（非真不一致）
+    crossday, true_unmatched = [], []
+    try:
+        _all = json.load(urllib.request.urlopen(f"{PI}/api/company", timeout=20)).get("items") or []
+    except Exception:
+        _all = []
+    # 跨日补发识别（2026-12-23 发布班）：中台 **day != 今日**、但 published_at 落在今日 的行（补发回写）
+    # + 后台 create_time 与该 published_at 相差 ≤2h → 同一条；标题可能被改写（短标题 vs 长标题），所以按时间配
+    _other = [i for i in _all
+              if i.get("day") != a.day and i.get("status") in ("published", "published_partial")
+              and str(i.get("published_at") or "")[:10] == a.day]
+    _used = set()
+    for u in unmatched_backend:
+        try:
+            _ut = datetime.datetime.fromisoformat(str(u.get("create_time")).replace("Z", "+00:00")).timestamp()
+        except Exception:
+            _ut = None
+        hit = None
+        if _ut is not None:
+            for o in _other:
+                if o.get("slug") in _used:
+                    continue
+                try:
+                    _pt = datetime.datetime.fromisoformat(str(o.get("published_at")).replace("Z", "+00:00")).timestamp()
+                except Exception:
+                    continue
+                if abs(_ut - _pt) <= 7200:
+                    hit = o; break
+        if hit:
+            _used.add(hit.get("slug"))
+            crossday.append({**u, "central_day": hit.get("day"), "central_slug": hit.get("slug")})
+        else:
+            true_unmatched.append(u)
+
     backend_n, central_n = len(day_items), len(central)
-    mismatch = backend_n > central_n
+    eff_backend = backend_n - len(crossday)
+    mismatch = eff_backend > central_n
     report = {"day": a.day, "checked_at": datetime.datetime.now(TZ).isoformat(timespec="seconds"),
               "backend_count": backend_n, "central_count": central_n,
               "equal": backend_n == central_n and not dups, "duplicates": dups,
@@ -220,12 +255,15 @@ def main():
     print(f"{a.day} 后台 {backend_n} 条 / 中台 {central_n} 条 / 配对 {len(matched)} / 重复 {len(dups)}")
     for d in dups:
         print(f"  DUP {d['count']}x {d['titles'][0]} @ {', '.join(t or '?' for t in d['times'])}")
-    for u in unmatched_backend:
+    for u in true_unmatched:
         print(f"  BACKEND_ONLY {u['title']} @ {u['create_time']}")
+    for u in crossday:
+        print(f"  CROSSDAY 后台 {u['title']} @ {u['create_time']} ← 中台 day={u['central_day']}（{u['central_slug']}，跨日补发，不计 mismatch）")
     if mismatch or dups:
         body = (f"{a.day} 视频号后台 {backend_n} 条 vs 中台 {central_n} 条\n"
                 f"重复：{json.dumps(dups, ensure_ascii=False)[:300]}\n"
-                f"后台独有：{json.dumps(unmatched_backend, ensure_ascii=False)[:300]}\n"
+                f"后台独有：{json.dumps(true_unmatched, ensure_ascii=False)[:300]}\n"
+                f"跨日补发(不计)：{json.dumps(crossday, ensure_ascii=False)[:300]}\n"
                 f"明细：state/audits/{a.day}-backend-count.json")
         if not a.no_email:
             subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "urgent",
