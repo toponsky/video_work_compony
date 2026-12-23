@@ -1,0 +1,48 @@
+{
+ "removed_at": "2026-12-23T09:44:47Z",
+ "reason": "鸣总 12-23 17:41 令：停旧线（搞笑/生活真相/跳舞/池内旧片不再作正选）",
+ "removed": [
+  {
+   "day": "2026-12-23",
+   "slot": 3,
+   "slug": "20261223-c30-freezer",
+   "status": "ready",
+   "short": "我妈的冷冻柜"
+  },
+  {
+   "day": "2026-12-24",
+   "slot": 3,
+   "slug": "20261224-c31-album",
+   "status": "ready",
+   "short": "我妈的相册"
+  },
+  {
+   "day": "2026-12-25",
+   "slot": 2,
+   "slug": "20261225-insight-scarf",
+   "status": "ready",
+   "short": "围巾别跟毛衣洗"
+  },
+  {
+   "day": "2026-12-25",
+   "slot": 5,
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "status": "ready",
+   "short": "我一跺就够妖娆吧"
+  },
+  {
+   "day": "2026-12-26",
+   "slot": 2,
+   "slug": "20261213-insight-washveg",
+   "status": "ready",
+   "short": "洗菜别用洗洁精"
+  },
+  {
+   "day": "2026-12-27",
+   "slot": 2,
+   "slug": "20261227-insight-handwarmer",
+   "status": "ready",
+   "short": "暖手宝别边充边用"
+  }
+ ]
+}
