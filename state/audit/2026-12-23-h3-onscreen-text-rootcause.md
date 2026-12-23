@@ -31,3 +31,10 @@
 → **新事实**：带字内容 = **台词本身**（「力度行」「不」），像 tela native 在部分镜把 `<d>` 台词烧成字幕。
 → **已验证 无字 路径：h3_audio_drive（首帧/静帧 + VO wav）**：handwarmer 3 镜×5s（有台词）干净、cat 4s 试渲干净；与 tela native 是不同引擎，**建议 对话镜 改 audio_drive**（需 VO wav + 首帧图，图数/成本 +）。
 → 待验（GPU 空，12-24 上午）：① growup s2 用 `h3_audio_drive`（s2 首帧 + 该句 VO wav）；② 同 prompt 改 1.625s（39f）看是否仍带（条1 先例）；③ tela `--ref` 0 个（gudou 先例）看是否仍带。
+
+## 10:17 追加：**同 prompt 走 h3_audio_drive → 0 画面字（可行方案）**
+- 命令：`h3_audio_drive.py --image content/output/20261224-remake-growup/refs/R1-growup-woman-f.png --audio content/test/h3/talk1.wav --prompt /tmp/growup_s2_prompt.txt --out /tmp/wordtest_ad/s2_ad.mp4 --w 640 --h 1152 --exact`（growup s2 清后 prompt，含 `<d>` 台词）
+- 结果：5.17s / 211s；抽 4 帧 **画面 0 字**（`/tmp/wordtest_ad/sheet.png`）；同 prompt tela native 则烧「力度行」
+- 结论：**对话镜 改 `h3_audio_drive`（静帧 + VO wav）为 clean 路径**（handwarmer 3×5s、cat 4s、本测 三证）
+- 成本/工时：growup 22 对话镜 首帧 22 张 $0.98 + VO 22 + GPU 22×(~130s)≈48min + 超分/装 20min ≈ **1.3h**；相亲 A 27 镜 首帧 $1.20 + VO 27 + GPU ≈50min ≈ **1.4h**；新系列 5 镜 15s 首帧 $0.22 + GPU ~11min；猫 5 镜 72s 首帧 $0.22 + GPU ~52min
+- 建议：**12-24 上午 1 镜 全链 验**（首帧 1 张 $0.0444 + VO 1 + audio_drive 1）→ 过 → growup/相亲 A 改 audio_drive 重做；新系列/猫 直接 audio_drive（先 1 镜验）；顺延位先不改（12-28/12-29）
