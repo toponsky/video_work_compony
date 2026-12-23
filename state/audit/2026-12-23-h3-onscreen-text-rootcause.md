@@ -20,3 +20,14 @@
 1. **删除**：`except where the shot is a title/ledger screen`、`besides this shot's own screen content`、结尾 `No text, no numbers, no lettering, no subtitles on screen, clean frame.`、开头整段 ALL-CAPS（`ABSOLUTELY NO SUBTITLES…Clean frame only.`）。
 2. **保留**：主描述里 inline 一句 `No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names.`；警服红线用平实句 `plain clothes, no uniforms, no insignia`（不要大写堆叠）。
 3. 时间账：growup 22 镜×~100s≈37min → 10:00 起渲 → 11:00 送审 → 11:40 前签 → **12-24 s4 可保**；相亲 A 27 镜×~80s≈36min → 11:00 起渲 → 13:00 送审 → **12-25 s4 可保**（均需 值班/审查部 改回不空槽）。
+
+## 10:05 追加：清 prompt 后仍 18/20 带字 → 求 主机制（实测，s2 三变体，seed 88441002，72f，2–3 refs）
+| 变体 | prompt | 结果 |
+|---|---|---|
+| V1 原（清后） | s2 含 `Reality beat: None, working hard.` | **带字「力度行」「不」**（=台词，非英文 action） |
+| V2 删 beat 句 + 删 `Young girl's big dream…` | beat 0 | **仍带字「力度行」** |
+| V3 = V2 + 只留 1 ref（R1） | — | **仍带字「力度行」「不」** |
+→ **否证**：① bean 句/英文 action 词（删了照样）；② refs 数（1 ref 照样）；③ 触发只是 prompt 例外句（那只解释 s1）。
+→ **新事实**：带字内容 = **台词本身**（「力度行」「不」），像 tela native 在部分镜把 `<d>` 台词烧成字幕。
+→ **已验证 无字 路径：h3_audio_drive（首帧/静帧 + VO wav）**：handwarmer 3 镜×5s（有台词）干净、cat 4s 试渲干净；与 tela native 是不同引擎，**建议 对话镜 改 audio_drive**（需 VO wav + 首帧图，图数/成本 +）。
+→ 待验（GPU 空，12-24 上午）：① growup s2 用 `h3_audio_drive`（s2 首帧 + 该句 VO wav）；② 同 prompt 改 1.625s（39f）看是否仍带（条1 先例）；③ tela `--ref` 0 个（gudou 先例）看是否仍带。
