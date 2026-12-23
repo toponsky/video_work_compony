@@ -93,7 +93,8 @@ providers:
     scope: 所有图片（分镜静帧/人物卡/场景/封面/头图/MV首帧）
     price_usd_per_image: 0.0444
     note: Owner 2026-12-09：图片一律走站外 GPT Image；站内 key 只走 H3 视频（暂不用）
-    daily_soft_cap_usd: 1.5
+    daily_soft_cap_usd: 2.0
+    daily_soft_cap_note: CFO 2026-12-23 令：12-24 起图片上限 $1.5→$2.0/天（硬顶 $2.5 不变）；12-23 已用 $1.82 记超旧线 $0.32
     low_balance_usd: 3.0
   kling_motion:
     enabled: true
