@@ -839,7 +839,12 @@ def check_publish_due(quiet):
         return
     sched = q.get("schedule") or {}
     items = {it.get("slot"): it for it in (q.get("items") or [])}
+    _empty = set(q.get("empty_slots") or [])
     for hhmm, slots in sched.items():
+        # 2026-12-23 发布班：**empty_slots 不算「应发」**（c30 撤档/空槽报备不该误报）
+        slots = [sl for sl in (slots or []) if sl not in _empty]
+        if not slots:
+            continue
         try:
             h, m = [int(x) for x in hhmm.split(":")]
             due = nowu.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -859,6 +864,8 @@ def check_publish_due(quiet):
         if not (due + datetime.timedelta(minutes=10) <= nowu <= due + datetime.timedelta(hours=3)):
             continue
         for sl in slots:
+            if sl in _empty:
+                continue
             it = items.get(sl)
             if not it:
                 continue

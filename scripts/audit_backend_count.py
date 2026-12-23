@@ -231,6 +231,11 @@ def main():
             subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "alert.py"), "--level", "urgent",
                             "--title", f"视频号后台与中台条数不一致({a.day})", "--body", body], timeout=90)
         sys.exit(2)
+    if backend_n < central_n:
+        # 2026-12-23 发布班：跨日补发（12-22 4 条 sph 于 12-23 09:1x 补）→ 后台 create_time 归 12-23，中台 day 归 12-22
+        # → 「后台 0 / 中台 4」**不能打印 OK**；跨日补发按中台 day 归属，标 NOTE 不算一致
+        print(f"NOTE 后台 {backend_n} < 中台 {central_n}：疑跨日补发（后台按 create_time 归当日；中台按 day）→ 不判 OK；请按中台 day 归属复核")
+        sys.exit(0)
     print("OK 后台=中台 且无重复")
     sys.exit(0)
 
