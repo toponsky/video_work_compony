@@ -1,0 +1,112 @@
+{
+ "slug": "20261225-remake-egg",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "空气炸锅蛋糕",
+ "hook": "空气炸锅蛋糕",
+ "hook_sec": 3.0,
+ "hook_line": "刷到一个空气炸锅蛋糕，看着超简单。",
+ "reveal_line": "教程没错，是我错了。",
+ "end_hook": "空气炸锅，我信你一次。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-23 11:00 产品部落 spec（鸡蛋糕 借结构：挑战→翻车；5 镜 15s；audiodrive 静帧+VO；画面 0 字；字幕另烧；台词全写不自抄；不搬原素材/评论截图）",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "seed": 88500001,
+   "line": "刷到一个空气炸锅蛋糕，看着超简单。",
+   "action": "she holds a phone showing a blank screen, excited in a small kitchen",
+   "native": false,
+   "ref": "content/output/20261225-remake-egg/refs/R1-her.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. she holds a phone showing a blank screen, excited in a small kitchen. No on-screen text (audiodrive; zero on-screen characters)."
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "seed": 88500002,
+   "line": "蛋、粉、糖，倒进去，按一下就行。",
+   "action": "she cracks eggs and pours flour into a bowl, pressing the air fryer start button",
+   "native": false,
+   "ref": "content/output/20261225-remake-egg/firstframes/f2.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. she cracks eggs and pours flour into a bowl, pressing the air fryer start button. No on-screen text (audiodrive; zero on-screen characters)."
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "seed": 88500003,
+   "line": "三分钟，就这样了？",
+   "action": "she opens the air fryer: the cake has collapsed and the edge is burnt, she stares shocked",
+   "native": false,
+   "ref": "content/output/20261225-remake-egg/firstframes/f3.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. she opens the air fryer: the cake has collapsed and the edge is burnt, she stares shocked. No on-screen text (audiodrive; zero on-screen characters)."
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "seed": 88500004,
+   "line": "教程没错，是我错了。",
+   "action": "she pokes the collapsed cake with a spoon, self-mocking smile",
+   "native": false,
+   "ref": "content/output/20261225-remake-egg/firstframes/f4.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. she pokes the collapsed cake with a spoon, self-mocking smile. No on-screen text (audiodrive; zero on-screen characters)."
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "seed": 88500005,
+   "line": "空气炸锅，我信你一次。",
+   "action": "she faces the camera and spreads her hands, self-mocking",
+   "native": false,
+   "ref": "content/output/20261225-remake-egg/firstframes/f5.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese small-town everyday life, natural light, live-action short-drama look. Same 27-year-old Chinese woman (face and hairstyle identical to the reference image) in each shot. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. she faces the camera and spreads her hands, self-mocking. No on-screen text (audiodrive; zero on-screen characters)."
+  }
+ ],
+ "remake": {
+  "source": "小红书《好duang的鸡蛋糕》红姨娱乐（44.7s；赞 477,842/评 2,572/藏 39,732）",
+  "source_id": "6b1bd371",
+  "source_url": "https://www.xiaohongshu.com/explore/6b1bd37100000000150268cf",
+  "source_duration": 44.7,
+  "source_reversal": [
+   6.0,
+   8.0
+  ],
+  "our_reversal": [
+   6.0,
+   9.0
+  ],
+  "our_shots": 5,
+  "our_duration_s": 15.0,
+  "our_mean_shot_s": 3.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ]
+ },
+ "demand": {
+  "signal": "翻拍爆款：原片转发 55.7K >> 收藏 19.9K（「这就是我」）",
+  "evidence": "L1：小红书 丁丁阳《等我长大了…》1:47；收藏 19.9K/评 1,802/转 55.7K；素材 research/refs/2026-12-20-rednote-6b1bae68.{mp4,asr.txt,notes.md}",
+  "evidence_level": "L1",
+  "test_only": false
+ },
+ "duration_target": 15.0,
+ "allow_no_ref": true
+}

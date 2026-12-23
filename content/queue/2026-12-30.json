@@ -1,0 +1,53 @@
+{
+ "day": "2026-12-30",
+ "weekday": "周三",
+ "platform": "sph",
+ "empty_slots": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "schedule": {
+  "08:30": [
+   1,
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 1,
+   "slug": "20261230-news-weekly-b2",
+   "title": "新闻 B 周更 第 2 期（待 定题）",
+   "short": "新闻 B#2",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "新闻",
+   "gate": "pending",
+   "type": "news",
+   "spec": null,
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "D-20261223-05：12-30 = s1 新闻 B#2（16:30 定题；20:00 出片；22:30 ready；12-29 16:30 定题 链 待排）"
+  }
+ ],
+ "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。",
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "slot1 新闻 B#2 `20261230-news-weekly-b2` pending（12-29 定题；单期 12-30 08:30；B 周更 仅周三）；slot2/3/4/5 空（empty[2,3,4,5]；翻拍 按 ready 填）"
+ },
+ "schedule_note": "12-30（周三）：08:30 [1 新闻 B#2（pending）]；12:30/18:00 空；s2/s3/s4 翻拍按 ready 填；s5 空（跳舞线 B：12-23 起主档 s5 不再新排/新产舞）；空槽 [2,3,4,5] 报备。",
+ "empty_slots_note": "[2,3,4,5]（s1 新闻 B#2 pending；s2/s3/s4 翻拍按 ready 填；s5 空）；12-31 空档报备。"
+}

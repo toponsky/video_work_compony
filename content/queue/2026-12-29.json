@@ -1,0 +1,52 @@
+{
+ "day": "2026-12-29",
+ "weekday": "周二",
+ "platform": "sph",
+ "empty_slots": [
+  1,
+  2,
+  3,
+  5
+ ],
+ "schedule": {
+  "08:30": [
+   2
+  ],
+  "12:30": [
+   3
+  ],
+  "18:00": [
+   4,
+   5
+  ]
+ },
+ "items": [
+  {
+   "slot": 4,
+   "slug": "20261229-remake-xiangqin",
+   "title": "相亲（顺延）",
+   "short": "相亲",
+   "desc": "",
+   "status": "pending",
+   "platform": "sph",
+   "line": "翻拍",
+   "gate": "pending",
+   "type": "short",
+   "spec": "content/2026-12-25/20261225-remake-xiangqin.json",
+   "qc": null,
+   "sources": [],
+   "event_date": null,
+   "file": null,
+   "sha256": null,
+   "duration": null,
+   "note": "**12-29 s4 = 相亲 A 顺延**（12-25 s4 空槽 报备；同病 画面字/警服 待 根因 + 重渲 验 无字/无警服；12-28 22:30 前 定）"
+  }
+ ],
+ "note": "10:07 值班 建/改（审查部 10:40 裁）：12-29 = s4 相亲 A 顺延 pending + [1,2,3,5]。 ｜14:25 值班 补 gs 0/notes：12-29 s4 相亲 A（audio_drive 26 镜；12-25 送审 → 12-29 s4）；empty[1,2,3,5]。",
+ "gate_state": {
+  "signed_ready_now": 0,
+  "signed_ready_now_note": "slot4 相亲 A `20261229-remake-xiangqin` pending（改 audio_drive 26 镜 → 12-25 送审 → ready → 12-29 s4；若 12-24 未成则顺延位）；slot1/2/3/5 空（empty[1,2,3,5]）"
+ },
+ "schedule_note": "12-29（周二）：18:00 [4 相亲 A（pending；改 audio_drive 26 镜，12-25 送审 → ready → 12-29 s4）]；08:30/12:30 空；空槽 [1,2,3,5] 报备；翻拍主线（D-20261223-05）。",
+ "empty_slots_note": "[1,2,3,5]（空槽报备）；s4 相亲 A pending（audio_drive 26 镜）。"
+}

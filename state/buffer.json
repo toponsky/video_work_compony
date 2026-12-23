@@ -1,7 +1,7 @@
 {
- "scanned_at": "2026-12-23T09:29:27",
- "approved_total": 90,
- "buffer_items": 11,
+ "scanned_at": "2026-12-23T20:00:58",
+ "approved_total": 93,
+ "buffer_items": 17,
  "backup_items": 1,
  "items": [
   {
@@ -9,6 +9,26 @@
    "duration": 14.38,
    "signed_by": "跳舞组",
    "signed_at": "2026-12-10T03:45:46",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261213-insight-washveg",
+   "duration": 14.42,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-20T20:11:18",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261225-insight-scarf",
+   "duration": 15.54,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-20T00:31:41",
    "published": false,
    "final": [
     "final.mp4"
@@ -25,10 +45,30 @@
    ]
   },
   {
+   "slug": "20261224-c31-album",
+   "duration": 14.86,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-20T00:13:04",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "yt-pilot-03-snow",
    "duration": 185.46,
    "signed_by": "审查部",
    "signed_at": "2026-12-17T13:52:33",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "duration": 14.38,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-18T09:48:52",
    "published": false,
    "final": [
     "final.mp4"
@@ -85,6 +125,16 @@
    ]
   },
   {
+   "slug": "20261223-c30-freezer",
+   "duration": 14.92,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-19T23:56:19",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
    "slug": "yt-pilot-01-top5",
    "duration": 172.7,
    "signed_by": "审查部",
@@ -109,6 +159,16 @@
    "duration": 14.38,
    "signed_by": "跳舞组",
    "signed_at": "2026-12-13T02:57:50",
+   "published": false,
+   "final": [
+    "final.mp4"
+   ]
+  },
+  {
+   "slug": "20261227-insight-handwarmer",
+   "duration": 15.08,
+   "signed_by": "审查部",
+   "signed_at": "2026-12-22T20:59:52",
    "published": false,
    "final": [
     "final.mp4"

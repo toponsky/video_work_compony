@@ -1,0 +1,172 @@
+{
+ "slug": "20261225-remake-checkers",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "颜色跳跳棋（猫版）",
+ "hook": "颜色跳跳棋",
+ "hook_sec": 3.0,
+ "hook_line": "颜色跳跳棋，先到终点赢。",
+ "reveal_line": "它把红的换成蓝的了。",
+ "end_hook": "它把红的换成蓝的了。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-23 11:45 搞笑组出 spec（跳跳棋猫版 15s，12-25 s3）：5 镜 × 3.0s = 15.0s；双猫（橘猫男 boss / 狸花女 woman-tight）单场景；h3_audio_drive 每镜 1 轨 VO；反转=橘猫作弊（换棋子）→ 狸花末句；标题字「颜色跳跳棋」5 字 0–3s（后期叠）；画面 0 字；复用猫 refs 9 张 + 道具 ≤2 新图（纸赛道彩点、便签）；motion ≥1.0（掀杯/歪头/按杯/撕贴）；AI 标识+虚构演绎；台词自创（无 ≥8 字连续相同）；无 BGM；字幕单行。｜2026-12-23 11:45 **audio_drive**：h3_prompt 清空（避免烧字）；标准 prompt 存 `prompt` 字段（integrated_multimodal_description + Action + inline No on-screen text… + soundscape）；执行可直接取 `prompt`。｜12-23 11:55 按预看条件补 refs（shot.ref=c1–c5；猫 refs 9 张复用 + 道具自创 ≤2 新图）；杯=饮料水（不酒/不拼酒）；便签惩罚不羞辱；12h 单列｜2026-12-23 15:10 refs 补：纸杯（装水）+ 彩点赛道/便签（≤2 新图）。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "颜色跳跳棋，先到终点赢。",
+   "action": "双猫对坐、两条纸赛道彩点；橘猫抬爪指赛道",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261225-remake-checkers/firstframes/c1.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88480001,
+   "native": false,
+   "h3_prompt": "",
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: 客厅餐桌. 双猫对坐、两条纸赛道彩点；橘猫抬爪指赛道. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: everyday indoor ambience, soft room tone. non_diegetic_music: none.",
+   "ref": "content/output/20261225-remake-checkers/firstframes/c1.png"
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "红的，走一格。",
+   "action": "橘猫掀杯、前进一格；动作：掀杯、推棋子",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261225-remake-checkers/firstframes/c2.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88480002,
+   "native": false,
+   "h3_prompt": "",
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: 客厅餐桌. 橘猫掀杯、前进一格；动作：掀杯、推棋子. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: everyday indoor ambience, soft room tone. non_diegetic_music: none.",
+   "ref": "content/output/20261225-remake-checkers/firstframes/c2.png"
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "绿的？错了，贴上。",
+   "action": "狸花掀杯、猜错、被贴便签；动作：掀杯、皱眉、抬手",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261225-remake-checkers/firstframes/c3.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88480003,
+   "native": false,
+   "h3_prompt": "",
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: 客厅餐桌. 狸花掀杯、猜错、被贴便签；动作：掀杯、皱眉、抬手. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: everyday indoor ambience, soft room tone. non_diegetic_music: none.",
+   "ref": "content/output/20261225-remake-checkers/firstframes/c3.png"
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "等一下，你这杯有鬼。",
+   "action": "狸花歪头、抬爪按住杯子；动作：歪头、按杯、看镜头",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261225-remake-checkers/firstframes/c4.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88480004,
+   "native": false,
+   "h3_prompt": "",
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: 客厅餐桌. 狸花歪头、抬爪按住杯子；动作：歪头、按杯、看镜头. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: everyday indoor ambience, soft room tone. non_diegetic_music: none.",
+   "ref": "content/output/20261225-remake-checkers/firstframes/c4.png"
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "它把红的换成蓝的了。",
+   "action": "橘猫愣住；狸花撕贴纸反贴；动作：橘猫定格、狸花撕贴纸",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261225-remake-checkers/firstframes/c5.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "seed": 88480005,
+   "native": false,
+   "h3_prompt": "",
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: 客厅餐桌. 橘猫愣住；狸花撕贴纸反贴；动作：橘猫定格、狸花撕贴纸. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: everyday indoor ambience, soft room tone. non_diegetic_music: none.",
+   "ref": "content/output/20261225-remake-checkers/firstframes/c5.png"
+  }
+ ],
+ "remake": {
+  "source": "系列脚本集 2/跳跳棋 猫版 15s（demands/2026-12-24-remake-audiodrive-vo.md §跳跳棋）；猫 remake 同角色同场景 15s 版",
+  "source_id": "checkers-cat15",
+  "source_url": "demands/2026-12-24-remake-audiodrive-vo.md（猫版 15s 自创）",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "镜5（12–15s）狸花拆穿「换棋子」；同型反转/落点",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 × 3.0s = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成 · 猫说话=虚构搞笑（不冒充真实动物/网红猫 IP）",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": {
+   "cat_refs": "content/output/20261227-remake-cat/refs/（9 张：R1 橘猫/R2 狸花/R3 侧/R4 餐桌/R5–R9 首帧）",
+   "F": "c1–c5（firstframes/）",
+   "props": "道具自创（纸赛道彩点/空白便签/纯白杯/筷子；≤2 新图）",
+   "props_note": "；道具 新图（≤2）：纸杯（装水）+ 彩点赛道/便签（生活真相组出）"
+  },
+  "rewritten_lines": [
+   "颜色跳跳棋，先到终点赢。",
+   "红的，走一格。",
+   "绿的？错了，贴上。",
+   "等一下，你这杯有鬼。",
+   "它把红的换成蓝的了。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转批（鸣总 D-20261223-05）+ 猫 remake 同角色 15s 版",
+  "evidence": "L2：搞笑线近 7 天均播 ≥1,000/完播 ≥40%（c21 56,000/58.3%）；15s 系列模板（demands/2026-12-24-remake-15s-series.md）",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

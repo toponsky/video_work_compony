@@ -189,3 +189,9 @@
 - 我妈送出去的碗（翻拍条1）（20261222-remake-01 / remake / 发布 2026-12-22 12:31 UTC / 16.8h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 16.8h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
 
 本轮 1 条，异常 0 条
+
+## 2026-12-23 19:55 GMT 12h 判点
+- 加湿器别只加水不洗（20261223-insight-humidifier / insight / 发布 2026-12-23 09:18 UTC / 10.6h）：播放 405，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 407.0，完播 0.2157，AVG 8.7s → 正常（完播/AVG 未采到）  [snap=NO_NEW]｜data_ok=true｜reason=NO_NEW｜match=title  完播/AVG 未采到
+- 来爱尔兰的游客多了 13%，花钱却只多 2%（20261223-news-inbound-tourism / news / 发布 2026-12-23 09:17 UTC / 10.6h）：播放 174，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=3）中位：播放 325，完播 0.0611，AVG 10.5s → 异常: 低播放（完播/AVG 未采到）  [snap=NO_NEW]｜data_ok=true｜reason=NO_NEW｜match=title  低播放、完播/AVG 未采到
+
+本轮 2 条，异常 1 条

@@ -1,8 +1,8 @@
 {
  "day": "2026-12-23",
- "checked_at": "2026-12-23T09:28:39+00:00",
- "backend_count": 6,
- "central_count": 2,
+ "checked_at": "2026-12-23T18:20:47+00:00",
+ "backend_count": 7,
+ "central_count": 3,
  "equal": false,
  "duplicates": [],
  "unmatched_backend": [
@@ -27,8 +27,19 @@
    "object_id": "15082860672360189982"
   }
  ],
- "matched": 2,
+ "matched": 3,
  "central": [
+  {
+   "slug": "20261223-remake-lovevs",
+   "title": "以前的谈恋爱VS现在的谈恋爱",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-23T18:00:53+00:00",
+   "video_id": null
+  },
   {
    "slug": "20261223-insight-humidifier",
    "title": "加湿器别只加水不洗",
@@ -53,6 +64,13 @@
   }
  ],
  "backend": [
+  {
+   "object_id": "15083126962357932062",
+   "short_title": "谈恋爱以前现在",
+   "create_time": 1798048849,
+   "_iso": "2026-12-23T18:00:49+00:00",
+   "desc": "以前的谈恋爱VS现在的谈恋爱——15 个问题问下来，我替谁来的？本视频由 AI 生成。#翻拍 #谈恋爱 #反转 #搞笑 #AI生成"
+  },
   {
    "object_id": "15082864091451035669",
    "short_title": "加湿器别只加水不洗",
