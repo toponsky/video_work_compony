@@ -555,6 +555,49 @@ def main():
                     pass
                 if not (_rm.get("cut_map_note") or _rm.get("cut_map")):
                     errors.append("remake 块缺 cut_map_note/对位表（29 切点=每镜 start/end；无对位表无法查 E4 快切）")
+            # 2026-12-24 夜班 红线（§M 台词全重写）：逐句 台词 vs 原片 ASR 连续相同 ≥8 字 = 打回
+            _src_asr = _rm.get("source_asr") or ""
+            if not _src_asr:
+                _su = str(_rm.get("source_url") or "")
+                _m = __import__("re").search(r"(research/[^\s（(]+?)\.\{[^}]*asr\.txt", _su)
+                if _m:
+                    _src_asr = _m.group(1) + ".asr.txt"
+                else:
+                    _m = __import__("re").search(r"(research/[^\s，,）)]+asr\.txt)", _su)
+                    if _m:
+                        _src_asr = _m.group(1)
+            _asr_txt = ""
+            if _src_asr:
+                _ap = _src_asr if __import__("os").path.isabs(_src_asr) else __import__("os").path.join(ROOT, _src_asr)
+                try:
+                    _asr_txt = open(_ap, encoding="utf-8").read()
+                except Exception:
+                    _asr_txt = ""
+            if _asr_txt:
+                import re as _re2
+                def _nrm2(x):
+                    return _re2.sub(r"[\s，。！？、；：,.!?;:\"'“”‘’（）()\-—…]", "", x or "")
+                _srcn2 = _nrm2(_asr_txt)
+                def _lcs2(a, b):
+                    best = 0
+                    dp = [0] * (len(b) + 1)
+                    for i in range(len(a)):
+                        nd = [0] * (len(b) + 1)
+                        for j in range(len(b)):
+                            if a[i] == b[j]:
+                                nd[j + 1] = dp[j] + 1
+                                if nd[j + 1] > best:
+                                    best = nd[j + 1]
+                        dp = nd
+                    return best
+                for _s2 in _shots:
+                    _ln2 = _nrm2(_s2.get("line") or "")
+                    if not _ln2:
+                        continue
+                    _L2 = _lcs2(_ln2, _srcn2)
+                    if _L2 >= 8:
+                        errors.append(f"翻拍红线：镜{_s2.get('n')} 台词与原片连续相同 {_L2} 字（≥8=打回；§M 台词全重写）: {_ln2[:20]}")
+
         _hs = spec.get("hook_sec")
         if _hs is None:
             errors.append("remake 缺 hook_sec（首镜钩子秒，0–3.0s）")
