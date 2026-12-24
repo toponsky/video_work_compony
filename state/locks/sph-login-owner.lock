@@ -104,3 +104,13 @@ expires=2026-12-23T09:00:05+00:00
 
 closed_at=2026-12-23T09:09:22+00:00
 expires=2026-12-23T09:09:22+00:00
+
+closed_at=2026-12-23T23:01:18+00:00
+expires=2026-12-23T23:01:18+00:00
+
+# 2026-12-24T11:45Z lead session-9d95e6d2（鸣总要码）：11:44 实查 LOGIN_REQUIRED、11:09 码过期、看守 32217 在（deadline 2026-12-25T09:00 / publish-start 2026-12-25T08:00，别会话起）；11:44:45 sph_qr_extract 新活码 sha 6575dc00…（QR 011itpQB3hicnl28，~11:50 到期）→ 飞书直投+IM sph-qr-114451.png；lock 延 2026-12-25T09:20。
+owner=lead session-9d95e6d2（12-24 11:45 鸣总要码）
+expires=2026-12-25T09:20:00+00:00
+
+closed_at=2026-12-24T11:46:51+00:00
+expires=2026-12-24T11:46:51+00:00

@@ -195,3 +195,73 @@
 - 来爱尔兰的游客多了 13%，花钱却只多 2%（20261223-news-inbound-tourism / news / 发布 2026-12-23 09:17 UTC / 10.6h）：播放 174，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=3）中位：播放 325，完播 0.0611，AVG 10.5s → 异常: 低播放（完播/AVG 未采到）  [snap=NO_NEW]｜data_ok=true｜reason=NO_NEW｜match=title  低播放、完播/AVG 未采到
 
 本轮 2 条，异常 1 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 来爱尔兰的游客多了 13%，花钱却只多 2%（20261223-news-inbound-tourism / news / 发布 2026-12-23 09:17 UTC / 14.4h）：播放 177，完播率 0.0395，AVG 13.1s，点赞 0，评论 0，转发 0；基线（近7日news, n=3）中位：播放 325，完播 0.0611，AVG 10.5s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 1 条，异常 1 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 加湿器别只加水不洗（20261223-insight-humidifier / insight / 发布 2026-12-23 09:18 UTC / 14.4h）：播放 406，完播率 0.234，AVG 6.8s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 407.0，完播 0.2157，AVG 8.7s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 我爸的 60 秒语音（20261222-comedy-voice / comedy / 发布 2026-12-23 09:11 UTC / 14.5h）：播放 467，完播率 0.2784，AVG 9.9s，点赞 0，评论 0，转发 0；基线（近7日comedy, n=12）中位：播放 441.5，完播 0.2091，AVG 10.2s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 我妈送出去的碗（翻拍条1）（20261222-remake-01 / remake / 发布 2026-12-23 09:13 UTC / 14.4h）：播放 256，完播率 0.0273，AVG 10.6s，点赞 1，评论 0，转发 0；基线（近7日remake, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 给爸妈家做的5处适老化，最便宜的20块（20261222-insight-aging / insight / 发布 2026-12-23 09:14 UTC / 14.4h）：播放 264，完播率 0.1023，AVG 5.7s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 407.0，完播 0.2157，AVG 8.7s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 我一蹦就够妖娆吧（20261222-dance-rabbit-mei-v16 / dance / 发布 2026-12-23 09:15 UTC / 14.4h）：播放 272，完播率 0.1176，AVG 8.7s，点赞 0，评论 0，转发 0；基线（近7日dance, n=1）中位：播放 345，完播 0.1478，AVG 6.3s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 来爱尔兰的游客多了 13%，花钱却只多 2%（20261223-news-inbound-tourism / news / 发布 2026-12-23 09:17 UTC / 14.4h）：播放 177，完播率 0.0395，AVG 13.1s，点赞 0，评论 0，转发 0；基线（近7日news, n=3）中位：播放 325，完播 0.0611，AVG 10.5s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 1 条，异常 1 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 加湿器别只加水不洗（20261223-insight-humidifier / insight / 发布 2026-12-23 09:18 UTC / 14.4h）：播放 406，完播率 0.234，AVG 6.8s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 407.0，完播 0.2157，AVG 8.7s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 我妈送出去的碗（翻拍条1）（20261222-remake-01 / remake / 发布 2026-12-23 09:13 UTC / 14.4h）：播放 256，完播率 0.0273，AVG 10.6s，点赞 1，评论 0，转发 0；基线（近7日remake, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 给爸妈家做的5处适老化，最便宜的20块（20261222-insight-aging / insight / 发布 2026-12-23 09:14 UTC / 14.4h）：播放 264，完播率 0.1023，AVG 5.7s，点赞 0，评论 0，转发 0；基线（近7日insight, n=6）中位：播放 407.0，完播 0.2157，AVG 8.7s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 我妈的「纯过日子」哲学（20261221-insight-purelife / insight / 发布 2026-12-21 18:03 UTC / 53.6h）：播放 305，完播率 0.2459，AVG 8.4s，点赞 0，评论 0，转发 0；基线（近7日insight, n=7）中位：播放 414，完播 0.2188，AVG 8.9s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 电热毯别折叠着用（20261220-insight-blanket / insight / 发布 2026-12-20 08:31 UTC / 87.1h）：播放 404，完播率 0.2054，AVG 8.9s，点赞 0，评论 0，转发 0；基线（近7日insight, n=7）中位：播放 426，完播 0.2188，AVG 8.5s → 正常  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条
+
+## 2026-12-23 23:39 GMT 12h 判点
+- 羽绒服别干洗（20261219-insight-down / insight / 发布 2026-12-19 08:31 UTC / 111.1h）：播放 254，完播率 0.189，AVG 10.2s，点赞 0，评论 0，转发 1；基线（近7日insight, n=6）中位：播放 534.5，完播 0.2224，AVG 8.2s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+
+本轮 1 条，异常 1 条
+
+## 2026-12-24 05:53 GMT 12h 判点
+- 以前的谈恋爱VS现在的谈恋爱（20261223-remake-lovevs / remake / 发布 2026-12-23 18:00 UTC / 11.9h）：播放 899，完播率 0.3571，AVG 20.5s，点赞 0，评论 0，转发 0；基线（近7日remake, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 1 条，异常 0 条

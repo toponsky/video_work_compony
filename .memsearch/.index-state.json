@@ -1,11 +1,11 @@
 {
   "collection": "ms__a3747f24",
   "failed_files": [],
-  "indexed_chunks": 7,
-  "indexed_files": 31,
-  "last_completed_at": "2026-12-23T14:14:35.997588Z",
-  "last_started_at": "2026-12-23T14:14:25.403199Z",
-  "last_success_at": "2026-12-23T14:14:35.997588Z",
+  "indexed_chunks": 1,
+  "indexed_files": 32,
+  "last_completed_at": "2026-12-24T11:45:15.533884Z",
+  "last_started_at": "2026-12-24T11:45:07.392426Z",
+  "last_success_at": "2026-12-24T11:45:15.533884Z",
   "milvus_uri": "~/.memsearch/milvus.db",
   "operation": "index",
   "paths": [
@@ -13,6 +13,6 @@
   ],
   "schema_version": 1,
   "status": "ok",
-  "total_files": 31,
-  "updated_at": "2026-12-23T14:14:35.997588Z"
+  "total_files": 32,
+  "updated_at": "2026-12-24T11:45:15.533884Z"
 }

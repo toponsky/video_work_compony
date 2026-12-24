@@ -1,0 +1,423 @@
+{
+ "slug": "20261229-remake-xiangqin",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "相亲·偶像剧般地相遇（A 版）",
+ "hook": "偶像剧般相遇",
+ "hook_sec": 3.0,
+ "hook_line": "你一个月挣多少？",
+ "reveal_line": "我说我是婚介的托，你信吗？",
+ "end_hook": "我信。我也是。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-21 20:30 搞笑组出 spec（翻拍 相亲 A，12-25 s4）：27 段（26 镜 + 尾 4.3s 定格）=68.0s；0s 直接问「你一个月挣多少？」；标题字「偶像剧般相遇」6 字 0–3.0s；4 幕（餐厅→公交→按摩店→派出所虚构）；反转「我说我是婚介的托，你信吗？」→「我信。我也是。」→「带走！」（双翻转，非性别）；refs 6 张（生活真相组 20:06–20:10；G0 20:12:02）；台词全重写；不搬画面/音频/BGM；标虚构演绎。｜2026-12-21 21:34 **ref 映射按值班裁补**：每镜 + [R1-man, R2-woman] 人物锁脸 + 场景（s1–9 R3 / s10–15 R5 / s16–21 R6 / s22–26 R4）；**s27 无 ref（allow_no_ref）**；原 `ref` 字段保留场景图。｜2026-12-23 07:10 大修（无警察出镜/去画面字/s17 修/E4 44.667 取消）：s17 seed 88450117；s22–26 明写 NO officer/uniform/badge/signage（voice off-screen only）；clean frame。 ｜12-23 08:05 大修：27 镜 prompt 前加 NO SUBTITLES/TEXT/NUMBERS/SIGNS/SHOPFRONT LETTERING/POLICE UNIFORMS/BADGES/INSIGNIA/PATCHES + CIVILIANS IN PLAIN CLOTHES；seed +2000；s17 同批重渲｜2026-12-23 09:25 清 prompt：删开头 ALL-CAPS 整段（27 镜）；警服句改平实「the officer speaks off-screen only; the two actors wear plain clothes, no uniforms, no insignia.」；只留 inline 一句。｜2026-12-23 09:32 xq 再清：inline 归一（去 \", no real police insignia\"）；去 \"Scene: police.\"；警服句平实化（officer speaks off-screen only; two actors plain clothes, no uniforms, no insignia）；room 描述去 \"no real police signage\"。｜12-24 11:55 缩版 8 镜 41s（D-20261224-02）：镜=5合并自原26镜；警察2句=画外音（无警服警徽警号）；888不教；台词全重写；四幕+反转全保｜12-24 12:20 shot.ref 改指 firstframes/s01–s08（8 张已出）；s08 女发型待重出（s05/s06 长直发、s08 丸子头→改回长直发）｜12-24 12:30 裁：改 16 镜 / 44.0s（每镜仅 1 人发声；镜1/2/4 拆单人镜；镜13=男答+后配警察VO；镜16=无音反应+后配「带走！」）｜12-24 17:20 正式 spec（16 镜/45.6s；每镜单人发声；shot.ref=firstframes/s01–s16；voice 女=woman 男=boss；镜13 警察句另 voice 后配；镜16 无口播+画外音「带走！」）｜12-24 17:35 shot.ref：s1–s13 新出、s14=s06/s15=s07/s16=s08（复用）；警察 voice=mm-wise 另轨｜12-24 17:45 refs 更新（m01–m13 + s06/s07/s08）；hook 字数：偶/像/剧/般/相/遇 = **6 字**（审查部写「5 字」实为 6；≤8 合规，若须 5 字→删「般」「偶像剧相遇」）｜12-24 18:00 两处小修：① 标题字按审查部口径 5 字（「偶像剧般相遇」；实字符 6、≤8 合规；不改字面，执行 17:33 版一致）② refs 口径：13 新首帧 $0.577 + refs 6 复用 0 + 3 复用 s06/s07/s08；图账 12-24 本线 $0.932｜12-24 19:05 按摩店 4 镜（9/10/11/12）动作句改「Inside a warm massage shop…」（按首帧店内单人；不再写门面/招牌）",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 2.8,
+   "start": 0.0,
+   "end": 2.8,
+   "frames": 67,
+   "seed": 88452001,
+   "line": "你一个月挣多少？",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m01.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The woman sits across the table from the man in a warmly lit night restaurant, leans forward with her cheek on her hand and asks directly. At 00:00.20 (S2): <d>[Chinese] 你一个月</d> At 01.07 (S2): <d>[Chinese] 挣多少？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 2,
+   "dur": 2.8,
+   "start": 2.8,
+   "end": 5.6,
+   "frames": 67,
+   "seed": 88452001,
+   "line": "四千二。你呢？",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m02.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The man sits across the table from the woman in the same restaurant, answers calmly with a small smile. At 00:00.20 (S1): <d>[Chinese] 四千二</d> At 00.85 (S1): <d>[Chinese] 。你呢？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 3,
+   "dur": 2.4,
+   "start": 5.6,
+   "end": 8.0,
+   "frames": 57,
+   "seed": 88452001,
+   "line": "那这顿咱俩平摊吧。",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m03.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The woman leans back, spreads her hands and suggests splitting the bill. At 00:00.20 (S2): <d>[Chinese] 那这顿咱</d> At 01.07 (S2): <d>[Chinese] 俩平摊吧。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 4,
+   "dur": 2.8,
+   "start": 8.0,
+   "end": 10.8,
+   "frames": 67,
+   "seed": 88452001,
+   "line": "门口那辆，我司机的。",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m04.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The man raises a hand toward the window proudly, pointing outside. At 00:00.20 (S1): <d>[Chinese] 门口那辆，</d> At 01.29 (S1): <d>[Chinese] 我司机的。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 5,
+   "dur": 2.4,
+   "start": 10.8,
+   "end": 13.2,
+   "frames": 57,
+   "seed": 88452001,
+   "line": "你司机开公交？",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m05.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The woman follows his gesture toward the window, puzzled. At 00:00.20 (S2): <d>[Chinese] 你司机</d> At 00.85 (S2): <d>[Chinese] 开公交？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 6,
+   "dur": 3.4,
+   "start": 13.2,
+   "end": 16.6,
+   "frames": 81,
+   "seed": 88452001,
+   "line": "就是我开的。相亲不用撑。",
+   "action": "The woman sits across the table from the man in a warmly lit night restaurant, leans forward and asks directly.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m06.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: restaurant. The man shrugs with an easy, honest smile. At 00:00.20 (S1): <d>[Chinese] 就是我开的。</d> At 01.50 (S1): <d>[Chinese] 相亲不用撑。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R3-restaurant.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 7,
+   "dur": 2.8,
+   "start": 16.6,
+   "end": 19.4,
+   "frames": 67,
+   "seed": 88452010,
+   "line": "你也怕人挑条件吧？",
+   "action": "Night bus stop: the woman taps her card on the card reader, half-turned to camera.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m07.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: Night bus stop. At 00:00.20 (S2): <d>[Chinese] 你也怕人</d> At 01.07 (S2): <d>[Chinese] 挑条件吧？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R5-bus.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 8,
+   "dur": 2.4,
+   "start": 19.4,
+   "end": 21.8,
+   "frames": 57,
+   "seed": 88452010,
+   "line": "你不也是。",
+   "action": "Night bus stop: the woman taps her card on the card reader, half-turned to camera.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m08.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: Night bus. Inside the night bus, the man at the driver's seat turns his head back toward the woman. At 00:00.20 (S1): <d>[Chinese] 你不也是。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R5-bus.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 9,
+   "dur": 2.4,
+   "start": 21.8,
+   "end": 24.2,
+   "frames": 57,
+   "seed": 88452016,
+   "line": "这店我熟。",
+   "action": "Outside a massage shop with a soft warm neon glow at night: the woman gestures toward the door.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m09.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: massage shop. Inside a warm massage shop, the woman in a dark olive apron stands behind the massage bed and greets him with an inviting gesture. At 00:00.20 (S2): <d>[Chinese] 这店我熟。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R6-massage.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 10,
+   "dur": 2.4,
+   "start": 24.2,
+   "end": 26.6,
+   "frames": 57,
+   "seed": 88452016,
+   "line": "你是这儿的？",
+   "action": "Outside a massage shop with a soft warm neon glow at night: the woman gestures toward the door.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m10.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: massage shop. Inside the warm massage shop, the man stops in surprise at the door, looking at her. At 00:00.20 (S1): <d>[Chinese] 你是这儿的？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R6-massage.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 11,
+   "dur": 2.8,
+   "start": 26.6,
+   "end": 29.4,
+   "frames": 67,
+   "seed": 88452016,
+   "line": "按正经的。",
+   "action": "Outside a massage shop with a soft warm neon glow at night: the woman gestures toward the door.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m11.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: massage shop. Inside the warm massage shop, the woman in the apron answers with a straight face, hand on her hip. At 00:00.20 (S2): <d>[Chinese] 按正经的。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R6-massage.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 12,
+   "dur": 2.8,
+   "start": 29.4,
+   "end": 32.2,
+   "frames": 67,
+   "seed": 88452016,
+   "line": "一天碰两回，巧了。",
+   "action": "Outside a massage shop with a soft warm neon glow at night: the woman gestures toward the door.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m12.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: massage shop. Inside the warm massage shop, the man smiles wryly at the coincidence. At 00:00.20 (S1): <d>[Chinese] 一天碰两</d> At 01.07 (S1): <d>[Chinese] 回，巧了。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R6-massage.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 13,
+   "dur": 3.6,
+   "start": 32.2,
+   "end": 35.8,
+   "frames": 86,
+   "seed": 88452022,
+   "line": "见面礼，她说手机没电。",
+   "action": "A plain mediation room (fictional, no real police signage): the two sit across a wooden table, NO officer in frame; voice only off-screen.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes16/m13.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: plain mediation room (fictional): the two sit at a wooden table, the officer speaks off-screen only; plain clothes, no uniforms, no insignia. The man leans slightly forward and explains earnestly. At 00:00.20 (S1): <d>[Chinese] 见面礼，她</d> At 01.29 (S1): <d>[Chinese] 说手机没电。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R4-police.png"
+   ],
+   "voice": "boss",
+   "single_speaker": "男",
+   "note_overlay": "警察句=后配画外音（前垫静音/无音反应镜）",
+   "note": "男答句入 audio_drive；警察句「先说说，那个 888 块钱？」不入 audio_drive（另轨后配，前置）"
+  },
+  {
+   "n": 14,
+   "dur": 3.6,
+   "start": 35.8,
+   "end": 39.4,
+   "frames": 86,
+   "seed": 88452024,
+   "line": "我说我是婚介的托，你信吗？",
+   "action": "The woman looks straight at camera, calm.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes/s06.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman sits at the mediation table and answers calmly, looking straight ahead. At 00:00.20 (S2): <d>[Chinese] 我说我是婚介</d> At 01.50 (S2): <d>[Chinese] 的托，你信吗？</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none. The two actors wear plain clothes, no uniforms, no insignia; the officer speaks off-screen only.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R4-police.png"
+   ],
+   "single_speaker": "女",
+   "voice": "woman"
+  },
+  {
+   "n": 15,
+   "dur": 3.4,
+   "start": 39.4,
+   "end": 42.8,
+   "frames": 81,
+   "seed": 88452025,
+   "line": "我信。我也是。",
+   "action": "The man freezes for a beat, then raises his hand too, deadpan.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes/s07.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man freezes for a beat, then raises his hand too, deadpan. At 00:00.20 (S1): <d>[Chinese] 我信。</d> At 00.85 (S1): <d>[Chinese] 我也是。</d> Say this line once, natural Mandarin; nothing else is spoken. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none. The two actors wear plain clothes, no uniforms, no insignia; the officer speaks off-screen only.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R4-police.png"
+   ],
+   "single_speaker": "男",
+   "voice": "boss"
+  },
+  {
+   "n": 16,
+   "dur": 2.8,
+   "start": 42.8,
+   "end": 45.6,
+   "frames": 67,
+   "seed": 88452026,
+   "line": "",
+   "action": "The officer (off-screen) closes the notebook loudly; the two look at each other.",
+   "native": true,
+   "ref": "content/output/20261225-remake-xiangqin/firstframes/s08.png",
+   "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Chinese city, live-action short-drama look. Same two actors in each shot (face and hairstyle identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: plain mediation room (fictional): the two sit at a wooden table, the officer speaks off-screen only; plain clothes, no uniforms, no insignia. The officer (off-screen) closes the notebook loudly; the two sit still and look at each other. No one on screen speaks; both sit still, lips closed. overall_soundscape: everyday city ambience, room tone.\nnon_diegetic_music: none. The two actors wear plain clothes, no uniforms, no insignia; the officer speaks off-screen only.",
+   "refs": [
+    "content/output/20261225-remake-xiangqin/refs/R1-man.png",
+    "content/output/20261225-remake-xiangqin/refs/R2-woman.png",
+    "content/output/20261225-remake-xiangqin/refs/R4-police.png"
+   ],
+   "voice": "",
+   "single_speaker": "无",
+   "note_overlay": "警察句=后配画外音（前垫静音/无音反应镜）",
+   "note": "无台词反应镜；「带走！」= 画外音（另轨）；audio_drive 无音"
+  }
+ ],
+ "remake": {
+  "source": "小红书《相亲「偶像剧般地相遇」》章鱼呆呆（2:33；收藏 6,212 / 评论 2,457 / 转发 20.9K）",
+  "source_id": "6b167c9f",
+  "source_url": "https://www.rednote.com/discovery/item/6b167c9f000000000d03ba08",
+  "source_duration": 153.0,
+  "source_shots": 30,
+  "source_reversal": [
+   129.0,
+   151.0
+  ],
+  "our_reversal": [
+   57.7,
+   63.7
+  ],
+  "our_reversal_shots": [
+   24,
+   25,
+   26
+  ],
+  "our_reversal_note": "反转 24–26 镜（57.7–63.7）：托 → 也是托 → 带走；非性别反转",
+  "our_shots": 16,
+  "our_mean_shot_s": 2.85,
+  "our_duration_s": 45.6,
+  "cut_map": [
+   2.8,
+   5.6,
+   8.0,
+   10.8,
+   13.2,
+   16.6,
+   19.4,
+   21.8,
+   24.2,
+   26.6,
+   29.4,
+   32.2,
+   35.8,
+   39.4,
+   42.8
+  ],
+  "cut_map_note": "7 切点 = 8 镜 start/end（6/6/6/5.5/4.5/4.5/4.5/4.0）",
+  "fictional_note": "剧情虚构演绎 · AI 生成 · 派出所为虚构室内（无真实机构名/警号/警服标识；警察=画外音）",
+  "bgm": "自制 ACE-Step（非原曲/无原声；待填曲名+来源）",
+  "refs": "6 复用（男/女/餐厅/公交/按摩店/调解室）+ 16 首帧（13 新 firstframes16/m01–m13 + 3 复用 s06/s07/s08）",
+  "rewritten_lines": [
+   "你一个月挣多少？",
+   "四千二。你呢？",
+   "那这顿咱俩平摊吧。",
+   "门口那辆，我司机的。",
+   "你司机开公交？",
+   "就是我开的。相亲不用撑。",
+   "我也不爱装。",
+   "还有机会见吗？",
+   "看缘分。我赶夜班车。",
+   "那天晚上真没打算再见。",
+   "你怎么在这？",
+   "今晚我开这趟。",
+   "你也怕人挑条件吧？",
+   "你不也是。",
+   "这店我熟。",
+   "你是这儿的？",
+   "按肩颈，还是按全身？",
+   "……按正经的。",
+   "一天碰两回，巧了。",
+   "这要没缘分，谁信？",
+   "先说说。那个 888 块钱？",
+   "那是见面礼，她说手机没电。",
+   "我说我是婚介的托，你信吗？",
+   "我信。我也是。",
+   "带走！"
+  ],
+  "refs_detail": "每镜 refs=[R1-man, R2-woman, 场景图]；s1–9 R3-restaurant / s10–15 R5-bus / s16–21 R6-massage / s22–26 R4-police；s27 allow_no_ref",
+  "fix_note": "2026-12-23 07:10 大修：s17 seed 88450117 + 去掉\"walk in\"瞬变（E4 44.667）；s22–26 无警察出镜（仅画外音、无制服/警徽/标识）；去画面字（no burned subtitles/clean frame）；27 段 77.17s/1852 帧保持。",
+  "police_voice": "mm-wise（警察画外音另轨；manifest 无 news-anchor/zhang → 用 mm-wise）",
+  "vo_note": "16 句全句；镜13 男答 audio_drive + 警察句独轨前置；镜16 无音 + 「带走！」独轨；警察声=mm-wise，不与男主 boss 混"
+ },
+ "demand": {
+  "signal": "翻拍爆款：原片转发 20.9K / 收藏 6,212",
+  "evidence": "L1：小红书 章鱼呆呆《相亲「偶像剧般地相遇」》2:33；收藏 6,212/评论 2,457/转发 20.9K；素材 research/refs/2026-12-20-rednote-6b167c9f.{mp4,asr.txt,notes.md}",
+  "evidence_level": "L1",
+  "test_only": false
+ },
+ "duration_target": 45.6
+}

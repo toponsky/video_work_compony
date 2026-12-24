@@ -1,0 +1,162 @@
+{
+ "slug": "20261226-remake-cat15",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "猫 15s·金句版（打工 vs 创业）",
+ "hook": "打工 vs 创业",
+ "hook_sec": 3.0,
+ "hook_line": "老婆，打工和创业，有啥区别？",
+ "reveal_line": "想。就是没本钱。",
+ "end_hook": "就是没本钱。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-23 20:25 搞笑组出 spec（15s 系列 集2，12-26 s3）：5 镜 ×3.0s=15.0s；双猫（橘猫男 boss / 狸花女 woman-tight）单场景；audio_drive；**复用猫 refs 9 张**（R1 橘猫/R2 狸花/R4 餐桌/R5–R9 首帧）+ 新图 ≤2（纸杯/彩点? 本集不用）；标题字「打工 vs 创业」6 字 0–3s（后期叠）；反转「想。就是没本钱。」；motion ≥1.0（抬爪/歪头/摸头/愣住）；双猫可爱不低俗不恐吓；AI 标识+虚构演绎+来源留痕；烧字幕单行、无 BGM。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "老婆，打工和创业，有啥区别？",
+   "action": "Both cats sit across the table facing each other; the orange cat raises a paw and speaks.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R5-shot1-both.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Both cats sit across the table facing each other; the orange cat raises a paw and speaks. overall_soundscape: quiet living room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88500001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "上班是买时间，创业是买老板。",
+   "action": "The tabby cat in a close shot tilts her head and answers.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R6-shot2-tabby-close.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat in a close shot tilts her head and answers. overall_soundscape: quiet living room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88500002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "上班有下班，创业只有起床。",
+   "action": "The tabby cat lifts a paw, counting, and talks.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R8-shot4-tabby-smile.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat lifts a paw, counting, and talks. overall_soundscape: quiet living room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88500003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "那你还想创业？",
+   "action": "The orange cat rubs his head and asks.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R7-shot3-orange-react.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The orange cat rubs his head and asks. overall_soundscape: quiet living room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88500004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "想。就是没本钱。",
+   "action": "The tabby cat freezes, looking at the orange cat / camera.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R9-shot5-freeze.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat freezes, looking at the orange cat / camera. overall_soundscape: quiet living room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88500005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "猫 remake 72s 的同角色 15s 金句版（demands/2026-12-24-remake-15s-series.md 集2）",
+  "source_id": "cat15-series",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "镜5（12–15s）「想。就是没本钱。」自嘲落点",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 ×3.0s = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成 · 猫说话=虚构搞笑（不冒充真实动物/网红猫 IP）",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "复用 `content/output/20261227-remake-cat/refs/` 9 张（R1/R2/R4/R5–R9）；本集 0 新图（如需 ≤2）",
+  "rewritten_lines": [
+   "老婆，打工和创业，有啥区别？",
+   "上班是买时间，创业是买老板。",
+   "上班有下班，创业只有起床。",
+   "那你还想创业？",
+   "想。就是没本钱。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 系列 集2（猫金句版）；72s 猫同角色互推",
+  "evidence": "L2：15s 系列模板 demands/2026-12-24-remake-15s-series.md；猫 refs 已验",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

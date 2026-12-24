@@ -1,0 +1,6 @@
+2026-12-23 23:33 夜班（23:30 班 · d8dffbeb）：无 flag → 按 tonight 单完整流程跑，已落 flag。
+今晚 = 12-26 s2/s3 两条 15s 翻拍新系列（集1 `20261226-remake-nomeal` → s2；集2 `20261226-remake-cat15` → s3）；
+备选：集4 lovevs15 / gudou 提前 / c25-orange。
+现场：spec 2 PASS；集1 refs 4 齐 $0.178 + VO 3 齐；集2 复用猫 refs 9（R5–R9 首帧，0 新图）+ VO 5 齐；GPU 空。
+计划：集1 首帧 s1/s3/s5 新出 3 张（--ref 锁脸；s2=R2、s4=R4）→ G0 → 执行（s1/s2/s5 audio_drive + s3/s4 tela）→ 装/QC/送审；
+集2 → 5 镜 audio_drive；集4 有余量再排。23:30 班 × 渲染只由执行会话 dc0f1373（一次一条）；06:30 硬停。

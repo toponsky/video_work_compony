@@ -1,0 +1,159 @@
+{
+  "slug": "20261226-remake-nomeal",
+  "type": "remake",
+  "badge": "搞笑",
+  "title": "古偶求婚·不吃饭（15s）",
+  "hook": "求婚不吃饭",
+  "hook_sec": 3.0,
+  "hook_line": "最后问一遍，嫁不嫁？",
+  "reveal_line": "我早答应了啊",
+  "end_hook": "我早答应了啊",
+  "last_shot_type": "揭底",
+  "cta_line": "",
+  "note": "2026-12-23 20:20 搞笑组出 spec（15s 系列 集1，12-26 s2）：5 镜 ×3.0s=15.0s；换威胁=不吃饭（玩笑威胁、非自伤、无危险动作）；2 演员 1 餐桌 1 场景；对话镜 audio_drive（s1 男 boss / s2·s5 女 woman-tight）；s3 推碗静默、s4 空碗静默（tela 无台词）；标题字「求婚不吃饭」5 字 0–3s（后期叠）；反转落点 12–15s「……我早答应了啊。」；refs 4 张（男/女/餐桌/碗筷）；烧字幕单行、无 BGM、静音 d0.3 必测、E4 cut-map 3/6/9/12；AI 标识+虚构演绎+来源留痕。 ｜23:37 夜班 补：first_frame s01–s05 已落 `content/output/20261226-remake-nomeal/firstframes/`（s01/s03/s05 新出 3 张 --ref R1-man/R2-woman 锁脸；s02=R2-woman、s04=R4-bowl 复用；G0 23:40 签）；s3/s4 无台词 → tela（首帧 s03/s04，无 <d>）；refs R3-dining→R3-table 名对齐。 ｜00:13 夜班二修：s02 首帧换 `firstframes/s02b.png`（db7a98d1；--ref R2-woman 重出：哭笑含泪+双手搭桌+前景无蓝花杯/无碗；旧 s02=R2 留档）——因 s02-v2 渲出 1.5s 后男手推蓝边碗入画，与 s1/s3/s4 白瓷碗不一致且抢 s3 动作。 ｜00:31 夜班三修：s01 首帧换 `firstframes/s01b.png`（b5acffd4；--ref R1-man 重出：**嘴微张呈说话状**+挑眉倔强+手按白瓷碗；旧 s01 aaad7dca 留档）——因 s01 各版嘴动均晚（2.0–2.9s 起，VO 0–2.68s），用「已在说话」首帧锚定口型从 0 起。 ｜00:39 夜班四修：s02 首帧→`firstframes/s02c.png`（3b8dca79；--ref R2-woman：哭笑张口+双手搭桌+**前景摆好菜盘饭碗**，防 H3 幻视「上菜」）；s05 首帧→`firstframes/s05d.png`（c49d912d；--ref R2-woman：呆住微张嘴+**空碗**+菜盘筷，与 s3/s4 空碗连戏）；旧 s02b/s05/s05c 留档。",
+  "shots": [
+    {
+      "n": 1,
+      "dur": 3.0,
+      "start": 0.0,
+      "end": 3.0,
+      "frames": 72,
+      "line": "最后问一遍，嫁不嫁？不答应我就不吃！",
+      "action": "The man sits at the dining table, turns his head back over his shoulder toward the woman, one hand on the bowl.",
+      "first_frame": "content/output/20261226-remake-nomeal/firstframes/s01b.png",
+      "refs": [
+        "R1-man.png",
+        "R3-table.png"
+      ],
+      "seed": 88490001,
+      "kind": "dh",
+      "audio": "vo/s01.wav",
+      "voice": "boss",
+      "native": false,
+      "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The man sits at the dining table, turns his head back over his shoulder toward the woman, one hand on the bowl. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "h3_prompt": ""
+    },
+    {
+      "n": 2,
+      "dur": 3.0,
+      "start": 3.0,
+      "end": 6.0,
+      "frames": 72,
+      "line": "我嫁！",
+      "action": "The woman sits across the table facing camera, eyes red, lips trembling, then she opens her mouth and answers.",
+      "first_frame": "content/output/20261226-remake-nomeal/firstframes/s02c.png",
+      "refs": [
+        "R2-woman.png",
+        "R3-table.png"
+      ],
+      "seed": 88490002,
+      "kind": "dh",
+      "audio": "vo/s02.wav",
+      "voice": "woman-tight",
+      "native": false,
+      "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The woman sits across the table facing camera, eyes red, lips trembling, then she opens her mouth and answers. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "h3_prompt": ""
+    },
+    {
+      "n": 3,
+      "dur": 3.0,
+      "start": 6.0,
+      "end": 9.0,
+      "frames": 72,
+      "line": "",
+      "action": "The man pushes the bowl away and lays his chopsticks down on the table, frowning.",
+      "first_frame": "content/output/20261226-remake-nomeal/firstframes/s03.png",
+      "refs": [
+        "R1-man.png",
+        "R3-table.png"
+      ],
+      "seed": 88490003,
+      "kind": "shot",
+      "silent": true,
+      "native": true,
+      "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The man pushes the bowl away and lays his chopsticks down on the table, frowning. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The man pushes the bowl away and lays his chopsticks down on the table, frowning. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "end_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The man pushes the bowl away and lays his chopsticks down on the table, frowning. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none."
+    },
+    {
+      "n": 4,
+      "dur": 3.0,
+      "start": 9.0,
+      "end": 12.0,
+      "frames": 72,
+      "line": "",
+      "action": "A low-angle empty shot of the dining table: an EMPTY bowl and a pair of chopsticks, nobody in frame.",
+      "first_frame": "content/output/20261226-remake-nomeal/firstframes/s04.png",
+      "refs": [
+        "R4-bowl.png"
+      ],
+      "seed": 88490004,
+      "kind": "shot",
+      "silent": true,
+      "native": true,
+      "h3_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. A low-angle empty shot of the dining table: an EMPTY bowl and a pair of chopsticks, nobody in frame. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. A low-angle empty shot of the dining table: an EMPTY bowl and a pair of chopsticks, nobody in frame. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "end_prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. A low-angle empty shot of the dining table: an EMPTY bowl and a pair of chopsticks, nobody in frame. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none."
+    },
+    {
+      "n": 5,
+      "dur": 3.0,
+      "start": 12.0,
+      "end": 15.0,
+      "frames": 72,
+      "line": "我早答应了啊。",
+      "action": "The woman stares, mouth slightly open, face frozen.",
+      "first_frame": "content/output/20261226-remake-nomeal/firstframes/s05d.png",
+      "refs": [
+        "R2-woman.png",
+        "R3-table.png"
+      ],
+      "seed": 88490005,
+      "kind": "dh",
+      "audio": "vo/s05.wav",
+      "voice": "woman-tight",
+      "native": false,
+      "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: a modern Chinese dining table at home, warm indoor light. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. The woman stares, mouth slightly open, face frozen. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. overall_soundscape: quiet indoor room tone, bowl set down on wood. non_diegetic_music: none.",
+      "h3_prompt": ""
+    }
+  ],
+  "remake": {
+    "source": "翻拍 15s 系列 集1《古偶求婚·不吃饭》（demands/2026-12-24-remake-15s-series.md 集1）；原 1:16 求婚结构 16s（威胁=跳崖→换不吃饭）",
+    "source_id": "gudou-propose-15",
+    "source_url": "demands/2026-12-24-remake-15s-series.md",
+    "source_duration": 16.0,
+    "source_reversal": [
+      7.0,
+      9.0
+    ],
+    "our_reversal": [
+      12.0,
+      15.0
+    ],
+    "our_reversal_note": "反转落点 12–15s「……我早答应了啊。」（同型『把威胁当真』→ 空碗）",
+    "our_shots": 5,
+    "our_mean_shot_s": 3.0,
+    "our_duration_s": 15.0,
+    "cut_map": [
+      3.0,
+      6.0,
+      9.0,
+      12.0
+    ],
+    "cut_map_note": "4 切点 3/6/9/12；5 镜 ×3.0s = 15.0s",
+    "fictional_note": "剧情虚构演绎 · AI 生成（不吃饭=玩笑威胁，非自伤；无危险动作）",
+    "bgm": "无 BGM（保留环境声）",
+    "refs": "refs 4 张（男 / 女 / 餐桌 / 碗筷）待出（今晚 4 新图）",
+    "rewritten_lines": [
+      "最后问一遍，嫁不嫁？不答应我就不吃！",
+      "我嫁！",
+      "我早答应了啊。"
+    ]
+  },
+  "demand": {
+    "signal": "15s 5 镜反转系列（D-20261223-05 批量最低成本）；同型 gudou 已验（7f93380303fb）",
+    "evidence": "L2：15s 系列模板 demands/2026-12-24-remake-15s-series.md；gudou 15s 已 ready",
+    "evidence_level": "L2",
+    "test_only": false
+  }
+}
