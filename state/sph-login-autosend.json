@@ -1,8 +1,8 @@
 {
- "last_send": 1798112398.221726,
- "last_sha": "1fe2dc1169902cc1bcbbe04b",
- "last_ts": "2026-12-24T22:58:28",
- "reason": "deliver",
+ "last_send": 1798207452.6186,
+ "last_sha": "3a33cf6978dfed7b",
+ "last_ts": "2026-12-25T14:04:33",
+ "reason": "watch",
  "ok": true,
  "last_file": "sph-qr-225216.png",
  "last_source": "manual(值班 23:00重扫首试)",

@@ -1,13 +1,35 @@
 {
  "day": "2026-12-25",
- "checked_at": "2026-12-25T08:41:14+00:00",
- "backend_count": 1,
- "central_count": 1,
+ "checked_at": "2026-12-25T18:10:15+00:00",
+ "backend_count": 3,
+ "central_count": 3,
  "equal": true,
  "duplicates": [],
  "unmatched_backend": [],
- "matched": 1,
+ "matched": 3,
  "central": [
+  {
+   "slug": "20261228-remake-growup",
+   "title": "等我长大了",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-25T18:00:58+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261225-remake-checkers",
+   "title": "颜色跳跳棋（猫版）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-25T14:09:08+00:00",
+   "video_id": "UzFfBgAAxMWTJE1SZmvOkszT4DCaa_2jze5XG30jO_WFA4Pjlw"
+  },
   {
    "slug": "20261225-remake-egg",
    "title": "空气炸锅蛋糕",
@@ -17,10 +39,24 @@
     "xhs"
    ],
    "published_at": "2026-12-25T08:31:14+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxM6TMDl0WFDOkszT4DCaAiwWAL7IRO53f_VqYDiTIw"
   }
  ],
  "backend": [
+  {
+   "object_id": "15084576557275615264",
+   "short_title": "等我长大了",
+   "create_time": 1798221654,
+   "_iso": "2026-12-25T18:00:54+00:00",
+   "desc": "等我长大了：小时候的愿望，长大后的现实。本视频由 AI 生成。#翻拍 #成长 #现实 #AI生成"
+  },
+  {
+   "object_id": "15084459867759775761",
+   "short_title": "颜色跳跳棋",
+   "create_time": 1798207744,
+   "_iso": "2026-12-25T14:09:04+00:00",
+   "desc": "颜色跳跳棋（猫版）：两只猫玩颜色跳跳棋，输了贴便签。本视频由 AI 生成。#翻拍 #猫 #桌游 #AI生成"
+  },
   {
    "object_id": "15084289795954839578",
    "short_title": "空气炸锅蛋糕",

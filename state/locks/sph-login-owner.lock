@@ -120,3 +120,13 @@ expires=2026-12-24T22:58:43+00:00
 
 closed_at=2026-12-25T09:26:22+00:00
 expires=2026-12-25T09:26:22+00:00
+
+# 2026-12-25T12:22Z lead session-9d95e6d2（应 sph 请求起看守+出码）：12:21 实查 LOGIN_REQUIRED、无看守/无登录页/锁过期；重开 sph-login-qr(Profile 2)→12:22:13 新活码 sha 13535c39…（QR 071pqJb735K4ll20，~12:27 到期）→ 飞书直投+IM sph-qr-122213.png；起 LaunchAgent 看守（deadline 2026-12-25T23:30 / publish-start 2026-12-25T08:30；扫后自动补 partial sph）+ cleanup-2336（23:36:30）；lock 延 23:40。
+owner=lead session-9d95e6d2（12-25 12:22 起看守/出码）
+expires=2026-12-25T23:40:00+00:00
+
+closed_at=2026-12-25T14:08:20+00:00
+expires=2026-12-25T14:08:20+00:00
+
+closed_at=2026-12-25T14:09:13+00:00
+expires=2026-12-25T14:09:13+00:00

@@ -10,7 +10,7 @@
  "end_hook": "你都追到下一集了？",
  "last_shot_type": "揭底",
  "cta_line": "",
- "note": "2026-12-25 05:45 搞笑组改 spec（裁：**8 镜，每镜单说话人**）：8 镜 4.5/3.5/4.0/4.0/4.0/4.0/8.0/5.0 = 37.0s；3D 漫剧；3 角色（妈 mother-tight / 姐 mm-lively / 季可 boss-tight）+ 1 场景；**每镜 1 说话人 + 1 轨 VO**；audio_drive；结尾轰炸 8 遍（s7 姐喊 8 次 / s8 季可答 8 次）；标题字「季可」2 字 0–3.0s；台词全重写（红线自动检 ≥8 字 = 0）；家庭冲突只喜剧夸张；无字/无屏幕数字/无品牌；首帧 8 张（生活真相组）；12-25 先用**8 镜版首镜**做 1 镜 test。｜s6 改「季可你给我过来！」（避与 s7 前缀重复）。｜12-25 06:00 改 8 镜（每镜 1 句 1 人；3 次喊他 镜1/3/5；轰炸 镜7 喊 8 遍 + 镜8 答 8 遍；总 40.0s）｜06:05 修：镜5 台词避 ≥8（改「你说多少遍了？你都追到下一集了？」）；reveal/end_hook=同句；prompt 补足 3D 角色/场景/光/连戏（≥950）｜06:05 refs 已出（4 张：妈/季可/姐/场景；生活真相组+我 h3_image 补；$0.178）→ 首帧 s01–s08 待组｜06:10 shot.ref 填 8 首帧（s01=test-m1，s02–s08=m02–m08）；旧 4 镜 m02–m04 → old4shot-* 作废｜12-25 06:50 按 s01 1 镜验：8 镜 h3_prompt 统一 加 slow gentle push-in（替换 locked camera；执行 p01–p08 用此版，12-27 产）",
+ "note": "2026-12-25 05:45 搞笑组改 spec（裁：**8 镜，每镜单说话人**）：8 镜 4.5/3.5/4.0/4.0/4.0/4.0/8.0/5.0 = 37.0s；3D 漫剧；3 角色（妈 mother-tight / 姐 mm-lively / 季可 boss-tight）+ 1 场景；**每镜 1 说话人 + 1 轨 VO**；audio_drive；结尾轰炸 8 遍（s7 姐喊 8 次 / s8 季可答 8 次）；标题字「季可」2 字 0–3.0s；台词全重写（红线自动检 ≥8 字 = 0）；家庭冲突只喜剧夸张；无字/无屏幕数字/无品牌；首帧 8 张（生活真相组）；12-25 先用**8 镜版首镜**做 1 镜 test。｜s6 改「季可你给我过来！」（避与 s7 前缀重复）。｜12-25 06:00 改 8 镜（每镜 1 句 1 人；3 次喊他 镜1/3/5；轰炸 镜7 喊 8 遍 + 镜8 答 8 遍；总 40.0s）｜06:05 修：镜5 台词避 ≥8（改「你说多少遍了？你都追到下一集了？」）；reveal/end_hook=同句；prompt 补足 3D 角色/场景/光/连戏（≥950）｜06:05 refs 已出（4 张：妈/季可/姐/场景；生活真相组+我 h3_image 补；$0.178）→ 首帧 s01–s08 待组｜06:10 shot.ref 填 8 首帧（s01=test-m1，s02–s08=m02–m08）；旧 4 镜 m02–m04 → old4shot-* 作废｜12-25 06:50 按 s01 1 镜验：8 镜 h3_prompt 统一 加 slow gentle push-in（替换 locked camera；执行 p01–p08 用此版，12-27 产）｜12-25 18:25 审查部预看条件：镜7(喊「季可？」8 遍)+镜8(应「即刻。」8 遍)=16 遍（50 遍裁改 16 遍；字幕 喊/应 分清）；slow gentle push-in 已 8/8；shot.ref 8 首帧；40.0s；台词最长相同 5 字；m01/m05 去孩子 由 组 重出（2 首帧 $0.09；12-26 09:00 前）｜12-25 18:30 最终 8 首帧：m01（重出 d0059404，无孩子）/m05（重出 dde5f1dd，无孩子/少年）；旧 test-m1、29451a95 作废；push-in 8/8；16 遍；40.0s｜12-25 18:35 清 spec：first_frame/prompt 对齐 m01–m08 与 h3_prompt；移除继承的 相亲 字段（kind=dh/audio/voices）",
  "shots": [
   {
    "n": 1,
@@ -20,20 +20,13 @@
    "frames": 120,
    "line": "季可，吃饭了！",
    "action": "妈端着菜从厨房走到饭桌边，转头冲客厅喊",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m01.png",
    "voice": "mother",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 妈端着菜从厨房走到饭桌边，转头冲客厅喊. At 00:00.20: <d>[Chinese] 季可，吃饭了！</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 妈端着菜从厨房走到饭桌边，转头冲客厅喊. At 00:00.20: <d>[Chinese] 季可，吃饭了！</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620001,
    "native": false,
-   "ref": "content/output/20261228-remake-jike-ep1/firstframes/test-m1.png"
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/m01.png"
   },
   {
    "n": 2,
@@ -43,16 +36,9 @@
    "frames": 84,
    "line": "即刻。",
    "action": "季可戴着耳机坐在沙发上，眼睛不离屏幕",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m02.png",
    "voice": "boss",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可戴着耳机坐在沙发上，眼睛不离屏幕. At 00:00.20: <d>[Chinese] 即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可戴着耳机坐在沙发上，眼睛不离屏幕. At 00:00.20: <d>[Chinese] 即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620002,
    "native": false,
@@ -66,16 +52,9 @@
    "frames": 96,
    "line": "菜要凉了！",
    "action": "妈把菜重重放桌上，叉腰",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m03.png",
    "voice": "mother",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 妈把菜重重放桌上，叉腰. At 00:00.20: <d>[Chinese] 菜要凉了！</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 妈把菜重重放桌上，叉腰. At 00:00.20: <d>[Chinese] 菜要凉了！</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620003,
    "native": false,
@@ -89,16 +68,9 @@
    "frames": 96,
    "line": "这把打完就吃。",
    "action": "季可手指飞快，屏幕的光打在他脸上",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m04.png",
    "voice": "boss",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可手指飞快，屏幕的光打在他脸上. At 00:00.20: <d>[Chinese] 这把打完就吃。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可手指飞快，屏幕的光打在他脸上. At 00:00.20: <d>[Chinese] 这把打完就吃。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620004,
    "native": false,
@@ -112,16 +84,9 @@
    "frames": 144,
    "line": "你说多少遍了？你都追到下一集了？",
    "action": "姐抱臂探头看屏幕，又看他",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m05.png",
    "voice": "woman",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 姐抱臂探头看屏幕，又看他. At 00:00.20: <d>[Chinese] 你说多少遍了？你都追到下一集了？</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 姐抱臂探头看屏幕，又看他. At 00:00.20: <d>[Chinese] 你说多少遍了？你都追到下一集了？</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620005,
    "native": false,
@@ -135,16 +100,9 @@
    "frames": 84,
    "line": "即刻。",
    "action": "季可头也不抬",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m06.png",
    "voice": "boss",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可头也不抬. At 00:00.20: <d>[Chinese] 即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可头也不抬. At 00:00.20: <d>[Chinese] 即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620006,
    "native": false,
@@ -158,16 +116,9 @@
    "frames": 192,
    "line": "季可？季可？季可？季可？季可？季可？季可？季可？",
    "action": "姐叉腰连喊八遍，越喊越快",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m07.png",
    "voice": "woman",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 姐叉腰连喊八遍，越喊越快. At 00:00.20: <d>[Chinese] 季可？季可？季可？季可？季可？季可？季可？季可？</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 姐叉腰连喊八遍，越喊越快. At 00:00.20: <d>[Chinese] 季可？季可？季可？季可？季可？季可？季可？季可？</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620007,
    "native": false,
@@ -181,16 +132,9 @@
    "frames": 144,
    "line": "即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。",
    "action": "季可连续答八遍（每 5 次加速），最后抬眼定格",
-   "kind": "dh",
-   "audio": "vo/s01.wav",
-   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/m08.png",
    "voice": "boss",
-   "voices": [
-    "mother-tight",
-    "mm-lively",
-    "boss-tight"
-   ],
-   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table, looks toward the sofa and calls loudly, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可连续答八遍（每 5 次加速），最后抬眼定格. At 00:00.20: <d>[Chinese] 即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, beige apron, holding a spatula, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, seated, eyes fixed on his screen, deadpan), older sister (18-22, ponytail, arms crossed, sarcastic). Set: a Chinese apartment living room at dinner time - wooden dining table with home-cooked dishes, a rice cooker without any logo, a grey sofa, a glowing TV screen with NO readable text or numbers, warm ceiling lamp, window with evening city light behind. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other two characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible, leave room for head turns and paw-like hand gestures. Continuity: same three characters, same outfits, same table and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living-room dining table, warm light. 季可连续答八遍（每 5 次加速），最后抬眼定格. At 00:00.20: <d>[Chinese] 即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。</d> Say it once, natural Mandarin; nothing else is spoken.",
    "seed": 88620008,
    "native": false,
@@ -254,15 +198,16 @@
    "R4": "192ae6738eae507a"
   },
   "firstframes_sha": {
-   "s01": "8ac67845350fbbe6",
+   "s01": "d00594048e078f27",
    "s02": "4d8de33376cc8d5c",
    "s03": "9c127f1c01432a59",
    "s04": "c299d6a8adb3fcc6",
-   "s05": "29451a95d4c32540",
+   "s05": "dde5f1dda02ff242",
    "s06": "7db94057a80354a5",
    "s07": "e5e5a36007f0d066",
    "s08": "56585264824b2bb1"
-  }
+  },
+  "loop_note": "镜7 喊「季可？」×8 + 镜8 应「即刻。」×8 = 16 遍（50 遍裁改 16 遍）；每 5 次加速；字幕：喊=「季可」，应=「即刻」分清；ASR 同音注：即刻≈即可，以字幕为准"
  },
  "demand": {
   "signal": "原片收藏型（藏 707 / 转 319 / 赞 1,208）；谐音梗+重复轰炸 低制作成本",
