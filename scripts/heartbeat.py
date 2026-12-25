@@ -851,13 +851,15 @@ def check_publish_due(quiet):
         except Exception:
             continue
         # 2026-12-18 CFO D-03②：**档期前 12min 兜底**（08:18–08:30 心跳复查发布进程在不在；08:25 那次会命中）
-        if due - datetime.timedelta(minutes=12) <= nowu < due:
+        # 2026-12-25 发布班/值班：**档前预提醒 3 次误报（08:22/12:24/17:56，任务均到点正常发成）**
+        # → 档前 窗口从 12min 收窄到 ≤1min（到点后 由下方 +10min 未发 检测 兜底，不算误报）
+        if due - datetime.timedelta(minutes=1) <= nowu < due:
             try:
                 _r = subprocess.run(["pgrep", "-f", "daily_publish.py|publish_platform|publish_sph_api|publish_all"],
                                     capture_output=True, text=True, timeout=20)
                 if not (_r.stdout or "").strip():
-                    alert(f"publish-not-started-{hhmm}", f"{hhmm} 档临近（{int((due - nowu).total_seconds()//60)}min）未见发布进程",
-                          f"队列 slot{slots} 仍待发；请查调度/发布班（08:25 兜底）", quiet)
+                    alert(f"publish-not-started-{hhmm}", f"{hhmm} 档 1min 内未见发布进程",
+                          f"队列 slot{slots} 仍待发；到点后 +10min 未发 会再报（见 publish-missed）", quiet)
             except Exception:
                 pass
             continue
