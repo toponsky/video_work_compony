@@ -24,6 +24,11 @@
    "at": 1797602369.7405581,
    "pid": 24585,
    "cmd": "grep -rln 邮件回流\\|告警风暴\\|邮件风暴\\|email.*session\\|一封邮件\\|告警邮件\\|alert.*mail\\|飞书通道失效 state/audit content docs AGENTS.md"
+  },
+  {
+   "at": 1798156140.9391282,
+   "pid": 84109,
+   "cmd": "grep -rn 当老板、当客服 state/ decisions.md content/ demands/"
   }
  ]
 }

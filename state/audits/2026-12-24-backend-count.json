@@ -1,0 +1,12 @@
+{
+ "day": "2026-12-24",
+ "checked_at": "2026-12-24T21:55:16+00:00",
+ "backend_count": 0,
+ "central_count": 0,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 0,
+ "central": [],
+ "backend": []
+}

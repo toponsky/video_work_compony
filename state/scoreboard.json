@@ -1,50 +1,9 @@
 {
- "label": "2026-12-23",
+ "label": "2026-12-24",
  "days": [
-  "2026-12-23"
+  "2026-12-24"
  ],
- "generated_at": "2026-12-23T22:40:04+00:00",
+ "generated_at": "2026-12-24T22:40:05+00:00",
  "rule": "产出25/过闸25/发布20/完播20/违规-10；奖励=资源，惩罚上限=停自选题+降卡时",
- "rows": [
-  {
-   "line": "其他",
-   "score": 69.3,
-   "produced": 1,
-   "passed": 1,
-   "checked": 1,
-   "published": 1,
-   "platform_full": 1,
-   "avg_completion": 0.295,
-   "penalties": [],
-   "rank": 1,
-   "reward": "下周优先卡时 + 图片额度+30% + 可自选题"
-  },
-  {
-   "line": "生活真相",
-   "score": 66.9,
-   "produced": 1,
-   "passed": 1,
-   "checked": 1,
-   "published": 1,
-   "platform_full": 1,
-   "avg_completion": 0.234,
-   "penalties": [],
-   "rank": 2,
-   "reward": "卡时次优先 + 额度+15%"
-  },
-  {
-   "line": "新闻",
-   "score": 59.1,
-   "produced": 1,
-   "passed": 1,
-   "checked": 1,
-   "published": 1,
-   "platform_full": 1,
-   "avg_completion": 0.04,
-   "penalties": [],
-   "rank": 3,
-   "reward": "—",
-   "penalty": "下周卡时段排最后"
-  }
- ]
+ "rows": []
 }

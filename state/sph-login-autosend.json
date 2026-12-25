@@ -1,13 +1,13 @@
 {
  "last_send": 1798112398.221726,
- "last_sha": "42437cada7faf5b3",
- "last_ts": "2026-12-24T11:40:23",
- "reason": "watch",
+ "last_sha": "1fe2dc1169902cc1bcbbe04b",
+ "last_ts": "2026-12-24T22:58:28",
+ "reason": "deliver",
  "ok": true,
  "last_file": "sph-qr-225216.png",
  "last_source": "manual(值班 23:00重扫首试)",
  "last_message_id": "om_x100b7d9bbc9834a0c143770a8e",
- "note": "自动出码 生效：77677 于 23:02:58 auto 出码 78f7f651 并投 (ok True)；22:52 手动 投 f943 亦成功（已过期）；22:45 auto 56e840 未投；IM 最新 = 23:02:58 码；06:55–07:05 值班 兜底采样（auto 已投 则 不重复）",
+ "note": "12-24 23:00 重扫（22:58:28 新码 1fe2dc11 投 飞书 成功 image om_x100b7dee7740aca0deade99bc5 / text om_x100b7dee7769f4a0c1035a2f94；看守 78833 → 22:58:40 LOGIN_OK → 22:58:43 退；TTL 12-25 22:58；值班 补记 23:12）",
  "manual_22:52": {
   "ts": "2026-12-22T22:52:15",
   "sha": "f943bebf444f27db4a4384c7",
