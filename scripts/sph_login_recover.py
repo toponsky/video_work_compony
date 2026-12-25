@@ -30,6 +30,7 @@ import urllib.request
 
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROJ, "scripts"))
+SAW_SCAN = False   # 2026-12-25：只有「页面跳离登录页→preflight OK」才算真扫码；看守起时已登录(LOGIN_OK)不重置 TTL
 PY = sys.executable
 SPACE = "sph-login-qr"
 LOG = os.path.join(PROJ, "state", "sph-login-recover.log")
@@ -440,6 +441,7 @@ def republish(start=None):
 # ---------- 主流程 ----------
 
 def check_loop(deadline, publish_start=None, auto_send=True, auto_interval=AUTO_INTERVAL):
+    global SAW_SCAN
     if page_url()[0] is None:
         reopen_login()
     n = 0
@@ -461,6 +463,7 @@ def check_loop(deadline, publish_start=None, auto_send=True, auto_interval=AUTO_
             rc, out = preflight()
             log(f"#{n} preflight rc={rc} {out[:80]}")
             if rc == 0:
+                SAW_SCAN = True
                 return True
         if time.time() - last_pf >= PREFLIGHT_EVERY:
             last_pf = time.time()
@@ -537,8 +540,11 @@ def main():
     if check_loop(deadline, publish_start, auto_send=not a.no_auto_send, auto_interval=a.auto_interval):
         log("LOGIN_RECOVERED 进入补发")
         try:
-            _save_json(RECOVERED_STATE, {"recovered_at": datetime.datetime.now().isoformat(timespec="seconds"),
-                                         "ts": time.time()})
+            # 2026-12-25 修：仅真扫码（页面跳离）才写 recovered_at；看守起来时已登录(LOGIN_OK)不重置 TTL
+            # （23:01 看守起 → LOGIN_OK 被记成恢复，会把 22h 提醒推到 12-26 21:01，晚于实际 TTL 14:08）
+            if SAW_SCAN or not os.path.exists(RECOVERED_STATE):
+                _save_json(RECOVERED_STATE, {"recovered_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                                             "ts": time.time()})
         except Exception:
             pass
         mark_keepalive_ok()  # 抢在下一轮 :40 保活前写回 OK，防心跳读旧 AUTH_FAIL 误报
