@@ -1271,6 +1271,30 @@
    "status": "success",
    "error": "",
    "at": "2026-12-23T18:01:46"
+  },
+  "20261225-remake-egg|2026-12-25|channels": {
+   "slug": "20261225-remake-egg",
+   "day": "2026-12-25",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-25T08:31:14"
+  },
+  "20261225-remake-egg|2026-12-25|douyin": {
+   "slug": "20261225-remake-egg",
+   "day": "2026-12-25",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-25T08:31:45"
+  },
+  "20261225-remake-egg|2026-12-25|xhs": {
+   "slug": "20261225-remake-egg",
+   "day": "2026-12-25",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-25T08:32:09"
   }
  }
 }

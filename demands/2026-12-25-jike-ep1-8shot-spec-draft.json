@@ -1,0 +1,245 @@
+{
+ "slug": "20261228-remake-jike-ep1",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "季可（3D 漫剧·集1）",
+ "hook": "季可",
+ "hook_sec": 3.0,
+ "hook_line": "季可，吃饭了！",
+ "reveal_line": "你的即刻，是一辈子吧？",
+ "end_hook": "即刻。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-25 02:40 搞笑组出 spec（季可 集1，12-28 s4；D-20261225-01 / CFO 02:20 改 4 镜 37s）：4 镜 9/9/9/10=37.0s；3D 漫剧（非 2D/非真人）；3 角色（妈/季可/姐）+ 1 场景；audio_drive 逐镜 VO 全句（每镜 2 说话人，voice 主声 + voices）；**谐音「季可」= 即刻**；结尾轰炸 8 遍（每 5 次加速/升调）；标题字「季可」2 字 0–3.0s（后期叠）；台词全重写（对原片 ASR 最长连续 <8 字）；家庭冲突只喜剧夸张（不家暴/不辱骂/不摔东西伤人）；无字/无屏幕数字/无品牌；AI 标识 30/30 + 虚构演绎 + 来源留痕；**12-25 先试渲 1 镜（3D 漫剧+口型）→ 过则全产**；refs 4（定妆 3 + 场景 1）+ 首帧 4（$0.355）。｜2026-12-25 02:45 test_only 由名额外满 → 改 false（L1 证据：原片真实读数 + 37s 形态依据）；12-25 仍按 CFO 令先试渲 1 镜（流程保留）。｜8 镜 备选版（单镜单说话人；共 37.5s；若不稳用此版）",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 4.5,
+   "start": 0.0,
+   "end": 4.5,
+   "frames": 108,
+   "line": "季可，吃饭了！",
+   "action": "妈端菜，转头喊桌边的儿子",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "mother",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 妈端菜，转头喊桌边的儿子. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 季可，吃饭了！</d> Say each line once, natural Mandarin.",
+   "seed": 88610001,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s01.png"
+  },
+  {
+   "n": 2,
+   "dur": 4.5,
+   "start": 4.5,
+   "end": 9.0,
+   "frames": 108,
+   "line": "即刻。这把打完就吃。",
+   "action": "季可戴耳机、眼睛不离屏幕，手指飞快",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "boss",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 季可戴耳机、眼睛不离屏幕，手指飞快. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 即刻。这把打完就吃。</d> Say each line once, natural Mandarin.",
+   "seed": 88610002,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s02.png"
+  },
+  {
+   "n": 3,
+   "dur": 4.5,
+   "start": 9.0,
+   "end": 13.5,
+   "frames": 108,
+   "line": "菜要凉了！季可！！",
+   "action": "妈把菜往桌上一放，叉腰提高音量",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "mother",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 妈把菜往桌上一放，叉腰提高音量. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 菜要凉了！季可！！</d> Say each line once, natural Mandarin.",
+   "seed": 88610003,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s03.png"
+  },
+  {
+   "n": 4,
+   "dur": 4.5,
+   "start": 13.5,
+   "end": 18.0,
+   "frames": 108,
+   "line": "即刻。",
+   "action": "季可仍坐着，屏幕光打在脸上",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "boss",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 季可仍坐着，屏幕光打在脸上. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 即刻。</d> Say each line once, natural Mandarin.",
+   "seed": 88610004,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s04.png"
+  },
+  {
+   "n": 5,
+   "dur": 5.0,
+   "start": 18.0,
+   "end": 23.0,
+   "frames": 120,
+   "line": "你都说三遍了。你怎么都看到下一集了？",
+   "action": "姐抱臂走进画面，看屏幕又看他",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "woman",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 姐抱臂走进画面，看屏幕又看他. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 你都说三遍了。你怎么都看到下一集了？</d> Say each line once, natural Mandarin.",
+   "seed": 88610005,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s05.png"
+  },
+  {
+   "n": 6,
+   "dur": 4.5,
+   "start": 23.0,
+   "end": 27.5,
+   "frames": 108,
+   "line": "即刻。",
+   "action": "季可淡定答",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "boss",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 季可淡定答. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 即刻。</d> Say each line once, natural Mandarin.",
+   "seed": 88610006,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s06.png"
+  },
+  {
+   "n": 7,
+   "dur": 5.0,
+   "start": 27.5,
+   "end": 32.5,
+   "frames": 120,
+   "line": "你的即刻，是一辈子吧？",
+   "action": "姐翻白眼，摊手",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "woman",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 姐翻白眼，摊手. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 你的即刻，是一辈子吧？</d> Say each line once, natural Mandarin.",
+   "seed": 88610007,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s07.png"
+  },
+  {
+   "n": 8,
+   "dur": 5.0,
+   "start": 32.5,
+   "end": 37.5,
+   "frames": 120,
+   "line": "即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。",
+   "action": "季可连续答 8 遍（每 5 次加速），最后抬眼定格",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-jike-ep1/firstframes/s01.png",
+   "voice": "boss",
+   "voices": [
+    "mother-tight",
+    "mm-lively",
+    "boss-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. 3D animated comedy style (rendered 3D cartoon, not 2D drawing, not live action). Scene: a warm Chinese living room dining table with wooden table, dishes, a rice cooker (no brand), sofa, a TV screen with NO text, warm light. Same three characters in every shot (mother in apron with curly hair and spatula, son in hoodie with headphones sitting still, sister with ponytail arms crossed). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Mom carries a dish to the table and calls; the son sits still in headphones staring at the screen; Mom calls again, annoyed. overall_soundscape: quiet indoor room tone, dishes clinking. non_diegetic_music: none.",
+   "h3_prompt": "Scene: living-room dining table, warm light. 季可连续答 8 遍（每 5 次加速），最后抬眼定格. Single speaker only, the other characters stay silent and just react. At 00:00.20: <d>[Chinese] 即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。</d> Say each line once, natural Mandarin.",
+   "seed": 88610008,
+   "native": false,
+   "ref": "content/output/20261228-remake-jike-ep1/firstframes/s08.png"
+  }
+ ],
+ "remake": {
+  "source": "《「马上马上马上」》1:27（赞 1,208 / 评 70 / 藏 707 / 转 319）；ID 6b2bdfef；素材 `research/refs/2026-12-25-rednote-mashang.asr.txt`",
+  "source_id": "6b2bdfef",
+  "source_url": "research/refs/2026-12-25-rednote-mashang.asr.txt",
+  "source_asr": "research/refs/2026-12-25-rednote-mashang.asr.txt",
+  "source_duration": 87.2,
+  "source_reversal": [
+   60.0,
+   87.2
+  ],
+  "our_reversal": [
+   27.0,
+   37.0
+  ],
+  "our_reversal_note": "结尾轰炸（镜4 27–37s）8 遍「季可」+ 季可「即刻」；同型重复轰炸",
+  "our_shots": 8,
+  "our_mean_shot_s": 4.69,
+  "our_duration_s": 37.5,
+  "cut_map": [
+   4.5,
+   9.0,
+   13.5,
+   18.0,
+   23.0,
+   27.5,
+   32.5
+  ],
+  "cut_map_note": "3 切点 9/18/27；4 镜 9/9/9/10=37.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成（3D 漫剧；家庭冲突仅喜剧夸张，不家暴/不辱骂/不摔物伤人）",
+  "bgm": "无 BGM（或自制 ACE-Step；无原片音轨）",
+  "refs": "refs/ 4 张：定妆 3（妈/季可/姐）+ 场景 1（客厅饭桌）；首帧 4 张（firstframes/s01–s04）待出",
+  "rewritten_lines": [
+   "季可，吃饭了！ 即刻。 菜都凉了！ 即刻。",
+   "你都喊第三回了。 季可！！ 这把打完就吃。",
+   "你都快追到大结局了？ 即刻。 你的即刻，是一辈子吧？",
+   "季可！季可！季可！季可！季可！季可！季可！季可！ 即刻。即刻。即刻。即刻。即刻。即刻。即刻。即刻。 季可？ 即刻。"
+  ]
+ },
+ "demand": {
+  "signal": "原片收藏型（藏 707 / 转 319 / 赞 1,208）；谐音梗+重复轰炸 低制作成本",
+  "evidence": "L1：《「马上马上马上」》1:27；赞 1,208/评 70/藏 707/转 319（收藏型）；ID 6b2bdfef；**4 镜 37s 依据 lovevs 12h 899/35.71% 达标**；本集为**结构翻拍（谐音梗+重复轰炸+单场景固定 3 人）**，非 test_only（周 test_only 名额已满 2 条）",
+  "evidence_level": "L1",
+  "test_only": false
+ },
+ "duration_target": 37.5
+}

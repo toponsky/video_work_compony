@@ -20,6 +20,14 @@ spec.loader.exec_module(mvl)  # 复用 best_sim / norm / to_simplified
 def parse_lines(md_path):
     rows = []
     for ln in open(md_path, encoding="utf-8"):
+        # 新闻组格式：name|role|text（12-23 起 vo-lines.txt）
+        if "|" in ln and not ln.strip().startswith("|"):
+            bits = [b.strip() for b in ln.split("|")]
+            if len(bits) >= 3:
+                name, text = bits[0], bits[2]
+                cand = name if name.endswith(".wav") else name + ".wav"
+                rows.append({"file": cand, "text": text})
+                continue
         if not ln.strip().startswith("|"):
             continue
         cells = [c.strip() for c in ln.strip().strip("|").split("|")]

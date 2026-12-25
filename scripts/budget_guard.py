@@ -178,6 +178,16 @@ def deepseek_cap_gate(today, dry_run=False):
     except Exception:
         b = {}
     cap = float(b.get("deepseek_daily_cap_cny") or DEEPSEEK_CAP_DEFAULT)
+    # 临时降速 override（CFO 12-25 令：日 ≤10–15；只保 spec/审稿）——取 min(policy, override)
+    ov = os.path.join(ROOT, "state", "locks", "deepseek-slowdown.json")
+    if os.path.exists(ov):
+        try:
+            o = json.load(open(ov, encoding="utf-8"))
+            c = float(o.get("cap_cny") or 0)
+            if c > 0:
+                cap = min(cap, c)
+        except Exception:
+            pass
     # 次日自动清（flag 里的 date 不是今天就清）
     if os.path.exists(CAP_FLAG):
         try:

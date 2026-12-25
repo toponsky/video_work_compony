@@ -1,0 +1,32 @@
+{
+ "day": "2026-12-25",
+ "checked_at": "2026-12-25T08:41:14+00:00",
+ "backend_count": 1,
+ "central_count": 1,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 1,
+ "central": [
+  {
+   "slug": "20261225-remake-egg",
+   "title": "空气炸锅蛋糕",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-25T08:31:14+00:00",
+   "video_id": null
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15084289795954839578",
+   "short_title": "空气炸锅蛋糕",
+   "create_time": 1798187469,
+   "_iso": "2026-12-25T08:31:09+00:00",
+   "desc": "空气炸锅蛋糕：三分钟，就这样了？教程没错，是我错了。本视频由 AI 生成。#翻拍 #空气炸锅 #蛋糕 #AI生成"
+  }
+ ]
+}

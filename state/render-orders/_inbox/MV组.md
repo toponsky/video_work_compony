@@ -190,3 +190,11 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 - 口径（`state/render-orders/新闻组-送审清单.md` A·补）：新闻组交片前给 `v1/vo/*.wav` + `prompts/vo-lines.txt` + `sources.md` → 我跑 `scripts/vo_intelligibility.py` 出逐句表 → 随 `g5-evidence.md` 送审（0.45 闸补充证据，不占卡）；12-23 首期不追改。
 - 我的承诺：材料到手 **2 小时内**出表；输出建议 `v1/vo-intelligibility.md`+`.json`；表头写明 small 粗筛 / medium 未核（不冒充）。
 - 时限：12-30 首期 12-29 16:30 定题后可备 wav/文本。
+
+## 2026-12-25 05:35 · 例会回执 + 12-30 口播表 dry-run
+1 昨天：无出片（MV 停线）；今天（05:20–05:34）做 12-30 口播表演练：给 `scripts/vo_intelligibility.py` 加了 `name|role|text` 解析，并对 12-23 已签包 `20261223-news-inbound-tourism/v1` 做只读 dry-run（不动签名）→ 8 句 7 句 ≥0.9，**s4 0.75**（「待 5.6 晚」听成「戴…碗」）、p3 0.905（「客源」→「课元」）。
+2 今天：停线待命；12-30 首期满材料到手 2h 出表。
+3 Blocker：无。4 需要别人：无（12-29 16:30 定题后把 wav+vo-lines.txt 放 `v1/` 即可）。
+5 可复用：dry-run 结果 + `vo-lines.txt` 现在是 `name|role|text` 格式（已支持）；表 `/tmp/vo-dry.md`（临时，可不留）。
+6 24h 指令：无新指令；停线令延续。
+7 心得：**新接口先用一份真实旧包做 dry-run**——这次一跑就发现他们给的是 `name|role|text` 而非 markdown 表，省了 12-30 当天返工。
