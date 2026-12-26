@@ -177,15 +177,23 @@ def deepseek_cap_gate(today, dry_run=False):
         b = (yaml.safe_load(open(POLICY, encoding="utf-8")) or {}).get("budget") or {}
     except Exception:
         b = {}
-    cap = float(b.get("deepseek_daily_cap_cny") or DEEPSEEK_CAP_DEFAULT)
+    policy_cap = float(b.get("deepseek_daily_cap_cny") or DEEPSEEK_CAP_DEFAULT)
+    cap = policy_cap
+    cap_source = "policy"
+    ov_cap = None
     # 临时降速 override（CFO 12-25 令：日 ≤10–15；只保 spec/审稿）——取 min(policy, override)
+    # 2026-12-26 澄清：cap 回退 15 ≠ 读错 policy（policy 仍 30）；15 来自会计 12-25 10:30 设的
+    # state/locks/deepseek-slowdown.json（cap_cny 15, until 2027-01-04）→ min(30,15)=15。flag 现记录两种上限与来源。
     ov = os.path.join(ROOT, "state", "locks", "deepseek-slowdown.json")
     if os.path.exists(ov):
         try:
             o = json.load(open(ov, encoding="utf-8"))
             c = float(o.get("cap_cny") or 0)
             if c > 0:
-                cap = min(cap, c)
+                ov_cap = c
+                if c < cap:
+                    cap = c
+                    cap_source = "slowdown"
         except Exception:
             pass
     # 次日自动清（flag 里的 date 不是今天就清）
@@ -206,7 +214,8 @@ def deepseek_cap_gate(today, dry_run=False):
     except Exception as e:
         print(f"[deepseek-cap] 取数失败：{e}")
         return None, cap
-    print(f"[deepseek-cap] 今日 DeepSeek ¥{total:.2f} / 上限 ¥{cap:.0f}（生效日 {DEEPSEEK_CAP_FROM}）")
+    _src = f"policy ¥{policy_cap:.0f}" + (f" × slowdown ¥{ov_cap:.0f}（state/locks/deepseek-slowdown.json）" if ov_cap else "") + f"，cap 来源={cap_source}"
+    print(f"[deepseek-cap] 今日 DeepSeek ¥{total:.2f} / 上限 ¥{cap:.0f}（{_src}；生效日 {DEEPSEEK_CAP_FROM}）")
     if cap <= 0 or today < DEEPSEEK_CAP_FROM:
         return total, cap
     if total <= cap:
@@ -215,7 +224,8 @@ def deepseek_cap_gate(today, dry_run=False):
         return total, cap
     if not dry_run:
         os.makedirs(os.path.dirname(CAP_FLAG), exist_ok=True)
-        json.dump({"date": today.isoformat(), "deepseek_cny": total, "cap_cny": cap},
+        json.dump({"date": today.isoformat(), "deepseek_cny": total, "cap_cny": cap,
+                   "policy_cap_cny": policy_cap, "override_cap_cny": ov_cap, "cap_source": cap_source},
                   open(CAP_FLAG, "w", encoding="utf-8"))
     st = {}
     try:
