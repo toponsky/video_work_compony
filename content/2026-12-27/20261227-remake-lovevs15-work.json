@@ -1,0 +1,163 @@
+{
+ "slug": "20261227-remake-lovevs15-work",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "以前的上班 vs 现在的上班（15s）",
+ "hook": "上班以前现在",
+ "hook_sec": 3.0,
+ "hook_line": "老板好。",
+ "reveal_line": "先说好，我是来辞职的。",
+ "end_hook": "先说好，我是来辞职的。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-25 20:15 搞笑组出 spec（15s 系列，12-27）：集8 以前的上班 vs 现在的上班·15s；5 镜 ×3.0s=15.0s；**复用 love-vs refs 4（0 新图）**；audio_drive 每镜 1 轨 VO；标题字「上班以前现在」6 字 0–3.0s；反转 12–15s「先说好，我是来辞职的。」；E4 cut-map 3/6/9/12；无 BGM；烧字幕单行；台词全重写（红线自动检）；AI 标识+虚构演绎+来源留痕；数据/数字均无屏幕字。｜2026-12-25 23:50 夜班改（据 17db9628 23:47 裁）：**卡司=interview cast**（女老板 navy blazer/白衬衫 + 男求职者 浅蓝衬衫/深蓝领带；场景=small meeting room `R3-meeting-room`），5 镜 prompt 人物/场景描述已改（保留 same two actors/faces identical 措辞）；**首帧 5 张 = 新出 `firstframes/s01–s05.png`（LinSeek 1 张/镜，864×1536，$0.0444×5≈$0.222）**，`first_frame` 已指向 s01–s05；VO 5 由 23:30 夜班本地 TTS 重出（`vo/s01–s05.wav`）；渲染 = h3_audio_drive 5 镜。｜2026-12-26 02:27 夜班改（修 审查部 集8 打回「s1–s3 男短句无口型」）：**s1–s3 首帧换新 `firstframes-c/s01c–s03c.png`**（864×1536；LinSeek 3 张 $0.133，12-26 日账；s01c 以 R2-candidate-m 锁男脸；**男女 3/4 对镜、两人嘴可见**；动作：s01c 让坐+问候 / s02c 女前倾问+男拘谨 / s03c 女后靠问+男木然）；s4/s5 沿用 s04/s05（男句口型已过）；prompts-v3 由执行写（男短答嘴张+女闭）→ w01c–w03c 重渲（VO 不动）；旧 s01–s03 + w01b–w03b 留档不送；spec prompt s1–s3 待 prompts-v3 落盘后同步。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "老板好。 来啦？坐。 嗯。",
+   "action": "A small meeting room: the man enters and greets; the woman behind a desk waves him in and he sits.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15-work/firstframes-c/s01c.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Small modern office meeting room with a light wood conference table, black mesh chairs and a glass partition with blinds, bright daylight, live-action short-drama look. Same two actors in every shot (woman in a navy blazer over a white blouse (the boss); man in a light blue shirt with a dark navy tie (the candidate); faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. In this meeting room, the young man sits down at the table and greets her; the woman boss gestures for him to sit, friendly and composed. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520101,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "会加班吗？ 会。 没加班费呢？ ……会。",
+   "action": "The woman leans over the desk asking; the man answers, hesitating once.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15-work/firstframes-c/s02c.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Small modern office meeting room with a light wood conference table, black mesh chairs and a glass partition with blinds, bright daylight, live-action short-drama look. Same two actors in every shot (woman in a navy blazer over a white blouse (the boss); man in a light blue shirt with a dark navy tie (the candidate); faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman leans over the desk asking; the man answers, hesitating once. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520102,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "干三个岗？能。周末随叫随到？能。",
+   "action": "The woman asks two more questions; the man nods and answers without expression.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15-work/firstframes-c/s03c.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Small modern office meeting room with a light wood conference table, black mesh chairs and a glass partition with blinds, bright daylight, live-action short-drama look. Same two actors in every shot (woman in a navy blazer over a white blouse (the boss); man in a light blue shirt with a dark navy tie (the candidate); faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman asks two more questions; the man nods and answers without expression. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520103,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "那行。 那我问一句？ 问。",
+   "action": "The woman nods satisfied; the man raises a hand to ask, she allows it.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15-work/firstframes/s04.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Small modern office meeting room with a light wood conference table, black mesh chairs and a glass partition with blinds, bright daylight, live-action short-drama look. Same two actors in every shot (woman in a navy blazer over a white blouse (the boss); man in a light blue shirt with a dark navy tie (the candidate); faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman nods satisfied; the man raises a hand to ask, she allows it. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520104,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "先说好，我是来辞职的。",
+   "action": "The man stands up and says the final line; the woman freezes.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15-work/firstframes/s05.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Small modern office meeting room with a light wood conference table, black mesh chairs and a glass partition with blinds, bright daylight, live-action short-drama look. Same two actors in every shot (woman in a navy blazer over a white blouse (the boss); man in a light blue shirt with a dark navy tie (the candidate); faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man stands up and says the final line; the woman freezes. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520105,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列（demands/2026-12-24-remake-15s-series.md）；同 love-vs 结构（男女问答 + 反转）",
+  "source_id": "20261227-remake-lovevs15-work",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-20-rednote-love-vs.asr.txt",
+  "source_duration": 36.958,
+  "source_reversal": [
+   29.0,
+   31.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「先说好，我是来辞职的。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 ×3.0s = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "复用 `content/output/20261223-remake-lovevs/refs/` 的 interview 素材：R1-interviewer-f（女老板）/ R2-candidate-m（男求职者）/ R3-meeting-room（会议室）/ R4-props；首帧 5 张 新出（s01–s05，LinSeek $0.222）",
+  "rewritten_lines": [
+   "老板好。 来啦？坐。 嗯。",
+   "会加班吗？ 会。 没加班费呢？ ……会。",
+   "干三个岗？能。周末随叫随到？能。",
+   "那行。 那我问一句？ 问。",
+   "先说好，我是来辞职的。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05 批量最低成本）",
+  "evidence": "L2：15s 系列模板 demands/2026-12-24-remake-15s-series.md；love-vs 12h 899/35.71% 达标",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

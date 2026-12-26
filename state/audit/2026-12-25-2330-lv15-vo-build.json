@@ -1,0 +1,251 @@
+{
+ "20261227-remake-lovevs15": [
+  {
+   "shot": 1,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "俺叫小芳。",
+     "trim_dur": 0.882
+    },
+    {
+     "voice": "m",
+     "text": "俺叫大壮。",
+     "trim_dur": 1.156
+    },
+    {
+     "voice": "f",
+     "text": "中。",
+     "trim_dur": 0.301
+    }
+   ],
+   "trim_total": 2.478,
+   "atempo": 1.0,
+   "final": 2.478,
+   "over3s": false
+  },
+  {
+   "shot": 2,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "房有吗？",
+     "trim_dur": 0.749
+    },
+    {
+     "voice": "m",
+     "text": "有。",
+     "trim_dur": 0.429
+    },
+    {
+     "voice": "f",
+     "text": "车呢？",
+     "trim_dur": 0.61
+    },
+    {
+     "voice": "m",
+     "text": "有。",
+     "trim_dur": 0.429
+    },
+    {
+     "voice": "f",
+     "text": "存款？",
+     "trim_dur": 0.571
+    },
+    {
+     "voice": "m",
+     "text": "有。",
+     "trim_dur": 0.429
+    }
+   ],
+   "trim_total": 3.564,
+   "atempo": 1.2291,
+   "final": 2.911,
+   "over3s": false
+  },
+  {
+   "shot": 3,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "彩礼多少？",
+     "trim_dur": 0.745
+    },
+    {
+     "voice": "m",
+     "text": "三十万。",
+     "trim_dur": 1.17
+    },
+    {
+     "voice": "f",
+     "text": "那你带啥？",
+     "trim_dur": 0.619
+    },
+    {
+     "voice": "m",
+     "text": "我。",
+     "trim_dur": 0.469
+    }
+   ],
+   "trim_total": 3.213,
+   "atempo": 1.1078,
+   "final": 2.914,
+   "over3s": false
+  },
+  {
+   "shot": 4,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "你这条件还相亲？",
+     "trim_dur": 1.154
+    },
+    {
+     "voice": "m",
+     "text": "我问你。",
+     "trim_dur": 0.695
+    }
+   ],
+   "trim_total": 1.919,
+   "atempo": 1.0,
+   "final": 1.919,
+   "over3s": false
+  },
+  {
+   "shot": 5,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "先说好，我入赘你家。",
+     "trim_dur": 1.786
+    }
+   ],
+   "trim_total": 1.786,
+   "atempo": 1.0,
+   "final": 1.786,
+   "over3s": false
+  }
+ ],
+ "20261227-remake-lovevs15-work": [
+  {
+   "shot": 1,
+   "segs": [
+    {
+     "voice": "m",
+     "text": "老板好。",
+     "trim_dur": 0.523
+    },
+    {
+     "voice": "f",
+     "text": "来啦？坐。",
+     "trim_dur": 1.142
+    },
+    {
+     "voice": "m",
+     "text": "嗯。",
+     "trim_dur": 0.25
+    }
+   ],
+   "trim_total": 2.055,
+   "atempo": 1.0,
+   "final": 2.055,
+   "over3s": false
+  },
+  {
+   "shot": 2,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "会加班吗？",
+     "trim_dur": 0.73
+    },
+    {
+     "voice": "m",
+     "text": "会。",
+     "trim_dur": 0.535
+    },
+    {
+     "voice": "f",
+     "text": "没加班费呢？",
+     "trim_dur": 0.851
+    },
+    {
+     "voice": "m",
+     "text": "会。",
+     "trim_dur": 0.535
+    }
+   ],
+   "trim_total": 2.861,
+   "atempo": 1.0,
+   "final": 2.861,
+   "over3s": false
+  },
+  {
+   "shot": 3,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "干三个岗？",
+     "trim_dur": 0.643
+    },
+    {
+     "voice": "m",
+     "text": "能。",
+     "trim_dur": 0.531
+    },
+    {
+     "voice": "f",
+     "text": "周末随叫随到？",
+     "trim_dur": 1.171
+    },
+    {
+     "voice": "m",
+     "text": "能。",
+     "trim_dur": 0.531
+    }
+   ],
+   "trim_total": 3.087,
+   "atempo": 1.0644,
+   "final": 2.908,
+   "over3s": false
+  },
+  {
+   "shot": 4,
+   "segs": [
+    {
+     "voice": "f",
+     "text": "那行。",
+     "trim_dur": 0.505
+    },
+    {
+     "voice": "m",
+     "text": "那我问一句？",
+     "trim_dur": 0.905
+    },
+    {
+     "voice": "f",
+     "text": "问。",
+     "trim_dur": 0.319
+    }
+   ],
+   "trim_total": 1.868,
+   "atempo": 1.0,
+   "final": 1.868,
+   "over3s": false
+  },
+  {
+   "shot": 5,
+   "segs": [
+    {
+     "voice": "m",
+     "text": "先说好，我是来辞职的。",
+     "trim_dur": 1.728
+    }
+   ],
+   "trim_total": 1.728,
+   "atempo": 1.0,
+   "final": 1.728,
+   "over3s": false
+  }
+ ]
+}

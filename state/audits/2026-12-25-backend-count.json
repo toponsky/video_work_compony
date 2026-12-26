@@ -1,6 +1,6 @@
 {
  "day": "2026-12-25",
- "checked_at": "2026-12-25T18:10:15+00:00",
+ "checked_at": "2026-12-26T05:25:17+00:00",
  "backend_count": 3,
  "central_count": 3,
  "equal": true,
@@ -17,7 +17,7 @@
     "xhs"
    ],
    "published_at": "2026-12-25T18:00:58+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxPSTFCJBIhHOkszT4DCaXXjLBCzf4f8tkGA6jDS_1g"
   },
   {
    "slug": "20261225-remake-checkers",

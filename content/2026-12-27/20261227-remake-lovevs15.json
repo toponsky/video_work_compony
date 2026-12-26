@@ -1,0 +1,163 @@
+{
+ "slug": "20261227-remake-lovevs15",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "以前的相亲 vs 现在的相亲（15s）",
+ "hook": "相亲 15s",
+ "hook_sec": 3.0,
+ "hook_line": "俺叫小芳。",
+ "reveal_line": "先说好，我入赘你家。",
+ "end_hook": "先说好，我入赘你家。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-25 20:15 搞笑组出 spec（15s 系列，12-27）：集4 以前的相亲 vs 现在的相亲·15s 精简；5 镜 ×3.0s=15.0s；**复用 love-vs refs 4（0 新图）**；audio_drive 每镜 1 轨 VO；标题字「相亲 15s」6 字 0–3.0s；反转 12–15s「先说好，我入赘你家。」；E4 cut-map 3/6/9/12；无 BGM；烧字幕单行；台词全重写（红线自动检）；AI 标识+虚构演绎+来源留痕；数据/数字均无屏幕字。｜2026-12-25 23:50 夜班补：**首帧 5 张 = 从 `content/output/20261223-remake-lovevs/clips/t01–t04` 抽干净帧 `firstframes/m01–m05.png`**（复用 love-vs 画面素材、0 新图；prompt 文案不变）；`first_frame` 已指向 m01–m05；VO 5 由 23:30 夜班本地 TTS 重出（`vo/s01–s05.wav`）；渲染 = h3_audio_drive 5 镜。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "俺叫小芳。 俺叫大壮。 中。",
+   "action": "The man and woman sit across a small table, face to face, in a plain room; the woman speaks, the man answers, the woman nods.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15/firstframes/m01.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Modern Chinese interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light home top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man and woman sit across a small table, face to face, in a plain room; the woman speaks, the man answers, the woman nods. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "房有吗？有。车呢？有。存款？有。",
+   "action": "The woman leans forward asking rapid questions; the man answers with a flat face, one finger up each time.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15/firstframes/m02.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Modern Chinese interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light home top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman leans forward asking rapid questions; the man answers with a flat face, one finger up each time. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "彩礼多少？ 三十万。 那你带啥？ 我。",
+   "action": "The woman asks again; the man points at himself, deadpan.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15/firstframes/m03.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Modern Chinese interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light home top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman asks again; the man points at himself, deadpan. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "你这条件还相亲？ ……我问你。",
+   "action": "The woman tilts her head and asks; the man leans back and replies, calm.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15/firstframes/m04.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Modern Chinese interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light home top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman tilts her head and asks; the man leans back and replies, calm. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "先说好，我入赘你家。",
+   "action": "The woman looks straight at camera and says the final line; the man freezes.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261227-remake-lovevs15/firstframes/m05.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Modern Chinese interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light home top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman looks straight at camera and says the final line; the man freezes. overall_soundscape: quiet room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88520005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列（demands/2026-12-24-remake-15s-series.md）；同 love-vs 结构（男女问答 + 反转）",
+  "source_id": "20261227-remake-lovevs15",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-20-rednote-love-vs.asr.txt",
+  "source_duration": 36.958,
+  "source_reversal": [
+   29.0,
+   31.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「先说好，我入赘你家。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 ×3.0s = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "复用 `content/output/20261223-remake-lovevs/refs-lovevs/` 4 张（R1-man / R2-woman / R3-room / R4-props）；0 新图",
+  "rewritten_lines": [
+   "俺叫小芳。 俺叫大壮。 中。",
+   "房有吗？有。车呢？有。存款？有。",
+   "彩礼多少？ 三十万。 那你带啥？ 我。",
+   "你这条件还相亲？ ……我问你。",
+   "先说好，我入赘你家。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05 批量最低成本）",
+  "evidence": "L2：15s 系列模板 demands/2026-12-24-remake-15s-series.md；love-vs 12h 899/35.71% 达标",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}
