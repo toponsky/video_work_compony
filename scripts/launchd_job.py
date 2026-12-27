@@ -70,6 +70,7 @@ JOBS = {
     "queue-precheck-1750": {"cmd": [PY, "scripts/daily_publish.py", "--precheck"]},
     # --- 第二批（CFO 已批：媒体备份 / 10:05 看门狗；12-19 12:00 后装） ---
     "backup-2300": {"cmd": ["/bin/bash", "scripts/media_backup_nas.sh"]},
+    "stuck-turns": {"cmd": [PY, "scripts/dsh_stuck_turns.py"]},
     "watchdog-1005": {"cmds": [[PY, "scripts/api_credit_watch.py"], [PY, "scripts/budget_guard.py"],
                                [PY, "scripts/gate_audit.py"], [PY, "scripts/linseek_watch.py"],
                                [PY, "scripts/linseek_cost_sync.py"]]},

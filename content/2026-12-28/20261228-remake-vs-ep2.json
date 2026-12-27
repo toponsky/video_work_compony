@@ -1,0 +1,164 @@
+{
+ "slug": "20261228-remake-vs-ep2",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "以前的回家 vs 现在的回家（15s）",
+ "hook": "回家的路",
+ "hook_sec": 3.0,
+ "hook_line": "妈，我回来了。",
+ "reveal_line": "我这次回来，是接你走的。",
+ "end_hook": "我这次回来，是接你走的。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-26 20:15 搞笑组出 spec（15s 系列 集6，12-28）；5 镜 ×3.0s=15.0s；audio_drive 每镜 1 轨 VO；标题字「回家的路」4 字 0–3.0s；反转 12–15s「我这次回来，是接你走的。」；E4 cut-map 3/6/9/12；无 BGM；字幕单行；台词全重写（红线自动检）；AI 标识+虚构演绎+来源留痕；0 新图。｜2026-12-26 20:18 first_frame 换 firstframes/m01–m05（原 R3/R4 空景无人 → 会空房间配音）；新出 5 张 $0.222（fig 值班追认）。｜2026-12-26 23:20 **改 ④ 每镜只 1 人说 2–3 句**（避双人交替口型错人）：s1 男「妈，我回来啦。刚下班。」/ s2 妈「工资多少？够花吗？」/ s3 妈「隔壁谁谁家都二胎了。」/ s4 男「那……你呢？」/ s5 男「我这次回来，是接你走的。」；双人首帧 m01–m05 保留。｜12-26 23:25 每镜 只 1 人 说（s1 男/s2 妈/s3 妈/s4 男/s5 男；对手闭嘴听）+ first_frame=m01–m05 + 15.0s（3s/镜）+ prompt 加 no text/lock face",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "妈，我回来啦。刚下班。",
+   "action": "The man comes in and greets his mother at the dining table; she looks up, he puts down his bag.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261228-remake-vs-ep2/firstframes/m01.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "mother-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, mother in a light knit cardigan; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man comes in and greets his mother at the dining table; she looks up, he puts down his bag. overall_soundscape: quiet indoor room tone. non_diegetic_music: none. Single speaker only: the man speaks and moves his/her lips; the other character stays silent with mouth closed and just listens. Faces and outfits locked to the reference images. No on-screen text, no subtitles, no logo, no watermark, no readable numbers.",
+   "h3_prompt": "",
+   "seed": 88530001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "工资多少？够花吗？",
+   "action": "The mother leans across the table asking; the man answers with a flat face.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261228-remake-vs-ep2/firstframes/m02.png",
+   "voice": "mother-tight",
+   "voices": [
+    "boss",
+    "mother-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, mother in a light knit cardigan; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The mother leans across the table asking; the man answers with a flat face. overall_soundscape: quiet indoor room tone. non_diegetic_music: none. Single speaker only: the mother speaks and moves his/her lips; the other character stays silent with mouth closed and just listens. Faces and outfits locked to the reference images. No on-screen text, no subtitles, no logo, no watermark, no readable numbers.",
+   "h3_prompt": "",
+   "seed": 88530002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "隔壁谁谁家都二胎了。",
+   "action": "The mother keeps asking, pointing toward a neighbour's door; the man answers without looking up.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261228-remake-vs-ep2/firstframes/m03.png",
+   "voice": "mother-tight",
+   "voices": [
+    "boss",
+    "mother-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, mother in a light knit cardigan; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The mother keeps asking, pointing toward a neighbour's door; the man answers without looking up. overall_soundscape: quiet indoor room tone. non_diegetic_music: none. Single speaker only: the mother speaks and moves his/her lips; the other character stays silent with mouth closed and just listens. Faces and outfits locked to the reference images. No on-screen text, no subtitles, no logo, no watermark, no readable numbers.",
+   "h3_prompt": "",
+   "seed": 88530003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "那……你呢？",
+   "action": "The man looks up and asks her back; the mother is startled.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261228-remake-vs-ep2/firstframes/m04.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "mother-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, mother in a light knit cardigan; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man looks up and asks her back; the mother is startled. overall_soundscape: quiet indoor room tone. non_diegetic_music: none. Single speaker only: the man speaks and moves his/her lips; the other character stays silent with mouth closed and just listens. Faces and outfits locked to the reference images. No on-screen text, no subtitles, no logo, no watermark, no readable numbers.",
+   "h3_prompt": "",
+   "seed": 88530004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "我这次回来，是接你走的。",
+   "action": "The man puts down his chopsticks and says the final line; the mother freezes.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261228-remake-vs-ep2/firstframes/m05.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "mother-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, mother in a light knit cardigan; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man puts down his chopsticks and says the final line; the mother freezes. overall_soundscape: quiet indoor room tone. non_diegetic_music: none. Single speaker only: the man speaks and moves his/her lips; the other character stays silent with mouth closed and just listens. Faces and outfits locked to the reference images. No on-screen text, no subtitles, no logo, no watermark, no readable numbers.",
+   "h3_prompt": "",
+   "seed": 88530005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列 集6《以前的回家 vs 现在的回家》（demands/2026-12-24-remake-15s-series.md §6）",
+  "source_id": "20261228-remake-vs-ep2",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-20-rednote-love-vs.asr.txt",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「我这次回来，是接你走的。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "refs 4（R1-man/R2-mom/R3-livingroom/R4-table）+ 首帧 5（firstframes/m01–m05；新出 5 张 $0.222）",
+  "rewritten_lines": [
+   "妈，我回来啦。刚下班。",
+   "工资多少？够花吗？",
+   "隔壁谁谁家都二胎了。",
+   "那……你呢？",
+   "我这次回来，是接你走的。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05）",
+  "evidence": "L2：demands/2026-12-24-remake-15s-series.md",
+  "evidence_level": "L2",
+  "test_only": false
+ },
+ "duration_target": 15.0
+}

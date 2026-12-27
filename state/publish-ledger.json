@@ -1407,6 +1407,54 @@
    "status": "success",
    "error": "",
    "at": "2026-12-26T18:01:09"
+  },
+  "20261227-remake-lovevs15|2026-12-27|douyin": {
+   "slug": "20261227-remake-lovevs15",
+   "day": "2026-12-27",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T08:31:16"
+  },
+  "20261227-remake-lovevs15|2026-12-27|xhs": {
+   "slug": "20261227-remake-lovevs15",
+   "day": "2026-12-27",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T08:31:38"
+  },
+  "20261227-remake-lovevs15-work|2026-12-27|douyin": {
+   "slug": "20261227-remake-lovevs15-work",
+   "day": "2026-12-27",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T12:31:03"
+  },
+  "20261227-remake-lovevs15-work|2026-12-27|xhs": {
+   "slug": "20261227-remake-lovevs15-work",
+   "day": "2026-12-27",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T12:31:23"
+  },
+  "20261227-remake-cat|2026-12-27|douyin": {
+   "slug": "20261227-remake-cat",
+   "day": "2026-12-27",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T18:00:58"
+  },
+  "20261227-remake-cat|2026-12-27|xhs": {
+   "slug": "20261227-remake-cat",
+   "day": "2026-12-27",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-27T18:01:20"
   }
  }
 }

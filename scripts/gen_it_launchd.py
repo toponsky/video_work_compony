@@ -39,6 +39,7 @@ JOBS = {
     "queue-precheck-1750": ("times", [(17, 50)]),
     "backup-2300": ("times", [(23, 0)]),
     "watchdog-1005": ("times", [(10, 5)]),
+    "stuck-turns": ("interval", 10),
 }
 BATCH1 = ["comfy-probe", "keepalive", "ego-sweep", "verify-platforms", "preflight-1730", "preflight-2140"]
 BATCH2_AM = ["collect-0500", "collect-0510", "fans-0520", "backend-0525", "preflight-0800", "pulse-0805", "gallery-0805", "watchdog-1005"]

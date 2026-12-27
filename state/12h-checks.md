@@ -296,3 +296,8 @@
 - 来爱尔兰的游客多了 13%，花钱却只多 2%（20261223-news-inbound-tourism / news / 发布 2026-12-23 09:17 UTC / 62.7h）：播放 189，完播率 0.037，AVG 12.6s，点赞 0，评论 0，转发 0；基线（近7日news, n=3）中位：播放 325，完播 0.0611，AVG 10.5s → 未核（数据过期 2.1h，本轮没采到新数；不能据此判正常/异常）  [snap=OK]｜data_ok=false｜reason=OK｜match=title  低播放
 
 本轮 1 条，异常 0 条
+
+## 2026-12-27 00:16 GMT 12h 判点
+- 猫 15s·金句版（20261226-remake-cat15 / remake / 发布 2026-12-26 12:30 UTC / 11.8h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 302，完播 0.1258，AVG 10.6s → 未核（数据过期 11.7h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
+
+本轮 1 条，异常 0 条

@@ -1,1 +1,1 @@
-{"cap_cny": 15, "target_cny": 10, "basis": "CFO 2026-12-25 降速令（待鸣总定充值/降速）：日 ≤10–15，只保 spec/审稿；会计执行，取 min(policy 30, override 15)", "set_by": "accounting", "set_at": "2026-12-25T10:30:00+00:00", "until": "2027-01-04"}
+{"cap_cny": 25, "target_cny": 25, "basis": "CFO D-20261227-01（2026-12-27 00:00 起）：降速令目标 25/天，slowdown cap 15→25；policy 30 不变；until 2027-01-04；12-28 复评", "set_by": "accounting", "set_at": "2026-12-26T21:45:00+00:00", "until": "2027-01-04", "note": "12-27 起 日 ≤25（降速令）；>25 flag 停新增 pro；>30 事故"}
