@@ -3139,3 +3139,200 @@ pid=4483 etime=09:03:12 rss=2363.0MB alerts=0
 IM=fail MAIL=ok
 WARN 飞书发送失败，已补发邮件并记录
 pid=4483 etime=09:08:12 rss=3353.0MB alerts=1
+IM=fail MAIL=ok
+DEDUPE 飞书失效兜底邮件 242s 内已发过，本次不重复
+pid=4483 etime=09:14:09 rss=3125.0MB alerts=1
+pid=4483 etime=09:20:06 rss=2413.0MB alerts=0
+pid=4483 etime=09:25:06 rss=2429.0MB alerts=0
+pid=4483 etime=09:30:07 rss=2729.0MB alerts=1
+pid=4483 etime=09:35:07 rss=2436.0MB alerts=0
+pid=4483 etime=09:40:07 rss=2443.0MB alerts=0
+pid=4483 etime=09:45:07 rss=2578.0MB alerts=0
+pid=4483 etime=09:50:07 rss=2412.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=09:55:08 rss=2723.0MB alerts=1
+pid=4483 etime=10:00:14 rss=2363.0MB alerts=0
+pid=4483 etime=10:05:14 rss=2295.0MB alerts=0
+pid=4483 etime=10:10:14 rss=2413.0MB alerts=0
+pid=4483 etime=10:15:15 rss=2465.0MB alerts=0
+pid=4483 etime=10:20:15 rss=2132.0MB alerts=0
+pid=4483 etime=10:25:15 rss=2444.0MB alerts=0
+pid=4483 etime=10:30:15 rss=1497.0MB alerts=0
+pid=4483 etime=10:35:15 rss=2409.0MB alerts=0
+pid=4483 etime=10:40:16 rss=2234.0MB alerts=0
+pid=4483 etime=10:45:16 rss=2584.0MB alerts=0
+pid=4483 etime=10:50:16 rss=2247.0MB alerts=0
+pid=4483 etime=10:55:16 rss=1957.0MB alerts=0
+pid=4483 etime=11:00:17 rss=1829.0MB alerts=0
+pid=4483 etime=11:05:17 rss=2397.0MB alerts=0
+pid=4483 etime=11:10:17 rss=1584.0MB alerts=0
+pid=4483 etime=11:15:17 rss=2580.0MB alerts=0
+pid=4483 etime=11:20:17 rss=2226.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=11:25:18 rss=2630.0MB alerts=1
+pid=4483 etime=11:30:23 rss=2462.0MB alerts=0
+pid=4483 etime=11:35:23 rss=2448.0MB alerts=0
+pid=4483 etime=11:40:23 rss=2445.0MB alerts=0
+pid=4483 etime=11:45:24 rss=2260.0MB alerts=0
+pid=4483 etime=11:50:24 rss=2389.0MB alerts=0
+pid=4483 etime=11:55:24 rss=2216.0MB alerts=0
+pid=4483 etime=12:00:24 rss=2507.0MB alerts=0
+pid=4483 etime=12:05:24 rss=2301.0MB alerts=0
+pid=4483 etime=12:10:24 rss=1872.0MB alerts=0
+pid=4483 etime=12:15:25 rss=2281.0MB alerts=0
+pid=4483 etime=12:20:25 rss=2105.0MB alerts=0
+pid=4483 etime=12:25:25 rss=2391.0MB alerts=0
+pid=4483 etime=12:30:25 rss=2459.0MB alerts=0
+pid=4483 etime=12:35:25 rss=1829.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=12:40:26 rss=2783.0MB alerts=1
+pid=4483 etime=12:45:31 rss=2363.0MB alerts=0
+pid=4483 etime=12:50:31 rss=1877.0MB alerts=0
+pid=4483 etime=12:55:31 rss=1497.0MB alerts=0
+pid=4483 etime=13:00:32 rss=2029.0MB alerts=0
+pid=4483 etime=13:05:32 rss=1525.0MB alerts=0
+pid=4483 etime=13:10:32 rss=2419.0MB alerts=0
+pid=4483 etime=13:15:32 rss=2317.0MB alerts=0
+pid=4483 etime=13:20:32 rss=2454.0MB alerts=0
+pid=4483 etime=13:25:33 rss=2313.0MB alerts=0
+pid=4483 etime=13:30:33 rss=2201.0MB alerts=0
+pid=4483 etime=13:35:33 rss=1647.0MB alerts=0
+pid=4483 etime=13:40:33 rss=2369.0MB alerts=0
+pid=4483 etime=13:45:33 rss=2028.0MB alerts=0
+pid=4483 etime=13:50:34 rss=2183.0MB alerts=0
+pid=4483 etime=13:55:34 rss=2238.0MB alerts=0
+pid=4483 etime=14:00:34 rss=2588.0MB alerts=0
+pid=4483 etime=14:05:34 rss=2332.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=14:10:34 rss=2815.0MB alerts=1
+pid=4483 etime=14:15:39 rss=2511.0MB alerts=0
+pid=4483 etime=14:20:40 rss=2727.0MB alerts=1
+pid=4483 etime=14:25:40 rss=2597.0MB alerts=0
+pid=4483 etime=14:30:40 rss=2545.0MB alerts=0
+pid=4483 etime=14:35:40 rss=2326.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=14:40:40 rss=2676.0MB alerts=1
+pid=4483 etime=14:45:46 rss=2413.0MB alerts=0
+pid=4483 etime=14:50:46 rss=2739.0MB alerts=1
+pid=4483 etime=14:55:46 rss=2509.0MB alerts=0
+pid=4483 etime=15:00:47 rss=2604.0MB alerts=1
+pid=4483 etime=15:05:47 rss=1754.0MB alerts=0
+pid=4483 etime=15:10:47 rss=2542.0MB alerts=0
+pid=4483 etime=15:15:47 rss=2486.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=15:20:47 rss=2602.0MB alerts=1
+pid=4483 etime=15:25:52 rss=2578.0MB alerts=0
+pid=4483 etime=15:30:53 rss=2607.0MB alerts=1
+pid=4483 etime=15:35:53 rss=2290.0MB alerts=0
+pid=4483 etime=15:40:53 rss=2819.0MB alerts=1
+pid=4483 etime=15:45:53 rss=2412.0MB alerts=0
+pid=4483 etime=15:50:53 rss=2549.0MB alerts=0
+pid=4483 etime=15:55:54 rss=2216.0MB alerts=0
+pid=4483 etime=16:00:54 rss=2532.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=16:05:54 rss=2641.0MB alerts=1
+pid=4483 etime=16:10:59 rss=2546.0MB alerts=0
+pid=4483 etime=16:16:00 rss=1778.0MB alerts=0
+pid=4483 etime=16:21:00 rss=2839.0MB alerts=1
+pid=4483 etime=16:26:00 rss=2569.0MB alerts=0
+pid=4483 etime=16:31:00 rss=2985.0MB alerts=1
+pid=4483 etime=16:36:00 rss=2389.0MB alerts=0
+pid=4483 etime=16:41:00 rss=2396.0MB alerts=0
+pid=4483 etime=16:46:01 rss=2404.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=16:51:01 rss=2738.0MB alerts=1
+pid=4483 etime=16:56:08 rss=2382.0MB alerts=0
+pid=4483 etime=17:01:08 rss=2832.0MB alerts=1
+pid=4483 etime=17:06:08 rss=2476.0MB alerts=0
+pid=4483 etime=17:11:08 rss=2791.0MB alerts=1
+pid=4483 etime=17:16:08 rss=2477.0MB alerts=0
+pid=4483 etime=17:21:09 rss=2514.0MB alerts=0
+pid=4483 etime=17:26:09 rss=2521.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=17:31:09 rss=2665.0MB alerts=1
+pid=4483 etime=17:36:14 rss=2524.0MB alerts=0
+pid=4483 etime=17:41:14 rss=2740.0MB alerts=1
+pid=4483 etime=17:46:15 rss=2586.0MB alerts=0
+pid=4483 etime=17:51:15 rss=2568.0MB alerts=0
+pid=4483 etime=17:56:15 rss=2384.0MB alerts=0
+pid=4483 etime=18:01:15 rss=2505.0MB alerts=0
+pid=4483 etime=18:06:15 rss=1674.0MB alerts=0
+pid=4483 etime=18:11:16 rss=2447.0MB alerts=0
+pid=4483 etime=18:16:16 rss=2114.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=18:21:16 rss=2667.0MB alerts=1
+pid=4483 etime=18:26:21 rss=2006.0MB alerts=0
+pid=4483 etime=18:31:21 rss=2828.0MB alerts=1
+pid=4483 etime=18:36:21 rss=2362.0MB alerts=0
+pid=4483 etime=18:41:22 rss=2606.0MB alerts=1
+pid=4483 etime=18:46:22 rss=2173.0MB alerts=0
+pid=4483 etime=18:51:22 rss=1514.0MB alerts=0
+pid=4483 etime=18:56:22 rss=2056.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=19:01:22 rss=2795.0MB alerts=1
+pid=4483 etime=19:06:28 rss=2630.0MB alerts=1
+pid=4483 etime=19:11:28 rss=2724.0MB alerts=1
+pid=4483 etime=19:16:28 rss=3061.0MB alerts=1
+pid=4483 etime=19:21:28 rss=2900.0MB alerts=1
+pid=4483 etime=19:26:28 rss=2481.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=19:31:29 rss=3291.0MB alerts=1
+pid=4483 etime=19:36:35 rss=2315.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=19:41:35 rss=2736.0MB alerts=1
+pid=4483 etime=19:46:40 rss=2194.0MB alerts=0
+pid=4483 etime=19:51:40 rss=2353.0MB alerts=0
+pid=4483 etime=19:56:41 rss=2472.0MB alerts=0
+pid=4483 etime=20:01:41 rss=2610.0MB alerts=1
+pid=4483 etime=20:06:41 rss=2162.0MB alerts=0
+pid=4483 etime=20:11:41 rss=2448.0MB alerts=0
+pid=4483 etime=20:16:41 rss=2366.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=20:21:42 rss=2782.0MB alerts=1
+pid=4483 etime=20:26:46 rss=1980.0MB alerts=0
+pid=4483 etime=20:31:46 rss=2883.0MB alerts=1
+pid=4483 etime=20:36:46 rss=2040.0MB alerts=0
+pid=4483 etime=20:41:47 rss=2746.0MB alerts=1
+pid=4483 etime=20:46:47 rss=2666.0MB alerts=1
+pid=4483 etime=20:51:47 rss=1563.0MB alerts=0
+pid=4483 etime=20:56:47 rss=2371.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=21:01:48 rss=2682.0MB alerts=1
+pid=4483 etime=21:06:52 rss=1546.0MB alerts=0
+pid=4483 etime=21:11:53 rss=2609.0MB alerts=1
+pid=4483 etime=21:16:53 rss=2364.0MB alerts=0
+pid=4483 etime=21:21:53 rss=2860.0MB alerts=1
+pid=4483 etime=21:26:53 rss=2487.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=21:31:53 rss=2829.0MB alerts=1
+pid=4483 etime=21:36:59 rss=2701.0MB alerts=1
+pid=4483 etime=21:41:59 rss=2760.0MB alerts=1
+pid=4483 etime=21:46:59 rss=2394.0MB alerts=0
+pid=4483 etime=21:51:59 rss=1665.0MB alerts=0
+pid=4483 etime=21:56:59 rss=3039.0MB alerts=1
+IM=ok MAIL=ok
+pid=4483 etime=22:02:00 rss=2844.0MB alerts=1
+pid=4483 etime=22:07:06 rss=2090.0MB alerts=0
+pid=4483 etime=22:12:06 rss=2856.0MB alerts=1
+IM=ok MAIL=ok
+pid=4483 etime=22:17:06 rss=3434.0MB alerts=1
+pid=4483 etime=22:22:10 rss=2931.0MB alerts=1
+pid=4483 etime=22:27:11 rss=2664.0MB alerts=1
+IM=ok MAIL=ok
+pid=4483 etime=22:32:11 rss=2780.0MB alerts=1
+pid=4483 etime=22:37:16 rss=2361.0MB alerts=0
+pid=4483 etime=22:42:16 rss=2793.0MB alerts=1
+pid=4483 etime=22:47:16 rss=2559.0MB alerts=0
+pid=4483 etime=22:52:16 rss=2186.0MB alerts=0
+pid=4483 etime=22:57:17 rss=2506.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=23:02:17 rss=2783.0MB alerts=1
+pid=4483 etime=23:07:22 rss=1684.0MB alerts=0
+pid=4483 etime=23:12:22 rss=2649.0MB alerts=1
+pid=4483 etime=23:17:22 rss=2090.0MB alerts=0
+pid=4483 etime=23:22:22 rss=2802.0MB alerts=1
+pid=4483 etime=23:27:23 rss=2558.0MB alerts=0
+IM=ok MAIL=ok
+pid=4483 etime=23:32:23 rss=2851.0MB alerts=1
+pid=4483 etime=23:37:28 rss=2618.0MB alerts=1
+pid=4483 etime=23:42:28 rss=2739.0MB alerts=1

@@ -3,7 +3,6 @@
  "weekday": "周三",
  "platform": "sph",
  "empty_slots": [
-  2,
   3,
   5
  ],
@@ -23,23 +22,31 @@
  "items": [
   {
    "slot": 1,
-   "slug": "20261230-news-weekly-b2",
-   "title": "新闻 B 周更 第 2 期（待 定题）",
-   "short": "新闻 B#2",
-   "desc": "",
+   "slug": "20261230-news-b2-A",
+   "file": null,
+   "title": "租房抵税又涨了",
+   "desc": "新闻 B#2 A（M1 Rent Tax Credit 元旦起加码；39.0s；3 卡+3 DH）",
    "status": "pending",
    "platform": "sph",
-   "line": "新闻",
-   "gate": "pending",
+   "spec": "content/2026-12-30/20261230-news-b2-A.json",
    "type": "news",
-   "spec": null,
-   "qc": null,
-   "sources": [],
-   "event_date": null,
+   "line": "租房抵税又涨了（A 反差：只多 150）",
+   "duration": 39.0,
+   "note": "12-29 16:30 定题（M1；入籍 11,210 若有合规题→换）；16:45 预看→17:00 定题→17:00–19:30 卡窗→20:00 出片→G5→22:30 报→12-30 08:30；test_only；pair=news-b2-ab；同片 1 签+标题变体注记 ｜15:45 值班 注：spec 实落 `20261230-news-rentcredit.json`（15:36；A/B 同片 1 spec；slug -A/-B 为标题变体标识；若值班/新闻组另落 -A/-B spec 请告）。"
+  },
+  {
+   "slot": 2,
+   "slug": "20261230-news-b2-B",
    "file": null,
-   "sha256": null,
-   "duration": null,
-   "note": "D-20261223-05：12-30 = s1 新闻 B#2（16:30 定题；20:00 出片；22:30 ready；12-29 16:30 定题 链 待排）"
+   "title": "租房抵税 1150 欧",
+   "desc": "新闻 B#2 B（同片 标题变体 B；39.0s）",
+   "status": "pending",
+   "platform": "sph",
+   "spec": "content/2026-12-30/20261230-news-b2-A.json",
+   "type": "news",
+   "line": "租房抵税 1150 欧（B 直给）",
+   "duration": 39.0,
+   "note": "同片 1 签+标题变体 B（A/B 测试；pair=news-b2-ab）；test_only；12-30 12:30 发 ｜15:45 值班 注：spec 实落 `20261230-news-rentcredit.json`（15:36；A/B 同片 1 spec；slug -A/-B 为标题变体标识；若值班/新闻组另落 -A/-B spec 请告）。"
   },
   {
    "slot": 4,
@@ -49,18 +56,18 @@
    "desc": "季可 集2（翻拍 3D 漫剧）",
    "status": "pending",
    "platform": "sph",
-   "note": "季可 集2（spec `content/2026-12-30/20261230-remake-jike-ep2.json` 23:36；8 镜 40.0s；hook「季可出门」；首帧 8 G0 23:47）→ 12-30 s4 待产（12-28/29 夜班 产 → 12-30 白天送审 → 12-30 18:00 发；未成 → 空槽报备）",
    "spec": "content/2026-12-30/20261230-remake-jike-ep2.json",
    "type": "remake",
    "line": "季可 集2（8 镜 40.0s）",
-   "duration": 40.0
+   "duration": 40.0,
+   "note": "季可 集2（spec 23:36；8 镜 40.0s；hook「季可出门」；首帧 8 G0 23:47）→ 12-30 s4 待产（12-28/29 夜班 产 → 12-30 白天送审 → 12-30 18:00 发；未成 → 空槽报备）"
   }
  ],
- "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。",
+ "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜15:55 值班 按 值班/新闻组 裁改 12-30 队：s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B`（同片 1 签+标题变体注记；test_only；pair=news-b2-ab；39.0s）；s4 季可 集2；empty[3,5]（s3 空槽报备）；s1 CTA/落点 按 5 红线（来源 Finance 12-28 发文 gov.ie；落点 Revenue 在线申领）。",
  "gate_state": {
   "signed_ready_now": 0,
-  "signed_ready_now_note": "slot1 新闻 B#2 `20261230-news-weekly-b2` pending；slot4 季可 集2 `20261230-remake-jike-ep2` pending（spec PASS+首帧 8 G0 23:47；待产）；slot2/slot3 系列 待 产品部 12-28 12:00 前 脚本；slot5 空（empty[2,3,5]）"
+  "signed_ready_now_note": "slot1 新闻 B#2 A 20261230-news-b2-A pending（39.0s；12-29 16:30 定题 M1 首推/入籍若合规换）；slot2 B 变体 pending（同片 1 签+标题变体；pair=news-b2-ab）；slot4 季可 集2 pending；slot3 空（系列脚本 未交 → 空槽报备）；slot5 空（empty[3,5]）"
  },
- "schedule_note": "12-30（周三）：08:30 [1 新闻 B#2（pending）]；12:30/18:00 空；s2/s3/s4 翻拍按 ready 填；s5 空（跳舞线 B：12-23 起主档 s5 不再新排/新产舞）；空槽 [2,3,4,5] 报备。",
+ "schedule_note": "12-30（周三）：08:30 [1 A + 2 B（同片 标题变体；1 签）]；12:30 空（s3 系列未交 → 空槽报备）；18:00 [4 季可 集2]；s5 空；empty[3,5]。",
  "empty_slots_note": "[2,3,4,5]（s1 新闻 B#2 pending；s2/s3/s4 翻拍按 ready 填；s5 空）；12-31 空档报备。"
 }
