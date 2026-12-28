@@ -198,3 +198,10 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 5 可复用：dry-run 结果 + `vo-lines.txt` 现在是 `name|role|text` 格式（已支持）；表 `/tmp/vo-dry.md`（临时，可不留）。
 6 24h 指令：无新指令；停线令延续。
 7 心得：**新接口先用一份真实旧包做 dry-run**——这次一跑就发现他们给的是 `name|role|text` 而非 markdown 表，省了 12-30 当天返工。
+
+## 2026-12-28 05:22 · 例会回执（停线待命）
+1 昨天：无出片（MV 停线 D-20261213-37）。2 今天：停线待命；12-29 16:30 等新闻组定题 → 17:10 wav 到位即跑口播表（约 9 分钟出，2h 上限）。
+3 Blocker：无。4 需要别人：新闻组 12-29 16:30 同步有题/无题（已在清单 A·补）。
+5 可复用：`scripts/vo_intelligibility.py`（`name|role|text` 已兼容）；12-23 包 dry-run 7/8≥0.9。
+6 24h 指令：无新指令；停线令延续。
+7 心得：等接口的日子把格式兼容和 dry-run 提前做完，首期就不会堵在“跑不通”上。

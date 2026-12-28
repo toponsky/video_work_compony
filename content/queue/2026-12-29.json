@@ -1,53 +1,100 @@
 {
- "day": "2026-12-29",
- "weekday": "周二",
- "platform": "sph",
- "empty_slots": [
-  1,
-  2,
-  3,
-  5
- ],
- "schedule": {
-  "08:30": [
-   2
+  "day": "2026-12-29",
+  "weekday": "周二",
+  "platform": "sph",
+  "empty_slots": [
+    1,
+    5
   ],
-  "12:30": [
-   3
+  "schedule": {
+    "08:30": [
+      2
+    ],
+    "12:30": [
+      3
+    ],
+    "18:00": [
+      4,
+      5
+    ]
+  },
+  "items": [
+    {
+      "slot": 2,
+      "slug": "20261229-remake-lovevs15-newyear",
+      "title": "以前的过年 vs 现在的过年（15s）",
+      "short": "过年以前现在",
+      "status": "ready",
+      "platform": "sph",
+      "line": "翻拍",
+      "gate": "ready",
+      "type": "short",
+      "spec": "content/2026-12-29/20261229-remake-lovevs15-newyear.json",
+      "qc": "content/output/20261229-remake-lovevs15-newyear/qc.json",
+      "sources": [],
+      "event_date": null,
+      "file": "content/output/20261229-remake-lovevs15-newyear/final.mp4",
+      "sha256": "b7cb29e2678127c2b9a39444242498c40f3614a0b87bb8a46d5e3008a6b25dc2",
+      "duration": 15.0,
+      "desc": "以前的过年 vs 现在的过年：过年好！吃糖。工资多少？对象呢？房呢？车呢？那你来吧。来吃饭。先说好，我今年是来发红包的。本视频由 AI 生成。#翻拍 #过年 #15s系列 #AI生成",
+      "qcheck": "四查全过（12-27 夜班（e8f56624） 回填）：审查部 G5 **2026-12-28T00:43:48**（qc_sha12=0763409621df；sha b7cb29e26781 未变；06-qc 已写；签后未改 qc）；qc fails=[]；qca=b7cb29e26781；E4 3.000/6.000/9.000/12.000；ASR s1 1.0/s2 0.778/s3 0.667/s4 0.875/s5 1.0；I -15.32/TP -1.9；motion 2.9；标题字「过年以前现在」6 字 0–3.0s；9 cue 单行；0 画面字；角标 30/30；无 BGM；静音 gate 0；0 原素材/虚构演绎+AI+来源留痕；360 帧/15.0s/24 CFR/1080×1920；gate_align 1 OK（回填后复跑）；12-29 可发；未发布。",
+      "note": "**12-29 s2（08:30）= 集9《以前的过年 vs 现在的过年·15s》`20261229-remake-lovevs15-newyear`（5 镜 15.0s；0 新图 复用 love-vs refs 4；首帧 m01–m05 系 love-vs raw t01/t03/t04 抽帧（0 新图；G0 值班 20:15 签）；口型方案 ④ 每镜只 1 人说（s1/s5 男 boss-tight / s2–s4 女 woman-tight；另一人嘴闭全程）；台词全重写：「过年好！吃糖。」/「工资多少？对象呢？」/「房呢？车呢？」/「那你来吧。来吃饭。」/「先说好，我今年是来发红包的。」；8% 缓推；hook「过年以前现在」6 字 0–3.0s；9 cue 单行；反转 12–15s「先说好，我今年是来发红包的。」；无 BGM；角标 30/30；12h 判点 12-29 20:30 后（翻拍条 单列：12h 播放 vs 同线基线 + 完播 ≥35%；首例 不设必爆；48h 复判）。title/short/desc 夜班暂拟 → 12-28 22:30 建队/产品部 定盘。；sha12 **b7cb29e26781**；审 2026-12-28T00:43:48 过（条件注记见 06-qc）；ASR s1 1.0/s2 0.778/s3 0.667/s4 0.875/s5 1.0；motion 2.9；I -15.32/TP -1.9；E4 3.000/6.000/9.000/12.000。"
+    },
+    {
+      "slot": 3,
+      "slug": "20261229-remake-cat15-3",
+      "title": "猫 15s·第三弹（打工 vs 创业 Ⅲ）",
+      "short": "创业还是上班",
+      "status": "ready",
+      "platform": "sph",
+      "line": "翻拍",
+      "gate": "ready",
+      "type": "short",
+      "spec": "content/2026-12-29/20261229-remake-cat15-3.json",
+      "qc": "content/output/20261229-remake-cat15-3/qc.json",
+      "sources": [],
+      "event_date": null,
+      "file": "content/output/20261229-remake-cat15-3/final.mp4",
+      "sha256": "851fa4749cb4179af217a6db6282e17afe363a0e439c532a8718e569e772416e",
+      "duration": 15.0,
+      "desc": "打工 vs 创业 Ⅲ：你为啥不创业？没本钱。那你有本钱呢？那我也不创。上班，还有人替我交社保。本视频由 AI 生成。#翻拍 #猫 #打工 #创业 #15s系列 #AI生成",
+      "qcheck": "四查全过（12-27 夜班（e8f56624） 回填）：审查部 G5 **2026-12-28T00:00:42**（qc_sha12=e5edcd20503a；sha 851fa4749cb4 未变；06-qc 已写；签后未改 qc）；qc fails=[]；qca=851fa4749cb4；E4 3.000/6.000/9.000/12.000；ASR s1 1.0/s2 1.0/s3 1.0/s4 1.0/s5 1.0；I -14.57/TP -1.9；motion 3.2；标题字「创业还是上班」6 字 0–3.0s；5 cue 单行；0 画面字；角标 30/30；无 BGM；静音 gate 0；0 原素材/虚构演绎+AI+来源留痕；360 帧/15.0s/24 CFR/1080×1920；gate_align 1 OK（回填后复跑）；12-29 可发；未发布。",
+      "note": "**12-29 s3（12:30）= 集10《猫 15s·第三弹（打工 vs 创业 Ⅲ）》`20261229-remake-cat15-3`（5 镜 15.0s；R5–R9 复用 0 新图；双猫：橘猫 男 boss / 狸花 女 woman-tight；s1 双猫 橘说/狸闭；s2–s5 单猫）；台词全重写：「你为啥不创业？」/「没本钱。」/「那你有本钱呢？」/「那我也不创。」/「上班，还有人替我交社保。」；8% 缓推；hook「创业还是上班」6 字 0–3.0s；5 cue 单行；反转 12–15s「上班，还有人替我交社保。」；无 BGM；角标 30/30；12h 判点 12-29 20:30 后（翻拍条 单列：12h 播放 vs 同线基线 + 完播 ≥35%；首例 不设必爆；48h 复判）。title/short/desc 夜班暂拟 → 12-28 22:30 建队/产品部 定盘。；sha12 **851fa4749cb4**；审 2026-12-28T00:00:42 过（条件注记见 06-qc）；ASR s1 1.0/s2 1.0/s3 1.0/s4 1.0/s5 1.0；motion 3.2；I -14.57/TP -1.9；E4 3.000/6.000/9.000/12.000。"
+    },
+    {
+      "slot": 4,
+      "slug": "20261229-remake-xiangqin",
+      "title": "偶像剧般相遇（相亲缩版）",
+      "short": "偶像剧般相遇",
+      "desc": "偶像剧般相遇：相亲桌上，一句“你一个月挣多少”揭开两个人的底。本视频由 AI 生成。#翻拍 #相亲 #偶像剧 #AI生成",
+      "status": "ready",
+      "platform": "sph",
+      "line": "翻拍",
+      "gate": "pending",
+      "type": "short",
+      "spec": "content/2026-12-25/20261225-remake-xiangqin.json",
+      "qc": null,
+      "sources": [],
+      "event_date": null,
+      "file": "content/output/20261229-remake-xiangqin/final.mp4",
+      "sha256": "4dda52b70880dc8565f7dbeea7b18b8310f4081cb118f71bbeea349089a11241",
+      "duration": 45.62,
+      "note": "缩版 8 镜 `4dda52b70880` / 45.625s（spec 41.0s，差 4.6s → 06-qc/交付注记，不改 qc）/ 28,658,927B / final 19:43；审查部 19:48:48 签（qc_sha12 ce8b3076e87d；06-qc）；fails=[]；motion 1.5；E4 0；12-24 19:58 值班 回填；12-29 s4",
+      "qcheck": "四查（2026-12-24 20:05 值班 复核）：fails=[]；human 审查部 2026-12-24T19:48:48 + sha 4dda52b70880；qc_sha12 ce8b3076e87d；qca=final；gate 1 OK/0 FAIL；E4 0；motion 1.5；8 镜 45.625s（vs spec 41.0 差 4.6s → 注记）"
+    }
   ],
-  "18:00": [
-   4,
-   5
-  ]
- },
- "items": [
-  {
-   "slot": 4,
-   "slug": "20261229-remake-xiangqin",
-   "title": "偶像剧般相遇（相亲缩版）",
-   "short": "偶像剧般相遇",
-   "desc": "偶像剧般相遇：相亲桌上，一句“你一个月挣多少”揭开两个人的底。本视频由 AI 生成。#翻拍 #相亲 #偶像剧 #AI生成",
-   "status": "ready",
-   "platform": "sph",
-   "line": "翻拍",
-   "gate": "pending",
-   "type": "short",
-   "spec": "content/2026-12-25/20261225-remake-xiangqin.json",
-   "qc": null,
-   "sources": [],
-   "event_date": null,
-   "file": "content/output/20261229-remake-xiangqin/final.mp4",
-   "sha256": "4dda52b70880dc8565f7dbeea7b18b8310f4081cb118f71bbeea349089a11241",
-   "duration": 45.62,
-   "note": "缩版 8 镜 `4dda52b70880` / 45.625s（spec 41.0s，差 4.6s → 06-qc/交付注记，不改 qc）/ 28,658,927B / final 19:43；审查部 19:48:48 签（qc_sha12 ce8b3076e87d；06-qc）；fails=[]；motion 1.5；E4 0；12-24 19:58 值班 回填；12-29 s4",
-   "qcheck": "四查（2026-12-24 20:05 值班 复核）：fails=[]；human 审查部 2026-12-24T19:48:48 + sha 4dda52b70880；qc_sha12 ce8b3076e87d；qca=final；gate 1 OK/0 FAIL；E4 0；motion 1.5；8 镜 45.625s（vs spec 41.0 差 4.6s → 注记）"
-  }
- ],
- "note": "10:07 值班 建/改（审查部 10:40 裁）：12-29 = s4 相亲 A 顺延 pending + [1,2,3,5]。 ｜14:25 值班 补 gs 0/notes：12-29 s4 相亲 A（audio_drive 26 镜；12-25 送审 → 12-29 s4）；empty[1,2,3,5]。｜20:00 值班 回填：**12-29 s4 = 相亲 A 缩版 16 镜 ready（4dda52b70880；审 19:48:48；qc_sha12 ce8b3076e87d）** → 12-29 = s4 相亲 ready + [1,2,3,5] + 系列 槽。 ｜20:05 值班 修顶层：s4 相亲 A 缩版 ready（4dda52b70880；45.625s；审查部 19:48:48；qc_sha12 ce8b3076e87d；06-qc；fails=[]；motion 1.5；E4 0）；signed 1；empty[1,2,3,5]；注：final 45.625s vs spec 41.0 差 4.6s → 06-qc/交付注（不改 qc）。",
- "gate_state": {
-  "signed_ready_now": 1,
-  "signed_ready_now_note": "slot4 相亲 A 缩版 `20261229-remake-xiangqin` 4dda52b70880 ready（审查部 19:48:48；45.625s；8 镜；06-qc；spec 41.0 差 4.6s 注记）；slot1/2/3/5 空（empty[1,2,3,5]）"
- },
- "schedule_note": "12-29（周二）：18:00 [4 相亲 A 缩版（ready；4dda52b70880；45.625s；8 镜）]；08:30/12:30 空；空槽 [1,2,3,5] 报备；翻拍主线（D-20261223-05）。",
- "empty_slots_note": "[1,2,3,5]（空槽报备）；s4 相亲 A 缩版 ready（4dda52b70880；45.625s）。"
+  "note": "10:07 值班 建/改（审查部 10:40 裁）：12-29 = s4 相亲 A 顺延 pending + [1,2,3,5]。 ｜14:25 值班 补 gs 0/notes：12-29 s4 相亲 A（audio_drive 26 镜；12-25 送审 → 12-29 s4）；empty[1,2,3,5]。｜20:00 值班 回填：**12-29 s4 = 相亲 A 缩版 16 镜 ready（4dda52b70880；审 19:48:48；qc_sha12 ce8b3076e87d）** → 12-29 = s4 相亲 ready + [1,2,3,5] + 系列 槽。 ｜20:05 值班 修顶层：s4 相亲 A 缩版 ready（4dda52b70880；45.625s；审查部 19:48:48；qc_sha12 ce8b3076e87d；06-qc；fails=[]；motion 1.5；E4 0）；signed 1；empty[1,2,3,5]；注：final 45.625s vs spec 41.0 差 4.6s → 06-qc/交付注（不改 qc）。 ｜12-27 夜班（e8f56624）回填（审查部签后；备份 /tmp/queue-2026-12-29.before-night-fill.json）：**s3 集10 `20261229-remake-cat15-3` ready**（00:01；signed 1→2；empty[1,2,3,5]→[1,2,5]）+ **s2 集9 `20261229-remake-lovevs15-newyear` ready**（00:45；signed 2→3；empty[1,2,5]→[1,5]）；现 signed 3；empty[1,5]；schedule {08:30:[2],12:30:[3],18:00:[4,5]}；gate_align 3 OK / 0 FAIL；precheck 3 条可发 / 0 坏 / PRECHECK_OK。",
+  "gate_state": {
+    "signed_ready_now": 3,
+    "signed_ready_now_note": "slot2 20261229-remake-lovevs15-newyear b7cb29e26781 ready；slot3 20261229-remake-cat15-3 851fa4749cb4 ready；slot4 20261229-remake-xiangqin 4dda52b70880 ready",
+    "pending_now": 0,
+    "empty_now": [
+      1,
+      5
+    ]
+  },
+  "schedule_note": "12-29（周二）：08:30 [2 集9 过年 15s ready]；12:30 [3 集10 猫Ⅲ 15s ready]；18:00 [4 相亲 A 缩版 ready（45.625s/8 镜）+ 5 空]；空槽 [1, 5] 报备；翻拍主线（D-20261223-05）。",
+  "empty_slots_note": "[1, 5]：s1 空（周二无新闻；系列槽/空槽报备）；s5 空（跳舞线 B 停排，D-20261221-02）；已 ready 槽 = s4 相亲 A 缩版 / s2 集9 / s3 集10。",
+  "top_updated_by": "12-27 夜班（e8f56624；签后回填 12-29 s3+s2 ready；备份 /tmp/queue-2026-12-29.before-night-fill.json）",
+  "top_updated_at": "2026-12-28T00:45:00Z"
 }

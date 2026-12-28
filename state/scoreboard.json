@@ -1,19 +1,19 @@
 {
- "label": "2026-12-26",
+ "label": "2026-12-27",
  "days": [
-  "2026-12-26"
+  "2026-12-27"
  ],
- "generated_at": "2026-12-26T22:40:00+00:00",
+ "generated_at": "2026-12-27T22:40:00+00:00",
  "rule": "产出25/过闸25/发布20/完播20/违规-10；奖励=资源，惩罚上限=停自选题+降卡时",
  "rows": [
   {
    "line": "其他",
-   "score": 70.0,
+   "score": 50.0,
    "produced": 3,
    "passed": 3,
    "checked": 3,
-   "published": 2,
-   "platform_full": 2,
+   "published": 0,
+   "platform_full": 0,
    "avg_completion": 0,
    "penalties": [],
    "rank": 1,

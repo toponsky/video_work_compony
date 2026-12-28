@@ -5,7 +5,6 @@
  "empty_slots": [
   2,
   3,
-  4,
   5
  ],
  "schedule": {
@@ -41,12 +40,26 @@
    "sha256": null,
    "duration": null,
    "note": "D-20261223-05：12-30 = s1 新闻 B#2（16:30 定题；20:00 出片；22:30 ready；12-29 16:30 定题 链 待排）"
+  },
+  {
+   "slot": 4,
+   "slug": "20261230-remake-jike-ep2",
+   "file": null,
+   "title": "季可2",
+   "desc": "季可 集2（翻拍 3D 漫剧）",
+   "status": "pending",
+   "platform": "sph",
+   "note": "季可 集2（spec `content/2026-12-30/20261230-remake-jike-ep2.json` 23:36；8 镜 40.0s；hook「季可出门」；首帧 8 G0 23:47）→ 12-30 s4 待产（12-28/29 夜班 产 → 12-30 白天送审 → 12-30 18:00 发；未成 → 空槽报备）",
+   "spec": "content/2026-12-30/20261230-remake-jike-ep2.json",
+   "type": "remake",
+   "line": "季可 集2（8 镜 40.0s）",
+   "duration": 40.0
   }
  ],
- "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。",
+ "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。",
  "gate_state": {
   "signed_ready_now": 0,
-  "signed_ready_now_note": "slot1 新闻 B#2 `20261230-news-weekly-b2` pending（12-29 定题；单期 12-30 08:30；B 周更 仅周三）；slot2/3/4/5 空（empty[2,3,4,5]；翻拍 按 ready 填）"
+  "signed_ready_now_note": "slot1 新闻 B#2 `20261230-news-weekly-b2` pending；slot4 季可 集2 `20261230-remake-jike-ep2` pending（spec PASS+首帧 8 G0 23:47；待产）；slot2/slot3 系列 待 产品部 12-28 12:00 前 脚本；slot5 空（empty[2,3,5]）"
  },
  "schedule_note": "12-30（周三）：08:30 [1 新闻 B#2（pending）]；12:30/18:00 空；s2/s3/s4 翻拍按 ready 填；s5 空（跳舞线 B：12-23 起主档 s5 不再新排/新产舞）；空槽 [2,3,4,5] 报备。",
  "empty_slots_note": "[2,3,4,5]（s1 新闻 B#2 pending；s2/s3/s4 翻拍按 ready 填；s5 空）；12-31 空档报备。"
