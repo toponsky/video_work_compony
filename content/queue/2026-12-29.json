@@ -47,7 +47,7 @@
    "slug": "20261229-remake-cat15-3",
    "title": "猫 15s·第三弹（打工 vs 创业 Ⅲ）",
    "short": "创业还是上班",
-   "status": "ready",
+   "status": "published_partial",
    "platform": "sph",
    "line": "翻拍",
    "gate": "ready",
@@ -61,7 +61,8 @@
    "duration": 15.0,
    "desc": "打工 vs 创业 Ⅲ：你为啥不创业？没本钱。那你有本钱呢？那我也不创。上班，还有人替我交社保。本视频由 AI 生成。#翻拍 #猫 #打工 #创业 #15s系列 #AI生成",
    "qcheck": "四查全过（12-27 夜班（e8f56624） 回填）：审查部 G5 **2026-12-28T00:00:42**（qc_sha12=e5edcd20503a；sha 851fa4749cb4 未变；06-qc 已写；签后未改 qc）；qc fails=[]；qca=851fa4749cb4；E4 3.000/6.000/9.000/12.000；ASR s1 1.0/s2 1.0/s3 1.0/s4 1.0/s5 1.0；I -14.57/TP -1.9；motion 3.2；标题字「创业还是上班」6 字 0–3.0s；5 cue 单行；0 画面字；角标 30/30；无 BGM；静音 gate 0；0 原素材/虚构演绎+AI+来源留痕；360 帧/15.0s/24 CFR/1080×1920；gate_align 1 OK（回填后复跑）；12-29 可发；未发布。｜建队 12-28 22:30 四查 PASS：qc 存在/fails=[]/审查部六项/qc 新于 final（+1m10s）/sha 851fa4749cb4 三方一致/qc_sha12 e5edcd20503a 重算一致/gate_align 1 OK 0 FAIL/precheck 可发。",
-   "note": "**12-29 s3（12:30）= 集10《猫 15s·第三弹（打工 vs 创业 Ⅲ）》`20261229-remake-cat15-3`（5 镜 15.0s；R5–R9 复用 0 新图；双猫：橘猫 男 boss / 狸花 女 woman-tight；s1 双猫 橘说/狸闭；s2–s5 单猫）；台词全重写：「你为啥不创业？」/「没本钱。」/「那你有本钱呢？」/「那我也不创。」/「上班，还有人替我交社保。」；8% 缓推；hook「创业还是上班」6 字 0–3.0s；5 cue 单行；反转 12–15s「上班，还有人替我交社保。」；无 BGM；角标 30/30；12h 判点 12-29 20:30 后（翻拍条 单列：12h 播放 vs 同线基线 + 完播 ≥35%；首例 不设必爆；48h 复判）。title/short/desc 建队 12-28 22:30 定盘沿用（与 demands/2026-12-28-tonight.md §八一致；gate_align 校验通过）。；sha12 **851fa4749cb4**；审 2026-12-28T00:00:42 过（条件注记见 06-qc）；ASR s1 1.0/s2 1.0/s3 1.0/s4 1.0/s5 1.0；motion 3.2；I -14.57/TP -1.9；E4 3.000/6.000/9.000/12.000。"
+   "note": "**12-29 s3（12:30）= 集10《猫 15s·第三弹（打工 vs 创业 Ⅲ）》`20261229-remake-cat15-3`（5 镜 15.0s；R5–R9 复用 0 新图；双猫：橘猫 男 boss / 狸花 女 woman-tight；s1 双猫 橘说/狸闭；s2–s5 单猫）；台词全重写：「你为啥不创业？」/「没本钱。」/「那你有本钱呢？」/「那我也不创。」/「上班，还有人替我交社保。」；8% 缓推；hook「创业还是上班」6 字 0–3.0s；5 cue 单行；反转 12–15s「上班，还有人替我交社保。」；无 BGM；角标 30/30；12h 判点 12-29 20:30 后（翻拍条 单列：12h 播放 vs 同线基线 + 完播 ≥35%；首例 不设必爆；48h 复判）。title/short/desc 建队 12-28 22:30 定盘沿用（与 demands/2026-12-28-tonight.md §八一致；gate_align 校验通过）。；sha12 **851fa4749cb4**；审 2026-12-28T00:00:42 过（条件注记见 06-qc）；ASR s1 1.0/s2 1.0/s3 1.0/s4 1.0/s5 1.0；motion 3.2；I -14.57/TP -1.9；E4 3.000/6.000/9.000/12.000。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph",
+   "published_at": "2026-12-29T12:31:15.828515+00:00"
   },
   {
    "slot": 4,
@@ -69,7 +70,7 @@
    "title": "偶像剧般相遇（相亲缩版）",
    "short": "偶像剧般相遇",
    "desc": "偶像剧般相遇：相亲桌上，一句“你一个月挣多少”揭开两个人的底。本视频由 AI 生成。#翻拍 #相亲 #偶像剧 #AI生成",
-   "status": "ready",
+   "status": "published_partial",
    "platform": "sph",
    "line": "翻拍",
    "gate": "ready",
@@ -81,8 +82,9 @@
    "file": "content/output/20261229-remake-xiangqin/final.mp4",
    "sha256": "4dda52b70880dc8565f7dbeea7b18b8310f4081cb118f71bbeea349089a11241",
    "duration": 45.62,
-   "note": "**12-29 s4（18:00）= 相亲 A 缩版 16 镜 `4dda52b70880` / 45.625s**（1095 帧/24 CFR/1080×1920；12-29 16 镜 spec 合计 45.6s ✓；06-qc 12-24 补记「8 镜 vs spec 41.0」系缩版前旧注、留档不改，以 16 镜/45.625s 为准）/ 28,658,927B / final 19:43:06；审查部 2026-12-24T19:48:48 签（qc_sha12 ce8b3076e87d；06-qc「过·条件注记」）；fails=[]；motion 1.5；E4 0（15 边界）；I −15.6；TP −1.9；12h 判点 12-30 06:00 后；12-24 19:58 值班 回填；建队 12-28 22:30 清 stale（qc=null→路径、gate=pending→ready、note 8→16 镜、spec 27 镜→16 镜）。",
-   "qcheck": "四查（2026-12-24 20:05 值班 复核 + 12-28 22:30 建队班 重核）：fails=[]；human 审查部 2026-12-24T19:48:48 + sha 4dda52b70880；qc_sha12 ce8b3076e87d 重算一致；qca=final sha 三方一致；gate 1 OK/0 FAIL；E4 0；motion 1.5；16 镜 45.625s（= 12-29 spec 45.6s ✓）；qc 新于 final（+5m42s）；06-qc 在；gate_align 1 OK 0 FAIL/precheck 可发。"
+   "note": "**12-29 s4（18:00）= 相亲 A 缩版 16 镜 `4dda52b70880` / 45.625s**（1095 帧/24 CFR/1080×1920；12-29 16 镜 spec 合计 45.6s ✓；06-qc 12-24 补记「8 镜 vs spec 41.0」系缩版前旧注、留档不改，以 16 镜/45.625s 为准）/ 28,658,927B / final 19:43:06；审查部 2026-12-24T19:48:48 签（qc_sha12 ce8b3076e87d；06-qc「过·条件注记」）；fails=[]；motion 1.5；E4 0（15 边界）；I −15.6；TP −1.9；12h 判点 12-30 06:00 后；12-24 19:58 值班 回填；建队 12-28 22:30 清 stale（qc=null→路径、gate=pending→ready、note 8→16 镜、spec 27 镜→16 镜）。｜缺视频号(300342)，已降级发抖音+小红书，待补 sph",
+   "qcheck": "四查（2026-12-24 20:05 值班 复核 + 12-28 22:30 建队班 重核）：fails=[]；human 审查部 2026-12-24T19:48:48 + sha 4dda52b70880；qc_sha12 ce8b3076e87d 重算一致；qca=final sha 三方一致；gate 1 OK/0 FAIL；E4 0；motion 1.5；16 镜 45.625s（= 12-29 spec 45.6s ✓）；qc 新于 final（+5m42s）；06-qc 在；gate_align 1 OK 0 FAIL/precheck 可发。",
+   "published_at": "2026-12-29T18:01:15.845170+00:00"
   }
  ],
  "note": "10:07 值班 建/改（审查部 10:40 裁）：12-29 = s4 相亲 A 顺延 pending + [1,2,3,5]。 ｜14:25 值班 补 gs 0/notes：12-29 s4 相亲 A（audio_drive 26 镜；12-25 送审 → 12-29 s4）；empty[1,2,3,5]。｜20:00 值班 回填：**12-29 s4 = 相亲 A 缩版 16 镜 ready（4dda52b70880；审 19:48:48；qc_sha12 ce8b3076e87d）** → 12-29 = s4 相亲 ready + [1,2,3,5] + 系列 槽。 ｜20:05 值班 修顶层：s4 相亲 A 缩版 ready（4dda52b70880；45.625s；审查部 19:48:48；qc_sha12 ce8b3076e87d；06-qc；fails=[]；motion 1.5；E4 0）；signed 1；empty[1,2,3,5]；注：final 45.625s vs spec 41.0 差 4.6s → 06-qc/交付注（不改 qc）。 ｜12-27 夜班（e8f56624）回填（审查部签后；备份 /tmp/queue-2026-12-29.before-night-fill.json）：**s3 集10 `20261229-remake-cat15-3` ready**（00:01；signed 1→2；empty[1,2,3,5]→[1,2,5]）+ **s2 集9 `20261229-remake-lovevs15-newyear` ready**（00:45；signed 2→3；empty[1,2,5]→[1,5]）；现 signed 3；empty[1,5]；schedule {08:30:[2],12:30:[3],18:00:[4,5]}；gate_align 3 OK / 0 FAIL；precheck 3 条可发 / 0 坏 / PRECHECK_OK。｜12-28 22:30 开发部建队班 定盘：12-29 = 3 ready（s2 集9 / s3 集10 / s4 相亲 A 缩版 16 镜）+ empty[1,5]；schedule={08:30:[1,2],12:30:[3],18:00:[4,5]}；s4 stale 已清（qc=null→路径、gate=pending→ready、note 8→16 镜、spec 27→16 镜）；四查 3/3、gate_align 3 OK/0 FAIL、precheck 3 可发/0 坏/0 待渲；不硬凑、不挪已排片。demand 头部/§二/§六/§八标题写 empty[1,2,3,5] 为旧态笔误，按表+3 ready 实排=empty[1,5]。备份 content/queue/2026-12-29.json.bak-before-2230-1228。",

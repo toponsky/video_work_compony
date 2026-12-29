@@ -83,7 +83,7 @@ def main():
               ensure_ascii=False, indent=1)
 
     lines = ["# 逐句口播可懂度表", "",
-             f"- 模型：{a.model}｜生成：{out['generated_at']}｜句数：{len(results)}",
+             f"- 模型：**{a.model} = 粗筛**（D-20261214-19，不是判据）｜medium：**未核**｜生成：{out['generated_at']}｜句数：{len(results)}",
              f"- ⚠️ 相似度 <0.90 的句子：**{len(bad)}** 句（供人工抽听，不是结论）", "",
              "| # | 文件 | sim | 原文本 | ASR 转写 | 备注 |", "|---|---|---|---|---|---|"]
     for i, x in enumerate(results, 1):

@@ -1519,6 +1519,38 @@
    "status": "success",
    "error": "",
    "at": "2026-12-29T08:31:35"
+  },
+  "20261229-remake-cat15-3|2026-12-29|douyin": {
+   "slug": "20261229-remake-cat15-3",
+   "day": "2026-12-29",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-29T12:30:53"
+  },
+  "20261229-remake-cat15-3|2026-12-29|xhs": {
+   "slug": "20261229-remake-cat15-3",
+   "day": "2026-12-29",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-29T12:31:15"
+  },
+  "20261229-remake-xiangqin|2026-12-29|douyin": {
+   "slug": "20261229-remake-xiangqin",
+   "day": "2026-12-29",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-29T18:00:52"
+  },
+  "20261229-remake-xiangqin|2026-12-29|xhs": {
+   "slug": "20261229-remake-xiangqin",
+   "day": "2026-12-29",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-29T18:01:15"
   }
  }
 }
