@@ -51,23 +51,32 @@
   {
    "slot": 4,
    "slug": "20261230-remake-jike-ep2",
-   "file": null,
-   "title": "季可2",
-   "desc": "季可 集2（翻拍 3D 漫剧）",
-   "status": "pending",
+   "title": "季可 集2《出门》（3D 漫剧 40s 8 镜）",
+   "short": "季可 集2 出门",
+   "status": "ready",
    "platform": "sph",
+   "line": "翻拍",
+   "gate": "ready",
+   "type": "short",
    "spec": "content/2026-12-30/20261230-remake-jike-ep2.json",
-   "type": "remake",
-   "line": "季可 集2（8 镜 40.0s）",
+   "qc": "content/output/20261230-remake-jike-ep2/qc.json",
+   "sources": [],
+   "event_date": null,
+   "file": "content/output/20261230-remake-jike-ep2/final.mp4",
+   "sha256": "7f37460af176",
    "duration": 40.0,
-   "note": "季可 集2（spec 23:36；8 镜 40.0s；hook「季可出门」；首帧 8 G0 23:47）→ 12-30 s4 待产（12-28/29 夜班 产 → 12-30 白天送审 → 12-30 18:00 发；未成 → 空槽报备）"
+   "desc": "季可 集2：妈催出门、姐补刀，季可戴着耳机一句「即刻」——3D 漫剧 40s。本视频由 AI 生成。#季可 #3D漫剧 #AI生成",
+   "qcheck": "四查（2026-12-29 10:25 值班 回填）：fails=[]；human 审查部 2026-12-29T01:48:07 + sha 7f37460af176；40.0s；E4 0；3+4=7 遍；gate 3 OK/0 FAIL",
+   "note": "**12-30 s4（18:00）= 季可 集2《出门》`20261230-remake-jike-ep2`（8 镜 40.0s；960 帧；3D 漫剧 + audio_drive 每镜单说话人；**3+4=7 遍**（s7「季可？」3 遍 + s8「即刻。」4 遍；审点 16→8→7；审查部 06:25 批；值班 01:19 落）；s7 用 3 遍 VO（0.20/2.66/5.10）+ j07v3、s8 用 ep2 vo08 + j08v2；0 画面字；标题字「季可出门」4 字 0–3.0s；10 cue 单行（s7「季可？季可？」26.15–29.40 + 「季可？」31.05–32.10）；角标 30/30；无 BGM/粉噪；E4 7 切点 镜内 0；test_only 同集1；台词全重写 LCS vs 原片 ASR 最长 2 字、0 处 ≥8；家庭冲突仅喜剧夸张；AI 标识+虚构演绎+来源留痕）。ASR 波动留痕：final3 首测 fails=2（s7 0.429 / s8 0.163＝whisper 循环×44）/复测 fails=[]（s7 0.50/s8 1.0），按 D-20261228-01 不允重跑取稳、不采；改走 3 遍 + s8 回原 VO（final4，strict_qc 1 次）。title/short/desc 夜班暂拟 → 12-29 22:30 建队/产品部 定盘。sha12 **7f37460af176**；审 2026-12-29T01:48:07 过（条件注记见 06-qc）；ASR s1 0.8/s2 0.5/s3 1.0/s4 1.0/s5 0.833/s6 0.5/s7 0.5/s8 0.571；motion 1.5；I -15.2/TP -1.9；E4 5.000/8.500/12.500/16.500/22.500/26.000/34.000。"
   }
  ],
- "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜15:55 值班 按 值班/新闻组 裁改 12-30 队：s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B`（同片 1 签+标题变体注记；test_only；pair=news-b2-ab；39.0s）；s4 季可 集2；empty[3,5]（s3 空槽报备）；s1 CTA/落点 按 5 红线（来源 Finance 12-28 发文 gov.ie；落点 Revenue 在线申领）。",
+ "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜15:55 值班 按 值班/新闻组 裁改 12-30 队：s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B`（同片 1 签+标题变体注记；test_only；pair=news-b2-ab；39.0s）；s4 季可 集2；empty[3,5]（s3 空槽报备）；s1 CTA/落点 按 5 红线（来源 Finance 12-28 发文 gov.ie；落点 Revenue 在线申领）。 ｜12-28 夜班（62fd9909）回填：**s4 `20261230-remake-jike-ep2` ready**（审查部签后）；signed 1；empty [3, 5]；备份 /tmp/queue-2026-12-30.before-night-fill.json；12-29 queue 未动。 ｜10:25 值班 回填 s4 季可 集2 ready（7f37460af176；审查部 01:48:07；40.0s）+ 修顶层 signed 1；12-30 = s1 A + s2 B + s4 季可 ready + [3,5]（s3 系列未交 → 空槽报备）。",
  "gate_state": {
-  "signed_ready_now": 0,
-  "signed_ready_now_note": "slot1 新闻 B#2 A 20261230-news-b2-A pending（39.0s；12-29 16:30 定题 M1 首推/入籍若合规换）；slot2 B 变体 pending（同片 1 签+标题变体；pair=news-b2-ab）；slot4 季可 集2 pending；slot3 空（系列脚本 未交 → 空槽报备）；slot5 空（empty[3,5]）"
+  "signed_ready_now": 1,
+  "signed_ready_now_note": "slot4 季可 集2 `20261230-remake-jike-ep2` 7f37460af176 ready（审查部 01:48:07；40.0s；3+4=7 遍）；slot1 新闻 B#2 A `20261230-news-b2-A` pending（12-29 16:30 定题 M1 待 审查部共认/入籍优先）；slot2 B 变体 pending（同片 1 签+标题变体；pair=news-b2-ab）；slot3/slot5 空（系列脚本 未交 → 空槽报备；empty[3,5]）"
  },
- "schedule_note": "12-30（周三）：08:30 [1 A + 2 B（同片 标题变体；1 签）]；12:30 空（s3 系列未交 → 空槽报备）；18:00 [4 季可 集2]；s5 空；empty[3,5]。",
- "empty_slots_note": "[2,3,4,5]（s1 新闻 B#2 pending；s2/s3/s4 翻拍按 ready 填；s5 空）；12-31 空档报备。"
+ "schedule_note": "12-30（周三）：08:30 [1 A + 2 B（同片 标题变体；1 签）]；12:30 空（s3 系列未交 → 空槽报备）；18:00 [4 季可 集2（ready；7f37460af176；40.0s）]；s5 空；empty[3,5]。",
+ "empty_slots_note": "[3,5]：s3 空（12-30 系列脚本 12-29 12:00 未交 → 空槽报备）；s5 空（跳舞线收线 D-20261228-01）；s1/s2 新闻 pending（12-29 16:30 定题）；s4 季可 集2 ready。",
+ "top_updated_by": "12-28 夜班（62fd9909；签后回填 12-30 s4；备份 /tmp/queue-2026-12-30.before-night-fill.json）",
+ "top_updated_at": "2026-12-29T01:50:00Z"
 }

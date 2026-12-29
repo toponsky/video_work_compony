@@ -115,7 +115,7 @@
    "start": 26.0,
    "end": 34.0,
    "frames": 192,
-   "line": "季可？季可？季可？季可？",
+   "line": "季可？季可？季可？",
    "action": "Sister puts her hands on her hips and shouts his name four times, faster each time.",
    "first_frame": "content/output/20261230-remake-jike-ep2/firstframes/s07.png",
    "voice": "mm-lively",
@@ -123,7 +123,9 @@
    "h3_prompt": "integrated_multimodal_description: single continuous take, slow gentle push-in, medium shot, one clean frame, no cuts. 3D Chinese comic-drama look: stylized 3D cartoon characters with clean rendering, soft skin shading, big expressive eyes, NOT 2D hand-drawn, NOT live action. Same three characters in every shot, faces and outfits identical to the reference images. Characters: mother (45-50, short curly hair, purple knit sweater under a floral print apron, quick-tempered), Jike (20-25, grey hoodie, big over-ear headphones, deadpan), older sister (18-22, high ponytail, light blue denim jacket over a white tee, arms crossed, sarcastic). Set: a Chinese apartment living room; the wooden front door and a small shoe cabinet are on one side, and the living room has a grey sofa, a wooden dining table with home-cooked dishes, a rice cooker without any logo, a wall-mounted TV with a BLANK glowing screen with NO readable text or numbers, shelves with a potted plant, warm ceiling lamp. Staging: medium shot, camera slowly pushes in (gentle push-in); only the current speaker moves their lips, the other characters stay silent with closed mouths and only small silent reactions; keep lips and face fully visible. Continuity: same three characters, same outfits, same room and warm lighting in every shot; no on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Scene: living room and entryway, warm light. 姐叉腰连喊四遍，一遍比一遍快. Only the sister speaks: her mouth opens and moves clearly for each of the four calls, with a clear pause between calls; she keeps her hands on her hips and faces the camera. At 00:00.20: <d>[Chinese] 季可？季可？</d> then after a pause <d>[Chinese] 季可？季可？</d> Say it four times, natural Mandarin; nothing else is spoken.",
    "seed": 88630007,
    "native": false,
-   "ref": "content/output/20261230-remake-jike-ep2/firstframes/s07.png"
+   "ref": "content/output/20261230-remake-jike-ep2/firstframes/s07.png",
+   "audio": "vo/s07.wav",
+   "note": " 4+4→3+4=7 遍（值班/审查部 2026-12-28 批；3 遍 ASR「既可」×3 稳；画面 j07v3 重渲 3 次 张嘴）"
   },
   {
    "n": 8,
