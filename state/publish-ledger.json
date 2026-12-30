@@ -1551,6 +1551,54 @@
    "status": "success",
    "error": "",
    "at": "2026-12-29T18:01:15"
+  },
+  "20261230-news-b2-A|2026-12-30|douyin": {
+   "slug": "20261230-news-b2-A",
+   "day": "2026-12-30",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T08:30:58"
+  },
+  "20261230-news-b2-A|2026-12-30|xhs": {
+   "slug": "20261230-news-b2-A",
+   "day": "2026-12-30",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T08:31:20"
+  },
+  "20261230-news-b2-B|2026-12-30|douyin": {
+   "slug": "20261230-news-b2-B",
+   "day": "2026-12-30",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T08:32:32"
+  },
+  "20261230-news-b2-B|2026-12-30|xhs": {
+   "slug": "20261230-news-b2-B",
+   "day": "2026-12-30",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T08:32:52"
+  },
+  "20261230-remake-jike-ep2|2026-12-30|douyin": {
+   "slug": "20261230-remake-jike-ep2",
+   "day": "2026-12-30",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T18:03:07"
+  },
+  "20261230-remake-jike-ep2|2026-12-30|xhs": {
+   "slug": "20261230-remake-jike-ep2",
+   "day": "2026-12-30",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-30T18:03:30"
   }
  }
 }

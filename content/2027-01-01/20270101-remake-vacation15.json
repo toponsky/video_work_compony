@@ -1,0 +1,163 @@
+{
+ "slug": "20270101-remake-vacation15",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "以前的放假 vs 现在的放假（15s）",
+ "hook": "放假",
+ "hook_sec": 3.0,
+ "hook_line": "以前放假，睡到自然醒就行。",
+ "reveal_line": "先说好，我上班比放假轻松。",
+ "end_hook": "先说好，我上班比放假轻松。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-30 18:00 搞笑组出 spec（15s 系列 集14，01-01 s2）；5 镜 ×3.0s=15.0s；每镜 1 人 1–2 句；refs 复用（0 新图）；first_frame=refs；audio_drive 每镜 1 轨 VO；标题字「放假」0–3.0s；反转 12–15s「先说好，我上班比放假轻松。」；E4 cut-map 3/6/9/12；无 BGM；字幕单行；台词按 series 表现成文本（红线自动检）；AI 标识+虚构演绎+来源留痕。｜2026-12-30 18:30 first_frame 换 firstframes/m01–m05（原 R3-room 空景无人）；抽帧 0 新图；t02 有烧字幕禁用。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "以前放假，睡到自然醒就行。",
+   "action": "The man lounges on the sofa and says lazily; the woman stands nearby arms crossed.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20270101-remake-vacation15/firstframes/m01.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man lounges on the sofa and says lazily; the woman stands nearby arms crossed. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88570001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "放假几天？",
+   "action": "The woman leans in and asks, deadpan.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20270101-remake-vacation15/firstframes/m02.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman leans in and asks, deadpan. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88570002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "家务谁干？",
+   "action": "The woman keeps asking, ticking off on her fingers.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20270101-remake-vacation15/firstframes/m03.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman keeps asking, ticking off on her fingers. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88570003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "我干，我干还不行吗。",
+   "action": "The man raises both hands in surrender.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20270101-remake-vacation15/firstframes/m04.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man raises both hands in surrender. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88570004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "先说好，我上班比放假轻松。",
+   "action": "The man looks at camera and delivers the final line; the woman freezes.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20270101-remake-vacation15/firstframes/m05.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man looks at camera and delivers the final line; the woman freezes. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88570005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列（demands/2026-12-24-remake-15s-series.md）；love-vs refs 4 复用",
+  "source_id": "20270101-remake-vacation15",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-20-rednote-love-vs.asr.txt",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「先说好，我上班比放假轻松。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "content/output/20261223-remake-lovevs/refs-lovevs/（复用；0 新图）",
+  "rewritten_lines": [
+   "以前放假，睡到自然醒就行。",
+   "放假几天？",
+   "家务谁干？",
+   "我干，我干还不行吗。",
+   "先说好，我上班比放假轻松。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05）",
+  "evidence": "L2：demands/2026-12-24-remake-15s-series.md",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}
