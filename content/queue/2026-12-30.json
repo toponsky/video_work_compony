@@ -40,8 +40,8 @@
    "event_date": "2026-12-28",
    "sha256": "d0afdf211432",
    "duration": 39.0,
-   "qcheck": "四查（2026-12-29 17:45 值班 复核）：fails=[]；human 审查部 2026-12-29T17:29:34 + sha d0afdf211432；qc_sha12 cf51aaea5ad9；E4 []; BADGE 30/30；−16.12 LUFS；39.000s/936 帧；gate 3 OK/0 FAIL",
-   "note": "**12-30 s1（08:30）= B#2（M1 Rent Tax Credit / Rent-a-Room）**A《租房的人注意：抵税只多 150 欧》`20261230-news-b2-A`（39.0s/936 帧；7 段：hook 5.75 + c1 8.0 + c2 5.75 + c3 5.0 + m2 6.75 + land 3.75 + end 4.0；3 DH + 3 卡 + end；0–3s 大字「空房免税多 2000」+ 数字条；全片角标 30/30；7 cue 单行；0 画面字；图卡段无字幕；A/B 同片同 sha 同 1 签 + 标题变体注记（pair news-b2-ab；test_only；A s1 / B s2；封面不做变量；08:30 同批同池；12h/48h 分列、归因不混报）；event_date 2026-12-28（Finance 12-28 发文 → 12-30 08:30 ≈ 48h ≤72h）；根 = 成片/签核/证据；12h 判点 12-30 20:30 后（完播 ≥10% 且 [首格 ≤11s 且首格点 ≥30%] 或 播放 ≥450；<190 低播异常）；48h 01-01 08:30 后；sha12 `d0afdf211432`；审 2026-12-29T17:29:34 过（条件注记见 06-qc）；ASR s1 0.974/s2 1.0/s3 1.0/s4 1.0/s5 0.964/s6 0.882；I -16.12/TP -4.5；motion 1.3；E4 5.75/13.75/19.50/24.50/31.25/35.00。"
+   "qcheck": "四查（2026-12-29 17:45 值班 复核）：fails=[]；human 审查部 2026-12-29T17:29:34 + sha d0afdf211432；qc_sha12 cf51aaea5ad9；E4 []; BADGE 30/30；−16.12 LUFS；39.000s/936 帧；gate 3 OK/0 FAIL｜建队 12-29 22:30 四查 PASS：qc 存在/fails=[]/审查部六项/qc 新于 final（+8m58s）/sha 三方一致/qc_sha12 重算一致/_qc_writer.at=签核时间/06-qc 在/gate 3 OK 0 FAIL/precheck 可发。",
+   "note": "**12-30 s1（08:30）= B#2（M1 Rent Tax Credit / Rent-a-Room）**A《租房的人注意：抵税只多 150 欧》`20261230-news-b2-A`（39.0s/936 帧；7 段：hook 5.75 + c1 8.0 + c2 5.75 + c3 5.0 + m2 6.75 + land 3.75 + end 4.0；3 DH + 3 卡 + end；0–3s 大字「空房免税多 2000」+ 数字条；全片角标 30/30；7 cue 单行；0 画面字；图卡段无字幕；A/B 同片同 sha 同 1 签 + 标题变体注记（pair news-b2-ab；test_only；A s1 / B s2；封面不做变量；08:30 同批同池；12h/48h 分列、归因不混报）；event_date 2026-12-28（Finance 12-28 发文 → 12-30 08:30 ≈ 48h ≤72h）；根 = 成片/签核/证据；12h 判点 12-30 20:35 后（A/B 分列）（完播 ≥10% 且 [首格 ≤11s 且首格点 ≥30%] 或 播放 ≥450；<190 低播异常）；48h 01-01 08:30 后；sha12 `d0afdf211432`；审 2026-12-29T17:29:34 过（条件注记见 06-qc）；ASR s1 0.974/s2 1.0/s3 1.0/s4 1.0/s5 0.964/s6 0.882；I -16.12/TP -4.5；motion 1.3；E4 5.75/13.75/19.50/24.50/31.25/35.00。"
   },
   {
    "slot": 2,
@@ -63,8 +63,8 @@
    "event_date": "2026-12-28",
    "sha256": "d0afdf211432",
    "duration": 39.0,
-   "qcheck": "四查（2026-12-29 17:45 值班 复核）：fails=[]；human 审查部 2026-12-29T17:29:34 + sha d0afdf211432；qc_sha12 cf51aaea5ad9；E4 []; BADGE 30/30；−16.12 LUFS；39.000s/936 帧；gate 3 OK/0 FAIL",
-   "note": "**12-30 s2（08:30）= B#2（M1 Rent Tax Credit / Rent-a-Room）**B《1 月 1 日起，租房抵税 1,150 欧》`20261230-news-b2-B`（39.0s/936 帧；7 段：hook 5.75 + c1 8.0 + c2 5.75 + c3 5.0 + m2 6.75 + land 3.75 + end 4.0；3 DH + 3 卡 + end；0–3s 大字「空房免税多 2000」+ 数字条；全片角标 30/30；7 cue 单行；0 画面字；图卡段无字幕；A/B 同片同 sha 同 1 签 + 标题变体注记（pair news-b2-ab；test_only；A s1 / B s2；封面不做变量；08:30 同批同池；12h/48h 分列、归因不混报）；event_date 2026-12-28（Finance 12-28 发文 → 12-30 08:30 ≈ 48h ≤72h）；B 目录 = A 同文件同签副本（README-b2-B.md）；12h 判点 12-30 20:30 后（完播 ≥10% 且 [首格 ≤11s 且首格点 ≥30%] 或 播放 ≥450；<190 低播异常）；48h 01-01 08:30 后；sha12 `d0afdf211432`；审 2026-12-29T17:29:34 过（条件注记见 06-qc）；ASR s1 0.974/s2 1.0/s3 1.0/s4 1.0/s5 0.964/s6 0.882；I -16.12/TP -4.5；motion 1.3；E4 5.75/13.75/19.50/24.50/31.25/35.00。"
+   "qcheck": "四查（2026-12-29 17:45 值班 复核）：fails=[]；human 审查部 2026-12-29T17:29:34 + sha d0afdf211432；qc_sha12 cf51aaea5ad9；E4 []; BADGE 30/30；−16.12 LUFS；39.000s/936 帧；gate 3 OK/0 FAIL｜建队 12-29 22:30 四查 PASS：qc 存在/fails=[]/审查部六项/qc 新于 final（+8m58s）/sha 三方一致/qc_sha12 重算一致/_qc_writer.at=签核时间/06-qc 在/gate 3 OK 0 FAIL/precheck 可发。",
+   "note": "**12-30 s2（08:30）= B#2（M1 Rent Tax Credit / Rent-a-Room）**B《1 月 1 日起，租房抵税 1,150 欧》`20261230-news-b2-B`（39.0s/936 帧；7 段：hook 5.75 + c1 8.0 + c2 5.75 + c3 5.0 + m2 6.75 + land 3.75 + end 4.0；3 DH + 3 卡 + end；0–3s 大字「空房免税多 2000」+ 数字条；全片角标 30/30；7 cue 单行；0 画面字；图卡段无字幕；A/B 同片同 sha 同 1 签 + 标题变体注记（pair news-b2-ab；test_only；A s1 / B s2；封面不做变量；08:30 同批同池；12h/48h 分列、归因不混报）；event_date 2026-12-28（Finance 12-28 发文 → 12-30 08:30 ≈ 48h ≤72h）；B 目录 = A 同文件同签副本（README-b2-B.md）；12h 判点 12-30 20:35 后（A/B 分列）（完播 ≥10% 且 [首格 ≤11s 且首格点 ≥30%] 或 播放 ≥450；<190 低播异常）；48h 01-01 08:30 后；sha12 `d0afdf211432`；审 2026-12-29T17:29:34 过（条件注记见 06-qc）；ASR s1 0.974/s2 1.0/s3 1.0/s4 1.0/s5 0.964/s6 0.882；I -16.12/TP -4.5；motion 1.3；E4 5.75/13.75/19.50/24.50/31.25/35.00。"
   },
   {
    "slot": 4,
@@ -84,17 +84,232 @@
    "sha256": "7f37460af176",
    "duration": 40.0,
    "desc": "季可 集2：妈催出门、姐补刀，季可戴着耳机一句「即刻」——3D 漫剧 40s。本视频由 AI 生成。#季可 #3D漫剧 #AI生成",
-   "qcheck": "四查（2026-12-29 10:25 值班 回填）：fails=[]；human 审查部 2026-12-29T01:48:07 + sha 7f37460af176；40.0s；E4 0；3+4=7 遍；gate 3 OK/0 FAIL",
-   "note": "**12-30 s4（18:00）= 季可 集2《出门》`20261230-remake-jike-ep2`（8 镜 40.0s；960 帧；3D 漫剧 + audio_drive 每镜单说话人；**3+4=7 遍**（s7「季可？」3 遍 + s8「即刻。」4 遍；审点 16→8→7；审查部 06:25 批；值班 01:19 落）；s7 用 3 遍 VO（0.20/2.66/5.10）+ j07v3、s8 用 ep2 vo08 + j08v2；0 画面字；标题字「季可出门」4 字 0–3.0s；10 cue 单行（s7「季可？季可？」26.15–29.40 + 「季可？」31.05–32.10）；角标 30/30；无 BGM/粉噪；E4 7 切点 镜内 0；test_only 同集1；台词全重写 LCS vs 原片 ASR 最长 2 字、0 处 ≥8；家庭冲突仅喜剧夸张；AI 标识+虚构演绎+来源留痕）。ASR 波动留痕：final3 首测 fails=2（s7 0.429 / s8 0.163＝whisper 循环×44）/复测 fails=[]（s7 0.50/s8 1.0），按 D-20261228-01 不允重跑取稳、不采；改走 3 遍 + s8 回原 VO（final4，strict_qc 1 次）。title/short/desc 夜班暂拟 → 12-29 22:30 建队/产品部 定盘。sha12 **7f37460af176**；审 2026-12-29T01:48:07 过（条件注记见 06-qc）；ASR s1 0.8/s2 0.5/s3 1.0/s4 1.0/s5 0.833/s6 0.5/s7 0.5/s8 0.571；motion 1.5；I -15.2/TP -1.9；E4 5.000/8.500/12.500/16.500/22.500/26.000/34.000。"
+   "qcheck": "四查（2026-12-29 10:25 值班 回填）：fails=[]；human 审查部 2026-12-29T01:48:07 + sha 7f37460af176；40.0s；E4 0；3+4=7 遍；gate 3 OK/0 FAIL｜建队 12-29 22:30 四查 PASS：qc 存在/fails=[]/审查部六项/qc 新于 final（+1m39s）/sha 三方一致/qc_sha12 重算一致/_qc_writer.at=签核时间/06-qc 在/gate 3 OK 0 FAIL/precheck 可发。",
+   "note": "**12-30 s4（18:00）= 季可 集2《出门》`20261230-remake-jike-ep2`（8 镜 40.0s；960 帧；3D 漫剧 + audio_drive 每镜单说话人；**3+4=7 遍**（s7「季可？」3 遍 + s8「即刻。」4 遍；审点 16→8→7；审查部 06:25 批；值班 01:19 落）；s7 用 3 遍 VO（0.20/2.66/5.10）+ j07v3、s8 用 ep2 vo08 + j08v2；0 画面字；标题字「季可出门」4 字 0–3.0s；10 cue 单行（s7「季可？季可？」26.15–29.40 + 「季可？」31.05–32.10）；角标 30/30；无 BGM/粉噪；E4 7 切点 镜内 0；test_only 同集1；台词全重写 LCS vs 原片 ASR 最长 2 字、0 处 ≥8；家庭冲突仅喜剧夸张；AI 标识+虚构演绎+来源留痕）。ASR 波动留痕：final3 首测 fails=2（s7 0.429 / s8 0.163＝whisper 循环×44）/复测 fails=[]（s7 0.50/s8 1.0），按 D-20261228-01 不允重跑取稳、不采；改走 3 遍 + s8 回原 VO（final4，strict_qc 1 次）。title/short/desc 建队 12-29 22:30 定盘沿用（集1 同口径；demand §八 片名《季可》集2《出门》）。sha12 **7f37460af176**；审 2026-12-29T01:48:07 过（条件注记见 06-qc）；ASR s1 0.8/s2 0.5/s3 1.0/s4 1.0/s5 0.833/s6 0.5/s7 0.5/s8 0.571；motion 1.5；I -15.2/TP -1.9；E4 5.000/8.500/12.500/16.500/22.500/26.000/34.000。"
   }
  ],
- "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜15:55 值班 按 值班/新闻组 裁改 12-30 队：s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B`（同片 1 签+标题变体注记；test_only；pair=news-b2-ab；39.0s）；s4 季可 集2；empty[3,5]（s3 空槽报备）；s1 CTA/落点 按 5 红线（来源 Finance 12-28 发文 gov.ie；落点 Revenue 在线申领）。 ｜12-28 夜班（62fd9909）回填：**s4 `20261230-remake-jike-ep2` ready**（审查部签后）；signed 1；empty [3, 5]；备份 /tmp/queue-2026-12-30.before-night-fill.json；12-29 queue 未动。 ｜10:25 值班 回填 s4 季可 集2 ready（7f37460af176；审查部 01:48:07；40.0s）+ 修顶层 signed 1；12-30 = s1 A + s2 B + s4 季可 ready + [3,5]（s3 系列未交 → 空槽报备）。 ｜12-29 夜班（62fd9909）回填：**s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B` ready（同片同 sha `d0afdf211432` 同 1 签；pair news-b2-ab；B 目录=同文件同签副本）**；signed 1→3；empty [3, 5]；备份 /tmp/queue-2026-12-30.before-b2-fill.json。 ｜17:45 值班 回填 s1/s2 ready（d0afdf211432；审查部 17:29:34；qc_sha12 cf51aaea5ad9；39.000s/936 帧/12,615,361B）+ 修顶层 signed 3；12-30 = s1 A + s2 B + s4 季可 ready + [3,5]；签后不 cp/不覆盖 qc。",
+ "note": "09:54 值班 建（D-20261223-05/06）：12-30 = s1 新闻 B#2 pending + s2/s3/s4 翻拍 槽位（按 ready 填；空槽报备；不 拿 旧线/池片 填）；12-31 空。 ｜10:20 值班 修顶层：empty 由 [1..5] 改 [2,3,4,5]（s1 有 pending 条）；12-30 = s1 新闻 B#2 + s2/s3/s4 翻拍（按 ready）；12-31 空。 ｜01:00 值班 加 s4 季可 集2 占位（20261230-remake-jike-ep2 pending）；empty 由 [2,3,4,5] 改 [2,3,5]；12-30 = s1 B#2 + s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜05:40 值班 按例会 补 s4 字段（spec/type/line/duration）；12-30 = s1 B#2（12-29 16:30 定题）+ s4 季可 集2 + s2/s3 系列（产品部 12-28 12:00 前 脚本；未交 → 空槽报备）。 ｜15:55 值班 按 值班/新闻组 裁改 12-30 队：s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B`（同片 1 签+标题变体注记；test_only；pair=news-b2-ab；39.0s）；s4 季可 集2；empty[3,5]（s3 空槽报备）；s1 CTA/落点 按 5 红线（来源 Finance 12-28 发文 gov.ie；落点 Revenue 在线申领）。 ｜12-28 夜班（62fd9909）回填：**s4 `20261230-remake-jike-ep2` ready**（审查部签后）；signed 1；empty [3, 5]；备份 /tmp/queue-2026-12-30.before-night-fill.json；12-29 queue 未动。 ｜10:25 值班 回填 s4 季可 集2 ready（7f37460af176；审查部 01:48:07；40.0s）+ 修顶层 signed 1；12-30 = s1 A + s2 B + s4 季可 ready + [3,5]（s3 系列未交 → 空槽报备）。 ｜12-29 夜班（62fd9909）回填：**s1 A `20261230-news-b2-A` + s2 B `20261230-news-b2-B` ready（同片同 sha `d0afdf211432` 同 1 签；pair news-b2-ab；B 目录=同文件同签副本）**；signed 1→3；empty [3, 5]；备份 /tmp/queue-2026-12-30.before-b2-fill.json。 ｜17:45 值班 回填 s1/s2 ready（d0afdf211432；审查部 17:29:34；qc_sha12 cf51aaea5ad9；39.000s/936 帧/12,615,361B）+ 修顶层 signed 3；12-30 = s1 A + s2 B + s4 季可 ready + [3,5]；签后不 cp/不覆盖 qc。 ｜12-29 22:30 建队班（开发部）：四查 3/3 PASS（A/B/jike）；12-30 定盘 = s1 A + s2 B + s4 季可 集2 ready + empty[3,5]；A/B 12h 时刻校正为 20:35（对齐 D-20261229-03 / 06-qc）；jike title/short/desc 建队定盘沿用；12-31 空（待 12-30 12:00 系列脚本）；建前备份 content/queue/2026-12-30.json.bak-before-2230-1229；N=17≥3、G5=8≥3、Y=0 无告警。",
  "gate_state": {
   "signed_ready_now": 3,
-  "signed_ready_now_note": "slot1 新闻 B#2 A `20261230-news-b2-A` d0afdf211432 ready（审查部 17:29:34；39.0s；qc_sha12 cf51aaea5ad9）、slot2 B `20261230-news-b2-B` d0afdf211432 ready（同片同文件同签副本+README-b2-B；同签）、slot4 季可 集2 `20261230-remake-jike-ep2` 7f37460af176 ready（审查部 01:48:07；40.0s）；slot3/slot5 空（系列未交 → 空槽报备；empty[3,5]）"
+  "signed_ready_now_note": "slot1 新闻 B#2 A `20261230-news-b2-A` d0afdf211432 ready（审查部 17:29:34；39.0s；qc_sha12 cf51aaea5ad9）；slot2 B `20261230-news-b2-B` d0afdf211432 ready（同片同文件同签副本 + README-b2-B；同签）；slot4 季可 集2 `20261230-remake-jike-ep2` 7f37460af176 ready（审查部 01:48:07；40.0s）；slot3/slot5 空（系列未交 / 跳舞线收线 → 空槽报备；empty[3,5]）。",
+  "pending_now": 0,
+  "empty_now": [
+   3,
+   5
+  ],
+  "four_checks_note": "四查 3/3 PASS（qc 存在 / fails=[] / human_checked=审查部六项 / qc 新于 final）；sha256 三方一致；qc_sha12 重算一致；06-qc 均在；_qc_writer.at = human_checked.at；gate_align 3 OK / 0 FAIL；precheck 3 可发 / 0 坏 / 0 待渲。"
  },
  "schedule_note": "12-30（周三）：08:30 [1 A + 2 B（同片 标题变体；1 签）；s4 季可集2 18:00]；12:30 空（s3 系列未交 → 空槽报备）；18:00 [4 季可 集2]；s5 空；empty[3,5]。",
  "empty_slots_note": "[3,5]：s3 空（12-30 系列脚本 12-29 12:00 未交 → 空槽报备）；s5 空（跳舞线收线 D-20261228-01）；s1 A + s2 B（B#2 同片 1 签）+ s4 季可 集2 ready。",
- "top_updated_by": "12-29 夜班（62fd9909；签后回填 12-30 s1/s2 A/B；备份 /tmp/queue-2026-12-30.before-b2-fill.json）",
- "top_updated_at": "2026-12-29T17:30:00Z"
+ "top_updated_by": "开发部 · 12-29 22:30 建队班（定盘 12-30 = 3 ready + empty[3,5]；四查 3/3 PASS；备份 content/queue/2026-12-30.json.bak-before-2230-1229）",
+ "top_updated_at": "2026-12-29T22:38:24Z",
+ "date": "2026-12-30",
+ "profile": "Profile 2",
+ "built_by": "开发部 · 12-29 22:30 建队班 定盘（3 ready + empty[3,5]；只建队+把关；不出片/不渲染/不发布/不注册中台）",
+ "built_actual_at": "2026-12-29T22:32:01Z",
+ "last_synced_at": "2026-12-29T22:38:24Z",
+ "cadence_note": "12-30 = 3 条（新闻 B#2 A/B 同片两标题 08:30 同批 + 季可 集2 18:00）+ 空槽 [3,5]（s3 系列脚本 12-29 12:00 未交 → 空槽报备；s5 跳舞线收线 D-20261228-01）；旧线停排（D-20261223-05）；12-31 空（待产品部 12-30 12:00 系列脚本；12-30 22:30 建队）；01-01~01-03 未建队；01-04 鸣总回。",
+ "remake_note": "12-30：s4 季可 集2《出门》8 镜 40.0s ready `7f37460af176`（3D 漫剧 test_only）；s1/s2 新闻 B#2 A/B（同片 `d0afdf211432`/39.0s 同 1 签 + 标题变体）；s3/s5 空。",
+ "reserved_slots": {},
+ "reserved_slots_note": "无 reserved；12-30 已定盘 3 ready + empty[3,5]。",
+ "fallback_pool": {
+  "note": "D-20261223-05 旧线停排：旧线（搞笑/生活真相/跳舞/池内旧片）不再作正选/兜底；翻拍未 ready → 空槽报备。池内 c30-freezer / c31-album 仅最后兜底（demands/2026-12-29-tonight.md B3；12-24/27/28/29 单一致），本班不启用；c25-orange / c26-parcel 旧线停排留池；v12 跳舞线收线留池不发（D-20261228-01）。",
+  "items": []
+ },
+ "owner_decisions_needed": [],
+ "sources": [
+  "company/23-quality-gate.md（唯一标准：G4 机检 + G5 人眼六项；无审查部终签不发；qc 比片旧/缺 human_checked → 拒；签后改 qc = 签核作废）",
+  "demands/2026-12-29-tonight.md（CFO 20:00 定档：12-30 = s1 A + s2 B + s4 季可 集2 + empty[3,5]；12-31 全空待 12-30 12:00 脚本；今晚 23:30 空/报备）",
+  "content/2026-12-30/20261230-news-b2-A.json / 20261230-news-b2-B.json / 20261230-remake-jike-ep2.json（spec；check_spec PASS：7/7/8 镜）",
+  "content/output/<slug>/qc.json + 06-qc.md + state/qc-evidence/<slug>/（审查部 G5 终签/证据）",
+  "state/decisions.md（D-20261229-01·02·03·04 / D-20261228-01·02 / D-20261225-01·02 / D-20261223-05 / D-20261221-02 / D-20261217-46）",
+  "state/audit/2026-12-29-2230-queue-2026-12-30-audit.md（本班审计）",
+  "state/buffer.json（buffer_scan 22:30:14 首扫）；state/qc-audit.md；state/publish-ledger.json（12-29 三发 partial 核）"
+ ],
+ "open_risks": [
+  "12-30 = 3 ready（s1 A `d0afdf211432` / s2 B 同片同签 / s4 季可 集2 `7f37460af176`）+ empty[3,5]；08:30 A+B 同批（s3 空）/ 18:00 季可 集2（s5 空）；s3 空（12-30 系列脚本 12-29 12:00 未交 → 空槽报备）、s5 空（跳舞线收线 D-20261228-01）；不硬凑、不挪已排片。",
+  "sph 自 12-26 14:08 起失效（keepalive 12-26 16:31 首报 AUTH_FAIL、此前 12-26 04:31 仍 OK；22:30 实算 ~80h22m ≈ ~80h）；12-29 3/3 降级发布 = published_partial（dy/xhs 成，缺视频号 300342）；累计待补 sph 10 条（12-26 gudou + 12-27 集4/集8/猫 72s + 12-28 集6/集7/季可 集1 + 12-29 集9/集10/相亲）；22:45 出码 → 鸣总扫 → 23:00 重扫；未恢复 → 12-30 08:30 A+B 起降级 dy/xhs + published_partial + 报备；恢复后一次性补 sph 10 条（+12-30 缺的）→ verify/audit/collect → 12h/48h 补判；12h 未核累计 12 条（12-26/27/28 九 + 12-29 三）。注：demand 20:00 写 ~58h / D-20261229-04 写 ~67h 与实算 ~78–80h 有差，本班按实算记录、不改需求单/决策。",
+  "12-30 A/B（B#2 试跑 2/3）：08:30 同批同池；12h 判点 12-30 20:35 A/B 分列（完播 ≥10% 且 [首格 ≤11s 且首格点 ≥30%] 或 播放 ≥450；<190 低播异常）；**48h = 01-01 08:30 后**（T+48h 实算；D-20261228-02 / D-20261229-03 / D-20261229-04）；任一达 → 试跑 2/3 达；A/B 均未达 + B#1 → 连续 2 期 → 停线 C（审查部报 CFO）；test_only 不进线级中位数/停线判定；归因不混报（片长改 vs 标题 A/B 分开写）。",
+  "季可 集2：40.0s/8 镜；12h 判点 12-31 06:00 后（翻拍/3D 漫剧 单列）；test_only；不达 → 按 D-20261225-01/02 同口径缩集3 25–30s 或停（D-20261225-01/02 明文为「集1 不达 → 集2 缩 25–30s 或停」；集2→集3 为同口径类推，待 CFO 确认）；ASR 波动披露见 06-qc（final3 首测 fails=2 → 不重跑取稳，改 3+4=7 遍后单次 PASS）。",
+  "DeepSeek：充值到账 ¥84.90（30.01→114.91；D-20261229-01）；cap 25 / target 19；12-29 计 0 待核；余额 ¥114.91；停 pro / 非必要对话；本班只做建队，未写生产脚本/未调 pro。",
+  "12-31 = empty[1..5]（待产品部 12-30 12:00 系列脚本 → 12-30 下午/夜产 → ready ≤12-30 22:30；12-30 22:30 建 12-31；未交/未 ready → 全空报备，不拿旧线/旧集顶）；01-01~01-03 未建队；01-04 鸣总回（假期结束）。",
+  "池 G5 可用 8（全为旧线停排留池件：v12/washveg/scarf/handwarmer/c31/c30/c25/c26；翻拍线 free=0）；n=8 ≥3 → 无 WARN；不主动回旧线。",
+  "固定行口径：backlog 可上卡 **N=17**（= 缓冲池 17 条本身；backup-only 1 条另计、不计入 N；已签核 107；buffer_scan 输出中的「真实可用目标 6」为旧标签，非当前备片目标 12）；22:11:36 心跳按另一口径已发 backlog-low「当前可上卡 0 条（要求 ≥3；D-20261214-42）｜备片 17 条（目标 ≥12）」（state/alerts.log 2026-12-29T22:11:36+00:00）；N=17≥3 → 本班未调用 alert.py、不重复发；G5 可用 8 另计；三者勿互代。N=17 不掩盖「可上卡 0」缺口（已告警）。",
+  "N=17 结构 = 审查部签旧线留池 8 + yt-pilot 3 + 旧签/打回 6；翻拍线可用 0（12-30 三条已 ready 已排；12-31 待产）→ 结构缺口点名（产品部+开发部 补池计划）。",
+  "双指标：备片 17/12（≥12，公式口径无缺口）｜待渲 0（X=17、Y=0；Y=队列 pending=0，与 heartbeat「可上卡 0」同值不同义）；不触发 pending 告警；结构缺口见上。",
+  "生活真相：12-30 0 条（3 条 = 新闻 2 + 翻拍 1），不触发「同日生活真相 >1 报 CFO 特批」（D-20261217-46 + state/policy.yaml daily_max_1）；无 reserved 槽；不挪 12-31 / 01-01~01-03 已排片。",
+  "B 目录 = A 同文件同签副本（cp -p；final/qc md5 与 A 全等；README-b2-B.md；同 1 签；签后未改 qc）；state/qc-evidence 仅 A 目录（B/A 共用 lead-coverage.png）；B 非重签。",
+  "记录（不影响发布）：A/B note 12h 时刻由 20:30 校正为 20:35（对齐 D-20261229-03 / 06-qc / demand / state/12h-checks.md）；12-31 schedule 旧值 {08:30:[2],...}（空队列）留待 12-30 22:30 建队对齐；demand 12-29-tonight「~58h」/ D-20261229-04「~67h」sph 时长口径偏差 → 本班按实算 ~80h 记录、不改需求单/决策；demand L25「12-30 16:30 B#2 12h 判点（A/B 分列 20:35）」自相矛盾（应为 20:35）→ 记录。",
+  "季可 集2 title/short/desc：夜班暂拟稿按集1 同口径（title「季可 集2《出门》（3D 漫剧 40s 8 镜）」/ short「季可 集2 出门」/ desc 同 06-qc）于 12-29 22:30 建队定盘沿用；产品部未另给不同版本（demand §八 片名《季可》集2《出门》）。",
+  "【MINOR·48h 口径待统一】D-20261228-02 / D-20261229-03 / D-20261229-04 与 queue item note / 本 open_risks = **48h 01-01 08:30 后**（T+48h 实算）；但 `content/output/20261230-news-b2-A/{06-qc.md,DELIVERY.md,g5-evidence.md}`、`state/12h-checks.md` L273、`demands/2026-12-29-tonight.md` L58 写 **12-31 20:35**（T+36h，20:35 快照）/ 12-31 20:30。本队列按裁决+实算（01-01 08:30 后）；请审查部/值班 12-30 20:35 前统一口径（不改已签 qc；只补注 06-qc / 12h-checks）；若 12-31 20:35 出数仅作 T+36h 中间读数、不替代 48h 复判。",
+  "【MINOR·材料包未刷新】`content/output/20261230-news-b2-A/g5-evidence.md` 仍写「qc.json.human_checked 留空等你填 / 20:30 后判」、`DELIVERY.md` 写 48h 12-31 20:35；材料包非权威，权威口径以 qc.json（human_checked 17:29:34）/ 06-qc / state/qc-audit.md 为准；建议新闻组/送审人补注、不改已签 qc。"
+ ],
+ "blocked": [
+  {
+   "slug": "20261210-dance-rabbit-mei-b3",
+   "type": "old_signer_needs_resign",
+   "reason": "旧签 跳舞组 2026-12-10T03:45:46 且缺 qc_assembly.final.sha（无审查部终签/qc_sha12）→ 需审查部重签；D-20261223-05 旧线停排 + D-20261221-02 跳舞线 B → 不进 12-30。"
+  },
+  {
+   "slug": "20261213-insight-washveg",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-20T20:11:18 签；fails=[]；sha da6a259a2127；14.42s；G5 可用；D-20261223-05 停旧线 → 不进 12-30（留池）。"
+  },
+  {
+   "slug": "20261225-insight-scarf",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-20T00:31:41 签；fails=[]；sha 9475adbc98ef；15.54s；G5 可用；D-20261223-05 停旧线 → 不进 12-30（已过 12-25 档、留池不删、不主动回旧线）。"
+  },
+  {
+   "slug": "20261224-c31-album",
+   "type": "old_line_fallback_only",
+   "reason": "审查部 2026-12-20T00:13:04 签；fails=[]；sha 6e330ef98930；14.86s；G5 可用；D-20261223-05 旧线停排 + 当前 B3 兜底项（demands/2026-12-29-tonight.md B3）→ 仅最后兜底、不主动用；不进 12-30（原 12-24 s3 已撤、留池）。"
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v12",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-18T09:48:52 签；fails=[]；sha 13a31f920d5b；14.38s；G5 可用；D-20261223-05 停旧线 + D-20261221-02 跳舞线 B + D-20261228-01 跳舞线收线（v12 留池不发）→ 不进 12-30（原 12-25 s5 已撤、留池）。"
+  },
+  {
+   "slug": "20261213-dance-rabbit-mei-v11",
+   "type": "old_signer_needs_resign",
+   "reason": "旧签 跳舞组 2026-12-13T02:57:50（无审查部终签/qc_sha12；frames 证据缺）→ 需审查部重签；D-20261221-02 附：v11 已取消 → 不进 12-30。"
+  },
+  {
+   "slug": "20261209-dance-rabbit-mei-v6b",
+   "type": "old_signer_needs_resign",
+   "reason": "旧签 Owner 2026-12-09T09:09:55 且缺 qc_assembly.final.sha → 需审查部重签；旧线停排 + 跳舞线 B → 不进 12-30。"
+  },
+  {
+   "slug": "20261213-insight-egg",
+   "type": "old_signer_needs_resign",
+   "reason": "旧签 生活真相组 2026-12-13T01:50:50（无审查部终签/qc_sha12）→ 需审查部重签；D-20261223-05 旧线停排 → 不进 12-30。"
+  },
+  {
+   "slug": "20261212-insight-ricepot",
+   "type": "qc_rejected",
+   "reason": "旧签 生活真相组 2026-12-12T16:17:19（无 qc_sha12）；审查部 2026-12-16 17:20 打回禁用（镜1 末段约 2.1s 未脚本化人声/乱语 + subs 时间码偏早；不重签）→ 不进 12-30。"
+  },
+  {
+   "slug": "20261216-c25-orange",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-21T23:43:29 签；fails=[]；sha ea066afba18f；25.54s；G5 可用；D-20261223-05 旧线停排（12-24 前 B3 兜底项，现 B3=c30/c31）→ 不进 12-30。"
+  },
+  {
+   "slug": "20261216-c26-parcel",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-22T00:37:56 签；fails=[]；sha d8ab27cdce88；25.5s；G5 可用；D-20261223-05 旧线停排（12-24 前 B3 兜底项，现 B3=c30/c31）→ 不进 12-30。"
+  },
+  {
+   "slug": "20261223-c30-freezer",
+   "type": "old_line_fallback_only",
+   "reason": "审查部 2026-12-19T23:56:19 签；fails=[]；sha f0672db48d50；14.92s；G5 可用；D-20261223-05 旧线停排 + 当前 B3 兜底项（demands/2026-12-29-tonight.md B3）→ 仅最后兜底、不主动用；不进 12-30（原 12-23 12:30 已撤、留池）。"
+  },
+  {
+   "slug": "20261227-insight-handwarmer",
+   "type": "old_line_stopped",
+   "reason": "审查部 2026-12-22T20:59:52 签；fails=[]；sha 343698a822c5；15.08s；G5 可用；D-20261223-05 停旧线 → 不进 12-30（原 12-27 s2 已撤、留池）。"
+  },
+  {
+   "slug": "yt-pilot-01-top5",
+   "type": "not_sph_slot",
+   "reason": "审查部签，但为 YouTube 试点（已发 YouTube；非视频号 5 档备片；buffer_scan 仍计入）→ 不进 12-30。"
+  },
+  {
+   "slug": "yt-pilot-02-tools",
+   "type": "not_sph_slot",
+   "reason": "审查部签，但为 YouTube 试点（已发 YouTube；非视频号 5 档备片；buffer_scan 仍计入）→ 不进 12-30。"
+  },
+  {
+   "slug": "yt-pilot-03-snow",
+   "type": "not_sph_slot",
+   "reason": "审查部签，但为 YouTube 试点（已发 YouTube；非视频号 5 档备片；buffer_scan 仍计入）→ 不进 12-30。"
+  },
+  {
+   "slug": "20261215-longform-01",
+   "type": "old_signer_needs_resign",
+   "reason": "旧签 产品部 2026-12-15T23:12:52（非审查部终签；无 qc_sha12）→ 需审查部重签；8.5 分钟长口播（513.0s）走专项 QC、非视频号 5 档备片 → 不进 12-30。"
+  },
+  {
+   "slug": "20261210-insight-fridge",
+   "type": "backup_only_old_signer",
+   "reason": "backup-only；旧签 生活真相组 2026-12-09T19:17:37 且缺 qc_assembly.final.sha → 需审查部重签/CFO 口径；不进 12-30。"
+  }
+ ],
+ "backlog": {
+  "line": "backlog 可上卡 17 条（backup-only 1 条）",
+  "buffer_items": 17,
+  "backup_only": 1,
+  "approved_total": 107,
+  "read_at": "2026-12-29T22:30:14+00:00",
+  "source": "python3 scripts/buffer_scan.py 首行：已签核 107 条；排除已发布 / 队列 rejected / 已排期 / voided.json 后 = 缓冲池 17 条 + backup-only 1 条（真实可用目标 6）",
+  "g5_usable": 8,
+  "alert_sent": false,
+  "reason": "N=17 ≥3 → 本班未调用 scripts/alert.py、未新发飞书。注：22:11:36 心跳已按另一口径发过 backlog-low「当前可上卡 0 条（要求 ≥3；D-20261214-42）｜备片 17 条（目标 ≥12）」（state/alerts.log 2026-12-29T22:11:36+00:00）；本班不重复发，也不把它当作本行 N。口径区分：本班固定行「backlog 可上卡 17 条」= buffer_scan 缓冲池 N；心跳「可上卡 0」= spec+stills+G0 未排未产（另一口径，已告警）；G5 可用 8（全旧线）另计；三者勿互代。",
+  "real_usable_note": "buffer_scan 口径 17 = 审查部签旧线停排留池 8（v12 / washveg / scarf / handwarmer / c31 / c30 / c25 / c26）+ yt-pilot 3 + 旧签/打回 6（b3 / v6b / egg / ricepot / v11 / longform-01）；backup-only 1 = fridge；翻拍线可用 0（12-30 3 ready 已排；12-31 待产）。（注：buffer_scan 输出「真实可用目标 6」为旧标签；当前产品保池目标 12；N=17 本身含旧线留池/yt-pilot/旧签，翻拍线可用 0。）",
+  "recheck_note": "state/buffer.json 本班首扫 scanned_at=2026-12-29T22:30:14（approved_total=107 / buffer_items=17 / backup_items=1）；如后续被心跳并发重扫，以本班首扫读数为报数。"
+ },
+ "dual_metrics": {
+  "line": "备片 17/12｜待渲 0",
+  "X": 17,
+  "target": 12,
+  "Y": 0,
+  "g5_usable": 8,
+  "note": "X=17（buffer_scan 缓冲池；≥12）→ 公式口径无备片缺口；Y=0（12-30 队列 3 条全 ready、0 条 pending）→ 不触发 pending 告警。注：N=17 中审查部签旧线留池 8 + yt-pilot 3 + 旧签/打回 6；按 D-20261223-05 旧线不用于 12-30，翻拍线可用 0 → 结构缺口点名（12-30 3 条已 ready；12-31 待产）。"
+ },
+ "built_checks": {
+  "by": "开发部 · 12-29 22:30 建队班",
+  "at": "2026-12-29T22:32:01Z",
+  "note": "只建队/只核：不出片/不渲染/不发布/不注册中台。今日 12-29 队列 3 条全 published_partial（0 条 backup/ready 可结转）；12-30 三条 ready 四查 3/3 全过；未改其它日期队列、未改任何 qc.json、未改 company/。",
+  "today_candidates": "content/queue/2026-12-29.json：items 3 条全 published_partial（集9 b7cb29e26781 / 集10 851fa4749cb4 / 相亲 4dda52b70880；dy/xhs 成、缺视频号 sph 300342；state/publish-ledger.json 6 条 success 均为 dy/xhs）；0 条 status=backup/ready 且 file 存在 → 0 条可结转，0 条今日候选被拦。",
+  "four_checks": "3/3 PASS：qc.json 存在；fails=[]；human_checked=审查部（六项 same_person/background/props/joke/subs/badge）；qc 新于 final（A/B 17:20:36→17:29:34 = +8m58s / 538.2s；季可 01:46:27→01:48:07 = +1m39s / 99.2s）；实算 sha256 与 queue / qc_assembly.final 一致（d0afdf211432… / d0afdf211432… / 7f37460af176…）；qc_sha12 重算一致（cf51aaea5ad9 / cf51aaea5ad9 / 883335c774f0）；_qc_writer.at = human_checked.at（签后未改 qc）；06-qc 均在；gate_align 3 OK / 0 FAIL。",
+  "buffer_scan": "python3 scripts/buffer_scan.py → 首行「已签核 107 条；…= 缓冲池 17 条 + backup-only 1 条（真实可用目标 6）」；N=17 ≥3 → 未调用 scripts/alert.py；state/buffer.json 本班首扫 scanned_at=2026-12-29T22:30:14（107/17/1）。",
+  "g5_available": "python3 scripts/g5_available.py → G5_AVAILABLE 8（G5 已签 56，已排 45；free=20261213-dance-rabbit-mei-v12 / 20261213-insight-washveg / 20261216-c25-orange / 20261216-c26-parcel / 20261223-c30-freezer / 20261224-c31-album / 20261225-insight-scarf / 20261227-insight-handwarmer，全为旧线停排留池件）；n=8 ≥3 → 无 WARN。",
+  "gate_align": "python3 scripts/gate_align.py --queue content/queue/2026-12-30.json → GATE_ALIGN_OK ×3；SUMMARY 3 OK / 0 FAIL。",
+  "precheck": "python3 scripts/daily_publish.py --precheck --queue content/queue/2026-12-30.json → PRECHECK 3 条可发 / 0 条坏 / 0 条待渲；PRECHECK_DUE 到期检查 OK（当前 00:00；到期槽 无）；PRECHECK_OK（WARN_SLOT4 为旧文案提示，非错）。",
+  "queue_audit": "python3 scripts/queue_audit.py 2026-12-30 → 共 3 条：已发 0 / 被拒 0 / 待发 3 / 缺文件 0。",
+  "spec_check": "check_spec PASS ×3：20261230-news-b2-A（7 镜，8 warn）/ 20261230-news-b2-B（7 镜，8 warn）/ 20261230-remake-jike-ep2（8 镜，37 warn）。",
+  "ffprobe": "A/B 39.000s / 936 帧 ×2；季可 集2 40.000s / 960 帧；均 1080×1920 / 24fps。",
+  "item_metadata_fix": "A/B note 12h 判点 20:30→20:35（A/B 分列，对齐 D-20261229-03 / 06-qc）；季可 集2 note title/short/desc 由「夜班暂拟」→「12-29 22:30 建队定盘沿用（集1 同口径）」；三条 qcheck 追加建队四查 PASS 行；未改 file/sha256/status/title/short/desc/签核。",
+  "files_changed": "content/queue/2026-12-30.json（定盘）；content/queue/2026-12-30.json.bak-before-2230-1229（建前备份）；state/audit/2026-12-29-2230-queue-2026-12-30-audit.md；state/buffer.json（buffer_scan 重扫 22:30:14）。12-29/12-31 队列、任何 qc.json、company/ 未动。"
+ },
+ "build_2230_verification": {
+  "verified_at": "2026-12-29T22:38:24Z",
+  "verified_by": "开发部 · 12-29 22:30 建队班（22:30 正点；非 LATE；22:32:01 初版、22:32:37 补正、22:38 独立复核后定稿）",
+  "verdict": "12-30 = 3 ready（s1 A `20261230-news-b2-A` / s2 B `20261230-news-b2-B`（同片 `d0afdf211432`/39.0s 同 1 签、标题变体；test_only）/ s4 季可 集2 `20261230-remake-jike-ep2` `7f37460af176`/40.0s）+ empty[3,5]；0 条未签核/旧 qc/sha 不符/旧线片进队；不硬凑、不挪已排片。",
+  "today_candidates": "content/queue/2026-12-29.json：3 条全 published_partial → 0 条 backup/ready 可结转；0 条候选需拦。",
+  "four_checks": "3/3 全过（见 built_checks.four_checks）；gate_align 3 OK / 0 FAIL；precheck 3 可发 / 0 坏 / 0 待渲；ffprobe 39.000s/936 帧 ×2、40.000s/960 帧、均 1080×1920/24fps；strict_qc._qc_field_sha12 重算 A/B 39/39、jike 32/32 字段全等（签后未改 qc 加强证据）。",
+  "schedule_check": "schedule {08:30:[1,2], 12:30:[3], 18:00:[4,5]}；实际将发 s1+s2 08:30 同批 / s4 18:00；s3、s5 空（empty[3,5]）。",
+  "skeleton_check": "12-30 队列已由 12-29 白天值班/夜班按 ready 回填（s1/s2 A/B + s4 季可 集2；17:32 落盘），与 demands/2026-12-29-tonight.md §八（3 ready + empty[3,5]；表：s1 A + s2 B / s3 空 / s4 季可 集2 + s5 空）一致 → 保留 items 的 slot/file/status/sha256/title/short/desc/签核；补顶层 built_by/backlog/dual_metrics/g5_available/gate_state/blocked/sources/open_risks/cadence_note/remake_note/reserved/fallback_pool/built_checks/build_2230_verification；A/B note 12h 时刻 20:30→20:35；jike title/short/desc 定盘沿用；12-29/12-31 只读核对未改。",
+  "independent_review": {
+   "reviewed_at": "2026-12-29T22:38:24Z",
+   "reviewers": [
+    "qc-auditor（只读，G5 四查/发布闸）",
+    "demand-auditor（只读，排期/口径/库存）"
+   ],
+   "verdict": "PASS / 0 BLOCKER（qc-auditor PASS 3/3 + 2 MINOR；demand-auditor PASS 0 BLOCKER + 5 MINOR，minors 有重叠）",
+   "qc_auditor": "PASS：3/3 四查全过（审查部六项齐全；fails=[]；qc 新于 final：A/B +8m58.16s、jike +1m39.22s；实算 sha256=queue=qc_assembly=queue 三方一致 `d0afdf211432`/`d0afdf211432`/`7f37460af176`；qc_sha12 重算一致 `cf51aaea5ad9`/`cf51aaea5ad9`/`883335c774f0`；`_qc_field_sha12` 逐字段重算 A/B 39/39、jike 32/32 全等；_qc_writer.at=hc.at；06-qc/证据齐；spec PASS ×3；ffprobe 对齐）；A/B final md5 全等 `90f74556…`、qc md5 全等 `8181d73c…`、06-qc/g5-evidence md5 全等；B 共用 A 证据合理（README-b2-B；gate_align --slug B 1 OK/0 FAIL）；gate_align 3 OK/0 FAIL、precheck 3 可发/0 坏/0 待渲/PRECHECK_OK、queue_audit 3 待发/0 缺文件；12-29 3 条全 published_partial、ledger 6 success 仅 dy/xhs、channels 0 → 缺 sph 核实；红线未破（items 七字段与备份逐字段相等，仅 note/qcheck 变；12-29/12-31 队列、任何 qc.json、company/ 未动）。MINOR：① 48h 判点口径冲突；② g5-evidence.md/DELIVERY.md 材料包未随签核刷新。",
+   "demand_auditor": "PASS（0 BLOCKER）：s1 A / s2 B / s3 空 / s4 季可 集2 / s5 空、schedule、empty[3,5]、platform=sph 与 demand §八及 D-20261229-02/03/04 完全一致；漏排 0（122 个含 qc.json 输出比对：所有审查部已签输出要么在队列、要么在 buffer 17+1；g5 8 条全旧线留池；无 12-30 系列/12-31 脚本产物）；错排 0（无未签/旧签/旧 qc/旧线/未 ready 标 ready；A/B 同片同签系 D-20261228-02 批准）；blocked 18 = buffer 17 + backup 1（dupes 0/missing 0/extra 0）；N=17/M=1/G5=8/Y=0/approved=107 独立复算一致；22:11:36 告警为 heartbeat「可上卡 0」另一口径，非 N=17，本班未重复发；open_risks 关键数核过（sph ~80h、待补 10、12h 未核 12、A/B 20:35、季可 06:00、DS ¥114.91、12-31 待脚本）；生活真相 0、无 reserved、未挪片；建队后无新令。MINOR：① 定稿回填未闭环（本字段已补）；② 48h 口径矛盾；③ 集3 判据引用；④ sph 时长 demand/决策过期；⑤ 口径命名（待渲 0 vs 可上卡 0、N=17 表述、『真实可用目标 6』旧标签）。",
+   "minors_disposition": "① 48h 口径 → 队列按裁决+实算 01-01 08:30 后，open_risks[14] 点名，请审查部/值班 12-30 20:35 前统一（不改已签 qc）；② 材料包未刷新 → open_risks[15] 记录，权威以 qc.json/06-qc/qc-audit 为准，建议送审人补注；③ 集3 判据 → open_risks[3] 改为「D-20261225-01/02 同口径类推，待 CFO 确认」；④ N=17/待渲 0/真实可用目标 6 措辞 → open_risks[7][8][9] 修正，backlog.reason 已披露；⑤ sph 时长 → open_risks[1][12] 实算 ~80h 并标注 demand/决策偏差，未改需求/决策；⑥ 定稿回填 → 本 independent_review + verified_at + 审计 §7 已补；items 七字段未动。复核后重跑 gate_align 3 OK / 0 FAIL、precheck 3 可发 / 0 坏 / 0 待渲 / PRECHECK_OK。"
+  }
+ },
+ "reviewed_by": "开发部 · 12-29 22:30 建队班（独立只读复核 PASS：qc-auditor 3/3 + demand-auditor 0 BLOCKER；见 build_2230_verification.independent_review）｜历史：12-29 值班 17:45 回填 s1/s2 ready（审查部 17:29:34）；12-29 10:25 值班 回填 s4 季可 集2 ready（审查部 01:48:07）；12-29 夜班 建 B 副本",
+ "g5_available": {
+  "line": "池 G5 可用 8",
+  "n": 8,
+  "warn": false,
+  "g5_signed": 56,
+  "g5_scheduled": 45,
+  "free": [
+   "20261213-dance-rabbit-mei-v12",
+   "20261213-insight-washveg",
+   "20261216-c25-orange",
+   "20261216-c26-parcel",
+   "20261223-c30-freezer",
+   "20261224-c31-album",
+   "20261225-insight-scarf",
+   "20261227-insight-handwarmer"
+  ],
+  "note": "python3 scripts/g5_available.py → G5_AVAILABLE 8（G5 已签 56，已排 45）；free 8 条全为旧线停排留池件（v12 收线留池不发、c25/c26 旧线停排、c30/c31 仅最后兜底、washveg/scarf/handwarmer 旧线留池）；翻拍线 free=0；n=8 ≥3 → 无 WARN、不触发点名补池告警；不主动回旧线。"
+ }
 }
