@@ -72,6 +72,10 @@ def _analyze(rows):
         missing = [p for p in NEED if p not in plats]
         if missing:
             gaps.append((r["slug"], missing))
+        # 2026-12-31 修：status=published_partial 但 platforms 列说齐（如失败补发把 sph 写进 platforms）
+        # → 不能判 ALL_OK；显式标不一致（防假 ALL_OK，猫 72s 事故）。
+        if r.get("status") == "published_partial" and not missing:
+            gaps.append((r["slug"], ["状态=published_partial（platforms 与状态不一致：未核缺口）"]))
     # 2026-12-14 新增：重复发布检测（同 slug 当天后台 object_id >1 → 告警）
     # 背景：12-13 08:30 视频号被并发发了两条（object_id …491859/…185171，差 4 秒），中台只登 1 条，日报看不见
     dup = []

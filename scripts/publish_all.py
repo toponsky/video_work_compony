@@ -41,8 +41,16 @@ def detect_reason(out):
         return "AUTH"
     if "timeout" in t.lower():
         return "TIMEOUT"
-    if "标题" in t or "title" in t.lower():
+    # 2026-12-31 修：旧口径 `"title" in t.lower()` 会把任何含 "title" 字段的 JSON（如 NOT_SUBMITTED 输出）
+    # 误标成 TITLE（猫 72s 补发失败被标 TITLE，真因是 NOT_SUBMITTED/PART_FAIL）。只认明确的标题错误。
+    if "TITLE_TOO_LONG" in t or "标题" in t:
         return "TITLE"
+    if "PART_FAIL" in t:
+        return "UPLOAD_PART"
+    if "NOT_SUBMITTED" in t:
+        return "NOT_SUBMITTED"
+    if "NOT_LISTED" in t:
+        return "NOT_LISTED"
     return "UNKNOWN"
 
 
@@ -181,19 +189,22 @@ def sph_api_publish(item, day, queue_path, logf, dry=False):
     # 单分片上传对 >5MB 的文件会 PART_FAIL（12-14 实测）：先压一版 720p 再发
     if os.path.getsize(src) > 5 * 1024 * 1024:
         small = os.path.join(ROOT, "content", "output", "pub", f"{item['slug']}.mp4")
-        os.makedirs(os.path.dirname(small), exist_ok=True)
         log(logf, f"SPH_API_SHRINK {os.path.getsize(src)//1024//1024}MB -> {small}")
+        # 2026-12-31 修：单分片上限 5MB；旧 crf26/720p 对 72s 长片仍 11.35MB → PART_FAIL。
+        # 改为阶梯压缩取 ≤4.6MB（sph_shrink.py）。
         try:
-            subprocess.run(["ffmpeg", "-y", "-i", src, "-vf", "scale=720:1280",
-                            "-c:v", "libx264", "-crf", "26", "-preset", "veryfast",
-                            "-c:a", "aac", "-b:a", "128k", small, "-loglevel", "error"],
-                           capture_output=True, text=True, timeout=900)
-        except Exception as e:
-            log(logf, f"SPH_API_SHRINK_FAIL {e}")
-        if os.path.exists(small) and os.path.getsize(small) > 1024:
-            fpath = small
+            from sph_shrink import shrink as _sph_shrink
+        except Exception:
+            _sph_shrink = None
+        if _sph_shrink is None:
+            log(logf, "SPH_API_SHRINK_FAIL 无法导入 sph_shrink，用原片继续")
         else:
-            log(logf, "SPH_API_SHRINK_FAIL 压片没出来，用原片继续")
+            dst, sz = _sph_shrink(src, small, lambda m: log(logf, m))
+            if dst and sz:
+                fpath = dst
+                log(logf, f"SPH_API_SHRINK_OK {os.path.getsize(dst)/1024/1024:.2f}MB（≤5MB 单分片）")
+            else:
+                log(logf, "SPH_API_SHRINK_FAIL 压片没出来，用原片继续")
 
     prof = item.get("profile") or "Profile 2"
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "publish_sph_api.py"),

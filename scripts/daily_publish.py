@@ -701,11 +701,18 @@ def main():
         small = os.path.join(ROOT, "content", "output", "pub", f"{item['slug']}.mp4")
         os.makedirs(os.path.dirname(small), exist_ok=True)
         print(f"AUTO_SHRINK {os.path.getsize(fpath)//1024//1024}MB -> {small}", flush=True)
-        subprocess.run(["ffmpeg","-y","-i",fpath,"-vf","scale=720:1280","-c:v","libx264","-crf","26",
-                        "-preset","veryfast","-c:a","aac","-b:a","128k",small,"-loglevel","error"])
-        if os.path.exists(small):
+        # 2026-12-31 修：单分片上限 5MB；旧 crf26/720p 对 72s 长片仍 11.35MB → PART_FAIL 404 -5202037。
+        # 改阶梯压缩取 ≤4.6MB（scripts/sph_shrink.py）。
+        try:
+            from sph_shrink import shrink as _sph_shrink
+            _dst, _sz = _sph_shrink(fpath, small, lambda m: print(m, flush=True))
+        except Exception as _e:
+            print(f"AUTO_SHRINK_FAIL {_e}", flush=True)
+            _dst, _sz = None, 0
+        if _dst and _sz:
+            print(f"AUTO_SHRINK_OK {_sz/1024/1024:.2f}MB（≤5MB 单分片）", flush=True)
             # 浅拷贝：后续 status/note/published_at 写在这里，落盘队列前必须 _sync_queue_item(q, item)
-            item = {**item, "file": os.path.relpath(small, ROOT)}
+            item = {**item, "file": os.path.relpath(_dst, ROOT)}
 
     if q["platform"] == "sph" and not a.dry:
         prof0 = q.get("profile") or item.get("profile") or "Profile 2"

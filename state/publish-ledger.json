@@ -1692,9 +1692,9 @@
    "slug": "20261227-remake-cat",
    "day": "2026-12-27",
    "platform": "channels",
-   "status": "failed",
-   "error": "NOT_SUBMITTED",
-   "at": "2026-12-31T13:35:11"
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T23:03:56"
   },
   "20261223-remake-gudou|2026-12-26|channels": {
    "slug": "20261223-remake-gudou",

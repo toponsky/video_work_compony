@@ -57,28 +57,33 @@ def main():
         return 0
 
     if not a.dry:
-        # 1) company.platforms 追加（去重）
-        try:
-            data = _req("GET", f"{PI}/api/company")
-            row = next((i for i in data.get("items", []) if i.get("slug") == a.slug), None)
-            if row:
-                plats = row.get("platforms") or []
-                if isinstance(plats, str):
-                    try:
-                        plats = json.loads(plats)
-                    except Exception:
-                        plats = []
-                cplat = "sph" if plat == "channels" else plat   # company.platforms 用 sph 表示视频号
-                if cplat not in plats:
-                    plats.append(cplat)
-                    _req("PATCH", f"{PI}/api/company/{a.slug}", {"platforms": plats})
-                    print(f"PLATFORMS {a.slug} -> {plats}")
+        # 1) company.platforms 追加（去重）——**仅成功时追加**
+        # 2026-12-31 修：旧版 failed 也追加平台 → Pi 出现 status=published_partial 但 platforms 含 sph
+        # （猫补发失败后 Pi=['douyin','xhs','sph']）→ verify 误判 ALL_OK 而 queue/ledger 仍 partial。
+        if a.status == "success":
+            try:
+                data = _req("GET", f"{PI}/api/company")
+                row = next((i for i in data.get("items", []) if i.get("slug") == a.slug), None)
+                if row:
+                    plats = row.get("platforms") or []
+                    if isinstance(plats, str):
+                        try:
+                            plats = json.loads(plats)
+                        except Exception:
+                            plats = []
+                    cplat = "sph" if plat == "channels" else plat   # company.platforms 用 sph 表示视频号
+                    if cplat not in plats:
+                        plats.append(cplat)
+                        _req("PATCH", f"{PI}/api/company/{a.slug}", {"platforms": plats})
+                        print(f"PLATFORMS {a.slug} -> {plats}")
+                    else:
+                        print(f"PLATFORMS {a.slug} 已含 {plat}")
                 else:
-                    print(f"PLATFORMS {a.slug} 已含 {plat}")
-            else:
-                print(f"WARN 中台没有条目 {a.slug}，只记 publish_events")
-        except Exception as e:
-            print("WARN patch platforms 失败:", str(e)[:120])
+                    print(f"WARN 中台没有条目 {a.slug}，只记 publish_events")
+            except Exception as e:
+                print("WARN patch platforms 失败:", str(e)[:120])
+        else:
+            print(f"SKIP_PLATFORMS {plat} {a.status}（失败不追加平台；只记 event/ledger）")
 
         # 2) publish_events（/publish 页读这个）
         try:
