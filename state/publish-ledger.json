@@ -1599,6 +1599,110 @@
    "status": "success",
    "error": "",
    "at": "2026-12-30T18:03:30"
+  },
+  "20261230-news-b2-A|2026-12-30|channels": {
+   "slug": "20261230-news-b2-A",
+   "day": "2026-12-30",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:10:56"
+  },
+  "20261230-news-b2-B|2026-12-30|channels": {
+   "slug": "20261230-news-b2-B",
+   "day": "2026-12-30",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:12:07"
+  },
+  "20261230-remake-jike-ep2|2026-12-30|channels": {
+   "slug": "20261230-remake-jike-ep2",
+   "day": "2026-12-30",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:13:30"
+  },
+  "20261229-remake-lovevs15-newyear|2026-12-29|channels": {
+   "slug": "20261229-remake-lovevs15-newyear",
+   "day": "2026-12-29",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:14:58"
+  },
+  "20261229-remake-cat15-3|2026-12-29|channels": {
+   "slug": "20261229-remake-cat15-3",
+   "day": "2026-12-29",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:16:21"
+  },
+  "20261229-remake-xiangqin|2026-12-29|channels": {
+   "slug": "20261229-remake-xiangqin",
+   "day": "2026-12-29",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:17:46"
+  },
+  "20261228-remake-vs-ep2|2026-12-28|channels": {
+   "slug": "20261228-remake-vs-ep2",
+   "day": "2026-12-28",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:19:20"
+  },
+  "20261228-remake-cat15-2|2026-12-28|channels": {
+   "slug": "20261228-remake-cat15-2",
+   "day": "2026-12-28",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:20:42"
+  },
+  "20261228-remake-jike-ep1|2026-12-28|channels": {
+   "slug": "20261228-remake-jike-ep1",
+   "day": "2026-12-28",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:22:11"
+  },
+  "20261227-remake-lovevs15|2026-12-27|channels": {
+   "slug": "20261227-remake-lovevs15",
+   "day": "2026-12-27",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:23:31"
+  },
+  "20261227-remake-lovevs15-work|2026-12-27|channels": {
+   "slug": "20261227-remake-lovevs15-work",
+   "day": "2026-12-27",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:24:50"
+  },
+  "20261227-remake-cat|2026-12-27|channels": {
+   "slug": "20261227-remake-cat",
+   "day": "2026-12-27",
+   "platform": "channels",
+   "status": "failed",
+   "error": "NOT_SUBMITTED",
+   "at": "2026-12-31T13:35:11"
+  },
+  "20261223-remake-gudou|2026-12-26|channels": {
+   "slug": "20261223-remake-gudou",
+   "day": "2026-12-26",
+   "platform": "channels",
+   "status": "success",
+   "error": "",
+   "at": "2026-12-31T13:36:32"
   }
  }
 }

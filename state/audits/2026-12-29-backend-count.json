@@ -1,7 +1,35 @@
 {
  "day": "2026-12-29",
- "status": "unavailable",
- "equal": null,
- "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-30T05:25:09+00:00"
+ "checked_at": "2026-12-31T13:16:38+00:00",
+ "backend_count": 0,
+ "central_count": 2,
+ "equal": false,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 0,
+ "central": [
+  {
+   "slug": "20261229-remake-cat15-3",
+   "title": "猫 15s·第三弹（打工 vs 创业 Ⅲ）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:16:20+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261229-remake-lovevs15-newyear",
+   "title": "以前的过年 vs 现在的过年（15s）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:14:57+00:00",
+   "video_id": null
+  }
+ ],
+ "backend": []
 }

@@ -1,7 +1,35 @@
 {
  "day": "2026-12-30",
- "status": "unavailable",
- "equal": null,
- "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-30T08:34:07+00:00"
+ "checked_at": "2026-12-31T13:12:24+00:00",
+ "backend_count": 0,
+ "central_count": 2,
+ "equal": false,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 0,
+ "central": [
+  {
+   "slug": "20261230-news-b2-B",
+   "title": "1 月 1 日起，租房抵税 1,150 欧",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:12:07+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261230-news-b2-A",
+   "title": "租房的人注意：抵税只多 150 欧",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:10:56+00:00",
+   "video_id": null
+  }
+ ],
+ "backend": []
 }

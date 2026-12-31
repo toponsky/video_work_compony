@@ -162,3 +162,10 @@ expires=2026-12-30T18:00:16+00:00
 # 2026-12-30T18:18Z lead session-9d95e6d2（应 sph 请求起看守+出码）：18:17 实查 LOGIN_REQUIRED、无看守、08:41 码过期、sph-login-qr 1466 在；18:18:08 sph_qr_extract 新活码 sha 671d3dab…（QR 0016fdg90otb000c，~18:23 到期）→ 飞书直投+IM sph-qr-181814.png；起 LaunchAgent 看守（deadline 2026-12-31T09:00 / publish-start 2026-12-30T08:30；扫后自动补 12-30 3 条 partial 的 sph）+ cleanup-0906（次日 09:06:30）；lock 延 2026-12-31T09:20。
 owner=lead session-9d95e6d2（12-30 18:18 起看守/出码）
 expires=2026-12-31T09:20:00+00:00
+
+# 2026-12-31T11:38Z lead session-9d95e6d2（鸣总要码）：11:37 实查 LOGIN_REQUIRED、无新码（12-30 22:58 过期）、看守 37588 在（deadline 2027-01-01T09:00 / publish-start 2027-01-01T08:00，别会话起，不另起）；11:37:34 sph_qr_extract 新活码 sha dd5b6591…（QR 0716hTor040HFa1w，~11:42 到期）→ 飞书直投+IM sph-qr-113734.png；lock 延 2027-01-01T09:20。
+owner=lead session-9d95e6d2（12-31 11:38 鸣总要码）
+expires=2027-01-01T09:20:00+00:00
+
+closed_at=2026-12-31T11:38:18+00:00
+expires=2026-12-31T11:38:18+00:00

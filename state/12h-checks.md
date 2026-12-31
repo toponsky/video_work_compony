@@ -301,3 +301,11 @@
 - 猫 15s·金句版（20261226-remake-cat15 / remake / 发布 2026-12-26 12:30 UTC / 11.8h）：播放 0，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 302，完播 0.1258，AVG 10.6s → 未核（数据过期 11.7h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到、未核（数据缺：UNVERIFIED_SPH_DOWN）
 
 本轮 1 条，异常 0 条
+
+
+## 2026-12-30 20:35 GMT 12h 判点（B#2 A/B：`20261230-news-b2-A` / `-B`；12-30 08:30 同批同池；均 partial：dy+xhs）
+- **A 租房的人注意：抵税只多 150 欧**（20261230-news-b2-A / news / 发布 2026-12-30 08:31 UTC / 12.1h）：播放 0，完播率 None，AVG None，点赞 0，评论 0，转发 0；基线（近7日 news, n=1）中位：播放 190 / 完播 0.0368 / AVG 12.6s → **未核（数据过期 12.1h，本轮没采到新数；不能据此判正常/异常）** [snap=UNVERIFIED_SPH_DOWN｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN]
+- **B 1 月 1 日起，租房抵税 1,150 欧**（20261230-news-b2-B / news / 发布 2026-12-30 08:32 UTC / 12.0h）：播放 0，完播率 None，AVG None → 同上 **未核** [snap=UNVERIFIED_SPH_DOWN]
+- **判定**：sph 300342 未恢复（16:38 仍 AUTH_FAIL）→ sph 无数据；dy/xhs 亦未采到（Pi views=0、updated_at=发布时点）→ **12h 未核；不判正常/异常、不判达/未达**；**A/B 同 final 同 sha（d0afdf211432）、同平台集（dy+xhs）、同批（dy 08:30:58 / 08:32:32）→ 缺 sph 对 A/B 对称，恢复后可比**
+- **补核**：sph 恢复并补发（`publish_all.py --slot 1/2 --platforms sph`）后，按「发布时点 +12h/48h」补核；**48h 复判 12-31 20:35**
+- **停线 C**：B#1 12-23 已未达（177/3.95%/13.1s；48h 187/3.74%/12.68s 未改判）；**B#2 因 12h 未核 → 暂不判达/未达 → 停线 C 判定顺延至可核数据（48h 或 sph 恢复后补核）**；任一变体达 → 试跑 3/3（01-06）；归因待数据（变量=标题 A/B；片长 55→≤45s/3 数据点/0–1s 反差卡为共同改动）；不判内容失败（n=1）；分发未核

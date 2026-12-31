@@ -1,7 +1,35 @@
 {
  "day": "2026-12-27",
- "status": "unavailable",
- "equal": null,
- "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
- "checked_at": "2026-12-28T05:25:09+00:00"
+ "checked_at": "2026-12-31T13:25:07+00:00",
+ "backend_count": 0,
+ "central_count": 2,
+ "equal": false,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 0,
+ "central": [
+  {
+   "slug": "20261227-remake-lovevs15-work",
+   "title": "上班以前现在（集8 15s）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:24:49+00:00",
+   "video_id": null
+  },
+  {
+   "slug": "20261227-remake-lovevs15",
+   "title": "相亲 15s（集4）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2026-12-31T13:23:31+00:00",
+   "video_id": null
+  }
+ ],
+ "backend": []
 }
