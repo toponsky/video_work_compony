@@ -1,0 +1,163 @@
+{
+ "slug": "20270103-remake-jieban13",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "以前的加班 vs 现在的加班（15s）",
+ "hook": "加班",
+ "hook_sec": 3.0,
+ "hook_line": "领导，我下班了。",
+ "reveal_line": "先说好，我明天不来上班了。",
+ "end_hook": "先说好，我明天不来上班了。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2027-01-01 05:50 搞笑组出 spec（15s 系列 集13，01-03 s3）；5 镜 ×3.0s=15.0s；每镜 1 人 1–2 句；refs 复用（0 新图）；audio_drive 每镜 1 轨 VO；标题字「加班」0–3.0s；反转 12–15s「先说好，我明天不来上班了。」；E4 cut-map 3/6/9/12；无 BGM；字幕单行；台词按 series 表（红线自动检）；AI 标识+虚构演绎+来源留痕。｜2027-01-01 06:05 **定稿=§13 表；分配 男/女/女/男/男（05:58 裁；05:40 男/女/女/女/男 作废）**：s4 声=男（boss）「……没有。」；**s4 first_frame 现 m04（t03@9.5 = 女）→ 待生活真相组 12:00 前交「男」m04 换**；s5 坐下说（无站起帧）。｜2027-01-01 06:10 **s4 男帧已到（m04 = f7c9407a，t03@10.5 抬双手说；旧女帧 ec6ef3fa → old-m04-t03-9.5-woman.png 留档）**；spec 路径 m04.png 无需改（同名替换）；check_spec PASS。｜2027-01-01 06:15 **注**：s5 原表「男站起」→ 无站起帧 → **改坐说**（action = sits up straight）；**s4 first_frame = m04（f7c9407a，男 t03@10.5 抬双手说）；帧内 女 笑 露齿 = 非说话者（听众）**；t02 禁用；G0 已签（现行 5 帧）；VO 2.24/1.76/1.76/1.12/2.72 已出。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "领导，我下班了。",
+   "action": "The man sits at a desk, looks up and says he is off work.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20270103-remake-jieban13/firstframes/m01.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room / first-frame-matched interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man sits at a desk, looks up and says he is off work. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88670001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "今晚加班吗？",
+   "action": "The woman leans in and asks, flat face.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20270103-remake-jieban13/firstframes/m02.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room / first-frame-matched interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman leans in and asks, flat face. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88670002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "有加班费吗？",
+   "action": "The woman keeps asking, ticking off on her fingers.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20270103-remake-jieban13/firstframes/m03.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room / first-frame-matched interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The woman keeps asking, ticking off on her fingers. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88670003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "……没有。",
+   "action": "The man pauses, then answers deadpan.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20270103-remake-jieban13/firstframes/m04.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room / first-frame-matched interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man pauses, then answers deadpan. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88670004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "先说好，我明天不来上班了。",
+   "action": "The man sits up straight and says the final line; the woman freezes.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20270103-remake-jieban13/firstframes/m05.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium full shot, both people fully in frame, no cuts. Chinese city apartment living room / first-frame-matched interior, live-action short-drama look. Same two actors in every shot (man in a grey sweater, woman in a light knit top; faces identical to the reference images). Clothes are plain with no printing, no logos, no lettering. No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The man sits up straight and says the final line; the woman freezes. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88670005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列（demands/2026-12-24-remake-15s-series.md §13；love-vs refs 4 复用）",
+  "source_id": "20270103-remake-jieban13",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-20-rednote-love-vs.asr.txt",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「先说好，我明天不来上班了。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "content/output/20261223-remake-lovevs/refs-lovevs/（复用 love-vs 4；0 新图）",
+  "rewritten_lines": [
+   "领导，我下班了。",
+   "今晚加班吗？",
+   "有加班费吗？",
+   "……没有。",
+   "先说好，我明天不来上班了。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05）",
+  "evidence": "L2：demands/2026-12-24-remake-15s-series.md",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

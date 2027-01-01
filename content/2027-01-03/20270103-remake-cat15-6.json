@@ -1,0 +1,163 @@
+{
+ "slug": "20270103-remake-cat15-6",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "猫 15s·第七弹（上班的意义）",
+ "hook": "上班意义",
+ "hook_sec": 3.0,
+ "hook_line": "你说上班有啥意义？",
+ "reveal_line": "一圈下来，就剩个全勤奖。",
+ "end_hook": "一圈下来，就剩个全勤奖。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2027-01-01 05:50 搞笑组出 spec（15s 系列 集19，01-03 s2）；5 镜 ×3.0s=15.0s；每镜 1 人 1–2 句；refs 复用（0 新图）；audio_drive 每镜 1 轨 VO；标题字「上班意义」0–3.0s；反转 12–15s「一圈下来，就剩个全勤奖。」；E4 cut-map 3/6/9/12；无 BGM；字幕单行；台词按 series 表（红线自动检）；AI 标识+虚构演绎+来源留痕。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "你说上班有啥意义？",
+   "action": "Both cats sit across the table; the orange cat raises a paw and asks.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20270103-remake-cat15-6/firstframes/s01.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Both cats sit across the table; the orange cat raises a paw and asks. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88680001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "发工资。",
+   "action": "The tabby cat tilts her head and answers.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20270103-remake-cat15-6/firstframes/s02.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat tilts her head and answers. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88680002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "然后呢？",
+   "action": "The orange cat rubs his head and asks.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20270103-remake-cat15-6/firstframes/s03.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The orange cat rubs his head and asks. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88680003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "还信用卡。",
+   "action": "The tabby cat answers deadpan.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20270103-remake-cat15-6/firstframes/s04.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat answers deadpan. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88680004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "一圈下来，就剩个全勤奖。",
+   "action": "The tabby cat looks at the camera, deadpan, final beat.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20270103-remake-cat15-6/firstframes/s05.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat looks at the camera, deadpan, final beat. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88680005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列 猫（demands/2026-12-24-remake-15s-series.md §19）；猫 refs 9 复用",
+  "source_id": "20270103-remake-cat15-6",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-21-rednote-cat.asr.txt",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「一圈下来，就剩个全勤奖。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "content/output/20261223-remake-lovevs/refs-lovevs/（复用 love-vs 4；0 新图）",
+  "rewritten_lines": [
+   "你说上班有啥意义？",
+   "发工资。",
+   "然后呢？",
+   "还信用卡。",
+   "一圈下来，就剩个全勤奖。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05）",
+  "evidence": "L2：demands/2026-12-24-remake-15s-series.md",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

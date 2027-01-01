@@ -1,0 +1,32 @@
+{
+ "day": "2027-01-01",
+ "checked_at": "2027-01-01T08:36:52+00:00",
+ "backend_count": 1,
+ "central_count": 1,
+ "equal": true,
+ "duplicates": [],
+ "unmatched_backend": [],
+ "matched": 1,
+ "central": [
+  {
+   "slug": "20270101-remake-vacation15",
+   "title": "以前的放假 vs 现在的放假（15s）",
+   "platforms": [
+    "sph",
+    "douyin",
+    "xhs"
+   ],
+   "published_at": "2027-01-01T08:31:25+00:00",
+   "video_id": null
+  }
+ ],
+ "backend": [
+  {
+   "object_id": "15089363240202735648",
+   "short_title": "放假",
+   "create_time": 1798792271,
+   "_iso": "2027-01-01T08:31:11+00:00",
+   "desc": "《以前的放假 vs 现在的放假（15s）》15s 5 镜 翻拍；0 新图（复用 love-vs/猫 首帧）；audio_drive 每镜单说话人；0 画面字；标题字「放假」；角标 30/30 + 虚构演绎 + 来源留痕；12h 单列。本视频由 AI 生成。#翻拍 #系列 #AI生成"
+  }
+ ]
+}
