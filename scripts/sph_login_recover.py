@@ -448,6 +448,7 @@ def check_loop(deadline, publish_start=None, auto_send=True, auto_interval=AUTO_
     last_pf = 0.0
     last_rc = None
     last_auto = 0.0
+    saw_invalid = False   # 2027-01-01 修（假恢复）：本轮是否见过 preflight 失效；只有「见过失效后转 OK」或「页面跳离」才算真恢复
     while time.time() < deadline:
         n += 1
         url, err = page_url()
@@ -470,14 +471,22 @@ def check_loop(deadline, publish_start=None, auto_send=True, auto_interval=AUTO_
             rc, out = preflight()
             last_rc = rc
             if rc == 0:
-                log(f"#{n} preflight LOGIN_OK {out[:60]}")
-                return True
-            log(f"#{n} preflight rc={rc} {out[:70]} url={'login' if (url and 'login' in url) else (url or '')[:60]}")
+                if SAW_SCAN or saw_invalid:
+                    log(f"#{n} preflight LOGIN_OK（本轮已见失效/跳离 → 判真恢复）{out[:60]}")
+                    return True
+                # 2027-01-01 修（假恢复，10:57:51/23:00:44 两次）：看守起时旧登录仍有效（preflight LOGIN_OK）但没扫码
+                # → 之前误判 LOGIN_RECOVERED（假 alert + 看守退 + main 写 recovered_at 条件已拦但 alert 已发）。
+                # 现在：未见失效/跳离 → 不判恢复、不出 alert、不退看守；继续待扫（TTL 前后再判）。
+                log(f"#{n} WATCH 待扫：preflight LOGIN_OK，但本轮未见失效/页面跳离（旧登录仍在 TTL 内）→ 不判恢复/不退 {out[:60]}")
+            else:
+                saw_invalid = True
+                log(f"#{n} preflight rc={rc} {out[:70]} url={'login' if (url and 'login' in url) else (url or '')[:60]}")
         elif n % 6 == 0:
             log(f"#{n} 看守中 url={'login' if (url and 'login' in url) else (url or '')[:60]}")
         # 2026-12-22 CFO 批：失效期间自动出新码+飞书投鸣总（每 10–15min 节流；不自动扫码）
         if auto_send:
-            invalid = bool(url and "login" in url) or (last_rc not in (0, None))
+            # 2027-01-01：以 preflight 为准失效（旧的套用 url=login 会在旧登录仍有效时也自动出码）
+            invalid = (last_rc is not None and last_rc != 0)
             if invalid and time.time() - last_auto >= auto_interval:
                 last_auto = time.time()
                 auto_send_code(interval=auto_interval, reason="watch")
@@ -537,14 +546,25 @@ def main():
     publish_start = datetime.datetime.fromisoformat(a.publish_start).timestamp() if a.publish_start else None
 
     log(f"===== recover watch start deadline={datetime.datetime.fromtimestamp(deadline)} =====")
-    if check_loop(deadline, publish_start, auto_send=not a.no_auto_send, auto_interval=a.auto_interval):
+    while True:
+        if not check_loop(deadline, publish_start, auto_send=not a.no_auto_send, auto_interval=a.auto_interval):
+            break
         log("LOGIN_RECOVERED 进入补发")
+        # 2027-01-01（假恢复，3 次：12-25 23:01 / 12-31 23:00 / 01-01 10:57）：
+        # 恢复判据 = 「本轮见失效/页面跳离」+「新 preflight 实测 OK」+「recovered_at 变化」；未确认不退看守、不写、不 alert。
+        rc_c, out_c = preflight()
+        if rc_c != 0:
+            log(f"RECOVER_NOT_CONFIRMED rc={rc_c} {out_c[:80]} → 不写 recovered_at / 不报 / 不退，继续看守")
+            continue
         try:
-            # 2026-12-25 修：仅真扫码（页面跳离）才写 recovered_at；看守起来时已登录(LOGIN_OK)不重置 TTL
-            # （23:01 看守起 → LOGIN_OK 被记成恢复，会把 22h 提醒推到 12-26 21:01，晚于实际 TTL 14:08）
-            if SAW_SCAN or not os.path.exists(RECOVERED_STATE):
-                _save_json(RECOVERED_STATE, {"recovered_at": datetime.datetime.now().isoformat(timespec="seconds"),
-                                             "ts": time.time()})
+            prev = _load_json(RECOVERED_STATE).get("recovered_at")
+            now_iso = datetime.datetime.now().isoformat(timespec="seconds")
+            _save_json(RECOVERED_STATE, {"recovered_at": now_iso, "ts": time.time()})
+            cur = _load_json(RECOVERED_STATE).get("recovered_at")
+            if cur and cur != prev:
+                log(f"RECOVER_CONFIRMED recovered_at {prev} → {cur}（+ preflight 实测 OK）")
+            else:
+                log(f"RECOVER_WARN recovered_at 未变化（{cur}）")
         except Exception:
             pass
         mark_keepalive_ok()  # 抢在下一轮 :40 保活前写回 OK，防心跳读旧 AUTH_FAIL 误报
