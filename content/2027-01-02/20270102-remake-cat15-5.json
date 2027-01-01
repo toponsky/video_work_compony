@@ -1,0 +1,163 @@
+{
+ "slug": "20270102-remake-cat15-5",
+ "type": "remake",
+ "badge": "搞笑",
+ "title": "猫 15s·第六弹（存钱 vs 花钱）",
+ "hook": "存钱",
+ "hook_sec": 3.0,
+ "hook_line": "你这个月怎么又没存下？",
+ "reveal_line": "钱没存下，气存了不少。",
+ "end_hook": "钱没存下，气存了不少。",
+ "last_shot_type": "揭底",
+ "cta_line": "",
+ "note": "2026-12-31 20:20 搞笑组出 spec（15s 系列 集17，**按 CFO 单 01-02 s2**；series 表原 01-02 s3）；5 镜 ×3.0s=15.0s；每镜 1 人 1–2 句；refs 复用（0 新图）；audio_drive 每镜 1 轨 VO；标题字「存钱」0–3.0s；反转 12–15s「钱没存下，气存了不少。」；E4 cut-map 3/6/9/12；无 BGM；字幕单行；台词按 series 表（红线自动检）；AI 标识+虚构演绎+来源留痕；首帧 0 新图（集17 R5–R9 复用 / 集18 love-vs 抽帧待生活真相组）。｜s2 改「存了呀。」（避与 s3「存了多少？」前缀重复）。",
+ "shots": [
+  {
+   "n": 1,
+   "dur": 3.0,
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 72,
+   "line": "你这个月怎么又没存下？",
+   "action": "Both cats sit across the table; the orange cat raises a paw and asks, frowning.",
+   "kind": "dh",
+   "audio": "vo/s01.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R5-shot1-both.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. Both cats sit across the table; the orange cat raises a paw and asks, frowning. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88610001,
+   "native": false
+  },
+  {
+   "n": 2,
+   "dur": 3.0,
+   "start": 3.0,
+   "end": 6.0,
+   "frames": 72,
+   "line": "存了呀。",
+   "action": "The tabby cat tilts her head and answers.",
+   "kind": "dh",
+   "audio": "vo/s02.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R6-shot2-tabby-close.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat tilts her head and answers. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88610002,
+   "native": false
+  },
+  {
+   "n": 3,
+   "dur": 3.0,
+   "start": 6.0,
+   "end": 9.0,
+   "frames": 72,
+   "line": "存了多少？",
+   "action": "The orange cat leans in and asks.",
+   "kind": "dh",
+   "audio": "vo/s03.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R7-shot3-orange-react.png",
+   "voice": "boss",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The orange cat leans in and asks. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88610003,
+   "native": false
+  },
+  {
+   "n": 4,
+   "dur": 3.0,
+   "start": 9.0,
+   "end": 12.0,
+   "frames": 72,
+   "line": "存了一肚子气。",
+   "action": "The tabby cat answers deadpan, raising a paw.",
+   "kind": "dh",
+   "audio": "vo/s04.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R8-shot4-tabby-smile.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat answers deadpan, raising a paw. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88610004,
+   "native": false
+  },
+  {
+   "n": 5,
+   "dur": 3.0,
+   "start": 12.0,
+   "end": 15.0,
+   "frames": 72,
+   "line": "钱没存下，气存了不少。",
+   "action": "The tabby cat looks at the camera, deadpan, final beat.",
+   "kind": "dh",
+   "audio": "vo/s05.wav",
+   "first_frame": "content/output/20261227-remake-cat/refs/R9-shot5-freeze.png",
+   "voice": "woman-tight",
+   "voices": [
+    "boss",
+    "woman-tight"
+   ],
+   "prompt": "integrated_multimodal_description: single continuous take, locked camera, medium shot, one clean frame, no cuts. Scene: the same warm living room with a wooden dining table and an orange bowl of mandarins and sunflower seeds. Same two cats in every shot (orange tabby male, tabby female; faces and coats identical to the reference images). No on-screen text, no subtitles, no logo, no watermark, no readable numbers, no brand names. The tabby cat looks at the camera, deadpan, final beat. overall_soundscape: quiet indoor room tone. non_diegetic_music: none.",
+   "h3_prompt": "",
+   "seed": 88610005,
+   "native": false
+  }
+ ],
+ "remake": {
+  "source": "15s 系列 猫（demands/2026-12-24-remake-15s-series.md §17）；猫 refs 9 复用",
+  "source_id": "20270102-remake-cat15-5",
+  "source_url": "demands/2026-12-24-remake-15s-series.md",
+  "source_asr": "research/refs/2026-12-21-rednote-cat.asr.txt",
+  "source_duration": 15.0,
+  "source_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal": [
+   12.0,
+   15.0
+  ],
+  "our_reversal_note": "反转落点 12–15s「钱没存下，气存了不少。」",
+  "our_shots": 5,
+  "our_mean_shot_s": 3.0,
+  "our_duration_s": 15.0,
+  "cut_map": [
+   3.0,
+   6.0,
+   9.0,
+   12.0
+  ],
+  "cut_map_note": "4 切点 3/6/9/12；5 镜 = 15.0s",
+  "fictional_note": "剧情虚构演绎 · AI 生成",
+  "bgm": "无 BGM（保留环境声）",
+  "refs": "content/output/20261227-remake-cat/refs/（复用；0 新图）",
+  "rewritten_lines": [
+   "你这个月怎么又没存下？",
+   "存了呀。",
+   "存了多少？",
+   "存了一肚子气。",
+   "钱没存下，气存了不少。"
+  ]
+ },
+ "demand": {
+  "signal": "15s 5 镜反转系列（D-20261223-05）",
+  "evidence": "L2：demands/2026-12-24-remake-15s-series.md",
+  "evidence_level": "L2",
+  "test_only": false
+ }
+}

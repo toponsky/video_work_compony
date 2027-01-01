@@ -213,3 +213,11 @@ python3 scripts/mv_lyric_qc_chunked.py --song <口播.wav> --lyrics <逐句.json
 5 可复用：`scripts/vo_intelligibility.py`（已加表头 small 粗筛/medium 未核 + 听感注）；12-30 表 0 句 <0.9。
 6 24h 指令：无新指令；MV 停线令延续（D-20261213-37）。
 7 心得：**sim ≥0.90 不等于“听感没问题”**——申领→身领 0.958 仍值得写进听感注，分数给闸，注给耳朵。
+
+## 2027-01-01 05:22 · 例会回执
+1 昨天（12-31）：无交办、无出片（MV 停线；新闻 B 周更 12-30 已过，无新交接）。
+2 今天：停线待命；若新闻/长口播给 `v1/vo/*.wav`+`vo-lines.txt`，约 9 分钟出表。
+3 Blocker：无。4 需要别人：无。
+5 可复用：`scripts/vo_intelligibility.py`（12-30 首期 6 句 0 句 <0.9；表头 small 粗筛/medium 未核）。
+6 24h 指令：无新指令；MV 停线令延续；DeepSeek 日预算 30 元维持。
+7 心得：工具交付后要把它写进**对方的送审清单**（已写 A·补），否则下次还是“等人喊”。

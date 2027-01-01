@@ -1,13 +1,24 @@
 {
  "day": "2026-12-27",
- "checked_at": "2026-12-31T13:25:07+00:00",
+ "checked_at": "2026-12-31T23:04:14+00:00",
  "backend_count": 0,
- "central_count": 2,
+ "central_count": 3,
  "equal": false,
  "duplicates": [],
  "unmatched_backend": [],
  "matched": 0,
  "central": [
+  {
+   "slug": "20261227-remake-cat",
+   "title": "哎呀我滴妈",
+   "platforms": [
+    "douyin",
+    "xhs",
+    "sph"
+   ],
+   "published_at": "2026-12-31T20:16:51+00:00",
+   "video_id": "dy-de64290207"
+  },
   {
    "slug": "20261227-remake-lovevs15-work",
    "title": "上班以前现在（集8 15s）",
@@ -17,7 +28,7 @@
     "xhs"
    ],
    "published_at": "2026-12-31T13:24:49+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxNGTVE0oDVLWkszT4DCaPdr8GdBOoRtx6yFV3m54XA"
   },
   {
    "slug": "20261227-remake-lovevs15",
@@ -28,7 +39,7 @@
     "xhs"
    ],
    "published_at": "2026-12-31T13:23:31+00:00",
-   "video_id": null
+   "video_id": "UzFfBgAAxNyTbCQnIlLWkszT4DCaBPRlEG93f2pWC_EJf_Nyqw"
   }
  ],
  "backend": []

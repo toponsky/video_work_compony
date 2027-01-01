@@ -309,3 +309,53 @@
 - **判定**：sph 300342 未恢复（16:38 仍 AUTH_FAIL）→ sph 无数据；dy/xhs 亦未采到（Pi views=0、updated_at=发布时点）→ **12h 未核；不判正常/异常、不判达/未达**；**A/B 同 final 同 sha（d0afdf211432）、同平台集（dy+xhs）、同批（dy 08:30:58 / 08:32:32）→ 缺 sph 对 A/B 对称，恢复后可比**
 - **补核**：sph 恢复并补发（`publish_all.py --slot 1/2 --platforms sph`）后，按「发布时点 +12h/48h」补核；**48h 复判 12-31 20:35**
 - **停线 C**：B#1 12-23 已未达（177/3.95%/13.1s；48h 187/3.74%/12.68s 未改判）；**B#2 因 12h 未核 → 暂不判达/未达 → 停线 C 判定顺延至可核数据（48h 或 sph 恢复后补核）**；任一变体达 → 试跑 3/3（01-06）；归因待数据（变量=标题 A/B；片长 55→≤45s/3 数据点/0–1s 反差卡为共同改动）；不判内容失败（n=1）；分发未核
+
+## 2026-12-31 20:01 GMT 12h 判点
+- 季可 集2《出门》（3D 漫剧 40s 8 镜）（20261230-remake-jike-ep2 / remake / 发布 2026-12-31 13:13 UTC / 6.8h）：播放 125，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 316，完播 0.1258，AVG 7.8s → 未核（数据过期 4.5h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  低播放、完播/AVG 未采到
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 6.8h）：播放 149，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 4.5h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 6.8h）：播放 206，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 4.5h，本轮没采到新数；不能据此判正常/异常）  [snap=UNVERIFIED_SPH_DOWN]｜data_ok=false｜reason=UNVERIFIED_SPH_DOWN｜match=title  完播/AVG 未采到
+
+本轮 3 条，异常 0 条
+
+
+## 2026-12-31 20:35 GMT B#2 48h 复判（A/B；原发 12-30 08:30 dy+xhs → sph 补发 A 12-31 13:10:56 / B 13:12:07 → 以补发时点计 12h 满 01-01 01:10、48h 满 01-02 13:10）
+- **A 租房的人注意：抵税只多 150 欧**（20261230-news-b2-A）：播放 **206**，完播 None，AVG None（Pi 15:34；补发后 ~7.2h）；点赞 0/评论 0/转发 0
+- **B 1 月 1 日起，租房抵税 1,150 欧**（20261230-news-b2-B）：播放 **149**，完播 None，AVG None（同上）；点赞 0/评论 0/转发 0
+- **判定**：完播/AVG **未采到** → **未核**（不判达/未达、不判异常、不判内容失败 n=1）；可核部分：**A/B 播放均 <450**（450 线未达）；A 206 vs B 149（**A +38%**）；A 206 >190、B 149 <190（基线 n=0/未核 → 不据低播判）；**48h 慢热线（≥4% 或 AVG ≥13s）无法判**（完播/AVG 缺）
+- **A/B 结论（初步，仅播放）**：**A（反差+「租房的人注意」钩）播放优于 B（数字直给）约 +38%**；两变体同 final 同 sha、dy+xhs 08:30 同批、sph 13:10/13:12 同批 → 可比；变量=标题/短标题；片长 55→≤45s + 3 数据点 + 0–1s 反差卡为共同改动（归因不混报）
+- **停线 C**：B#1 未达已记；**B#2 完播未采 → 仍不判停线**；**补核点：01-01 09:00 后（补发+12h）→ 01-02 13:30 后（补发+48h）**；若补核后 A/B 均未达（完播<10% 且 播放<450）→ 连续 2 期 → 停线 C（审查部报 CFO）；任一变体达 → 试跑 3/3（01-06）
+- 说明：sph 11:38 恢复（login-recovered）；12-31 13:10/13:12 补发成功（clipKey A 15088779055285800159 / B 15088779621251026138）；12-30 队列 s1/s2 published_partial→sph 已补；dy/xhs 48h 完播仍缺（采集项）
+
+## 2026-12-31 20:37 GMT 12h 判点
+- 季可 集2《出门》（3D 漫剧 40s 8 镜）（20261230-remake-jike-ep2 / remake / 发布 2026-12-31 13:13 UTC / 7.4h）：播放 125，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 316，完播 0.1258，AVG 7.8s → 未核（数据过期 5.0h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  低播放、完播/AVG 未采到
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 7.4h）：播放 149，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.0h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 7.4h）：播放 206，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.0h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+
+本轮 3 条，异常 0 条
+
+## 2026-12-31 20:45 GMT 12h 判点
+- 季可 集2《出门》（3D 漫剧 40s 8 镜）（20261230-remake-jike-ep2 / remake / 发布 2026-12-31 13:13 UTC / 7.5h）：播放 125，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 316，完播 0.1258，AVG 7.8s → 未核（数据过期 5.2h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  低播放、完播/AVG 未采到
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 7.6h）：播放 149，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.2h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 7.6h）：播放 206，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.2h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+
+本轮 3 条，异常 0 条
+
+## 2026-12-31 20:51 GMT 12h 判点
+- 季可 集2《出门》（3D 漫剧 40s 8 镜）（20261230-remake-jike-ep2 / remake / 发布 2026-12-31 13:13 UTC / 7.6h）：播放 125，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日remake, n=5）中位：播放 316，完播 0.1258，AVG 7.8s → 未核（数据过期 5.3h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  低播放、完播/AVG 未采到
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 7.7h）：播放 149，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.3h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 7.7h）：播放 206，完播率 None，AVG Nones，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 未核（数据过期 5.3h，本轮没采到新数；不能据此判正常/异常）  [snap=NO_NEW]｜data_ok=false｜reason=NO_NEW｜match=title  完播/AVG 未采到
+
+本轮 3 条，异常 0 条
+
+## 2026-12-31 20:52 GMT 12h 判点
+- 季可 集2《出门》（3D 漫剧 40s 8 镜）（20261230-remake-jike-ep2 / remake / 发布 2026-12-31 13:13 UTC / 7.6h）：播放 155，完播率 0.0129，AVG 7.4s，点赞 0，评论 0，转发 0；基线（近7日remake, n=6）中位：播放 259.0，完播 0.1292，AVG 6.2s → 异常: 低播放  [snap=OK]｜data_ok=true｜reason=OK｜match=title  低播放
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 7.7h）：播放 235，完播率 0.017，AVG 8.7s，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 7.7h）：播放 238，完播率 0.0544，AVG 15.2s，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 3 条，异常 1 条
+
+## 2026-12-31 23:11 GMT 12h 判点
+- 1 月 1 日起，租房抵税 1,150 欧（20261230-news-b2-B / news / 发布 2026-12-31 13:12 UTC / 10.0h）：播放 237，完播率 0.017，AVG 8.7s，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+- 租房的人注意：抵税只多 150 欧（20261230-news-b2-A / news / 发布 2026-12-31 13:10 UTC / 10.0h）：播放 238，完播率 0.0544，AVG 15.2s，点赞 0，评论 0，转发 0；基线（近7日news, n=0）中位：播放 None，完播 None，AVG Nones → 不可判定（数据缺失/无同类基线）  [snap=OK]｜data_ok=true｜reason=OK｜match=title
+
+本轮 2 条，异常 0 条

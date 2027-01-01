@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def compute():
     queued = set()
-    for d in glob.glob(os.path.join(ROOT, "content", "queue", "2026-*.json")):
+    for d in glob.glob(os.path.join(ROOT, "content", "queue", "20*.json")):
         try:
             q = json.load(open(d, encoding="utf-8"))
             for i in q.get("items", []):
