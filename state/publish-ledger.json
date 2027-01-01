@@ -1727,6 +1727,38 @@
    "status": "success",
    "error": "",
    "at": "2027-01-01T08:32:22"
+  },
+  "20270101-remake-cat15-4|2027-01-01|douyin": {
+   "slug": "20270101-remake-cat15-4",
+   "day": "2027-01-01",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2027-01-01T12:31:12"
+  },
+  "20270101-remake-cat15-4|2027-01-01|xhs": {
+   "slug": "20270101-remake-cat15-4",
+   "day": "2027-01-01",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2027-01-01T12:31:35"
+  },
+  "20270101-remake-party15|2027-01-01|douyin": {
+   "slug": "20270101-remake-party15",
+   "day": "2027-01-01",
+   "platform": "douyin",
+   "status": "success",
+   "error": "",
+   "at": "2027-01-01T18:00:51"
+  },
+  "20270101-remake-party15|2027-01-01|xhs": {
+   "slug": "20270101-remake-party15",
+   "day": "2027-01-01",
+   "platform": "xhs",
+   "status": "success",
+   "error": "",
+   "at": "2027-01-01T18:01:12"
   }
  }
 }

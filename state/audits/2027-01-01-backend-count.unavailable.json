@@ -1,0 +1,8 @@
+{
+ "day": "2027-01-01",
+ "status": "unavailable",
+ "equal": null,
+ "error": "后台拉取失败 rc=1：NO_SESSION: 落在登录页，需要扫码重新登录 https://channels.weixin.qq.com/login.html\n",
+ "checked_at": "2027-01-01T18:07:26+00:00",
+ "note": "保留既有核对结果（2027-01-01T08:36:52+00:00，equal=True），未覆盖 /Users/yimingliu/视频翻拍公司/state/audits/2027-01-01-backend-count.json"
+}

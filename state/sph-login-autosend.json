@@ -1,13 +1,13 @@
 {
- "last_send": 1798716772.114315,
- "last_sha": "816d50383be177f6",
- "last_ts": "2026-12-31T11:33:13",
+ "last_send": 1798833514.2584379,
+ "last_sha": "98c68dc187e9863a",
+ "last_ts": "2027-01-01T19:58:53",
  "reason": "watch",
  "ok": true,
  "last_file": "sph-qr-225216.png",
  "last_source": "manual(值班 23:00重扫首试)",
  "last_message_id": "om_x100b7d9bbc9834a0c143770a8e",
- "note": "12-24 23:00 重扫（22:58:28 新码 1fe2dc11 投 飞书 成功 image om_x100b7dee7740aca0deade99bc5 / text om_x100b7dee7769f4a0c1035a2f94；看守 78833 → 22:58:40 LOGIN_OK → 22:58:43 退；TTL 12-25 22:58；值班 补记 23:12）",
+ "note": "IT 2027-01-01 11:26 预置 last_send+420s：首自动码最早 ≈11:42（避值班 11:40 手出码）；其后每 600s；看守 pid 85634（LaunchAgent，deadline 01-02 09:00）",
  "manual_22:52": {
   "ts": "2026-12-22T22:52:15",
   "sha": "f943bebf444f27db4a4384c7",
